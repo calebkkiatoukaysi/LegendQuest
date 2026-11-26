@@ -45,13 +45,16 @@ def draw_face(L, head, spec):
     eyes = spec["eyes"]
     lashes = spec.get("lashes", False)
 
+    # Only the eyes themselves are kept through the poser's tidying (and count double when the head
+    # turns); a lid, a brow or a mouth is a short line that survives on its own, and kept it would
+    # thicken into a mask whenever the head tilts.
     def skin(x, y, tone):
-        L.dot(x, y, "skin", tone)
+        L.dot(x, y, "skin", tone, keep=False)
 
     def eye(x, y, tone):
         # The lid and lash line is the skin's own dark line, softer than ink: near black, the eyes read as a mask.
         if tone == LINE:
-            L.dot(x, y, "skin", LINE if x < fx else DEEP)
+            L.dot(x, y, "skin", LINE if x < fx else DEEP, keep=False)
         else:
             L.dot(x, y, "eyes", tone)
 
@@ -117,7 +120,7 @@ def draw_face(L, head, spec):
     lid = e - 1 if eyes == "big" else e
     for x, y in near + far:
         if y < lid:
-            L.dot(x, y, "hair", tone)
+            L.dot(x, y, "hair", tone, keep=False)
 
     # --- the nose: a lit tip on the profile and the shade under it.
     nx, ny = m["nose"]
@@ -144,19 +147,19 @@ def draw_face(L, head, spec):
     elif mouth == "wide":
         xs = [x0 - 1] + xs
     for x in xs:
-        L.dot(x, my, material, tone)
+        L.dot(x, my, material, tone, keep=False)
     if mouth == "smile":
         skin(xs[0] - 1, my - 1, SHADOW)
     elif mouth == "smirk":
         skin(xs[-1], my, BASE)
-        L.dot(xs[-1], my - 1, material, tone)
+        L.dot(xs[-1], my - 1, material, tone, keep=False)
     elif mouth == "set":
         skin(xs[0], my + 1, SHADOW)
     elif mouth == "thin":
         skin(xs[0], my, SHADOW)
     if lips and mouth not in ("thin", "set") and not small:
         for x in xs[-2:]:
-            L.dot(x, my + 1, "lip", BASE)
+            L.dot(x, my + 1, "lip", BASE, keep=False)
 
     # --- the marks of age and character.
     marks = spec.get("marks", ())
@@ -165,8 +168,8 @@ def draw_face(L, head, spec):
         if not small:
             skin(bx + 3, e + 3, SHADOW)
     if "blush" in marks:
-        L.dot(bx, e + 3, "blush", BASE)
-        L.dot(bx + 1, e + 3, "blush", BASE)
+        L.dot(bx, e + 3, "blush", BASE, keep=False)
+        L.dot(bx + 1, e + 3, "blush", BASE, keep=False)
     if "laugh" in marks:
         skin(bx - 1, e + 2, SHADOW)
     if "lines" in marks:
