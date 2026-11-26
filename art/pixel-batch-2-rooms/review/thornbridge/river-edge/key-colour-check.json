@@ -1,0 +1,32 @@
+[
+  {
+    "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.far.png",
+    "dominant_color": [
+      252,
+      4,
+      250
+    ],
+    "dominant_fraction": 0.12216440836588542,
+    "exact_magenta_pixels": 0
+  },
+  {
+    "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.mid.png",
+    "dominant_color": [
+      249,
+      3,
+      251
+    ],
+    "dominant_fraction": 0.03812472025553385,
+    "exact_magenta_pixels": 0
+  },
+  {
+    "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png",
+    "dominant_color": [
+      252,
+      16,
+      250
+    ],
+    "dominant_fraction": 0.12079874674479167,
+    "exact_magenta_pixels": 0
+  }
+]

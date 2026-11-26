@@ -1,4 +1,10 @@
-# Batch 2 checkpoint — 25 November 2026
+# Batch 2 checkpoint
+
+## Current — 26 November 2026
+
+Generation resumed successfully. All **195 outdoor room source images** are saved, alongside the brief's **263 portraits**: **458 of 732** source deliverables. **274 remain**: 204 character repaints, then 70 interior room images. Camp Gate's pending far-fill repair and images174–195 are now saved. Continue with the character bodies and party/Prologue armours; room helper's next196 is intentionally deferred until character repaints finish. All195 room exports pass file/dimension/fingerprint checks. Exact keying, palette/grid, registration, panel joins and runtime import remain pending.
+
+## Historical — 25 November 2026 rate-limit stop
 
 Saved source deliverables from this brief: **436 of 732**. This comprises all **263 remaining portraits** (the complete portrait collection now has 686) and **173 of 265 room pictures**. The 204 character repaints have not been generated. There are 296 deliverables left: 22 outdoor room pictures, 204 repaints, then 70 interior room pictures.
 

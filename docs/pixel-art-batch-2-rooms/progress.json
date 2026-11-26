@@ -6330,8 +6330,148 @@
           "status": "source draft; alignment, pixel conversion and runtime registration pending"
         }
       ]
+    },
+    {
+      "number": 191,
+      "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3",
+      "export_sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3",
+      "references": [
+        {
+          "path": "art/rooms/generated/thornbridge/river-edge/bg-1.png",
+          "sha256": "30a59fed57a113d9978ad204b09901b315723a3945ebf99e70030018cebeda75"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.png.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending"
+    },
+    {
+      "number": 192,
+      "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.sky.png",
+      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.sky.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "57dca89838a95fcdb8f98f7d31e0c24bab0cfe376bdb35f6c784c32ec621a2eb",
+      "export_sha256": "57dca89838a95fcdb8f98f7d31e0c24bab0cfe376bdb35f6c784c32ec621a2eb",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+          "sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.sky.png.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending"
+    },
+    {
+      "number": 193,
+      "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.far.png",
+      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.far.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "a25b612ce833896b4ba9d70730b17f340322027de997ed2c895194945a065559",
+      "export_sha256": "a25b612ce833896b4ba9d70730b17f340322027de997ed2c895194945a065559",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+          "sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.far.png.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending"
+    },
+    {
+      "number": 194,
+      "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.mid.png",
+      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.mid.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "2c9f9f3b76d5c01afcc08dc98a89999aab9770fdc8c701fc3553af3c94d974b7",
+      "export_sha256": "2c9f9f3b76d5c01afcc08dc98a89999aab9770fdc8c701fc3553af3c94d974b7",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+          "sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.mid.png.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending"
+    },
+    {
+      "number": 195,
+      "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png",
+      "original": "art/pixel-batch-2-rooms/revisions/195-revision-1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "4a732e6c16c85b55c2c585a3c3987d941587d02987461d71ccad3ef9466faa29",
+      "export_sha256": "4a732e6c16c85b55c2c585a3c3987d941587d02987461d71ccad3ef9466faa29",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+          "sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/revisions/195-revision-1.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending",
+      "earlier_attempts": [
+        {
+          "number": 195,
+          "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png",
+          "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.fg.png",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "source_sha256": "684f304822cbd3f732d7bff2c7e493e7df6e0bd6ee80db4097bad695048aaa15",
+          "export_sha256": "684f304822cbd3f732d7bff2c7e493e7df6e0bd6ee80db4097bad695048aaa15",
+          "references": [
+            {
+              "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
+              "sha256": "e1aa2ed82cb350fcc5f9fdc82cd03eacc7034a7dbbe4b626ab8006eca0d3a3d3"
+            }
+          ],
+          "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.fg.png.txt",
+          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+        }
+      ]
     }
   ],
-  "next_number": 191,
+  "next_number": 196,
   "runtime_imported": false
 }
