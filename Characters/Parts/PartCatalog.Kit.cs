@@ -11,11 +11,13 @@ namespace LegendQuest.Characters;
 /// </summary>
 /// <remarks>
 /// <para>
-/// It falls back slot by slot. The body is always the kit's (with none drawn for the build, the
-/// whole figure is converted from the painting as before). The armor, the cape and what each hand
-/// holds are each the kit's if it has them, else the painting's, converted. The head is all one or
-/// all the other, since a painted hairstyle doesn't sit on a pixel-art skull: the kit's when it
-/// has the face, the hair or helm, and any beard, ears or horns; an earring or a scar the kit
+/// It falls back slot by slot (with no body drawn for the build, the whole figure is converted
+/// from the painting as before). The cape and what each hand holds are each the kit's if it has
+/// them, else the painting's, converted. The body goes with the armor: the kit's body under the
+/// kit's armor, or the painted body under their own painted armor, since painted clothes are cut
+/// to the painted body and a pixel-art one would show at their edges. The head is likewise all one
+/// or all the other, since a painted hairstyle doesn't sit on a pixel-art skull: the kit's when
+/// it has the face, the hair or helm, and any beard, ears or horns; an earring or a scar the kit
 /// hasn't is just left off a kit head.
 /// </para>
 /// <para>
@@ -41,17 +43,23 @@ public static partial class PartCatalog
         bool Kit(string id) => PixelKit.Has(id, baseId, morph);
         if (!Kit(b.Body)) return null;
 
-        var native = new List<string> { b.Body };
+        var native = new List<string>();
         var painted = new List<PartImage>();
         PartImage face = Part(outfit.Face);
 
-        // The armor: the kit's, else their own painted, else the stand-in (the kit's, else the painted).
+        // The armor: the kit's, else their own painted, else the stand-in (the kit's, else the painted);
+        // and the body under it, the kit's or the painted to match.
         PartImage armor = Part(outfit.Armor);
         string standIn = StandIns.FirstOrDefault(id => Kit(id) && (id.EndsWith("-f", StringComparison.Ordinal) == (baseId == "base-female")));
+        PartImage paintedArmor = armor is not null && armor.Base == baseId ? armor : standIn is null ? StandIn(baseId) : null;
         if (Kit(outfit.KitArmor ?? outfit.Armor)) native.Add(outfit.KitArmor ?? outfit.Armor);
-        else if (armor is not null && armor.Base == baseId) painted.AddRange(Drawn(armor));
-        else if (standIn is not null) native.Add(standIn);
-        else if (StandIn(baseId) is PartImage stand) painted.AddRange(Drawn(stand));
+        else if (paintedArmor is null && standIn is not null) native.Add(standIn);
+        if (native.Count > 0 || paintedArmor is null) native.Add(b.Body);
+        else
+        {
+            painted.AddRange(Drawn(Images[b.Body]));
+            painted.AddRange(Drawn(paintedArmor));
+        }
 
         // The head, all the kit's or all the painting's.
         string helm = OnBase(outfit.KitHelm ?? outfit.Helm, baseId);
@@ -98,6 +106,48 @@ public static partial class PartCatalog
             converted = PixelArt.Convert(layers, rest.Pixels, rest.Width, rest.Height, _file.StandardHeight, rest.Root, kitHead ? Rectangle.Empty : rest.Head);
         }
         return PixelKit.Assemble(baseId, morph, native, tints, converted, Skeleton.Current, painted.Any(RigComposer.HoldsShield));
+    }
+
+    /// <summary>
+    /// An outfit standing still as pixel art, for a menu in the pixel look (the inventory): its
+    /// figure as a room draws it at rest (PixelPoser), blown up a whole number of times with hard
+    /// edges so every art pixel stays a clean square. The last few are kept with the painted ones.
+    /// </summary>
+    /// <param name="outfit">The outfit.</param>
+    /// <param name="zoom">How many screen pixels an art pixel is across.</param>
+    public static Standing PixelPicture(Outfit outfit, int zoom)
+    {
+        if (_device is null || outfit is null || zoom < 1) return null;
+        string key = outfit.Key + "@pixel" + zoom.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        foreach ((string k, Standing kept) in Pictures)
+            if (k == key) return kept;
+        if (Build(outfit) is not ImportedFigure { Pixel: PixelRig rig } figure) return null;
+
+        using var poser = new PixelPoser();
+        poser.Begin(rig);
+        foreach (ImportedFigure.Piece piece in figure.Rig)
+            if (piece.Key != RigComposer.SideFoot) poser.Add(piece.Key, Linear2.Identity, Vector2.Zero, Vector2.Zero);
+        if (poser.Bake(_device) is not PixelFrame frame) return null;
+        int width = frame.Source.Width, height = frame.Source.Height;
+        var small = new Color[frame.Texture.Width * frame.Texture.Height];
+        frame.Texture.GetData(small);
+        var big = new Color[width * zoom * height * zoom];
+        for (int y = 0; y < height * zoom; y++)
+            for (int x = 0; x < width * zoom; x++)
+                big[y * width * zoom + x] = small[(frame.Source.Y + y / zoom) * frame.Texture.Width + frame.Source.X + x / zoom];
+        Vector2 feet = frame.Feet * zoom;
+        frame.Texture.Dispose();
+
+        var picture = new Microsoft.Xna.Framework.Graphics.Texture2D(_device, width * zoom, height * zoom);
+        picture.SetData(big);
+        var standing = new Standing(picture, feet, figure.HasBody);
+        Pictures.Add((key, standing));
+        if (Pictures.Count > KeptPictures)
+        {
+            Pictures[0].Picture.Picture.Dispose();
+            Pictures.RemoveAt(0);
+        }
+        return standing;
     }
 
     /// <summary>

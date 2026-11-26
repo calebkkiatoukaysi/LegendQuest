@@ -90,6 +90,9 @@ public class InventoryScreen : GameScreen
 
     /// <summary>How tall a standard adult's painted figure stands, how much it breathes and over how long, and how far it leans back and through a swing (radians).</summary>
     private const int PaintedHeight = 330;
+
+    /// <summary>How many screen pixels an art pixel of their figure is across here in the pixel look: a little smaller than the painted one, the nearest whole number.</summary>
+    private const int PixelZoom = 3;
     private const float PaintedBreath = 0.008f;
     private const float PaintedBreathSeconds = 3.4f;
     private const float PaintedSwingLean = 0.08f;
@@ -875,7 +878,19 @@ public class InventoryScreen : GameScreen
     {
         // Put together off the main thread when what they wear changes: the last picture stays till the new one's ready.
         Outfit outfit = PartCatalog.OutfitOf(Member);
-        if (PartCatalog.PictureWhenReady(outfit, PaintedHeight) is PartCatalog.Standing ready) _standing = ready;
+        // In the pixel look they're the figure a room draws, an art pixel PixelZoom screen pixels across.
+        if (ArtSettings.Pixel && PartCatalog.PixelPicture(outfit, PixelZoom) is PartCatalog.Standing pixel)
+        {
+            _standing = pixel;
+            if (pixel.HasBody)
+            {
+                // Still, and on whole pixels: stretched or turned, the art pixels would stop being square.
+                var feet = new Vector2(MathF.Round(FigureFeet.X - pixel.Feet.X), MathF.Round(FigureFeet.Y - pixel.Feet.Y));
+                spriteBatch.Draw(pixel.Picture, feet, Color.White * alpha);
+                return;
+            }
+        }
+        else if (PartCatalog.PictureWhenReady(outfit, PaintedHeight) is PartCatalog.Standing ready) _standing = ready;
         else if (outfit is null) _standing = null;
         if (_standing is { HasBody: true } standing)
         {

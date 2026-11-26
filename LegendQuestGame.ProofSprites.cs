@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -49,6 +50,12 @@ public partial class LegendQuestGame
         {
             "you-male", "you-female", "soulbound", "brannock", "sera", "mira", "kael", "corra", "tomas", "grell",
             "hollowed-footman", "bandit", "smith", "flower-seller", "pip",
+        };
+
+        /// <summary>The second lineup: the City Watch and its captain, and the docks' and Questeria's townsfolk.</summary>
+        private static readonly string[] Town =
+        {
+            "watch", "hale", "brisk", "lookout", "odelle", "red-gull", "fennick", "hedda", "refugee-child", "netty", "maud", "osric", "lark", "ilsa", "wren",
         };
 
         /// <summary>The paper behind the figures: a room's middle tone and a darker one, so the outlines are judged against what they'll stand on.</summary>
@@ -106,8 +113,21 @@ public partial class LegendQuestGame
             }
             _sheets.Add(("lineup", zoom, lineup));
 
+            // The Watch and the townsfolk, the same way.
+            var town = new List<Cell>();
+            column = ScreenWidth / (float)Town.Length / zoom;
+            for (int i = 0; i < Town.Length; i++)
+            {
+                float x = (i + 0.45f) * column;
+                town.Add(new Cell(Town[i], ArtLook.Painted, null, 0.5f, new Vector2(x, row - 3f), null));
+                town.Add(new Cell(Town[i], ArtLook.Pixel, null, 0.5f, new Vector2(x, row * 2f - 3f), null));
+                town.Add(new Cell(Town[i], ArtLook.Pixel, "walk", 0.35f, new Vector2(x, row * 3f - 3f), null));
+                town.Add(new Cell(Town[i], ArtLook.Pixel, "auto", 0.2f, new Vector2(x, row * 4f - 3f), null));
+            }
+            _sheets.Add(("town", zoom, town));
+
             // Each of them close up.
-            foreach (string id in Cast)
+            foreach (string id in new[] { "watch", "hale" }.Concat(Cast))
             {
                 const int close = 8;
                 float wide = ScreenWidth / 5f / close, tall = (ScreenHeight - 20f) / 2f / close;

@@ -111,6 +111,9 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>How tall a standard adult's painted figure stands on the deck, in screen pixels.</summary>
     private const int PaintedHeight = 600;
 
+    /// <summary>How many times bigger than in a room their figure is drawn here in the pixel look: the whole number that brings it nearest the painted one's height.</summary>
+    private const float PixelZoom = 3f;
+
     /// <summary>How long a new figure takes to fade in over the last one.</summary>
     private const float FigureFadeSeconds = 0.18f;
 
@@ -569,7 +572,7 @@ public class CharacterCreationScreen : MenuScreen
     {
         Outfit outfit = PartCatalog.OutfitOf(_member);
         if (_comparing && outfit is not null) outfit = outfit with { Tints = default };
-        if (PartCatalog.LargeWhenReady(outfit, PaintedHeight) is ImportedFigure ready && ready != _shown)
+        if (FigureOf(outfit) is ImportedFigure ready && ready != _shown)
         {
             _leaving = _shown;
             _shown = ready;
@@ -579,6 +582,13 @@ public class CharacterCreationScreen : MenuScreen
         if (_fade >= 1f) _leaving = null;
         _preview.Art = _shown is { HasBody: true } ? _shown : null;
     }
+
+    /// <summary>
+    /// The figure for an outfit, once it's put together: the big painted one, or in the pixel look the
+    /// one a room draws (the pixel kit's), which DrawPreview blows up with hard edges.
+    /// </summary>
+    private static ImportedFigure FigureOf(Outfit outfit) =>
+        ArtSettings.Pixel && PartCatalog.Of(outfit) is ImportedFigure { Pixel: not null } room ? room : PartCatalog.LargeWhenReady(outfit, PaintedHeight);
 
     /// <summary>The tab's rows rising into place and fading in, eased.</summary>
     private void UpdateRows(float seconds)
@@ -705,9 +715,11 @@ public class CharacterCreationScreen : MenuScreen
     {
         if (_shown is not { HasBody: true }) return;
 
-        float scale = ZoneCatalog.RoomScale;
+        // A room's pixel figure is blown up a whole number of times, hard-edged, to about the painted one's height.
+        bool pixel = _shown.Pixel is not null && ArtSettings.Pixel;
+        float scale = ZoneCatalog.RoomScale * (pixel ? PixelZoom : 1f);
         _preview.Position = FigureFeet / scale;
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Matrix.CreateScale(scale, scale, 1f));
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, pixel ? SamplerState.PointClamp : SamplerState.LinearClamp, transformMatrix: Matrix.CreateScale(scale, scale, 1f));
         if (_leaving is { HasBody: true } leaving)
         {
             _preview.Art = leaving;
@@ -1070,7 +1082,7 @@ public class CharacterCreationScreen : MenuScreen
             if (_proofHold > 0) return false;
             if (!Painted) return true;
             Outfit outfit = PartCatalog.OutfitOf(_member);
-            return outfit is null || (PartCatalog.LargeWhenReady(outfit, PaintedHeight) is ImportedFigure ready && ready == _shown && _fade >= 1f);
+            return outfit is null || (FigureOf(outfit) is ImportedFigure ready && ready == _shown && _fade >= 1f);
         }
     }
 
