@@ -5747,7 +5747,7 @@
     {
       "number": 173,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.far.png",
+      "original": "art/pixel-batch-2-rooms/revisions/173-revision-1.png",
       "native_size": [
         1536,
         1024
@@ -5756,18 +5756,114 @@
         1536,
         1024
       ],
-      "source_sha256": "68a57476216efcad7be408ef0838d8a478ea1a6cddd2163710d3412d632217da",
-      "export_sha256": "68a57476216efcad7be408ef0838d8a478ea1a6cddd2163710d3412d632217da",
+      "source_sha256": "35e9de8bb1628904f298d43f01bb04cd70cfffd2c77066ac25cb0abc325187b1",
+      "export_sha256": "35e9de8bb1628904f298d43f01bb04cd70cfffd2c77066ac25cb0abc325187b1",
       "references": [
         {
           "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
           "sha256": "ef15975af94b3441bc88fd8bfb135df6991d4334d24914df9ade0285e6fb930b"
         }
       ],
-      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.far.png.txt",
+      "prompt": "docs/pixel-art-batch-2-rooms/revisions/173-revision-1.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending",
+      "earlier_attempts": [
+        {
+          "number": 173,
+          "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png",
+          "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.far.png",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "source_sha256": "68a57476216efcad7be408ef0838d8a478ea1a6cddd2163710d3412d632217da",
+          "export_sha256": "68a57476216efcad7be408ef0838d8a478ea1a6cddd2163710d3412d632217da",
+          "references": [
+            {
+              "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
+              "sha256": "ef15975af94b3441bc88fd8bfb135df6991d4334d24914df9ade0285e6fb930b"
+            }
+          ],
+          "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.far.png.txt",
+          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+        }
+      ]
+    },
+    {
+      "number": 174,
+      "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.mid.png",
+      "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.mid.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "1e59b919e5c1b5bd345e3e01bdd09b983d2e05ecf1cc4febf7ea2cafe9d77f00",
+      "export_sha256": "1e59b919e5c1b5bd345e3e01bdd09b983d2e05ecf1cc4febf7ea2cafe9d77f00",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
+          "sha256": "ef15975af94b3441bc88fd8bfb135df6991d4334d24914df9ade0285e6fb930b"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.mid.png.txt",
       "status": "source draft; alignment, pixel conversion and runtime registration pending"
+    },
+    {
+      "number": 175,
+      "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png",
+      "original": "art/pixel-batch-2-rooms/revisions/175-revision-1.png",
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "source_sha256": "ed1c74775463b3ea184824d5e56195abd31dbb853d078ebce1bff04f4dde0d78",
+      "export_sha256": "ed1c74775463b3ea184824d5e56195abd31dbb853d078ebce1bff04f4dde0d78",
+      "references": [
+        {
+          "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
+          "sha256": "ef15975af94b3441bc88fd8bfb135df6991d4334d24914df9ade0285e6fb930b"
+        }
+      ],
+      "prompt": "docs/pixel-art-batch-2-rooms/revisions/175-revision-1.txt",
+      "status": "source draft; alignment, pixel conversion and runtime registration pending",
+      "earlier_attempts": [
+        {
+          "number": 175,
+          "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png",
+          "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.fg.png",
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "source_sha256": "985371b29ca06501911108d88ad321afcb0fd26ebdbc98f02513ce365a9cc866",
+          "export_sha256": "985371b29ca06501911108d88ad321afcb0fd26ebdbc98f02513ce365a9cc866",
+          "references": [
+            {
+              "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
+              "sha256": "ef15975af94b3441bc88fd8bfb135df6991d4334d24914df9ade0285e6fb930b"
+            }
+          ],
+          "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.fg.png.txt",
+          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+        }
+      ]
     }
   ],
-  "next_number": 174,
+  "next_number": 176,
   "runtime_imported": false
 }
