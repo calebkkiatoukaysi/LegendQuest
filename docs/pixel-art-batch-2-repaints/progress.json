@@ -79,6 +79,160 @@
           "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
         }
       ]
+    },
+    {
+      "number": 47,
+      "path": "tools/source/pixel/repaints/whole/armor-sb-traveller.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sb-traveller.png",
+      "source": "tools/source/characters/whole/armor-sb-traveller.png",
+      "source_sha256": "290340695bd5e1b00ecad5466a1cbe22d9b531c458858d152dcbb9bf10d68fd5",
+      "original_sha256": "86c6121d4957d399e5d5ca9ab37eb1508b812b647d2b12af367cbaf6d23f5a43",
+      "export_sha256": "86c6121d4957d399e5d5ca9ab37eb1508b812b647d2b12af367cbaf6d23f5a43",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sb-traveller.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 49,
+      "path": "tools/source/pixel/repaints/whole/armor-sera.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sera.png",
+      "source": "tools/source/characters/whole/armor-sera.png",
+      "source_sha256": "5f900c36934e80095af8d69f0e1e64933b700af478b5cefb7fcc8c50e1919832",
+      "original_sha256": "a7f27b6950010023620191f0d14d0b258e0360dc97eaec9895ca98a0adb7e781",
+      "export_sha256": "a7f27b6950010023620191f0d14d0b258e0360dc97eaec9895ca98a0adb7e781",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sera.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 26,
+      "path": "tools/source/pixel/repaints/whole/armor-kael.png",
+      "original": "art/pixel-batch-2-repaints/revisions/026-revision-1.png",
+      "source": "tools/source/characters/whole/armor-kael.png",
+      "source_sha256": "3566f1664e6030a3ef06fe606f9a38537efc47d6af3f9967260b07de7ba34e15",
+      "original_sha256": "9f82158ea3d3b31f2541d6ea57c4ea8f7ee468e0fa694a90d766823656f5460d",
+      "export_sha256": "9f82158ea3d3b31f2541d6ea57c4ea8f7ee468e0fa694a90d766823656f5460d",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/revisions/026-revision-1.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "earlier_attempts": [
+        {
+          "number": 26,
+          "path": "tools/source/pixel/repaints/whole/armor-kael.png",
+          "original": "art/pixel-batch-2-repaints/originals/whole/armor-kael.png",
+          "source": "tools/source/characters/whole/armor-kael.png",
+          "source_sha256": "3566f1664e6030a3ef06fe606f9a38537efc47d6af3f9967260b07de7ba34e15",
+          "original_sha256": "5546b7beae7deebbc4dfc92b56cfa3e9fa7763d8a9ec45765f37d39c837c4795",
+          "export_sha256": "5546b7beae7deebbc4dfc92b56cfa3e9fa7763d8a9ec45765f37d39c837c4795",
+          "native_size": [
+            1024,
+            1536
+          ],
+          "export_size": [
+            1024,
+            1536
+          ],
+          "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-kael.png.txt",
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "path": "tools/source/pixel/repaints/whole/armor-brannock.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-brannock.png",
+      "source": "tools/source/characters/whole/armor-brannock.png",
+      "source_sha256": "ea1963b2dd72ae3e7e49738a980cc248953f45fffdd7e8679e1aa3730e076e09",
+      "original_sha256": "e8e50ea3987a5504ae47c792010e13a7c6dbffe74ba05bb55a5ae49267b81d09",
+      "export_sha256": "e8e50ea3987a5504ae47c792010e13a7c6dbffe74ba05bb55a5ae49267b81d09",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-brannock.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 15,
+      "path": "tools/source/pixel/repaints/whole/armor-elara.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-elara.png",
+      "source": "tools/source/characters/whole/armor-elara.png",
+      "source_sha256": "d0b564f88c2cc82893961c9f86b11f499fa556db7d6f708e6f2519b6e1420044",
+      "original_sha256": "94fc3faf77249a32fa53bcb011f8f0453033c9c5d02cf6efe14e30131f606cba",
+      "export_sha256": "94fc3faf77249a32fa53bcb011f8f0453033c9c5d02cf6efe14e30131f606cba",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elara.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 12,
+      "path": "tools/source/pixel/repaints/whole/armor-corra.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-corra.png",
+      "source": "tools/source/characters/whole/armor-corra.png",
+      "source_sha256": "878dcc7961edf5eb57f7f81b87458aa5ad96799e2b7bd147d34c90fa2ef7ba16",
+      "original_sha256": "1cb36a1d571d2d9cd74fb6a4370dc6ee6ea85bdec81941236a7755e02bb2aee8",
+      "export_sha256": "1cb36a1d571d2d9cd74fb6a4370dc6ee6ea85bdec81941236a7755e02bb2aee8",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-corra.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 46,
+      "path": "tools/source/pixel/repaints/whole/armor-sailor.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sailor.png",
+      "source": "tools/source/characters/whole/armor-sailor.png",
+      "source_sha256": "f47855ced13a16140199bbb2db5ff60538927d0a3266a5afe8a9a7bae6f25081",
+      "original_sha256": "78247c8e147535a5caa805b0961801860c75654471acddb3be2480308a41c1b6",
+      "export_sha256": "78247c8e147535a5caa805b0961801860c75654471acddb3be2480308a41c1b6",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sailor.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
     }
   ],
   "runtime_imported": false

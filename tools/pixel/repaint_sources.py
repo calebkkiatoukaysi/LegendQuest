@@ -60,6 +60,9 @@ def ready():
                       'Draw heavier outlines INWARD within the original silhouette, never expand its outer edge. '
                       f'This file is {job["source"].split("/")[-1]}; save the same complete sheet layout. '
                       'Keep the entire background pure black #000000, no grey backdrop or contact shadow.')
+    additions = DOCS / 'prompt-additions.json'
+    if additions.exists():
+        job['prompt'] += '\n\n' + read(additions).get(job['source'].split('tools/source/characters/', 1)[1], '')
     return job
 
 
@@ -158,6 +161,9 @@ def review(number):
                                 exact_black_pixels=sum(n for n,c in colors if c == (0,0,0)),
                                 total_pixels=rgb.width*rgb.height,
                                 nonblack_bbox=rgb.getbbox())
+            silhouette = ImageChops.lighter(ImageChops.lighter(rgb.getchannel('R'), rgb.getchannel('G')),
+                                            rgb.getchannel('B')).point(lambda n: 255 if n > 30 else 0)
+            stats[field]['silhouette_bbox_above_30'] = silhouette.getbbox()
             sex = {'body-man.png': 'man', 'body-woman.png': 'woman'}.get(Path(entry['source']).name)
             if sex:
                 metadata = read(ROOT / f'tools/source/characters/body-parts-{sex}.json')
@@ -173,6 +179,9 @@ def review(number):
                     else:
                         bounds[name] = None
                 stats[field]['component_bounds_above_30'] = bounds
+    original_box = stats['source']['silhouette_bbox_above_30']
+    repaint_box = stats['path']['silhouette_bbox_above_30']
+    stats['silhouette_bbox_edge_deltas'] = [b-a for a,b in zip(original_box, repaint_box)] if original_box and repaint_box else None
     if 'component_bounds_above_30' in stats['source']:
         original = stats['source']['component_bounds_above_30']
         repaint = stats['path']['component_bounds_above_30']
