@@ -32,6 +32,26 @@ public sealed record Outfit(string Name, string Face, string Armor, string Cape,
     public static Outfit Of(string name, PartsFile.RecipeEntry recipe, string face = null) =>
         new(name, face ?? recipe.Face, recipe.Armor, recipe.Cape, recipe.Helm, recipe.Weapon, recipe.Offhand, new Morph(recipe.Morph[0], recipe.Morph[1]), Tints.Named(recipe.Tints)) { Base = recipe.Base, Extras = recipe.Extras ?? System.Array.Empty<string>() };
 
+    /// <summary>
+    /// What the pixel kit draws on the head, in the far and near hands and as the cape and the armor
+    /// when it has a part the painted catalogue hasn't (a helm or a cloak that was never painted):
+    /// the painted look falls back on something else there (their own hair, nothing), so the slot
+    /// itself can't say. Null for the same as the slot.
+    /// </summary>
+    public string KitArmor { get; init; }
+
+    /// <inheritdoc cref="KitArmor"/>
+    public string KitCape { get; init; }
+
+    /// <inheritdoc cref="KitArmor"/>
+    public string KitHelm { get; init; }
+
+    /// <inheritdoc cref="KitArmor"/>
+    public string KitWeapon { get; init; }
+
+    /// <inheritdoc cref="KitArmor"/>
+    public string KitOffhand { get; init; }
+
     /// <summary>The base its recipe is on, made yet or not: till its face is painted, it's that base's bare mannequin.</summary>
     public string Base { get; init; }
 
@@ -55,7 +75,8 @@ public sealed record Outfit(string Name, string Face, string Armor, string Cape,
 
     /// <summary>Everything that changes the picture, together: the parts, the morph and the dyes. Not the name.</summary>
     public string Key => string.Join("|", Base, Face, Armor, Cape, Helm, Weapon, Offhand, string.Join("+", Extras),
-        Morph.Height.ToString("R", CultureInfo.InvariantCulture), Morph.Width.ToString("R", CultureInfo.InvariantCulture), Tints.Key);
+        Morph.Height.ToString("R", CultureInfo.InvariantCulture), Morph.Width.ToString("R", CultureInfo.InvariantCulture), Tints.Key,
+        KitArmor, KitCape, KitHelm, KitWeapon, KitOffhand);
 
     /// <summary>The part slot an equipment slot's item fills: body armour the armor, a cloak the cape, a head item the helm, and the hands' theirs. Null for gloves, boots, amulets and rings, which draw nothing.</summary>
     /// <param name="slot">The equipment slot.</param>

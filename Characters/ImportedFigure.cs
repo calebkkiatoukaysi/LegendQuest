@@ -123,10 +123,59 @@ public sealed class ImportedFigure
                 foreach ((string bone, Vector2 joint) in joints) placed[bone] = joint * across;
                 Joints = placed;
                 RigPx = rigPx * across.Y;
+                if (pixel?.Order is not null && pixel.Joints is not null) AddKitPieces(device, rig, pixel, placed);
             }
         }
         Rig = rig;
         if (hand is Vector2 h) Hand = h * new Vector2((float)roomWidth / width, (float)roomHeight / height);
+    }
+
+    /// <summary>
+    /// Adds a piece for each of the pixel kit's that the painting hasn't (a cape, a helm's own hand,
+    /// a weapon that was never painted), in its place back to front, so the pixel look poses it and
+    /// everything that asks about the figure's pieces (whether it holds a weapon, where the blade's
+    /// tip is, whether a cape swings) hears about it. Its picture is the kit's piece at the rooms'
+    /// size, placed against the painting's joint as the kit's is against its own.
+    /// </summary>
+    private static void AddKitPieces(GraphicsDevice device, List<Piece> rig, PixelRig pixel, Dictionary<string, Vector2> joints)
+    {
+        const int scale = ArtSettings.ArtScale, sub = PixelRig.Sub;
+        for (int k = 0; k < pixel.Order.Count; k++)
+        {
+            string key = pixel.Order[k];
+            if (rig.Exists(piece => piece.Key == key) || !pixel.Pieces.TryGetValue(key, out PixelPiece cells)) continue;
+            string bone = RigComposer.RidesOn(key);
+            if (!joints.TryGetValue(bone, out Vector2 joint) || !pixel.Joints.TryGetValue(bone, out Vector2 kitJoint)) continue;
+
+            int wide = (cells.Width + sub - 1) / sub, tall = (cells.Height + sub - 1) / sub;
+            var picture = new Color[wide * scale * tall * scale];
+            for (int y = 0; y < tall; y++)
+            {
+                for (int x = 0; x < wide; x++)
+                {
+                    int cx = Math.Min(cells.Width - 1, x * sub + sub / 2), cy = Math.Min(cells.Height - 1, y * sub + sub / 2);
+                    int number = cells.Cells[cy * cells.Width + cx] & PixelRig.Number;
+                    if (number == 0) continue;
+                    for (int dy = 0; dy < scale; dy++)
+                        for (int dx = 0; dx < scale; dx++)
+                            picture[(y * scale + dy) * wide * scale + x * scale + dx] = pixel.Colours[number];
+                }
+            }
+            var texture = new Texture2D(device, wide * scale, tall * scale);
+            texture.SetData(picture);
+            Vector2 offset = joint + (new Vector2(cells.Left, cells.Top) / sub - kitJoint) * scale;
+
+            // Before the first of the painting's pieces that's drawn after it.
+            int at = rig.Count;
+            for (int i = 0; i < rig.Count && at == rig.Count; i++)
+            {
+                int theirs = -1;
+                for (int j = 0; j < pixel.Order.Count; j++)
+                    if (pixel.Order[j] == rig[i].Key) theirs = j;
+                if (theirs > k) at = i;
+            }
+            rig.Insert(at, new Piece(key, bone, texture, offset, joint, PixelOnly: true));
+        }
     }
 
     /// <summary>
@@ -157,7 +206,8 @@ public sealed class ImportedFigure
     /// <param name="Picture">Its picture.</param>
     /// <param name="Offset">Where its top left is on the whole picture.</param>
     /// <param name="Pivot">Its bone's joint, on the whole picture: what it turns about.</param>
-    public sealed record Piece(string Key, string Bone, Texture2D Picture, Vector2 Offset, Vector2 Pivot);
+    /// <param name="PixelOnly">Whether it's a piece only the pixel kit has: the painted look doesn't draw it or count it.</param>
+    public sealed record Piece(string Key, string Bone, Texture2D Picture, Vector2 Offset, Vector2 Pivot, bool PixelOnly = false);
 
     /// <summary>For a figure from parts, every bone's joint on the whole picture, by the bone's name; null for a whole picture.</summary>
     public IReadOnlyDictionary<string, Vector2> Joints { get; }

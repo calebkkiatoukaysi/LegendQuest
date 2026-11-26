@@ -162,15 +162,9 @@ public static class RigComposer
 
         // Back to front: the cape, then the bones as they're drawn, what each hand holds just under it.
         // A shield is the other way about: it's painted face on, so it goes over the fist that holds it.
-        bool shield = inOrder.Any(p => p.Slot == PartSlot.Offhand && (p.HeldKind == "shield" || IsShield(p.Id)));
-        var order = new List<string> { Cape };
-        foreach (string bone in skeleton.Draw)
-        {
-            if (bone == NearHand) order.Add(Weapon);
-            if (bone == FarHand && !shield) order.Add(Offhand);
-            order.Add(bone);
-            if (bone == FarHand && shield) order.Add(Offhand);
-        }
+        bool shield = inOrder.Any(HoldsShield);
+        List<string> order = Order(skeleton, shield);
+        order.Remove(SideFoot);
         var layers = new List<Layer>();
         var canvas = new Color[canvasWidth * canvasHeight];
         foreach (string key in order)
@@ -191,6 +185,30 @@ public static class RigComposer
         var box = new Rectangle((int)MathF.Floor(headLeft), (int)MathF.Floor(headTop), (int)MathF.Ceiling(head[2] * s), (int)MathF.Ceiling(head[3] * s));
         box = Rectangle.Intersect(box, new Rectangle(0, 0, canvasWidth, canvasHeight));
         return new Result(canvas, canvasWidth, canvasHeight, root - at0, box, layers, morph.Move(sockets[Sockets.NearHand], root) - at0, jointAt);
+    }
+
+    /// <summary>Whether a part is a shield in the far hand, which goes over the fist that holds it.</summary>
+    public static bool HoldsShield(PartImage part) => part.Slot == PartSlot.Offhand && (part.HeldKind == "shield" || IsShield(part.Id));
+
+    /// <summary>
+    /// Every piece's key back to front: the cape, then the bones as they're drawn, what each hand
+    /// holds just under it (a shield over its fist instead), and the near foot's side-on picture
+    /// after its own.
+    /// </summary>
+    /// <param name="skeleton">The skeleton.</param>
+    /// <param name="shield">Whether the far hand holds a shield.</param>
+    public static List<string> Order(Skeleton skeleton, bool shield)
+    {
+        var order = new List<string> { Cape };
+        foreach (string bone in skeleton.Draw)
+        {
+            if (bone == NearHand) order.Add(Weapon);
+            if (bone == FarHand && !shield) order.Add(Offhand);
+            order.Add(bone);
+            if (bone == NearFoot) order.Add(SideFoot);
+            if (bone == FarHand && shield) order.Add(Offhand);
+        }
+        return order;
     }
 
     /// <summary>A premultiplied picture on the canvas drawn again about another point and bigger or smaller: what was at `from` is at `to`, blended from the nearest four.</summary>

@@ -26,6 +26,20 @@ public sealed record PixelRig(Color[] Colours, Color[] Outline, Color[] Shade, I
 
     /// <summary>The bit of a sub-cell that says it's a feature of the face (an eye, a brow, the mouth), which counts for more when an art pixel picks its colour; and the bits that are its palette number.</summary>
     public const byte Feature = 0x80, Number = 0x7f;
+
+    /// <summary>
+    /// For a figure from the pixel kit (PixelKit), each bone's joint on its build's grid, in art pixels
+    /// from the feet: what its pieces are posed about, since the kit draws a build on whole pixels
+    /// rather than at the painting's exact morph. Null for a figure converted whole from the painting,
+    /// which is posed about the painting's own joints.
+    /// </summary>
+    public IReadOnlyDictionary<string, Vector2> Joints { get; init; }
+
+    /// <summary>For a figure from the pixel kit, its pieces' keys back to front: some may be pieces the painting hasn't.</summary>
+    public IReadOnlyList<string> Order { get; init; }
+
+    /// <summary>For a figure from the pixel kit with a cape, where the cape hangs from (the middle of its top edge), in art pixels from the feet.</summary>
+    public Vector2? CapeHang { get; init; }
 }
 
 /// <summary>One piece of a pixel figure: a grid of palette numbers, Sub to an art pixel, and where its top left is from the figure's feet.</summary>

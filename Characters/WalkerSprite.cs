@@ -237,6 +237,7 @@ public class WalkerSprite
     private int _posedBeat;
     private Vector2 _posedSquash = Vector2.One;
     private BonePose[] _stepPose;
+    private Vector2[] _stepJoints;
     private float[] _stepTurns;
     private Vector2[] _stepAt;
     private Linear2[] _stepLinear;
@@ -907,7 +908,7 @@ public class WalkerSprite
         bool sideFoot = _player.Clip?.PartOf("foot_near", time) == "side" && HasPiece(body, RigComposer.SideFoot);
         foreach (ImportedFigure.Piece piece in body.Rig)
         {
-            if (piece.Key == (sideFoot ? "foot_near" : RigComposer.SideFoot)) continue;
+            if (piece.Key == (sideFoot ? "foot_near" : RigComposer.SideFoot) || !Counts(piece)) continue;
             if (Behind(piece) || (front.Count > 0 && Contains(front, piece.Bone))) continue;
             _order.Add(piece);
             if (piece.Key == "head") afterHead = _order.Count;
@@ -916,13 +917,16 @@ public class WalkerSprite
         {
             int at0 = afterHead < 0 ? _order.Count : afterHead;
             foreach (ImportedFigure.Piece piece in body.Rig)
-                if (piece.Key != (sideFoot ? "foot_near" : RigComposer.SideFoot) && !Behind(piece) && Contains(front, piece.Bone)) _order.Insert(at0++, piece);
+                if (piece.Key != (sideFoot ? "foot_near" : RigComposer.SideFoot) && Counts(piece) && !Behind(piece) && Contains(front, piece.Bone)) _order.Insert(at0++, piece);
         }
         int beforeHead = _order.FindIndex(p => p.Key == "head");
         if (beforeHead < 0) beforeHead = _order.Count;
         foreach (ImportedFigure.Piece piece in body.Rig)
-            if (piece.Key != (sideFoot ? "foot_near" : RigComposer.SideFoot) && Behind(piece)) _order.Insert(beforeHead++, piece);
+            if (piece.Key != (sideFoot ? "foot_near" : RigComposer.SideFoot) && Counts(piece) && Behind(piece)) _order.Insert(beforeHead++, piece);
     }
+
+    /// <summary>Whether a piece is part of the figure in the look it's drawn in: one only the pixel kit has (a cape or a weapon that was never painted) isn't in the painted look.</summary>
+    private static bool Counts(ImportedFigure.Piece piece) => !piece.PixelOnly || ArtSettings.Pixel;
 
     /// <summary>
     /// Where a piece is drawn in a pose and how it's turned and stretched: its bone's, with the skirt
@@ -1044,16 +1048,36 @@ public class WalkerSprite
         _stepAt ??= new Vector2[skeleton.Count];
         _stepLinear ??= new Linear2[skeleton.Count];
         _player.PoseStepped(time, _stepPose);
-        skeleton.Solve(_stepPose, _joints, body.RigPx, _stepTurns, _stepAt, _stepLinear);
+        // A figure from the pixel kit is posed about its build's own joints, which are on the art-pixel
+        // grid, not the painting's: at rest every piece then lands exactly where it was drawn.
+        PixelRig rig = body.Pixel;
+        Vector2[] joints = _joints;
+        if (rig.Joints is not null)
+        {
+            joints = _stepJoints ??= new Vector2[skeleton.Count];
+            for (int i = 0; i < skeleton.Count; i++)
+                joints[i] = body.Feet + (rig.Joints.TryGetValue(skeleton.Names[i], out Vector2 joint) ? joint * ArtSettings.ArtScale : Vector2.Zero);
+        }
+        skeleton.Solve(_stepPose, joints, body.RigPx, _stepTurns, _stepAt, _stepLinear);
         Order(body, time);
 
         Linear2 global = Linear2.Stretch(squash.X, squash.Y);
-        _poser.Begin(body.Pixel);
+        _poser.Begin(rig);
         foreach (ImportedFigure.Piece piece in _order)
         {
             int i = skeleton.IndexOf(piece.Bone);
             if (i < 0) continue;
             Swung(piece, i, _stepAt, _stepLinear, out Vector2 where, out Vector2 about, out Linear2 linear);
+            if (rig.Joints is not null)
+            {
+                about = joints[i];
+                where = _stepAt[i];
+                if (piece.Key == RigComposer.Cape && _capeSwing != 0f && rig.CapeHang is Vector2 hang)
+                {
+                    about = body.Feet + hang * ArtSettings.ArtScale;
+                    where = _stepAt[i] + _stepLinear[i].Apply(about - joints[i]);
+                }
+            }
             _poser.Add(piece.Key, global * linear, (about - body.Feet) / ArtSettings.ArtScale, global.Apply(where - body.Feet) / ArtSettings.ArtScale);
         }
     }
@@ -1104,7 +1128,7 @@ public class WalkerSprite
             if (!PlaysClips || Body is not ImportedFigure body || _at is null) return BonePosition("hand_near");
             foreach (ImportedFigure.Piece piece in body.Rig)
             {
-                if (piece.Key != RigComposer.Weapon) continue;
+                if (piece.Key != RigComposer.Weapon || !Counts(piece)) continue;
                 int i = Skeleton.Current.IndexOf(piece.Bone);
                 WeaponShape shape = WeaponShape.Of(piece.Picture, piece.Pivot - piece.Offset);
                 Vector2 onPicture = _at[i] + _linear[i].Apply(shape.Tip + piece.Offset - piece.Pivot);
@@ -1130,7 +1154,7 @@ public class WalkerSprite
     private static bool HasPiece(ImportedFigure body, string key)
     {
         foreach (ImportedFigure.Piece piece in body.Rig)
-            if (piece.Key == key) return true;
+            if (piece.Key == key && Counts(piece)) return true;
         return false;
     }
 
@@ -1239,7 +1263,7 @@ public class WalkerSprite
         if (clip.Trails.Count == 0 || now < from) return;
         ImportedFigure.Piece weapon = null;
         foreach (ImportedFigure.Piece piece in body.Rig)
-            if (piece.Key == RigComposer.Weapon) weapon = piece;
+            if (piece.Key == RigComposer.Weapon && Counts(piece)) weapon = piece;
         int hand = weapon is null ? -1 : skeleton.IndexOf(weapon.Bone);
         if (hand < 0) return;
 
@@ -1333,7 +1357,7 @@ public class WalkerSprite
     private static bool HoldsWeapon(ImportedFigure body)
     {
         foreach (ImportedFigure.Piece piece in body.Rig)
-            if (piece.Key == RigComposer.Weapon) return true;
+            if (piece.Key == RigComposer.Weapon && Counts(piece)) return true;
         return false;
     }
 

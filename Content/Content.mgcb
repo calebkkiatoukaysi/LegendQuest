@@ -13089,6 +13089,54 @@
 /copy:Characters/Parts/clips.json
 
 #---------------------------- end Characters/Parts ----------------------------#
+#------------ Characters/Kit: written by tools/pixel/kit/build.py ------------#
+
+#begin Characters/Kit/body.kit
+/copy:Characters/Kit/body.kit
+
+#begin Characters/Kit/face.kit
+/copy:Characters/Kit/face.kit
+
+#begin Characters/Kit/hair.kit
+/copy:Characters/Kit/hair.kit
+
+#begin Characters/Kit/extra.kit
+/copy:Characters/Kit/extra.kit
+
+#begin Characters/Kit/helm.kit
+/copy:Characters/Kit/helm.kit
+
+#begin Characters/Kit/armor-player.kit
+/copy:Characters/Kit/armor-player.kit
+
+#begin Characters/Kit/armor-cast.kit
+/copy:Characters/Kit/armor-cast.kit
+
+#begin Characters/Kit/armor-town.kit
+/copy:Characters/Kit/armor-town.kit
+
+#begin Characters/Kit/armor-realm.kit
+/copy:Characters/Kit/armor-realm.kit
+
+#begin Characters/Kit/armor-foe.kit
+/copy:Characters/Kit/armor-foe.kit
+
+#begin Characters/Kit/cape.kit
+/copy:Characters/Kit/cape.kit
+
+#begin Characters/Kit/weapon.kit
+/copy:Characters/Kit/weapon.kit
+
+#begin Characters/Kit/weapon-prop.kit
+/copy:Characters/Kit/weapon-prop.kit
+
+#begin Characters/Kit/offhand.kit
+/copy:Characters/Kit/offhand.kit
+
+#begin Characters/Kit/palette.json
+/copy:Characters/Kit/palette.json
+
+#---------------------------- end Characters/Kit ----------------------------#
 #begin target-ring.png
 /importer:TextureImporter
 /processor:TextureProcessor

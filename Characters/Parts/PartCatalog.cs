@@ -83,6 +83,7 @@ public static partial class PartCatalog
         PlayerHairs = Array.Empty<string>();
         Skeleton.Current = null;
         ClipLibrary.Load(null, null);
+        PixelKit.LoadAll();
         Images.Clear();
         PieceImages.Clear();
         Built.Clear();
@@ -259,7 +260,8 @@ public static partial class PartCatalog
     /// An outfit with something on its head: its own hair or helm if that's painted, else the hair
     /// painted with its face (hair-x for face-x), so nobody's bald while their helm's still to make.
     /// </summary>
-    private static Outfit Headed(Outfit outfit) => Has(outfit.Helm) ? outfit : outfit with { Helm = DefaultHair(outfit.Name, outfit.Face) };
+    private static Outfit Headed(Outfit outfit) => Has(outfit.Helm) ? outfit
+        : outfit with { Helm = DefaultHair(outfit.Name, outfit.Face), KitHelm = PixelKit.Has(outfit.Helm) ? outfit.Helm : outfit.KitHelm };
 
     /// <summary>
     /// The hair someone has when nothing painted is on their head: the one painted with their face if
@@ -291,8 +293,8 @@ public static partial class PartCatalog
         Pick(id, face) is (string name, PartsFile.RecipeEntry recipe) ? Build(Headed(Outfit.Of(name, recipe, face) with { Helm = OwnHead(id, recipe, face) })) : null;
 
     /// <summary>What's on a party member's head before anything's worn there: their recipe's own piece if it's theirs (a companion's hood), else the hair painted with the face they picked.</summary>
-    private static string OwnHead(string id, PartsFile.RecipeEntry recipe, string face) =>
-        id is not null && _file.Recipes.ContainsKey(id) && Has(recipe.Helm) && recipe.Face == face ? recipe.Helm
+    private static string OwnHead(string id, PartsFile.RecipeEntry recipe, string face, Func<string, bool> has = null) =>
+        id is not null && _file.Recipes.ContainsKey(id) && (has ?? Has)(recipe.Helm) && recipe.Face == face ? recipe.Helm
         : recipe.Helm is string helm && helm.StartsWith("hair-", StringComparison.Ordinal) && Has(helm) ? helm : DefaultHair(id, face);
 
     /// <summary>
@@ -316,13 +318,24 @@ public static partial class PartCatalog
         // A bow's arrow or a kit's second tool is cosmetic when no off-hand item
         // occupies that slot. It belongs only with its own original main-hand part.
         string paired = weapon == recipe.Weapon ? recipe.Offhand : null;
+        string armor = Wears(member, name, EquipmentSlot.Body, onBase, outfit.Armor);
+        string cape = member.Look.HideCape ? null : Wears(member, name, EquipmentSlot.Cloak, onBase, outfit.Cape);
+        string helm = HeadOf(member, name, recipe, face, onBase);
+        string offhand = Wears(member, name, EquipmentSlot.OffHand, onBase, paired);
+        // The same again with the pixel kit's parts counted as made, for the pixel look.
+        string kitWeapon = Wears(member, name, EquipmentSlot.MainHand, onBase, null, HasEither);
         return outfit with
         {
-            Armor = Wears(member, name, EquipmentSlot.Body, onBase, outfit.Armor),
-            Cape = member.Look.HideCape ? null : Wears(member, name, EquipmentSlot.Cloak, onBase, outfit.Cape),
-            Helm = HeadOf(member, name, recipe, face, onBase),
+            Armor = armor,
+            Cape = cape,
+            Helm = helm,
             Weapon = weapon,
-            Offhand = Wears(member, name, EquipmentSlot.OffHand, onBase, paired),
+            Offhand = offhand,
+            KitArmor = KitOnly(Wears(member, name, EquipmentSlot.Body, onBase, outfit.Armor, HasEither), armor),
+            KitCape = member.Look.HideCape ? null : KitOnly(Wears(member, name, EquipmentSlot.Cloak, onBase, outfit.Cape, HasEither), cape),
+            KitHelm = KitOnly(HeadOf(member, name, recipe, face, onBase, HasEither), helm),
+            KitWeapon = KitOnly(kitWeapon, weapon),
+            KitOffhand = KitOnly(Wears(member, name, EquipmentSlot.OffHand, onBase, kitWeapon == recipe.Weapon ? recipe.Offhand : null, HasEither), offhand),
             Tints = Tints.Of(member.Look).Over(outfit.Tints),
             Extras = Chosen(member.Look, outfit.Extras),
             Morph = new Morph(outfit.Morph.Height * member.Look.PaintedMorph.Height, outfit.Morph.Width * member.Look.PaintedMorph.Width),
@@ -336,15 +349,16 @@ public static partial class PartCatalog
     /// if it's painted; else their hair. Their hair is the one they picked, or with none picked the
     /// one painted with their face; empty for none.
     /// </summary>
-    private static string HeadOf(PartyMember member, string recipe, PartsFile.RecipeEntry entry, string face, string onBase)
+    private static string HeadOf(PartyMember member, string recipe, PartsFile.RecipeEntry entry, string face, string onBase, Func<string, bool> has = null)
     {
+        has ??= Has;
         string hair = member.Look.HairPart switch { null => OwnHead(member.Id, entry, face), "" => null, string picked => picked };
         if (hair is not null && !hair.StartsWith("hair-", StringComparison.Ordinal)) hair = DefaultHair(member.Id, face);
         if (member.Look.HideHelm) return hair;
-        if (member.Equipment.ContainsKey(EquipmentSlot.Head)) return Wears(member, recipe, EquipmentSlot.Head, onBase, null) ?? hair;
+        if (member.Equipment.ContainsKey(EquipmentSlot.Head)) return Wears(member, recipe, EquipmentSlot.Head, onBase, null, has) ?? hair;
         // A recipe's own piece is a hood or a helm. Its hair is only where their hair starts from
         // (above): a hair picked on the creation screen, or none, is what they have.
-        return OwnHead(member.Id, entry, face) is string own && !own.StartsWith("hair-", StringComparison.Ordinal) && own != Outfit.HairOf(face) && Has(own) ? own : hair;
+        return OwnHead(member.Id, entry, face, has) is string own && !own.StartsWith("hair-", StringComparison.Ordinal) && own != Outfit.HairOf(face) && has(own) ? own : hair;
     }
 
     /// <summary>
@@ -357,12 +371,13 @@ public static partial class PartCatalog
     /// <param name="slot">The equipment slot.</param>
     /// <param name="onBase">Their base.</param>
     /// <param name="otherwise">The recipe's part in that slot, or null for the hands.</param>
-    private static string Wears(PartyMember member, string recipe, EquipmentSlot slot, string onBase, string otherwise)
+    private static string Wears(PartyMember member, string recipe, EquipmentSlot slot, string onBase, string otherwise, Func<string, bool> has = null)
     {
+        has ??= Has;
         if (!member.Equipment.TryGetValue(slot, out string item)) return otherwise;
         string fallback = slot == EquipmentSlot.Body ? otherwise : null;
-        if (OwnPiece(recipe, slot, item, out string own)) return own is null ? null : Has(own) ? own : fallback;
-        return Gear.TryGetValue((item, slot), out Dictionary<string, string> parts) && parts.GetValueOrDefault(onBase) is string part && Has(part) ? part : fallback;
+        if (OwnPiece(recipe, slot, item, out string own)) return own is null ? null : has(own) ? own : fallback;
+        return Gear.TryGetValue((item, slot), out Dictionary<string, string> parts) && parts.GetValueOrDefault(onBase) is string part && has(part) ? part : fallback;
     }
 
     /// <summary>Whether a recipe has its own piece for an item in a slot (§7.2), and which: a variant recipe (soulbound.champion) uses its character's.</summary>
@@ -527,15 +542,19 @@ public static partial class PartCatalog
     /// A figure put together, converted to pixel art for the pixel look (PixelArt): done with the
     /// putting together, off the main thread when that is, and kept on the result for Keep.
     /// </summary>
-    private static (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? WithPixel((RigComposer.Result Result, bool HasBody, float RigPx, string Base)? made)
+    private static (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? WithPixel(Outfit outfit, (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? made)
     {
-        if (made is { Result: RigComposer.Result result } && result.Pixel is null) result.Pixel = Pixelled(result);
+        if (made is { Result: RigComposer.Result result } && result.Pixel is null) result.Pixel = Pixelled(outfit, result, made.Value.Base);
         return made;
     }
 
-    /// <summary>A figure's pieces as pixel art, at the size it stands in a room.</summary>
-    private static PixelRig Pixelled(RigComposer.Result result)
+    /// <summary>
+    /// A figure's pieces as pixel art, at the size it stands in a room: from the pixel kit where it has
+    /// the outfit's parts (KitRig), else the whole painting converted.
+    /// </summary>
+    private static PixelRig Pixelled(Outfit outfit, RigComposer.Result result, string onBase)
     {
+        if (KitRig(outfit, onBase) is PixelRig kit) return kit;
         var layers = new List<(string Key, Color[] Pixels)>(result.Layers.Count);
         foreach (RigComposer.Layer layer in result.Layers) layers.Add((layer.Key, layer.Pixels));
         return PixelArt.Convert(layers, result.Pixels, result.Width, result.Height, _file.StandardHeight, result.Root, result.Head);
@@ -556,7 +575,7 @@ public static partial class PartCatalog
             throw new InvalidOperationException($"Putting {outfit.Name} together with {outfit.Face} made a picture that {problem}.");
 
         var built = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight, hasBody, result.Layers, result.Hand, result.Joints, rigPx, onBase,
-            result.Pixel ?? Pixelled(result));
+            result.Pixel ?? Pixelled(outfit, result, onBase));
         Built[key] = built;
         return built;
     }

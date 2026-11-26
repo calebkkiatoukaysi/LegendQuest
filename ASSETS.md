@@ -7449,3 +7449,73 @@ tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png - batch 2 room source, s
 tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
 tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
+
+Content/Characters/Kit/body.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the two base bodies and their bald heads for every build, and each build's joints) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/face.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the twenty shared faces) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/hair.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the hairstyles) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/extra.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the beards, ears, horns, marks and jewellery) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/helm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the helms, hoods and hats) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-player.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the traveller's clothes and the shop's armours) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-cast.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the party's and the opening cast's own clothes) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-town.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the townsfolk's clothes) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the clothes of the court, the abbey, the road and the later acts) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-foe.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the enemies' armour) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/cape.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the capes, cloaks and tails) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/weapon.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the weapons) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/weapon-prop.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the tools and things townsfolk carry) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/offhand.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the shields and what the far hand holds) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/palette.json - created by Caleb Kiatoukaysi for Legend Quest, the pixel kit's colour ramps for every skin, hair, eye and dye swatch, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+tools/pixel/kit/__init__.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit package (docs/pixel-kit.md)
+
+tools/pixel/kit/body.py - written by Caleb Kiatoukaysi for Legend Quest, draws the pixel kit's base bodies for any build
+
+tools/pixel/kit/build.py - written by Caleb Kiatoukaysi for Legend Quest, draws every pixel kit part for every build it's needed in and writes Content/Characters/Kit
+
+tools/pixel/kit/canvas.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's drawing board: lit forms, pixel-perfect lines and the tidying passes
+
+tools/pixel/kit/head.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's head: its outline, landmarks and smaller sizes
+
+tools/pixel/kit/held.json - written by Caleb Kiatoukaysi for Legend Quest, how each painted weapon lies in the hand, measured by tools/pixel/kit/measure_held.py
+
+tools/pixel/kit/held.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's smith: blades, hilts, shafts, bows and shields drawn as they lie in the hand
+
+tools/pixel/kit/measure_held.py - written by Caleb Kiatoukaysi for Legend Quest, measures how each painted weapon lies in the hand, for the pixel kit's weapons
+
+tools/pixel/kit/palette.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's materials and hue-shifted colour ramps
+
+tools/pixel/kit/registry.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's catalogue of drawn parts and packs
+
+tools/pixel/kit/review.py - written by Caleb Kiatoukaysi for Legend Quest, puts pixel kit figures together at rest and lays out contact sheets
+
+tools/pixel/kit/rig.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's builds, figures and parts on the game's skeleton
+
+tools/pixel/kit/wear.py - written by Caleb Kiatoukaysi for Legend Quest, the pixel kit's tailor: sleeves, legs, boots, belts and skirts drawn round a build's body
+
+tools/pixel/kit/parts/__init__.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/armor_player.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/bodies.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/faces.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/hair.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/offhands.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/weapons.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
