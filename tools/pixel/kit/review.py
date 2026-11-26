@@ -6,6 +6,8 @@ another and one outline round the whole figure) and lays figures out on contact 
 
     python -m tools.pixel.kit.review                 # the opening cast, to ../kit-shots/review
     python -m tools.pixel.kit.review brannock sera   # only these recipes
+    python -m tools.pixel.kit.review --name=mail you-male:armor=armor-chain-mail,helm=helm-iron-helm
+                                                     # a recipe with parts swapped, saved as mail.png
 
 The sheets are for the artist's eye while drawing; the game's own proof (--proof dir Sprites) is
 the last word, since it shows every pose.

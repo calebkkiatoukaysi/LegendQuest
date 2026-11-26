@@ -13136,6 +13136,33 @@
 #begin Characters/Kit/palette.json
 /copy:Characters/Kit/palette.json
 
+#begin Characters/Kit/face-foe.kit
+/copy:Characters/Kit/face-foe.kit
+
+#begin Characters/Kit/helm-realm.kit
+/copy:Characters/Kit/helm-realm.kit
+
+#begin Characters/Kit/helm-foe.kit
+/copy:Characters/Kit/helm-foe.kit
+
+#begin Characters/Kit/armor-court.kit
+/copy:Characters/Kit/armor-court.kit
+
+#begin Characters/Kit/cape-realm.kit
+/copy:Characters/Kit/cape-realm.kit
+
+#begin Characters/Kit/weapon-realm.kit
+/copy:Characters/Kit/weapon-realm.kit
+
+#begin Characters/Kit/offhand-realm.kit
+/copy:Characters/Kit/offhand-realm.kit
+
+#begin Characters/Kit/offhand-prop.kit
+/copy:Characters/Kit/offhand-prop.kit
+
+#begin Characters/Kit/armor-trades.kit
+/copy:Characters/Kit/armor-trades.kit
+
 #---------------------------- end Characters/Kit ----------------------------#
 #begin target-ring.png
 /importer:TextureImporter

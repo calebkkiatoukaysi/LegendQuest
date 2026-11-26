@@ -258,12 +258,15 @@ class Wear:
                 torso.dot(cx - 1, yy, buckle, BASE if yy == y0 else SHADOW)
         return f
 
-    def skirt(self, material, to, flare=1.5, top=None, split=None, layer="skirt", back=0.0, grow=0.9, hem=None, front=0.3):
+    def skirt(self, material, to, flare=1.5, top=None, split=None, layer="skirt", back=0.0, grow=0.9, hem=None, front=0.3, under=None):
         """
         What hangs from the waist on the skirt's own piece, which swings: a tunic's skirt, a coat's
         tails, a gown. `to` is the height its hem reaches; `flare` how much wider than the hips the
         hem is each side; `back` extra at the back (a coat's tail). `split` is a height from which
-        it's open down the front ridge. `hem` is a material for its last row.
+        it's open down the front ridge. `hem` is a material for its last row. Under a skirt that
+        falls past the knees the legs are drawn as its underskirt (in `under`, or its own material in
+        shade) wherever nothing else has dressed them, so a stride or a crouch never bares a leg;
+        under=False leaves them.
         """
         L = self.p[layer]
         hp = self.J["hips"]
@@ -283,6 +286,11 @@ class Wear:
             L.trim(last | shift(last, 0, -1) & f.mask, hem)
         else:
             L.set(last, SHADOW)
+        if under is not False and to > max(self.J["knee_near"][1], self.J["knee_far"][1]) + 3.0:
+            for s in ("far", "near"):
+                for key, form in (("leg_%s_up" % s, self.b.thigh(s, 0.5)), ("leg_%s_low" % s, self.b.shin(s, 0.5).along(-1.0, 0.88))):
+                    legs = self.p[key]
+                    legs.put(form.where(~legs.mask), under or material, by=-0.22)
         return f
 
     def folds(self, form, layer, every=4, depth=-0.17, start=0.25, lean=0.0):

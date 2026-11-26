@@ -97,7 +97,7 @@ class Body:
         """A foot side on from an ankle: the heel behind, the toes forward, flat on the ground."""
         r = self.r["ankle"] * k
         ax, ay = ankle
-        length = (7.4 + 1.6 * (self.lw - 1.0)) * k * (0.92 if not self.male else 1.0) * (0.55 + 0.45 * self.fig.H) + toe
+        length = (6.2 + 1.6 * (self.lw - 1.0)) * k * (0.92 if not self.male else 1.0) * (0.55 + 0.45 * self.fig.H) + toe
         heel = ax - r * 1.05 - grow
         top = ay - 0.4
         ground = 0.0

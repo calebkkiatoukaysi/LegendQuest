@@ -7519,3 +7519,31 @@ tools/pixel/kit/parts/hair.py - written by Caleb Kiatoukaysi for Legend Quest, p
 tools/pixel/kit/parts/offhands.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
 tools/pixel/kit/parts/weapons.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/armor_cast.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/armor_town.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/capes.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/extras.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/helms.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+Content/Characters/Kit/face-foe.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the faces of the Hollowed, the constructs and the other monsters in human shape) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/helm-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the crowns, hoods and helms of the court and the realm) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/helm-foe.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the helms of the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-court.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the clothes of the court and the great houses) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/cape-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the capes of the court, the realm and the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/weapon-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the weapons of the soldiers of the realm and the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/offhand-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the shields and second weapons of the soldiers of the realm and the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/offhand-prop.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (what townsfolk carry in the far hand) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+Content/Characters/Kit/armor-trades.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the clothes of the trades and the travellers) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain

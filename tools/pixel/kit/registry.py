@@ -26,7 +26,8 @@ SCOPE = {"body": "build", "armor": "build", "cape": "build", "head": "head", "fa
          "weapon": "held", "offhand": "held"}
 
 #: Every pack file, in the order they're written. A batch of phase-two work owns whole packs, so two batches never write one file.
-PACKS = ("body", "face", "hair", "extra", "helm", "armor-player", "armor-cast", "armor-town", "armor-realm", "armor-foe", "cape", "weapon", "weapon-prop", "offhand")
+PACKS = ("body", "face", "face-foe", "hair", "extra", "helm", "helm-realm", "helm-foe", "armor-player", "armor-cast", "armor-town", "armor-trades", "armor-court", "armor-realm", "armor-foe",
+         "cape", "cape-realm", "weapon", "weapon-realm", "weapon-prop", "offhand", "offhand-realm", "offhand-prop")
 
 
 class Entry:

@@ -5,6 +5,7 @@ needed in, and writes the packs the game reads (Content/Characters/Kit/*.kit and
     python -m tools.pixel.kit.build              # everything
     python -m tools.pixel.kit.build armor-cast   # only these packs (a batch regenerates its own)
     python -m tools.pixel.kit.build --list       # what's registered, and what the recipes still lack
+    python -m tools.pixel.kit.build --jobs=1     # one process (three by default)
 
 The same input always writes the same bytes (the packs are checked in), so run it again after
 changing a drawing and commit what changed.
@@ -170,8 +171,14 @@ def needs():
     gear = set()
     for row in f["gear"]:
         gear.update(p for p in row["parts"].values() if p)
-    for rows in f["own"].values():
-        gear.update(r["part"] for r in rows if r["part"])
+    # A companion's own pieces go only on their own builds; the Soul-Bound's on every build she can be made.
+    for who, rows in f["own"].items():
+        theirs = {recipe_build(r) for rid, r in f["recipes"].items() if rid.split(".")[0] == who}
+        if who == "soulbound":
+            theirs |= {Build("f", hp, wp) for hp in PLAYER_HEIGHTS for wp in PLAYER_WIDTHS}
+        for build in theirs:
+            for row in rows:
+                want(row["part"], build)
     for build in sorted(wardrobe, key=lambda b: b.key):
         bare(build)
         for pid in sorted(gear):
@@ -189,8 +196,34 @@ def needs():
     return need
 
 
+def _draw_part(job):
+    """One part drawn in every variant asked for, in a worker of its own: its materials and its pieces by variant."""
+    pid, variants = job
+    if not registry.PARTS:
+        registry.load_all()
+    drawn = {key: draw(pid, Build(*spec)) for key, spec in variants}
+    return pid, registry.PARTS[pid].definition.materials, drawn
+
+
+def draw_all(need, packs, jobs):
+    """Draws every part of some packs, several at once. A part's variants are always drawn in the same order by one worker, so its materials come out numbered the same however the work is shared."""
+    work = [(pid, [(key, (b.base, b.hp, b.wp)) for key, b in sorted(need[pid].items())]) for pid in sorted(need) if registry.PARTS[pid].pack in packs]
+    if jobs <= 1 or len(work) < 4:
+        results = map(_draw_part, work)
+    else:
+        import multiprocessing
+        with multiprocessing.Pool(jobs) as pool:
+            results = pool.map(_draw_part, work, chunksize=1)
+    for pid, materials, drawn in results:
+        definition = registry.PARTS[pid].definition
+        definition.materials = materials
+        definition._index = {m["name"]: i + 1 for i, m in enumerate(materials)}
+        for key, pieces in drawn.items():
+            _drawn[(pid, key)] = pieces
+
+
 def write_pack(name, need):
-    """Draws a pack's parts and writes it. Returns how many pieces and bytes."""
+    """Writes a pack from its parts as drawn. Returns how many pieces and bytes."""
     header = {"pack": name, "parts": {}}
     blob = bytearray()
     count = 0
@@ -279,12 +312,18 @@ def review(argv, out):
     names = [a for a in argv if not a.startswith("-")] or list(CAST)
     cells = []
     for name in names:
-        picture, feet, missing = figure_picture(name)
+        # name, or name:slot=part,slot=part to try something on (armor, cape, helm, weapon, offhand, face).
+        name, _, swaps = name.partition(":")
+        overrides = dict(s.split("=", 1) for s in swaps.split(",")) if swaps else None
+        picture, feet, missing = figure_picture(name, overrides)
         cells.append((picture, feet, name + ("  -" + str(len(missing)) if missing else "")))
         if missing:
             print(name, "lacks", " ".join(missing))
-    path = os.path.join(out, "cast.png" if len(names) > 1 else names[0] + ".png")
+    name = next((a.split("=", 1)[1] for a in argv if a.startswith("--name=")), "cast" if len(names) > 1 else names[0])
+    path = os.path.join(out, name + ".png")
     rv.sheet(cells, zoom=zoom, columns=min(len(cells), 6), cell=(56, 122), path=path)
+    # And at the size the game shows it (an art pixel is two screen pixels), which is how it's judged.
+    rv.sheet(cells, zoom=2, columns=min(len(cells), 6), cell=(56, 122), path=os.path.join(out, name + "-x2.png"))
     print(path)
 
 
@@ -294,9 +333,12 @@ def main(argv):
         report()
         return
     only = [a for a in argv if not a.startswith("-")]
+    jobs = int(next((a.split("=", 1)[1] for a in argv if a.startswith("--jobs=")), 3))
     start = time.time()
     need = needs()
+    os.makedirs(KIT, exist_ok=True)
     palette.write_palette(os.path.join(KIT, "palette.json"))
+    draw_all(need, only or registry.PACKS, jobs)
     for name in registry.PACKS:
         if only and name not in only:
             continue
