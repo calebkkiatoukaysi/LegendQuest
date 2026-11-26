@@ -80,3 +80,19 @@ def arrow(p, on):
     L.put(poly([s.at(s.length - 3.5, -1.3), s.at(s.length, 0), s.at(s.length - 3.5, 1.3)], light=0.7), "steel")
     back = -math.hypot(*s.butt)
     L.put(slab(s.at(back + 0.5), s.at(back + 5.5), 1.5, 1.2, light=0.6), "grey")
+
+
+@part("offhand-scimitar", "offhand-handaxe", "offhand-ember-dagger", slot="offhand", pack="offhand")
+def second_weapon(p, on):
+    """The shop's other second weapons: a scimitar, a hand axe or the Ember Dagger in the far hand."""
+    if p.id == "offhand-scimitar":
+        _sword(p, on, width=3.0, guard=2.6, grip=4.0, fittings="brass", curve=-1.6, point=5.0)
+    elif p.id == "offhand-ember-dagger":
+        L, s = _sword(p, on, width=2.4, guard=2.4, grip=4.5, point=6.0, pommel=1.0, steel="dark-iron", fittings="old-gold")
+        L.trim(L.of("dark-iron") & canvas.edge(L.of("dark-iron"), "top"), "ember-glow", tone=BASE)
+    else:
+        from .weapons import _axe
+        L = p["offhand"]
+        s = spec(p.id, on)
+        shaft(L, s.at(-5), s.at(s.length - 3), "wood", 1.0)
+        _axe(L, s, s.length - 6.5, 5.5, 7.5, beard=1.5)

@@ -199,7 +199,7 @@ def a_bow(p, on):
     L = p["weapon"]
     s = spec(p.id, on)
     top, bottom = s.length, -math.hypot(*s.butt)
-    belly = {"weapon-shortbow": 6.0, "weapon-longbow": 7.5, "weapon-sera-longbow": 7.0}[p.id]
+    belly = {"weapon-shortbow": 8.0, "weapon-longbow": 9.5, "weapon-sera-longbow": 9.0}[p.id]
     # The belly bows away from the archer: toward the way the figure faces.
     sign = 1.0 if s.n[0] > 0 else -1.0
     bow(L, s, top, bottom, belly * sign, "wood" if p.id != "weapon-sera-longbow" else "wood-pale", tips="horn")
@@ -212,3 +212,50 @@ def netting_needle(p, on):
     L.put(limb((0, 3), (1.5, -8), [(0, 1.0), (0.7, 1.3), (1, 0.5)]), "wood-pale")
     L.stroke([(0, 3), (-1, 7), (1, 10)], "tar", BASE)
     L.dots([(1, -3), (1, -4)], "tar", BASE, keep=False)
+
+
+@part("weapon-ember-dagger", slot="weapon", pack="weapon")
+def ember_dagger(p, on):
+    """The Ember Dagger: a dark blade with a glowing edge and an ember set in its guard."""
+    L, s = _sword(p, on, width=2.4, guard=2.4, grip=5.5, point=6.0, pommel=1.0, steel="dark-iron", fittings="old-gold")
+    L.set(L.of("dark-iron") & (canvas.edge(L.of("dark-iron"), "bottom")), LIGHT)
+    L.trim(L.of("dark-iron") & canvas.edge(L.of("dark-iron"), "top"), "ember-glow", tone=BASE)
+    x, y = s.at(3.0)
+    L.dot(int(math.floor(x)), int(math.floor(y)), "ember-glow", SHINE)
+
+
+@part("weapon-sunsteel-blade", slot="weapon", pack="weapon")
+def sunsteel_blade(p, on):
+    """The Sunsteel Blade: a longsword of pale gold steel, a sun in its guard."""
+    p.colour("sunsteel", "#e8cf8a", "metal")
+    L, s = _sword(p, on, width=3.0, guard=4.6, grip=6.5, point=6.0, pommel=1.4, steel="sunsteel", fittings="gold")
+    x, y = s.at(3.0)
+    L.dot(int(math.floor(x)), int(math.floor(y)), "flame", SHINE)
+
+
+@part("weapon-thornwood-bow", slot="weapon", pack="weapon")
+def thornwood_bow(p, on):
+    """The Thornwood Bow: a dark recurve of living wood, thorned, with a green string-glow at its tips."""
+    L = p["weapon"]
+    s = spec(p.id, on)
+    top, bottom = s.length, -math.hypot(*s.butt)
+    sign = 1.0 if s.n[0] > 0 else -1.0
+    bow(L, s, top, bottom, 10.0 * sign, "wood-dark", tips="gem-green", thick=1.25)
+    for a in (top * 0.55, top * 0.3, bottom * 0.3, bottom * 0.55):
+        x, y = s.at(a, sign * (10.0 * (math.sin(math.pi * (a - bottom) / (top - bottom)) - math.sin(math.pi * (0 - bottom) / (top - bottom))) + 1.6))
+        L.dot(int(math.floor(x)), int(math.floor(y)), "wood-dark", SHADOW, keep=False)
+
+
+@part("weapon-light-crossbow", slot="weapon", pack="weapon")
+def light_crossbow(p, on):
+    """A light crossbow: a wooden tiller, a steel prod across its nose and a bolt laid in the groove."""
+    L = p["weapon"]
+    s = spec(p.id, on)
+    back = math.hypot(*s.butt)
+    L.put(slab(s.at(-back), s.at(s.length - 3), 1.6, 1.1, light=0.6, bevel=0.1), "wood")
+    nose = s.length - 5.0
+    for side in (-1, 1):
+        L.put(limb(s.at(nose, 0), s.at(nose - 3.0, side * 9.0), [(0, 1.0), (1, 0.5)]), "steel")
+    a, b = s.at(nose - 3.0, -9.0), s.at(nose - 3.0, 9.0)
+    L.stroke([(int(math.floor(a[0])), int(math.floor(a[1]))), (int(math.floor(b[0])), int(math.floor(b[1])))], "linen", SHADOW)
+    L.put(slab(s.at(nose - 3.0), s.at(s.length), 0.5, 0.5, light=0.7), "steel")

@@ -97,23 +97,29 @@ def shaft(L, a, b, material="wood", width=1.0, by=0.0):
     L.put(limb(a, b, width, round_start=False, round_end=False), material, by=by)
 
 
-def bow(L, s, top, bottom, belly=5.0, material="wood", string="linen", thick=1.0, tips=None):
-    """A bow along the line from `bottom` to `top` (distances along it from the grip): the stave bowed away by `belly`, strung straight."""
-    pts = []
-    n = 14
-    for i in range(n + 1):
-        t = i / n
-        a = bottom + (top - bottom) * t
-        pts.append(s.at(a, belly * math.sin(math.pi * t) - belly * 0.72))
-    for p0, p1, t in zip(pts[:-1], pts[1:], range(n)):
-        k = abs(t / (n - 1) - 0.5) * 2
-        L.put(limb(p0, p1, thick * (1.0 - 0.45 * k)), material)
-    L.stroke([(int(round(pts[0][0])), int(round(pts[0][1]))), (int(round(pts[-1][0])), int(round(pts[-1][1])))], string, SHADOW)
+def bow(L, s, top, bottom, belly=8.0, material="wood", string="linen", thick=1.1, tips=None):
+    """
+    A strung bow along the line from `bottom` to `top` (distances along it from the grip): the stave
+    an arc through the hand, bowed out by `belly`, and the string the straight chord between its
+    ends, which so passes behind the hand.
+    """
+    grip = (0.0 - bottom) / (top - bottom)
+    off = math.sin(math.pi * grip)
+
+    def stave(a):
+        t = (a - bottom) / (top - bottom)
+        return s.at(a, belly * (math.sin(math.pi * t) - off))
+    n = 16
+    pts = [stave(bottom + (top - bottom) * i / n) for i in range(n + 1)]
+    a, b = pts[0], pts[-1]
+    L.stroke([(int(math.floor(a[0])), int(math.floor(a[1]))), (int(math.floor(b[0])), int(math.floor(b[1])))], string, SHADOW)
+    for i, (p0, p1) in enumerate(zip(pts[:-1], pts[1:])):
+        k = abs((i + 0.5) / n - grip) / max(grip, 1 - grip)
+        L.put(limb(p0, p1, thick * (1.0 - 0.5 * k)), material)
     if tips:
-        for p in (pts[0], pts[-1]):
-            L.dot(int(math.floor(p[0])), int(math.floor(p[1])), tips, BASE, keep=False)
-    # The grip's wrap, over the string where the hand goes.
-    L.put(limb(s.at(-2.2, -belly * 0.72 + belly * math.sin(math.pi * (-2.2 - bottom) / (top - bottom))), s.at(2.2, -belly * 0.72 + belly * math.sin(math.pi * (2.2 - bottom) / (top - bottom))), thick + 0.25), "leather")
+        for q in (a, b):
+            L.dot(int(math.floor(q[0])), int(math.floor(q[1])), tips, BASE, keep=False)
+    L.put(limb(stave(-2.5), stave(2.5), thick + 0.3), "leather")
 
 
 def round_shield(L, centre, radius, face="wood", rim="iron", boss="iron", planks=True, rim_width=1.6, emblem=None):
