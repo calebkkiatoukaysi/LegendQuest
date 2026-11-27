@@ -100,6 +100,11 @@ def save(source, revision_id=None, revision_prompt=None):
                             export_size=list(expected), original_sha256=sha(original),
                             export_sha256=sha(dest),
                             status='source draft; template/grid/palette/key review and conversion pending')
+    reference_file = Path(revision_prompt).with_suffix('.references.json') if revision_prompt else None
+    if reference_file and reference_file.is_file():
+        record['references'] = read(reference_file)
+        for ref in record['references']:
+            assert sha(ROOT / ref['path']) == ref['sha256']
     if previous:
         record['earlier_attempts'] = previous.get('earlier_attempts', []) + [dict(previous)]
         previous.clear()

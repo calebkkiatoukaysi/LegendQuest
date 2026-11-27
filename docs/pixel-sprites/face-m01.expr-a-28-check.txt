@@ -1,0 +1,12 @@
+part_sheet: checked face-sheet-m01 (base-male, 10 faces, 1536x1024) against its template
+  cell 1 face-m01: scale 0.9819, at -361.9, -30.8, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -1.8% in size, 5 pixels from its place
+  cell 2 face-m02: scale 0.9796, at -360.8, -30.5, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -2.0% in size, 5 pixels from its place
+  cell 3 face-m03: scale 0.9838, at -362.4, -31.7, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -1.6% in size, 6 pixels from its place
+  cell 4 face-m04: scale 0.9957, at -370.6, -37.1, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.4% in size, 5 pixels from its place
+  cell 5 face-m05: scale 0.9898, at -365.9, -35.0, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -1.0% in size, 7 pixels from its place
+  cell 6 face-m06: scale 0.9943, at -369.8, -37.8, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.6% in size, 4 pixels from its place
+  cell 7 face-m07: scale 0.9893, at -367.0, -36.1, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -1.1% in size, 5 pixels from its place
+  cell 8 face-m08: scale 0.9837, at -362.4, -34.0, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -1.6% in size, 6 pixels from its place
+  cell 9 face-m09: scale 0.9955, at -370.6, -37.8, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.5% in size, 5 pixels from its place
+  cell 10 face-m10: scale 0.9923, at -367.7, -37.2, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.8% in size, 7 pixels from its place
+GOOD: cell 2 drawn -2.0% in size, 5 pixels off, which the fit puts back
