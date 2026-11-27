@@ -2248,14 +2248,26 @@
     },
     {
       "id": "pface-face-m01.neutral",
-      "brief_revision": 2,
+      "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/pface-face-m01.neutral.png",
-      "original": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
-      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.neutral.png.txt",
+      "original": "art/pixel-sprites/revisions/pface-face-m01.neutral-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/pface-face-m01.neutral-r1.txt",
       "references": [
         {
           "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
           "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+        },
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        },
+        {
+          "path": "tools/source/pixel/portraits/leon/front-facing/portrait-leon.neutral.png",
+          "sha256": "744ba8e0d2be4f643152de3e4c3d962e9056a40998d5a5e5d84b5113f6cce438"
+        },
+        {
+          "path": "tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.neutral.png",
+          "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
         }
       ],
       "native_size": [
@@ -2266,9 +2278,35 @@
         1024,
         1024
       ],
-      "original_sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6",
-      "export_sha256": "d0e8f97255dcdd234559e399fbebdaf736a475e28302cb1512037c30e1c6e4bc",
-      "status": "source draft; template/grid/palette/key review and conversion pending"
+      "original_sha256": "cb26c6422234631238cfa8613b726585b16b8738cf19aac1a134381990d66579",
+      "export_sha256": "5429885b0ac519e4395b3ab71fd14b44f7768059e53817ec7d1a535f100ae319",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "pface-face-m01.neutral",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/faces/pface-face-m01.neutral.png",
+          "original": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.neutral.png.txt",
+          "references": [
+            {
+              "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+              "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+            }
+          ],
+          "native_size": [
+            1254,
+            1254
+          ],
+          "export_size": [
+            1024,
+            1024
+          ],
+          "original_sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6",
+          "export_sha256": "d0e8f97255dcdd234559e399fbebdaf736a475e28302cb1512037c30e1c6e4bc",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
     },
     {
       "id": "pface-face-m01.smile",
@@ -6414,14 +6452,22 @@
     },
     {
       "id": "pface-face-f04.neutral",
-      "brief_revision": 2,
+      "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/pface-face-f04.neutral.png",
-      "original": "art/pixel-sprites/originals/faces/pface-face-f04.neutral.png",
-      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-f04.neutral.png.txt",
+      "original": "art/pixel-sprites/revisions/pface-face-f04.neutral-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/pface-face-f04.neutral-r1.txt",
       "references": [
         {
-          "path": "tools/source/pixel/templates/front-facing/portrait-template-female.png",
-          "sha256": "316472a081ff1b93ba9d9e55d8b909acfe6d3f40c3428934b3fdc578cc985bc6"
+          "path": "art/pixel-sprites/originals/faces/pface-face-f04.neutral.png",
+          "sha256": "7fcbb13c473a800ce4d96b56e84feb643d771ac4dd85588c4a6518aabc37aaee"
+        },
+        {
+          "path": "tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.neutral.png",
+          "sha256": "262bac28a610d4da7eedf3510bedfe177398ff2160da53bb12bf3b8fc5008a4b"
+        },
+        {
+          "path": "tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png",
+          "sha256": "18a2d0fa924c074354b74908bf82bfdc416cd0d0a48656f24069914ce699bc97"
         }
       ],
       "native_size": [
@@ -6432,9 +6478,35 @@
         1024,
         1024
       ],
-      "original_sha256": "7fcbb13c473a800ce4d96b56e84feb643d771ac4dd85588c4a6518aabc37aaee",
-      "export_sha256": "3bb7c1ebd3a87ddaa062d2d712b5b984cbc2c10209cc22f2ceec82c41c36c2cc",
-      "status": "source draft; template/grid/palette/key review and conversion pending"
+      "original_sha256": "7072f5ba1221f6ddfc5a28260b8b92c6531fc5d429300183160c0fa89eab2a93",
+      "export_sha256": "fc593d8c3d6a1936e052a1c7ea44d813d9e02e71b55d38546988d1698aab3e7e",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "pface-face-f04.neutral",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/faces/pface-face-f04.neutral.png",
+          "original": "art/pixel-sprites/originals/faces/pface-face-f04.neutral.png",
+          "prompt": "docs/pixel-sprites/prompts/faces/pface-face-f04.neutral.png.txt",
+          "references": [
+            {
+              "path": "tools/source/pixel/templates/front-facing/portrait-template-female.png",
+              "sha256": "316472a081ff1b93ba9d9e55d8b909acfe6d3f40c3428934b3fdc578cc985bc6"
+            }
+          ],
+          "native_size": [
+            1254,
+            1254
+          ],
+          "export_size": [
+            1024,
+            1024
+          ],
+          "original_sha256": "7fcbb13c473a800ce4d96b56e84feb643d771ac4dd85588c4a6518aabc37aaee",
+          "export_sha256": "3bb7c1ebd3a87ddaa062d2d712b5b984cbc2c10209cc22f2ceec82c41c36c2cc",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
     },
     {
       "id": "pface-face-f04.smile",
@@ -8595,6 +8667,176 @@
       "original_sha256": "fa4d81be23a2e878ae47480316d0b67e3e633c09556254f163047da869124798",
       "export_sha256": "c4f0380da5ecf7dff6cfe553d58d31884c1df0a7cd631cfb24f031f116faa1b7",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "hair-sheet-01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/hair/hair-sheet-01.png",
+      "original": "art/pixel-sprites/originals/hair/hair-sheet-01.png",
+      "prompt": "docs/pixel-sprites/prompts/hair/hair-sheet-01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/hair-sheet.png",
+          "sha256": "7c26ef3321bea29bb6ec1aa9c67307eb0f0891fcc1eaecf705a802f472cc6617"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "297b1012147b39b2560d03a6e380ce03bba94b1cc764d9bf19220d574eb64005",
+      "export_sha256": "297b1012147b39b2560d03a6e380ce03bba94b1cc764d9bf19220d574eb64005",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "hair-sheet-02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/hair/hair-sheet-02.png",
+      "original": "art/pixel-sprites/originals/hair/hair-sheet-02.png",
+      "prompt": "docs/pixel-sprites/prompts/hair/hair-sheet-02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/hair-sheet.png",
+          "sha256": "7c26ef3321bea29bb6ec1aa9c67307eb0f0891fcc1eaecf705a802f472cc6617"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "863eacb33003259d4cd2ba152a459869d16235ddf3d9096876f831403c87b4fd",
+      "export_sha256": "863eacb33003259d4cd2ba152a459869d16235ddf3d9096876f831403c87b4fd",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-traveller",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-traveller.png",
+      "original": "art/pixel-sprites/originals/armors/armor-traveller.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-traveller.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "5398eb5374121a0327383e0badbc5c1a6255700c09a36d768e80a4bf774f0ab6",
+      "export_sha256": "5398eb5374121a0327383e0badbc5c1a6255700c09a36d768e80a4bf774f0ab6",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-traveller-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-traveller-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-traveller-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-traveller-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-traveller.png",
+          "sha256": "5398eb5374121a0327383e0badbc5c1a6255700c09a36d768e80a4bf774f0ab6"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "5fd3e72b053e805ba811cfedbccf835adfdd2fdfaf6c7f96338327e30977fa8a",
+      "export_sha256": "5fd3e72b053e805ba811cfedbccf835adfdd2fdfaf6c7f96338327e30977fa8a",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-sb-traveller",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
+      "original": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/armor-sb-traveller-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-sb-traveller.png",
+          "sha256": "25a4ad7edf5389725a6ead3ce93329fee0598e8997db0da6d0d184e8fc457ec4"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e",
+      "export_sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "armor-sb-traveller",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
+          "original": "art/pixel-sprites/originals/armors/armor-sb-traveller.png",
+          "prompt": "docs/pixel-sprites/prompts/armors/armor-sb-traveller.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/dress-pose-woman.png",
+              "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+            },
+            {
+              "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+              "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+            }
+          ],
+          "native_size": [
+            1024,
+            1536
+          ],
+          "export_size": [
+            1024,
+            1536
+          ],
+          "original_sha256": "25a4ad7edf5389725a6ead3ce93329fee0598e8997db0da6d0d184e8fc457ec4",
+          "export_sha256": "25a4ad7edf5389725a6ead3ce93329fee0598e8997db0da6d0d184e8fc457ec4",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
     }
   ],
   "runtime_imported": false

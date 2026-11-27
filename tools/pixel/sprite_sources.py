@@ -51,7 +51,7 @@ def ready():
                           if r['id'] == job['id'][:-1] + 'a'), None)
             if first:
                 job['references'].append(dict(path=first['original'], sha256=first['original_sha256']))
-                job['prompt'] += ('\nImage 4 is this SAME preset in the first ten expressions. '
+                job['prompt'] += (f'\nImage {len(job["references"])} is this SAME preset in the first ten expressions. '
                                   'Keep that exact age, face identity and feature proportions for cells1-3; '
                                   'only change the expression as listed. Do not add age lines or scars '
                                   'that this preset does not have. Cells4-10 must remain blank.')
@@ -145,7 +145,8 @@ def check():
                 problems.append(r['path'] + ' dimensions')
     queue = read(DOCS / 'jobs.json')
     latest = max(j.get('brief_revision', 1) for j in queue)
-    result = dict(saved=sum(r.get('brief_revision', 1) == latest for r in state()['images']),
+    expected = {j['id']: j.get('brief_revision', 1) for j in queue}
+    result = dict(saved=sum(r.get('brief_revision', 1) == expected.get(r['id']) for r in state()['images']),
                   brief_revision=latest, retained_records=len(state()['images']), queued=len(queue),
                   problems=problems, template_accepted=False, grid_accepted=False,
                   palette_key_accepted=False, runtime_imported=False)

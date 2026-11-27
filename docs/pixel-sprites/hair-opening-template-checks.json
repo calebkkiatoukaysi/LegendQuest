@@ -1,0 +1,5 @@
+{
+  "scope": "Converter template tolerance only; exact grid/palette/key and runtime acceptance pending",
+  "hair-sheet-01": {"command": "python tools/part_sheet.py check tools/source/pixel/sprites/hair/hair-sheet-01.png hair-sheet-01", "result": "GOOD", "cells": 16, "max_position_error_art_pixels": 1},
+  "hair-sheet-02": {"command": "python tools/part_sheet.py check tools/source/pixel/sprites/hair/hair-sheet-02.png hair-sheet-02", "result": "REDO", "reason": "Top-row cells3/4 have odd scale compared with the row median", "reported_scales": {"cell3": 0.5072, "cell4": 0.5087, "row_median_rounded": 0.495}, "next_action": "Targeted geometry correction before conversion"}
+}
