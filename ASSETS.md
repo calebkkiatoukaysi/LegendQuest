@@ -7552,6 +7552,8 @@ Content/Characters/Kit/armor-trades.kit - created by Caleb Kiatoukaysi for Legen
 
 tools/pixel/kit/parts/armor_trades.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
+tools/pixel/kit/parts/armor_realm.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
 tools/pixel/kit/parts/capes_realm.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
 tools/pixel/kit/parts/props.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
