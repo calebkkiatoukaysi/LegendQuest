@@ -1,4 +1,5 @@
-"""Append sprite hair and opening outfit source jobs from the owner's briefs."""
+"""Plan sprite hair and outfit source jobs from the owner's briefs."""
+import argparse
 import hashlib
 import json
 import re
@@ -8,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / 'docs/pixel-sprites'
 
 
-def main():
+def main(all_armors=False):
     brief = (ROOT / 'docs/sprites-for-ChatGPT.md').read_text(encoding='utf-8')
     story = (ROOT / 'Story/13-art-prompts.md').read_text(encoding='utf-8')
     jobs_path = DOCS / 'jobs.json'
@@ -51,18 +52,49 @@ def main():
         append(name, 'hair', 'tools/source/characters/hair-sheet.png', [1536, 1024], 14, card)
 
     opening = story.split('### 5.1 ')[1].split('### 5.4 ')[0]
-    outfits = re.findall(r'#### `(armor-[^`]+)`[^\n]*· (P[012])\n(.*?)(?=\n#### |\n### |\Z)', opening, re.S)
+    armor_section = story.split('## 5. Armors')[1].split('## 6. ')[0] if all_armors else opening
+    outfits = re.findall(r'#### `(armor-[^`]+)`[^\n]*· (P[012])\n(.*?)(?=\n#### |\n### |\Z)', armor_section, re.S)
+    cards = {name: (priority, section) for name, priority, section in outfits}
+
+    def base_for(name, seen=()):
+        assert name not in seen, 'Circular outfit dependency: ' + name
+        section = cards[name][1]
+        basis = re.search(r'Edits `([^`]+)`', section).group(1)
+        if basis in ('armor-parts-man', 'armor-parts-woman'):
+            return basis.rsplit('-', 1)[1], None
+        assert basis in cards, 'Missing parent outfit: ' + basis
+        return base_for(basis, (*seen, name))[0], basis
+
+    def description_for(section):
+        body = section.split('\n\n', 2)[-1].split("I'll save it as")[0].strip()
+        # Old Story cards describe disassembled pieces; this sprite brief uses the whole dress pose.
+        return (body.replace('Dress the pieces', 'Dress this headless figure', 1)
+                .replace('Turn the pieces into', 'Paint this headless figure as', 1)
+                .replace('that outfit painted in pieces on the armor template', 'the parent outfit design')
+                .replace('Keep every piece on its own, exactly where it is, with the black gaps between them, and keep the line style.',
+                         'Keep the exact dress-pose body geometry and pixel style.')
+                .replace('This is the whole body, skin and all, so paint every piece as it, the neck at the top of the torso too; it may be a little bulkier than the body under it, but keep the black gaps.',
+                         'The specified special body material replaces tan skin on this outfit layer, including the neck. Keep the exact pose and scale.'))
     outfit_block = next(b for b in blocks if b.startswith('[Style]') and '\nOUTFIT.' in b)
     outfit_card = outfit_block[outfit_block.index('OUTFIT.'):].split("\n\n[The outfit's")[0]
     for name, priority, section in outfits:
-        if priority != 'P0':
+        if not all_armors and priority != 'P0':
             continue
-        sex = 'woman' if 'Edits `armor-parts-woman`' in section else 'man'
-        description = re.search(r'(Dress the pieces .*?)\nI.ll save it', section, re.S)
-        assert description, name
-        text = description.group(1).replace('Dress the pieces', 'Dress this headless figure', 1)
+        sex, parent = base_for(name)
+        text = description_for(section)
+        assert text, name
+        if parent:
+            text = ('Parent outfit design:\n' + description_for(cards[parent][1]) + '\n\nVariant change:\n' + text)
         append(name, 'armors', f'tools/source/characters/dress-pose-{sex}.png', [1024, 1536], 28,
                outfit_card + '\n\n' + text + '\nNo cape or hood layer: any cloak in the old card is separate.')
+        job = next(j for j in jobs if j['id'] == name)
+        job['priority'] = priority
+        if parent and 'parent_outfit' not in job:
+            job['parent_outfit'] = parent
+            job['references'].append(dict(path='tools/source/pixel/sprites/armors/' + parent + '.png', sha256=None))
+            job['prompt'] += ('\nImage3 is the completed parent outfit, a design/state reference. '
+                              'Apply the listed variant change while keeping image1 geometry. '
+                              'Any cape, headgear or held weapon remains a separate slot.')
     saved = {r['id'] for r in json.loads((DOCS / 'progress.json').read_text(encoding='utf-8'))['images']}
     for job in jobs:
         name = job['id']
@@ -73,9 +105,42 @@ def main():
                 job['prompt'] += ('\nImage3 is the completed male cut of this same outfit, a design reference ONLY. '
                                   'Match its colours, materials and major clothing shapes, but fit every sleeve, '
                                   'hand, leg and boot to the FEMALE target in image1, not the male proportions.')
+    if all_armors:
+        armor_jobs = {j['id']: j for j in jobs if j['relative'].startswith('armors/')}
+        ordered, included = [], set()
+
+        def include(name):
+            if name in included:
+                return
+            job = armor_jobs[name]
+            parent = job.get('parent_outfit')
+            if parent:
+                include(parent)
+            if name.endswith('-f') and name[:-2] in armor_jobs:
+                include(name[:-2])
+            ordered.append(job)
+            included.add(name)
+
+        for job in sorted(armor_jobs.values(), key=lambda j: j['priority']):
+            include(job['id'])
+        jobs = ordered + [j for j in jobs if not j['relative'].startswith('armors/')]
+        prompt_dir = DOCS / 'planned-prompts/armors'
+        prompt_dir.mkdir(parents=True, exist_ok=True)
+        for job in ordered:
+            (prompt_dir / (job['id'] + '.txt')).write_text(job['prompt'] + '\n', encoding='utf-8')
+        manifest = [dict(id=j['id'], priority=j['priority'],
+                         template=j['references'][0]['path'],
+                         parent_outfit=j.get('parent_outfit'),
+                         prompt='docs/pixel-sprites/planned-prompts/armors/' + j['id'] + '.txt',
+                         destination=j['destination'],
+                         status='source saved; conversion pending' if j['id'] in saved else 'generation pending')
+                    for j in ordered]
+        (DOCS / 'armor-queue.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     jobs_path.write_text(json.dumps(jobs, indent=2) + '\n', encoding='utf-8')
-    print(f'{len(jobs)} queued source jobs; opening hair and P0 outfits appended')
+    print(f'{len(jobs)} queued source jobs; {len(cards)} armor cards covered')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--all-armors', action='store_true', help='Queue every armor card, priority/dependency order')
+    main(parser.parse_args().all_armors)
