@@ -1,0 +1,54 @@
+{
+  "source": {
+    "dominant_colour": [
+      0,
+      0,
+      0
+    ],
+    "dominant_count": 691644,
+    "exact_black_pixels": 691644,
+    "total_pixels": 1572864,
+    "nonblack_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "silhouette_bbox_above_30": [
+      57,
+      172,
+      969,
+      1369
+    ]
+  },
+  "path": {
+    "dominant_colour": [
+      0,
+      0,
+      0
+    ],
+    "dominant_count": 866955,
+    "exact_black_pixels": 866955,
+    "total_pixels": 1572864,
+    "nonblack_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "silhouette_bbox_above_30": [
+      56,
+      172,
+      970,
+      1369
+    ]
+  },
+  "silhouette_bbox_edge_deltas": [
+    -1,
+    0,
+    1,
+    0
+  ],
+  "geometry_accepted": false,
+  "note": "Diagnostic only. Bounds and black counts do not prove per-piece alignment or solid background."
+}

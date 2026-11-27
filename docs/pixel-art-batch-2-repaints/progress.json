@@ -366,6 +366,274 @@
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-clerk-f.png.txt",
       "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 11,
+      "path": "tools/source/pixel/repaints/whole/armor-construct-stone.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-construct-stone.png",
+      "source": "tools/source/characters/whole/armor-construct-stone.png",
+      "source_sha256": "93f9a1810a438ac4fc7fa7fc26cd769b4bb173a256979d03b275bf868ff31f07",
+      "original_sha256": "ac19ae8fd4e39b1951126644d17ff0610e20e70d6ba92abd5abf1f0e2bb8231d",
+      "export_sha256": "ac19ae8fd4e39b1951126644d17ff0610e20e70d6ba92abd5abf1f0e2bb8231d",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-construct-stone.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 13,
+      "path": "tools/source/pixel/repaints/whole/armor-courier.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-courier.png",
+      "source": "tools/source/characters/whole/armor-courier.png",
+      "source_sha256": "d66f3a7c950fb129b671cf56263329ffc64e23caaf705f8946fceefd814da935",
+      "original_sha256": "445d6738de2d5e2944d5e5803530949665d0964d36a9bf9fc9066718bb4dbe8a",
+      "export_sha256": "445d6738de2d5e2944d5e5803530949665d0964d36a9bf9fc9066718bb4dbe8a",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-courier.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 14,
+      "path": "tools/source/pixel/repaints/whole/armor-crane-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-crane-f.png",
+      "source": "tools/source/characters/whole/armor-crane-f.png",
+      "source_sha256": "0d57e46adc5f637dcd4aaf5bdbb5813ec72be1a7be62dd8f1568d85605cc0fed",
+      "original_sha256": "1727be3f6774936b39bb8fef3d6cabf505d8a4c00def27790ff61289fe9a8de0",
+      "export_sha256": "1727be3f6774936b39bb8fef3d6cabf505d8a4c00def27790ff61289fe9a8de0",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-crane-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 16,
+      "path": "tools/source/pixel/repaints/whole/armor-elder-coat.png",
+      "original": "art/pixel-batch-2-repaints/revisions/016-revision-1.png",
+      "source": "tools/source/characters/whole/armor-elder-coat.png",
+      "source_sha256": "bb18bd5be6a9cd158219de8cfe380d9666a80f5a38ed994b35b5eabe992ddf04",
+      "original_sha256": "11a3833068567769c9b61ab4af04b77c28b3ee33f55d0c21fc10d2f62b06e22f",
+      "export_sha256": "11a3833068567769c9b61ab4af04b77c28b3ee33f55d0c21fc10d2f62b06e22f",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/revisions/016-revision-1.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "earlier_attempts": [
+        {
+          "number": 16,
+          "path": "tools/source/pixel/repaints/whole/armor-elder-coat.png",
+          "original": "art/pixel-batch-2-repaints/originals/whole/armor-elder-coat.png",
+          "source": "tools/source/characters/whole/armor-elder-coat.png",
+          "source_sha256": "bb18bd5be6a9cd158219de8cfe380d9666a80f5a38ed994b35b5eabe992ddf04",
+          "original_sha256": "a1151657d38bba3b23b7c82ea585e5407813f768f7f0b61142048225b68a6a38",
+          "export_sha256": "a1151657d38bba3b23b7c82ea585e5407813f768f7f0b61142048225b68a6a38",
+          "native_size": [
+            1024,
+            1536
+          ],
+          "export_size": [
+            1024,
+            1536
+          ],
+          "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elder-coat.png.txt",
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "path": "tools/source/pixel/repaints/whole/armor-elder-woman.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-elder-woman.png",
+      "source": "tools/source/characters/whole/armor-elder-woman.png",
+      "source_sha256": "c210e7367d376a4c484732f32581cad24697b60e24090624079568076cd15eeb",
+      "original_sha256": "cc391e52181a55ce6dfcba8064f3668bf1663959286321472dde60318110f20a",
+      "export_sha256": "cc391e52181a55ce6dfcba8064f3668bf1663959286321472dde60318110f20a",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elder-woman.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 18,
+      "path": "tools/source/pixel/repaints/whole/armor-fencer.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-fencer.png",
+      "source": "tools/source/characters/whole/armor-fencer.png",
+      "source_sha256": "b100ae4eb628504ef4e84f4507b3cad7d9900b29104e6d5ed3092c0d06635e4a",
+      "original_sha256": "63209930278297d1cf75b952a60303f3cdb4b213b5d9b1895cf64312b2420be6",
+      "export_sha256": "63209930278297d1cf75b952a60303f3cdb4b213b5d9b1895cf64312b2420be6",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-fencer.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 19,
+      "path": "tools/source/pixel/repaints/whole/armor-glassblower.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-glassblower.png",
+      "source": "tools/source/characters/whole/armor-glassblower.png",
+      "source_sha256": "634936d0c25f0f425e3e0dca3e5260f65452967327f024146cfccb04907278e5",
+      "original_sha256": "a6932a5f259c5da26d607b2366b8d8e9b91440cc299cce00f269abb394807fa5",
+      "export_sha256": "a6932a5f259c5da26d607b2366b8d8e9b91440cc299cce00f269abb394807fa5",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-glassblower.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 20,
+      "path": "tools/source/pixel/repaints/whole/armor-hide-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hide-f.png",
+      "source": "tools/source/characters/whole/armor-hide-f.png",
+      "source_sha256": "da3643fd7df32b2f59d2aacdae910fe2ce78b912089a9d03992a2c64359a15ad",
+      "original_sha256": "ed80b37055eca6653f1c884c73d30537b6929722c353a981f5ee4843576ad561",
+      "export_sha256": "ed80b37055eca6653f1c884c73d30537b6929722c353a981f5ee4843576ad561",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hide-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 21,
+      "path": "tools/source/pixel/repaints/whole/armor-hide.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hide.png",
+      "source": "tools/source/characters/whole/armor-hide.png",
+      "source_sha256": "f8f9d388ebf412214196bff9bc2d6dc3130653a578c3fa02cec787bff3ccc2ff",
+      "original_sha256": "c52b6e78495b90890bc83c24d2a5403b80179fffecb35aad81224b6600722aab",
+      "export_sha256": "c52b6e78495b90890bc83c24d2a5403b80179fffecb35aad81224b6600722aab",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hide.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 22,
+      "path": "tools/source/pixel/repaints/whole/armor-hollowed-chief.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-chief.png",
+      "source": "tools/source/characters/whole/armor-hollowed-chief.png",
+      "source_sha256": "2465f1bc7fb6dc4d891b6a9dc0f6d5ce2d34615787339cfb3b5db9a1d8db21e7",
+      "original_sha256": "fe2bb799bd0367b39f9921296d7611a681ea009ee238a465ec5125de77f50375",
+      "export_sha256": "fe2bb799bd0367b39f9921296d7611a681ea009ee238a465ec5125de77f50375",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-chief.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 23,
+      "path": "tools/source/pixel/repaints/whole/armor-hollowed-footman.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-footman.png",
+      "source": "tools/source/characters/whole/armor-hollowed-footman.png",
+      "source_sha256": "15ea92bc4fc80170fb64272487019c6d7f43b9e1709f92cf6ccb60a15951e22c",
+      "original_sha256": "cb93cfbf02ea6370a71291901ae3767863e2f9ac9f792f4132a33957f848994a",
+      "export_sha256": "cb93cfbf02ea6370a71291901ae3767863e2f9ac9f792f4132a33957f848994a",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-footman.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 24,
+      "path": "tools/source/pixel/repaints/whole/armor-hollowed-hexer.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-hexer.png",
+      "source": "tools/source/characters/whole/armor-hollowed-hexer.png",
+      "source_sha256": "b77568941af7325fe73461b602def87702863ab9dd9038c59cd7910e8adbb4d7",
+      "original_sha256": "cdc2211327b0392ebc0e8a52bb1cbae6ff183214397a8bb9c2415071d879afa6",
+      "export_sha256": "cdc2211327b0392ebc0e8a52bb1cbae6ff183214397a8bb9c2415071d879afa6",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-hexer.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 25,
+      "path": "tools/source/pixel/repaints/whole/armor-hollowed-sapper.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-sapper.png",
+      "source": "tools/source/characters/whole/armor-hollowed-sapper.png",
+      "source_sha256": "19a7745bcc68edaaad5b3b0e778018e89f36d01a6c919d90effd7900ba78b02d",
+      "original_sha256": "75fb2815ec2a782beab547ec8bd0b2e506d46524de5ba9b8d96d405b99ed708d",
+      "export_sha256": "75fb2815ec2a782beab547ec8bd0b2e506d46524de5ba9b8d96d405b99ed708d",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-sapper.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
     }
   ],
   "runtime_imported": false

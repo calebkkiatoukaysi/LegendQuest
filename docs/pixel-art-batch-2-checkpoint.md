@@ -2,7 +2,7 @@
 
 ## Current — 26 November 2026
 
-Generation resumed successfully. All **195 outdoor room source images** are saved, alongside the brief's **263 portraits**: **458 of 732** source deliverables. **274 remain**: 204 character repaints, then 70 interior room images. Camp Gate's pending far-fill repair and images174–195 are now saved. Continue with the character bodies and party/Prologue armours; room helper's next196 is intentionally deferred until character repaints finish. All195 room exports pass file/dimension/fingerprint checks. Exact keying, palette/grid, registration, panel joins and runtime import remain pending.
+Generation resumed successfully. All **195 outdoor room source images** and the brief's **263 portraits** are saved, plus **29 of 204 character repaint sources**: **487 of 732** source deliverables. **245 remain**: 175 character repaints, then 70 interior room images. The bodies, available party/Prologue outfits and inventory through the Hollowed sapper are saved; next is inventory27, leather armour (female). Room helper's next196 is intentionally deferred until character repaints finish. Source file/dimension/fingerprint checks pass. Exact keying, palette/grid, registration, panel joins and runtime import remain pending.
 
 ## Historical — 25 November 2026 rate-limit stop
 
