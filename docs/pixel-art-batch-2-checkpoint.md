@@ -2,7 +2,7 @@
 
 ## Current — 26 November 2026
 
-Generation resumed successfully. All **195 outdoor room source images** and the brief's **263 portraits** are saved, plus **50 of 204 character repaint sources**: **508 of 732** source deliverables. **224 remain**: 154 character repaints, then 70 interior room images. The bodies, available party/Prologue outfits and inventory through the smith are saved; next is inventory51, studded armour. Room helper's next196 is intentionally deferred until character repaints finish. Source file/dimension/fingerprint checks pass. Exact keying, palette/grid, registration, panel joins and runtime import remain pending.
+The owner stopped this older generation queue and supplied the new `docs/sprites-for-ChatGPT.md` brief. Preserved batch2 source counts:195 outdoor rooms,263 portraits and59 character repaints =517/732. Remaining older deliverables are145 repaints and70 interiors. This queue is superseded for current work; follow `docs/pixel-sprites/README.md` for the separate template-based coarse sprite project. No saved source count implies grid/key/palette, geometry or runtime acceptance.
 
 ## Historical — 25 November 2026 rate-limit stop
 
