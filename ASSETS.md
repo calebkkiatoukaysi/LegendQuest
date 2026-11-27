@@ -7538,6 +7538,8 @@ Content/Characters/Kit/helm-foe.kit - created by Caleb Kiatoukaysi for Legend Qu
 
 Content/Characters/Kit/armor-court.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the clothes of the court and the great houses) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
 
+tools/pixel/kit/parts/armor_court.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
 Content/Characters/Kit/cape-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the capes of the court, the realm and the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
 
 Content/Characters/Kit/weapon-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the weapons of the soldiers of the realm and the enemies) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
