@@ -862,6 +862,177 @@
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-pilgrim.png.txt",
       "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 39,
+      "path": "tools/source/pixel/repaints/whole/armor-plate-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-plate-f.png",
+      "source": "tools/source/characters/whole/armor-plate-f.png",
+      "source_sha256": "7fca43d317c72ac6eaaf1049ef3e51b5424414e76bfb561f4683e5da49063303",
+      "original_sha256": "9386801b5667290c2a5e9f97017aba5114a7cb6724d24dea1c8596038f457d84",
+      "export_sha256": "9386801b5667290c2a5e9f97017aba5114a7cb6724d24dea1c8596038f457d84",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-plate-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 40,
+      "path": "tools/source/pixel/repaints/whole/armor-refugee-child.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-child.png",
+      "source": "tools/source/characters/whole/armor-refugee-child.png",
+      "source_sha256": "aca2ab0dc3cef65a0967c691705c9a8650b647778acd8f26626412014071cbc1",
+      "original_sha256": "1b500eac4f27d336d9809fd167710b8f7dd1c628a8d7ef7eea912a56cbed2714",
+      "export_sha256": "1b500eac4f27d336d9809fd167710b8f7dd1c628a8d7ef7eea912a56cbed2714",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-child.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 41,
+      "path": "tools/source/pixel/repaints/whole/armor-refugee-man-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-man-f.png",
+      "source": "tools/source/characters/whole/armor-refugee-man-f.png",
+      "source_sha256": "e0238356bb9b5f993814b98e9a760053846139365d56ebf68cd966b788cc604d",
+      "original_sha256": "84710792975e5606f22687faa08af691e9ed546edaf8edb8dd4b033324ab0a84",
+      "export_sha256": "84710792975e5606f22687faa08af691e9ed546edaf8edb8dd4b033324ab0a84",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-man-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 42,
+      "path": "tools/source/pixel/repaints/whole/armor-refugee-woman.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-woman.png",
+      "source": "tools/source/characters/whole/armor-refugee-woman.png",
+      "source_sha256": "68b8c9dbba5191590fc6f3221c8d1544287e7b369f454b9414cf468708e311c5",
+      "original_sha256": "758b5c1e58e3f172153882d8b8c4a641cfd3fb908bd2114401cbf6d54412c17d",
+      "export_sha256": "758b5c1e58e3f172153882d8b8c4a641cfd3fb908bd2114401cbf6d54412c17d",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-woman.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 43,
+      "path": "tools/source/pixel/repaints/whole/armor-road.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-road.png",
+      "source": "tools/source/characters/whole/armor-road.png",
+      "source_sha256": "5cb734d4162411c5fab77107d5ebd53ae38dc7642af383c1cad9ede38098ae85",
+      "original_sha256": "ce4a802b9ebdda4e9473c7ba23af3d6929c8d4231c2fa8726c8ff9349c9931bd",
+      "export_sha256": "ce4a802b9ebdda4e9473c7ba23af3d6929c8d4231c2fa8726c8ff9349c9931bd",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-road.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 44,
+      "path": "tools/source/pixel/repaints/whole/armor-royal-guard.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-royal-guard.png",
+      "source": "tools/source/characters/whole/armor-royal-guard.png",
+      "source_sha256": "adc8e45000b5984c5e79eacaa6e21156ad5d08922cc1e4041263e0e3207e48f5",
+      "original_sha256": "0d2dd9f95087be2c237ebcb40970abcc9ef41c6e85279765332c947c12df76d4",
+      "export_sha256": "0d2dd9f95087be2c237ebcb40970abcc9ef41c6e85279765332c947c12df76d4",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-royal-guard.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 45,
+      "path": "tools/source/pixel/repaints/whole/armor-royal-livery.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-royal-livery.png",
+      "source": "tools/source/characters/whole/armor-royal-livery.png",
+      "source_sha256": "12e7632d6e478aea522b972f2675c5785b7449f7277c5898cab0fca1878f073b",
+      "original_sha256": "b697abe10b533833de61c92630950e8d91e49873fdc014289710b598f9e62d07",
+      "export_sha256": "b697abe10b533833de61c92630950e8d91e49873fdc014289710b598f9e62d07",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-royal-livery.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 48,
+      "path": "tools/source/pixel/repaints/whole/armor-scale-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-scale-f.png",
+      "source": "tools/source/characters/whole/armor-scale-f.png",
+      "source_sha256": "b60176d666a01de02c69161f1a7127c6b1aa9e126d9f26fac62153a47cb9ba92",
+      "original_sha256": "7410c55b0579681c8b430718e349e742732e89f34349534b2c09b9f7141456ab",
+      "export_sha256": "7410c55b0579681c8b430718e349e742732e89f34349534b2c09b9f7141456ab",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-scale-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 50,
+      "path": "tools/source/pixel/repaints/whole/armor-smith.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-smith.png",
+      "source": "tools/source/characters/whole/armor-smith.png",
+      "source_sha256": "ce55fc0b39081c925c3a699624f83af9053f445b83ea3779e485a2989b00ffe2",
+      "original_sha256": "4c03290748793956ca18e898def0321a3c606ba918f35de0e60fb7ee842ec312",
+      "export_sha256": "4c03290748793956ca18e898def0321a3c606ba918f35de0e60fb7ee842ec312",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-smith.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
     }
   ],
   "runtime_imported": false
