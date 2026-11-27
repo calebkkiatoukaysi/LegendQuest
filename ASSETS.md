@@ -7557,3 +7557,13 @@ tools/pixel/kit/parts/armor_realm.py - written by Caleb Kiatoukaysi for Legend Q
 tools/pixel/kit/parts/capes_realm.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
 tools/pixel/kit/parts/props.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/foes.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/foes_dead.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/foes_helms.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/foes_made.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/foes_men.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
