@@ -1,0 +1,295 @@
+{
+  "images": [
+    {
+      "id": "body-man",
+      "path": "tools/source/pixel/sprites/bodies/body-man.png",
+      "original": "art/pixel-sprites/revisions/body-man-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/body-man-r1.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/body-parts-man.png",
+          "sha256": "8a423b2bdf26f6823bdd3cce4e6626ab47437180933517355b0390bcb32f3f77"
+        },
+        {
+          "path": "art/pixel-sprites/originals/bodies/body-man.png",
+          "sha256": "f3dbc1f2e5afebe8dc3f3b2639810919f01b657e4fd012cfda1ed86e1011db8d"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "1c5eafaa6277668a0ca035b8d9983e61307f5fcda645dc366c32e403f445adb1",
+      "export_sha256": "1c5eafaa6277668a0ca035b8d9983e61307f5fcda645dc366c32e403f445adb1",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "body-man",
+          "path": "tools/source/pixel/sprites/bodies/body-man.png",
+          "original": "art/pixel-sprites/originals/bodies/body-man.png",
+          "prompt": "docs/pixel-sprites/prompts/bodies/body-man.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/body-parts-man.png",
+              "sha256": "8a423b2bdf26f6823bdd3cce4e6626ab47437180933517355b0390bcb32f3f77"
+            },
+            {
+              "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+              "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+            }
+          ],
+          "native_size": [
+            1024,
+            1536
+          ],
+          "export_size": [
+            1024,
+            1536
+          ],
+          "original_sha256": "f3dbc1f2e5afebe8dc3f3b2639810919f01b657e4fd012cfda1ed86e1011db8d",
+          "export_sha256": "f3dbc1f2e5afebe8dc3f3b2639810919f01b657e4fd012cfda1ed86e1011db8d",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "body-woman",
+      "path": "tools/source/pixel/sprites/bodies/body-woman.png",
+      "original": "art/pixel-sprites/revisions/body-woman-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/body-woman-r1.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/body-parts-woman.png",
+          "sha256": "5dc68f12c2d192c9a117ca6853a6b5610b6234f6883e68fd468e6233b2ca1d8c"
+        },
+        {
+          "path": "art/pixel-sprites/originals/bodies/body-woman.png",
+          "sha256": "eb578d6bcc0f8b2372f12efb4c64d756683256a579a92758d478be7b2aef4c1b"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "d351025c451b54383bf7ee102d3d81591407a2b30bddbd775d64d250d49cbb28",
+      "export_sha256": "d351025c451b54383bf7ee102d3d81591407a2b30bddbd775d64d250d49cbb28",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "body-woman",
+          "path": "tools/source/pixel/sprites/bodies/body-woman.png",
+          "original": "art/pixel-sprites/originals/bodies/body-woman.png",
+          "prompt": "docs/pixel-sprites/prompts/bodies/body-woman.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/body-parts-woman.png",
+              "sha256": "5dc68f12c2d192c9a117ca6853a6b5610b6234f6883e68fd468e6233b2ca1d8c"
+            },
+            {
+              "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+              "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+            }
+          ],
+          "native_size": [
+            1024,
+            1536
+          ],
+          "export_size": [
+            1024,
+            1536
+          ],
+          "original_sha256": "eb578d6bcc0f8b2372f12efb4c64d756683256a579a92758d478be7b2aef4c1b",
+          "export_sha256": "eb578d6bcc0f8b2372f12efb4c64d756683256a579a92758d478be7b2aef4c1b",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "face-sheet-m01",
+      "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
+      "original": "art/pixel-sprites/originals/faces/face-sheet-m01.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-sheet-m01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6",
+      "export_sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "face-sheet-f01",
+      "path": "tools/source/pixel/sprites/faces/face-sheet-f01.png",
+      "original": "art/pixel-sprites/originals/faces/face-sheet-f01.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-sheet-f01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-female.png",
+          "sha256": "3aa9d7de3752c2b9804eab0423b89467cca87340706e90554f317e1d3f161020"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "5ce2642ed063db2728c5388da467844b44a55e3212594e930ee59e87388abc99",
+      "export_sha256": "5ce2642ed063db2728c5388da467844b44a55e3212594e930ee59e87388abc99",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "face-m01.expr-a",
+      "path": "tools/source/pixel/sprites/faces/face-m01.expr-a.png",
+      "original": "art/pixel-sprites/originals/faces/face-m01.expr-a.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-m01.expr-a.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
+          "sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "4ae98bedae461722ab094749758e0f34247fccda7bd12b78592cab3f96f982f6",
+      "export_sha256": "4ae98bedae461722ab094749758e0f34247fccda7bd12b78592cab3f96f982f6",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "face-m01.expr-b",
+      "path": "tools/source/pixel/sprites/faces/face-m01.expr-b.png",
+      "original": "art/pixel-sprites/originals/faces/face-m01.expr-b.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-m01.expr-b.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
+          "sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "b813c262cb6490c685049ae25ec1912abef2ded3591ed2e95db7736e0ad5412a",
+      "export_sha256": "b813c262cb6490c685049ae25ec1912abef2ded3591ed2e95db7736e0ad5412a",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "face-m02.expr-a",
+      "path": "tools/source/pixel/sprites/faces/face-m02.expr-a.png",
+      "original": "art/pixel-sprites/originals/faces/face-m02.expr-a.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-m02.expr-a.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
+          "sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "5d85e7d58a258d99648140d64462b0a5a645c657e185d56185daf04e99e5025e",
+      "export_sha256": "5d85e7d58a258d99648140d64462b0a5a645c657e185d56185daf04e99e5025e",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "face-m02.expr-b",
+      "path": "tools/source/pixel/sprites/faces/face-m02.expr-b.png",
+      "original": "art/pixel-sprites/originals/faces/face-m02.expr-b.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/face-m02.expr-b.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
+          "sha256": "10abde7d467fbca7c56a396a2695025fa853791a3203e9f9ca15187550621ff6"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "10535605671f023e12dce6dbc1831a09c3540b9f634cb2f3afc59dafd8f59d54",
+      "export_sha256": "10535605671f023e12dce6dbc1831a09c3540b9f634cb2f3afc59dafd8f59d54",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    }
+  ],
+  "runtime_imported": false
+}

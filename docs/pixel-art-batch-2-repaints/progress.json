@@ -1033,6 +1033,177 @@
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-smith.png.txt",
       "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 51,
+      "path": "tools/source/pixel/repaints/whole/armor-studded.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-studded.png",
+      "source": "tools/source/characters/whole/armor-studded.png",
+      "source_sha256": "a9b084a699b69100984da1c6e04ef455c4f8226b5b046765fe303f91279a4b11",
+      "original_sha256": "daf0e61f1a2883f3e1f357047e2d93f7e0c8848a04ccfe702da83f6e959aded5",
+      "export_sha256": "daf0e61f1a2883f3e1f357047e2d93f7e0c8848a04ccfe702da83f6e959aded5",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-studded.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 52,
+      "path": "tools/source/pixel/repaints/whole/armor-tavern-m.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-tavern-m.png",
+      "source": "tools/source/characters/whole/armor-tavern-m.png",
+      "source_sha256": "7418accff84616db5b69434beacbd84f0c681a02bc1aa253610b404d62137885",
+      "original_sha256": "3ce649f998a3e0a18a6c88c45b40686627dbc583f2f3ed76240a2d6edc534eac",
+      "export_sha256": "3ce649f998a3e0a18a6c88c45b40686627dbc583f2f3ed76240a2d6edc534eac",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-tavern-m.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 53,
+      "path": "tools/source/pixel/repaints/whole/armor-temple.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-temple.png",
+      "source": "tools/source/characters/whole/armor-temple.png",
+      "source_sha256": "9a9f4939a4a46f9330ff946c942f7236002d5547f3d703e539cf94fe07dde208",
+      "original_sha256": "b497efa0f6a9a20c9bffca68298bbfa514d831223a2c8c18555df0f6d78ceb4a",
+      "export_sha256": "b497efa0f6a9a20c9bffca68298bbfa514d831223a2c8c18555df0f6d78ceb4a",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-temple.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 54,
+      "path": "tools/source/pixel/repaints/whole/armor-trader.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-trader.png",
+      "source": "tools/source/characters/whole/armor-trader.png",
+      "source_sha256": "f124a5ac35f63626c42cc6f4ab20476d7575e3194f518ac0b462646cb258bc11",
+      "original_sha256": "2b48c758f490008db65dae6a8bcb7ce72c89b85fc1b3a48beb575ae2ce2deade",
+      "export_sha256": "2b48c758f490008db65dae6a8bcb7ce72c89b85fc1b3a48beb575ae2ce2deade",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-trader.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 55,
+      "path": "tools/source/pixel/repaints/whole/armor-traveller-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-traveller-f.png",
+      "source": "tools/source/characters/whole/armor-traveller-f.png",
+      "source_sha256": "ff581b87b5d1749591837d7931ddf1246cf7603f0e75864e06432a59b7b02c8a",
+      "original_sha256": "720de33148f380389deb4c12d56cae253666c209c0c6fb981bc080a46b6ed74a",
+      "export_sha256": "720de33148f380389deb4c12d56cae253666c209c0c6fb981bc080a46b6ed74a",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-traveller-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 56,
+      "path": "tools/source/pixel/repaints/whole/armor-traveller.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-traveller.png",
+      "source": "tools/source/characters/whole/armor-traveller.png",
+      "source_sha256": "a47c9608fb9cd2f95c8bd28b52d40cdd5cd6b0a472b3a06aa866414da82daaa6",
+      "original_sha256": "1b1fec72d81995c27bc1c192d6f9c8c2264b38e892629b845baa37991bb96fd9",
+      "export_sha256": "1b1fec72d81995c27bc1c192d6f9c8c2264b38e892629b845baa37991bb96fd9",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-traveller.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 57,
+      "path": "tools/source/pixel/repaints/whole/armor-urchin-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-urchin-f.png",
+      "source": "tools/source/characters/whole/armor-urchin-f.png",
+      "source_sha256": "134307d90e5da0be64f2565076e8e2c5b8b001fe0ad943de85192eb4c0342b17",
+      "original_sha256": "9ae849c179f90586e9084acec9e7a38f2a4989cd66440a290753e260e29c8d11",
+      "export_sha256": "9ae849c179f90586e9084acec9e7a38f2a4989cd66440a290753e260e29c8d11",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-urchin-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 58,
+      "path": "tools/source/pixel/repaints/whole/armor-urchin.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-urchin.png",
+      "source": "tools/source/characters/whole/armor-urchin.png",
+      "source_sha256": "6e4c019832aba8fb692c8189ee88b998d22082d93d7eaec28fdeebf136b1f5c0",
+      "original_sha256": "29d1747f0312269a88f438a68107e582c5f3e0c880deb31507899a8e018b92a6",
+      "export_sha256": "29d1747f0312269a88f438a68107e582c5f3e0c880deb31507899a8e018b92a6",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-urchin.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 59,
+      "path": "tools/source/pixel/repaints/whole/armor-villager-man.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-villager-man.png",
+      "source": "tools/source/characters/whole/armor-villager-man.png",
+      "source_sha256": "9a4170852a24ea2ef3f0ce327e2b4babb71b4db041d9ba945de689b87d833716",
+      "original_sha256": "d528cb15c30340d328664a38ec2bcd4cbbc5a42c2a725289cb794a82a8e2e9be",
+      "export_sha256": "d528cb15c30340d328664a38ec2bcd4cbbc5a42c2a725289cb794a82a8e2e9be",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-villager-man.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
     }
   ],
   "runtime_imported": false

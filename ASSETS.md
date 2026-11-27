@@ -7487,3 +7487,39 @@ tools/source/pixel/repaints/whole/armor-royal-livery.png - batch 2 character rep
 tools/source/pixel/repaints/whole/armor-scale-f.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
 
 tools/source/pixel/repaints/whole/armor-smith.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-studded.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-tavern-m.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-temple.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-trader.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-traveller-f.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-traveller.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-urchin-f.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-urchin.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/source/pixel/repaints/whole/armor-villager-man.png - batch 2 character repaint source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Original references, prompts and fingerprints retained in docs/pixel-art-batch-2-repaints and art/pixel-batch-2-repaints. Source draft awaiting geometry review and pixel conversion; released for Legend Quest by its owner.
+
+tools/pixel/sprite_sources.py - source provenance and export checks, written for Legend Quest; public domain.
+
+tools/source/pixel/sprites/bodies/body-man.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/bodies/body-woman.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-sheet-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-sheet-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-m01.expr-a.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-m01.expr-b.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-m02.expr-a.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/face-m02.expr-b.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
