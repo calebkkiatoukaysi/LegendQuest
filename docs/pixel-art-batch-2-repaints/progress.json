@@ -233,6 +233,139 @@
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sailor.png.txt",
       "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 4,
+      "path": "tools/source/pixel/repaints/whole/armor-busker.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-busker.png",
+      "source": "tools/source/characters/whole/armor-busker.png",
+      "source_sha256": "f29340afadc342e08d59bdb012ca5f635e25e4e8e941ff960fc4651f570ee1c5",
+      "original_sha256": "6b79e69f37ab5c14a1416e9bc550c208c39885b7492fdd16dd7f3c7a800c8fca",
+      "export_sha256": "6b79e69f37ab5c14a1416e9bc550c208c39885b7492fdd16dd7f3c7a800c8fca",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-busker.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 5,
+      "path": "tools/source/pixel/repaints/whole/armor-chain-mail-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-mail-f.png",
+      "source": "tools/source/characters/whole/armor-chain-mail-f.png",
+      "source_sha256": "8d88bc9377e8f57b71aa2240d9303c8bb5732c3a686e7e6db31a6438df4738b6",
+      "original_sha256": "da36654b796c185779fc10156e10c0cba89c64863b5211c4a6b148039c886a06",
+      "export_sha256": "da36654b796c185779fc10156e10c0cba89c64863b5211c4a6b148039c886a06",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-mail-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 6,
+      "path": "tools/source/pixel/repaints/whole/armor-chain-mail.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-mail.png",
+      "source": "tools/source/characters/whole/armor-chain-mail.png",
+      "source_sha256": "eab4d95d8d45244c979a1a1761356a469609e8b402f63a706247dfc097fb51b0",
+      "original_sha256": "4bdc00d670bfcba481bcef66524eff5376499e1f99e629ea9fcbc3e9296eb2e2",
+      "export_sha256": "4bdc00d670bfcba481bcef66524eff5376499e1f99e629ea9fcbc3e9296eb2e2",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-mail.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 7,
+      "path": "tools/source/pixel/repaints/whole/armor-chain-shirt-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-shirt-f.png",
+      "source": "tools/source/characters/whole/armor-chain-shirt-f.png",
+      "source_sha256": "295155d44f3391acf10ea48bbb9d658eb41c88e631bd6247cc2c20c6dc9ad39c",
+      "original_sha256": "bc0fae77176f93e916f3d632ae206baf6d50809099d00c4ac90c4b752af9f07e",
+      "export_sha256": "bc0fae77176f93e916f3d632ae206baf6d50809099d00c4ac90c4b752af9f07e",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-shirt-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 8,
+      "path": "tools/source/pixel/repaints/whole/armor-chain-shirt.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-shirt.png",
+      "source": "tools/source/characters/whole/armor-chain-shirt.png",
+      "source_sha256": "4c37de1f830795f17799eec8e953489cb9b2e2bb2033058f3f28b18d471276ba",
+      "original_sha256": "02cffe7ad1641aa055dfdf6a39a1b74f2d52faf444479251a61a6356c056e72f",
+      "export_sha256": "02cffe7ad1641aa055dfdf6a39a1b74f2d52faf444479251a61a6356c056e72f",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-shirt.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 9,
+      "path": "tools/source/pixel/repaints/whole/armor-child-cove-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-child-cove-f.png",
+      "source": "tools/source/characters/whole/armor-child-cove-f.png",
+      "source_sha256": "8c1905e7cd51f1a6947bfd5ff7ad0fac9cf7b98f344fed9196a94a402d5ee345",
+      "original_sha256": "b9cd918aa48abed65b72435faca04cb4d2b4b7f0ee332b77677a738020973191",
+      "export_sha256": "b9cd918aa48abed65b72435faca04cb4d2b4b7f0ee332b77677a738020973191",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-child-cove-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+    },
+    {
+      "number": 10,
+      "path": "tools/source/pixel/repaints/whole/armor-clerk-f.png",
+      "original": "art/pixel-batch-2-repaints/originals/whole/armor-clerk-f.png",
+      "source": "tools/source/characters/whole/armor-clerk-f.png",
+      "source_sha256": "c2ff5034a9009ed8720c6e6f3eeabd8a21c6490b74ab4c13457ff522bb5af47e",
+      "original_sha256": "eba32a09871b0ed41a8960f3344d67653d2d08839853d8437de9528ace151891",
+      "export_sha256": "eba32a09871b0ed41a8960f3344d67653d2d08839853d8437de9528ace151891",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-clerk-f.png.txt",
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
     }
   ],
   "runtime_imported": false
