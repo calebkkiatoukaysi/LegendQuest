@@ -1,0 +1,16 @@
+body_parts: tools/source/pixel/sprites/bodies/body-woman.png against body-parts-woman.png (found at scale 1.0000, +0.0, +0.0, match 0.780)
+  head           17997 pixels; shape 0.935; fitted to its bone: +5.2% in size, turned -5.5 degrees, moved 2.2 pixels
+  torso          54713 pixels; shape 0.916; fitted to its bone: +4.1% in size, turned +0.4 degrees, moved 5.7 pixels
+  arm_far_up      8881 pixels; shape 0.841; fitted to its bone: +6.2% in size, turned -1.9 degrees, moved 2.6 pixels
+  arm_far_low     7120 pixels; shape 0.852; fitted to its bone: +0.7% in size, turned +1.2 degrees, moved 2.7 pixels
+  hand_far        5156 pixels; shape 0.891; fitted to its bone: +0.7% in size, turned +2.3 degrees, moved 0.7 pixels
+  arm_near_up    13153 pixels; shape 0.903; fitted to its bone: +2.9% in size, turned +0.4 degrees, moved 3.7 pixels
+  arm_near_low    9407 pixels; shape 0.910; fitted to its bone: +4.4% in size, turned +1.1 degrees, moved 3.6 pixels
+  hand_near       6743 pixels; shape 0.917; fitted to its bone: +2.2% in size, turned -1.1 degrees, moved 0.5 pixels
+  leg_far_up     32162 pixels; shape 0.898; fitted to its bone: +6.9% in size, turned -1.5 degrees, moved 9.9 pixels
+  leg_far_low    17804 pixels; shape 0.924; fitted to its bone: +2.9% in size, turned +1.0 degrees, moved 0.4 pixels
+  foot_far        8806 pixels; shape 0.905; fitted to its bone: +5.4% in size, turned -1.3 degrees, moved 4.7 pixels
+  leg_near_up    31901 pixels; shape 0.924; fitted to its bone: +4.8% in size, turned -0.0 degrees, moved 4.8 pixels
+  leg_near_low   20717 pixels; shape 0.923; fitted to its bone: +0.8% in size, turned -0.4 degrees, moved 0.2 pixels
+  foot_near       8667 pixels; shape 0.897; fitted to its bone: +4.1% in size, turned -0.1 degrees, moved 6.1 pixels
+REDO: the arm far up was redrawn in another shape (it overlaps its guide 84% at best): bent, or not the piece

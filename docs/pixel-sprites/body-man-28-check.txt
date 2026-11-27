@@ -1,0 +1,16 @@
+body_parts: tools/source/pixel/sprites/bodies/body-man.png against body-parts-man.png (found at scale 0.9966, -3.2, +3.1, match 0.730)
+  head           19682 pixels; shape 0.928; fitted to its bone: +16.4% in size, turned +2.0 degrees, moved 4.1 pixels
+  torso          78998 pixels; shape 0.889; fitted to its bone: +9.2% in size, turned -0.7 degrees, moved 4.2 pixels
+  arm_far_up     15859 pixels; shape 0.801
+  arm_far_low    11734 pixels; shape 0.809; fitted to its bone: +24.5% in size, turned +0.2 degrees, moved 9.2 pixels
+  hand_far        7812 pixels; shape 0.881; fitted to its bone: +23.7% in size, turned +3.1 degrees, moved 5.4 pixels
+  arm_near_up    23548 pixels; shape 0.870; fitted to its bone: +17.1% in size, turned +0.7 degrees, moved 4.9 pixels
+  arm_near_low   14611 pixels; shape 0.833; fitted to its bone: +24.4% in size, turned -1.2 degrees, moved 8.2 pixels
+  hand_near      10353 pixels; shape 0.891; fitted to its bone: +19.4% in size, turned +0.5 degrees, moved 3.2 pixels
+  leg_far_up     32664 pixels; shape 0.869; fitted to its bone: +12.7% in size, turned -2.1 degrees, moved 5.9 pixels
+  leg_far_low    22483 pixels; shape 0.868; fitted to its bone: +17.6% in size, turned +0.3 degrees, moved 7.1 pixels
+  foot_far       13017 pixels; shape 0.885; fitted to its bone: +24.1% in size, turned -0.6 degrees, moved 11.2 pixels
+  leg_near_up    33398 pixels; shape 0.871; fitted to its bone: +15.3% in size, turned -1.0 degrees, moved 10.8 pixels
+  leg_near_low   27242 pixels; shape 0.820; fitted to its bone: +18.4% in size, turned -0.6 degrees, moved 6.9 pixels
+  foot_near      11571 pixels; shape 0.872; fitted to its bone: +21.7% in size, turned -0.3 degrees, moved 6.6 pixels
+REDO: the arm far up was redrawn in another shape (it overlaps its guide 80% at best): bent, or not the piece; the arm far up is +25.1% in size, turned -7.7 degrees, moved 6.1 pixels: further off than the cut looks, so it may be further still; the arm far low was redrawn in another shape (it overlaps its guide 81% at best): bent, or not the piece; the arm near low was redrawn in another shape (it overlaps its guide 83% at best): bent, or not the piece; the leg near low was redrawn in another shape (it overlaps its guide 82% at best): bent, or not the piece

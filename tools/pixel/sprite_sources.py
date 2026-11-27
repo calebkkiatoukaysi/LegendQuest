@@ -34,9 +34,27 @@ def state():
 
 
 def ready():
-    saved = {r['id'] for r in state()['images']}
-    job = next((j for j in read(DOCS / 'jobs.json') if j['id'] not in saved), None)
+    saved = {r['id']: r for r in state()['images']}
+    job = next((j for j in read(DOCS / 'jobs.json')
+                if j['id'] not in saved or saved[j['id']].get('brief_revision', 1)
+                != j.get('brief_revision', 1)), None)
     if job:
+        job = dict(job, references=list(job['references']))
+        # Generated references point at immutable generations, not mutable exports.
+        for index, ref in enumerate(job['references']):
+            entry = next((r for r in saved.values() if r['path'] == ref['path']), None)
+            if entry:
+                assert entry.get('brief_revision', 1) == job.get('brief_revision', 1)
+                job['references'][index] = dict(path=entry['original'], sha256=entry['original_sha256'])
+        if job['id'].endswith('.expr-b'):
+            first = next((r for r in state()['images']
+                          if r['id'] == job['id'][:-1] + 'a'), None)
+            if first:
+                job['references'].append(dict(path=first['original'], sha256=first['original_sha256']))
+                job['prompt'] += ('\nImage 4 is this SAME preset in the first ten expressions. '
+                                  'Keep that exact age, face identity and feature proportions for cells1-3; '
+                                  'only change the expression as listed. Do not add age lines or scars '
+                                  'that this preset does not have. Cells4-10 must remain blank.')
         for ref in job['references']:
             assert sha(ROOT / ref['path']) == ref['sha256'], 'Reference changed: ' + ref['path']
     return job
@@ -48,10 +66,13 @@ def save(source, revision_id=None, revision_prompt=None):
     job = (next(j for j in read(DOCS / 'jobs.json') if j['id'] == revision_id)
            if revision_id else ready())
     assert job
+    if not revision_id:
+        previous = next((r for r in st['images'] if r['id'] == job['id']), None)
+    is_revision = previous is not None
     dest = ROOT / job['destination']
     revision = len(previous.get('earlier_attempts', [])) + 1 if previous else 0
-    original = (ART / 'revisions' / f'{revision_id}-r{revision}.png'
-                if revision_id else ART / 'originals' / job['relative'])
+    original = (ART / 'revisions' / f'{job["id"]}-r{revision}.png'
+                if is_revision else ART / 'originals' / job['relative'])
     assert not original.exists() and (previous or not dest.exists()), 'Preserve existing art'
     expected = tuple(job['size'])
     with Image.open(source) as im:
@@ -67,12 +88,12 @@ def save(source, revision_id=None, revision_prompt=None):
         else:
             # Owner-approved size-only normalization, untouched original retained.
             im.resize(expected, Image.Resampling.NEAREST).save(dest)
-    prompt = (DOCS / 'revisions' / f'{revision_id}-r{revision}.txt'
-              if revision_id else DOCS / 'prompts' / (job['relative'] + '.txt'))
+    prompt = (DOCS / 'revisions' / f'{job["id"]}-r{revision}.txt'
+              if is_revision else DOCS / 'prompts' / (job['relative'] + '.txt'))
     prompt.parent.mkdir(parents=True, exist_ok=True)
     prompt.write_text(Path(revision_prompt).read_text(encoding='utf-8') if revision_id
                       else job['prompt'] + '\n', encoding='utf-8')
-    record = dict(id=job['id'], path=job['destination'],
+    record = dict(id=job['id'], brief_revision=job.get('brief_revision', 1), path=job['destination'],
                             original=original.relative_to(ROOT).as_posix(),
                             prompt=prompt.relative_to(ROOT).as_posix(),
                             references=job['references'], native_size=native,
@@ -89,12 +110,25 @@ def save(source, revision_id=None, revision_prompt=None):
     if not previous:
         with (ROOT / 'ASSETS.md').open('a', encoding='utf-8') as f:
             f.write('\n' + job['destination'] + ' - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.\n')
-    print('Saved ' + job['id'] + '; ' + str(len(st['images'])) + ' sprite sources')
+    active = sum(r.get('brief_revision', 1) == job.get('brief_revision', 1) for r in st['images'])
+    print(f'Saved {job["id"]}; revision{job.get("brief_revision", 1)}: {active} sprite sources')
 
 
 def check():
     problems = []
+    def history(record):
+        original = ROOT / record['original']
+        if not original.is_file() or sha(original) != record['original_sha256']:
+            problems.append(record['original'])
+        if not (ROOT / record['prompt']).is_file():
+            problems.append(record['prompt'])
+        for ref in record['references']:
+            if not (ROOT / ref['path']).is_file() or sha(ROOT / ref['path']) != ref['sha256']:
+                problems.append(ref['path'])
+        for earlier in record.get('earlier_attempts', []):
+            history(earlier)
     for r in state()['images']:
+        history(r)
         for field, key in [('path', 'export_sha256'), ('original', 'original_sha256')]:
             if not (ROOT / r[field]).is_file() or sha(ROOT / r[field]) != r[key]:
                 problems.append(r[field])
@@ -104,7 +138,10 @@ def check():
         with Image.open(ROOT / r['path']) as im:
             if list(im.size) != r['export_size']:
                 problems.append(r['path'] + ' dimensions')
-    result = dict(saved=len(state()['images']), queued=len(read(DOCS / 'jobs.json')),
+    queue = read(DOCS / 'jobs.json')
+    latest = max(j.get('brief_revision', 1) for j in queue)
+    result = dict(saved=sum(r.get('brief_revision', 1) == latest for r in state()['images']),
+                  brief_revision=latest, retained_records=len(state()['images']), queued=len(queue),
                   problems=problems, template_accepted=False, grid_accepted=False,
                   palette_key_accepted=False, runtime_imported=False)
     write(DOCS / 'source-check.json', result)

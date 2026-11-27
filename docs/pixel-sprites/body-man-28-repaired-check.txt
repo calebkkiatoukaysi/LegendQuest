@@ -1,0 +1,16 @@
+body_parts: tools/source/pixel/sprites/bodies/body-man.png against body-parts-man.png (found at scale 1.0000, +0.0, +0.0, match 0.758)
+  head           16676 pixels; shape 0.934; fitted to its bone: +7.0% in size, turned +3.0 degrees, moved 5.1 pixels
+  torso          71549 pixels; shape 0.935; fitted to its bone: +3.7% in size, turned +0.0 degrees, moved 2.8 pixels
+  arm_far_up     11622 pixels; shape 0.865; fitted to its bone: +7.4% in size, turned -1.0 degrees, moved 2.7 pixels
+  arm_far_low     8454 pixels; shape 0.904; fitted to its bone: +3.4% in size, turned +0.7 degrees, moved 3.9 pixels
+  hand_far        5965 pixels; shape 0.922; fitted to its bone: +8.2% in size, turned +0.5 degrees, moved 5.0 pixels
+  arm_near_up    19050 pixels; shape 0.929; fitted to its bone: +4.9% in size, turned -0.2 degrees, moved 2.4 pixels
+  arm_near_low   10792 pixels; shape 0.903; fitted to its bone: +7.0% in size, turned -0.0 degrees, moved 4.1 pixels
+  hand_near       7963 pixels; shape 0.923; fitted to its bone: +4.6% in size, turned -4.0 degrees, moved 1.6 pixels
+  leg_far_up     26791 pixels; shape 0.922; fitted to its bone: +2.3% in size, turned -1.2 degrees, moved 5.2 pixels
+  leg_far_low    18083 pixels; shape 0.929; fitted to its bone: +4.7% in size, turned +0.1 degrees, moved 1.5 pixels
+  foot_far        9416 pixels; shape 0.915; fitted to its bone: +5.3% in size, turned -1.7 degrees, moved 2.7 pixels
+  leg_near_up    28546 pixels; shape 0.912; fitted to its bone: +5.4% in size, turned -1.2 degrees, moved 5.4 pixels
+  leg_near_low   21252 pixels; shape 0.915; fitted to its bone: +2.9% in size, turned +0.0 degrees, moved 2.4 pixels
+  foot_near       8593 pixels; shape 0.922; fitted to its bone: +5.2% in size, turned +0.5 degrees, moved 2.2 pixels
+GOOD: the head (+7.0% in size, turned +3.0 degrees, moved 5.1 pixels); the torso (+3.7% in size, turned +0.0 degrees, moved 2.8 pixels); the arm far up (+7.4% in size, turned -1.0 degrees, moved 2.7 pixels); the arm far low (+3.4% in size, turned +0.7 degrees, moved 3.9 pixels); the hand far (+8.2% in size, turned +0.5 degrees, moved 5.0 pixels); the arm near up (+4.9% in size, turned -0.2 degrees, moved 2.4 pixels); the arm near low (+7.0% in size, turned -0.0 degrees, moved 4.1 pixels); the hand near (+4.6% in size, turned -4.0 degrees, moved 1.6 pixels); the leg far up (+2.3% in size, turned -1.2 degrees, moved 5.2 pixels); the leg far low (+4.7% in size, turned +0.1 degrees, moved 1.5 pixels); the foot far (+5.3% in size, turned -1.7 degrees, moved 2.7 pixels); the leg near up (+5.4% in size, turned -1.2 degrees, moved 5.4 pixels); the leg near low (+2.9% in size, turned +0.0 degrees, moved 2.4 pixels); the foot near (+5.2% in size, turned +0.5 degrees, moved 2.2 pixels)

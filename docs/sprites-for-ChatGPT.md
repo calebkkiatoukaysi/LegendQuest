@@ -34,23 +34,29 @@ Read §1 and §2 once. §3 is how to work. §4 has the four blocks pasted into e
 
 ## 2. The size and the grid (why these numbers)
 
-The game draws its world at **800 × 450 art pixels**, blown up ×2 with hard edges. A standard adult is **98 art
-pixels** tall from soles to crown. The rooms ChatGPT painted are converted on that same grid, so a sprite matches
-them only if it's painted as real pixel art on the same grid: **big square pixels, each one a flat colour.**
+The game draws its world at **800 × 450 art pixels**, blown up ×2 with hard edges. A standard adult stands **98 art
+pixels** tall from soles to crown.
 
-On the full-size base (1024 × 1536), a standard adult is about 1356 image pixels tall, so **one art pixel is a
-14 × 14 block of image pixels.** Each template shows the base at its own scale, so its block size differs:
+**The sprites are chunky on purpose.** They're drawn like the game's first sprites (the 32 × 48 townsfolk and
+paper-doll sheets): **one sprite pixel is a 2 × 2 block of art pixels**, so a standard adult is about **49 sprite
+pixels** tall. That's half the detail of the rooms, so the people read as clear, simple shapes in front of the busy
+backgrounds. They're a little more realistic than the first sprites, though: real adult proportions, and a crisp,
+well-defined silhouette and outline. They're still real pixel art, **big square pixels, each one a flat colour**, and
+they stand on the same screen grid as the rooms.
+
+On the full-size base (1024 × 1536), a standard adult is about 1356 image pixels tall, so **one sprite pixel is a
+28 × 28 block of image pixels.** Each template shows the base at its own scale, so its block size differs:
 
 | Template | Size | Base shown at | Big pixel (image px) | Used for |
 | --- | --- | --- | --- | --- |
-| `body-parts-man.png`, `body-parts-woman.png` | 1024 × 1536 | full size, pulled apart in 14 pieces | 14 | the two bodies (§5) |
-| `dress-pose-man.png`, `dress-pose-woman.png` | 1024 × 1536 | full size, headless, arms out, legs apart | 14 | every outfit and armour (§6), humanoid foes (§10) |
-| `face-sheet-male.png`, `face-sheet-female.png` | 1536 × 1024 | 10 heads and shoulders, full size | 14 | faces (§7.1) |
-| `hair-sheet.png` | 1536 × 1024 | man ×8 above, woman ×8 below, head to hips, half size | 7 | hairstyles (§7.2) |
-| `extra-sheet.png`, `extra-sheet-male.png` | 1536 × 1024 | heads and chests, three-quarter size | 10 | beards, jewellery, marks, ears, horns (§7.3) |
-| `helm-sheet-male.png`, `helm-sheet-female.png` | 1536 × 1024 | 4 figures, head to hips, full size | 14 | helms and hats (§8.1) |
-| `cape-sheet-male.png`, `cape-sheet-female.png` | 1536 × 1024 | 4 whole figures, a little over half size | 8 | capes (§8.2) |
-| `weapon-sheet-male.png`, `weapon-sheet-female.png` | 1536 × 1024 | 4 whole figures, a little over half size | 8 | weapons and shields (§9) |
+| `body-parts-man.png`, `body-parts-woman.png` | 1024 × 1536 | full size, pulled apart in 14 pieces | 28 | the two bodies (§5) |
+| `dress-pose-man.png`, `dress-pose-woman.png` | 1024 × 1536 | full size, headless, arms out, legs apart | 28 | every outfit and armour (§6), humanoid foes (§10) |
+| `face-sheet-male.png`, `face-sheet-female.png` | 1536 × 1024 | 10 heads and shoulders, full size | 28 | faces (§7.1) |
+| `hair-sheet.png` | 1536 × 1024 | man ×8 above, woman ×8 below, head to hips, half size | 14 | hairstyles (§7.2) |
+| `extra-sheet.png`, `extra-sheet-male.png` | 1536 × 1024 | heads and chests, three-quarter size | 20 | beards, jewellery, marks, ears, horns (§7.3) |
+| `helm-sheet-male.png`, `helm-sheet-female.png` | 1536 × 1024 | 4 figures, head to hips, full size | 28 | helms and hats (§8.1) |
+| `cape-sheet-male.png`, `cape-sheet-female.png` | 1536 × 1024 | 4 whole figures, a little over half size | 16 | capes (§8.2) |
+| `weapon-sheet-male.png`, `weapon-sheet-female.png` | 1536 × 1024 | 4 whole figures, a little over half size | 16 | weapons and shields (§9) |
 | no template: flat `#FF00FF` | 1536 × 1024 | — | per creature (§11) | creatures (§11) |
 
 ChatGPT won't hit the grid exactly; it only needs to come close. Claude snaps every picture to the true grid,
@@ -88,19 +94,19 @@ Claude's side, for each group:
 ### 4.1 Style (paste first, in every prompt)
 
 ```text
-STYLE. Original high-fantasy pixel art for a bright, storybook 2D side-view role-playing game, made to stand in its painted pixel-art towns: sunny cobbled harbours, half-timbered houses with plum and terracotta tiled roofs, flower boxes, brass lanterns, a clear sky-blue sky with soft lavender-pink clouds, warm honey-coloured stone and lush leafy greens. Match that world: clean, chunky, hand-placed pixel art with rich, saturated, cheerful colour; warm sunlight and cool violet shadows; bold, readable shapes; charming rather than gritty. Real pixel art on a coarse grid: the picture is made of big square pixels, every one a single flat colour, with no anti-aliasing, blur, gradient, brush texture or noise inside it. A one-pixel outline in deep brown-violet (#2a1f3d, a little lighter where it borders a light colour), never pure black, round the outside of every shape, with lighter coloured lines inside. For each material a small ramp of three or four tones: a base, one or two shadows shifted toward cool violet-blue, one highlight shifted toward warm gold, and a thin bright rim along the top and back edges; polished steel and gold get a few crisp one-pixel glints. Detail is shown with a few bold pixel clusters, never hairlines: plate edges as a light and a dark line, rivets as single bright pixels, trims as solid bands two pixels wide, stitching as dotted pixels, one emblem or glowing rune at most. Heroic, believable proportions: an adult is about five and a quarter heads tall, with real hands; not chibi. Three-quarter side view facing the right-hand side of the picture. Lit from above and slightly in front, never from the left or right, so the sprite can be mirrored to face left.
+STYLE. Original high-fantasy pixel art for a bright, storybook 2D side-view role-playing game, made to stand in its painted pixel-art towns: sunny cobbled harbours, half-timbered houses with plum and terracotta tiled roofs, flower boxes, brass lanterns, a clear sky-blue sky with soft lavender-pink clouds, warm honey-coloured stone and lush leafy greens. Match that world's colour and light, but with LESS detail than the background, like a classic hand-placed character sprite: clean, chunky, simple pixel art with rich, saturated, cheerful colour; warm sunlight and cool violet shadows; big, readable shapes and a crisp, well-defined silhouette; charming rather than gritty. Real pixel art on a coarse grid: the picture is made of big square pixels, every one a single flat colour, with no anti-aliasing, blur, gradient, brush texture or noise inside it. A one-pixel outline in deep brown-violet (#2a1f3d, a little lighter where it borders a light colour), never pure black, round the outside of every shape, with lighter coloured lines inside. Keep it simple: each material is just three tones (a base, one shadow shifted toward cool violet-blue, one highlight shifted toward warm gold), and the whole sprite uses about 16 to 24 colours. Show only the big things: the outfit's main shapes and colour blocks, a belt, a trim band, a plate edge as one light line, a single glint on polished metal. Leave out small detail entirely: no rivets, stitching, engraving, patterns, small buckles or tiny jewellery, and no emblem unless it is the outfit's one defining mark, drawn big and simple. A face is a few pixels: the eyes as small dark pixels, a brow, a hint of nose and mouth. Slightly realistic, believable proportions: an adult is about five and a quarter heads tall, with a real neck, shoulders and hands; not chibi and not big-headed. Three-quarter side view facing the right-hand side of the picture. Lit from above and slightly in front, never from the left or right, so the sprite can be mirrored to face left.
 ```
 
 ### 4.2 Avoid (paste second)
 
 ```text
-AVOID. Smooth, painterly, vector or high-resolution rendering; small, uneven or blurred pixels; gradients or airbrushing; photographic texture, grain or noise; glossy 3D-render shading; pure-black outlines, pure-black shadows or black cloth; details smaller than one big pixel. Chibi or super-deformed proportions. A front view, a profile or a back view. Scenery, a floor, a ground shadow, a frame or a border. Any text, letters, numbers, signature or watermark. Extra or missing fingers. Anything copied from an existing game, film, comic or brand.
+AVOID. Too much detail: busy patterns, texture, fine trims, rivets, stitching, engraving, small jewellery, tiny highlights everywhere. Smooth, painterly, vector or high-resolution rendering; small, uneven or blurred pixels; gradients or airbrushing; photographic texture, grain or noise; glossy 3D-render shading; pure-black outlines, pure-black shadows or black cloth; details smaller than one big pixel. Chibi or super-deformed proportions. A front view, a profile or a back view. Scenery, a floor, a ground shadow, a frame or a border. Any text, letters, numbers, signature or watermark. Extra or missing fingers. Anything copied from an existing game, film, comic or brand.
 ```
 
 ### 4.3 Grid (paste third, with N from §2)
 
 ```text
-GRID. The pixel grid is fixed: every big pixel is a square of N by N image pixels, all one colour, lined up on a grid that starts at the top-left corner of the picture. On the attached figure a whole standard adult is 98 big pixels tall. Keep every edge on that grid.
+GRID. The pixel grid is fixed: every big pixel is a square of N by N image pixels, all one colour, lined up on a grid that starts at the top-left corner of the picture. On the attached figure a whole standard adult is about 49 big pixels tall from soles to crown, so the head is about nine big pixels tall. Keep every edge on that grid.
 ```
 
 ### 4.4 Size (paste fourth)
@@ -129,10 +135,10 @@ This is a background from my game. Every picture I ask for in this chat is a cha
 
 ## 5. The two bodies (2 pictures)
 
-`body-parts-man.png` → `bodies/body-man.png`; `body-parts-woman.png` → `bodies/body-woman.png`. N = 14.
+`body-parts-man.png` → `bodies/body-man.png`; `body-parts-woman.png` → `bodies/body-woman.png`. N = 28.
 
 ```text
-[Style] [Avoid] [Grid, N = 14] [Size (tall)]
+[Style] [Avoid] [Grid, N = 28] [Size (tall)]
 
 BODY. Paint the attached figure's fourteen separate pieces as a bare [man / woman] in this pixel-art style: the head (bald, with a featureless face: no eyes, brows, nose or mouth), the torso in plain dark-plum underwear, the upper and lower arms, the fists, the upper and lower legs and the bare feet, the far arm and leg a step darker than the near ones. Keep each piece exactly where it is, at exactly its size and angle, painted right to the edge of its shape, including the part that will be hidden in the joint, so nothing gaps when it bends. The skin is one warm, mid-tan ramp (the game recolours it to each wearer's skin). Keep the gaps between the pieces solid black.
 
@@ -143,7 +149,7 @@ I'll save it as [body-man.png / body-woman.png].
 
 ## 6. Outfits and armour (one per picture)
 
-On `dress-pose-man.png` or `dress-pose-woman.png` (the base each outfit's card names). N = 14. Save as
+On `dress-pose-man.png` or `dress-pose-woman.png` (the base each outfit's card names). N = 28. Save as
 `armors/<armor-id>.png`.
 
 **Which outfits:** every armour in `Story/13-art-prompts.md` §5.1 to §5.7. Each one's card there gives its id, base
@@ -151,7 +157,7 @@ and description; copy the description into the card below. Do the P0 ones first.
 the woman's base.
 
 ```text
-[Style] [Avoid] [Grid, N = 14] [Size (tall)]
+[Style] [Avoid] [Grid, N = 28] [Size (tall)]
 
 OUTFIT. Dress the attached headless figure, standing arms out and legs apart, in the outfit below, painted in this pixel-art style. Paint only the clothes and armour, from the neck down to the feet, worn on this exact body: every sleeve, glove, boot, belt, skirt and coat follows the body under it, and nothing is moved, enlarged or re-posed. A long coat, skirt or robe hangs from the waist straight down past the legs. Where skin shows (a bare arm, a bare hand), keep it the warm mid-tan of the figure (the game recolours it). No head, no hair, no helm, no cape and nothing held in the hands: those are separate pieces. Two colours are the wearer's dyes: paint the main cloth in the outfit's main colour and the trim in its trim colour, each as its own clean ramp, so the game can recolour them.
 
@@ -175,13 +181,13 @@ fantasy RPG's gear sets):
 
 ### 7.1 Faces (10 per picture)
 
-`face-sheet-male.png` → `faces/face-sheet-m01.png`; `face-sheet-female.png` → `faces/face-sheet-f01.png`. N = 14.
+`face-sheet-male.png` → `faces/face-sheet-m01.png`; `face-sheet-female.png` → `faces/face-sheet-f01.png`. N = 28.
 The cells and the ten descriptions per sheet are under `face-sheet-m01` and `face-sheet-f01` in `Story/13` §4.0.
 
 ```text
-[Style] [Avoid] [Grid, N = 14] [Size (wide)]
+[Style] [Avoid] [Grid, N = 28] [Size (wide)]
 
-FACES. On the ten bald heads, five along the top and five along the bottom, numbered left to right, paint ten different faces, one per head: only the features on the head that's there (eyes with a clear coloured iris and a one-pixel highlight, bold brows, a nose shown with a pixel or two of shadow, a mouth, and the face's own lines and age), in this pixel-art style. At this size a face is about twelve big pixels across, so every feature is a few big pixels: make the eyes and brows bold enough to read. No hair, no hats and no beards (those are separate), and don't change the head's shape or size. Keep each face's skin the warm mid-tan of the head.
+FACES. On the ten bald heads, five along the top and five along the bottom, numbered left to right, paint ten different faces, one per head: only the features on the head that's there (eyes with a clear coloured iris and a one-pixel highlight, bold brows, a nose shown with a pixel or two of shadow, a mouth, and the face's own lines and age), in this pixel-art style. At this size a face is only about six big pixels across: each eye is one or two dark pixels with a single highlight pixel at most, a brow is one short row, the nose a single shadow pixel, the mouth a short line of two or three. Keep it that simple. No hair, no hats and no beards (those are separate), and don't change the head's shape or size. Keep each face's skin the warm mid-tan of the head.
 
 1. [description]
 ...
@@ -196,12 +202,12 @@ paint its whole surface"**.
 
 ### 7.2 Hair (8 styles per picture, on both bases)
 
-`hair-sheet.png` → `hair/hair-sheet-01.png` … `hair-sheet-06.png`. N = 7. The cells are under each sheet in `Story/13` §4.9.
+`hair-sheet.png` → `hair/hair-sheet-01.png` … `hair-sheet-06.png`. N = 14. The cells are under each sheet in `Story/13` §4.9.
 
 ```text
-[Style] [Avoid] [Grid, N = 7] [Size (wide)]
+[Style] [Avoid] [Grid, N = 14] [Size (wide)]
 
-HAIR. Eight columns, one hairstyle per column: paint the same style on the man in the top row and on the woman below it, in this pixel-art style. Paint only the hair, sitting on the bald head that's there and falling as long as the style is (down the back to the hips if need be); don't change the head, face or body. Hair is big, clean locks, each lock a two- or three-tone shape with a bright highlight band, not strands. Paint every style in one mid-brown ramp (the game recolours it to each wearer's hair colour).
+HAIR. Eight columns, one hairstyle per column: paint the same style on the man in the top row and on the woman below it, in this pixel-art style. Paint only the hair, sitting on the bald head that's there and falling as long as the style is (down the back to the hips if need be); don't change the head, face or body. Hair is a few big, clean shapes in three tones with one highlight band, not strands or locks. Paint every style in one mid-brown ramp (the game recolours it to each wearer's hair colour).
 
 1. [style] ... 8. [style]
 
@@ -211,12 +217,12 @@ I'll save it as [hair-sheet-NN.png].
 ### 7.3 Beards, jewellery, marks, ears and horns
 
 `extra-sheet-male.png` (12 beards on the man) and `extra-sheet.png` (six items a sheet: the man's above, the
-woman's below) → `extras/extra-sheet-NN.png`. N = 10. The cells are under each sheet in `Story/13` §4.10.
+woman's below) → `extras/extra-sheet-NN.png`. N = 20. The cells are under each sheet in `Story/13` §4.10.
 
 ```text
-[Style] [Avoid] [Grid, N = 10] [Size (wide)]
+[Style] [Avoid] [Grid, N = 20] [Size (wide)]
 
-EXTRAS. One item per column, painted on the head that's there, in this pixel-art style: [beards / jewellery / skin marks / ears and horns]. Paint only the item, nothing else on the head. Beards are one mid-brown ramp (the game recolours them to the hair). Every item is at least two big pixels thick, so it still shows when the sprite is small.
+EXTRAS. One item per column, painted on the head that's there, in this pixel-art style: [beards / jewellery / skin marks / ears and horns]. Paint only the item, nothing else on the head. Beards are one mid-brown ramp (the game recolours them to the hair). Keep every item simple and at least one big pixel thick; leave out anything smaller.
 
 1. [item] ...
 
@@ -269,13 +275,13 @@ the mouth's opening through it for `laugh` and `shock`.
 
 On `face-sheet-male.png` or `face-sheet-female.png`, two pictures per face preset: sheet A holds cells 1 to 10 =
 `neutral` to `cold` in the table's order, and sheet B holds cells 1 to 3 = `tired`, `shock`, `disgust`, leaving cells
-4 to 10 as they are. N = 14. Do the presets offered on the creation screen first (all 20 faces, `face-m01` to `face-m10`
+4 to 10 as they are. N = 28. Do the presets offered on the creation screen first (all 20 faces, `face-m01` to `face-m10`
 and `face-f01` to `face-f10`).
 
 ```text
-[Style] [Avoid] [Grid, N = 14] [Size (wide)]
+[Style] [Avoid] [Grid, N = 28] [Size (wide)]
 
-EXPRESSIONS. On the bald heads, numbered left to right along the top and then the bottom, paint the SAME person's face once per head, each with a different expression, in this pixel-art style. The person is: [the face's description from Story/13 §4.1 or §4.2]. Every head is exactly the same person: the same eye shape and spacing, the same nose, the same face shape, age and lines; only the brows, the eyelids, the eyes' shape, the mouth and the cheeks move. Paint only the features on the head that's there (no hair, no beard, no hat) and don't change the head's shape, size or the warm mid-tan skin (the game recolours it). The eyes have a mid-blue iris (the game recolours it) and a one-pixel highlight. At this size a face is about twelve big pixels across: make every expression read at a glance through bold brows and a clear mouth shape.
+EXPRESSIONS. On the bald heads, numbered left to right along the top and then the bottom, paint the SAME person's face once per head, each with a different expression, in this pixel-art style. The person is: [the face's description from Story/13 §4.1 or §4.2]. Every head is exactly the same person: the same eye shape and spacing, the same nose, the same face shape, age and lines; only the brows, the eyelids, the eyes' shape, the mouth and the cheeks move. Paint only the features on the head that's there (no hair, no beard, no hat) and don't change the head's shape, size or the warm mid-tan skin (the game recolours it). The eyes are one or two pixels each, with a mid-blue iris pixel where there's room (the game recolours it). At this size a face is only about six big pixels across: each expression is made from a few pixels (the brows' tilt, the eyes open, narrowed or shut, the mouth's shape), so make those few pixels clear and bold.
 
 1. neutral: [wording]
 2. smile: [wording]
@@ -321,13 +327,13 @@ the creation screen or in the inventory changes the portrait. Their cards are in
 
 ### 8.1 Helms and hats (4 per picture)
 
-`helm-sheet-male.png` or `helm-sheet-female.png` → `helms/helm-sheet-mNN.png` / `fNN.png`. N = 14. The sheets and their
+`helm-sheet-male.png` or `helm-sheet-female.png` → `helms/helm-sheet-mNN.png` / `fNN.png`. N = 28. The sheets and their
 cells are in `Story/13` §6.0; each helm's description is its card in §6.2.
 
 ```text
-[Style] [Avoid] [Grid, N = 14] [Size (wide)]
+[Style] [Avoid] [Grid, N = 28] [Size (wide)]
 
-HELMS. Four figures, head to hips; on each head paint one helm or hat, in this pixel-art style, sitting on that bald head at its exact size: a helm hides the hair (leave none showing unless the card says so). A crest, plume or crown can rise above the head into the space there; nothing else changes. Metal is steel or gold with crisp glints and a clear light top edge; cloth has two or three tones and a trim band.
+HELMS. Four figures, head to hips; on each head paint one helm or hat, in this pixel-art style, sitting on that bald head at its exact size: a helm hides the hair (leave none showing unless the card says so). A crest, plume or crown can rise above the head into the space there; nothing else changes. Keep each helm a simple, bold shape: metal is three tones with one glint and a light top edge; cloth is three tones with at most one trim band.
 
 1. [helm] 2. [helm] 3. [helm] 4. [helm]
 
@@ -336,13 +342,13 @@ I'll save it as [helm-sheet-xNN.png].
 
 ### 8.2 Capes (4 per picture)
 
-`cape-sheet-male.png` or `cape-sheet-female.png` → `capes/cape-sheet-mNN.png` / `fNN.png`. N = 8. The sheets and cells
+`cape-sheet-male.png` or `cape-sheet-female.png` → `capes/cape-sheet-mNN.png` / `fNN.png`. N = 16. The sheets and cells
 are in `Story/13` §6.0; each cape's description is its card in §6.1.
 
 ```text
-[Style] [Avoid] [Grid, N = 8] [Size (wide)]
+[Style] [Avoid] [Grid, N = 16] [Size (wide)]
 
-CAPES. Four whole figures; behind each one paint one cape, in this pixel-art style, hanging from the shoulders down its back: wide enough to show beyond the body on both sides, and long enough (to below the knees at least) to read behind the legs. Show the collar or clasp at the shoulders. The inside lining is the trim colour, the outside the main colour, each its own clean ramp (the game recolours them). Don't paint over the figure; a cape is only behind it.
+CAPES. Four whole figures; behind each one paint one cape, in this pixel-art style, hanging from the shoulders down its back: wide enough to show beyond the body on both sides, and long enough (to below the knees at least) to read behind the legs. Show the collar or clasp at the shoulders as one simple shape; no embroidery or pattern. The inside lining is the trim colour, the outside the main colour, each its own clean ramp (the game recolours them). Don't paint over the figure; a cape is only behind it.
 
 1. [cape] 2. [cape] 3. [cape] 4. [cape]
 
@@ -353,14 +359,14 @@ I'll save it as [cape-sheet-xNN.png].
 
 ## 9. Weapons, shields and things held (4 per picture)
 
-`weapon-sheet-male.png` or `weapon-sheet-female.png` → `weapons/weapon-sheet-mNN.png` / `fNN.png`. N = 8. The sheets and
+`weapon-sheet-male.png` or `weapon-sheet-female.png` → `weapons/weapon-sheet-mNN.png` / `fNN.png`. N = 16. The sheets and
 cells are in `Story/13` §6.0. Each item's description is its card in §6.3 (main hand) or §6.4 (the far hand: shields,
 lanterns, off-hand daggers).
 
 ```text
-[Style] [Avoid] [Grid, N = 8] [Size (wide)]
+[Style] [Avoid] [Grid, N = 16] [Size (wide)]
 
-WEAPONS. Four whole figures; in each one's [near / far] fist paint one item, in this pixel-art style, gripped firmly where the fist is, at its true size beside a person: [a dagger is the length of a forearm; a longsword from the floor to the hip; a spear or staff taller than its bearer; a round shield the width of the chest]. Draw nothing else, and don't move the figure or its fists. A blade is at least three big pixels wide, with a bright edge line, a darker flat and a clear point, so it reads in a fast swing; a haft is two big pixels wide; a shield's face has one bold emblem, no small print. Steel is a cool grey ramp with gold or brass fittings; magic glows in one bright colour with a one-pixel halo.
+WEAPONS. Four whole figures; in each one's [near / far] fist paint one item, in this pixel-art style, gripped firmly where the fist is, at its true size beside a person: [a dagger is the length of a forearm; a longsword from the floor to the hip; a spear or staff taller than its bearer; a round shield the width of the chest]. Draw nothing else, and don't move the figure or its fists. Keep every item a simple, bold shape: a blade is two big pixels wide (a bright edge and a darker flat) with a clear point, a haft or staff one big pixel wide, a guard and pommel one or two pixels; a shield's face is two colours with at most one big, simple emblem. No engraving, wrapping or small fittings. Steel is a cool grey ramp with gold or brass fittings; magic glows in one bright colour.
 
 1. [item] 2. [item] 3. [item] 4. [item]
 
@@ -377,7 +383,7 @@ their weapons (§9). That way they get every animation, and their gear mixes lik
 `Story/13` §5.6 (outfits), §4.3 (heads), §6.2 and §6.3. Add this paragraph to the card, after the description:
 
 ```text
-FOE. This is an enemy and must read as one instantly against bright, sunny rooms: a strong, simple silhouette; one signature colour that belongs to it alone (ember orange for the Hollowed's cracks, sea-green for the drowned, wine and bruise-plum for the thrall-knights, gold for the gilded); menace from shape and glow (jagged edges, spikes, empty or glowing eyes, rags), never from black or murk. Its glow is a bright colour with a one-pixel halo, and it stays inside the silhouette.
+FOE. This is an enemy and must read as one instantly against bright, sunny rooms: a strong, simple silhouette; one signature colour that belongs to it alone (ember orange for the Hollowed's cracks, sea-green for the drowned, wine and bruise-plum for the thrall-knights, gold for the gilded); menace from shape and glow (jagged edges, spikes, empty or glowing eyes, rags), never from black or murk. Its glow is one bright colour, kept simple and inside the silhouette; its gear stays as plain as everyone else's.
 ```
 
 ---
@@ -387,12 +393,12 @@ FOE. This is an enemy and must read as one instantly against bright, sunny rooms
 Creatures don't wear gear, so each is painted whole, as **frames**. In every frame it must be the same creature, at
 the same size, so do them in two steps in one chat.
 
-| Creature | Id | Frame (art px) | Its body (art px, long × tall) | Big pixel (image px) |
+| Creature | Id | Frame (art px) | Its body (big pixels, long × tall) | Big pixel (image px) |
 | --- | --- | --- | --- | --- |
-| Sea-wraith (the Prologue's drowned things, floating up over the ship's rail) | `sea-wraith` | 32 × 48 | 16 × 40 | 8 |
-| Gloomfang wolf (a Mirewood wolf, smoke leaking from its eyes; long and low) | `gloomfang` | 48 × 56 | 34 × 26 | 8 |
-| Vault construct (stone and gold guardian of the Old Crown Vault) | `vault-construct` | 48 × 64 | 32 × 58 | 7 |
-| The Thornmother (boss: a giant she-bear gone wrong, thorns through her fur, crystal growing from her) | `thornmother` | 96 × 88 | 76 × 72 | 4 |
+| Sea-wraith (the Prologue's drowned things, floating up over the ship's rail) | `sea-wraith` | 32 × 48 | 8 × 20 | 16 |
+| Gloomfang wolf (a Mirewood wolf, smoke leaking from its eyes; long and low) | `gloomfang` | 48 × 56 | 17 × 13 | 16 |
+| Vault construct (stone and gold guardian of the Old Crown Vault) | `vault-construct` | 48 × 64 | 16 × 29 | 14 |
+| The Thornmother (boss: a giant she-bear gone wrong, thorns through her fur, crystal growing from her) | `thornmother` | 96 × 88 | 38 × 36 | 8 |
 
 A new creature gets a row here from Claude first (its size beside a person, its frame and its big-pixel size).
 
@@ -401,7 +407,7 @@ A new creature gets a row here from Claude first (its size beside a person, its 
 ```text
 [Style] [Avoid]
 
-On flat #FF00FF magenta, 1536 by 1024, paint this creature whole in a relaxed, ready stance, in a three-quarter side view facing right, as real pixel art where every big pixel is [N] by [N] image pixels, so that its body is [long] big pixels long and [tall] big pixels tall: [the creature's description]. It's a foe in a bright storybook world: a strong silhouette, one signature colour, glowing eyes or runes in one bright colour, menace from shape, never from black. The magenta is exactly #FF00FF everywhere else, with no shadow, glow or soft edge on it.
+On flat #FF00FF magenta, 1536 by 1024, paint this creature whole in a relaxed, ready stance, in a three-quarter side view facing right, as real pixel art where every big pixel is [N] by [N] image pixels, so that its body is [long] big pixels long and [tall] big pixels tall: [the creature's description]. Keep it as simple as the people: three tones per material, no texture or small detail. It's a foe in a bright storybook world: a strong silhouette, one signature colour, glowing eyes or runes in one bright colour, menace from shape, never from black. The magenta is exactly #FF00FF everywhere else, with no shadow, glow or soft edge on it.
 
 I'll save it as creature-<id>.look.png.
 ```
@@ -451,7 +457,7 @@ That moved or changed size. Do it again at exactly the attached picture's size, 
 
 Fix the look:
 ```text
-That's too smooth and detailed for pixel art. Redo it on a coarser grid of big square pixels, each a flat colour, with a one-pixel deep brown-violet outline, three or four tones per material and no gradient or texture, so it matches the background I showed you. Keep every piece exactly where and how big it is.
+That's too smooth and detailed for pixel art. Redo it with much less detail, like a classic character sprite: a coarser grid of big square pixels, each a flat colour, a one-pixel deep brown-violet outline, three tones per material, only the big shapes, no small trims, patterns, rivets or texture. Keep the background's colours and light. Keep every piece exactly where and how big it is.
 ```
 
 Fix the black:
