@@ -2245,6 +2245,740 @@
       "original_sha256": "a1db41b607f1d640e6734b85374f0bd31fe9e46ff3d684f5fcd10c3b73c29b58",
       "export_sha256": "a1db41b607f1d640e6734b85374f0bd31fe9e46ff3d684f5fcd10c3b73c29b58",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.neutral",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.neutral.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.neutral.png.txt",
+      "references": [
+        {
+          "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+          "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6",
+      "export_sha256": "d0e8f97255dcdd234559e399fbebdaf736a475e28302cb1512037c30e1c6e4bc",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.smile",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.smile.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.smile.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.smile.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "1743f15e6bfb9e58a1ab02836996ab7284c0dfdfe0eddcad57d512be29c54228",
+      "export_sha256": "bf65b9602b94d662c3d3b9cf586d92a70df8319e85c6a83656edfdf25fdbb3a6",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.grin",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.grin.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.grin.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.grin.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "dfa5ab54edb0a25ab6830df00aaa1416250da82340830749551c6df7c0dc1590",
+      "export_sha256": "04140b9d6cceb37c1775f911749bc203b6c2b5f0c8c32d13c8ef247b5fd3d0c1",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.laugh",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.laugh.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.laugh.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.laugh.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "5062d9396771e3ab447db2010a0eed5081e2ae2c0147a28001eabf394346509d",
+      "export_sha256": "8a51eaefa9f7fb0550c8958ea96b862c997ffc653897d1d2d71cd0287607b698",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.smirk",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.smirk.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.smirk.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.smirk.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "44f96ac0569e980438a20b7d834194811a606ec053e0732a12dcc19ab034345e",
+      "export_sha256": "0f6228b27b77eabe4a7af2922938e5eb01803fdc80110b2e162a55f9a663f6bb",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.sad",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.sad.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.sad.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.sad.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "a6a5fc1ec2ae9e9bbab801e99a4938006eea4e4723b9c99fb7779e2c8809517c",
+      "export_sha256": "d69b6990b802d3da5ffb0afaaa4a1cab980b93b84fbe79944b3a771c2a5656e7",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.worried",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.worried.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.worried.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.worried.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "bcc409a5ab8be4b20c477f2e31c9df3287ec3b84b6ac3635712fd73128b4029e",
+      "export_sha256": "077221f1eb3a067da2b918b84f39a3dcc78bee60360d8478b70052d47e8e9890",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.afraid",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.afraid.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.afraid.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.afraid.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "749326d5d544cc89d75d00a2cc3cb545badb51e5771217e573b3308bcf4f75ac",
+      "export_sha256": "79c9aa5be67c73dea09c2cb02401534e6b694ff5965fab86f201ad495aee7b06",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.angry",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.angry.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.angry.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.angry.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "b99063947a7be33ff0a21e84869cab4d098a86b2a9b2e7468747075b04d66935",
+      "export_sha256": "ae8b0b5812559afd5a65ba39f1a8942f75afa1c5619b98eab6fcc92ca271a4ec",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.cold",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.cold.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.cold.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.cold.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "38d1c60cb499bca9713cf2ba34ad75c1f28c4c761941dada8d0458c234e32bee",
+      "export_sha256": "f9f14e8925cc4d804b033abbe78b0adf16c96af37d3ff5e28070e96fe23fa9ba",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.tired",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.tired.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.tired.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.tired.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "1c7e705b830a50592628ffa8462e109a8d2f19ea10381bf2e3a435c41aafcb31",
+      "export_sha256": "02add285d9d6bbbdb2fdae2cb87cec766f09bcae65bb56af0b1df80b0ddab0b8",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.shock",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.shock.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.shock.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.shock.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "64e74e86d075dceb189d2ae93ff8ed564993b10cbc1e6734f20cded3b5c06a38",
+      "export_sha256": "fe3c01becd4fa39500881025e1953079fcaaed8e5bf9c240225c65d2e6e51362",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m01.disgust",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m01.disgust.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m01.disgust.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m01.disgust.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/faces/pface-face-m01.neutral.png",
+          "sha256": "9e11ab07a5a27222894f7771e50c6f4b9e6fac2762f946b82834a9526bb60bb6"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "cfa3c4593dc4c5161205191b8f24ece8f7f4afdf771cdeb36888fef5d5b00de4",
+      "export_sha256": "cd12f928268f438be1f84dddbaeca07d7aea08296ea884de747218e0fae6bc95",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.neutral",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.neutral.png",
+      "original": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+      "prompt": "docs/pixel-sprites/revisions/pface-face-m02.neutral-r2.txt",
+      "references": [
+        {
+          "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+          "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+        },
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r1.png",
+          "sha256": "9504030026d600b148650f93f6562c7dc550ee0437fe456d4f60fa37097917a4"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f",
+      "export_sha256": "23383f0cb7dc824717bad94a00cadf676828eb62d0a30540e3ad54da7a27f094",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "pface-face-m02.neutral",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/faces/pface-face-m02.neutral.png",
+          "original": "art/pixel-sprites/originals/faces/pface-face-m02.neutral.png",
+          "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.neutral.png.txt",
+          "references": [
+            {
+              "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+              "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+            }
+          ],
+          "native_size": [
+            1254,
+            1254
+          ],
+          "export_size": [
+            1024,
+            1024
+          ],
+          "original_sha256": "2eed7530718f893abeec598d22802dc9ee7a276b22aa28979ea8002e98f565fa",
+          "export_sha256": "c9a4455e47dbe8ccde630b93c83d505f5a932d4babc2c6c17699aae166b1b13d",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        },
+        {
+          "id": "pface-face-m02.neutral",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/faces/pface-face-m02.neutral.png",
+          "original": "art/pixel-sprites/revisions/pface-face-m02.neutral-r1.png",
+          "prompt": "docs/pixel-sprites/revisions/pface-face-m02.neutral-r1.txt",
+          "references": [
+            {
+              "path": "art/pixel-sprites/originals/faces/pface-face-m02.neutral.png",
+              "sha256": "2eed7530718f893abeec598d22802dc9ee7a276b22aa28979ea8002e98f565fa"
+            },
+            {
+              "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+              "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+            }
+          ],
+          "native_size": [
+            1254,
+            1254
+          ],
+          "export_size": [
+            1024,
+            1024
+          ],
+          "original_sha256": "9504030026d600b148650f93f6562c7dc550ee0437fe456d4f60fa37097917a4",
+          "export_sha256": "016e531f3357ec0e530df884ffae81e7376c470a0294557f3049037f706dd6f7",
+          "status": "source draft; template/grid/palette/key review and conversion pending",
+          "earlier_attempts": [
+            {
+              "id": "pface-face-m02.neutral",
+              "brief_revision": 2,
+              "path": "tools/source/pixel/sprites/faces/pface-face-m02.neutral.png",
+              "original": "art/pixel-sprites/originals/faces/pface-face-m02.neutral.png",
+              "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.neutral.png.txt",
+              "references": [
+                {
+                  "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+                  "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+                }
+              ],
+              "native_size": [
+                1254,
+                1254
+              ],
+              "export_size": [
+                1024,
+                1024
+              ],
+              "original_sha256": "2eed7530718f893abeec598d22802dc9ee7a276b22aa28979ea8002e98f565fa",
+              "export_sha256": "c9a4455e47dbe8ccde630b93c83d505f5a932d4babc2c6c17699aae166b1b13d",
+              "status": "source draft; template/grid/palette/key review and conversion pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pface-face-m02.smile",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.smile.png",
+      "original": "art/pixel-sprites/revisions/pface-face-m02.smile-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/pface-face-m02.smile-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "100da3b2d26fe9aea6f18281173d6441c444a99a35a84b27cd9f495f2e4b3f46",
+      "export_sha256": "4f3fd362ffd56b236d99cecea8138eb8b9856f27558d7cb1071bf8a35bea4164",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "pface-face-m02.smile",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/faces/pface-face-m02.smile.png",
+          "original": "art/pixel-sprites/originals/faces/pface-face-m02.smile.png",
+          "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.smile.png.txt",
+          "references": [
+            {
+              "path": "art/pixel-sprites/originals/faces/pface-face-m02.neutral.png",
+              "sha256": "2eed7530718f893abeec598d22802dc9ee7a276b22aa28979ea8002e98f565fa"
+            }
+          ],
+          "native_size": [
+            1254,
+            1254
+          ],
+          "export_size": [
+            1024,
+            1024
+          ],
+          "original_sha256": "dcbc6d531dedcf670335d6d9cd61875b3de0df020436140f0649dcb090e47262",
+          "export_sha256": "90c70a3b08c9f0c7631566e575598e4da1720dd3feb201828439b42f2a28aa0b",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "pface-face-m02.grin",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.grin.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.grin.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.grin.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "ac3982e73f864aed66ad7f930884ab34a9d65172630b93a87deffccad574b7b3",
+      "export_sha256": "b43ea5898196eda5543f3d2c7d9ab3cc1b22650ec7c2a43c2dde1f4101ef600d",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.laugh",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.laugh.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.laugh.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.laugh.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "ddd87f547ed308b98fb29ccf6b88d91bb87a623f0dc5cacf8a30562c587c7f99",
+      "export_sha256": "5070063f061de1285e11def39be2301bd6f1950e96a6d77cabfb6f52a7efc7b7",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.smirk",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.smirk.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.smirk.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.smirk.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "2bffe8e2d6664e13c5d37c1595cb8315cbb111b7cc89755acb3d1210cefd4280",
+      "export_sha256": "b014613c535f568d026e38f92ff975ac02ef431f5c0b46be4ea14fc36bd76a8e",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.sad",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.sad.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.sad.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.sad.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "c5a9ba5d227935dbf19f41c91aaaa8e930196eee1756c7d90757d0cb648989b0",
+      "export_sha256": "fe5fea019305d761cf0581889a97dde07e550869136860f9afa4df1788d2f0e7",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.worried",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.worried.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.worried.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.worried.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "5561f6edb6c535ab90a1aaaed85cdecd6d2ecc9d78bce9445d0e35fadd7d5310",
+      "export_sha256": "6200cf32e39b255fb8bc7ff58dc0aab4c3ffe3cbccce00fdba962e76a2e29372",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.afraid",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.afraid.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.afraid.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.afraid.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "ee6a31d21106f3458dd5e3299d51b799b8d0c0f091c109aeb18948e98e48a388",
+      "export_sha256": "6ddee822dd97653c57f945aae2d4ce7f4f5081de2e48030103f81fe67ff7d9a0",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.angry",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.angry.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.angry.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.angry.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "a5c57ae1c1cdec69282f01927d1544b5603bc5ccf8f3128e93f6d8d4f809157c",
+      "export_sha256": "32c870af98673b63884884c1a893ed04903662c12621c09d60d48bf1bd5d5335",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.cold",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.cold.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.cold.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.cold.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "fa4e33fe359f2137bb39cc40f051c0876a5071368fa49395a8384aa7cb21e090",
+      "export_sha256": "fef27e947048fc9a44723ea3d920d6b8dc60fc720cb38b0095f0630fd4843e69",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.tired",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.tired.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.tired.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.tired.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "03411e73104af79f1623d33cb2194f0f43c837505a1446b8ead7faf71266c125",
+      "export_sha256": "95feb1e9eaa0859b0b9742171bb6b5768b1a82b1569d2d3a71e968c25caa210d",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.shock",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.shock.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.shock.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.shock.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "d201a1fab2b9057a71088d8ee45d6bf641dda74cf80839c47889557ecb2ef271",
+      "export_sha256": "bda009e31f7d15b4467c1fbf3f3f7c96604723b38e1bafa0080c8cef9bef3986",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "pface-face-m02.disgust",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/faces/pface-face-m02.disgust.png",
+      "original": "art/pixel-sprites/originals/faces/pface-face-m02.disgust.png",
+      "prompt": "docs/pixel-sprites/prompts/faces/pface-face-m02.disgust.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r2.png",
+          "sha256": "129243c6ffe5543b097d7953d2e77e6512c084000d1330d70f7dc02156a7d59f"
+        }
+      ],
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        1024,
+        1024
+      ],
+      "original_sha256": "24191ddce69973dee377bc67cd09759fbb2a4195264c521b966cfa35c54aecf3",
+      "export_sha256": "1c1f15b66e555ce25b9048b7ac044570b715d25952a4561f9b9f37873ddf76aa",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false
