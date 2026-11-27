@@ -1,0 +1,13 @@
+{
+  "status": "blocked_by_builtin_image_generation_usage_limit",
+  "tool_error": "http429 usage_limit_reached",
+  "reset_utc": "2026-11-27T22:29:30Z",
+  "reset_america_chicago": "2026-11-27T16:29:30-06:00",
+  "next_job": "pface-face-m01.cold",
+  "active_cast_style_portraits": 10,
+  "remaining_cast_style_portraits": 250,
+  "remaining_cast_style_world_face_sheets": 42,
+  "retained_distinct_source_ids": 309,
+  "runtime_imported": false,
+  "notes": "Owner requested matching Valencia and the existing cast. Original anatomy-style drafts remain preserved. No CLI fallback authorized. Continue face corrections before remaining opening equipment; retain hair02 geometry REDO."
+}
