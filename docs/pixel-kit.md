@@ -55,7 +55,8 @@ hundredth of its height.
 Which builds are drawn (`build.needs`): for every recipe, what it wears on its own build; for the player and the
 Soul-Bound, everything they can wear (the shop's gear, the stand-in clothes, every face, hairstyle and extra) on every
 build the creation screen reaches (heights 92 to 110, widths 88 to 124); for the companions, the shop's gear on their
-builds. A part is only drawn where it can be worn, so the packs stay small.
+builds; for the crowds, the townsfolk's clothes and every head on the builds a passer-by can be. A part is only
+drawn where it can be worn, so the packs stay small.
 
 ---
 
@@ -244,7 +245,8 @@ What a drawing function is given, by slot:
 Phase one drew: both bodies on every build; all 20 shared faces; all 48 hairstyles; the 12 beards, 6 ears, 6 horns,
 6 skin marks and 24 pieces of jewellery; the traveller's clothes and the shop's nine armours (each for both bases);
 the opening cast's own clothes (the Soul-Bound, Brannock, Sera, Mira, Kael, Corra, Old Tomas, Grell, the Watch and
-its captain); 23 townsfolk's clothes; 16 helms and hats; 8 capes; the shop's weapons and shields and the cast's own.
+its captain); 26 townsfolk's clothes; 16 helms and hats; 9 capes; the shop's weapons and shields and the cast's own;
+and the 48 things townsfolk carry (`parts/props.py`).
 `python -m tools.pixel.kit.build --list` prints exactly what the recipes still name that the kit hasn't; this is
 that list on the day phase one ended, cut into batches.
 
@@ -262,8 +264,8 @@ that list on the day phase one ended, cut into batches.
 - **Reuse before drawing.** `parts/armor_cast.py` (mantle, mail, cuffs, laces, wraps, pouch), `parts/armor_player.py`
   (mail, scales, quilt, studs, rim, tassets, hem_back, below_belt), `parts/armor_town.py` (shirt, braces, apron,
   long_skirt, shawl, open_coat, satchel), `parts/hair.py` (cap, mass, fall, lock, braid), `parts/helms.py`
-  (under_hair, dome, rim, brim), `parts/capes.py` (drape, hood_down, clasp) and `parts/weapons.py` (_sword, _pole,
-  _axe) may be imported by any batch. They are not to be changed by another batch.
+  (under_hair, dome, rim, brim), `parts/capes.py` (drape, hood_down, clasp), `parts/weapons.py` (_sword, _pole, _axe)
+  and `parts/props.py` may be imported by any batch. They are not to be changed by another batch.
 - **§5's rules for a drawing**, and each id's card in `Story/13-art-prompts.md`.
 - **Checks before a batch's commit**: its review sheets looked at at true size; `python -m tools.pixel.kit.build
   <its packs>` run twice gives the same bytes; the game builds with no warnings; `--validate`; `--simulate selftest`;
@@ -276,13 +278,12 @@ that list on the day phase one ended, cut into batches.
 
 | Batch | Module(s) to create | Pack(s) it owns | Parts |
 | --- | --- | --- | --- |
-| **T. Trades and travellers** | `parts/armor_trades.py` | `armor-trades` | `armor-anselle` `armor-beekeeper` `armor-busker` `armor-caravan` `armor-child-dress` `armor-cider-presser` `armor-fencer` `armor-gannet` `armor-glassblower` `armor-guild-apprentice` `armor-harrow` `armor-levy` `armor-lodge-ranger` `armor-mira-apprentice` `armor-odelle` `armor-pedlar` `armor-pilgrim` `armor-refugee-child` `armor-road` `armor-scholar` `armor-shift` `armor-smuggler` `armor-temple` `armor-woodcutter` |
+| **T. Trades and travellers** | `parts/armor_trades.py` (begun in phase one: Odelle, the refugee child, the busker) | `armor-trades` | `armor-anselle` `armor-beekeeper` `armor-caravan` `armor-child-dress` `armor-cider-presser` `armor-fencer` `armor-gannet` `armor-glassblower` `armor-guild-apprentice` `armor-harrow` `armor-levy` `armor-lodge-ranger` `armor-mira-apprentice` `armor-pedlar` `armor-pilgrim` `armor-road` `armor-scholar` `armor-shift` `armor-smuggler` `armor-temple` `armor-woodcutter` |
 | **C. The court and the great houses** | `parts/armor_court.py` | `armor-court` | `armor-champion` `armor-champion-f` `armor-crane` `armor-elara` `armor-elara-disguise` `armor-elara-field` `armor-elara-queen` `armor-isadora` `armor-leon` `armor-leon-furs` `armor-lord-protector` `armor-morvaine-livery` `armor-morvaine-man` `armor-morvaine-woman` `armor-noble` `armor-noble-gown` `armor-royal-guard` `armor-royal-livery` `armor-severin` `armor-sovereign` `armor-thessaly` `armor-valencia` |
 | **R. The realm's soldiers and the later acts** | `parts/armor_realm.py` | `armor-realm` | `armor-abbey-habit` `armor-abbey-lay` `armor-aldric` `armor-brenna` `armor-brenna-protectorate` `armor-corwin` `armor-davin` `armor-kael-shadow` `armor-maleficio` `armor-maleficio-ascendant` `armor-old-pattern` `armor-pikeman` `armor-prisoner` `armor-protectorate` `armor-protectorate-warden` `armor-recruit` |
 | **F. The enemies** | `parts/foes.py` (armour, faces and helms together: a Hollowed is all three) | `armor-foe` `face-foe` `helm-foe` | `armor-ashfall-raider` `armor-bandit` `armor-blood-wight` `armor-construct-crown` `armor-construct-priest` `armor-construct-stone` `armor-crown-hollowed` `armor-cultist` `armor-drowned` `armor-gilded-knight` `armor-hollowed-chief` `armor-hollowed-climber` `armor-hollowed-footman` `armor-hollowed-hexer` `armor-hollowed-sapper` `armor-sun-scorched` `armor-thornling` `armor-thrall` `armor-thrall-knight` `armor-thrall-knight-f` `armor-unmade-bronze` `armor-varkhul` `armor-varkhul-split` `armor-vorlaith`; `face-blood-wight` `face-construct-crown` `face-construct-priest` `face-construct-vault` `face-crown-hollowed` `face-drowned` `face-hollowed` `face-sun-scorched` `face-thornling` `face-unmade` `face-vorlaith`; `helm-bandit-hood` `helm-bronze-crest` `helm-gilded` `helm-hollowed-hood` `helm-hollowed-kettle` `helm-mordain-beak` `helm-sapper-faceplate` `helm-sapper-goggles` `helm-varkhul` `helm-vesk-wolf` `helm-vorlaith` `helm-vreya-crown` |
-| **H. Crowns, hoods and capes of the realm** | `parts/helms_realm.py`, `parts/capes_realm.py` | `helm-realm` `cape-realm` | `helm-abbey-hood` `helm-bee-veil` `helm-beret` `helm-circlet` `helm-circlet-silver` `helm-corwin` `helm-crown` `helm-crown-dusk-dawn` `helm-crown-thorns` `helm-hood-charcoal` `helm-lace-cap` `helm-morion` `helm-royal-guard` `helm-warden`; `cape-ash` `cape-campaign` `cape-corwin` `cape-elara-hooded` `cape-gilded` `cape-leon` `cape-old-woman` `cape-pedlar-pack` `cape-royal` `cape-severin` `cape-severin-wings` `cape-short-lavender` `cape-tail-bear` `cape-tamsin` `cape-thrall-knight` `cape-valencia` `cape-varkhul` |
+| **H. Crowns, hoods and capes of the realm** | `parts/helms_realm.py`, `parts/capes_realm.py` (begun in phase one: the short lavender cape) | `helm-realm` `cape-realm` | `helm-abbey-hood` `helm-bee-veil` `helm-beret` `helm-circlet` `helm-circlet-silver` `helm-corwin` `helm-crown` `helm-crown-dusk-dawn` `helm-crown-thorns` `helm-hood-charcoal` `helm-lace-cap` `helm-morion` `helm-royal-guard` `helm-warden`; `cape-ash` `cape-campaign` `cape-corwin` `cape-elara-hooded` `cape-gilded` `cape-leon` `cape-old-woman` `cape-pedlar-pack` `cape-royal` `cape-severin` `cape-severin-wings` `cape-tail-bear` `cape-tamsin` `cape-thrall-knight` `cape-valencia` `cape-varkhul` |
 | **W. Weapons of the realm and the enemies** | `parts/weapons_realm.py` | `weapon-realm` `offhand-realm` | `weapon-black-box` `weapon-chief-pick-lantern` `weapon-climber-hook` `weapon-corwin-kit` `weapon-corwin-sword` `weapon-cultist-dagger` `weapon-felling-axe` `weapon-gilded-kit` `weapon-halberd` `weapon-hexer-staff` `weapon-hollowed-sword` `weapon-kael-rapier` `weapon-mace-shield` `weapon-mordain-glaive` `weapon-pike` `weapon-practice-sword` `weapon-protectorate-kit` `weapon-raider-kit` `weapon-relief-kit` `weapon-sapper-pick` `weapon-spear-lantern` `weapon-staff-ring` `weapon-unmade-spear-shield` `weapon-varkhul-greatsword` `weapon-vesk-sword` `weapon-vreya-blade` `weapon-warden-kit`; `offhand-brannock-42` `offhand-chief-pick-lantern` `offhand-corwin-kit` `offhand-gilded-kit` `offhand-kael-rapier` `offhand-mace-shield` `offhand-protectorate-kit` `offhand-raider-kit` `offhand-relief-kit` `offhand-sapper-pick` `offhand-spear-lantern` `offhand-unmade-spear-shield` `offhand-warden-kit` |
-| **P. What townsfolk carry** | `parts/props.py` | `offhand-prop` and `weapon-prop` (phase one's one prop, `weapon-netting-needle` in `weapons.py`, moves into this module first) | `weapon-basket` `weapon-broom` `weapon-coin` `weapon-coin-purse` `weapon-feather-duster` `weapon-flat-cap-held` `weapon-flower-basket` `weapon-folded-shawl` `weapon-glass-lamp` `weapon-hammer-tongs` `weapon-heron-cane` `weapon-lantern` `weapon-ledger-pen` `weapon-letter` `weapon-letters` `weapon-loaf` `weapon-lute` `weapon-mallet` `weapon-map` `weapon-night-flowers` `weapon-oil-lamp` `weapon-peel` `weapon-pilgrim-staff` `weapon-pitchfork` `weapon-quill-letter` `weapon-rag-doll` `weapon-scrolls` `weapon-sketchbook` `weapon-smoker` `weapon-spade` `weapon-spindle` `weapon-stew-pot` `weapon-tack-hammer` `weapon-tankard` `weapon-telescope` `weapon-tin-cup` `weapon-toy-sword` `weapon-walking-stick`; `offhand-crate` `offhand-flower-basket` `offhand-hammer-tongs` `offhand-ledger-pen` `offhand-peel` `offhand-quill-letter` `offhand-silk-bolt` `offhand-sketchbook` `offhand-tack-hammer` |
 
 Every batch can start at once, in parallel. A recipe is whole in the pixel look when its armor, its
 head and what it holds are all drawn, which for the later acts takes its rows in C, R or F together with H and W;
@@ -293,8 +294,8 @@ until then each slot falls back on its own, so the batches can land in any order
 - **Seeing the phase-one art in motion**, piece by piece: the patterns (mail, scale, quilting) on turning limbs, long
   skirts in a run, capes in a swing, each weapon through its own clips. Anything that shimmers gets a quieter pattern.
 - **Crowds.** `PartCatalog.Crowds` gives passers-by a random morph in a range, or a child's, a small one's or a stout
-  one's. `build.needs` draws the stand-in clothes for every build there is, but each trade's clothes only where a
-  recipe wears them: add the crowd's clothes lists and builds to `needs` so a crowd never falls back.
+  one's. `build.needs` draws the `armor-town` pack's clothes and every head on those builds; clothes a crowd can wear
+  from another pack (batch T's trades) need adding to that rule (`needs`' `town` list) when they're drawn.
 - **The menus' thumbnails** (the creation screen's grids of faces and hairstyles) and the portrait wells still show
   the painting; the figure beside them is the kit's. Thumbnails cut from the kit's head would match it.
 - **Faces that speak.** A kit face is a few choices (`parts/faces.py`), so an expression (the brief's §3.3: the

@@ -42,6 +42,12 @@ PLAYER_WIDTHS = range(88, 128, 4)
 #: The party, who can be dressed in anything from the shop.
 PARTY = ("soulbound", "sera", "mira", "kael", "brannock")
 
+#: The builds a passer-by can be (PartCatalog.Crowds): a morph anywhere from 0.96 to 1.04 tall and 0.94 to 1.06 wide,
+#: or a child's, a small one's or a stout one's. They wear the townsfolk's clothes (the armor-town pack).
+CROWD_HEIGHTS = range(96, 106, 2)
+CROWD_WIDTHS = range(96, 112, 4)
+CROWD_OTHERS = ((72, 80), (74, 84), (86, 128))
+
 #: The stand-ins everyone without their own clothes wears, and so needed for every build there is.
 STAND_INS = ("armor-traveller", "armor-traveller-f")
 
@@ -193,6 +199,25 @@ def needs():
         for pid, entry in registry.PARTS.items():
             if entry.scope == "head" and entry.pack in ("face", "hair", "extra") and build.base in entry.bases:
                 want(pid, build)
+    # The crowds: the townsfolk's clothes and every head, on every build a passer-by can be.
+    def base_of(pid):
+        painted = f["parts"].get(pid)
+        if painted:
+            return rig.LETTER[painted["base"]]
+        on = {rig.LETTER[r["base"]] for r in f["recipes"].values() if r.get("armor") == pid}
+        return on.pop() if len(on) == 1 else None
+
+    town = sorted(pid for pid, entry in registry.PARTS.items() if entry.pack == "armor-town")
+    for base in "mf":
+        crowd = [Build(base, hp, wp) for hp in CROWD_HEIGHTS for wp in CROWD_WIDTHS] + [Build(base, hp, wp) for hp, wp in CROWD_OTHERS]
+        for build in crowd:
+            bare(build)
+            for pid in town:
+                if base_of(pid) in (base, None):
+                    want(pid, build)
+            for pid, entry in registry.PARTS.items():
+                if entry.scope == "head" and entry.pack in ("face", "hair", "extra") and build.base in entry.bases:
+                    want(pid, build)
     return need
 
 

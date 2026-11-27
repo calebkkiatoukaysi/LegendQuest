@@ -63,9 +63,9 @@ def draw_face(L, head, spec):
         for x in (bx, bx + 1, bx + 2, fx, fx + 1):
             eye(x, e, LINE)
         L.dot(bx, e + 1, "eye-white", BASE)
-        eye(bx + 1, e + 1, BASE)
+        eye(bx + 1, e + 1, SHADOW)
         eye(bx + 2, e + 1, DEEP)
-        eye(fx, e + 1, BASE)
+        eye(fx, e + 1, SHADOW)
         eye(fx + 1, e + 1, DEEP)
         if eyes == "big":
             # A taller eye: the iris runs up into the lid's row with a glint on it, the lid a row higher.
@@ -82,22 +82,22 @@ def draw_face(L, head, spec):
         for x in (bx, bx + 1, bx + 2, fx, fx + 1):
             eye(x, e, LINE)
         L.dot(bx, e + 1, "eye-white", SHADOW)
-        eye(bx + 1, e + 1, BASE)
+        eye(bx + 1, e + 1, SHADOW)
         eye(bx + 2, e + 1, DEEP)
-        eye(fx, e + 1, BASE)
+        eye(fx, e + 1, SHADOW)
         eye(fx + 1, e + 1, DEEP)
     elif eyes == "lidded":
         for x in (bx, bx + 1, bx + 2, fx, fx + 1):
             skin(x, e, SHADOW)
             eye(x, e + 1, LINE)
-        eye(bx + 1, e + 1, BASE)
-        eye(fx, e + 1, BASE)
+        eye(bx + 1, e + 1, SHADOW)
+        eye(fx, e + 1, SHADOW)
         if lashes:
             eye(bx - 1, e + 1, LINE)
     else:  # small
         eye(bx + 1, e, LINE)
         eye(bx + 2, e, LINE)
-        eye(bx + 1, e + 1, BASE)
+        eye(bx + 1, e + 1, SHADOW)
         eye(bx + 2, e + 1, DEEP)
         eye(fx, e, LINE)
         eye(fx, e + 1, DEEP)

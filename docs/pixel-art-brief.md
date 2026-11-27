@@ -132,6 +132,11 @@ foregrounds and isolated room layers:** flat `#FF00FF` magenta.
 
 ## 3. Characters (the skeleton and mix-and-match armour)
 
+> **Changed 2026-11-26.** The owner's direction is now that characters are drawn as native pixel art rather than
+> converted from the painted parts. `docs/pixel-kit.md` is how: the same skeleton, slots and catalogue, with every
+> part drawn by code on the art-pixel grid (`tools/pixel/kit`), and the converter below kept only for whatever the kit
+> hasn't drawn yet. §3.1 and §3.2 (repainting parts for the converter) are no longer the plan for characters.
+
 **Nothing about the skeleton or customisation changes.** Every person is still the shared base body wearing an armour
 painted in 13 pieces (one per bone), a cape, a helm or hairstyle, extras and held items, with the head's features from
 a face. The game still puts the pieces on the skeleton and plays the same clips. Only the art inside each piece

@@ -7547,3 +7547,9 @@ Content/Characters/Kit/offhand-realm.kit - created by Caleb Kiatoukaysi for Lege
 Content/Characters/Kit/offhand-prop.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (what townsfolk carry in the far hand) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
 
 Content/Characters/Kit/armor-trades.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the clothes of the trades and the travellers) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
+
+tools/pixel/kit/parts/armor_trades.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/capes_realm.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/pixel/kit/parts/props.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)

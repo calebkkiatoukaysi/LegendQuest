@@ -205,15 +205,6 @@ def a_bow(p, on):
     bow(L, s, top, bottom, belly * sign, "wood" if p.id != "weapon-sera-longbow" else "wood-pale", tips="horn")
 
 
-@part("weapon-netting-needle", slot="weapon", pack="weapon-prop")
-def netting_needle(p, on):
-    """Corra's wooden netting needle, threaded with tarred twine."""
-    L = p["weapon"]
-    L.put(limb((0, 3), (1.5, -8), [(0, 1.0), (0.7, 1.3), (1, 0.5)]), "wood-pale")
-    L.stroke([(0, 3), (-1, 7), (1, 10)], "tar", BASE)
-    L.dots([(1, -3), (1, -4)], "tar", BASE, keep=False)
-
-
 @part("weapon-ember-dagger", slot="weapon", pack="weapon")
 def ember_dagger(p, on):
     """The Ember Dagger: a dark blade with a glowing edge and an ember set in its guard."""
