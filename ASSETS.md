@@ -7530,6 +7530,8 @@ tools/pixel/kit/parts/extras.py - written by Caleb Kiatoukaysi for Legend Quest,
 
 tools/pixel/kit/parts/helms.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
+tools/pixel/kit/parts/helms_realm.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
 Content/Characters/Kit/face-foe.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the faces of the Hollowed, the constructs and the other monsters in human shape) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
 
 Content/Characters/Kit/helm-realm.kit - created by Caleb Kiatoukaysi for Legend Quest, native pixel-art character parts (the crowns, hoods and helms of the court and the realm) as palette-indexed pieces, generated procedurally by tools/pixel/kit/build.py, released under public domain
