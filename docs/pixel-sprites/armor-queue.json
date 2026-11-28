@@ -1005,7 +1005,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-man.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-morvaine-man.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-morvaine-woman",
@@ -1014,7 +1014,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-woman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-morvaine-woman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-shift",
@@ -1023,7 +1023,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-shift.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-shift.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-morvaine-livery",
@@ -1032,7 +1032,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-livery.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-morvaine-livery.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-abbey-lay",
@@ -1041,7 +1041,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-abbey-lay.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-abbey-lay.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-prisoner",
@@ -1050,7 +1050,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-prisoner.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-prisoner.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-davin",
@@ -1059,7 +1059,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-davin.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-davin.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-vorlaith",
@@ -1068,7 +1068,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-vorlaith.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-vorlaith.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-guild-apprentice",
@@ -1077,7 +1077,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-guild-apprentice.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-guild-apprentice.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elara-field",
@@ -1086,7 +1086,7 @@
     "parent_outfit": "armor-elara",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-field.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elara-field.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elara-queen",

@@ -5,10 +5,10 @@
     "P1": 26,
     "P2": 41
   },
-  "saved_sources": 111,
-  "pending_generation": 30,
+  "saved_sources": 121,
+  "pending_generation": 20,
   "template_hashes": "pass",
   "dependency_order": "pass",
   "standalone_prompt_exports": "pass",
-  "next_armor": "armor-morvaine-man"
+  "next_armor": "armor-elara-queen"
 }
