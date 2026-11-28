@@ -54,3 +54,5 @@ Armor priority update27 November:owner requested continued armor work. All141 St
 Armor checkpoint27 November: 11 of141 source outfits saved, including both cove cuts, Sera, Mira, Kael, Brannock, Corra and sailor. Kael cape/hood removed in a preserved revision; remaining Elara/pilgrim prompts strip obsolete separate-slot instructions. Dimensions/source/reference integrity and credits pass. Exact geometry/grid/palette/key and runtime acceptance remain pending. Next armor-odelle.
 
 Armor checkpoint27 November: 21 of141 source outfits saved. Added Odelle, fisher, Red Gull, Grell with steel hook, Watch, Watch captain, clerk and three refugee outfits. Originals and prompts retained. Dimensions/source/reference integrity and credits pass. Exact geometry/grid/palette/key and runtime acceptance remain pending. Next armor-glassblower.
+
+Armor checkpoint27 November: 35 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-temple.

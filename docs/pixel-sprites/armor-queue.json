@@ -195,7 +195,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-glassblower.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-glassblower.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elara",
@@ -204,7 +204,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elara.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elara-disguise",
@@ -213,7 +213,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-disguise.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elara-disguise.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-leon",
@@ -222,7 +222,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leon.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-leon.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-crane",
@@ -231,7 +231,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crane.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-crane.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-royal-livery",
@@ -240,7 +240,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-royal-livery.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-royal-livery.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-royal-guard",
@@ -249,7 +249,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-royal-guard.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-royal-guard.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-tavern",
@@ -258,7 +258,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-tavern.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-tavern.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-tavern-m",
@@ -267,7 +267,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-tavern-m.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-tavern-m.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-villager-woman",
@@ -276,7 +276,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-villager-woman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-villager-woman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-villager-man",
@@ -285,7 +285,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-villager-man.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-villager-man.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elder-woman",
@@ -294,7 +294,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elder-woman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elder-woman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-merchant",
@@ -303,7 +303,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-merchant.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-merchant.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-busker",
@@ -312,7 +312,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-busker.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-busker.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-temple",
