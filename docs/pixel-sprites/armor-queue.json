@@ -501,7 +501,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-stone.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-construct-stone.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-padded",
@@ -510,7 +510,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-padded.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-padded.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-leather",
@@ -519,7 +519,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leather.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-leather.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-studded",
@@ -528,7 +528,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-studded.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-studded.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hide",
@@ -537,7 +537,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hide.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hide.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-chain-shirt",
@@ -546,7 +546,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-shirt.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-chain-shirt.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-chain-mail",
@@ -555,7 +555,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-mail.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-chain-mail.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-scale",
@@ -564,7 +564,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scale.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-scale.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-plate",
@@ -573,7 +573,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-plate.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-plate.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-mage-robes",
@@ -582,7 +582,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mage-robes.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-mage-robes.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-padded-f",
