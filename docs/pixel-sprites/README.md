@@ -56,3 +56,5 @@ Armor checkpoint27 November: 11 of141 source outfits saved, including both cove 
 Armor checkpoint27 November: 21 of141 source outfits saved. Added Odelle, fisher, Red Gull, Grell with steel hook, Watch, Watch captain, clerk and three refugee outfits. Originals and prompts retained. Dimensions/source/reference integrity and credits pass. Exact geometry/grid/palette/key and runtime acceptance remain pending. Next armor-glassblower.
 
 Armor checkpoint27 November: 35 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-temple.
+
+Armor checkpoint27 November: 45 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-smith.

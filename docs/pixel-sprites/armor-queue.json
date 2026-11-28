@@ -321,7 +321,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-temple.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-temple.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-urchin",
@@ -330,7 +330,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-urchin.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-urchin.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-urchin-f",
@@ -339,7 +339,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-urchin-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-urchin-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-fencer",
@@ -348,7 +348,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-fencer.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-fencer.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-lodge-ranger",
@@ -357,7 +357,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-lodge-ranger.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-lodge-ranger.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-noble",
@@ -366,7 +366,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-noble.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-noble.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-noble-gown",
@@ -375,7 +375,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-noble-gown.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-noble-gown.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-elder-coat",
@@ -384,7 +384,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elder-coat.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elder-coat.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-trader",
@@ -393,7 +393,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-trader.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-trader.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-baker",
@@ -402,7 +402,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-baker.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-baker.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-smith",
