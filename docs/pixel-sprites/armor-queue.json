@@ -1095,7 +1095,7 @@
     "parent_outfit": "armor-elara",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-queen.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-elara-queen.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-leon-furs",
@@ -1104,7 +1104,7 @@
     "parent_outfit": "armor-leon",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leon-furs.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-leon-furs.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-brenna-protectorate",
@@ -1113,7 +1113,7 @@
     "parent_outfit": "armor-brenna",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brenna-protectorate.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-brenna-protectorate.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-thrall",
@@ -1122,7 +1122,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-thrall.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-thrall-knight",
@@ -1131,7 +1131,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall-knight.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-thrall-knight-f",
@@ -1140,7 +1140,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall-knight-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-thrall-knight-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-gilded-knight",
@@ -1149,7 +1149,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-gilded-knight.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-gilded-knight.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-drowned",
@@ -1158,7 +1158,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-drowned.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-drowned.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-blood-wight",
@@ -1167,7 +1167,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-blood-wight.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-blood-wight.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-sun-scorched",
@@ -1176,7 +1176,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sun-scorched.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-sun-scorched.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-thornling",

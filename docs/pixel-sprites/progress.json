@@ -12447,6 +12447,302 @@
       "original_sha256": "033f97b5606f9ed34f2debbd5a041076900313b92891a1d09dc6c4b6bb3f5993",
       "export_sha256": "033f97b5606f9ed34f2debbd5a041076900313b92891a1d09dc6c4b6bb3f5993",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-elara-queen",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-elara-queen.png",
+      "original": "art/pixel-sprites/originals/armors/armor-elara-queen.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-elara-queen.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-elara.png",
+          "sha256": "b5122f26bd33e46476fc543bb1b72d6c83a865e08aca603e9522767c92575faf"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "64402d87ba5bf7800f00cf40a96b084cc654fdb6637088641dc9756ba879452e",
+      "export_sha256": "64402d87ba5bf7800f00cf40a96b084cc654fdb6637088641dc9756ba879452e",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-leon-furs",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-leon-furs.png",
+      "original": "art/pixel-sprites/originals/armors/armor-leon-furs.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-leon-furs.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-leon.png",
+          "sha256": "b296053466f58d742fa266e45c55b18dc6abd6ae75f26fc3cac3b62808b2edaf"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "6fa931f34561981f30c5ee54b5923a071820d4c345cf9ab5af2c673393b407c3",
+      "export_sha256": "6fa931f34561981f30c5ee54b5923a071820d4c345cf9ab5af2c673393b407c3",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-brenna-protectorate",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-brenna-protectorate.png",
+      "original": "art/pixel-sprites/originals/armors/armor-brenna-protectorate.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-brenna-protectorate.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-brenna.png",
+          "sha256": "b7432f6676345e1f033da88538671c07697d72ced19185b1752caccbf21a6c94"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "4a00a4e5cb410a71f85d44ffd0e5c9db67d0fb2e3efc9a6dc9ff433a1f737b80",
+      "export_sha256": "4a00a4e5cb410a71f85d44ffd0e5c9db67d0fb2e3efc9a6dc9ff433a1f737b80",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-thrall",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-thrall.png",
+      "original": "art/pixel-sprites/originals/armors/armor-thrall.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "e598320f9304552be8670d34c53d98ac9e412595289b4b8f3c52ded34f4d5673",
+      "export_sha256": "e598320f9304552be8670d34c53d98ac9e412595289b4b8f3c52ded34f4d5673",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-thrall-knight",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
+      "original": "art/pixel-sprites/originals/armors/armor-thrall-knight.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall-knight.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "7f2af8d40c6e93a14e2f9cfefb1a07c376e150b43a225fa04860e69fc79f6135",
+      "export_sha256": "7f2af8d40c6e93a14e2f9cfefb1a07c376e150b43a225fa04860e69fc79f6135",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-thrall-knight-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-thrall-knight-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-thrall-knight-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall-knight-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-thrall-knight.png",
+          "sha256": "7f2af8d40c6e93a14e2f9cfefb1a07c376e150b43a225fa04860e69fc79f6135"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "0acba4c1f99191fbb38a5566bf285f69194e24f492f49c127718d19724c98315",
+      "export_sha256": "0acba4c1f99191fbb38a5566bf285f69194e24f492f49c127718d19724c98315",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-gilded-knight",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-gilded-knight.png",
+      "original": "art/pixel-sprites/originals/armors/armor-gilded-knight.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-gilded-knight.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "81783b0544b2a981be6c0f284faae39797a93f4e488f8970a14bdca270fd4a93",
+      "export_sha256": "81783b0544b2a981be6c0f284faae39797a93f4e488f8970a14bdca270fd4a93",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-drowned",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-drowned.png",
+      "original": "art/pixel-sprites/originals/armors/armor-drowned.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-drowned.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "3301a7608db1836a18771e70e78dd1d76e88155b15ff75dbfe626c5ef2e96a51",
+      "export_sha256": "3301a7608db1836a18771e70e78dd1d76e88155b15ff75dbfe626c5ef2e96a51",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-blood-wight",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-blood-wight.png",
+      "original": "art/pixel-sprites/originals/armors/armor-blood-wight.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-blood-wight.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "514a938d22f888d6c7d47cbe8801c9c96c6836d0582f61ee992e83cce6b27bb3",
+      "export_sha256": "514a938d22f888d6c7d47cbe8801c9c96c6836d0582f61ee992e83cce6b27bb3",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-sun-scorched",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-sun-scorched.png",
+      "original": "art/pixel-sprites/originals/armors/armor-sun-scorched.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-sun-scorched.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "a6462afc9993e0f2256ebf72415178a06b615a27f03c430e9bab835af75dfaaa",
+      "export_sha256": "a6462afc9993e0f2256ebf72415178a06b615a27f03c430e9bab835af75dfaaa",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false
