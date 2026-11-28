@@ -12743,6 +12743,290 @@
       "original_sha256": "a6462afc9993e0f2256ebf72415178a06b615a27f03c430e9bab835af75dfaaa",
       "export_sha256": "a6462afc9993e0f2256ebf72415178a06b615a27f03c430e9bab835af75dfaaa",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-thornling",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-thornling.png",
+      "original": "art/pixel-sprites/originals/armors/armor-thornling.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-thornling.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "4c2f5897e197856703a141c360d8119bf01f8b482ab779431d3f103949c35749",
+      "export_sha256": "4c2f5897e197856703a141c360d8119bf01f8b482ab779431d3f103949c35749",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-construct-priest",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-construct-priest.png",
+      "original": "art/pixel-sprites/originals/armors/armor-construct-priest.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-construct-priest.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "7ad704a61d2d68c2e990c7328ad9f6b831e7ad7437a1d450620cfe930eecfa5a",
+      "export_sha256": "7ad704a61d2d68c2e990c7328ad9f6b831e7ad7437a1d450620cfe930eecfa5a",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-smuggler",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-smuggler.png",
+      "original": "art/pixel-sprites/originals/armors/armor-smuggler.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-smuggler.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "6d9fa8de29ac2929442aef7845a98cb0633f4082dc4b076dbab5ae6c235dbcb1",
+      "export_sha256": "6d9fa8de29ac2929442aef7845a98cb0633f4082dc4b076dbab5ae6c235dbcb1",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-protectorate",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-protectorate.png",
+      "original": "art/pixel-sprites/originals/armors/armor-protectorate.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-protectorate.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "938e059dbb2b2c8c0748eb44de1993c67df7cfc9fc1311accd9cf27583fbb82f",
+      "export_sha256": "938e059dbb2b2c8c0748eb44de1993c67df7cfc9fc1311accd9cf27583fbb82f",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-protectorate-warden",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-protectorate-warden.png",
+      "original": "art/pixel-sprites/originals/armors/armor-protectorate-warden.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-protectorate-warden.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "735d06b27fd7a5a53da3118ec3134c0449657bec435369bf8ebaa98f7bcd49a9",
+      "export_sha256": "735d06b27fd7a5a53da3118ec3134c0449657bec435369bf8ebaa98f7bcd49a9",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-construct-crown",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-construct-crown.png",
+      "original": "art/pixel-sprites/originals/armors/armor-construct-crown.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-construct-crown.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "aff1cc706eba2d7510c1d4307384d6a1dfec7b72110ec405da770b8f178c7117",
+      "export_sha256": "aff1cc706eba2d7510c1d4307384d6a1dfec7b72110ec405da770b8f178c7117",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-unmade-bronze",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-unmade-bronze.png",
+      "original": "art/pixel-sprites/originals/armors/armor-unmade-bronze.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-unmade-bronze.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "693f06c8660d9c5fb077fbdc3f3931bbcb0950eb53769f86d71d989f6b1a7d17",
+      "export_sha256": "693f06c8660d9c5fb077fbdc3f3931bbcb0950eb53769f86d71d989f6b1a7d17",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-pikeman",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-pikeman.png",
+      "original": "art/pixel-sprites/originals/armors/armor-pikeman.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-pikeman.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "ada86f7a868a3a803aa84a5b04c291913fbf6b4de63dcbd246c31d3e7e6cfdc1",
+      "export_sha256": "ada86f7a868a3a803aa84a5b04c291913fbf6b4de63dcbd246c31d3e7e6cfdc1",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-ashfall-raider",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-ashfall-raider.png",
+      "original": "art/pixel-sprites/originals/armors/armor-ashfall-raider.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-ashfall-raider.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "83856a0b7eebc3890667cc534c0c823a22dd50f88f3afc65a7f4911f6faabbf1",
+      "export_sha256": "83856a0b7eebc3890667cc534c0c823a22dd50f88f3afc65a7f4911f6faabbf1",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-crown-hollowed",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-crown-hollowed.png",
+      "original": "art/pixel-sprites/originals/armors/armor-crown-hollowed.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-crown-hollowed.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "070db0b925827dcedf61ed952d44f49e84279ed598c696689edf33744ef73bb2",
+      "export_sha256": "070db0b925827dcedf61ed952d44f49e84279ed598c696689edf33744ef73bb2",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false

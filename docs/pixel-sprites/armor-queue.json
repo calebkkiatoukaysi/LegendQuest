@@ -1185,7 +1185,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thornling.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-thornling.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-construct-priest",
@@ -1194,7 +1194,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-priest.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-construct-priest.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-smuggler",
@@ -1203,7 +1203,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-smuggler.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-smuggler.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-protectorate",
@@ -1212,7 +1212,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-protectorate.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-protectorate.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-protectorate-warden",
@@ -1221,7 +1221,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-protectorate-warden.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-protectorate-warden.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-construct-crown",
@@ -1230,7 +1230,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-crown.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-construct-crown.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-unmade-bronze",
@@ -1239,7 +1239,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-unmade-bronze.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-unmade-bronze.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-pikeman",
@@ -1248,7 +1248,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pikeman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-pikeman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-ashfall-raider",
@@ -1257,7 +1257,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-ashfall-raider.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-ashfall-raider.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-crown-hollowed",
@@ -1266,6 +1266,6 @@
     "parent_outfit": "armor-hollowed-footman",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crown-hollowed.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-crown-hollowed.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   }
 ]

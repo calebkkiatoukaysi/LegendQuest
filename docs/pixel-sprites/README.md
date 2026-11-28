@@ -76,3 +76,7 @@ Armor checkpoint27 November: 111 of141 source outfits saved. Originals and promp
 Armor checkpoint27 November: 121 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-elara-queen.
 
 Armor checkpoint27 November: 131 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-thornling.
+
+Armor checkpoint27 November: 141 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next None.
+
+Armor source tranche complete: all141 Story section5 outfits saved (74 P0,26 P1,41 P2). Every export has its generation original, exact prompt and reference fingerprints. This is source-art completion only. Generated geometry, coarse-grid alignment, palette/key cleanup, slot separation and runtime fitting are not accepted. Repeated chain, stud, quilting, embroidery and magical-effect details need simplifying in conversion; ascendant coat flares, special creature hands and skirts need careful fitting. No runtime files changed. Cast-style face corrections and remaining non-armor sprite categories are still outstanding.
