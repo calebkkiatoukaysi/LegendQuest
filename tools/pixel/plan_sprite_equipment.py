@@ -98,6 +98,13 @@ def main(all_armors=False):
     saved = {r['id'] for r in json.loads((DOCS / 'progress.json').read_text(encoding='utf-8'))['images']}
     for job in jobs:
         name = job['id']
+        if job['relative'].startswith('armors/') and name not in saved:
+            # Remove obsolete separate-slot instructions instead of leaving conflicting requests.
+            job['prompt'] = (job['prompt']
+                .replace('; a short royal-blue cape over the near shoulder only, fastened with a gold sun-shaped clasp', '')
+                .replace('with its hood down, belted with a rope', 'with an open collar, belted with a rope')
+                .replace('change ONLY the cape: replace the short one-shoulder cape with a short white-and-gold mantle over both shoulders, and put',
+                         'change ONLY the hip accessory: put'))
         if name.startswith('armor-') and name.endswith('-f') and name[:-2] in known and name not in saved:
             matching = 'tools/source/pixel/sprites/armors/' + name[:-2] + '.png'
             if not any(r['path'] == matching for r in job['references']):

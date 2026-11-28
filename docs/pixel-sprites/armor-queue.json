@@ -33,7 +33,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-cove.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-child-cove.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-child-cove-f",
@@ -42,7 +42,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-cove-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-child-cove-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-sera",
@@ -51,7 +51,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sera.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-sera.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-mira",
@@ -60,7 +60,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mira.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-mira.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-kael",
@@ -69,7 +69,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-kael.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-kael.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-brannock",
@@ -78,7 +78,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brannock.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-brannock.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-corra",
