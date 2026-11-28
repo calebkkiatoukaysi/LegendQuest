@@ -8249,3 +8249,23 @@ tools/source/pixel/sprites/armors/armor-scale.png - pixel sprite source supplied
 tools/source/pixel/sprites/armors/armor-plate.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
 
 tools/source/pixel/sprites/armors/armor-mage-robes.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-padded-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-leather-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-studded-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-hide-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-chain-shirt-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-chain-mail-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-plate-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mage-robes-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-champion.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.

@@ -591,7 +591,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-padded-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-padded-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-leather-f",
@@ -600,7 +600,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leather-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-leather-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-studded-f",
@@ -609,7 +609,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-studded-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-studded-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hide-f",
@@ -618,7 +618,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hide-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hide-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-chain-shirt-f",
@@ -627,7 +627,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-shirt-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-chain-shirt-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-chain-mail-f",
@@ -636,7 +636,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-mail-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-chain-mail-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-scale-f",
@@ -645,7 +645,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scale-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-scale-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-plate-f",
@@ -654,7 +654,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-plate-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-plate-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-mage-robes-f",
@@ -663,7 +663,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mage-robes-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-mage-robes-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-champion",
@@ -672,7 +672,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-champion.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-champion.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-champion-f",

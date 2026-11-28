@@ -10815,6 +10815,322 @@
       "original_sha256": "bb09c9779273e414531dec27baa4771c9863670b73164f8589684c92a6b8ae32",
       "export_sha256": "bb09c9779273e414531dec27baa4771c9863670b73164f8589684c92a6b8ae32",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-padded-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-padded-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-padded-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-padded-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-padded.png",
+          "sha256": "1d23039d1ca4e6e18fae4c8112bc21433a674461e9de9fdb41ff877b8e94839c"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "19c1fe09715276855eb084f3ecf6c27347d22d490b056dbf9f1a07ef2f515dcd",
+      "export_sha256": "19c1fe09715276855eb084f3ecf6c27347d22d490b056dbf9f1a07ef2f515dcd",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-leather-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-leather-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-leather-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-leather-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-leather.png",
+          "sha256": "3a4b4be672e936a5d583604bd27dbe3a22cbd2739fbafb8d67b0fcb55be8a775"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "dc9c69ffa46da80edd87f5b5297978a976967ef079a9249b589f35ad38c00404",
+      "export_sha256": "dc9c69ffa46da80edd87f5b5297978a976967ef079a9249b589f35ad38c00404",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-studded-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-studded-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-studded-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-studded-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-studded.png",
+          "sha256": "036408151d39268277d7db5d7414d582390df09df837b058bccf2fa1fdbd8659"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "789824973c39fe3491ddc37a8b985ff0c1f30421ca8cf483d56774161f132892",
+      "export_sha256": "789824973c39fe3491ddc37a8b985ff0c1f30421ca8cf483d56774161f132892",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-hide-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-hide-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-hide-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-hide-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hide.png",
+          "sha256": "7f1e7d5fa6471b233e3d01f29fa8a3dad5ce12843dad86400146f318900665c3"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "cbba95f3339de606741f1f2e8451311cd9e785519f0dd911fad4f18d735fe569",
+      "export_sha256": "cbba95f3339de606741f1f2e8451311cd9e785519f0dd911fad4f18d735fe569",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-chain-shirt-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-chain-shirt-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-chain-shirt-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-shirt-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-chain-shirt.png",
+          "sha256": "05a6e6cd0433ad170fa866718228440866ecc6b045604ac3fd6b1fdb7c933983"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "5b555f50a4ee9a1deca08d3021bbfe1845ab4f44c6253d1554ae6437377ad1d4",
+      "export_sha256": "5b555f50a4ee9a1deca08d3021bbfe1845ab4f44c6253d1554ae6437377ad1d4",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-chain-mail-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-chain-mail-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-chain-mail-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-mail-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-chain-mail.png",
+          "sha256": "4346c1174d19fd10c716683ffe8f8ef22959850e66d461a63931ec146b57ca3e"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "123ac1ec8afe7f0f2670598864d4e31b7fd1931c3d2c20de0ec6830b0c9659b0",
+      "export_sha256": "123ac1ec8afe7f0f2670598864d4e31b7fd1931c3d2c20de0ec6830b0c9659b0",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-scale-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-scale-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-scale-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-scale-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-scale.png",
+          "sha256": "2a0b88c41537d3e23405ce446b3f3ea28b1a062fbfa35b933b9de1f23751f8ee"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "885fe512d9511c85a72fa103299cee42f3fab38b395e7626a81a0031cf78bcf3",
+      "export_sha256": "885fe512d9511c85a72fa103299cee42f3fab38b395e7626a81a0031cf78bcf3",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-plate-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-plate-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-plate-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-plate-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-plate.png",
+          "sha256": "da80ec789b14bb86e524e5cce5e5475c2e84f36d15ed0c92f9585e64ef882d35"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "e48cd6938fc29f34da79db116291e11bdb50b8796f9fa4a161b857205b688d69",
+      "export_sha256": "e48cd6938fc29f34da79db116291e11bdb50b8796f9fa4a161b857205b688d69",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-mage-robes-f",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-mage-robes-f.png",
+      "original": "art/pixel-sprites/originals/armors/armor-mage-robes-f.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-mage-robes-f.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-mage-robes.png",
+          "sha256": "bb09c9779273e414531dec27baa4771c9863670b73164f8589684c92a6b8ae32"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "a3646d1baf0b04daf93b4edf42c5ae2d849021fa1e2179573e6d5b65e90025a2",
+      "export_sha256": "a3646d1baf0b04daf93b4edf42c5ae2d849021fa1e2179573e6d5b65e90025a2",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-champion",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-champion.png",
+      "original": "art/pixel-sprites/originals/armors/armor-champion.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-champion.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "1333b7a136751492ca778128adb0a5afa396ad5ac8403d5db667cb0293565980",
+      "export_sha256": "1333b7a136751492ca778128adb0a5afa396ad5ac8403d5db667cb0293565980",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false
