@@ -681,7 +681,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-champion-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-champion-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-mira-apprentice",
@@ -690,7 +690,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mira-apprentice.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-mira-apprentice.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-clerk-f",
@@ -699,7 +699,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-clerk-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-clerk-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-refugee-man-f",
@@ -708,7 +708,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-man-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-refugee-man-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-crane-f",
@@ -717,7 +717,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crane-f.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-crane-f.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-caravan",
@@ -726,7 +726,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-caravan.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-caravan.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-aldric",
@@ -735,7 +735,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-aldric.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-aldric.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-recruit",
@@ -744,7 +744,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-recruit.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-recruit.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-thessaly",
@@ -753,7 +753,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thessaly.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-thessaly.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-brenna",
@@ -762,7 +762,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brenna.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-brenna.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-gannet",
