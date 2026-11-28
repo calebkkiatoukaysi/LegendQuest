@@ -66,3 +66,5 @@ Armor checkpoint27 November: 65 of141 source outfits saved. Originals and prompt
 Armor checkpoint27 November: 75 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-champion-f.
 
 Armor checkpoint27 November: 85 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-gannet.
+
+Armor checkpoint27 November: 95 of141 source outfits saved. Originals and prompts retained. Dimensions/source/reference integrity and asset credits pass; exact geometry/grid/palette/key and runtime acceptance pending. Next armor-hollowed-climber.

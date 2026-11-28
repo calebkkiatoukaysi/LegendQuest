@@ -771,7 +771,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-gannet.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-gannet.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-cider-presser",
@@ -780,7 +780,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-cider-presser.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-cider-presser.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-levy",
@@ -789,7 +789,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-levy.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-levy.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-harrow",
@@ -798,7 +798,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-harrow.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-harrow.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-woodcutter",
@@ -807,7 +807,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-woodcutter.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-woodcutter.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-maleficio",
@@ -816,7 +816,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maleficio.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-maleficio.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-scholar",
@@ -825,7 +825,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scholar.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-scholar.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-old-pattern",
@@ -834,7 +834,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-old-pattern.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-old-pattern.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-pedlar",
@@ -843,7 +843,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pedlar.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-pedlar.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-varkhul",
@@ -852,7 +852,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-varkhul.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-varkhul.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hollowed-climber",
