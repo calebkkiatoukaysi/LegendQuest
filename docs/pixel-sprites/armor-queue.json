@@ -87,7 +87,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-corra.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-corra.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-sailor",
@@ -96,7 +96,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sailor.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-sailor.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-odelle",
@@ -105,7 +105,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-odelle.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-odelle.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-fisher",
@@ -114,7 +114,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-fisher.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-fisher.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-red-gull",
@@ -123,7 +123,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-red-gull.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-red-gull.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-grell",
@@ -132,7 +132,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-grell.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-grell.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-watch",
@@ -141,7 +141,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-watch.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-watch.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-watch-captain",
@@ -150,7 +150,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-watch-captain.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-watch-captain.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-clerk",
@@ -159,7 +159,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-clerk.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-clerk.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-refugee-woman",
@@ -168,7 +168,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-woman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-refugee-woman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-refugee-man",
@@ -177,7 +177,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-man.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-refugee-man.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-refugee-child",
@@ -186,7 +186,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-child.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-refugee-child.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-glassblower",
