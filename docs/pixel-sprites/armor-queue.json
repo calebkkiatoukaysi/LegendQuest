@@ -411,7 +411,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-smith.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-smith.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-road",
@@ -420,7 +420,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-road.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-road.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-courier",
@@ -429,7 +429,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-courier.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-courier.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-pilgrim",
@@ -438,7 +438,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pilgrim.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-pilgrim.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-porter",
@@ -447,7 +447,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-porter.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-porter.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-maid",
@@ -456,7 +456,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maid.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-maid.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hollowed-footman",
@@ -465,7 +465,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-footman.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hollowed-hexer",
@@ -474,7 +474,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-hexer.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hollowed-hexer.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hollowed-sapper",
@@ -483,7 +483,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-sapper.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hollowed-sapper.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-hollowed-chief",
@@ -492,7 +492,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-chief.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hollowed-chief.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-construct-stone",
