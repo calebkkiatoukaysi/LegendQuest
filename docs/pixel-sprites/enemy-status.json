@@ -1,0 +1,27 @@
+{
+  "status": "core_enemy_source_generation_complete",
+  "creature_designs": 4,
+  "ten_pose_sheets": 4,
+  "modular_enemy_head_sheets": 2,
+  "unique_enemy_heads": 11,
+  "runtime_imported": false,
+  "source_files": [
+    "tools/source/pixel/sprites/creatures/creature-sea-wraith.look.png",
+    "tools/source/pixel/sprites/creatures/creature-sea-wraith.frames.png",
+    "tools/source/pixel/sprites/creatures/creature-gloomfang.look.png",
+    "tools/source/pixel/sprites/creatures/creature-gloomfang.frames.png",
+    "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
+    "tools/source/pixel/sprites/creatures/creature-vault-construct.frames.png",
+    "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
+    "tools/source/pixel/sprites/creatures/creature-thornmother.frames.png",
+    "tools/source/pixel/sprites/foes/enemy-head-sheet-01.png",
+    "tools/source/pixel/sprites/foes/enemy-head-sheet-02.png"
+  ],
+  "notes": [
+    "Source drafts only. Generated look canvases do not obey nominal creature size; fit to documented game dimensions during conversion.",
+    "Ten poses visually reviewed; precise registration, walk phase separation, frame cutting and animation timing require conversion review.",
+    "Heads require template fitting; generated reference torsos and blank cells were redrawn. Do not import unchanged areas as game art.",
+    "Exact grid, palette, key cleanup and runtime acceptance pending.",
+    "Wrong-aspect sea-wraith sheet retained in rejected; corrected sheet used. Construct cloth removed and enemy hair removed in preserved revisions."
+  ]
+}

@@ -13027,6 +13027,306 @@
       "original_sha256": "070db0b925827dcedf61ed952d44f49e84279ed598c696689edf33744ef73bb2",
       "export_sha256": "070db0b925827dcedf61ed952d44f49e84279ed598c696689edf33744ef73bb2",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-sea-wraith.look",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-sea-wraith.look.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-sea-wraith.look.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-sea-wraith.look.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "67ecef1f612709c7b6766b9e070c0a11f942d049d379ebdee5c8b1d43bf09fd5",
+      "export_sha256": "67ecef1f612709c7b6766b9e070c0a11f942d049d379ebdee5c8b1d43bf09fd5",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-sea-wraith.frames",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-sea-wraith.frames.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-sea-wraith.frames.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-sea-wraith.frames.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/creatures/creature-sea-wraith.look.png",
+          "sha256": "67ecef1f612709c7b6766b9e070c0a11f942d049d379ebdee5c8b1d43bf09fd5"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "8337d3a93f7ed3829ed9f13e76a6dfd48cc2bd5093456bbc6a2c96b084446789",
+      "export_sha256": "8337d3a93f7ed3829ed9f13e76a6dfd48cc2bd5093456bbc6a2c96b084446789",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-gloomfang.look",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-gloomfang.look.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-gloomfang.look.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-gloomfang.look.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "493c94cb98e226c3702a1f0e0691696c4c0e8dd40f8110fad8ddc1bd49410783",
+      "export_sha256": "493c94cb98e226c3702a1f0e0691696c4c0e8dd40f8110fad8ddc1bd49410783",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-gloomfang.frames",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-gloomfang.frames.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-gloomfang.frames.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-gloomfang.frames.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/creatures/creature-gloomfang.look.png",
+          "sha256": "493c94cb98e226c3702a1f0e0691696c4c0e8dd40f8110fad8ddc1bd49410783"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "277601a1bab3c8a599e81be10ede65426726bd110509d124498c2c5e9841b462",
+      "export_sha256": "277601a1bab3c8a599e81be10ede65426726bd110509d124498c2c5e9841b462",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-vault-construct.look",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
+      "original": "art/pixel-sprites/revisions/creature-vault-construct.look-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/creature-vault-construct.look-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/creatures/creature-vault-construct.look.png",
+          "sha256": "c65de5e3e19008214cd9aec5cc8726d618b7641707bf66a4fbbb2144c08d012e"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "89c1e2db91353e4a0e4f6969a42ff501776619a2ba1ff9722b102612bd6ee7ef",
+      "export_sha256": "89c1e2db91353e4a0e4f6969a42ff501776619a2ba1ff9722b102612bd6ee7ef",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "creature-vault-construct.look",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
+          "original": "art/pixel-sprites/originals/creatures/creature-vault-construct.look.png",
+          "prompt": "docs/pixel-sprites/prompts/creatures/creature-vault-construct.look.png.txt",
+          "references": [
+            {
+              "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+              "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "c65de5e3e19008214cd9aec5cc8726d618b7641707bf66a4fbbb2144c08d012e",
+          "export_sha256": "c65de5e3e19008214cd9aec5cc8726d618b7641707bf66a4fbbb2144c08d012e",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "creature-vault-construct.frames",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.frames.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-vault-construct.frames.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-vault-construct.frames.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/revisions/creature-vault-construct.look-r1.png",
+          "sha256": "89c1e2db91353e4a0e4f6969a42ff501776619a2ba1ff9722b102612bd6ee7ef"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "591569e580c68507efb4f65c2e7cf332b367bd18c845ff86edc5d074e14d716a",
+      "export_sha256": "591569e580c68507efb4f65c2e7cf332b367bd18c845ff86edc5d074e14d716a",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-thornmother.look",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.look.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046",
+      "export_sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-thornmother.frames",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-thornmother.frames.png",
+      "original": "art/pixel-sprites/originals/creatures/creature-thornmother.frames.png",
+      "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.frames.png.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+          "sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "1cc1db20d2a56b269767dbb74527b1c5d9d9a1c1bc75b71f5cd95ca778ddbb79",
+      "export_sha256": "1cc1db20d2a56b269767dbb74527b1c5d9d9a1c1bc75b71f5cd95ca778ddbb79",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-head-sheet-01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/foes/enemy-head-sheet-01.png",
+      "original": "art/pixel-sprites/revisions/enemy-head-sheet-01-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/enemy-head-sheet-01-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/foes/enemy-head-sheet-01.png",
+          "sha256": "cd695d9868e504042cde4004b71742a71141170e39787c04d406bd17ea8766c5"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "8b6727bd64d81860e6f172e94ec5d56bff0dc5e7860b2a54a770a5c4a2e27d91",
+      "export_sha256": "8b6727bd64d81860e6f172e94ec5d56bff0dc5e7860b2a54a770a5c4a2e27d91",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "enemy-head-sheet-01",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/foes/enemy-head-sheet-01.png",
+          "original": "art/pixel-sprites/originals/foes/enemy-head-sheet-01.png",
+          "prompt": "docs/pixel-sprites/prompts/foes/enemy-head-sheet-01.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/face-sheet-male.png",
+              "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+            },
+            {
+              "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+              "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "cd695d9868e504042cde4004b71742a71141170e39787c04d406bd17ea8766c5",
+          "export_sha256": "cd695d9868e504042cde4004b71742a71141170e39787c04d406bd17ea8766c5",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "enemy-head-sheet-02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/foes/enemy-head-sheet-02.png",
+      "original": "art/pixel-sprites/originals/foes/enemy-head-sheet-02.png",
+      "prompt": "docs/pixel-sprites/prompts/foes/enemy-head-sheet-02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/face-sheet-male.png",
+          "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "723aabd334bd8a3ea09bf1895a55b49b3ccce0747c7112bb7a1910ebcfb76861",
+      "export_sha256": "723aabd334bd8a3ea09bf1895a55b49b3ccce0747c7112bb7a1910ebcfb76861",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false
