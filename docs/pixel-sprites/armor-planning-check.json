@@ -5,10 +5,10 @@
     "P1": 26,
     "P2": 41
   },
-  "saved_sources": 95,
-  "pending_generation": 46,
+  "saved_sources": 101,
+  "pending_generation": 40,
   "template_hashes": "pass",
   "dependency_order": "pass",
   "standalone_prompt_exports": "pass",
-  "next_armor": "armor-hollowed-climber"
+  "next_armor": "armor-sovereign"
 }

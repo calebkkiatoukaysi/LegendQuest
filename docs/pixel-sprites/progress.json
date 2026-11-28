@@ -11707,6 +11707,182 @@
       "original_sha256": "16db35f0d81820d87457461528ce38c38bfe9eff34f255d8e72385e9df920f0b",
       "export_sha256": "16db35f0d81820d87457461528ce38c38bfe9eff34f255d8e72385e9df920f0b",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-hollowed-climber",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-hollowed-climber.png",
+      "original": "art/pixel-sprites/originals/armors/armor-hollowed-climber.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-climber.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "570e94bd3d7deb86229aca553cf7ef2c1a50f71321e40141194ac37078a0a32a",
+      "export_sha256": "570e94bd3d7deb86229aca553cf7ef2c1a50f71321e40141194ac37078a0a32a",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-cultist",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-cultist.png",
+      "original": "art/pixel-sprites/originals/armors/armor-cultist.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-cultist.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "af455d67deabfeb672fa15b105d13ee76abe680e380a6191c9c641ab4fd99adf",
+      "export_sha256": "af455d67deabfeb672fa15b105d13ee76abe680e380a6191c9c641ab4fd99adf",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-bandit",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-bandit.png",
+      "original": "art/pixel-sprites/originals/armors/armor-bandit.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-bandit.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "c80ed18338cd9f4ccf69f3bf6baac5dc65c3bd6f6d20757e618c0f13c0e8416c",
+      "export_sha256": "c80ed18338cd9f4ccf69f3bf6baac5dc65c3bd6f6d20757e618c0f13c0e8416c",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-maleficio-ascendant",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-maleficio-ascendant.png",
+      "original": "art/pixel-sprites/originals/armors/armor-maleficio-ascendant.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-maleficio-ascendant.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-maleficio.png",
+          "sha256": "0046c04912a0ab3952f2ca4bbb2b590d21ac68704b741baa33c7506c35209d51"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "04218ac2f1e309563e68459459c997a529a64c448847d6deb3536f9ff3fc24c7",
+      "export_sha256": "04218ac2f1e309563e68459459c997a529a64c448847d6deb3536f9ff3fc24c7",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-varkhul-split",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-varkhul-split.png",
+      "original": "art/pixel-sprites/originals/armors/armor-varkhul-split.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-varkhul-split.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-man.png",
+          "sha256": "1fcb979b31f6ab0ed6ac0fed683e6c5fac002ef76d240163e346296d3f4bf29b"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        },
+        {
+          "path": "art/pixel-sprites/originals/armors/armor-varkhul.png",
+          "sha256": "16db35f0d81820d87457461528ce38c38bfe9eff34f255d8e72385e9df920f0b"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "dcf1814f83143c7da076aac851928a6ea816f37386c9cb0ef6a8f157c2249518",
+      "export_sha256": "dcf1814f83143c7da076aac851928a6ea816f37386c9cb0ef6a8f157c2249518",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "armor-lord-protector",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/armors/armor-lord-protector.png",
+      "original": "art/pixel-sprites/originals/armors/armor-lord-protector.png",
+      "prompt": "docs/pixel-sprites/prompts/armors/armor-lord-protector.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/dress-pose-woman.png",
+          "sha256": "1ff41b5b8a2735dba24983db8f7a82cdc3ba8c44fc1e89935e0bbe89d3114a9d"
+        },
+        {
+          "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
+          "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
+        }
+      ],
+      "native_size": [
+        1024,
+        1536
+      ],
+      "export_size": [
+        1024,
+        1536
+      ],
+      "original_sha256": "9cbb5a8652dd91572dad7a6f2dce1fe69743ac4998e2670c7204b842f2d366eb",
+      "export_sha256": "9cbb5a8652dd91572dad7a6f2dce1fe69743ac4998e2670c7204b842f2d366eb",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false

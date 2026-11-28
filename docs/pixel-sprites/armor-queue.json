@@ -861,7 +861,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-climber.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-hollowed-climber.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-cultist",
@@ -870,7 +870,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-cultist.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-cultist.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-bandit",
@@ -879,7 +879,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-bandit.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-bandit.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-maleficio-ascendant",
@@ -888,7 +888,7 @@
     "parent_outfit": "armor-maleficio",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maleficio-ascendant.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-maleficio-ascendant.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-varkhul-split",
@@ -897,7 +897,7 @@
     "parent_outfit": "armor-varkhul",
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-varkhul-split.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-varkhul-split.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-lord-protector",
@@ -906,7 +906,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-lord-protector.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-lord-protector.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-sovereign",
