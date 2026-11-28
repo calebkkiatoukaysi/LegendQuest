@@ -915,7 +915,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sovereign.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-sovereign.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-kael-shadow",
@@ -924,7 +924,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-kael-shadow.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-kael-shadow.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-valencia",
@@ -933,7 +933,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-valencia.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-valencia.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-abbey-habit",
@@ -942,7 +942,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-abbey-habit.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-abbey-habit.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-anselle",
@@ -951,7 +951,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-anselle.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-anselle.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-beekeeper",
@@ -960,7 +960,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-beekeeper.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-beekeeper.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-corwin",
@@ -969,7 +969,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-corwin.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-corwin.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-severin",
@@ -978,7 +978,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-severin.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-severin.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-isadora",
@@ -987,7 +987,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-isadora.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-isadora.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-child-dress",
@@ -996,7 +996,7 @@
     "parent_outfit": null,
     "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-dress.txt",
     "destination": "tools/source/pixel/sprites/armors/armor-child-dress.png",
-    "status": "generation pending"
+    "status": "source saved; conversion pending"
   },
   {
     "id": "armor-morvaine-man",

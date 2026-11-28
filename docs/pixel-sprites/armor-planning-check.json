@@ -5,10 +5,10 @@
     "P1": 26,
     "P2": 41
   },
-  "saved_sources": 101,
-  "pending_generation": 40,
+  "saved_sources": 111,
+  "pending_generation": 30,
   "template_hashes": "pass",
   "dependency_order": "pass",
   "standalone_prompt_exports": "pass",
-  "next_armor": "armor-sovereign"
+  "next_armor": "armor-morvaine-man"
 }
