@@ -1,20 +1,22 @@
 {
-  "status": "armor_source_generation_complete",
-  "current_priority": "Armor source collection complete; conversion and remaining sprite categories pending",
-  "next_job": "pface-face-m01.cold",
-  "next_face_job": "pface-face-m01.cold",
+  "status": "neutral_cast_sources_complete",
+  "current_priority": "Owner requested neutral faces and hair; expression work deferred",
+  "next_job": null,
+  "next_face_job": null,
   "armor_cards_prepared": 141,
   "armor_sources_saved": 141,
   "remaining_armor_sources": 0,
   "active_cast_style_portraits": 10,
   "remaining_cast_style_portraits": 250,
   "remaining_cast_style_world_face_sheets": 42,
-  "retained_distinct_source_ids": 447,
+  "retained_distinct_source_ids": 496,
   "runtime_imported": false,
-  "notes": "All141 armor source drafts saved with original generations, prompts and reference fingerprints. Source generation only: geometry fitting, coarse grid, palette/key cleanup, cutting and runtime import remain pending. Earlier cast-style face correction queue remains pending.",
+  "notes": "Seven named cast neutral faces and seven hairstyles on both bases saved across four sheets. Original art and all revisions retained. Expressions deferred by owner. Runtime fitting, layer extraction, palette/grid cleanup and animation review pending.",
   "previous_limit": {
     "tool_error": "http429 usage_limit_reached",
     "reset_utc": "2026-11-27T22:29:30Z",
     "reset_america_chicago": "2026-11-27T16:29:30-06:00"
-  }
+  },
+  "remaining_cast_style_portraits_deferred": true,
+  "remaining_cast_style_world_expression_sheets_deferred": true
 }

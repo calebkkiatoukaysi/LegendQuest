@@ -36,8 +36,9 @@ def state():
 def ready():
     saved = {r['id']: r for r in state()['images']}
     job = next((j for j in read(DOCS / 'jobs.json')
-                if j['id'] not in saved or saved[j['id']].get('brief_revision', 1)
-                != j.get('brief_revision', 1)), None)
+                if not j.get('deferred_by_owner') and
+                (j['id'] not in saved or saved[j['id']].get('brief_revision', 1)
+                 != j.get('brief_revision', 1))), None)
     if job:
         job = dict(job, references=list(job['references']))
         # Generated references point at immutable generations, not mutable exports.

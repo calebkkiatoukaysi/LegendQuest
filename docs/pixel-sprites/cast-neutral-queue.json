@@ -1,0 +1,156 @@
+[
+  {
+    "id": "cast-faces-neutral-f01",
+    "relative": "faces/cast-faces-neutral-f01.png",
+    "destination": "tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "references": [
+      {
+        "path": "tools/source/characters/face-sheet-female.png",
+        "sha256": "3aa9d7de3752c2b9804eab0423b89467cca87340706e90554f317e1d3f161020"
+      },
+      {
+        "path": "tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.neutral.png",
+        "sha256": "262bac28a610d4da7eedf3510bedfe177398ff2160da53bb12bf3b8fc5008a4b"
+      },
+      {
+        "path": "tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png",
+        "sha256": "18a2d0fa924c074354b74908bf82bfdc416cd0d0a48656f24069914ce699bc97"
+      },
+      {
+        "path": "tools/source/pixel/portraits/mira/front-facing/portrait-mira.neutral.png",
+        "sha256": "526ca68f5a74bdae50ee681dc0534e0f565e9285daa87993e9112559d07efe00"
+      },
+      {
+        "path": "tools/source/pixel/portraits/corra/front-facing/portrait-corra.neutral.png",
+        "sha256": "1f76854bdad7f08fa9a9f0651fba6e5dc4ca5df0e1440255c45a6e146818f726"
+      }
+    ],
+    "prompt": "Original fantasy PIXEL ART matching these finished cast portraits and the existing pixel armors. Cool, distinctive silhouettes, expressive readable eyes, bold brows, simple nose/mouth, confident character identity. Hard square clusters and flat cel shading, warm highlights/cool violet shadows; three tones per material. No smooth illustration, gradients, tiny texture, strands, repeated decoration, extra clothing or weapons. Keep exact1536x1024 canvas, all original body/head sizes, positions, angles, blank cells and dividers. Pure black is only background; dark sprite colors are deep plum. No labels, text or scenery. Image1 is the exact template/edit target. Remaining images are cast identity/style references in listed cell order. Preserve the bodies from image1; reference portraits supply only the requested face or hairstyle. Paint ONLY facial features on the first heads of the five-column two-row sheet. One NEUTRAL resting face per named character, not an expression set. Warm mid-tan skin remains recolorable. Bald heads, no hair, beard, hat or new body. Keep the exact head silhouettes. Use coarse28px blocks: eyes one or two blocks each, nose one shadow, mouth two or three blocks. The owner-specific red eyes/fangs are unique to Valencia. All unused heads remain BLANK. \nCell1: Valencia: youthful heart-shaped face, sharply arched dark plum brows, confident ruby RED eyes, small pointed chin, calm barely parted mouth showing two tiny ivory upper fangs. No hair/circlet.\nCell2: Sera: poised fine oval face, composed GREEN eyes, straight elegant honey-brown brows, delicate nose, calm closed mouth. No hair, elf ears, bow or cape: ears are a separate layer.\nCell3: Mira: warm round youthful face, bright BROWN eyes, copper brows, one simple freckle cluster, friendly relaxed closed mouth, one small blue ink mark on near cheek. No hair or pen.\nCell4: Corra: broad mature kindly face, GREY eyes, strong chestnut brows, one broad age-shadow cluster below eyes, warm composed mouth. Do not turn her into a young maiden. No hair.",
+    "brief_revision": 3,
+    "category": "cast-neutral",
+    "characters": [
+      "valencia",
+      "sera",
+      "mira",
+      "corra"
+    ],
+    "kind": "faces"
+  },
+  {
+    "id": "cast-hair-neutral-f01",
+    "relative": "hair/cast-hair-neutral-f01.png",
+    "destination": "tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "references": [
+      {
+        "path": "tools/source/characters/hair-sheet.png",
+        "sha256": "7c26ef3321bea29bb6ec1aa9c67307eb0f0891fcc1eaecf705a802f472cc6617"
+      },
+      {
+        "path": "tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.neutral.png",
+        "sha256": "262bac28a610d4da7eedf3510bedfe177398ff2160da53bb12bf3b8fc5008a4b"
+      },
+      {
+        "path": "tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png",
+        "sha256": "18a2d0fa924c074354b74908bf82bfdc416cd0d0a48656f24069914ce699bc97"
+      },
+      {
+        "path": "tools/source/pixel/portraits/mira/front-facing/portrait-mira.neutral.png",
+        "sha256": "526ca68f5a74bdae50ee681dc0534e0f565e9285daa87993e9112559d07efe00"
+      },
+      {
+        "path": "tools/source/pixel/portraits/corra/front-facing/portrait-corra.neutral.png",
+        "sha256": "1f76854bdad7f08fa9a9f0651fba6e5dc4ca5df0e1440255c45a6e146818f726"
+      }
+    ],
+    "prompt": "Original fantasy PIXEL ART matching these finished cast portraits and the existing pixel armors. Cool, distinctive silhouettes, expressive readable eyes, bold brows, simple nose/mouth, confident character identity. Hard square clusters and flat cel shading, warm highlights/cool violet shadows; three tones per material. No smooth illustration, gradients, tiny texture, strands, repeated decoration, extra clothing or weapons. Keep exact1536x1024 canvas, all original body/head sizes, positions, angles, blank cells and dividers. Pure black is only background; dark sprite colors are deep plum. No labels, text or scenery. Image1 is the exact template/edit target. Remaining images are cast identity/style references in listed cell order. Preserve the bodies from image1; reference portraits supply only the requested face or hairstyle. Paint ONLY scalp hair. Eight columns, male above and female below. Use ONLY the first columns as listed; each hairstyle appears on BOTH bases in that same column. All remaining columns stay blank and untouched. Every head remains faceless. No beards, horns, ears, circlets, accessories or facial features. Hair lies naturally on the exact skull. Use coarse14px square clusters, a few broad masses and one highlight band. Use each character's established hair colors listed below. Do not make every hairstyle the same shape. \nColumn1 on both rows: Valencia: long deep PLUM-BLACK hair with violet highlight band, swept centre part and two bold face-framing sections, flowing down to hips. Match image reference silhouette. No circlet or jewellery.\nColumn2 on both rows: Sera: HONEY-GOLD hair, swept centre part, one thick braid coming over near shoulder toward waist, two simple short face-framing pieces. Braid is three large interlocking blocks, no fine weave. No bow, elf ears or cape.\nColumn3 on both rows: Mira: COPPER hair in an energetic messy high bun, swept fringe and two chunky cheek wisps. One plain dark tie only, no pen, brooch or earrings.\nColumn4 on both rows: Corra: CHESTNUT hair in a practical loose high bun, broad swept fringe, two pale GREY temple streaks and simple cheek wisps. Mature practical silhouette, no scarf or jewellery.",
+    "brief_revision": 3,
+    "category": "cast-neutral",
+    "characters": [
+      "valencia",
+      "sera",
+      "mira",
+      "corra"
+    ],
+    "kind": "hair"
+  },
+  {
+    "id": "cast-faces-neutral-m01",
+    "relative": "faces/cast-faces-neutral-m01.png",
+    "destination": "tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "references": [
+      {
+        "path": "tools/source/characters/face-sheet-male.png",
+        "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
+      },
+      {
+        "path": "tools/source/pixel/portraits/leon/front-facing/portrait-leon.neutral.png",
+        "sha256": "744ba8e0d2be4f643152de3e4c3d962e9056a40998d5a5e5d84b5113f6cce438"
+      },
+      {
+        "path": "tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png",
+        "sha256": "5c0c8900152c870ce3c3bd03ada3ff715cc8b91147c5a13419e127b94e7bf9a9"
+      },
+      {
+        "path": "tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.neutral.png",
+        "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
+      }
+    ],
+    "prompt": "Original fantasy PIXEL ART matching these finished cast portraits and the existing pixel armors. Cool, distinctive silhouettes, expressive readable eyes, bold brows, simple nose/mouth, confident character identity. Hard square clusters and flat cel shading, warm highlights/cool violet shadows; three tones per material. No smooth illustration, gradients, tiny texture, strands, repeated decoration, extra clothing or weapons. Keep exact1536x1024 canvas, all original body/head sizes, positions, angles, blank cells and dividers. Pure black is only background; dark sprite colors are deep plum. No labels, text or scenery. Image1 is the exact template/edit target. Remaining images are cast identity/style references in listed cell order. Preserve the bodies from image1; reference portraits supply only the requested face or hairstyle. Paint ONLY facial features on the first heads of the five-column two-row sheet. One NEUTRAL resting face per named character, not an expression set. Warm mid-tan skin remains recolorable. Bald heads, no hair, beard, hat or new body. Keep the exact head silhouettes. Use coarse28px blocks: eyes one or two blocks each, nose one shadow, mouth two or three blocks. The owner-specific red eyes/fangs are unique to Valencia. All unused heads remain BLANK. \nCell1: Leon: elderly regal face, GREY eyes, heavy SILVER brows, long nose, tired dignified gaze, broad simple age shadows, calm mouth. No hair, crown, beard or moustache: those are separate layers.\nCell2: Kael: handsome lean sharp face, AMBER eyes, angled deep plum brows, straight narrow nose, calm confident closed mouth. No hair, hood, horns or pointed ears: those are separate layers.\nCell3: Brannock: broad rugged mature face, BROWN eyes, heavy COPPER brows, broad crooked nose, one brow nick and calm resolute mouth. No hair, beard, moustache or armor: separate layers.",
+    "brief_revision": 3,
+    "category": "cast-neutral",
+    "characters": [
+      "leon",
+      "kael",
+      "brannock"
+    ],
+    "kind": "faces"
+  },
+  {
+    "id": "cast-hair-neutral-m01",
+    "relative": "hair/cast-hair-neutral-m01.png",
+    "destination": "tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "references": [
+      {
+        "path": "tools/source/characters/hair-sheet.png",
+        "sha256": "7c26ef3321bea29bb6ec1aa9c67307eb0f0891fcc1eaecf705a802f472cc6617"
+      },
+      {
+        "path": "tools/source/pixel/portraits/leon/front-facing/portrait-leon.neutral.png",
+        "sha256": "744ba8e0d2be4f643152de3e4c3d962e9056a40998d5a5e5d84b5113f6cce438"
+      },
+      {
+        "path": "tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png",
+        "sha256": "5c0c8900152c870ce3c3bd03ada3ff715cc8b91147c5a13419e127b94e7bf9a9"
+      },
+      {
+        "path": "tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.neutral.png",
+        "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
+      }
+    ],
+    "prompt": "Original fantasy PIXEL ART matching these finished cast portraits and the existing pixel armors. Cool, distinctive silhouettes, expressive readable eyes, bold brows, simple nose/mouth, confident character identity. Hard square clusters and flat cel shading, warm highlights/cool violet shadows; three tones per material. No smooth illustration, gradients, tiny texture, strands, repeated decoration, extra clothing or weapons. Keep exact1536x1024 canvas, all original body/head sizes, positions, angles, blank cells and dividers. Pure black is only background; dark sprite colors are deep plum. No labels, text or scenery. Image1 is the exact template/edit target. Remaining images are cast identity/style references in listed cell order. Preserve the bodies from image1; reference portraits supply only the requested face or hairstyle. Paint ONLY scalp hair. Eight columns, male above and female below. Use ONLY the first columns as listed; each hairstyle appears on BOTH bases in that same column. All remaining columns stay blank and untouched. Every head remains faceless. No beards, horns, ears, circlets, accessories or facial features. Hair lies naturally on the exact skull. Use coarse14px square clusters, a few broad masses and one highlight band. Use each character's established hair colors listed below. Do not make every hairstyle the same shape. \nColumn1 on both rows: Leon: short SILVER swept-back wavy hair, a broad lifted forelock and full sides, three large wave shapes. No crown, beard or moustache.\nColumn2 on both rows: Kael: deep PLUM-BLACK tousled layered hair, bold angular forelock sweeping between the eyes, short pointed side tufts, nape just above shoulders. No hood, horns, pointed ears or beard.\nColumn3 on both rows: Brannock: short thick COPPER curls, strong swept forelock and three large rounded tufts. No beard, moustache, clasps or armor.",
+    "brief_revision": 3,
+    "category": "cast-neutral",
+    "characters": [
+      "leon",
+      "kael",
+      "brannock"
+    ],
+    "kind": "hair"
+  }
+]
