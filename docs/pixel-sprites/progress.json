@@ -13327,6 +13327,246 @@
       "original_sha256": "723aabd334bd8a3ea09bf1895a55b49b3ccce0747c7112bb7a1910ebcfb76861",
       "export_sha256": "723aabd334bd8a3ea09bf1895a55b49b3ccce0747c7112bb7a1910ebcfb76861",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-m01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m01.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m01.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-male.png",
+          "sha256": "ca75ac9e41dcef887a0abf45c52e7c72696d7bb0e86fafbe7a6289123a845914"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "b7f1118fce537104663b9fe3482959555f3a95268415786526287f12e057651f",
+      "export_sha256": "b7f1118fce537104663b9fe3482959555f3a95268415786526287f12e057651f",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-f01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f01.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f01.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-female.png",
+          "sha256": "81de103d167bab16a85e3a701f0e8eacadb790876bcf5827f326f69a8e3a5926"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "f132427d3878504713c7bea51281944c5cd898fdcc67211eb08299333554afef",
+      "export_sha256": "f132427d3878504713c7bea51281944c5cd898fdcc67211eb08299333554afef",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-m02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m02.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m02.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-male.png",
+          "sha256": "ca75ac9e41dcef887a0abf45c52e7c72696d7bb0e86fafbe7a6289123a845914"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "aa28b7c5285c75693fdd7bb016109f680c57767f791869be895741e9ac25d446",
+      "export_sha256": "aa28b7c5285c75693fdd7bb016109f680c57767f791869be895741e9ac25d446",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-f02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f02.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f02.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-female.png",
+          "sha256": "81de103d167bab16a85e3a701f0e8eacadb790876bcf5827f326f69a8e3a5926"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "fcee37f89eab5bb525a2cb55717994bafb9aeeb1def843ed186d19cfeb6a7b1c",
+      "export_sha256": "fcee37f89eab5bb525a2cb55717994bafb9aeeb1def843ed186d19cfeb6a7b1c",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-m03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m03.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m03.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-male.png",
+          "sha256": "ca75ac9e41dcef887a0abf45c52e7c72696d7bb0e86fafbe7a6289123a845914"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "becfc0bf29ee16024e4f312cb164e74bc1de510a048c22a15b2a1fce4284a79d",
+      "export_sha256": "becfc0bf29ee16024e4f312cb164e74bc1de510a048c22a15b2a1fce4284a79d",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-f03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f03.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f03.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-female.png",
+          "sha256": "81de103d167bab16a85e3a701f0e8eacadb790876bcf5827f326f69a8e3a5926"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "323e1bee20ac6fdbdab46c46d27a4b569b758f87b4668ddd7fe798777c8c50c0",
+      "export_sha256": "323e1bee20ac6fdbdab46c46d27a4b569b758f87b4668ddd7fe798777c8c50c0",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-m04",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m04.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m04.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m04.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-male.png",
+          "sha256": "ca75ac9e41dcef887a0abf45c52e7c72696d7bb0e86fafbe7a6289123a845914"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "9e77b403cde4482f8de6f3fa72be624f07c7e9ca3ed7a60448e96faeccc1b77b",
+      "export_sha256": "9e77b403cde4482f8de6f3fa72be624f07c7e9ca3ed7a60448e96faeccc1b77b",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-f04",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f04.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f04.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f04.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-female.png",
+          "sha256": "81de103d167bab16a85e3a701f0e8eacadb790876bcf5827f326f69a8e3a5926"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "658f3fe8e7c80f34940f91adf7947406ca10bd8043efe4ebb9aaf35815372114",
+      "export_sha256": "658f3fe8e7c80f34940f91adf7947406ca10bd8043efe4ebb9aaf35815372114",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-m05",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m05.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m05.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m05.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-male.png",
+          "sha256": "ca75ac9e41dcef887a0abf45c52e7c72696d7bb0e86fafbe7a6289123a845914"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "1f2d2505fe736ef3dd5d158e89d0ae6fa96ab86bc9cdb4525dbc3c1c62dfb70f",
+      "export_sha256": "1f2d2505fe736ef3dd5d158e89d0ae6fa96ab86bc9cdb4525dbc3c1c62dfb70f",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-helm-sheet-f05",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f05.png",
+      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f05.png",
+      "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f05.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/helm-sheet-female.png",
+          "sha256": "81de103d167bab16a85e3a701f0e8eacadb790876bcf5827f326f69a8e3a5926"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "4017264a820ada5f471c7b4268393a33358429110c3aff153b7bc687635a88f7",
+      "export_sha256": "4017264a820ada5f471c7b4268393a33358429110c3aff153b7bc687635a88f7",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
     }
   ],
   "runtime_imported": false
