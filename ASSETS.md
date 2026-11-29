@@ -8441,3 +8441,53 @@ tools/source/pixel/sprites/helms/enemy-helm-sheet-f04.png - pixel sprite source 
 tools/source/pixel/sprites/helms/enemy-helm-sheet-m05.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
 
 tools/source/pixel/sprites/helms/enemy-helm-sheet-f05.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/capes/enemy-cape-sheet-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/capes/enemy-cape-sheet-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/capes/enemy-cape-sheet-m02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/capes/enemy-cape-sheet-f02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m03.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f03.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m04.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f04.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m05.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f05.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m06.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f06.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m07.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f07.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f02.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m03.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f03.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/creatures/creature-thornmother.fx.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.

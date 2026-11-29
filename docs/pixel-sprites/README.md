@@ -84,3 +84,7 @@ Armor source tranche complete: all141 Story section5 outfits saved (74 P0,26 P1,
 Enemy source set: sea-wraith, gloomfang, vault construct and Thornmother each have a look plus ten-pose sheet; eleven nonhuman head designs are on two sheets. See enemy-status.json for fitting and animation limitations. All originals and exact prompts retained. No runtime replacement.
 
 Enemy equipment checkpoint29 November: 10 of34 sheets saved, both bases. Prompts and original generations retained; source integrity and credits pass. Geometry/grid/palette/key acceptance and runtime import pending. Next enemy-cape-sheet-m01.
+
+Enemy equipment checkpoint29 November: 34 of34 sheets saved, both bases. Prompts and original generations retained; source integrity and credits pass. Geometry/grid/palette/key acceptance and runtime import pending. Equipment generation queue complete; next is template fitting and conversion review.
+
+Enemy extras29 November: creature-thornmother.fx.png contains four isolated cells (spine, Thorn Burst, charge debris, rearing phase pose), based on Story/11-combat.md6.1 and the thornmother.rearing art card. Original and layout-correction generations retained. Cell4 fits within its quadrant; grid/palette/key cleanup, frame sizing and runtime acceptance remain pending. No other core-creature special attacks added.

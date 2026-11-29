@@ -37,7 +37,38 @@ def main():
                 body = '\n\n'.join(paragraphs[1:]).split("I'll save it as")[0].strip()
                 body = body.split('Change nothing else:')[0].split('Output:')[0]
                 body = body.split('Return it as a PNG')[0]
-                descriptions.append(f'{cell}. {ident}: {body}')
+                near_only = {
+                    'weapon-sapper-pick': 'A heavy iron mining pick with a simple brown wooden haft, held in the near fist. No other equipment.',
+                    'weapon-chief-pick-lantern': 'A large iron mining pick with a brown wooden haft, held in the near fist. No other equipment.',
+                    'weapon-kael-rapier': 'A slim rapier with a swept hilt in the near fist, held low, point forward. No second item.',
+                    'weapon-spear-lantern': 'A plain spear held upright in the near fist. No second item.',
+                    'weapon-vesk-sword': 'A long black iron sword in the near fist, point down. Deep plum shadows. No second item.',
+                    'weapon-gilded-kit': 'A plain longsword in the near fist. No second item.',
+                    'weapon-mace-shield': 'A flanged mace in the near fist. No second item.',
+                    'weapon-protectorate-kit': 'A wooden cudgel in the near fist. No second item.',
+                    'weapon-warden-kit': 'A heavy halberd in the near fist. No second item.',
+                    'weapon-kael-knives': 'One long knife with red cord around its grip, held reversed in the near fist. No second item.',
+                    'weapon-unmade-spear-shield': 'A long bronze-tipped spear held upright in the near fist, faded and slightly greyed. No second item.',
+                    'weapon-raider-kit': 'A bearded axe in the near fist. No second item.',
+                }
+                if prefix == 'weapon' and ident in near_only:
+                    body = near_only[ident]
+                far_only = {
+                    'offhand-sapper-pick': 'A round clay fantasy alchemy charge with a tiny orange spark on its short fuse, in the far fist. A fictional inventory sprite, no technical detail. No other item.',
+                    'offhand-chief-pick-lantern': 'A large iron lantern with its door open and orange fire inside, hanging from the far fist. No other item.',
+                    'offhand-kael-rapier': 'A parrying dagger held reversed in the far fist. No other item.',
+                    'offhand-spear-lantern': 'A lit iron lantern hanging from the far fist. No other item.',
+                    'offhand-gilded-kit': 'A white kite shield with one gold sun emblem, on the far fist/forearm anchor. No other item.',
+                    'offhand-mace-shield': 'A small round steel shield on the far fist/forearm anchor. No other item.',
+                    'offhand-protectorate-kit': 'A round wooden shield with a brass boss, painted violet, on the far fist/forearm anchor. No other item.',
+                    'offhand-warden-kit': 'A tall rectangular violet tower shield with one gold crown emblem, on the far fist/forearm anchor. No other item.',
+                    'offhand-kael-knives': 'One long knife with red cord around its grip, in the far fist. No other item.',
+                    'offhand-unmade-spear-shield': 'A round bronze shield, faded and slightly greyed, on the far fist/forearm anchor. No other item.',
+                    'offhand-raider-kit': 'A round wooden shield painted grey, on the far fist/forearm anchor. No other item.',
+                }
+                if prefix == 'offhand':
+                    body = far_only[ident]
+                descriptions.append(f'{cell}. {body}')
             for sex, suffix in [('male', 'm'), ('female', 'f')]:
                 ident = f'enemy-{prefix}-sheet-{suffix}{batch+1:02}'
                 template = f'tools/source/characters/{template_kind}-sheet-{sex}.png'

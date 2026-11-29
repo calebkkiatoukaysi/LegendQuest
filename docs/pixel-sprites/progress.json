@@ -13567,6 +13567,736 @@
       "original_sha256": "4017264a820ada5f471c7b4268393a33358429110c3aff153b7bc687635a88f7",
       "export_sha256": "4017264a820ada5f471c7b4268393a33358429110c3aff153b7bc687635a88f7",
       "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-cape-sheet-m01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m01.png",
+      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-m01.png",
+      "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-m01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/cape-sheet-male.png",
+          "sha256": "7711e0406cb07af6621bca31719e33a21fb1ad0f29aaff55efdd8cb5752532f9"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "f86529c7fdc8c73147a83baef598decae20b6012efec52d087b57e4808ddc6cb",
+      "export_sha256": "f86529c7fdc8c73147a83baef598decae20b6012efec52d087b57e4808ddc6cb",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-cape-sheet-f01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f01.png",
+      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-f01.png",
+      "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-f01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/cape-sheet-female.png",
+          "sha256": "b5a1d76b451bd9a04dd26a6d31e6dc14427bb6001149062460af030c9f2358bf"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "ab8ab311682d59b0c9dd2c16b60526399558c12b31cfb01d25c00a7c63351c30",
+      "export_sha256": "ab8ab311682d59b0c9dd2c16b60526399558c12b31cfb01d25c00a7c63351c30",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-cape-sheet-m02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m02.png",
+      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-m02.png",
+      "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-m02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/cape-sheet-male.png",
+          "sha256": "7711e0406cb07af6621bca31719e33a21fb1ad0f29aaff55efdd8cb5752532f9"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "b707c2b4b6e88aa499a5bd696935c72a57255c326cc95c83c974c7309ee42ecf",
+      "export_sha256": "b707c2b4b6e88aa499a5bd696935c72a57255c326cc95c83c974c7309ee42ecf",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-cape-sheet-f02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f02.png",
+      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-f02.png",
+      "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-f02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/cape-sheet-female.png",
+          "sha256": "b5a1d76b451bd9a04dd26a6d31e6dc14427bb6001149062460af030c9f2358bf"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "5f1633e06ab00cda1b1178223a4c35da05aca329e6982904440bbb5bce04d89d",
+      "export_sha256": "5f1633e06ab00cda1b1178223a4c35da05aca329e6982904440bbb5bce04d89d",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-m01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m01.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m01.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "032369aed3d513da90cc90fc6a15bf9ec6a4d93b98c74d7140f660e9eb495230",
+      "export_sha256": "032369aed3d513da90cc90fc6a15bf9ec6a4d93b98c74d7140f660e9eb495230",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-f01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f01.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f01.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "78dde38d73d58f455c00d2718268ad25bc7320b0753a30fc5c5568a0f1859bb6",
+      "export_sha256": "78dde38d73d58f455c00d2718268ad25bc7320b0753a30fc5c5568a0f1859bb6",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-m02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m02.png",
+      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-m02-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-m02-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m02.png",
+          "sha256": "853f9a2b2e15bb75f616dfdc3a1ca9396c0061fbaa523db2d2bdd4ba29be1099"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "4035e8454c21f559c2241c8295177a9bbdd4d233e11c2a63980adfb418512186",
+      "export_sha256": "4035e8454c21f559c2241c8295177a9bbdd4d233e11c2a63980adfb418512186",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "enemy-weapon-sheet-m02",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m02.png",
+          "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m02.png",
+          "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m02.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/weapon-sheet-male.png",
+              "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "853f9a2b2e15bb75f616dfdc3a1ca9396c0061fbaa523db2d2bdd4ba29be1099",
+          "export_sha256": "853f9a2b2e15bb75f616dfdc3a1ca9396c0061fbaa523db2d2bdd4ba29be1099",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "enemy-weapon-sheet-f02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f02.png",
+      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-f02-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-f02-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f02.png",
+          "sha256": "32129cf4364d61cba35269a0058a35c026cd1224945aadd82cfec7357987b214"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "03812a6a7ac5c8f3689e4fa5b77b97872cfc624146dfbb89653c2e37cd2ec841",
+      "export_sha256": "03812a6a7ac5c8f3689e4fa5b77b97872cfc624146dfbb89653c2e37cd2ec841",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "enemy-weapon-sheet-f02",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f02.png",
+          "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f02.png",
+          "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f02.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/weapon-sheet-female.png",
+              "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "32129cf4364d61cba35269a0058a35c026cd1224945aadd82cfec7357987b214",
+          "export_sha256": "32129cf4364d61cba35269a0058a35c026cd1224945aadd82cfec7357987b214",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "enemy-weapon-sheet-m03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m03.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m03.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "7d5d455f92aafb6651ad04b9a51eaf64f3fe7ad015be0b94e2c691c9f4abe15e",
+      "export_sha256": "7d5d455f92aafb6651ad04b9a51eaf64f3fe7ad015be0b94e2c691c9f4abe15e",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-f03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f03.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f03.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "a9423a40e6eec175becc4d0e5e6b944223d02322ef992d8d6df3e8ed70f3bc4c",
+      "export_sha256": "a9423a40e6eec175becc4d0e5e6b944223d02322ef992d8d6df3e8ed70f3bc4c",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-m04",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m04.png",
+      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-m04-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-m04-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m04.png",
+          "sha256": "bb262e288ce8dc6521f3a5aebb7edb95ff5a904c286ba23c3a5f184f12b4e83d"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "860d78c792a0ccdf882a1ee78ca0808c29f157966a4f12f64393237df7808e21",
+      "export_sha256": "860d78c792a0ccdf882a1ee78ca0808c29f157966a4f12f64393237df7808e21",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "enemy-weapon-sheet-m04",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m04.png",
+          "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m04.png",
+          "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m04.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/weapon-sheet-male.png",
+              "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "bb262e288ce8dc6521f3a5aebb7edb95ff5a904c286ba23c3a5f184f12b4e83d",
+          "export_sha256": "bb262e288ce8dc6521f3a5aebb7edb95ff5a904c286ba23c3a5f184f12b4e83d",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "enemy-weapon-sheet-f04",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f04.png",
+      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-f04-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-f04-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f04.png",
+          "sha256": "2d15d4bf99999f6f700f228ab551a7b4d9dcce338005cd5712f153077872c9d6"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "68bb1b6ac197b5a51b83e9b5591bb20528615d4945f9708837a6b7924f819f0d",
+      "export_sha256": "68bb1b6ac197b5a51b83e9b5591bb20528615d4945f9708837a6b7924f819f0d",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "enemy-weapon-sheet-f04",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f04.png",
+          "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f04.png",
+          "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f04.png.txt",
+          "references": [
+            {
+              "path": "tools/source/characters/weapon-sheet-female.png",
+              "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "2d15d4bf99999f6f700f228ab551a7b4d9dcce338005cd5712f153077872c9d6",
+          "export_sha256": "2d15d4bf99999f6f700f228ab551a7b4d9dcce338005cd5712f153077872c9d6",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
+    },
+    {
+      "id": "enemy-weapon-sheet-m05",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m05.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m05.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m05.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "cfc73a3aa4d5f0d5e48ce9d633ffe58ddcee40981db21bdf34cc85dfa34a0644",
+      "export_sha256": "cfc73a3aa4d5f0d5e48ce9d633ffe58ddcee40981db21bdf34cc85dfa34a0644",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-f05",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f05.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f05.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f05.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "86d0d9eca4239d203502dda8d62bb4bd93f8aa221f4aadc3bddec0c1e7365ce1",
+      "export_sha256": "86d0d9eca4239d203502dda8d62bb4bd93f8aa221f4aadc3bddec0c1e7365ce1",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-m06",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m06.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m06.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m06.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "bd36d969bc4162a5008024d18209237265f4cedd285a419ee6c6674360cd7451",
+      "export_sha256": "bd36d969bc4162a5008024d18209237265f4cedd285a419ee6c6674360cd7451",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-f06",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f06.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f06.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f06.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "2bf7fda109f4602cb8260fbf52cfbdf717ad8ead37b1850e8353d65ff683472f",
+      "export_sha256": "2bf7fda109f4602cb8260fbf52cfbdf717ad8ead37b1850e8353d65ff683472f",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-m07",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m07.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m07.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m07.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "0ecf71121cab03ec656b748d45242ac1d642c68e2f08fbf404f940a7b390aad8",
+      "export_sha256": "0ecf71121cab03ec656b748d45242ac1d642c68e2f08fbf404f940a7b390aad8",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-weapon-sheet-f07",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f07.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f07.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f07.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "edcde083b4fea95272b08a6a2ff2ed354ff9c3c97c5ccfd9df518f53c55e331f",
+      "export_sha256": "edcde083b4fea95272b08a6a2ff2ed354ff9c3c97c5ccfd9df518f53c55e331f",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-m01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m01.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m01.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "8c8a9ea4377eede3307a2a5b530f9b778188cea845642ade8209e5fe4dbfd8ac",
+      "export_sha256": "8c8a9ea4377eede3307a2a5b530f9b778188cea845642ade8209e5fe4dbfd8ac",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-f01",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f01.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f01.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f01.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "646429232763cdfe5c63bdd45bc34f16c7b92fa6a67bc28e6b94a808b35f5e4c",
+      "export_sha256": "646429232763cdfe5c63bdd45bc34f16c7b92fa6a67bc28e6b94a808b35f5e4c",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-m02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m02.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m02.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "7a12cb9ed0dd98b9b8964e63aaca2a71f60850ad6adea0a431669bf7f6e18ed9",
+      "export_sha256": "7a12cb9ed0dd98b9b8964e63aaca2a71f60850ad6adea0a431669bf7f6e18ed9",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-f02",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f02.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f02.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f02.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "f08f21fd0017f2c49e6e9c79d40dfdbeb8d5bbd0fd10c7abac715340945c33e9",
+      "export_sha256": "f08f21fd0017f2c49e6e9c79d40dfdbeb8d5bbd0fd10c7abac715340945c33e9",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-m03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m03.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m03.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-male.png",
+          "sha256": "081c06200b387e5d55c959ccc99b9d0db31d92421723b61002032f6d54b6b975"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "e1d7c34b45486ec80c549e646fd69a15d25d44abdb991d4bd8da8085ea827909",
+      "export_sha256": "e1d7c34b45486ec80c549e646fd69a15d25d44abdb991d4bd8da8085ea827909",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "enemy-offhand-sheet-f03",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f03.png",
+      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f03.png",
+      "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f03.png.txt",
+      "references": [
+        {
+          "path": "tools/source/characters/weapon-sheet-female.png",
+          "sha256": "8550f46bb68dd1e87be7d79ccf27041a39d3c364e7ddd84cab9ef5b7d15970d8"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "d203b8138e97f74a91ee949a46c9dc5b6aa23e23f2fdcab99ed4e7138d19e933",
+      "export_sha256": "d203b8138e97f74a91ee949a46c9dc5b6aa23e23f2fdcab99ed4e7138d19e933",
+      "status": "source draft; template/grid/palette/key review and conversion pending"
+    },
+    {
+      "id": "creature-thornmother.fx",
+      "brief_revision": 2,
+      "path": "tools/source/pixel/sprites/creatures/creature-thornmother.fx.png",
+      "original": "art/pixel-sprites/revisions/creature-thornmother.fx-r1.png",
+      "prompt": "docs/pixel-sprites/revisions/creature-thornmother.fx-r1.txt",
+      "references": [
+        {
+          "path": "art/pixel-sprites/originals/creatures/creature-thornmother.fx.png",
+          "sha256": "4c3c7171d96a69f396962a55e4555f7fcf9ef2d2c1bfffbb66f906d3da81d7be"
+        }
+      ],
+      "native_size": [
+        1536,
+        1024
+      ],
+      "export_size": [
+        1536,
+        1024
+      ],
+      "original_sha256": "a2fd434da266ab23e133c25aec3403ba7e08cb04556c48ca84f3b8896c438ce9",
+      "export_sha256": "a2fd434da266ab23e133c25aec3403ba7e08cb04556c48ca84f3b8896c438ce9",
+      "status": "source draft; template/grid/palette/key review and conversion pending",
+      "earlier_attempts": [
+        {
+          "id": "creature-thornmother.fx",
+          "brief_revision": 2,
+          "path": "tools/source/pixel/sprites/creatures/creature-thornmother.fx.png",
+          "original": "art/pixel-sprites/originals/creatures/creature-thornmother.fx.png",
+          "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.fx.png.txt",
+          "references": [
+            {
+              "path": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+              "sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046"
+            }
+          ],
+          "native_size": [
+            1536,
+            1024
+          ],
+          "export_size": [
+            1536,
+            1024
+          ],
+          "original_sha256": "4c3c7171d96a69f396962a55e4555f7fcf9ef2d2c1bfffbb66f906d3da81d7be",
+          "export_sha256": "4c3c7171d96a69f396962a55e4555f7fcf9ef2d2c1bfffbb66f906d3da81d7be",
+          "status": "source draft; template/grid/palette/key review and conversion pending"
+        }
+      ]
     }
   ],
   "runtime_imported": false
