@@ -368,9 +368,6 @@ public sealed class Fighter
     /// <summary>Their auto attack.</summary>
     public SkillDefinition Auto { get; internal set; }
 
-    /// <summary>A foe's threat table, highest first: who it means to hit, and how much they've earned it.</summary>
-    public IReadOnlyList<ThreatEntry> Threat => ThreatTable;
-
     /// <summary>The share of their hit points left, 0 to 1.</summary>
     public double HpShare => MaxHp <= 0 ? 0 : Hp / (double)MaxHp;
 

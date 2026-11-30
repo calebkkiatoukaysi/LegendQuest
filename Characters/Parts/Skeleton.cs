@@ -59,17 +59,7 @@ public sealed class Skeleton
     /// (radians, clockwise), and where its joint has gone, on the picture its joints are measured on.
     /// A bone turns about its joint, then moves by its offset, and carries its children; its stretch
     /// (Sx, Sy) stretches its own piece and how far off its joint its children's joints are, the same
-    /// as tools/rig/skeleton.py's world().
-    /// </summary>
-    /// <param name="pose">Each bone's turn (degrees), offset (the clips' units) and stretch, by its place in Names.</param>
-    /// <param name="joints">Each bone's joint at rest, on the picture.</param>
-    /// <param name="unit">How many of the picture's pixels one of the clips' units is.</param>
-    /// <param name="turns">Each bone's turn, filled in.</param>
-    /// <param name="at">Where each bone's joint is, filled in.</param>
-    public void Solve(BonePose[] pose, Vector2[] joints, float unit, float[] turns, Vector2[] at) => Solve(pose, joints, unit, turns, at, null);
-
-    /// <summary>
-    /// Where every bone is in a pose, as Solve, and each bone's whole transform without its shift: how
+    /// as tools/rig/skeleton.py's world(). With it, each bone's whole transform without its shift: how
     /// a step across its own piece on the picture is turned and stretched by the time it's drawn,
     /// its parents' stretches and its own included.
     /// </summary>
@@ -109,13 +99,6 @@ public sealed class Skeleton
             at[i] = whole[i].Apply(joint) + shift[i];
             if (linear is not null) linear[i] = whole[i];
         }
-    }
-
-    /// <summary>A point turned about the origin, clockwise (down the screen), by an angle in radians.</summary>
-    public static Vector2 Turn(float angle, Vector2 p)
-    {
-        float c = MathF.Cos(angle), s = MathF.Sin(angle);
-        return new Vector2(c * p.X - s * p.Y, s * p.X + c * p.Y);
     }
 }
 

@@ -32,9 +32,6 @@ public sealed class Spring
         _k3 = response * damping / w;
     }
 
-    /// <summary>Where it is now.</summary>
-    public float Value => _y;
-
     /// <summary>Puts it at a value at rest.</summary>
     public void Reset(float value)
     {
@@ -42,10 +39,6 @@ public sealed class Spring
         _v = 0f;
         _started = true;
     }
-
-    /// <summary>Gives it a push: adds to how fast it's going.</summary>
-    /// <param name="speed">How much, in its units a second.</param>
-    public void Push(float speed) => _v += speed;
 
     /// <summary>Moves it on toward where it's chasing.</summary>
     /// <param name="seconds">How long since the last update; nothing happens for none.</param>

@@ -191,7 +191,7 @@ public static partial class PartCatalog
     {
         var info = new ImportedArtInfo(outfit.Name, "standard", "person", new[] { result.Width, result.Height },
             new[] { result.Root.X, result.Root.Y }, new[] { result.Head.X, result.Head.Y, result.Head.Width, result.Head.Height }, SourceCanvas);
-        var figure = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight * ImportedArt.RoomHeight / height, hasBody, result.Layers, result.Hand, result.Joints, rigPx, onBase);
+        var figure = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight * ImportedArt.RoomHeight / height, hasBody, result.Layers, result.Joints, rigPx, onBase);
         Larges.Add((key, figure));
         if (Larges.Count > KeptLarges)
         {

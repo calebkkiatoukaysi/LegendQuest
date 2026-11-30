@@ -296,15 +296,6 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>
-    /// A party member with a face they picked: their own recipe with that face, if it's on the same
-    /// base, or the player's on that face's base. Null if the face isn't one there is.
-    /// </summary>
-    /// <param name="id">Who: you, the Soul-Bound or a companion.</param>
-    /// <param name="face">The face's id.</param>
-    public static ImportedFigure ForMember(string id, string face) =>
-        Pick(id, face) is (string name, PartsFile.RecipeEntry recipe) ? Build(Headed(Outfit.Of(name, recipe, face) with { Helm = OwnHead(id, recipe, face) })) : null;
-
     /// <summary>What's on a party member's head before anything's worn there: their recipe's own piece if it's theirs (a companion's hood), else the hair painted with the face they picked.</summary>
     private static string OwnHead(string id, PartsFile.RecipeEntry recipe, string face, Func<string, bool> has = null) =>
         id is not null && _file.Recipes.ContainsKey(id) && (has ?? Has)(recipe.Helm) && recipe.Face == face ? recipe.Helm
@@ -437,55 +428,11 @@ public static partial class PartCatalog
     /// <summary>How many Large figures are kept.</summary>
     private const int KeptLarges = 6;
 
-    /// <summary>
-    /// An outfit as a figure for a menu, moving in its pieces like one in a room but much bigger: a
-    /// standard adult `height` pixels tall at a room's scale, put together from the parts at their own
-    /// size. The last few are kept, and let go as they drop off; null if the face isn't painted.
-    /// </summary>
-    /// <param name="outfit">The outfit.</param>
-    /// <param name="height">How tall a standard adult is in it, in pixels at a room's scale.</param>
-    public static ImportedFigure Large(Outfit outfit, int height)
-    {
-        if (_device is null || outfit is null) return null;
-        string key = outfit.Key + "@" + height.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        foreach ((string k, ImportedFigure kept) in Larges)
-            if (k == key) return kept;
-        if (Composed(outfit) is not (RigComposer.Result result, bool hasBody, float rigPx, string onBase)) return null;
-
-        var info = new ImportedArtInfo(outfit.Name, "standard", "person", new[] { result.Width, result.Height },
-            new[] { result.Root.X, result.Root.Y }, new[] { result.Head.X, result.Head.Y, result.Head.Width, result.Head.Height }, SourceCanvas);
-        var figure = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight * ImportedArt.RoomHeight / height, hasBody, result.Layers, result.Hand, result.Joints, rigPx, onBase);
-        Larges.Add((key, figure));
-        if (Larges.Count > KeptLarges)
-        {
-            Larges[0].Figure.Dispose();
-            Larges.RemoveAt(0);
-        }
-        return figure;
-    }
-
     /// <summary>The last few Standing pictures asked for, by outfit and size, oldest first.</summary>
     private static readonly List<(string Key, Standing Picture)> Pictures = new();
 
     /// <summary>How many Standing pictures are kept.</summary>
     private const int KeptPictures = 12;
-
-    /// <summary>
-    /// An outfit put together for a menu (the creation screen, the inventory), scaled so a standard
-    /// adult is `height` pixels tall, from the parts at their own size rather than blown up from a
-    /// room's picture. The last few are kept; null if the face isn't painted.
-    /// </summary>
-    /// <param name="outfit">The outfit.</param>
-    /// <param name="height">How tall a standard adult is in it, in pixels.</param>
-    public static Standing Picture(Outfit outfit, int height)
-    {
-        if (_device is null || outfit is null) return null;
-        string key = outfit.Key + "@" + height.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        foreach ((string k, Standing kept) in Pictures)
-            if (k == key) return kept;
-        if (Composed(outfit) is not (RigComposer.Result result, bool hasBody, _, _)) return null;
-        return KeepPicture(key, height, result, hasBody);
-    }
 
     /// <summary>A Standing picture made from an outfit's parts put together, kept with the last few.</summary>
     private static Standing KeepPicture(string key, int height, RigComposer.Result result, bool hasBody)
@@ -587,7 +534,7 @@ public static partial class PartCatalog
         if (info.Problem() is string problem)
             throw new InvalidOperationException($"Putting {outfit.Name} together with {outfit.Face} made a picture that {problem}.");
 
-        var built = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight, hasBody, result.Layers, result.Hand, result.Joints, rigPx, onBase,
+        var built = new ImportedFigure(_device, info, result.Pixels, _file.StandardHeight, hasBody, result.Layers, result.Joints, rigPx, onBase,
             result.Pixel ?? Pixelled(outfit, result, onBase));
         Built[key] = built;
         return built;

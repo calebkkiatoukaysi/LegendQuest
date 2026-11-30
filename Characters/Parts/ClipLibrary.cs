@@ -298,20 +298,6 @@ public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, flo
         }
     }
 
-    /// <summary>
-    /// Each key's slope for easing smoothly through it (tools/rig/clips.py's slopes(), the same): the
-    /// slopes of the stretches either side blended by their weighted harmonic mean, so the curve never
-    /// overshoots a key; none where the channel turns back or holds, nor at a clip's ends, unless it
-    /// loops, when its first and last keys (the same pose) share the slope across the join. They're
-    /// worked out over the whole track whatever each key's ease, so a smooth stretch beside a stepped
-    /// one curves as it would among smooth ones.
-    /// </summary>
-    public static float[] Slope(float[] times, float[] values, bool loop)
-    {
-        double[] m = Slope(Array.ConvertAll(times, t => (double)t), Array.ConvertAll(values, v => (double)v), loop);
-        return Array.ConvertAll(m, v => (float)v);
-    }
-
     /// <summary>Slope, to double precision.</summary>
     public static double[] Slope(double[] times, double[] values, bool loop)
     {
@@ -564,9 +550,6 @@ public sealed class ClipPlayer
 
     /// <summary>Seconds into the clip.</summary>
     public float Time => _time;
-
-    /// <summary>How fast it's playing, against its own time.</summary>
-    public float Speed => _speed;
 
     /// <summary>How far the blend into the clip has got, 0 to 1, smoothed: 1 once it's the clip alone.</summary>
     public float Blended => _blend * _blend * (3f - 2f * _blend);

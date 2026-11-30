@@ -97,9 +97,6 @@ public static class PeopleArt
     /// <summary>The portrait parts people.json lists (PlayerPortraits), or null if there are none.</summary>
     internal static JsonElement? Portraits { get; private set; }
 
-    /// <summary>Whether there's any sheet at all.</summary>
-    public static bool Any => Sheets.Count > 0;
-
     /// <summary>Reads people.json if the build has one and gets ready to load its sheets. Nothing's there until ChatGPT's pictures are cut, and then nobody changes.</summary>
     /// <param name="services">The game's services, for a content manager of the sheets' own.</param>
     /// <param name="device">The device to make recoloured sheets on.</param>

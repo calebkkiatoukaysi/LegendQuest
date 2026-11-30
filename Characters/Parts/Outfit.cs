@@ -59,20 +59,6 @@ public sealed record Outfit(string Name, string Face, string Armor, string Cape,
     /// <param name="face">The face's id.</param>
     public static string HairOf(string face) => face is not null && face.StartsWith("face-", System.StringComparison.Ordinal) ? "hair-" + face["face-".Length..] : null;
 
-    /// <summary>The part an outfit has in a slot: the face, the armor, the cape, the helm or a hand's.</summary>
-    /// <param name="slot">The slot.</param>
-    /// <returns>The part's id, or null for none (and for the body and the bald head, which are the base's).</returns>
-    public string In(PartSlot slot) => slot switch
-    {
-        PartSlot.Face => Face,
-        PartSlot.Armor => Armor,
-        PartSlot.Cape => Cape,
-        PartSlot.Helm => Helm,
-        PartSlot.Weapon => Weapon,
-        PartSlot.Offhand => Offhand,
-        _ => null,
-    };
-
     /// <summary>Everything that changes the picture, together: the parts, the morph and the dyes. Not the name.</summary>
     public string Key => string.Join("|", Base, Face, Armor, Cape, Helm, Weapon, Offhand, string.Join("+", Extras),
         Morph.Height.ToString("R", CultureInfo.InvariantCulture), Morph.Width.ToString("R", CultureInfo.InvariantCulture), Tints.Key,

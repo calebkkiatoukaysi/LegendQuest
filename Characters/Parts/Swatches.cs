@@ -116,7 +116,4 @@ public readonly record struct Tints(Color? Skin, Color? Hair, Color? Eyes, Color
 
     /// <summary>All five, for an outfit's Key.</summary>
     public string Key => string.Join(",", Swatches.Hex(Skin), Swatches.Hex(Hair), Swatches.Hex(Eyes), Swatches.Hex(Base), Swatches.Hex(Trim));
-
-    /// <summary>Whether it leaves everything as painted.</summary>
-    public bool None => Skin is null && Hair is null && Eyes is null && Base is null && Trim is null;
 }
