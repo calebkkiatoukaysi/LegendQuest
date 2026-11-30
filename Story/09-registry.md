@@ -240,6 +240,18 @@ None.
 | 08-random-encounters.md | `sq-pell-door` | map `blood-house` · trigger at the gate · needs `sq-pell-started` |
 | 08-random-encounters.md | `sq-pell-cellar` | map `blood-house` · trigger at the cellar door |
 | 08-random-encounters.md | `sq-valencia-trail` | map `strait-cave` · trigger at the back of the cave · needs `valencia-fled` |
+| 08-random-encounters.md | `sq-widow-posts` | map `docks` · trigger at the jetty posts on the pier (the map marks it) · needs `sq-widow-heard` · unless `sq-widow-searched` · as-built |
+| 08-random-encounters.md | `sq-widow-brat` | map `docks` · with `harbour-brat` · needs `sq-widow-searched` · unless `sq-widow-ring` · marker quest · as-built |
+| 08-random-encounters.md | `sq-widow-return` | map `docks` · with `maud` · needs `sq-widow-ring` · unless `sq-widow-done` · marker quest · as-built |
+| 08-random-encounters.md | `sq-cellar-dark` | map `gilded-flagon` · trigger in the cellar's dark (the map marks it; it goes off again if you back away) · needs `sq-cellar-heard` · unless `sq-cellar-cleared` · as-built |
+| 08-random-encounters.md | `sq-cellar-whelps-after` | plays when `sq-cellar-whelps` or `sq-cellar-whelps-few` is won · as-built |
+| 08-random-encounters.md | `sq-cellar-return` | map `gilded-flagon` · with `pip` · needs `sq-cellar-cleared` · unless `sq-cellar-done` · marker quest · as-built |
+| 08-random-encounters.md | `sq-ledger-wren` | map `questeria` · with `wren` · needs `sq-ledger-heard` · unless `sq-ledger-lead` · marker quest · as-built |
+| 08-random-encounters.md | `sq-ledger-clerk` | map `warehouse` · with `tally-clerk` · needs `sq-ledger-lead` · unless `sq-ledger-got` · marker quest · as-built |
+| 08-random-encounters.md | `sq-ledger-return` | map `questeria` · with `osric` · needs `sq-ledger-got` · unless `sq-ledger-done` · marker quest · as-built |
+| 08-random-encounters.md | `sq-tollroad-camp` | map `road` · trigger at the camp by the fork (the map marks it) · needs `sq-tollroad-heard` · unless `sq-tollroad-settled` · as-built |
+| 08-random-encounters.md | `sq-tollroad-bandits-after` | plays when `sq-tollroad-bandits` is won (they yield) · as-built |
+| 08-random-encounters.md | `sq-tollroad-return` | map `questeria` · with `brisk` · needs `sq-tollroad-settled` · unless `sq-tollroad-done` · marker quest · as-built |
 | 10-classes.md | `train-imra` | map `proving-hall` · with `imra-vell` · marker event · trainer |
 | 10-classes.md | `train-hale` | map `watch-house` · with `hale` · needs `a1-c3` · marker event · trainer |
 | 10-classes.md | `trial-watch-after` |  |
@@ -386,6 +398,11 @@ What starts each script, from the prose in its header: for whoever places the tr
 | 08-random-encounters.md | `sq-pell-door` | trigger at the gate |
 | 08-random-encounters.md | `sq-pell-cellar` | trigger at the cellar door |
 | 08-random-encounters.md | `sq-valencia-trail` | trigger at the back of the cave |
+| 08-random-encounters.md | `sq-widow-posts` | trigger at the jetty posts on the pier (the map marks it) |
+| 08-random-encounters.md | `sq-cellar-dark` | trigger in the cellar's dark (the map marks it; it goes off again if you back away) |
+| 08-random-encounters.md | `sq-cellar-whelps-after` | plays when `sq-cellar-whelps` or `sq-cellar-whelps-few` is won |
+| 08-random-encounters.md | `sq-tollroad-camp` | trigger at the camp by the fork (the map marks it) |
+| 08-random-encounters.md | `sq-tollroad-bandits-after` | plays when `sq-tollroad-bandits` is won (they yield) |
 | 10-classes.md | `train-imra` | trainer |
 | 10-classes.md | `train-hale` | trainer |
 | 10-classes.md | `train-tomas` | trainer |
@@ -604,8 +621,23 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `soul-bond-broken` | a3-c2-04 |
 | `spy-seed-1` | a1-c4-02-sappers-after |
 | `spy-seed-2` | a1-c5-01-ambush-after |
+| `sq-cellar-coins-back` | sq-cellar-whelps-after |
+| `sq-cellar-done` | sq-cellar-return |
+| `sq-cellar-scared` | sq-cellar-dark, sq-cellar-whelps-after |
+| `sq-ledger-done` | sq-ledger-return |
+| `sq-ledger-got` | sq-ledger-clerk |
+| `sq-ledger-lead` | sq-ledger-wren |
+| `sq-ledger-read` | sq-ledger-clerk |
 | `sq-pell-hook` | a2-c3-02-pell |
 | `sq-pell-started` | a2-c3-02 |
+| `sq-tollroad-burners` | sq-tollroad-camp |
+| `sq-tollroad-done` | sq-tollroad-return |
+| `sq-tollroad-settled` | sq-tollroad-bandits-after, sq-tollroad-camp |
+| `sq-tollroad-spared` | sq-tollroad-bandits-after, sq-tollroad-camp |
+| `sq-widow-done` | sq-widow-return |
+| `sq-widow-refused` | sq-widow-return |
+| `sq-widow-ring` | sq-widow-brat |
+| `sq-widow-searched` | sq-widow-posts |
 | `sq3-ashfall` | a3-c3-03, a3-c3-03-brenna-after |
 | `sq3-gilded` | a3-c3-04 |
 | `sq3-hale` | a3-c3-05 |
@@ -756,8 +788,25 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `silverbark-spike` | sera-spike |
 | `silverbark-table` | sera-table |
 | `soul-bond-broken` | enc-checkpoint |
+| `sq-cellar-cleared` | sq-cellar-dark, sq-cellar-return |
+| `sq-cellar-done` | sq-cellar-return |
+| `sq-cellar-heard` | sq-cellar-dark |
+| `sq-ledger-done` | sq-ledger-return |
+| `sq-ledger-got` | sq-ledger-clerk, sq-ledger-return |
+| `sq-ledger-heard` | sq-ledger-wren |
+| `sq-ledger-lead` | sq-ledger-clerk, sq-ledger-wren |
+| `sq-ledger-read` | sq-ledger-return |
 | `sq-pell-hook` | a2-c3-02 |
 | `sq-pell-started` | sq-pell-door |
+| `sq-tollroad-done` | sq-tollroad-return |
+| `sq-tollroad-friends` | sq-tollroad-camp |
+| `sq-tollroad-heard` | sq-tollroad-camp |
+| `sq-tollroad-settled` | sq-tollroad-camp, sq-tollroad-return |
+| `sq-widow-done` | sq-widow-return |
+| `sq-widow-engraving` | sq-widow-brat |
+| `sq-widow-heard` | sq-widow-posts |
+| `sq-widow-ring` | sq-widow-brat, sq-widow-return |
+| `sq-widow-searched` | sq-widow-brat, sq-widow-posts |
 | `sq3-gilded` | train-corwin |
 | `thornwall-guided` | mira-tobin |
 | `tobin-alive` | mira-tobin |
@@ -787,11 +836,12 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `affinity-valencia` | a2-c2-01-vale, a2-c2-02-vale-reveals, a2-c2-03, a2-c3-03-echo-3, a2-c4-03, a2-c4-04-survive-after, a2-c6-01, a2-c6-02, a2-c6-03-severin-after, a2-willing-cells-after, enc-bees, enc-tithe-riders, sq-valencia-trail, valencia-a3-romance, valencia-orla-died, valencia-talk-1, valencia-talk-2, valencia-willing |
 | `affinity-valencia-sb` | a2-c2-02-vale-reveals, a2-c6-01, a2-c6-03-severin-after, valencia-talk-2 |
 | `ambition` | a1-c1-01, a1-c1-01-gulls-after, a1-c2-02-thornmother-after, a1-c3-01, a1-c3-02-raid-after, a1-c4-04, a1-c5-02, a1-c6-04, a1-c6-05, a1-c7-03, a1-c7-05, a1-c8-03-hungering-after, a1-c8-07, a2-c1-03, a2-c2-03, a2-c3-02, a2-c4-04, a2-c4-04-survive-after, a2-c4-05, a2-c5-01, a2-c5-03, a2-c6-02, a2-c6-03-severin-after, a2-c6-06, a2-c6-07, a3-c2-03, enc-pilgrims, enc-sb-whittle, p-03, sb-a2-purge, sb-heron-1, sb-heron-crane, sb-heron-hall |
-| `bond` | a1-c1-01, a1-c1-01-gulls-after, a1-c2-02-thornmother-after, a1-c3-01, a1-c3-02-raid-after, a1-c4-03, a1-c5-02, a1-c6-03, a1-c6-04, a1-c7-03, a1-c8-02, a1-c8-03-hungering-after, a2-c1-03, a2-c3-02, a2-c3-04-morning, a2-c4-04-survive-after, a2-c5-03, a2-c6-02, a2-c6-06, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-04, a3-c3-07, a3-c5-01, a3-c5-04, corra-letter-2, enc-net-mender, enc-pilgrims, kael-gannet, p-03, p-04, sb-a2-crane, sb-a2-purge, sb-birthday-parcel, sb-heron-1, sb-heron-elara, sb-heron-hall, sb-heron-letter |
+| `bond` | a1-c1-01, a1-c1-01-gulls-after, a1-c2-02-thornmother-after, a1-c3-01, a1-c3-02-raid-after, a1-c4-03, a1-c5-02, a1-c6-03, a1-c6-04, a1-c7-03, a1-c8-02, a1-c8-03-hungering-after, a2-c1-03, a2-c3-02, a2-c3-04-morning, a2-c4-04-survive-after, a2-c5-03, a2-c6-02, a2-c6-06, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-04, a3-c3-07, a3-c5-01, a3-c5-04, corra-letter-2, enc-net-mender, enc-pilgrims, kael-gannet, p-03, p-04, sb-a2-crane, sb-a2-purge, sb-birthday-parcel, sb-heron-1, sb-heron-elara, sb-heron-hall, sb-heron-letter, sq-cellar-whelps-after, sq-tollroad-bandits-after, sq-tollroad-camp, sq-widow-return |
 | `cp` | trial-ash-after, trial-vigil-after, trial-watch-after |
 | `eclipse-stage` | a2-c1-01, a2-c3-01, a2-c4-01, a2-c4-04-survive-after, a2-c5-04, a2-c6-05 |
-| `fame` | a1-c1-01, a1-c3-01, a1-c3-02-raid-after, a1-c7-05, enc-woodcutters-boy |
-| `xp` | a1-c1-01-gulls-after |
+| `fame` | a1-c1-01, a1-c3-01, a1-c3-02-raid-after, a1-c7-05, enc-woodcutters-boy, sq-widow-return |
+| `gold` | sq-ledger-wren, sq-tollroad-camp, sq-widow-brat |
+| `xp` | a1-c1-01-gulls-after, sq-cellar-return, sq-ledger-return, sq-tollroad-return, sq-widow-return |
 
 ## Items (given, taken or held)
 
@@ -818,6 +868,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `crown-of-thorns` | a2-c4-04 |
 | `cube-seal-ring` | a1-c7-03 |
 | `curfew-roster` | a3-c3-05, train-hale |
+| `edric-ring` | sq-widow-brat, sq-widow-return |
 | `eye-of-solvaris` | a2-c4-03, a2-c4-04-survive-after, a2-c6-02, a3-c2-02 |
 | `grain-sack` | enc-granary |
 | `harrow-notice` | sb-heron-crane |
@@ -840,6 +891,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `light-glow` | a1-c3-02 |
 | `lodge-token` | enc-woodcutters-boy |
 | `notes` | mira-a3-romance, mira-teach |
+| `osric-ledger` | sq-ledger-clerk, sq-ledger-return |
 | `outer-key` | a2-c6-06, a2-c6-07, a3-c2-02 |
 | `parcel` | sb-birthday-parcel |
 | `practice-sword` | train-imra |
@@ -857,7 +909,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `sunheart` | a1-c4-02, a1-c4-02-sappers-after, a1-c4-03 |
 | `timber-writ` | sera-writ |
 | `tithe-cup` | enc-tithe-riders |
-| `tomas-hook` | a1-c1-01-gulls-after |
+| `tomas-hook` | a1-c1-01-gulls-after, sq-widow-brat |
 | `valencia-vial` | a3-c3-02, a3-c3-02-journal, a3-c5-02-vial |
 | `wardens-charter` | sera-table |
 | `watch-swords` | enc-deserters |
@@ -876,7 +928,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `BLOOD-HOUSE STEWARD` | sq-pell-door |
 | `BRANNOCK` | a1-c4-05, a1-c5-01-ambush-after, a1-c5-03, a1-c6-01-gate-after, a1-c6-03, a2-c4-05, a2-c5-03, a3-c2-05-chase-after, a3-c3-01, a3-c4-05, a3-c5-06, brannock-a2, brannock-a3-warn, brannock-camp-c5, brannock-greywatch, brannock-hester, brannock-letters, brannock-letters-end, brannock-teach, enc-brannock-drink, enc-kael-prices, enc-relief-ghost, party-all-siege, party-brannock-valencia, party-mira-brannock-a3 |
 | `BRENNA` | a1-c7-05, a2-c5-01, a3-c3-03, a3-c3-03-brenna-after, mira-index, train-brenna, trial-ash-after |
-| `BRISK` | a1-c3-01, a1-c3-02-raid-after |
+| `BRISK` | a1-c3-01, a1-c3-02-raid-after, sq-tollroad-return |
 | `CORRA` | corra-letter-3, p-03 |
 | `CORWIN` | a2-c1-04, a2-c2-02-vale-reveals, a2-c2-03, a2-c5-01, a2-c5-02-corwin, a2-c5-02-corwin-death, a2-c5-02-courtyard-after, a2-c6-03-severin-after, a3-c3-04, train-corwin, trial-vigil-after |
 | `COURIER` | sb-birthday-parcel |
@@ -895,9 +947,11 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `GRELL` | a1-c1-01, a1-c1-01-gulls-after |
 | `GUILD APPRENTICE` | a3-c2-01 |
 | `HALE` | a1-c1-01-gulls-after, a3-c3-05, train-hale, trial-watch-after |
+| `HARBOUR-BRAT` | sq-widow-brat |
 | `HARROW` | sb-heron-hall |
 | `HEDDA` | a1-c3-01 |
 | `HESTER` | brannock-hester, brannock-letters-end |
+| `HOB` | sq-tollroad-bandits-after, sq-tollroad-camp |
 | `HOBB` | sera-table |
 | `HOLLOWMERE CHILD` | enc-hollowmere-child |
 | `HOLLOWMERE FARMER` | enc-tithe-riders |
@@ -911,25 +965,30 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `MALEFICIO` | a1-c6-02, a1-c8-02, a1-c8-02-maleficio-after, a1-c8-03-hungering-after |
 | `MAREN` | a2-c3-02-maren |
 | `MASON` | enc-statue |
+| `MAUD` | sq-widow-return |
 | `MIRA` | a1-c3-02, a1-c3-02-raid-after, a1-c4-02-sappers-after, a1-c4-03, a1-c5-01-ambush-after, a1-c6-02, a1-c6-03, a1-c7-02, a1-c7-04, a1-c8-01-echo, a1-c8-02-maleficio-after, a1-c8-03-hungering-after, a2-c1-02-vesk-after, a2-c1-04, a2-c2-03, a2-c4-02, a2-c4-03, a3-c2-05-chase-after, a3-c3-01, a3-c3-02, a3-c3-02-journal, a3-c3-06, a3-c4-03, a3-c5-05, enc-apricot, enc-black-iron, enc-crown-hollowed, enc-stopped-hare, mira-a2, mira-a3-romance, mira-a3-warn, mira-camp-c5, mira-index, mira-index-end, mira-romance-winter, mira-teach, mira-tobin, party-all-siege, party-mira-brannock-a3, party-valencia-mira |
 | `MORDAIN` | a2-c3-03-echo-3 |
-| `NARRATOR` | a1-c1-01, a1-c1-01-gulls-after, a1-c2-01, a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c2-03, a1-c3-01, a1-c3-02, a1-c3-02-raid-after, a1-c4-02-kael-after, a1-c4-04, a1-c6-01-gate-after, a1-c6-01-varkhul-after, a1-c6-02, a1-c6-03, a1-c6-04, a1-c6-05, a1-c7-01, a1-c7-03, a1-c8-02, a1-c8-02-maleficio-after, a1-c8-03-hungering-after, a1-c8-05, a1-c8-06, a1-c8-07, a2-c1-01, a2-c1-02-vesk-after, a2-c2-02-vale-reveals, a2-c3-01, a2-c3-03-door, a2-c3-03-echo-3, a2-c4-03, a2-c4-04, a2-c4-04-survive-after, a2-c5-02-corwin, a2-c5-03, a2-c5-04, a2-c6-01, a2-c6-03-severin-after, a2-c6-05, a2-c6-06, a2-c6-07, a3-c1-01, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-03, a3-c2-04, a3-c2-05-chase-after, a3-c2-05-grate, a3-c3-06, a3-c3-07, a3-c4-05, a3-c5-02-doubt, a3-c5-02-sovereign-after, a3-c5-02-vial, a3-c5-04, a3-c5-05, a3-c5-06, a3-c5-07, brannock-camp-c5, brannock-greywatch, brannock-letters, brannock-letters-end, corra-letter-2, corra-letter-3, enc-apricot, enc-ash-hounds, enc-bees, enc-black-iron, enc-burr, enc-checkpoint, enc-crown-hollowed, enc-drowned, enc-glass-scorpions, enc-leviathan-shadow, enc-mirage, enc-noon-wights, enc-relief-ghost, enc-rockjaws, enc-rot-boars, enc-statue, enc-stopped-hare, enc-tithe-riders, enc-woodcutters-boy, enc-wren, kael-kitchen, kael-romance-winter, mira-index, mira-tobin, p-02, p-03, p-04, rnd-lost, sb-a2-crane, sb-birthday-parcel, sb-heron-crane, sb-heron-hall, sera-romance-winter, sera-silverbark, sera-spike, sera-table, sq-pell-door, train-corwin, train-isadora |
+| `NARRATOR` | a1-c1-01, a1-c1-01-gulls-after, a1-c2-01, a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c2-03, a1-c3-01, a1-c3-02, a1-c3-02-raid-after, a1-c4-02-kael-after, a1-c4-04, a1-c6-01-gate-after, a1-c6-01-varkhul-after, a1-c6-02, a1-c6-03, a1-c6-04, a1-c6-05, a1-c7-01, a1-c7-03, a1-c8-02, a1-c8-02-maleficio-after, a1-c8-03-hungering-after, a1-c8-05, a1-c8-06, a1-c8-07, a2-c1-01, a2-c1-02-vesk-after, a2-c2-02-vale-reveals, a2-c3-01, a2-c3-03-door, a2-c3-03-echo-3, a2-c4-03, a2-c4-04, a2-c4-04-survive-after, a2-c5-02-corwin, a2-c5-03, a2-c5-04, a2-c6-01, a2-c6-03-severin-after, a2-c6-05, a2-c6-06, a2-c6-07, a3-c1-01, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-03, a3-c2-04, a3-c2-05-chase-after, a3-c2-05-grate, a3-c3-06, a3-c3-07, a3-c4-05, a3-c5-02-doubt, a3-c5-02-sovereign-after, a3-c5-02-vial, a3-c5-04, a3-c5-05, a3-c5-06, a3-c5-07, brannock-camp-c5, brannock-greywatch, brannock-letters, brannock-letters-end, corra-letter-2, corra-letter-3, enc-apricot, enc-ash-hounds, enc-bees, enc-black-iron, enc-burr, enc-checkpoint, enc-crown-hollowed, enc-drowned, enc-glass-scorpions, enc-leviathan-shadow, enc-mirage, enc-noon-wights, enc-relief-ghost, enc-rockjaws, enc-rot-boars, enc-statue, enc-stopped-hare, enc-tithe-riders, enc-woodcutters-boy, enc-wren, kael-kitchen, kael-romance-winter, mira-index, mira-tobin, p-02, p-03, p-04, rnd-lost, sb-a2-crane, sb-birthday-parcel, sb-heron-crane, sb-heron-hall, sera-romance-winter, sera-silverbark, sera-spike, sera-table, sq-cellar-dark, sq-cellar-whelps-after, sq-ledger-clerk, sq-pell-door, sq-tollroad-camp, sq-widow-brat, sq-widow-posts, train-corwin, train-isadora |
 | `NET-MENDER` | enc-net-mender |
 | `ODELLE` | p-05-wraiths-after, train-odelle |
 | `ORLA` | a2-c2-01-orla, a2-willing-cells-after, enc-bees, train-orla, valencia-willing |
+| `OSRIC` | sq-ledger-return |
 | `PEDLAR` | enc-honey-pedlar |
 | `PELL` | a2-c3-02-pell, a3-c1-02-pell |
 | `PILGRIM` | enc-pilgrims |
+| `PIP` | sq-cellar-return |
 | `PROTECTORATE GUARD` | a3-c1-02-guard, a3-c2-02-landing, a3-c2-03 |
 | `PROTECTORATE WATCHMAN` | enc-checkpoint, enc-deserters |
 | `RECRUIT` | a1-c7-01 |
 | `RED GULL` | a1-c1-01, enc-gull-stragglers |
+| `RED-GULL` | sq-ledger-clerk |
 | `ROYAL GUARD` | a2-c1-02 |
 | `SAILOR` | enc-odelle-crew |
-| `SB` | a1-c1-01, a1-c1-01-gulls-after, a1-c1-02, a1-c2-01, a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c2-03, a1-c3-01, a1-c3-02, a1-c3-02-raid-after, a1-c4-01, a1-c4-02, a1-c4-02-kael-after, a1-c4-02-sappers-after, a1-c4-03, a1-c4-04, a1-c4-05, a1-c5-01-ambush-after, a1-c5-01-ford, a1-c5-02, a1-c5-03, a1-c6-02, a1-c6-03, a1-c6-04, a1-c6-05, a1-c7-01, a1-c7-02, a1-c7-03, a1-c7-05, a1-c8-02, a1-c8-03-hungering-after, a1-c8-05, a1-c8-07, a2-c1-01, a2-c1-03, a2-c2-02-vale-reveals, a2-c2-03, a2-c3-02, a2-c3-04, a2-c3-04-morning, a2-c4-02, a2-c4-03, a2-c4-04, a2-c4-04-survive-after, a2-c4-05, a2-c5-01, a2-c5-03, a2-c6-01, a2-c6-02, a2-c6-03-severin-after, a2-c6-06, a2-c6-07, a3-c1-01, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-03, a3-c2-04, a3-c3-07, a3-c5-01, a3-c5-02-doubt, a3-c5-02-sovereign-after, a3-c5-02-vial, a3-c5-04, corra-letter-2, enc-kael-prices, enc-mirage, enc-net-mender, enc-pilgrims, enc-sb-whittle, kael-gannet, p-03, p-04, p-05-wraiths-after, sb-a2-crane, sb-a2-purge, sb-heron-1, sb-heron-crane, sb-heron-elara, sb-heron-hall, sb-heron-letter, sb-heron-tomas |
-| `SERA` | a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c8-02, a2-c4-05, a3-c1-02-sera, a3-c2-05-grate, a3-c3-06, a3-c5-05, enc-burr, enc-honey-pedlar, enc-otters, enc-statue, party-all-siege, party-kael-sera-a3, party-sera-valencia, sera-a2, sera-a3-romance, sera-a3-warn, sera-camp-c5, sera-romance-winter, sera-silverbark, sera-spike, sera-table, sera-writ, train-tamsin |
+| `SB` | a1-c1-01, a1-c1-01-gulls-after, a1-c1-02, a1-c2-01, a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c2-03, a1-c3-01, a1-c3-02, a1-c3-02-raid-after, a1-c4-01, a1-c4-02, a1-c4-02-kael-after, a1-c4-02-sappers-after, a1-c4-03, a1-c4-04, a1-c4-05, a1-c5-01-ambush-after, a1-c5-01-ford, a1-c5-02, a1-c5-03, a1-c6-02, a1-c6-03, a1-c6-04, a1-c6-05, a1-c7-01, a1-c7-02, a1-c7-03, a1-c7-05, a1-c8-02, a1-c8-03-hungering-after, a1-c8-05, a1-c8-07, a2-c1-01, a2-c1-03, a2-c2-02-vale-reveals, a2-c2-03, a2-c3-02, a2-c3-04, a2-c3-04-morning, a2-c4-02, a2-c4-03, a2-c4-04, a2-c4-04-survive-after, a2-c4-05, a2-c5-01, a2-c5-03, a2-c6-01, a2-c6-02, a2-c6-03-severin-after, a2-c6-06, a2-c6-07, a3-c1-01, a3-c1-03, a3-c1-04, a3-c2-02, a3-c2-03, a3-c2-04, a3-c3-07, a3-c5-01, a3-c5-02-doubt, a3-c5-02-sovereign-after, a3-c5-02-vial, a3-c5-04, corra-letter-2, enc-kael-prices, enc-mirage, enc-net-mender, enc-pilgrims, enc-sb-whittle, kael-gannet, p-03, p-04, p-05-wraiths-after, sb-a2-crane, sb-a2-purge, sb-heron-1, sb-heron-crane, sb-heron-elara, sb-heron-hall, sb-heron-letter, sb-heron-tomas, sq-cellar-dark, sq-cellar-return, sq-cellar-whelps-after, sq-ledger-wren, sq-tollroad-bandits-after, sq-tollroad-camp, sq-widow-posts, sq-widow-return |
+| `SERA` | a1-c2-01-gloomfangs-after, a1-c2-02-letter, a1-c2-02-thornmother-after, a1-c8-02, a2-c4-05, a3-c1-02-sera, a3-c2-05-grate, a3-c3-06, a3-c5-05, enc-burr, enc-honey-pedlar, enc-otters, enc-statue, party-all-siege, party-kael-sera-a3, party-sera-valencia, sera-a2, sera-a3-romance, sera-a3-warn, sera-camp-c5, sera-romance-winter, sera-silverbark, sera-spike, sera-table, sera-writ, sq-cellar-dark, sq-widow-posts, train-tamsin |
 | `SEVERIN` | a2-c4-04, a2-c4-04-survive-after, a2-c5-04, a3-c3-02 |
 | `SISTER VALE` | a2-c2-01-vale |
+| `TALLY-CLERK` | sq-ledger-clerk |
 | `TAMSIN` | sera-table, train-tamsin |
 | `THESSALY` | a1-c7-02, a1-c8-05, a2-c1-01, a2-c1-04, a2-c5-01, a2-c6-06, a3-c4-03, a3-c5-05, train-thessaly |
 | `THRALL` | enc-thrall-patrol |
@@ -942,8 +1001,8 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `VOICE` | a1-c6-02, a1-c6-05, a1-c8-02-maleficio-after, a1-c8-03-hungering-after, a2-c4-03, a2-c6-07, a3-c1-01, a3-c2-02, a3-c2-03, a3-c5-01, a3-c5-02-doubt, a3-c5-02-sovereign-after |
 | `VORLAITH` | a3-c5-02-sovereign-after, a3-c5-07 |
 | `VREYA` | a2-c2-02, a2-c2-02-raid-after |
-| `WREN` | enc-wren, kael-kitchen |
-| `YOU` | a1-c1-01-gulls-after, a1-c2-01, a1-c2-02-letter, a1-c2-03, a1-c5-02, a1-c7-03, a1-c7-05, a1-c8-07, a2-c1-04, a3-c1-04, a3-c2-05-chase-after, a3-c4-03, p-04, sb-heron-1 |
+| `WREN` | enc-wren, kael-kitchen, sq-ledger-wren |
+| `YOU` | a1-c1-01-gulls-after, a1-c2-01, a1-c2-02-letter, a1-c2-03, a1-c5-02, a1-c7-03, a1-c7-05, a1-c8-07, a2-c1-04, a3-c1-04, a3-c2-05-chase-after, a3-c4-03, p-04, sb-heron-1, sq-widow-posts |
 
 ## Fights
 
@@ -989,6 +1048,10 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `rnd-saltwind-gulls` | enc-gull-stragglers |
 | `rnd-strait-drowned` | enc-drowned |
 | `rnd-sunscar-scorpions` | enc-glass-scorpions |
+| `sq-cellar-whelps` | sq-cellar-dark |
+| `sq-cellar-whelps-few` | sq-cellar-dark |
+| `sq-ledger-gulls` | sq-ledger-clerk |
+| `sq-tollroad-bandits` | sq-tollroad-camp |
 
 ## Backdrops
 
@@ -1028,10 +1091,10 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `blood-house` | sq-pell-cellar, sq-pell-door |
 | `blood-orrery` | a2-c5-04 |
 | `deepvault` | a2-c6-06, a2-c6-07, a3-c4-03 |
-| `docks` | a1-c1-01, p-05-wraiths-after, sb-heron-tomas, train-odelle, train-tomas |
+| `docks` | a1-c1-01, p-05-wraiths-after, sb-heron-tomas, sq-widow-brat, sq-widow-posts, sq-widow-return, train-odelle, train-tomas |
 | `ember-archive` | a1-c8-01-echo, mira-index-end |
 | `gilded-chapterhouse` | a3-c3-04, train-corwin, valencia-willing |
-| `gilded-flagon` | a1-c4-01 |
+| `gilded-flagon` | a1-c4-01, sq-cellar-dark, sq-cellar-return |
 | `glasswood` | a2-c3-03-door, a3-c3-02-journal |
 | `greywatch` | a1-c5-03, a1-c6-01, brannock-greywatch |
 | `gulls-wager` | a3-c3-07, p-04 |
@@ -1044,11 +1107,12 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `noxhallow` | a2-c5-02-corwin, a2-c5-03 |
 | `old-crown-vault` | a1-c4-02 |
 | `proving-hall` | train-imra |
-| `questeria` | a1-c1-02, a1-c5-01, a2-c1-01, a3-c1-02, a3-c4-04 |
+| `questeria` | a1-c1-02, a1-c5-01, a2-c1-01, a3-c1-02, a3-c4-04, sq-ledger-return, sq-ledger-wren, sq-tollroad-return |
 | `questeria-hills` | a3-c2-05-chase-after |
 | `questeria-plain` | a1-c7-01, a3-c4-01 |
 | `questeria-still` | a3-c1-01 |
 | `rangers-lodge` | sera-table, train-tamsin |
+| `road` | sq-tollroad-camp |
 | `rusty-anvil` | a1-c4-05, brannock-letters |
 | `saint-lumen` | a2-c2-01, a2-c2-02, train-anselle, train-orla |
 | `stopped-clocks` | a3-c5-07 |
@@ -1061,6 +1125,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `sunward-cell` | a3-c3-02 |
 | `thornbridge` | a1-c3-01, a1-c3-02 |
 | `thornwall` | mira-tobin |
+| `warehouse` | sq-ledger-clerk |
 | `watch-house` | a3-c3-05, train-hale |
 | `well-of-embers` | a1-c8-02 |
 
