@@ -373,6 +373,17 @@ def clean():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
         print("removed", os.path.relpath(OUT, ROOT))
+    # The build's copies too: the content pipeline never deletes what it built for an entry that's gone, and
+    # the game reads people.json from beside the executable.
+    for built in glob.glob(os.path.join(ROOT, "bin", "*", "*", "Content", "People", "v2")) + \
+            glob.glob(os.path.join(ROOT, "Content", "bin", "*", "Content", "People", "v2")) + \
+            glob.glob(os.path.join(ROOT, "Content", "obj", "*", "*", "Content", "People", "v2")):
+        shutil.rmtree(built)
+        print("removed", os.path.relpath(built, ROOT))
+    for pid in grids:
+        for built in glob.glob(os.path.join(ROOT, "bin", "*", "*", "Content", "Portraits", pid + ".xnb")) + \
+                glob.glob(os.path.join(ROOT, "Content", "bin", "*", "Content", "Portraits", pid + ".xnb")):
+            os.remove(built)
     # Registering nothing takes the sections out of Content.mgcb and ASSETS.md.
     sys.path.insert(0, HERE)
     import cut_character

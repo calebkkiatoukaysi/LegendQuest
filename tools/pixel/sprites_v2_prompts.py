@@ -413,14 +413,17 @@ painted on; the game shows a portrait at 96 x 96.
 
 | You save | Claude's tool | In the game |
 | --- | --- | --- |
-| `sprites-v2/characters/<id>.moves.png`, `.fight.png` | `tools/pixel/cut_character.py` (from `cut_creature.py`): keys off the magenta, finds the eight figures, scales them by the standing one to the character's height, stands them on the feet line, snaps to the art-pixel grid and palette | `Content/People/<id>.png`: sixteen frames; the walker plays them from the skeleton's clips (walk cycle, run, talk, ready, wind-up, strike, special, block, hurt, down, victory) with the fight's timing unchanged |
+| `sprites-v2/characters/<id>.moves.png`, `.fight.png` | `tools/pixel/cut_character.py` (from `cut_creature.py`): keys off the magenta, finds the eight figures, scales them by the standing one to the character's height, stands them on the feet line, snaps to the art-pixel grid and palette | `Content/People/v2/<id>.png`: sixteen frames; the walker plays them from the skeleton's clips (walk cycle, run, talk, ready, wind-up, strike, special, block, hurt, down, victory) with the fight's timing unchanged |
 | `sprites-v2/npcs/<id>.stand.png` | the same, four frames | standing townsfolk: idle with a breath and a blink, the talk pose while they speak, the step when a scene moves them |
 | `sprites-v2/heroes/hero-<class>-<base>.moves.png`, `.fight.png` | the same, plus the skin tones and blue irises mapped to the player's choice | the player's and Soul-Bound's sprite for that class |
 | `sprites-v2/hero-hair/<style>-<base>.moves.png`, `.fight.png` | hair keyed off the template and fitted to each frame's head; recoloured to the chosen hair colour | the hairstyle on the hero sprite |
 | `sprites-v2/portrait-parts/*.png` | `tools/pixel/portrait_kit.py`'s conversion, then layered | the player's and Soul-Bound's portraits, all 13 expressions |
 
 Until a character's pictures arrive, the game keeps drawing them the way it does now, so nothing breaks
-half-way and they can arrive in any order.
+half-way and they can arrive in any order. Claude brings a batch in with one command,
+`python tools/pixel/cut_character.py --from <the bundle's folder>`, which copies the saved pictures into
+`tools/source/pixel/sprites-v2/` and converts everything there; `--proof <dir> People` then shows the
+frames the game picks for each clip.
 """)
 
     # ---- 5. Main characters
