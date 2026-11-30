@@ -139,7 +139,7 @@ public class CombatResult
         float y = at.Y + size.Y + PartGap;
         foreach ((string text, Color colour) in _lines)
         {
-            Text.Draw(spriteBatch, _font, text, panel.Center.X, y, colour * shown, Palette.Shadow * shown, centred: true);
+            Text.Draw(spriteBatch, _font, text, panel.Center.X, y, colour * shown, Palette.Shadow * shown, centred: true, width: Width - Inset * 2);
             y += _font.LineSpacing;
         }
 
