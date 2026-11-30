@@ -5,6 +5,8 @@ into the game: one command, run whenever pictures arrive, in any order.
     python tools/pixel/cut_character.py                # everything there's a picture for
     python tools/pixel/cut_character.py sera tomas     # just these (the rest already cut are kept)
     python tools/pixel/cut_character.py --out <folder> # somewhere else; nothing is registered
+    python tools/pixel/cut_character.py --from C:/Users/Owner/Downloads/LegendQuest-character-art
+                                                       # copies ChatGPT's bundle's output in first, then cuts
 
 The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's cards give:
 
@@ -18,6 +20,12 @@ The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's 
 - hero-hair/<style>-<base>.moves.png and .fight.png: a hairstyle painted in greys on the hair template
   this tool writes (hero-hair/templates/hero-head-<base>.<sheet>.png) once a base's first hero is cut.
 - portrait-parts/*.png: the player's portrait layers (tools/pixel/cut_portrait_parts.py, run from here).
+- portraits/<id>.png: a new person's dialogue portrait, thirteen expressions on the 4 x 4 grid template;
+  converted by tools/pixel/portrait_kit.py (run from here) into Content/Portraits/<id>.png like the cast's.
+
+--from takes the folder ChatGPT's bundle saves into (the bundle itself, its output/ folder, or a
+sprites-v2 folder) and copies every picture under its tools/source/pixel/sprites-v2/ into the repo's
+before cutting, so one command brings a batch in.
 
 For each figure sheet it (the same way as tools/pixel/cut_creature.py):
 
@@ -552,13 +560,49 @@ def load_manifest(out):
     return {}
 
 
+def bring_in(folder):
+    """Copies the pictures under a bundle's sprites-v2 folder into the repo's; returns how many changed."""
+    folder = os.path.abspath(folder)
+    for candidate in (os.path.join(folder, "output", "tools", "source", "pixel", "sprites-v2"),
+                      os.path.join(folder, "tools", "source", "pixel", "sprites-v2"),
+                      os.path.join(folder, "sprites-v2"), folder):
+        if os.path.isdir(candidate):
+            break
+    else:
+        raise SystemExit("cut_character: there's no folder at " + folder)
+    if os.path.normcase(candidate) == os.path.normcase(os.path.abspath(SOURCES)):
+        return 0
+    copied = 0
+    for path in sorted(glob.glob(os.path.join(candidate, "**", "*.png"), recursive=True)):
+        rel = os.path.relpath(path, candidate)
+        if rel.replace("\\", "/").startswith("hero-hair/templates/"):
+            continue
+        to = os.path.join(SOURCES, rel)
+        with open(path, "rb") as f:
+            data = f.read()
+        if os.path.isfile(to):
+            with open(to, "rb") as f:
+                if f.read() == data:
+                    continue
+        os.makedirs(os.path.dirname(to), exist_ok=True)
+        with open(to, "wb") as f:
+            f.write(data)
+        print("brought in " + sk.shown(to))
+        copied += 1
+    print("cut_character: %d new or changed picture%s from %s" % (copied, "" if copied == 1 else "s", candidate))
+    return copied
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Cut ChatGPT's character sprites into the game's people sheets.")
     ap.add_argument("only", nargs="*", help="ids to cut (default: every one with pictures)")
     ap.add_argument("--sources", default=SOURCES)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--no-portraits", action="store_true", help="leave the portrait parts alone")
+    ap.add_argument("--from", dest="bundle", help="copy the pictures from ChatGPT's bundle (its output folder) in first")
     args = ap.parse_args(argv)
+    if args.bundle:
+        bring_in(args.bundle)
     into_content = os.path.normcase(os.path.abspath(args.out)) == os.path.normcase(os.path.abspath(OUT))
     table = heights()
     pictures = found(args.sources)
@@ -606,6 +650,12 @@ def main(argv=None):
     if not args.no_portraits:
         import cut_portrait_parts
         portraits_failed = cut_portrait_parts.run(os.path.join(args.sources, "portrait-parts"), args.out, manifest)
+        # New people's dialogue portraits go where the cast's are, converted the same way.
+        grids = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(args.sources, "portraits", "*.png")))
+        grids = [g for g in grids if not args.only or g in args.only]
+        if grids and into_content:
+            import portrait_kit
+            portrait_kit.build(set(grids))
 
     manifest["sheets"] = dict(sorted(sheets.items()))
     manifest["hair"] = dict(sorted(hair.items()))

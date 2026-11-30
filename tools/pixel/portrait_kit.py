@@ -44,6 +44,13 @@ from scipy.cluster.vq import kmeans2
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SOURCE = os.path.join(ROOT, "tools", "source", "pixel", "portraits")
+#: A new person's portrait in the second brief (docs/characters-for-ChatGPT.md): all thirteen expressions in one
+#: picture, on the 4 x 4 grid template (tools/source/pixel/templates/front-facing/portrait-grid-<base>.png), in
+#: GRID_ORDER, the last three cells empty. Each cell is a quarter-size copy of the front-facing template, so
+#: blown back up four times it converts exactly as a whole picture does.
+GRID_SOURCE = os.path.join(ROOT, "tools", "source", "pixel", "sprites-v2", "portraits")
+GRID_ORDER = ["neutral", "smile", "grin", "laugh", "smirk", "sad", "worried", "afraid", "shock", "angry", "disgust",
+              "cold", "tired"]
 OUT = os.path.join(ROOT, "Content", "Portraits")
 MANIFEST = os.path.join(OUT, "portraits.json")
 REVIEW = os.path.join(ROOT, "shots", "pixel", "portraits")
@@ -117,7 +124,22 @@ def sources():
                 raise SystemExit("portrait_kit: %s is said with %s, which isn't one of Dialogue/Expressions.cs's"
                                  % (os.path.relpath(path, ROOT), expression))
             found.setdefault(pid, {})[expression] = path
+    for path in sorted(glob.glob(os.path.join(GRID_SOURCE, "*.png"))):
+        pid = os.path.basename(path)[:-len(".png")]
+        found[pid] = {expression: (path, k) for k, expression in enumerate(GRID_ORDER)}
     return found
+
+
+def picture(source):
+    """An expression's picture: a whole painting, or (path, cell) one cell of a grid blown back up to 1024."""
+    if isinstance(source, tuple):
+        path, k = source
+        grid = np.asarray(Image.open(path).convert("RGB"))
+        if grid.shape[:2] != (1024, 1024):
+            raise SystemExit("portrait_kit: %s is %dx%d, not 1024x1024" % (path, grid.shape[1], grid.shape[0]))
+        cell = grid[(k // 4) * 256:(k // 4 + 1) * 256, (k % 4) * 256:(k % 4 + 1) * 256]
+        return np.repeat(np.repeat(cell, 4, 0), 4, 1)
+    return np.asarray(Image.open(source).convert("RGB"))
 
 
 # --------------------------------------------------------------------------- #
@@ -192,7 +214,7 @@ def tidy(out):
 
 def build_one(pid, pictures, seed):
     expressions = [e for e in EXPRESSIONS if e in pictures]
-    arrays = [np.asarray(Image.open(pictures[e]).convert("RGB")) for e in expressions]
+    arrays = [picture(pictures[e]) for e in expressions]
     for e, a in zip(expressions, arrays):
         if a.shape[:2] != (1024, 1024):
             raise SystemExit("portrait_kit: %s is %dx%d, not 1024x1024" % (pictures[e], a.shape[1], a.shape[0]))

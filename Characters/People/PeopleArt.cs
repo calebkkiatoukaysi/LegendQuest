@@ -57,6 +57,7 @@ public static class PeopleArt
     {
         ["red-gull-thug"] = "red-gull",
         ["bosun-grell"] = "grell",
+        ["highwayman-hob"] = "hob",
     };
 
     /// <summary>The creation screen's hairs (hair-01 on, Story/13-art-prompts.md §4.8) as the brief's five hero hairstyles.</summary>
@@ -252,6 +253,14 @@ public static class PeopleArt
         return Resolve(tag.Id) is string id ? Plain(id) : null;
     }
 
+    /// <summary>Until their own hairstyle's painted, any that is on their base (so a hero isn't bald when they chose hair); null if none is.</summary>
+    private static string AnyHair(string onBase)
+    {
+        foreach (string id in Hairs.Keys)
+            if (id.EndsWith("-" + onBase, StringComparison.Ordinal)) return id;
+        return null;
+    }
+
     /// <summary>A sheet as it was cut, loaded the first time.</summary>
     private static PeopleSheet Plain(string id)
     {
@@ -259,7 +268,8 @@ public static class PeopleArt
         PeopleSheet sheet = null;
         try
         {
-            sheet = new PeopleSheet(_content.Load<Texture2D>(Folder + "/" + id), Sheets[id].Frames, _frame, _feet);
+            int frames = Sheets.TryGetValue(id, out SheetInfo info) ? info.Frames : Hairs.TryGetValue(id[(id.IndexOf('-') + 1)..], out SheetInfo hair) ? hair.Frames : 1;
+            sheet = new PeopleSheet(_content.Load<Texture2D>(Folder + "/" + id), frames, _frame, _feet);
         }
         catch (ContentLoadException)
         {
@@ -277,7 +287,7 @@ public static class PeopleArt
         Color hairColour = Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
         string style = HairStyleOf(look);
         string hairId = style is null ? null : $"{style}-{BaseOf(member)}";
-        if (hairId is not null && !Hairs.ContainsKey(hairId)) hairId = null;
+        if (hairId is not null && !Hairs.ContainsKey(hairId)) hairId = AnyHair(BaseOf(member));
         float share = look.Ancestry switch { Ancestry.Stoneborn => StoneShare, Ancestry.Hearthling => HearthShare, _ => 1f };
         string key = string.Join("|", id, Swatches.Hex(skin), Swatches.Hex(eyes), hairId ?? "-", Swatches.Hex(hairColour), share);
         if (Made.TryGetValue(key, out PeopleSheet made)) return made;

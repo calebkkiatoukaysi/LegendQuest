@@ -366,6 +366,7 @@ def portrait_parts():
 
 
 def clean():
+    grids = [os.path.basename(p)[:-4] for p in glob.glob(os.path.join(SOURCES, "portraits", "*.png"))]
     if os.path.isdir(SOURCES):
         shutil.rmtree(SOURCES)
         print("removed", os.path.relpath(SOURCES, ROOT))
@@ -376,6 +377,25 @@ def clean():
     sys.path.insert(0, HERE)
     import cut_character
     cut_character.register(OUT)
+    if grids:
+        # The new people's dialogue portraits portrait_kit converted go again, and its sections are rewritten without them.
+        import json
+        import portrait_kit as pk
+        for pid in grids:
+            path = os.path.join(pk.OUT, pid + ".png")
+            if os.path.isfile(path):
+                os.remove(path)
+        with open(pk.MANIFEST, encoding="utf-8") as f:
+            manifest = json.load(f)
+        for pid in grids:
+            manifest["portraits"].pop(pid, None)
+        with open(pk.MANIFEST, "w", encoding="utf-8", newline="
+") as f:
+            json.dump(manifest, f, indent=1)
+            f.write("
+")
+        pk.register(sorted(manifest["portraits"]), pk.sources())
+        print("removed the portraits of", ", ".join(grids))
 
 
 def main():
@@ -390,6 +410,9 @@ def main():
     else:
         figures()
         portrait_parts()
+        # A new person's dialogue portrait on the grid (the player's bright face stands in for Hob's).
+        os.makedirs(os.path.join(SOURCES, "portraits"), exist_ok=True)
+        shutil.copy(os.path.join(SOURCES, "portrait-parts", "face-bright-male.png"), os.path.join(SOURCES, "portraits", "hob.png"))
 
 
 if __name__ == "__main__":

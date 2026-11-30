@@ -57,6 +57,14 @@ public static class PlayerPortraits
         string hat = HatOf(member, onBase, layers);
         string hairStyle = hat?.StartsWith("hat-hood", StringComparison.Ordinal) == true ? null : PeopleArt.HairStyleOf(look);
         string hairLayer = hairStyle is null ? null : $"hair-{hairStyle}-{onBase}";
+        // Until their own hairstyle's painted, any that is on their base, so they aren't bald.
+        if (hairLayer is not null && !layers.Contains(hairLayer))
+            foreach (string l in layers)
+                if (l.StartsWith("hair-", StringComparison.Ordinal) && l.EndsWith("-" + onBase, StringComparison.Ordinal))
+                {
+                    hairLayer = l;
+                    break;
+                }
         string beard = BeardOf(look);
         string people = PeopleOf(look, onBase);
         string outfit = $"outfit-{PeopleArt.ClassCode(member.Class)}-{onBase}";
