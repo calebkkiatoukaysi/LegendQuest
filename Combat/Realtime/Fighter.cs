@@ -283,6 +283,9 @@ public sealed class Fighter
     /// <summary>A foe walking home to reset: it ignores everyone until it's there.</summary>
     internal bool Resetting { get; set; }
 
+    /// <summary>When it started walking home to reset.</summary>
+    internal int ResetFromMs { get; set; }
+
     /// <summary>The bar they had before they took on a form, to put back when it ends.</summary>
     internal List<SkillDefinition> SavedBar { get; set; }
 

@@ -48,6 +48,14 @@ public sealed partial class Battle
     /// <summary>How long nobody may have hit a foe that's too far from home before it resets.</summary>
     public const int ResetQuietMs = 6000;
 
+    /// <summary>
+    /// How long a foe walking home to reset has to get there before it recovers where it stands: with
+    /// someone standing on its home it could only ever get a few pixels short of it, and walked on the
+    /// spot for good, ignored by the party and never fighting, so the fight never ended (a whelp the
+    /// Thornmother called, whose home was behind the party's back line).
+    /// </summary>
+    public const int ResetGiveUpMs = 10000;
+
     /// <summary>The least a choice has to be worth, in points of damage, to be worth a button.</summary>
     private const double WorthPressing = 2.0;
 
@@ -620,7 +628,7 @@ public sealed partial class Battle
     {
         if (f.Resetting)
         {
-            if (Vector2.Distance(f.Position, f.Home) <= 4f)
+            if (Vector2.Distance(f.Position, f.Home) <= 4f || NowMs - f.ResetFromMs > ResetGiveUpMs)
             {
                 f.Resetting = false;
                 f.Hp = f.MaxHp;
@@ -633,6 +641,7 @@ public sealed partial class Battle
         if (f.Kind == FighterKind.Foe && Vector2.Distance(f.Position, f.Home) > LeashPx && NowMs - f.LastHurtMs > ResetQuietMs)
         {
             f.Resetting = true;
+            f.ResetFromMs = NowMs;
             f.Target = null;
             f.AutoAttackOn = false;
             f.Chase = false;
