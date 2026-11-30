@@ -700,7 +700,7 @@ def main(argv):
     text = build(load_cast())
     if "--check" in argv:
         with open(OUT, encoding="utf-8") as f:
-            if f.read() != text:
+            if f.read().replace("\r\n", "\n") != text:
                 print("docs/characters-for-ChatGPT.md is out of date: run tools/pixel/sprites_v2_prompts.py")
                 return 1
         print("up to date")
