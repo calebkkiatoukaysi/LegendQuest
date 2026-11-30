@@ -115,9 +115,6 @@ public static class Sockets
 /// <param name="Width">How much broader, 1 being the base's build.</param>
 public readonly record struct Morph(float Height, float Width)
 {
-    /// <summary>The base as it is.</summary>
-    public static readonly Morph None = new(1f, 1f);
-
     /// <summary>The least and most a morph can be, either way.</summary>
     public const float Least = 0.3f, Most = 2.5f;
 

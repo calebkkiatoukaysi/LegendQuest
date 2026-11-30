@@ -58,9 +58,6 @@ public sealed class EnemyDefinition
     /// <summary>Whether it's big enough to stand across two slots side by side (the Thornmother). Nothing can pull or push it.</summary>
     public bool Big { get; init; }
 
-    /// <summary>The Focus each of its hits takes from whoever it hits, as well as the damage, or 0.</summary>
-    public int FocusDrain { get; init; }
-
     // Real time (11-combat.md §5.1). The turn-based engine reads none of these.
 
     /// <summary>Its auto attack's swing timer, or 0 for its size's: 2.5 s for most, 3.0 s for a big one (QuickSwingMs for quick beasts is set here).</summary>

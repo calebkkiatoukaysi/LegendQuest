@@ -92,16 +92,6 @@ public class CombatCard
         Draw(spriteBatch, new Point(anchor.Center.X - size.X / 2, anchor.Top - Beside - size.Y), alpha);
     }
 
-    /// <summary>Draws the card below a thing on the screen, centred on it and kept on the screen.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
-    /// <param name="anchor">The thing it's about, in screen pixels.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
-    public void DrawBelow(SpriteBatch spriteBatch, Rectangle anchor, float alpha)
-    {
-        Point size = Size();
-        Draw(spriteBatch, new Point(anchor.Center.X - size.X / 2, anchor.Bottom + Beside), alpha);
-    }
-
     /// <summary>Draws the card by the mouse: below and to the right, or flipped to stay on the screen.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
     /// <param name="mouse">Where the mouse is, in screen pixels.</param>

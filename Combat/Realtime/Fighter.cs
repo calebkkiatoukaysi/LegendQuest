@@ -262,9 +262,6 @@ public sealed class Fighter
     /// <summary>When the next death save is rolled.</summary>
     internal int NextDeathSaveMs { get; set; }
 
-    /// <summary>When a Prone fighter gets up.</summary>
-    internal int GetUpMs { get; set; }
-
     /// <summary>The next moment their AI thinks.</summary>
     internal int NextThinkMs { get; set; }
 

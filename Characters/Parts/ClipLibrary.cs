@@ -137,14 +137,6 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
         return null;
     }
 
-    /// <summary>The times of every event of a name, in order: each blow of a flurry.</summary>
-    /// <param name="name">The event's name.</param>
-    public IEnumerable<float> EventTimes(string name)
-    {
-        for (int i = 0; i < Events.Count; i++)
-            if (Events[i].Name == name) yield return Events[i].Time;
-    }
-
     /// <summary>Whether its weapon is trailing at a time into it (inside one of its Trails).</summary>
     /// <param name="time">Seconds into it.</param>
     public bool Trailing(float time)
@@ -391,9 +383,6 @@ public static class ClipLibrary
             }
         }
     }
-
-    /// <summary>How many clips there are.</summary>
-    public static int Count => Clips.Count;
 
     /// <summary>Every clip's own name (not its other names), in no particular order.</summary>
     public static IEnumerable<string> Names => Clips.Keys;

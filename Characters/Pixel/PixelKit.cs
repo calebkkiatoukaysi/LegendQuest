@@ -68,9 +68,6 @@ public static class PixelKit
     /// <summary>Whether there's a kit at all.</summary>
     public static bool Ready => Figures.Count > 0;
 
-    /// <summary>How many parts the kit has, for the checks.</summary>
-    public static int Count => Parts.Count;
-
     /// <summary>Reads the packs and the palette in the built game. With none, the pixel look converts the paintings as it did.</summary>
     /// <remarks>Throws on a pack it can't read, naming it, so a bad build of the kit stops the game as it starts.</remarks>
     public static void LoadAll()
@@ -234,10 +231,6 @@ public static class PixelKit
     /// <param name="onBase">The base.</param>
     /// <param name="morph">The morph.</param>
     public static bool Has(string id, string onBase, Morph morph) => id is not null && Parts.TryGetValue(id, out Part part) && Pieces(part, Keys(onBase, morph)) is not null;
-
-    /// <summary>Whether the kit's part is a shield, which is drawn over the fist that holds it.</summary>
-    /// <param name="id">The part's id.</param>
-    public static bool IsShield(string id) => id is not null && Parts.TryGetValue(id, out Part part) && part.Shield;
 
     private static Dictionary<string, Cut> Pieces(Part part, (string Build, string Head, string Held) keys) =>
         part.Variants.TryGetValue(keys.Build, out Dictionary<string, Cut> pieces) || part.Variants.TryGetValue(keys.Head, out pieces) || part.Variants.TryGetValue(keys.Held, out pieces) ? pieces : null;

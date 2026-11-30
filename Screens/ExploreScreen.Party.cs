@@ -355,7 +355,4 @@ public partial class ExploreScreen
     /// <summary>A rectangle grown by the same amount on every side.</summary>
     private static BoundingRectangle Grown(BoundingRectangle box, float by) =>
         new(box.X - by, box.Y - by, box.Width + by * 2f, box.Height + by * 2f);
-
-    /// <summary>Which way is in front, for a facing: along the room, since everyone faces left or right.</summary>
-    private static Vector2 Ahead(Direction facing) => facing == Direction.Left ? -Vector2.UnitX : Vector2.UnitX;
 }

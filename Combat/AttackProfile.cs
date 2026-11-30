@@ -22,9 +22,6 @@ public sealed record AttackProfile(string Name, int Bonus, IReadOnlyList<(string
     /// <summary>Whether it's a ranged attack: Prone works the other way against it, and nobody makes an opportunity attack with it.</summary>
     public bool Ranged => (Properties & WeaponProperty.Ranged) != 0;
 
-    /// <summary>Whether Sneak Attack can ride on it: a finesse or a ranged weapon.</summary>
-    public bool Sneaky => (Properties & (WeaponProperty.Finesse | WeaponProperty.Ranged)) != 0;
-
     /// <summary>The damage it does on average, extra included, for the AI.</summary>
     public double AverageDamage => Damage.Average + (Extra.IsNone ? 0.0 : Extra.Average);
 

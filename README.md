@@ -1359,7 +1359,7 @@ and Smoke Bomb takes through the runtime composer.
 | `World/Rooms/BattleFloor` | The arena from a room's floor band, and its check |
 | `Combat/FightRoster`, `Slot`, `CombatStats` | A fight's starting foes and their ids, a foe's place when it isn't in the room, and a party member's numbers from what they wear |
 | `Components/CombatLog`, `CombatCard`, `TurnBanner`, `CombatResult`, `SupportBanner` | The log, the card, the banner for the fight's name and a boss's phase, the panel at the end, and a support's banner with its ring |
-| `Components/CombatEffects`, `DamagePopups`, `ScreenShake`, `CombatStyle`, `CombatArt` | What's thrown about, the numbers, the shake, the colours of each kind of damage, and the fight's sheets |
+| `Components/CombatEffects`, `DamagePopups`, `ScreenShake`, `CombatStyle`, `CombatArt` | What's thrown about, the numbers, the shake, the fight's colours and panels, and its sheets |
 
 ## Conversations
 
