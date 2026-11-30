@@ -36,7 +36,8 @@
             1536
           ],
           "prompt": "docs/pixel-art-batch-2-repaints/prompts/sheets/body-man.png.txt",
-          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -76,7 +77,8 @@
             1536
           ],
           "prompt": "docs/pixel-art-batch-2-repaints/prompts/sheets/body-woman.png.txt",
-          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -154,7 +156,8 @@
             1536
           ],
           "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-kael.png.txt",
-          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -460,7 +463,8 @@
             1536
           ],
           "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elder-coat.png.txt",
-          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+          "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },

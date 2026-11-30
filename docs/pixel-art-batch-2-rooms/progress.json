@@ -475,7 +475,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -631,7 +632,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 23,
@@ -685,9 +687,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-2.far.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -824,7 +828,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-3.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -907,7 +912,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-3.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1028,7 +1034,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/fish-market/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1373,7 +1380,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/fish-market/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1513,7 +1521,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/pier/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1584,7 +1593,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1632,7 +1642,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1703,7 +1714,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2002,7 +2014,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2096,7 +2109,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2167,7 +2181,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2277,7 +2292,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2360,7 +2376,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2470,7 +2487,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-3.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2553,7 +2571,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2624,7 +2643,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2672,7 +2692,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2743,7 +2764,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 85,
@@ -2789,9 +2811,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -2928,7 +2952,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-2.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3119,7 +3144,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3213,7 +3239,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3261,7 +3288,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3309,7 +3337,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 100,
@@ -3355,9 +3384,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3451,7 +3482,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/thornbridge-gate/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3591,7 +3623,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/farmland/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -3747,7 +3780,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/farmland/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4030,7 +4064,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4101,7 +4136,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 125,
@@ -4147,9 +4183,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4259,7 +4297,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4342,7 +4381,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4506,7 +4546,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -4785,7 +4826,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 145,
@@ -4839,9 +4881,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-2.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5005,7 +5049,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 150,
@@ -5059,9 +5104,11 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-3.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5201,7 +5248,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5365,7 +5413,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5529,7 +5578,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5623,7 +5673,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/camp/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5694,7 +5745,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/camp/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5788,7 +5840,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5859,7 +5912,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -5953,7 +6007,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -6163,7 +6218,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -6327,7 +6383,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -6467,7 +6524,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     }
