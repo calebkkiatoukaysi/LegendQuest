@@ -109,13 +109,14 @@ public partial class ExploreScreen
             fighter == _battle.Leader?.Target, fighter.IsDead || fighter.HasLeft);
     }
 
-    /// <summary>What someone is, under their name: "LEVEL 3 SWORDHAND" for one of the party, a guest's class, or a foe's kind.</summary>
+    /// <summary>What someone is, under their name: "LEVEL 3 SWORDHAND  ·  RANK 2" for one of the party, a guest's class, or a foe's kind.</summary>
+    /// <remarks>The level and rank are the member's as they stand, not the fighter's from the start of the fight, so a rank won at the end shows under the victory panel too.</remarks>
     private static string LineOf(Fighter fighter)
     {
         if (fighter.Member is PartyMember member)
         {
             string cls = ClassCatalog.Get(member.Class).Name.ToUpperInvariant();
-            return fighter.Kind == FighterKind.Member ? $"LEVEL {member.Level} {cls}  ·  RANK {fighter.Rank}" : cls;
+            return fighter.Kind == FighterKind.Member ? $"LEVEL {member.Level} {cls}  ·  RANK {member.Rank}" : cls;
         }
         if (fighter.Side == Side.Party) return "ALLY";
         if (fighter.Enemy is EnemyDefinition enemy) return enemy.Beast ? "BEAST" : enemy.Undead ? "UNDEAD" : "FOE";
