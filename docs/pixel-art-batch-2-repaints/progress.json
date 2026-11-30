@@ -1,5 +1,7 @@
 {
-  "images": [
+  "images": [],
+  "runtime_imported": false,
+  "removed_images": [
     {
       "number": 1,
       "path": "tools/source/pixel/repaints/sheets/body-man.png",
@@ -39,7 +41,8 @@
           "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
           "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
-      ]
+      ],
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 2,
@@ -80,7 +83,8 @@
           "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
           "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
-      ]
+      ],
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 47,
@@ -99,7 +103,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sb-traveller.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 49,
@@ -118,7 +123,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sera.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 26,
@@ -159,7 +165,8 @@
           "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
           "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
-      ]
+      ],
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 3,
@@ -178,7 +185,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-brannock.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 15,
@@ -197,7 +205,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elara.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 12,
@@ -216,7 +225,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-corra.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 46,
@@ -235,7 +245,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-sailor.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 4,
@@ -254,7 +265,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-busker.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 5,
@@ -273,7 +285,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-mail-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 6,
@@ -292,7 +305,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-mail.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 7,
@@ -311,7 +325,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-shirt-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 8,
@@ -330,7 +345,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-chain-shirt.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 9,
@@ -349,7 +365,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-child-cove-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 10,
@@ -368,7 +385,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-clerk-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 11,
@@ -387,7 +405,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-construct-stone.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 13,
@@ -406,7 +425,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-courier.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 14,
@@ -425,7 +445,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-crane-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 16,
@@ -466,7 +487,8 @@
           "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
           "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
-      ]
+      ],
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 17,
@@ -485,7 +507,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-elder-woman.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 18,
@@ -504,7 +527,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-fencer.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 19,
@@ -523,7 +547,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-glassblower.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 20,
@@ -542,7 +567,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hide-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 21,
@@ -561,7 +587,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hide.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 22,
@@ -580,7 +607,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-chief.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 23,
@@ -599,7 +627,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-footman.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 24,
@@ -618,7 +647,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-hexer.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 25,
@@ -637,7 +667,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-hollowed-sapper.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 27,
@@ -656,7 +687,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-leather-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 28,
@@ -675,7 +707,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-leather.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 29,
@@ -694,7 +727,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-leon.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 30,
@@ -713,7 +747,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-lodge-ranger.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 31,
@@ -732,7 +767,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-mage-robes-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 32,
@@ -751,7 +787,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-maid.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 33,
@@ -770,7 +807,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-merchant.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 34,
@@ -789,7 +827,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-noble-gown.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 35,
@@ -808,7 +847,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-noble.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 36,
@@ -827,7 +867,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-padded-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 37,
@@ -846,7 +887,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-padded.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 38,
@@ -865,7 +907,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-pilgrim.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 39,
@@ -884,7 +927,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-plate-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 40,
@@ -903,7 +947,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-child.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 41,
@@ -922,7 +967,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-man-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 42,
@@ -941,7 +987,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-refugee-woman.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 43,
@@ -960,7 +1007,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-road.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 44,
@@ -979,7 +1027,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-royal-guard.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 45,
@@ -998,7 +1047,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-royal-livery.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 48,
@@ -1017,7 +1067,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-scale-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 50,
@@ -1036,7 +1087,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-smith.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 51,
@@ -1055,7 +1107,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-studded.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 52,
@@ -1074,7 +1127,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-tavern-m.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 53,
@@ -1093,7 +1147,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-temple.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 54,
@@ -1112,7 +1167,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-trader.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 55,
@@ -1131,7 +1187,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-traveller-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 56,
@@ -1150,7 +1207,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-traveller.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 57,
@@ -1169,7 +1227,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-urchin-f.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 58,
@@ -1188,7 +1247,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-urchin.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     },
     {
       "number": 59,
@@ -1207,8 +1267,8 @@
         1536
       ],
       "prompt": "docs/pixel-art-batch-2-repaints/prompts/whole/armor-villager-man.png.txt",
-      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending"
+      "status": "source draft; geometry, key colour, pixel conversion and runtime acceptance pending",
+      "removed": "Removed in the 2026-11-30 clean-up: never converted or loaded by the game; the sprite brief (docs/pixel-sprites) superseded the batch 2 repaints, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. This record keeps its fingerprints."
     }
-  ],
-  "runtime_imported": false
+  ]
 }
