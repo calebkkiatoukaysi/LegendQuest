@@ -67,4 +67,10 @@ public enum EffectKind
 
     /// <summary>A guest joins the party's side of the fight that's going (fight-guest): the id is an origin or an EnemyCatalog id. Only in a fight's interlude.</summary>
     FightGuest,
+
+    /// <summary>The class trainer's screen opens once the talking's done (train): the id is the trainer's, in TrainerCatalog.</summary>
+    Train,
+
+    /// <summary>Class points to the equipped class of whoever you're controlling (cp +n): the amount's how many.</summary>
+    ClassPoints,
 }

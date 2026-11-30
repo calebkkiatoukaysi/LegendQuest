@@ -68,6 +68,10 @@ public static class Cast
             new CharacterLook { Skin = 0, Face = 0, Eyes = 0, Hair = 1, HairColour = 2, Hat = 3, Shirt = 1, Vest = 0, LegsColour = 2, Cloak = 5 }),
         new("hesper", "Sister Hesper", null,
             new CharacterLook { Skin = 5, Face = 1, Eyes = 1, Hair = 2, HairColour = 4, Shirt = 1, Vest = 5, Legs = 1, LegsColour = 4, Cloak = 5 }),
+        // Pedlar Mags (08-random-encounters.md, enc-mags): a Stoneborn woman on the road with a donkey
+        // called Duchess, who teaches the Wayfarer (10-classes.md §3.1).
+        new("mags", "Pedlar Mags", null,
+            new CharacterLook { Ancestry = Ancestry.Stoneborn, Skin = 3, Face = 4, Eyes = 2, Hair = 5, HairColour = 4, Hat = 1, Shirt = 4, Vest = 6, Legs = 1, LegsColour = 3, Cloak = 4 }),
 
         // The companions before they join, standing on a map or speaking from camp: the same looks
         // as their Origins, so nobody changes clothes when they're recruited.

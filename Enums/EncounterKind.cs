@@ -24,4 +24,7 @@ public enum EncounterKind
 
     /// <summary>The last fight.</summary>
     Sovereign,
+
+    /// <summary>A class trial (10-classes.md §4.3): fought alone by whoever's learning the class, worth a trial's class points, and never game over. Not part of the story's run of fights.</summary>
+    Trial,
 }

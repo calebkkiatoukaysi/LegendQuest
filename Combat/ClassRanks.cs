@@ -76,6 +76,7 @@ public static class ClassRanks
         EncounterKind.Random => RandomFight,
         EncounterKind.Tutorial => TutorialFight,
         EncounterKind.MiniBoss or EncounterKind.Boss or EncounterKind.Sovereign => BossFight,
+        EncounterKind.Trial => Trial,
         _ => StoryFight,
     };
 
@@ -104,10 +105,12 @@ public static class ClassRanks
     /// <param name="originId">Whose class.</param>
     public static int ExpectedRank(EncounterDefinition encounter, string originId)
     {
+        if (encounter.Kind == EncounterKind.Trial) return 1;
         int points = PointsFor(JoiningRank(originId));
         foreach (EncounterDefinition before in EncounterCatalog.All)
         {
             if (before.Id == encounter.Id) break;
+            if (before.Kind == EncounterKind.Trial) continue;
             points += Award(before.Kind) + RandomFight;
         }
         return RankOf(points);
@@ -120,7 +123,7 @@ public static class ClassRanks
     {
         int points = PointsFor(JoiningRank(originId));
         foreach (EncounterDefinition fight in EncounterCatalog.All)
-            if (fight.Victory is string won && flags.Contains(won)) points += Award(fight.Kind) + RandomFight;
+            if (fight.Kind != EncounterKind.Trial && fight.Victory is string won && flags.Contains(won)) points += Award(fight.Kind) + RandomFight;
         return points;
     }
 }

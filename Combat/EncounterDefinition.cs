@@ -64,6 +64,9 @@ public sealed class EncounterDefinition
     /// </summary>
     public IReadOnlyList<string> SitsOut { get; init; } = Array.Empty<string>();
 
+    /// <summary>Whether only whoever you're controlling fights it, and the rest of the party stand back: a class trial taken alone (10-classes.md §4.3).</summary>
+    public bool Alone { get; init; }
+
     /// <summary>The share of its hit points a foe gives up at, ending its part in the fight, or 0 for a fight to the end.</summary>
     public float YieldsAt { get; init; }
 

@@ -18,7 +18,7 @@ public static class BattleRoster
 {
     /// <summary>The setups for a fight, in the order Battle takes them: the party, the guests, the foes.</summary>
     /// <param name="encounter">The fight.</param>
-    /// <param name="party">The party, leader first.</param>
+    /// <param name="party">The party, leader first. For a fight fought alone, only the first fights.</param>
     /// <param name="flag">Whether a story flag is set, or null for none.</param>
     public static List<CombatantSetup> Build(EncounterDefinition encounter, IReadOnlyList<PartyMember> party, Func<string, bool> flag = null)
     {
@@ -26,6 +26,7 @@ public static class BattleRoster
         var here = new HashSet<string>(StringComparer.Ordinal);
         foreach (PartyMember member in party)
         {
+            if (encounter.Alone && setups.Count > 0) break;
             if (member is null || Contains(encounter.SitsOut, member.Id) || !here.Add(member.Id)) continue;
             setups.Add(CombatantSetup.ForMember(member));
         }

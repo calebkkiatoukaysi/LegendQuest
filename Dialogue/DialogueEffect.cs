@@ -4,6 +4,7 @@ using System.Linq;
 using LegendQuest.Characters;
 using LegendQuest.Combat;
 using LegendQuest.Items;
+using LegendQuest.Rules;
 using LegendQuest.Save;
 using LegendQuest.Story;
 
@@ -86,6 +87,14 @@ public readonly record struct DialogueEffect(EffectKind Kind, string Id, int Amo
     /// <param name="amount">How much each. More than 0.</param>
     public static DialogueEffect Experience(int amount) => new(EffectKind.Experience, "xp", amount);
 
+    /// <summary>Opens a class trainer's screen once the talking's done (train x), the way Shop opens a shop.</summary>
+    /// <param name="trainer">The trainer, by its id in TrainerCatalog.</param>
+    public static DialogueEffect Train(string trainer) => new(EffectKind.Train, trainer);
+
+    /// <summary>Class points to the equipped class of whoever you're controlling (cp +n).</summary>
+    /// <param name="amount">How many. More than 0.</param>
+    public static DialogueEffect ClassPoints(int amount) => new(EffectKind.ClassPoints, "cp", amount);
+
     /// <summary>A support in the fight that's going stops acting for the rest of it (support-off): the wall falls, the battlemages are spent. Only in a fight's interlude.</summary>
     /// <param name="support">The support, by its id in the encounter.</param>
     public static DialogueEffect SupportOff(string support) => new(EffectKind.SupportOff, support);
@@ -146,6 +155,8 @@ public readonly record struct DialogueEffect(EffectKind Kind, string Id, int Amo
             EffectKind.Travel when Id.Split(' ').Length != 2 => $"travels to '{Id}', which isn't a map and a spawn",
             EffectKind.Shop when !ShopCatalog.Exists(Id) => $"opens a shop, {Id}, that doesn't exist",
             EffectKind.Fight when !EncounterCatalog.Exists(Id) => $"starts a fight, {Id}, that isn't in EncounterCatalog",
+            EffectKind.Train when !TrainerCatalog.Exists(Id) => $"opens a trainer, {Id}, that isn't in TrainerCatalog",
+            EffectKind.ClassPoints when Amount <= 0 => $"gives {Amount} class points, and it has to be more than none",
             EffectKind.Experience when Amount <= 0 => $"gives {Amount} experience, and it has to be more than none",
             EffectKind.FightAdd when !EnemyCatalog.Exists(Id) => $"adds {Id} to the fight, which isn't in EnemyCatalog",
             EffectKind.FightAdd when Amount < 1 => $"adds {Amount} {Id} to the fight",

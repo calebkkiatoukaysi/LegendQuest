@@ -188,7 +188,7 @@ public partial class ExploreScreen
 
         _fightDifficulty = RetryState.Start(encounter.Id, ProofSeed is null ? _audio.Settings.Mode : Difficulty.Balanced);
         bool Flag(string flag) => _game.Flags.Contains(flag);
-        List<CombatantSetup> setups = BattleRoster.Build(encounter, _game.Party, Flag);
+        List<CombatantSetup> setups = BattleRoster.Build(encounter, encounter.Alone ? new[] { _game.LeaderMember } : _game.Party, Flag);
 
         // You lead, as the player's own character; if you're sitting it out, whoever of the party's first.
         string leaderId = setups.Any(each => each.Id == Origins.You && each.Member is not null && !each.Guest)
