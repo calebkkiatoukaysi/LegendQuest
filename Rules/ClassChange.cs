@@ -67,12 +67,15 @@ public static class ClassChange
         bool suits = holding is not null && kind.Proficient(holding) && WeaponKinds.Of(holding) == WeaponKinds.Of(main);
         if (!suits && holding?.Id != main.Id && bag.Count(main.Id) > 0) Put(member, main.Id, EquipmentSlot.MainHand, bag, taken);
 
-        // The off hand: anything untrained there comes off, then the kit's second piece goes in if the hand's free.
+        // The off hand: anything untrained there comes off; then the kit's second piece (a shield, a
+        // second knife) goes in from the bag if what's there is another sort of thing, or nothing.
         if (member.WornIn(EquipmentSlot.OffHand) is ItemDefinition off && !kind.Proficient(off) && member.Unequip(EquipmentSlot.OffHand) is string removed)
             bag.Add(removed);
-        if (kit.Count > 1 && member.WornIn(EquipmentSlot.OffHand) is null && member.WornIn(EquipmentSlot.MainHand)?.Has(WeaponProperty.TwoHanded) != true
-            && bag.Count(kit[1]) > 0)
-            Put(member, kit[1], EquipmentSlot.OffHand, bag, taken);
+        if (kit.Count > 1 && member.WornIn(EquipmentSlot.MainHand)?.Has(WeaponProperty.TwoHanded) != true && bag.Count(kit[1]) > 0)
+        {
+            ItemDefinition want = ItemCatalog.Get(kit[1]), there = member.WornIn(EquipmentSlot.OffHand);
+            if (there is null || there.Kind != want.Kind) Put(member, kit[1], EquipmentSlot.OffHand, bag, taken);
+        }
         return taken;
     }
 
