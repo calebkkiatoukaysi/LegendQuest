@@ -829,6 +829,10 @@ dotnet run -- --simulate a1-c1-01-gulls@rogue+druid # the same with a class in t
 dotnet run -- --simulate skill:glasswright-refract # the self-test's scripted fight for one skill, its whole log
 ```
 
+Set `LQ_SIM_POTIONS` to fight with that many healing potions in the bag instead of two (`0` is a party
+that drank theirs in the fight before, which is how a game really comes off the tutorial without
+Odelle's two).
+
 `--simulate` opens no window and drives the real-time engine (`Combat/Realtime/BattleSimulator`).
 Each run lines up the party the story would have there (you as a Swordhand, the Soul-Bound as a
 Shadowstep, and the companions who'd be with you) at `LevelTable.Expected` and the class rank the
