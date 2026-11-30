@@ -371,6 +371,7 @@ public partial class ExploreScreen
         bool area = AreaBolt(skill) && happened.Area is not null;
         Vector2 to = on is not null && !area ? ChestOf(on) : ToScreen(happened.Area?.To ?? happened.Position) - new Vector2(0f, 12f);
         DamageType type = happened.DamageType;
+        LaunchFlash(from, to, type);
 
         if (type is DamageType.Piercing or DamageType.Slashing or DamageType.Bludgeoning)
         {

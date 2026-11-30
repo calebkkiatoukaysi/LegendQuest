@@ -186,6 +186,15 @@ public partial class ExploreScreen
         _effects.SkillArc(where, swing, FlourishOf(actor, skill), (skill.Ultimate ? 1.35f : 1f) * (critical ? 1.15f : 1f));
     }
 
+    /// <summary>Something leaving the hand: a flash of its colour there and a puff of it thrown after it, so a shot or a bolt has a start as well as an end.</summary>
+    private void LaunchFlash(Vector2 from, Vector2 to, DamageType type)
+    {
+        bool steel = type is DamageType.Piercing or DamageType.Slashing or DamageType.Bludgeoning;
+        Color colour = steel ? Color.White : CombatEffects.ColourOf(CombatEffects.ElementOf(type));
+        _effects.Glint(from, colour);
+        if (!steel) _effects.Burst(from, CombatEffects.ElementOf(type), 0.45f, to - from);
+    }
+
     /// <summary>A blessing, a stance or a ward going on someone: a pillar of light round them in the giver's colour.</summary>
     private void BlessingOn(Fighter actor, WalkerSprite on) =>
         _effects.Pillar(on.Position, on.Size.Y, actor is { Side: Side.Party } ? FlourishOf(actor, null) : CombatStyle.Blessing, 0.9f);
