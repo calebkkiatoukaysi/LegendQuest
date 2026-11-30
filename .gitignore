@@ -366,3 +366,7 @@ shots/
 
 # Shapes tools/vectorize.py traced for the parts, kept between imports (made from tools/source)
 tools/.cache/
+
+# Scratch output and archives that shouldn't be committed
+tmp/
+*.zip
