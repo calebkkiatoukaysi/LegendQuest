@@ -496,6 +496,9 @@ def sheets_table():
     out = {}
     for m in re.finditer(r"^\| `((?:face|hair|armor|helm|cape|weapon|extra)-sheet-[a-z0-9-]+)` \| `(base-[a-z]+|both)` \| (P\d) \| ([^|]+) \|", text, re.M):
         out[m.group(1)] = (m.group(2), m.group(3), re.findall(r"`((?:face|hair|armor|helm|cape|weapon|offhand|beard|jewel|skin|ears|horns)-[a-z0-9.-]+)`", m.group(4)))
+    import import_parts as ip
+    for name, sheet in ip.pixel_runtime().get("sheets", {}).items():
+        out[name] = (sheet["base"], "P0", sheet["ids"])
     if not out:
         sys.exit("part_sheet: no sheets in Story/13-art-prompts.md §4.0, §4.9, §5.0 or §6.0")
     return out

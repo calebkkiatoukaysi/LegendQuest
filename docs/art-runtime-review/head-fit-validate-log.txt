@@ -1,0 +1,1 @@
+validate: every zone, conversation, shop, loot table, imported picture and character part checks out.

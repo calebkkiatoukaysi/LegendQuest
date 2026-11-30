@@ -140,6 +140,7 @@ public partial class LegendQuestGame
         if (ProofLast == ProofStage.Moves) _proofStage = ProofStage.Moves;
         if (ProofLast == ProofStage.Rooms) _proofStage = ProofStage.Rooms;
         if (ProofLast == ProofStage.Sprites) _proofStage = ProofStage.Sprites;
+        if (ProofLast == ProofStage.Cast) _proofStage = ProofStage.Cast;
     }
 
     /// <summary>Runs the proof schedule, one drawn frame at a time.</summary>
@@ -289,6 +290,10 @@ public partial class LegendQuestGame
 
             case ProofStage.Sprites:
                 _proofPending = ProofSprites();
+                break;
+
+            case ProofStage.Cast:
+                _proofPending = ProofCast();
                 break;
 
             case ProofStage.Arena:

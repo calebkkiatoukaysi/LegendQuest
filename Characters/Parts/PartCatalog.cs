@@ -156,7 +156,18 @@ public static partial class PartCatalog
     }
 
     /// <summary>A library hair's or an extra's name as its card has it ("THE BUZZ" is "BUZZ"), or null.</summary>
-    public static string NameOf(string id) => id is not null && _file is not null && _file.Parts.TryGetValue(id, out PartsFile.PartEntry part) ? part.Name : null;
+    public static string NameOf(string id) => id is not null && _file is not null && _file.Parts.TryGetValue(id, out PartsFile.PartEntry part)
+        ? part.Name ?? (id switch
+        {
+            "hair-cast-valencia" or "hair-cast-valencia-f" => "Long midnight waves",
+            "hair-cast-sera" or "hair-cast-sera-f" => "Shoulder braid",
+            "hair-cast-mira" or "hair-cast-mira-f" => "Tousled high bun",
+            "hair-cast-corra" or "hair-cast-corra-f" => "Silver-streaked bun",
+            "hair-cast-leon" or "hair-cast-leon-f" => "Swept-back waves",
+            "hair-cast-kael" or "hair-cast-kael-f" => "Rogue's fringe",
+            "hair-cast-brannock" or "hair-cast-brannock-f" => "Thick cropped curls",
+            _ => null,
+        }) : null;
 
     /// <summary>Someone's extras: their recipe's, with each kind they've picked (CharacterLook.Extras) in its place, or none of it.</summary>
     private static IReadOnlyList<string> Chosen(CharacterLook look, IReadOnlyList<string> recipe)
@@ -168,8 +179,10 @@ public static partial class PartCatalog
         return extras;
     }
 
-    /// <summary>Whether a part is the man's copy of one of the hair library's: hair- and two digits.</summary>
-    public static bool IsLibrary(string id) => id is { Length: 7 } && id.StartsWith("hair-", StringComparison.Ordinal) && char.IsDigit(id[5]) && char.IsDigit(id[6]);
+    /// <summary>The primary copy of a shared hairstyle, including the new cast styles; OnBase selects its partner.</summary>
+    public static bool IsLibrary(string id) =>
+        id is { Length: 7 } && id.StartsWith("hair-", StringComparison.Ordinal) && char.IsDigit(id[5]) && char.IsDigit(id[6])
+        || id is not null && id.StartsWith("hair-cast-", StringComparison.Ordinal) && !id.EndsWith("-f", StringComparison.Ordinal);
 
     /// <summary>
     /// The copy of a part made for a base: the part itself if it's on that base, else its pair on it

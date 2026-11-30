@@ -578,6 +578,32 @@ def breathing():
                notes="the fight stance, breathing; " + ("every skill starts and ends on its first frame" if name == "ready"
                                                          else "the %s autos start and end on its first frame" % name[6:]))
 
+    # Keep the actual equipped weapon's grip while giving each class a readable
+    # silhouette between actions. Actions retain their original impact timings.
+    profiles = {
+        "fighter": (3, 2, -2, 1.8), "rogue": (9, 4, 5, 1.35),
+        "cleric": (-3, -1, 7, 2.2), "wizard": (-5, -2, 13, 2.4),
+        "paladin": (0, -2, -5, 2.0), "druid": (4, 1, 8, 2.3),
+        "warlock": (-2, 2, 15, 2.1), "bard": (-4, -1, 10, 1.9),
+    }
+    for job, (lean, near, far, period) in profiles.items():
+        for kind in WEAPON_KINDS:
+            r = dict(stance(kind))
+            r["torso"] += lean
+            r["head"] -= lean
+            r["arm_near_up"] += near
+            r["arm_far_up"] += far
+            low = dict(r)
+            low["torso"] += 0.8
+            low["head"] -= 0.5
+            low["arm_near_up"] += 1.5
+            low["arm_far_up"] += 1.5
+            low["torso.sy"] = 1.006
+            C.clip("ready-%s-%s" % (job, kind), period,
+                   [(0.0, r), (period / 2, low), (period, r)], loop=True,
+                   blend=0.18, drag=False,
+                   notes="%s class ready stance with the equipped %s grip" % (job, kind))
+
 
 def reactions():
     r = C.READY

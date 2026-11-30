@@ -1,0 +1,28 @@
+{
+  "description": "Latest pixel room exports. Floor contact and pier doorway centers measured from the reviewed source pictures; world collision/interaction locations remain unchanged. Runtime exports use four-canvas-pixel blocks.",
+  "panels": {
+    "docks/pier/bg-1": {
+      "floor_y": 708,
+      "rgba_sha256": "cf904d85acfc3df37f38a9e497dd1ef06874ec3e5e9b7ad0c5078a3291d64693",
+      "doors": {
+        "netty-cottage": 336,
+        "warehouse-west": 1014
+      }
+    },
+    "gulls-wager/deck/bg-1": {
+      "floor_y": 692,
+      "rgba_sha256": "cedabefcd8b713cd9fff28afc21f4747524542c86164df86a8d1833189008cfc",
+      "doors": {}
+    },
+    "gulls-wager/deck/bg-2": {
+      "floor_y": 692,
+      "rgba_sha256": "f8144c317fdcd87add8ed290006a4789e1ebc0f4f497a323debddc9f1d1a3c8a",
+      "doors": {}
+    },
+    "gulls-wager/deck/bg-3": {
+      "floor_y": 692,
+      "rgba_sha256": "400bc80fc7168caa6d4c148ef147aa423d8c366c4924b8639818112e46c1c7af",
+      "doors": {}
+    }
+  }
+}

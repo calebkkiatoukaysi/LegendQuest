@@ -1283,7 +1283,6 @@ tools/source/characters/armors/armor-kael/leg_near_low.png - armor-kael's leg ne
 
 tools/source/characters/armors/armor-kael/leg_near_up.png - armor-kael's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-kael/skirt.png - armor-kael's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-kael/torso.png - armor-kael's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -2211,7 +2210,6 @@ tools/source/characters/armors/armor-traveller/leg_near_low.png - armor-travelle
 
 tools/source/characters/armors/armor-traveller/leg_near_up.png - armor-traveller's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-traveller/skirt.png - armor-traveller's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-traveller/torso.png - armor-traveller's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -7569,3 +7567,649 @@ tools/pixel/kit/parts/foes_helms.py - written by Caleb Kiatoukaysi for Legend Qu
 tools/pixel/kit/parts/foes_made.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
 
 tools/pixel/kit/parts/foes_men.py - written by Caleb Kiatoukaysi for Legend Quest, pixel kit part drawings (docs/pixel-kit.md)
+
+tools/source/characters/whole/armor-mage-robes.png - armor-mage-robes as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mage-robes; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_low.png - armor-mage-robes's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_up.png - armor-mage-robes's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_low.png - armor-mage-robes's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_up.png - armor-mage-robes's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_far.png - armor-mage-robes's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_near.png - armor-mage-robes's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_far.png - armor-mage-robes's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_near.png - armor-mage-robes's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_low.png - armor-mage-robes's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_up.png - armor-mage-robes's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_low.png - armor-mage-robes's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_up.png - armor-mage-robes's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/skirt.png - armor-mage-robes's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/torso.png - armor-mage-robes's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-mira.png - armor-mira as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mira; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_low.png - armor-mira's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_up.png - armor-mira's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_low.png - armor-mira's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_up.png - armor-mira's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_far.png - armor-mira's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_near.png - armor-mira's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_far.png - armor-mira's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_near.png - armor-mira's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_low.png - armor-mira's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_up.png - armor-mira's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_low.png - armor-mira's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_up.png - armor-mira's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/skirt.png - armor-mira's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/torso.png - armor-mira's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-scale.png - armor-scale as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-scale; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_low.png - armor-scale's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_up.png - armor-scale's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_low.png - armor-scale's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_up.png - armor-scale's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_far.png - armor-scale's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_near.png - armor-scale's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_far.png - armor-scale's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_near.png - armor-scale's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_low.png - armor-scale's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_up.png - armor-scale's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_low.png - armor-scale's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_up.png - armor-scale's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/skirt.png - armor-scale's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/torso.png - armor-scale's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-valencia.png - armor-valencia as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-valencia; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_low.png - armor-valencia's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_up.png - armor-valencia's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_low.png - armor-valencia's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_up.png - armor-valencia's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_far.png - armor-valencia's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_near.png - armor-valencia's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_far.png - armor-valencia's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_near.png - armor-valencia's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_low.png - armor-valencia's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_up.png - armor-valencia's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_low.png - armor-valencia's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_up.png - armor-valencia's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/skirt.png - armor-valencia's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/torso.png - armor-valencia's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-0.png - an atlas page of 12 parts (armor-brannock@skirt, armor-corra@skirt, armor-elder-woman@leg_near_low, armor-hide-f@skirt, armor-hide@skirt, armor-hollowed-hexer@skirt, armor-leon@skirt, armor-mage-robes-f@skirt, armor-mage-robes@skirt, armor-mira@skirt, armor-scale@skirt, armor-valencia@skirt) and 12 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-1.png - an atlas page of 24 parts (armor-chain-shirt@torso, armor-construct-stone@torso, armor-courier@torso, armor-crane-f@torso, armor-elder-woman@skirt, armor-hollowed-chief@torso, armor-hollowed-footman@skirt, armor-hollowed-hexer@torso, armor-hollowed-sapper@skirt, armor-mage-robes@torso, armor-noble-gown@skirt, armor-padded-f@skirt, armor-padded@torso, armor-pilgrim@skirt, armor-road@leg_near_low, armor-royal-guard@skirt, armor-royal-guard@torso, armor-royal-livery@torso, armor-smith@torso, armor-studded@torso, armor-temple@skirt, armor-villager-woman@skirt, armor-watch-captain@torso, armor-watch@torso) and 24 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-2.png - an atlas page of 25 parts (armor-brannock@torso, armor-busker@torso, armor-chain-mail@torso, armor-chain-shirt-f@skirt, armor-elder-coat@skirt, armor-elder-coat@torso, armor-fencer@skirt, armor-hide@torso, armor-hollowed-footman@torso, armor-hollowed-sapper@torso, armor-kael@torso, armor-leather@torso, armor-leon@torso, armor-lodge-ranger@skirt, armor-merchant@torso, armor-noble@torso, armor-road@torso, armor-sailor@torso, armor-scale@torso, armor-tavern-m@leg_near_low, armor-tavern-m@torso, armor-traveller@torso, armor-urchin@torso, armor-villager-man@torso, armor-watch@skirt) and 25 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-3.png - an atlas page of 31 parts (armor-chain-mail-f@torso, armor-chain-shirt-f@torso, armor-chain-shirt@skirt, armor-child-cove-f@torso, armor-clerk-f@torso, armor-corra@torso, armor-elara@skirt, armor-elara@torso, armor-elder-woman@torso, armor-fencer@torso, armor-glassblower@torso, armor-hide-f@torso, armor-lodge-ranger@torso, armor-mage-robes-f@torso, armor-maid@torso, armor-mira@torso, armor-noble-gown@torso, armor-padded-f@torso, armor-padded@skirt, armor-pilgrim@torso, armor-plate-f@torso, armor-refugee-child@torso, armor-refugee-man-f@torso, armor-refugee-woman@skirt, armor-refugee-woman@torso, armor-studded@skirt, armor-temple@torso, armor-trader@torso, armor-urchin-f@torso, armor-valencia@torso, armor-villager-woman@torso) and 30 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-4.png - an atlas page of 52 parts (armor-brannock@leg_near_low, armor-chain-mail@leg_near_low, armor-chain-shirt-f@leg_near_up, armor-chain-shirt@leg_near_low, armor-construct-stone@arm_near_up, armor-construct-stone@leg_near_low, armor-construct-stone@skirt, armor-courier@leg_near_low, armor-crane-f@leg_near_up, armor-crane-f@skirt, armor-elara@leg_far_up, armor-elara@leg_near_up, armor-elder-coat@leg_near_low, armor-elder-woman@leg_near_up, armor-fencer@leg_near_up, armor-glassblower@skirt, armor-hollowed-chief@arm_near_up, armor-hollowed-chief@leg_near_low, armor-hollowed-chief@skirt, armor-hollowed-hexer@leg_near_low, armor-leather-f@torso, armor-leather@leg_near_low, armor-lodge-ranger@leg_near_up, armor-maid@leg_near_up, armor-maid@skirt, armor-mira@leg_near_up, armor-noble-gown@leg_near_up, armor-noble@leg_near_low, armor-plate-f@leg_near_up, armor-refugee-child@leg_near_up, armor-refugee-man-f@skirt, armor-road@leg_far_low, armor-royal-guard@arm_near_up, armor-sb-traveller@leg_near_up, armor-sb-traveller@torso, armor-scale-f@leg_near_up, armor-scale-f@torso, armor-sera@leg_near_up, armor-sera@torso, armor-smith@leg_near_low, armor-studded@arm_near_up, armor-studded@leg_near_low, armor-tavern-m@skirt, armor-trader@leg_far_up, armor-trader@leg_near_up, armor-traveller-f@torso, armor-urchin-f@leg_near_low, armor-urchin@leg_near_low, armor-villager-woman@leg_far_up, armor-villager-woman@leg_near_up, armor-watch-captain@leg_near_low, armor-watch@leg_near_low) and 53 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-5.png - an atlas page of 74 parts (armor-brannock@leg_far_up, armor-brannock@leg_near_up, armor-busker@leg_near_low, armor-chain-mail-f@leg_near_low, armor-chain-mail@leg_near_up, armor-chain-shirt-f@leg_far_up, armor-chain-shirt@leg_near_up, armor-child-cove-f@leg_far_up, armor-child-cove-f@leg_near_up, armor-courier@leg_near_up, armor-crane-f@leg_far_up, armor-crane-f@leg_near_low, armor-elara@leg_near_low, armor-elder-coat@leg_far_up, armor-elder-coat@leg_near_up, armor-elder-woman@leg_far_up, armor-fencer@leg_near_low, armor-glassblower@leg_far_up, armor-glassblower@leg_near_low, armor-glassblower@leg_near_up, armor-hollowed-footman@arm_near_up, armor-hollowed-hexer@arm_near_up, armor-kael@leg_far_up, armor-kael@leg_near_low, armor-kael@leg_near_up, armor-leather-f@leg_far_up, armor-leather-f@leg_near_low, armor-leather-f@leg_near_up, armor-leather-f@skirt, armor-leather@leg_far_up, armor-leather@leg_near_up, armor-lodge-ranger@leg_near_low, armor-maid@leg_far_up, armor-merchant@leg_far_up, armor-merchant@leg_near_up, armor-noble-gown@leg_far_up, armor-noble-gown@leg_near_low, armor-noble@leg_far_up, armor-noble@leg_near_up, armor-padded@arm_near_up, armor-padded@leg_near_low, armor-pilgrim@leg_near_low, armor-plate-f@leg_far_up, armor-refugee-child@leg_far_up, armor-refugee-man-f@leg_near_low, armor-refugee-woman@leg_far_up, armor-refugee-woman@leg_near_low, armor-road@leg_near_up, armor-royal-livery@leg_near_low, armor-royal-livery@leg_near_up, armor-sailor@leg_near_low, armor-sb-traveller@leg_far_up, armor-scale-f@leg_near_low, armor-scale@leg_near_up, armor-sera@leg_far_up, armor-temple@leg_far_up, armor-temple@leg_near_low, armor-traveller-f@leg_far_up, armor-traveller@leg_far_up, armor-traveller@leg_near_low, armor-traveller@leg_near_up, armor-urchin-f@leg_far_up, armor-urchin-f@leg_near_up, armor-urchin@leg_far_up, armor-urchin@leg_near_up, armor-villager-man@leg_far_up, armor-villager-man@leg_near_low, armor-villager-man@leg_near_up, armor-villager-woman@leg_near_low, armor-watch-captain@leg_far_up, armor-watch-captain@leg_near_up, armor-watch@arm_near_up, armor-watch@leg_far_up, armor-watch@leg_near_up) and 74 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-6.png - an atlas page of 90 parts (armor-busker@arm_far_low, armor-busker@leg_far_up, armor-busker@leg_near_up, armor-chain-mail-f@leg_far_up, armor-chain-mail-f@leg_near_up, armor-chain-mail@leg_far_low, armor-chain-mail@leg_far_up, armor-chain-shirt-f@leg_near_low, armor-chain-shirt@arm_near_up, armor-chain-shirt@leg_far_low, armor-chain-shirt@leg_far_up, armor-child-cove-f@leg_near_low, armor-clerk-f@leg_far_low, armor-clerk-f@leg_far_up, armor-clerk-f@leg_near_low, armor-clerk-f@leg_near_up, armor-construct-stone@leg_far_low, armor-corra@leg_near_up, armor-courier@leg_far_low, armor-courier@leg_far_up, armor-crane-f@leg_far_low, armor-elara@leg_far_low, armor-elder-coat@leg_far_low, armor-elder-woman@leg_far_low, armor-fencer@leg_far_low, armor-glassblower@leg_far_low, armor-hide-f@leg_near_up, armor-hide@leg_near_low, armor-hollowed-chief@leg_far_low, armor-hollowed-footman@leg_far_low, armor-hollowed-footman@leg_near_low, armor-hollowed-hexer@leg_far_low, armor-hollowed-sapper@arm_near_up, armor-hollowed-sapper@leg_near_low, armor-leather-f@leg_far_low, armor-leather@leg_far_low, armor-leon@leg_far_up, armor-leon@leg_near_low, armor-lodge-ranger@leg_far_low, armor-mage-robes-f@leg_near_up, armor-mage-robes@leg_near_low, armor-maid@leg_far_low, armor-maid@leg_near_low, armor-merchant@leg_near_low, armor-noble-gown@leg_far_low, armor-noble@arm_near_up, armor-padded-f@leg_near_up, armor-pilgrim@leg_far_low, armor-pilgrim@leg_near_up, armor-plate-f@leg_near_low, armor-plate-f@skirt, armor-refugee-child@leg_near_low, armor-refugee-man-f@leg_far_low, armor-refugee-man-f@leg_near_up, armor-refugee-woman@leg_far_low, armor-refugee-woman@leg_near_up, armor-road@arm_near_up, armor-road@leg_far_up, armor-royal-guard@leg_far_low, armor-royal-guard@leg_near_low, armor-royal-guard@leg_near_up, armor-royal-livery@leg_far_low, armor-royal-livery@leg_far_up, armor-sailor@leg_far_up, armor-sailor@leg_near_up, armor-sb-traveller@leg_near_low, armor-scale-f@leg_far_low, armor-scale-f@leg_far_up, armor-scale@leg_far_up, armor-scale@leg_near_low, armor-sera@leg_near_low, armor-smith@leg_far_low, armor-smith@skirt, armor-studded@leg_far_low, armor-tavern-m@leg_far_low, armor-tavern-m@leg_near_up, armor-temple@leg_far_low, armor-temple@leg_near_up, armor-trader@leg_near_low, armor-traveller-f@leg_near_low, armor-traveller-f@leg_near_up, armor-traveller@leg_far_low, armor-urchin@leg_far_low, armor-valencia@leg_near_up, armor-villager-man@arm_near_up, armor-villager-woman@leg_far_low, armor-watch-captain@arm_near_up, armor-watch-captain@leg_far_low, armor-watch-captain@skirt, armor-watch@leg_far_low) and 90 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-7.png - an atlas page of 137 parts (armor-brannock@arm_near_up, armor-brannock@leg_far_low, armor-busker@arm_far_up, armor-busker@arm_near_up, armor-busker@leg_far_low, armor-chain-mail-f@leg_far_low, armor-chain-mail@arm_far_up, armor-chain-mail@arm_near_up, armor-chain-shirt-f@arm_far_up, armor-chain-shirt-f@arm_near_up, armor-chain-shirt-f@leg_far_low, armor-chain-shirt@arm_far_up, armor-child-cove-f@arm_near_up, armor-child-cove-f@leg_far_low, armor-clerk-f@arm_near_up, armor-construct-stone@arm_far_up, armor-construct-stone@leg_far_up, armor-construct-stone@leg_near_up, armor-corra@leg_far_low, armor-corra@leg_far_up, armor-corra@leg_near_low, armor-courier@arm_near_up, armor-elara@arm_near_up, armor-elder-coat@arm_near_up, armor-elder-woman@arm_near_up, armor-fencer@arm_far_up, armor-fencer@arm_near_up, armor-fencer@leg_far_up, armor-hide-f@arm_near_up, armor-hide-f@leg_far_low, armor-hide-f@leg_far_up, armor-hide-f@leg_near_low, armor-hide@leg_far_low, armor-hide@leg_far_up, armor-hide@leg_near_up, armor-hollowed-chief@arm_far_up, armor-hollowed-chief@leg_far_up, armor-hollowed-chief@leg_near_up, armor-hollowed-footman@arm_far_up, armor-hollowed-footman@leg_far_up, armor-hollowed-footman@leg_near_up, armor-hollowed-hexer@arm_far_up, armor-hollowed-hexer@leg_far_up, armor-hollowed-hexer@leg_near_up, armor-hollowed-sapper@arm_far_up, armor-hollowed-sapper@leg_far_low, armor-hollowed-sapper@leg_far_up, armor-hollowed-sapper@leg_near_up, armor-kael@arm_far_up, armor-kael@arm_near_up, armor-kael@leg_far_low, armor-leather@arm_far_up, armor-leather@arm_near_up, armor-leather@skirt, armor-leon@arm_far_up, armor-leon@arm_near_up, armor-leon@leg_far_low, armor-leon@leg_near_up, armor-lodge-ranger@arm_far_up, armor-lodge-ranger@arm_near_up, armor-lodge-ranger@leg_far_up, armor-mage-robes-f@leg_far_low, armor-mage-robes-f@leg_far_up, armor-mage-robes-f@leg_near_low, armor-mage-robes@arm_near_up, armor-mage-robes@leg_far_low, armor-mage-robes@leg_far_up, armor-mage-robes@leg_near_up, armor-maid@arm_far_up, armor-maid@arm_near_low, armor-maid@arm_near_up, armor-merchant@arm_far_up, armor-merchant@arm_near_up, armor-merchant@leg_far_low, armor-mira@leg_far_low, armor-mira@leg_far_up, armor-mira@leg_near_low, armor-noble-gown@arm_far_low, armor-noble@arm_far_up, armor-noble@leg_far_low, armor-padded-f@arm_far_up, armor-padded-f@arm_near_up, armor-padded-f@leg_far_low, armor-padded-f@leg_far_up, armor-padded-f@leg_near_low, armor-padded@arm_far_up, armor-padded@leg_far_low, armor-padded@leg_far_up, armor-padded@leg_near_up, armor-pilgrim@arm_near_up, armor-pilgrim@leg_far_up, armor-plate-f@arm_far_up, armor-plate-f@arm_near_up, armor-plate-f@leg_far_low, armor-refugee-child@arm_near_low, armor-refugee-child@arm_near_up, armor-refugee-child@leg_far_low, armor-refugee-man-f@arm_near_up, armor-refugee-man-f@leg_far_up, armor-refugee-woman@arm_near_up, armor-royal-guard@arm_far_up, armor-royal-guard@leg_far_up, armor-royal-livery@arm_far_up, armor-royal-livery@arm_near_up, armor-sailor@arm_near_up, armor-sailor@leg_far_low, armor-sb-traveller@leg_far_low, armor-scale@arm_near_up, armor-scale@leg_far_low, armor-sera@leg_far_low, armor-smith@arm_far_up, armor-smith@arm_near_up, armor-smith@leg_far_up, armor-smith@leg_near_up, armor-studded@arm_far_up, armor-studded@leg_far_up, armor-studded@leg_near_up, armor-tavern-m@arm_far_up, armor-tavern-m@arm_near_up, armor-tavern-m@leg_far_up, armor-temple@arm_near_up, armor-trader@leg_far_low, armor-traveller-f@leg_far_low, armor-traveller@arm_far_up, armor-traveller@arm_near_up, armor-urchin-f@arm_near_up, armor-urchin-f@leg_far_low, armor-urchin@arm_far_up, armor-urchin@arm_near_up, armor-valencia@leg_far_low, armor-valencia@leg_far_up, armor-valencia@leg_near_low, armor-villager-man@arm_far_up, armor-villager-man@leg_far_low, armor-villager-woman@arm_near_up, armor-watch-captain@arm_far_up, armor-watch@arm_far_up) and 137 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-8.png - an atlas page of 186 parts (armor-brannock@arm_far_low, armor-brannock@arm_far_up, armor-brannock@arm_near_low, armor-brannock@foot_near, armor-busker@arm_near_low, armor-busker@foot_far, armor-busker@foot_near, armor-chain-mail-f@arm_far_low, armor-chain-mail-f@arm_far_up, armor-chain-mail-f@arm_near_low, armor-chain-mail-f@arm_near_up, armor-chain-mail-f@skirt, armor-chain-mail@arm_far_low, armor-chain-mail@arm_near_low, armor-chain-mail@skirt, armor-chain-shirt-f@arm_far_low, armor-chain-shirt-f@arm_near_low, armor-chain-shirt-f@hand_near, armor-chain-shirt@arm_far_low, armor-chain-shirt@arm_near_low, armor-chain-shirt@hand_near, armor-child-cove-f@arm_far_low, armor-child-cove-f@arm_far_up, armor-child-cove-f@arm_near_low, armor-clerk-f@arm_far_low, armor-clerk-f@arm_far_up, armor-clerk-f@arm_near_low, armor-construct-stone@arm_far_low, armor-construct-stone@arm_near_low, armor-corra@arm_far_low, armor-corra@arm_far_up, armor-courier@arm_far_low, armor-courier@arm_far_up, armor-courier@arm_near_low, armor-courier@skirt, armor-crane-f@arm_far_low, armor-crane-f@arm_far_up, armor-crane-f@arm_near_low, armor-crane-f@arm_near_up, armor-elara@arm_far_low, armor-elara@arm_far_up, armor-elara@arm_near_low, armor-elara@hand_near, armor-elder-coat@arm_far_low, armor-elder-coat@arm_far_up, armor-elder-coat@arm_near_low, armor-elder-woman@arm_far_low, armor-elder-woman@arm_far_up, armor-elder-woman@arm_near_low, armor-fencer@arm_far_low, armor-fencer@arm_near_low, armor-fencer@hand_near, armor-glassblower@arm_far_low, armor-glassblower@arm_far_up, armor-glassblower@arm_near_low, armor-glassblower@arm_near_up, armor-glassblower@foot_near, armor-hide-f@arm_far_low, armor-hide-f@arm_far_up, armor-hide@arm_far_low, armor-hide@arm_far_up, armor-hide@arm_near_up, armor-hollowed-chief@arm_far_low, armor-hollowed-chief@arm_near_low, armor-hollowed-footman@arm_far_low, armor-hollowed-footman@arm_near_low, armor-hollowed-footman@foot_near, armor-hollowed-hexer@arm_far_low, armor-hollowed-hexer@arm_near_low, armor-hollowed-sapper@arm_far_low, armor-hollowed-sapper@arm_near_low, armor-hollowed-sapper@hand_near, armor-kael@arm_far_low, armor-kael@arm_near_low, armor-leather-f@arm_far_low, armor-leather-f@arm_far_up, armor-leather-f@arm_near_low, armor-leather-f@arm_near_up, armor-leather-f@foot_near, armor-leather@arm_far_low, armor-leather@arm_near_low, armor-leon@arm_far_low, armor-leon@arm_near_low, armor-lodge-ranger@arm_far_low, armor-lodge-ranger@arm_near_low, armor-mage-robes-f@arm_far_up, armor-mage-robes-f@arm_near_up, armor-mage-robes@arm_far_low, armor-mage-robes@arm_far_up, armor-mage-robes@arm_near_low, armor-merchant@arm_far_low, armor-merchant@arm_near_low, armor-mira@arm_far_low, armor-mira@arm_far_up, armor-noble-gown@arm_far_up, armor-noble-gown@arm_near_low, armor-noble-gown@arm_near_up, armor-noble@arm_far_low, armor-noble@arm_near_low, armor-noble@skirt, armor-padded-f@arm_far_low, armor-padded-f@arm_near_low, armor-padded@arm_far_low, armor-padded@arm_near_low, armor-pilgrim@arm_far_up, armor-pilgrim@arm_near_low, armor-plate-f@arm_far_low, armor-plate-f@arm_near_low, armor-plate-f@hand_near, armor-refugee-child@arm_far_up, armor-refugee-man-f@arm_far_low, armor-refugee-man-f@arm_far_up, armor-refugee-man-f@arm_near_low, armor-refugee-woman@arm_far_low, armor-refugee-woman@arm_far_up, armor-refugee-woman@arm_near_low, armor-road@arm_far_low, armor-road@arm_far_up, armor-road@arm_near_low, armor-royal-guard@arm_far_low, armor-royal-guard@arm_near_low, armor-royal-livery@arm_far_low, armor-royal-livery@arm_near_low, armor-royal-livery@skirt, armor-sailor@arm_far_low, armor-sailor@arm_far_up, armor-sailor@arm_near_low, armor-sailor@foot_far, armor-sailor@hand_near, armor-sb-traveller@arm_far_low, armor-sb-traveller@arm_far_up, armor-sb-traveller@arm_near_low, armor-sb-traveller@arm_near_up, armor-sb-traveller@skirt, armor-scale-f@arm_far_up, armor-scale-f@arm_near_low, armor-scale-f@arm_near_up, armor-scale-f@skirt, armor-scale@arm_far_low, armor-scale@arm_far_up, armor-scale@arm_near_low, armor-sera@arm_far_low, armor-sera@arm_far_up, armor-sera@arm_near_low, armor-sera@arm_near_up, armor-smith@arm_far_low, armor-smith@arm_near_low, armor-studded@arm_far_low, armor-studded@arm_near_low, armor-tavern-m@arm_far_low, armor-tavern-m@arm_near_low, armor-temple@arm_far_low, armor-temple@arm_far_up, armor-temple@arm_near_low, armor-trader@arm_far_low, armor-trader@arm_far_up, armor-trader@arm_near_low, armor-trader@arm_near_up, armor-traveller-f@arm_far_low, armor-traveller-f@arm_far_up, armor-traveller-f@arm_near_low, armor-traveller-f@arm_near_up, armor-traveller@arm_far_low, armor-traveller@arm_near_low, armor-urchin-f@arm_far_low, armor-urchin-f@arm_far_up, armor-urchin-f@arm_near_low, armor-urchin-f@skirt, armor-urchin@arm_far_low, armor-urchin@arm_near_low, armor-urchin@hand_far, armor-urchin@skirt, armor-valencia@arm_far_low, armor-valencia@arm_far_up, armor-valencia@arm_near_low, armor-villager-man@arm_far_low, armor-villager-man@arm_near_low, armor-villager-woman@arm_far_low, armor-villager-woman@arm_far_up, armor-villager-woman@arm_near_low, armor-watch-captain@arm_far_low, armor-watch-captain@arm_near_low, armor-watch-captain@hand_near, armor-watch@arm_far_low, armor-watch@arm_near_low, armor-watch@hand_near) and 186 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/armor-9.png - an atlas page of 261 parts (armor-brannock@foot_far, armor-brannock@hand_far, armor-brannock@hand_near, armor-busker@hand_far, armor-busker@hand_near, armor-chain-mail-f@foot_far, armor-chain-mail-f@foot_near, armor-chain-mail-f@hand_far, armor-chain-mail-f@hand_near, armor-chain-mail@foot_far, armor-chain-mail@foot_near, armor-chain-mail@hand_far, armor-chain-mail@hand_near, armor-chain-shirt-f@foot_far, armor-chain-shirt-f@foot_near, armor-chain-shirt-f@hand_far, armor-chain-shirt@foot_far, armor-chain-shirt@foot_near, armor-chain-shirt@hand_far, armor-child-cove-f@foot_far, armor-child-cove-f@foot_near, armor-child-cove-f@hand_far, armor-child-cove-f@hand_near, armor-child-cove-f@skirt, armor-clerk-f@foot_far, armor-clerk-f@foot_near, armor-clerk-f@hand_far, armor-clerk-f@hand_near, armor-construct-stone@foot_far, armor-construct-stone@foot_near, armor-construct-stone@hand_far, armor-construct-stone@hand_near, armor-corra@arm_near_low, armor-corra@arm_near_up, armor-corra@foot_far, armor-corra@foot_near, armor-corra@hand_far, armor-corra@hand_near, armor-courier@foot_far, armor-courier@foot_near, armor-courier@hand_far, armor-courier@hand_near, armor-crane-f@foot_far, armor-crane-f@foot_near, armor-crane-f@hand_far, armor-crane-f@hand_near, armor-elara@foot_far, armor-elara@foot_near, armor-elara@hand_far, armor-elder-coat@foot_far, armor-elder-coat@foot_near, armor-elder-coat@hand_far, armor-elder-coat@hand_near, armor-elder-woman@foot_far, armor-elder-woman@foot_near, armor-elder-woman@hand_far, armor-elder-woman@hand_near, armor-fencer@foot_far, armor-fencer@foot_near, armor-fencer@hand_far, armor-glassblower@foot_far, armor-glassblower@hand_far, armor-glassblower@hand_near, armor-hide-f@arm_near_low, armor-hide-f@foot_far, armor-hide-f@foot_near, armor-hide-f@hand_far, armor-hide-f@hand_near, armor-hide@arm_near_low, armor-hide@foot_far, armor-hide@foot_near, armor-hide@hand_far, armor-hide@hand_near, armor-hollowed-chief@foot_far, armor-hollowed-chief@foot_near, armor-hollowed-chief@hand_far, armor-hollowed-chief@hand_near, armor-hollowed-footman@foot_far, armor-hollowed-footman@hand_far, armor-hollowed-footman@hand_near, armor-hollowed-hexer@foot_far, armor-hollowed-hexer@foot_near, armor-hollowed-hexer@hand_far, armor-hollowed-hexer@hand_near, armor-hollowed-sapper@foot_far, armor-hollowed-sapper@foot_near, armor-hollowed-sapper@hand_far, armor-kael@foot_far, armor-kael@foot_near, armor-kael@hand_far, armor-kael@hand_near, armor-leather-f@foot_far, armor-leather-f@hand_far, armor-leather-f@hand_near, armor-leather@foot_far, armor-leather@foot_near, armor-leather@hand_far, armor-leather@hand_near, armor-leon@foot_far, armor-leon@foot_near, armor-leon@hand_far, armor-leon@hand_near, armor-lodge-ranger@foot_far, armor-lodge-ranger@foot_near, armor-lodge-ranger@hand_far, armor-lodge-ranger@hand_near, armor-mage-robes-f@arm_far_low, armor-mage-robes-f@arm_near_low, armor-mage-robes-f@foot_far, armor-mage-robes-f@foot_near, armor-mage-robes-f@hand_far, armor-mage-robes-f@hand_near, armor-mage-robes@foot_far, armor-mage-robes@foot_near, armor-mage-robes@hand_far, armor-mage-robes@hand_near, armor-maid@arm_far_low, armor-maid@foot_far, armor-maid@foot_near, armor-maid@hand_far, armor-maid@hand_near, armor-merchant@foot_far, armor-merchant@foot_near, armor-merchant@hand_far, armor-merchant@hand_near, armor-merchant@skirt, armor-mira@arm_near_low, armor-mira@arm_near_up, armor-mira@foot_far, armor-mira@foot_near, armor-mira@hand_far, armor-mira@hand_near, armor-noble-gown@foot_far, armor-noble-gown@foot_near, armor-noble-gown@hand_far, armor-noble-gown@hand_near, armor-noble@foot_far, armor-noble@foot_near, armor-noble@hand_far, armor-noble@hand_near, armor-padded-f@foot_far, armor-padded-f@foot_near, armor-padded-f@hand_far, armor-padded-f@hand_near, armor-padded@foot_far, armor-padded@foot_near, armor-padded@hand_far, armor-padded@hand_near, armor-pilgrim@arm_far_low, armor-pilgrim@foot_far, armor-pilgrim@foot_near, armor-pilgrim@hand_far, armor-pilgrim@hand_near, armor-plate-f@foot_far, armor-plate-f@foot_near, armor-plate-f@hand_far, armor-refugee-child@arm_far_low, armor-refugee-child@foot_far, armor-refugee-child@foot_near, armor-refugee-child@hand_far, armor-refugee-child@hand_near, armor-refugee-child@skirt, armor-refugee-man-f@foot_far, armor-refugee-man-f@foot_near, armor-refugee-man-f@hand_far, armor-refugee-man-f@hand_near, armor-refugee-woman@foot_far, armor-refugee-woman@foot_near, armor-refugee-woman@hand_far, armor-refugee-woman@hand_near, armor-road@foot_far, armor-road@foot_near, armor-road@hand_far, armor-road@hand_near, armor-road@skirt, armor-royal-guard@foot_far, armor-royal-guard@foot_near, armor-royal-guard@hand_far, armor-royal-guard@hand_near, armor-royal-livery@foot_far, armor-royal-livery@foot_near, armor-royal-livery@hand_far, armor-royal-livery@hand_near, armor-sailor@foot_near, armor-sailor@hand_far, armor-sailor@skirt, armor-sb-traveller@foot_far, armor-sb-traveller@foot_near, armor-sb-traveller@hand_far, armor-sb-traveller@hand_near, armor-scale-f@arm_far_low, armor-scale-f@foot_far, armor-scale-f@foot_near, armor-scale-f@hand_far, armor-scale-f@hand_near, armor-scale@foot_far, armor-scale@foot_near, armor-scale@hand_far, armor-scale@hand_near, armor-sera@foot_far, armor-sera@foot_near, armor-sera@hand_far, armor-sera@hand_near, armor-sera@skirt, armor-smith@foot_far, armor-smith@foot_near, armor-smith@hand_far, armor-smith@hand_near, armor-studded@foot_far, armor-studded@foot_near, armor-studded@hand_far, armor-studded@hand_near, armor-tavern-m@foot_far, armor-tavern-m@foot_near, armor-tavern-m@hand_far, armor-tavern-m@hand_near, armor-temple@foot_far, armor-temple@foot_near, armor-temple@hand_far, armor-temple@hand_near, armor-trader@foot_far, armor-trader@foot_near, armor-trader@hand_far, armor-trader@hand_near, armor-trader@skirt, armor-traveller-f@foot_far, armor-traveller-f@foot_near, armor-traveller-f@hand_far, armor-traveller-f@hand_near, armor-traveller-f@skirt, armor-traveller@foot_far, armor-traveller@foot_near, armor-traveller@hand_far, armor-traveller@hand_near, armor-urchin-f@foot_far, armor-urchin-f@foot_near, armor-urchin-f@hand_far, armor-urchin-f@hand_near, armor-urchin@foot_far, armor-urchin@foot_near, armor-urchin@hand_near, armor-valencia@arm_near_up, armor-valencia@foot_far, armor-valencia@foot_near, armor-valencia@hand_far, armor-valencia@hand_near, armor-villager-man@foot_far, armor-villager-man@foot_near, armor-villager-man@hand_far, armor-villager-man@hand_near, armor-villager-man@skirt, armor-villager-woman@foot_far, armor-villager-woman@foot_near, armor-villager-woman@hand_far, armor-villager-woman@hand_near, armor-watch-captain@foot_far, armor-watch-captain@foot_near, armor-watch-captain@hand_far, armor-watch@foot_far, armor-watch@foot_near, armor-watch@hand_far) and 261 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/face-0.png - an atlas page of 27 parts (face-cast-brannock, face-cast-corra, face-cast-kael, face-cast-leon, face-cast-mira, face-cast-sera, face-cast-valencia, face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10, face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10) and 27 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/helm-0.png - an atlas page of 64 parts (hair-17, hair-17-f, hair-18-f, hair-19, hair-19-f, hair-20-f, hair-21, hair-21-f, hair-22, hair-22-f, hair-23, hair-23-f, hair-24, hair-24-f, hair-25, hair-25-f, hair-26, hair-26-f, hair-27, hair-27-f, hair-28, hair-28-f, hair-29, hair-29-f, hair-30, hair-30-f, hair-31, hair-31-f, hair-32, hair-32-f, hair-33, hair-33-f, hair-34, hair-34-f, hair-35, hair-35-f, hair-38, hair-38-f, hair-41, hair-41-f, hair-42-f, hair-43, hair-43-f, hair-44, hair-44-f, hair-45, hair-45-f, hair-46, hair-46-f, hair-47, hair-47-f, hair-48, hair-48-f, hair-cast-brannock-f, hair-cast-corra, hair-cast-corra-f, hair-cast-kael-f, hair-cast-leon-f, hair-cast-mira, hair-cast-mira-f, hair-cast-sera, hair-cast-sera-f, hair-cast-valencia, hair-cast-valencia-f) and 63 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+
+Content/Characters/Parts/helm-1.png - an atlas page of 46 parts (hair-01, hair-01-f, hair-02, hair-02-f, hair-03, hair-03-f, hair-04, hair-04-f, hair-05, hair-05-f, hair-06, hair-06-f, hair-07, hair-07-f, hair-08, hair-08-f, hair-09, hair-09-f, hair-10, hair-10-f, hair-11, hair-11-f, hair-12, hair-12-f, hair-13, hair-13-f, hair-14, hair-14-f, hair-15, hair-15-f, hair-16, hair-16-f, hair-18, hair-20, hair-36, hair-36-f, hair-37, hair-37-f, hair-39, hair-39-f, hair-40, hair-40-f, hair-42, hair-cast-brannock, hair-cast-kael, hair-cast-leon) and 47 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/sheets/face-sheet-cast-f01.png - face sheet face-sheet-cast-f01 (face-cast-valencia, face-cast-sera, face-cast-mira, face-cast-corra), painted on tools/source/characters/face-sheet-female.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/face-sheet-cast-m01.png - face sheet face-sheet-cast-m01 (face-cast-leon, face-cast-kael, face-cast-brannock), painted on tools/source/characters/face-sheet-male.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/hair-sheet-cast-f01.png - hair sheet hair-sheet-cast-f01 (hair-cast-valencia, hair-cast-sera, hair-cast-mira, hair-cast-corra), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/hair-sheet-cast-m01.png - hair sheet hair-sheet-cast-m01 (hair-cast-leon, hair-cast-kael, hair-cast-brannock), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-valencia.png - face-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-sera.png - face-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-mira.png - face-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-corra.png - face-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-leon.png - face-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-kael.png - face-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-brannock.png - face-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-valencia.png - hair-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera.png - hair-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira.png - hair-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra.png - hair-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-valencia-f.png - hair-cast-valencia-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera-f.png - hair-cast-sera-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira-f.png - hair-cast-mira-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra-f.png - hair-cast-corra-f on its base's canvas, cut by tools/part_sheet.py from cell 12 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon.png - hair-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael.png - hair-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock.png - hair-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon-f.png - hair-cast-leon-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael-f.png - hair-cast-kael-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock-f.png - hair-cast-brannock-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/pixel/runtime-rooms/docks/pier/bg-1.png - The Pier in Saltwind Docks, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-1.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-2.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-3.png - The Main Deck in The Gull's Wager, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+(generation archive retained locally) - supplied room guide, copied unchanged from the owner’s checkout; built by tools/rooms/make_room_template.py for the first deck panel.
+
+tools/source/pixel/sprites/armors/armor-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-traveller-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-sb-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-sera.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mira.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-kael.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-brannock.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-corra.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-leon.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-leather.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-hide.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-chain-mail.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mage-robes.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-leather-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-hide-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-chain-mail-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mage-robes-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-valencia.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+`tools/source/characters/pixel-runtime.json` — named cast recipes and source mappings, written for Legend Quest by Caleb Kiatoukaysi.
+
+`tools/pixel_head_fit.py` and `tools/review_head_fit.py` — actual model-head fitting, palette-preserving hair seam repair and atlas QA, written for Legend Quest by Caleb Kiatoukaysi; public domain.
+
+tools/pixel/cut_gold_braid.py - deterministic alpha-layer conversion of the owner-supplied Sera hair, written for Legend Quest; public domain.
+
+## Latest background and pixel armor sources (27 November 2026)
+
+tools/source/pixel/rooms/docks/fish-market/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/fish-market/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/harbourside/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/pier/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/pier/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/pier/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/pier/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/docks/pier/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/gulls-wager/deck/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/camp/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/camp/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/camp/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/camp/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/camp/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/deep/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/mirewood/edge/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/festival-square/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/gate-plaza/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/lantern-market/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/farmland/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/road/fork/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/river-edge/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/river-edge/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/river-edge/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-1.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-1.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-1.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-1.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-1.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-2.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-2.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-2.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-2.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-2.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-3.far.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-3.fg.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-3.mid.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-3.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
+
+tools/source/pixel/rooms/thornbridge/tents/bg-3.sky.png - supplied by Caleb Kiatoukaysi; made in ChatGPT with built-in image generation; released for Legend Quest by its owner. Conversion tool pending; source draft, no runtime import.
