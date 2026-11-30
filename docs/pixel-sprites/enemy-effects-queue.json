@@ -1,0 +1,26 @@
+[
+  {
+    "id": "creature-thornmother.fx",
+    "relative": "creatures/creature-thornmother.fx.png",
+    "destination": "tools/source/pixel/sprites/creatures/creature-thornmother.fx.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "references": [
+      {
+        "path": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
+        "sha256": null
+      }
+    ],
+    "prompt": "STYLE. Original high-fantasy pixel art for a bright, storybook 2D side-view role-playing game, made to stand in its painted pixel-art towns: sunny cobbled harbours, half-timbered houses with plum and terracotta tiled roofs, flower boxes, brass lanterns, a clear sky-blue sky with soft lavender-pink clouds, warm honey-coloured stone and lush leafy greens. Match that world's colour and light, but with LESS detail than the background, like a classic hand-placed character sprite: clean, chunky, simple pixel art with rich, saturated, cheerful colour; warm sunlight and cool violet shadows; big, readable shapes and a crisp, well-defined silhouette; charming rather than gritty. Real pixel art on a coarse grid: the picture is made of big square pixels, every one a single flat colour, with no anti-aliasing, blur, gradient, brush texture or noise inside it. A one-pixel outline in deep brown-violet (#2a1f3d, a little lighter where it borders a light colour), never pure black, round the outside of every shape, with lighter coloured lines inside. Keep it simple: each material is just three tones (a base, one shadow shifted toward cool violet-blue, one highlight shifted toward warm gold), and the whole sprite uses about 16 to 24 colours. Show only the big things: the outfit's main shapes and colour blocks, a belt, a trim band, a plate edge as one light line, a single glint on polished metal. Leave out small detail entirely: no rivets, stitching, engraving, patterns, small buckles or tiny jewellery, and no emblem unless it is the outfit's one defining mark, drawn big and simple. A face is a few pixels: the eyes as small dark pixels, a brow, a hint of nose and mouth. Slightly realistic, believable proportions: an adult is about five and a quarter heads tall, with a real neck, shoulders and hands; not chibi and not big-headed. Three-quarter side view facing the right-hand side of the picture. Lit from above and slightly in front, never from the left or right, so the sprite can be mirrored to face left.\n\nAVOID. Too much detail: busy patterns, texture, fine trims, rivets, stitching, engraving, small jewellery, tiny highlights everywhere. Smooth, painterly, vector or high-resolution rendering; small, uneven or blurred pixels; gradients or airbrushing; photographic texture, grain or noise; glossy 3D-render shading; pure-black outlines, pure-black shadows or black cloth; details smaller than one big pixel. Chibi or super-deformed proportions. A front view, a profile or a back view. Scenery, a floor, a ground shadow, a frame or a border. Any text, letters, numbers, signature or watermark. Extra or missing fingers. Anything copied from an existing game, film, comic or brand.\n\nCREATURE EXTRAS. Image1 is the exact Thornmother design and palette reference ONLY. Create a new1536x1024 landscape source sheet with exactly TWO equal columns and TWO equal rows. Flat exact #FF00FF magenta everywhere outside the four isolated sprites; no dividers, labels or text. One isolated item in each cell, read top-left, top-right, bottom-left, bottom-right. Leave generous magenta gutters. All clusters use crisp square big pixels approximately8x8 image pixels, three tones per material, limited16-24-color palette. Deep brown/plum outlines, no black, soft glow, gradients, texture, fine detail or scenery. These are separate effects, not four animation frames.\n\n1. A single short woody thorn spine, brown and plum with one tan bevel, pointing diagonally right/up. This is the isolated source element for Thorn Burst. No hand, animal or background.\n\n2. Thorn Burst at full release: one small radial cluster of five thick woody thorns rising outward from a tiny cracked-earth base, with two violet crystal accents. No animal, target, blood or scenery.\n\n3. Uprooting Charge ground effect: one short horizontal trail of three torn earth clods and two broken roots, tapering toward the left and moving right. Simple compact brown/plum silhouettes. No animal, arrow, target, UI marker, smoke cloud or background floor.\n\n4. Thornmother second look: the SAME bear as image1 rearing on hind legs facing right, forepaws raised and spread, roaring. Same heavy bear anatomy, high hump, plum-brown fur, tan muzzle/claws, woody thorns and violet shoulder/back crystals. No new horns, wings, clothing or anatomy. Whole bear inside cell4 with clear space on all sides. This is the phase-change pose from the thornmother.rearing card.\n\nSource basis: Story/11-combat.md section6.1 Thorn Burst and Uprooting Charge; Story/13-art-prompts.md thornmother.rearing; revised sprite brief section11 extras. Save as creature-thornmother.fx.png.",
+    "brief_revision": 2,
+    "category": "enemy-effects",
+    "cells": [
+      "thorn-spine",
+      "thorn-burst",
+      "uprooting-charge-ground",
+      "thornmother-rearing"
+    ]
+  }
+]

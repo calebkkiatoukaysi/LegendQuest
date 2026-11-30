@@ -1,0 +1,16 @@
+body_parts: tools/source/pixel/sprites/bodies/body-woman.png against body-parts-woman.png (found at scale 1.0000, +0.0, +0.0, match 0.804)
+  head           21256 pixels; shape 0.927; fitted to its bone: +14.2% in size, turned -1.9 degrees, moved 3.1 pixels
+  torso          59290 pixels; shape 0.899; fitted to its bone: +7.5% in size, turned +0.9 degrees, moved 5.4 pixels
+  arm_far_up     11787 pixels; shape 0.753; fitted to its bone: +19.4% in size, turned -4.0 degrees, moved 6.2 pixels
+  arm_far_low     9732 pixels; shape 0.875; fitted to its bone: +17.1% in size, turned +0.6 degrees, moved 0.5 pixels
+  hand_far        6945 pixels; shape 0.888; fitted to its bone: +17.6% in size, turned -0.7 degrees, moved 2.8 pixels
+  arm_near_up    16263 pixels; shape 0.867; fitted to its bone: +14.4% in size, turned -0.6 degrees, moved 5.6 pixels
+  arm_near_low   12043 pixels; shape 0.853; fitted to its bone: +16.8% in size, turned +0.4 degrees, moved 4.8 pixels
+  hand_near       8880 pixels; shape 0.890; fitted to its bone: +16.0% in size, turned -7.5 degrees, moved 1.4 pixels
+  leg_far_up     36511 pixels; shape 0.859; fitted to its bone: +14.4% in size, turned -0.5 degrees, moved 13.7 pixels
+  leg_far_low    23386 pixels; shape 0.845; fitted to its bone: +17.5% in size, turned +0.9 degrees, moved 8.2 pixels
+  foot_far       11175 pixels; shape 0.884; fitted to its bone: +18.0% in size, turned -3.3 degrees, moved 2.5 pixels
+  leg_near_up    36428 pixels; shape 0.896; fitted to its bone: +11.6% in size, turned -0.4 degrees, moved 9.4 pixels
+  leg_near_low   25429 pixels; shape 0.846; fitted to its bone: +13.1% in size, turned -0.3 degrees, moved 8.0 pixels
+  foot_near      11131 pixels; shape 0.865; fitted to its bone: +18.8% in size, turned -0.4 degrees, moved 6.8 pixels
+REDO: the arm far up was redrawn in another shape (it overlaps its guide 75% at best): bent, or not the piece; the leg far low was redrawn in another shape (it overlaps its guide 85% at best): bent, or not the piece; the leg near low was redrawn in another shape (it overlaps its guide 85% at best): bent, or not the piece

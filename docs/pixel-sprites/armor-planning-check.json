@@ -1,0 +1,14 @@
+{
+  "armor_cards": 141,
+  "by_priority": {
+    "P0": 74,
+    "P1": 26,
+    "P2": 41
+  },
+  "saved_sources": 141,
+  "pending_generation": 0,
+  "template_hashes": "pass",
+  "dependency_order": "pass",
+  "standalone_prompt_exports": "pass",
+  "next_armor": null
+}

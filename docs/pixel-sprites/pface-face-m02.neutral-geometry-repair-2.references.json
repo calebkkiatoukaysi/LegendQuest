@@ -1,0 +1,10 @@
+[
+  {
+    "path": "tools/source/pixel/templates/front-facing/portrait-template-male.png",
+    "sha256": "83f7f650883d452fdcc934cdba1e14a3ceeeadfa26c657a92fcf1182df760106"
+  },
+  {
+    "path": "art/pixel-sprites/revisions/pface-face-m02.neutral-r1.png",
+    "sha256": "9504030026d600b148650f93f6562c7dc550ee0437fe456d4f60fa37097917a4"
+  }
+]

@@ -1,0 +1,1271 @@
+[
+  {
+    "id": "armor-traveller",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-traveller.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-traveller.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-traveller-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-traveller-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-traveller-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-sb-traveller",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sb-traveller.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-child-cove",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-cove.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-child-cove.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-child-cove-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-cove-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-child-cove-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-sera",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sera.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-sera.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-mira",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mira.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-mira.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-kael",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-kael.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-kael.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-brannock",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brannock.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-brannock.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-corra",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-corra.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-corra.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-sailor",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sailor.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-sailor.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-odelle",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-odelle.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-odelle.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-fisher",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-fisher.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-fisher.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-red-gull",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-red-gull.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-red-gull.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-grell",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-grell.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-grell.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-watch",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-watch.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-watch.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-watch-captain",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-watch-captain.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-watch-captain.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-clerk",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-clerk.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-clerk.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-refugee-woman",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-woman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-refugee-woman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-refugee-man",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-man.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-refugee-man.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-refugee-child",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-child.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-refugee-child.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-glassblower",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-glassblower.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-glassblower.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elara",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elara.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elara-disguise",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-disguise.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elara-disguise.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-leon",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leon.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-leon.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-crane",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crane.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-crane.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-royal-livery",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-royal-livery.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-royal-livery.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-royal-guard",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-royal-guard.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-royal-guard.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-tavern",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-tavern.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-tavern.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-tavern-m",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-tavern-m.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-tavern-m.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-villager-woman",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-villager-woman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-villager-woman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-villager-man",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-villager-man.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-villager-man.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elder-woman",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elder-woman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elder-woman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-merchant",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-merchant.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-merchant.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-busker",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-busker.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-busker.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-temple",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-temple.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-temple.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-urchin",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-urchin.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-urchin.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-urchin-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-urchin-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-urchin-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-fencer",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-fencer.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-fencer.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-lodge-ranger",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-lodge-ranger.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-lodge-ranger.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-noble",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-noble.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-noble.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-noble-gown",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-noble-gown.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-noble-gown.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elder-coat",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elder-coat.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elder-coat.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-trader",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-trader.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-trader.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-baker",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-baker.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-baker.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-smith",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-smith.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-smith.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-road",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-road.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-road.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-courier",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-courier.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-courier.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-pilgrim",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pilgrim.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-pilgrim.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-porter",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-porter.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-porter.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-maid",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maid.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-maid.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hollowed-footman",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-footman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hollowed-hexer",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-hexer.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hollowed-hexer.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hollowed-sapper",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-sapper.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hollowed-sapper.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hollowed-chief",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-chief.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hollowed-chief.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-construct-stone",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-stone.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-construct-stone.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-padded",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-padded.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-padded.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-leather",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leather.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-leather.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-studded",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-studded.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-studded.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hide",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hide.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hide.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-chain-shirt",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-shirt.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-chain-shirt.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-chain-mail",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-mail.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-chain-mail.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-scale",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scale.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-scale.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-plate",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-plate.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-plate.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-mage-robes",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mage-robes.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-mage-robes.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-padded-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-padded-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-padded-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-leather-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leather-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-leather-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-studded-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-studded-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-studded-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hide-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hide-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hide-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-chain-shirt-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-shirt-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-chain-shirt-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-chain-mail-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-chain-mail-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-chain-mail-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-scale-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scale-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-scale-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-plate-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-plate-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-plate-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-mage-robes-f",
+    "priority": "P0",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mage-robes-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-mage-robes-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-champion",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-champion.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-champion.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-champion-f",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-champion-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-champion-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-mira-apprentice",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-mira-apprentice.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-mira-apprentice.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-clerk-f",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-clerk-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-clerk-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-refugee-man-f",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-refugee-man-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-refugee-man-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-crane-f",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crane-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-crane-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-caravan",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-caravan.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-caravan.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-aldric",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-aldric.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-aldric.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-recruit",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-recruit.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-recruit.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-thessaly",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thessaly.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-thessaly.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-brenna",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brenna.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-brenna.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-gannet",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-gannet.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-gannet.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-cider-presser",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-cider-presser.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-cider-presser.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-levy",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-levy.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-levy.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-harrow",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-harrow.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-harrow.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-woodcutter",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-woodcutter.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-woodcutter.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-maleficio",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maleficio.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-maleficio.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-scholar",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-scholar.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-scholar.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-old-pattern",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-old-pattern.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-old-pattern.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-pedlar",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pedlar.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-pedlar.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-varkhul",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-varkhul.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-varkhul.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-hollowed-climber",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-hollowed-climber.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-hollowed-climber.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-cultist",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-cultist.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-cultist.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-bandit",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-bandit.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-bandit.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-maleficio-ascendant",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": "armor-maleficio",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-maleficio-ascendant.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-maleficio-ascendant.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-varkhul-split",
+    "priority": "P1",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": "armor-varkhul",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-varkhul-split.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-varkhul-split.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-lord-protector",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-lord-protector.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-lord-protector.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-sovereign",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sovereign.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-sovereign.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-kael-shadow",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-kael-shadow.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-kael-shadow.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-valencia",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-valencia.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-valencia.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-abbey-habit",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-abbey-habit.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-abbey-habit.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-anselle",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-anselle.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-anselle.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-beekeeper",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-beekeeper.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-beekeeper.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-corwin",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-corwin.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-corwin.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-severin",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-severin.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-severin.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-isadora",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-isadora.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-isadora.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-child-dress",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-child-dress.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-child-dress.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-morvaine-man",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-man.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-morvaine-man.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-morvaine-woman",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-woman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-morvaine-woman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-shift",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-shift.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-shift.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-morvaine-livery",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-morvaine-livery.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-morvaine-livery.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-abbey-lay",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-abbey-lay.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-abbey-lay.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-prisoner",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-prisoner.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-prisoner.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-davin",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-davin.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-davin.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-vorlaith",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-vorlaith.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-vorlaith.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-guild-apprentice",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-guild-apprentice.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-guild-apprentice.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elara-field",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": "armor-elara",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-field.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elara-field.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-elara-queen",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": "armor-elara",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-elara-queen.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-elara-queen.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-leon-furs",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": "armor-leon",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-leon-furs.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-leon-furs.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-brenna-protectorate",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": "armor-brenna",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-brenna-protectorate.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-brenna-protectorate.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-thrall",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-thrall.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-thrall-knight",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall-knight.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-thrall-knight-f",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thrall-knight-f.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-thrall-knight-f.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-gilded-knight",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-gilded-knight.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-gilded-knight.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-drowned",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-drowned.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-drowned.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-blood-wight",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-blood-wight.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-blood-wight.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-sun-scorched",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-sun-scorched.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-sun-scorched.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-thornling",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-thornling.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-thornling.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-construct-priest",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-priest.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-construct-priest.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-smuggler",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-woman.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-smuggler.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-smuggler.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-protectorate",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-protectorate.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-protectorate.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-protectorate-warden",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-protectorate-warden.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-protectorate-warden.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-construct-crown",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-construct-crown.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-construct-crown.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-unmade-bronze",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-unmade-bronze.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-unmade-bronze.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-pikeman",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-pikeman.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-pikeman.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-ashfall-raider",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": null,
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-ashfall-raider.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-ashfall-raider.png",
+    "status": "source saved; conversion pending"
+  },
+  {
+    "id": "armor-crown-hollowed",
+    "priority": "P2",
+    "template": "tools/source/characters/dress-pose-man.png",
+    "parent_outfit": "armor-hollowed-footman",
+    "prompt": "docs/pixel-sprites/planned-prompts/armors/armor-crown-hollowed.txt",
+    "destination": "tools/source/pixel/sprites/armors/armor-crown-hollowed.png",
+    "status": "source saved; conversion pending"
+  }
+]

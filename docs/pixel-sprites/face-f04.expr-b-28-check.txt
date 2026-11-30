@@ -1,0 +1,12 @@
+part_sheet: checked face-sheet-f01 (base-female, 10 faces, 1536x1024) against its template
+  cell 1 face-f01: scale 1.0141, at -378.5, -76.5, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +1.4% in size, 0 pixels from its place
+  cell 2 face-f02: scale 1.0178, at -380.8, -78.2, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +1.8% in size, 1 pixels from its place
+  cell 3 face-f03: scale 1.0080, at -375.4, -74.4, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +0.8% in size, 1 pixels from its place
+  cell 4 face-f04: scale 1.0150, at -379.4, -77.2, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +1.5% in size, 1 pixels from its place
+  cell 5 face-f05: scale 1.0070, at -374.9, -74.4, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +0.7% in size, 1 pixels from its place
+  cell 6 face-f06: scale 1.0107, at -376.6, -79.0, fit 0.992; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +1.1% in size, 2 pixels from its place
+  cell 7 face-f07: scale 0.9916, at -365.7, -69.2, fit 0.992; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.8% in size, 3 pixels from its place
+  cell 8 face-f08: scale 1.0057, at -374.2, -76.5, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +0.6% in size, 1 pixels from its place
+  cell 9 face-f09: scale 0.9916, at -366.2, -69.3, fit 0.992; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn -0.8% in size, 2 pixels from its place
+  cell 10 face-f10: scale 1.0082, at -375.6, -77.8, fit 0.993; runs off the bottom of its cell and is cut there; runs off the left of its cell and is cut there; as drawn +0.8% in size, 1 pixels from its place
+GOOD: the template's size and layout

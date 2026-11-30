@@ -2,11 +2,31 @@
   {
     "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png",
     "dominant_color": [
-      252,
+      248,
+      6,
+      250
+    ],
+    "dominant_fraction": 0.1437549591064453,
+    "exact_magenta_pixels": 0
+  },
+  {
+    "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.mid.png",
+    "dominant_color": [
+      247,
+      7,
+      248
+    ],
+    "dominant_fraction": 0.024723052978515625,
+    "exact_magenta_pixels": 0
+  },
+  {
+    "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png",
+    "dominant_color": [
+      251,
       3,
       250
     ],
-    "dominant_fraction": 0.16284624735514322,
-    "exact_magenta_pixels": 0
+    "dominant_fraction": 0.1622441609700521,
+    "exact_magenta_pixels": 33
   }
 ]

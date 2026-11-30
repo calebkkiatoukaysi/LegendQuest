@@ -1,0 +1,54 @@
+[
+  [
+    "neutral",
+    "Calm: eyes open, brows level, mouth closed and relaxed"
+  ],
+  [
+    "smile",
+    "Warm: eyes softened, cheeks lifted, a gentle closed-mouth smile"
+  ],
+  [
+    "grin",
+    "Delighted: brows raised, eyes bright and a little narrowed, a wide grin showing the upper teeth"
+  ],
+  [
+    "laugh",
+    "Laughing: eyes squeezed shut into happy upside-down arcs, brows raised, mouth wide open"
+  ],
+  [
+    "smirk",
+    "Knowing: eyes narrowed, one brow raised, one corner of the mouth pulled up"
+  ],
+  [
+    "sad",
+    "Sad: eyes lowered with a wet line on the lower lids, inner ends of the brows raised, mouth corners down"
+  ],
+  [
+    "worried",
+    "Worried: brows knit and tilted up in the middle, mouth flat and tight"
+  ],
+  [
+    "afraid",
+    "Afraid: eyes wide with whites showing, brows tilted up, mouth open"
+  ],
+  [
+    "angry",
+    "Angry: brows pulled hard down and together, eyes narrowed and glaring, teeth gritted"
+  ],
+  [
+    "cold",
+    "Cold: eyes narrowed and still, brows level, mouth a flat line"
+  ],
+  [
+    "tired",
+    "Tired: heavy half-closed lids, brows level, mouth slack"
+  ],
+  [
+    "shock",
+    "Shocked: eyes wide, brows raised high, mouth dropped open"
+  ],
+  [
+    "disgust",
+    "Disgusted: eyes narrowed, brows lowered and together, nose wrinkled, upper lip raised on one side"
+  ]
+]

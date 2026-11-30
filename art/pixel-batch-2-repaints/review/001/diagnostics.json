@@ -1,0 +1,294 @@
+{
+  "source": {
+    "dominant_colour": [
+      0,
+      0,
+      0
+    ],
+    "dominant_count": 1107564,
+    "exact_black_pixels": 1107564,
+    "total_pixels": 1572864,
+    "nonblack_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "component_bounds_above_30": {
+      "head": [
+        453,
+        23,
+        583,
+        179
+      ],
+      "torso": [
+        403,
+        220,
+        626,
+        682
+      ],
+      "arm_far_up": [
+        671,
+        323,
+        752,
+        531
+      ],
+      "arm_far_low": [
+        729,
+        590,
+        833,
+        759
+      ],
+      "hand_far": [
+        785,
+        834,
+        859,
+        927
+      ],
+      "arm_near_up": [
+        212,
+        311,
+        351,
+        538
+      ],
+      "arm_near_low": [
+        170,
+        581,
+        244,
+        760
+      ],
+      "hand_near": [
+        166,
+        828,
+        257,
+        933
+      ],
+      "leg_far_up": [
+        607,
+        678,
+        724,
+        958
+      ],
+      "leg_far_low": [
+        629,
+        1029,
+        723,
+        1308
+      ],
+      "foot_far": [
+        672,
+        1382,
+        831,
+        1478
+      ],
+      "leg_near_up": [
+        305,
+        668,
+        437,
+        956
+      ],
+      "leg_near_low": [
+        214,
+        1013,
+        343,
+        1320
+      ],
+      "foot_near": [
+        181,
+        1397,
+        274,
+        1512
+      ]
+    }
+  },
+  "path": {
+    "dominant_colour": [
+      0,
+      0,
+      0
+    ],
+    "dominant_count": 1106813,
+    "exact_black_pixels": 1106813,
+    "total_pixels": 1572864,
+    "nonblack_bbox": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "component_bounds_above_30": {
+      "head": [
+        453,
+        22,
+        585,
+        180
+      ],
+      "torso": [
+        402,
+        222,
+        628,
+        684
+      ],
+      "arm_far_up": [
+        668,
+        323,
+        752,
+        531
+      ],
+      "arm_far_low": [
+        727,
+        590,
+        831,
+        758
+      ],
+      "hand_far": [
+        784,
+        834,
+        858,
+        928
+      ],
+      "arm_near_up": [
+        214,
+        312,
+        353,
+        538
+      ],
+      "arm_near_low": [
+        171,
+        581,
+        244,
+        758
+      ],
+      "hand_near": [
+        166,
+        827,
+        257,
+        932
+      ],
+      "leg_far_up": [
+        605,
+        678,
+        724,
+        959
+      ],
+      "leg_far_low": [
+        628,
+        1028,
+        722,
+        1307
+      ],
+      "foot_far": [
+        672,
+        1382,
+        832,
+        1478
+      ],
+      "leg_near_up": [
+        307,
+        667,
+        439,
+        955
+      ],
+      "leg_near_low": [
+        217,
+        1012,
+        344,
+        1319
+      ],
+      "foot_near": [
+        182,
+        1396,
+        275,
+        1513
+      ]
+    }
+  },
+  "component_edge_deltas": {
+    "head": [
+      0,
+      -1,
+      2,
+      1
+    ],
+    "torso": [
+      -1,
+      2,
+      2,
+      2
+    ],
+    "arm_far_up": [
+      -3,
+      0,
+      0,
+      0
+    ],
+    "arm_far_low": [
+      -2,
+      0,
+      -2,
+      -1
+    ],
+    "hand_far": [
+      -1,
+      0,
+      -1,
+      1
+    ],
+    "arm_near_up": [
+      2,
+      1,
+      2,
+      0
+    ],
+    "arm_near_low": [
+      1,
+      0,
+      0,
+      -2
+    ],
+    "hand_near": [
+      0,
+      -1,
+      0,
+      -1
+    ],
+    "leg_far_up": [
+      -2,
+      0,
+      0,
+      1
+    ],
+    "leg_far_low": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "foot_far": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "leg_near_up": [
+      2,
+      -1,
+      2,
+      -1
+    ],
+    "leg_near_low": [
+      3,
+      -1,
+      1,
+      -1
+    ],
+    "foot_near": [
+      1,
+      -1,
+      1,
+      1
+    ]
+  },
+  "geometry_accepted": false,
+  "note": "Diagnostic only. Bounds and black counts do not prove per-piece alignment or solid background."
+}

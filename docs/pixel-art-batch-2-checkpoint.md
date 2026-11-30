@@ -1,4 +1,10 @@
-# Batch 2 checkpoint — 25 November 2026
+# Batch 2 checkpoint
+
+## Current — 26 November 2026
+
+The owner stopped this older generation queue and supplied the new `docs/sprites-for-ChatGPT.md` brief. Preserved batch2 source counts:195 outdoor rooms,263 portraits and59 character repaints =517/732. Remaining older deliverables are145 repaints and70 interiors. This queue is superseded for current work; follow `docs/pixel-sprites/README.md` for the separate template-based coarse sprite project. No saved source count implies grid/key/palette, geometry or runtime acceptance.
+
+## Historical — 25 November 2026 rate-limit stop
 
 Saved source deliverables from this brief: **436 of 732**. This comprises all **263 remaining portraits** (the complete portrait collection now has 686) and **173 of 265 room pictures**. The 204 character repaints have not been generated. There are 296 deliverables left: 22 outdoor room pictures, 204 repaints, then 70 interior room pictures.
 
