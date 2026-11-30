@@ -66,6 +66,9 @@ NO_FOREGROUND = {
     "mirewood/deep": "bare foreground trunks, crowns cropped in the bleed",
     "mirewood/camp": "bare foreground trunks either side of the fire, crowns cropped in the bleed",
     "road/fork": "bare foreground trunks, crowns cropped in the bleed",
+    "thornbridge/camp-gate": "one bare foreground pole the height of the screen, its banner cropped in the bleed",
+    "thornbridge/river-edge": "two bare foreground trunks the height of the screen, crowns cropped in the bleed",
+    "thornbridge/tents": "a bare guy rope across the screen and two props cut off at the bottom edge",
 }
 #: How many canvas pixels make an art pixel: 1600 x 900 canvas, 800 x 450 art.
 ART = 2

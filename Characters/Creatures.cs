@@ -9,9 +9,12 @@ namespace LegendQuest.Characters;
 /// Hollowed and the things that guard the vault, each with its name and the shape of its frames.
 /// </summary>
 /// <remarks>
-/// Each one's sheet is Content/Creatures/(id).png, drawn by tools/generate_creatures.py and laid out
-/// like everyone else's (ten columns, four rows, one for each way it faces), but in a frame of its own
-/// size, with its feet in the middle of the bottom, two pixels up. The Hollowed were people, so they
+/// Each one's sheet is Content/Creatures/(id).png, laid out like everyone else's (ten columns, four
+/// rows, one for each way it faces), but in a frame of its own size, with its feet in the middle of
+/// the bottom, two pixels up. The sea-wraith, the gloomfang, the Thornmother and the vault construct
+/// are cut from their painted frames by tools/pixel/cut_creature.py, at two texels to an art pixel
+/// (WalkerSprite reads that off the sheet), and their frames here are that tool's; the Hollowed are
+/// drawn by tools/generate_creatures.py. The Hollowed were people, so they
 /// have a person's shape. For now they stand, look round and stroll like the townsfolk; they fight
 /// when there's fighting. Sizes are the story's.
 /// </remarks>
@@ -25,7 +28,7 @@ public static class Creatures
         // The Prologue's drowned things, up over the Gull's Wager's rail: a person's frame, but it
         // floats, so the shadow under it is a small one, a hand's breadth below its rags.
         new("sea-wraith", "Sea-wraith",
-            Standing(32, 48, figure: new(16f, 40f), shadow: new(12f, 4f), footprint: new(10f, 4f))),
+            Standing(48, 56, figure: new(16f, 40f), shadow: new(12f, 4f), footprint: new(10f, 4f))),
 
         // A Mirewood wolf with black smoke leaking from its eyes: long and low, side on.
         new("gloomfang", "Gloomfang Wolf",
@@ -34,7 +37,7 @@ public static class Creatures
         // The boss of the old quarry: a giant she-bear gone wrong, thorns through her fur and black
         // crystal growing out of her. She takes up most of her den.
         new("thornmother", "The Thornmother",
-            Standing(96, 88, figure: new(76f, 72f), shadow: new(70f, 12f), footprint: new(52f, 12f))),
+            Standing(104, 88, figure: new(76f, 72f), shadow: new(70f, 12f), footprint: new(52f, 12f))),
 
         // The Hollowed: Doomward's dead, ash-grey and empty-eyed, in a person's frame.
         new("hollowed-footman", "Hollowed Footman", WalkerShape.Person),
@@ -43,7 +46,7 @@ public static class Creatures
 
         // The vault's guardians, stone and gold, dormant by its doors.
         new("vault-construct", "Vault Construct",
-            Standing(48, 64, figure: new(32f, 58f), shadow: new(30f, 7f), footprint: new(22f, 7f))),
+            Standing(72, 68, figure: new(32f, 58f), shadow: new(30f, 7f), footprint: new(22f, 7f))),
     };
 
     private static readonly Dictionary<string, Creature> ById = new();

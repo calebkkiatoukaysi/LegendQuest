@@ -2347,6 +2347,9 @@ CREATURES = (
     ("vault-construct", 48, 64, vault_construct, VAULT_OUTLINE),
 )
 
+#: The creatures whose sheets are cut from their painted frames instead (tools/pixel/cut_creature.py).
+PAINTED = ("sea-wraith", "gloomfang", "thornmother", "vault-construct")
+
 
 if __name__ == "__main__":
     wanted = sys.argv[1:]
@@ -2356,6 +2359,7 @@ if __name__ == "__main__":
             sys.exit("No creature called '%s'." % name)
     print("Generating the creatures for Legend Quest...")
     for name, w, h, draw, outline in CREATURES:
-        if not wanted or name in wanted:
+        # The painted creatures' sheets are tools/pixel/cut_creature.py's now: only drawn here when asked for by name.
+        if name in wanted or not wanted and name not in PAINTED:
             sheet(name, w, h, draw, outline)
     print("Done.")

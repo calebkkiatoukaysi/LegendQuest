@@ -514,6 +514,9 @@ tidied). The layers are 450 texels tall, so `RoomScene` draws them two screen pi
 `layers.txt` says `layered` and how far each slides (sky 0.15, far 0.5, foreground 1), about the
 room's middle, so with the camera there every layer is where it was painted. The painted floor stays
 over the tile strip. A room whose layers aren't painted yet is cut flat from its whole redraw.
+A room whose painted foreground is no use (bare trunks the height of the screen) is in the cutter's
+`NO_FOREGROUND`, its `layers.txt` says `foreground no`, and nothing is drawn in front of it.
+`docs/world-art-status.md` lists every room and which source it's cut from.
 `tools/pixel/life_sprites.py` makes the gulls in the sky from the deck's life sheet.
 
 ## The party
@@ -1958,7 +1961,8 @@ python tools/generate_meadow.py       # the meadow tileset and the farmland's pr
 python tools/generate_mirewood.py     # the Mirewood's and the quarry's tilesets, the black-veined trees, the roots, the crystal and the rest
 python tools/generate_keep.py         # Sunspire Keep's tileset, the throne and the court's props
 python tools/generate_vault.py        # the Old Crown Vault's tileset, its doors, shelves, gold, traps and the Sunheart's pedestal
-python tools/generate_creatures.py    # the creatures' sheets: gloomfangs, the Thornmother, the Hollowed and the vault's constructs
+python tools/generate_creatures.py    # the Hollowed's sheets (and, asked for by name, the old code-drawn beasts)
+python tools/pixel/cut_creature.py    # the sea-wraith, gloomfang, Thornmother and vault construct, from ChatGPT's painted frames
 python tools/generate_paintings.py    # the story's paintings and what moves over them, out of the title's pictures
 python tools/generate_items.py        # the item icons and the inventory's slots
 python tools/generate_combat_art.py   # the fight's ability and condition icons, the pieces of its screen, and the real-time HUD's skill and aura icons
