@@ -1,0 +1,135 @@
+{
+  "basis": {
+    "face-cast-valencia": "base-female-blank",
+    "hair-cast-valencia": "base-male-blank",
+    "hair-cast-valencia-f": "base-female-blank",
+    "face-cast-sera": "base-female-blank",
+    "hair-cast-sera": "base-male-blank",
+    "hair-cast-sera-f": "base-female-blank",
+    "face-cast-mira": "base-female-blank",
+    "hair-cast-mira": "base-male-blank",
+    "hair-cast-mira-f": "base-female-blank",
+    "face-cast-corra": "base-female-blank",
+    "hair-cast-corra": "base-male-blank",
+    "hair-cast-corra-f": "base-female-blank",
+    "face-cast-leon": "base-male-blank",
+    "hair-cast-leon": "base-male-blank",
+    "hair-cast-leon-f": "base-female-blank",
+    "face-cast-kael": "base-male-blank",
+    "hair-cast-kael": "base-male-blank",
+    "hair-cast-kael-f": "base-female-blank",
+    "face-cast-brannock": "base-male-blank",
+    "hair-cast-brannock": "base-male-blank",
+    "hair-cast-brannock-f": "base-female-blank"
+  },
+  "sheets": {
+    "face-sheet-cast-f01": {
+      "base": "base-female",
+      "ids": [
+        "face-cast-valencia",
+        "face-cast-sera",
+        "face-cast-mira",
+        "face-cast-corra"
+      ],
+      "source": "tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png"
+    },
+    "hair-sheet-cast-f01": {
+      "base": "both",
+      "ids": [
+        "hair-cast-valencia",
+        "hair-cast-sera",
+        "hair-cast-mira",
+        "hair-cast-corra"
+      ],
+      "source": "tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png"
+    },
+    "face-sheet-cast-m01": {
+      "base": "base-male",
+      "ids": [
+        "face-cast-leon",
+        "face-cast-kael",
+        "face-cast-brannock"
+      ],
+      "source": "tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png"
+    },
+    "hair-sheet-cast-m01": {
+      "base": "both",
+      "ids": [
+        "hair-cast-leon",
+        "hair-cast-kael",
+        "hair-cast-brannock"
+      ],
+      "source": "tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png"
+    }
+  },
+  "recipes": {
+    "valencia": {
+      "face": "face-cast-valencia",
+      "helm": "hair-cast-valencia-f",
+      "tints": {
+        "skin": "PORCELAIN",
+        "hair": "BLACK",
+        "eyes": "RED"
+      }
+    },
+    "sera": {
+      "face": "face-cast-sera",
+      "helm": "hair-cast-sera-f"
+    },
+    "mira": {
+      "face": "face-cast-mira",
+      "helm": "hair-cast-mira-f"
+    },
+    "corra": {
+      "face": "face-cast-corra",
+      "helm": "hair-cast-corra-f"
+    },
+    "leon": {
+      "face": "face-cast-leon",
+      "helm": "hair-cast-leon"
+    },
+    "kael": {
+      "face": "face-cast-kael",
+      "helm": "hair-cast-kael"
+    },
+    "brannock": {
+      "face": "face-cast-brannock",
+      "helm": "hair-cast-brannock"
+    }
+  },
+  "alpha_hair": [
+    "hair-cast-kael",
+    "hair-cast-kael-f",
+    "hair-cast-sera",
+    "hair-cast-sera-f",
+    "hair-cast-valencia",
+    "hair-cast-valencia-f"
+  ],
+  "head_fit": {
+    "faces": [
+      "face-cast-valencia",
+      "face-cast-sera",
+      "face-cast-mira",
+      "face-cast-corra",
+      "face-cast-leon",
+      "face-cast-kael",
+      "face-cast-brannock"
+    ],
+    "hair": {
+      "hair-cast-valencia": null,
+      "hair-cast-valencia-f": "face-cast-valencia",
+      "hair-cast-sera": null,
+      "hair-cast-sera-f": "face-cast-sera",
+      "hair-cast-mira": null,
+      "hair-cast-mira-f": "face-cast-mira",
+      "hair-cast-corra": null,
+      "hair-cast-corra-f": "face-cast-corra",
+      "hair-cast-leon": "face-cast-leon",
+      "hair-cast-leon-f": null,
+      "hair-cast-kael": "face-cast-kael",
+      "hair-cast-kael-f": null,
+      "hair-cast-brannock": "face-cast-brannock",
+      "hair-cast-brannock-f": null
+    }
+  }
+}

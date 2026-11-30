@@ -1,5 +1,5 @@
 {
-  "status": "neutral_cast_sources_complete",
+  "status": "neutral_cast_runtime_integrated",
   "characters": [
     "valencia",
     "sera",
@@ -20,11 +20,11 @@
   ],
   "expressions_requested": false,
   "deferred_expression_jobs": 280,
-  "runtime_imported": false,
+  "runtime_imported": true,
   "notes": [
     "Four neutral-only cast source sheets. Female faces and hair plus male faces corrected to coarse pixels with preserved edits. Valencia hair darkened to plum-black; ruby eyes and two ivory fangs retained.",
     "All template bodies, blank cells and placeholders are references only. Import only the intended head/hair layers after fitting.",
-    "Exact template placement, coarse-grid/palette/key fitting and rig/animation review remain pending. Existing runtime animations unchanged.",
+    "Imported into the runtime atlas and reviewed through Cast proof neutral and walking frames. See docs/art-animation-integration-handoff.md for checks and remaining work.",
     "Beards, horns, elf ears and circlets remain separate slots; existing versions are preserved. These sheets add scalp hair and neutral facial features only."
   ]
 }
