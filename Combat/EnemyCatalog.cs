@@ -72,6 +72,36 @@ public static class EnemyCatalog
             Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
         },
 
+        // The side quests' foes (SideQuests): the whelps up the culvert into the Flagon's cellar, a litter
+        // with the rot in their eyes and a nip worse than a summoned pup's; and the charcoal-burners of
+        // Fernhollow on the Mirewood road, hatchets and a woodaxe, as hard as the Red Gulls and no harder,
+        // since they're open from Act 1's first chapter.
+        new()
+        {
+            Id = "black-eyed-whelp", Name = "Black-eyed Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 12f,
+            Scores = new AbilityScores { Strength = 9, Dexterity = 14, Constitution = 11, Intelligence = 3, Wisdom = 12, Charisma = 6 },
+            Attacks = new[] { new EnemyAttack("Nip", 3, Dice("1d4"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
+            Abilities = new[] { AbilityId.PackTactics },
+            LootTable = "gloomfang", Xp = 20,
+            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Beast = true, DamageScale = 0.22f, HitShift = 6, HpScale = 6.5f,
+        },
+        new()
+        {
+            Id = "highwayman", Name = "Charcoal-burner", Cast = "bandit", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
+            Scores = new AbilityScores { Strength = 12, Dexterity = 10, Constitution = 11, Intelligence = 9, Wisdom = 10, Charisma = 9 },
+            Attacks = new[] { new EnemyAttack("Hatchet", 2, Dice("1d4"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
+            LootTable = "red-gull-thug", Xp = 25,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.24f, HitShift = 8, HpScale = 7.5f,
+        },
+        new()
+        {
+            Id = "highwayman-hob", Name = "Hob of Fernhollow", Cast = "bandit", ArmourClass = 11, HitDice = Dice("3d8+3"), Speed = 9f,
+            Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 11 },
+            Attacks = new[] { new EnemyAttack("Woodaxe", 4, Dice("1d6+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
+            LootTable = "red-gull-thug", Xp = 75,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
+        },
+
         // A1-C2: the Mirewood's wolves, black smoke leaking from their eyes. A pack against a level-2
         // party: a few hits each (3d6+3) and a real bite (+4, 1d6), with Pack Tactics and Trip.
         new()

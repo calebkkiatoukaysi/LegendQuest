@@ -75,7 +75,7 @@ the Soul-Bound, your oldest friend, then you sail for Questeria (see [The story]
 dead when there isn't one), **OPTIONS** has the volumes and the text speed, and **EXIT** and **Esc**
 close the game. In a room, clicking the floor walks you there, clicking someone, something or a door
 walks you up to it, E uses whatever you're standing next to (a door too), holding Alt shows everything
-at once, Tab changes who you're controlling, M is the zone map, and Esc is the pause menu.
+at once, Tab changes who you're controlling, M is the zone map, J is the quest journal, and Esc is the pause menu.
 
 One switch exists for working on the game, and it isn't the game:
 
@@ -86,6 +86,7 @@ dotnet run -- --proof shots Hud   # only the real-time HUD, drawn from made-up v
 dotnet run -- --proof shots Arena   # story fights from the gulls to the sappers, and the fields, each a fresh game (Combat, On screen)
 dotnet run -- --proof shots Boss    # the Thornmother through her three phases, her Thorn Burst filmed frame by frame
 dotnet run -- --proof shots Classes # seven classes in your place, each pressing its skills, three ultimates filmed
+dotnet run -- --proof shots Quests  # each side quest from its hook to its ending, each a fresh game, then the journal
 ```
 
 Set `LQ_ARENA_ONLY` to part of a bout's shot path (`field/`, `sappers`) to run only those bouts of
@@ -183,6 +184,7 @@ lever's pulled. A second switch, `--simulate`, fights an encounter headless (see
 | The end of a fight | **Enter**, **Space** or a **click** on the panel goes on to what happens next |
 | A foe in a room | A red name is a foe you can fight (a field, Combat, On screen): **click** it and the fight starts, with it your target. Some come at you when you come near |
 | Debug builds only | **F9** puts whoever you're controlling in the next class (all twenty-five), dressed in its kit; **F10** gives them the next rank in it. For trying a class's skills, in a scratch game |
+| The journal | **J** in a room, or **Esc** and then JOURNAL. **Up** and **down** (or the mouse) pick the story or a side quest, and **J** or **Esc** closes it |
 | The inventory | **I** for the bag, **C** for the character sheet, or **Esc** and then INVENTORY. **Q** and **E** (or **F1** to **F4**, or a **click** on a face) pick who you're looking at, **Tab** turns between the bag and the sheet, and **I**, **C** or **Esc** closes it. On a pad, the shoulders pick who, Y turns the page, A uses and B closes |
 | In the inventory | The **arrows** move round the slots, the bag and the key items. **Enter** or a **click** puts on what's in the bag (whatever was there goes back in it), drinks a potion, or takes off what's in a slot; on an empty slot it finds something in the bag for it. The **mouse wheel** scrolls the bag. On the sheet, **up** and **down** pick an ability to read |
 | A shop | Talk to the keeper. **Enter** or a **click** buys one or sells one, and with **Shift** held it sells the whole stack. **Tab** crosses the counter, **Q** and **E** pick who the cards measure against, **Esc** leaves |
@@ -212,7 +214,8 @@ own `TransitionOnTime` and `TransitionOffTime`, so everything fades instead of c
 | `ZoneMapScreen` | Popup, from **M** or a waypoint. The zone you're in as its rooms, laid out as they join, with their badges and markers, and the world: every place you've been and the roads between them. Any room you've walked into can be jumped to outside a fight or a scene; opened from a waypoint, it's where you pick somewhere to travel to |
 | `InventoryScreen` | Popup, from **I**, **C** or the pause menu. The party's faces down the left, whoever's picked turning on the spot in what they're wearing with their nine slots round them, and the bag, the gold and the key items or their character sheet on the right (see [Items and inventory](#items-and-inventory)) |
 | `ShopScreen` | Popup, from a shopkeeper's conversation. Their shelf at their prices on the left and the bag at half on the right; a click buys or sells |
-| `PauseMenuScreen` | RESUME, INVENTORY, OPTIONS, HOW TO PLAY or QUIT TO TITLE. Nothing under it moves while it's up. SAVE and LOAD go on it once there's a game to save. In a fight there's no INVENTORY, and its line says there's no saving mid-fight |
+| `JournalScreen` | Popup, from **J** or the pause menu. The story's chapter and what it wants of you next, then every side quest you've heard of, under way or done, with who asked, where, its steps so far, what to do now and what it pays (see [The story](#the-story)) |
+| `PauseMenuScreen` | RESUME, INVENTORY, JOURNAL, OPTIONS, HOW TO PLAY or QUIT TO TITLE. Nothing under it moves while it's up. SAVE and LOAD go on it once there's a game to save. In a fight there's no INVENTORY, and its line says there's no saving mid-fight |
 | `GameOverScreen` | Popup, over the fight that was lost. LOAD LAST SAVE (the autosave from just before the fight, unless you've saved since) or QUIT TO TITLE |
 | `HelpScreen` | Popup, from HOW TO PLAY. Every control on the keyboard, the mouse and a pad, then every tutorial tip under its topic, with the keys as key caps (see [The tutorial](#the-tutorial)) |
 | `LoadingScreen` | From the tutorial. Waits for everything to fade out, then adds the next screens. Going onto a map puts its name on the black in between |
@@ -293,10 +296,36 @@ as the proof shots. What's in so far:
   personal quests and romances, and what each does when the Soul-Bound turns.
 - **Round the edges.** The city and the harbour are full of people with something to say: a dozen
   you can stop and talk to (`Townspeople`), each with a few choices and something new the second
-  time, and four with work for you, marked in gold, that are the side quests' hooks (rats with black
-  eyes in the Flagon's cellar, a merchant's stolen ledger, highwaymen on the Mirewood road, a
-  widow's ring in the harbour). Forty-odd more say things as you pass, and the two of you talk about
-  wherever you are as you walk in.
+  time, and four with work for you, marked in gold. Forty-odd more say things as you pass, and the
+  two of you talk about wherever you are as you walk in.
+- **The side quests.** The four hooks are quests now (`SideQuests`), each open from Chapter 1, none
+  touching a main-quest flag, so they fit round the chapters in any order, and whoever's in the
+  party by then has something to say. Each has a choice in the middle, most a d20 check, a fight or
+  a way round one, and an ending conversation that pays.
+  - *The Bellringer's Widow.* Maud's ring is in the mud by the jetty posts, or was: wade in (a
+    PERCEPTION check) or let the Soul-Bound, who grew up digging cove flats, and the mudlark's holes
+    lead to the harbour brat, who's got it. Say what's engraved inside (if Maud told you, on her
+    INSIGHT), talk her round (PERSUADE), buy it, or trade Tomas's lucky hook for it. Maud gives you
+    Edric's medal (an Amulet of Vigour), and her money if you'll take it.
+  - *Rats in the Flagon.* Pip's rats are gloomfang whelps up the canal culvert, in a cellar down the
+    stair behind the bar (a new room, painted with the docks warehouse's). Draw steel, or drive one
+    off with the lamp first (HANDLE ANIMAL, with advantage if Sera's there) and fight two. Behind
+    them, the Red Gulls' back door and their purse: pocket it, or send it back to the harbour.
+  - *The Missing Ledger.* Wren knows the boy in the red scarf (talk her round, pay her, or make her
+    laugh), and the ledger's in the docks warehouse the Red Gulls never rob, with two of them minding
+    the clerk: bluff them off (DECEIVE), lean on them (INTIMIDATE), or brawl. Open the book or don't;
+    Osric pays in his best cloak (a Cloak of Protection) either way.
+  - *The Tollroad Bandits.* At the fork, three men with charcoal-black hands want a toll. See what
+    they are (INSIGHT, with advantage if Sera's there) and send them home (PERSUADE, with advantage
+    if Brisk called you friends of the Watch, or INTIMIDATE), or fight them till they yield and then
+    choose: Brisk's cells or home. Brisk pays in coin and a spare Watch helm, and the carter in the
+    square thanks you for his cart.
+- **The journal.** **J**, or JOURNAL on the pause menu: the story's chapter and its objective, then
+  each side quest you've heard of, with who asked, where, its steps so far, what to do now and what
+  it pays, or how it ended. It's worked out from the story's flags (`Story/Quests.cs`), so it saves
+  and loads with them and nothing else. A toast says when a quest starts, moves on or is finished,
+  the gold "!" is over whoever has the next step, and a red one over the places (the posts, the
+  cellar's dark, the camp at the fork). `--proof shots Quests` plays all four through.
 
 Everyone in it who isn't in the party is in `Cast`, with the name they go by, which townsfolk sheet
 or paperdoll look they wear, and who's only ever a voice. Captain Odelle, the Red Gulls, Grell,
@@ -2042,8 +2071,7 @@ In the order they're being built:
 4. ~~The party: four members, switching between them, followers, click-to-move with A*.~~
 5. ~~The paperdoll and gear: armour you can see, the inventory and the character sheet.~~
 6. Character creation. ~~Your name, people, class and look, and the Soul-Bound's~~; point buy is still to come.
-7. Dialogue with dice rolls, approval, the quest and the journal. ~~Conversations, choices, checks
-   on the dice, clocks, approval~~; the journal is still to come.
+7. ~~Dialogue with dice rolls, approval, the quest and the journal.~~
 8. ~~Combat, and `--simulate`.~~
 9. Resting, full saving, and the polish. ~~A long rest~~ (the night at sea, the camp in the
    Mirewood, and a room at the Gilded Flagon, all back to full), and ~~hit points coming back
@@ -2064,8 +2092,9 @@ The story goes in alongside them, in its own order:
 6. Act 3.
 7. ~~Every fight card swapped for its fight, as combat comes in.~~
 
-The Soul-Bound's remarks turning colder as their ambition grows come with Act 2. The side quests'
-hooks are in, and the quests behind them come with the chapters they belong to.
+The Soul-Bound's remarks turning colder as their ambition grows come with Act 2. The four side
+quests the townsfolk hook are in; SQ-Stream (the black water below the quarry, if the crystal was
+shattered), SQ-Pell and Valencia's trail come with the chapters they belong to.
 The companions' personal quests have their hooks set in this stretch (see COMPANIONS.md), and
 the quests themselves come with the chapters they belong to.
 

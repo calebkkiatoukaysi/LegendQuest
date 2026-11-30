@@ -67,4 +67,7 @@ public enum EffectKind
 
     /// <summary>A guest joins the party's side of the fight that's going (fight-guest): the id is an origin or an EnemyCatalog id. Only in a fight's interlude.</summary>
     FightGuest,
+
+    /// <summary>Puts something from the item catalogue in the bag (loot): the id is its ItemCatalog id and the amount how many.</summary>
+    Loot,
 }

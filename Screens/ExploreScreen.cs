@@ -211,13 +211,14 @@ public partial class ExploreScreen : GameScreen
         if (_pause.Occurred(input))
         {
             Halt();
-            ScreenManager.AddScreen(new PauseMenuScreen(() => OpenInventory(InventoryPage.Bag)));
+            ScreenManager.AddScreen(new PauseMenuScreen(() => OpenInventory(InventoryPage.Bag), journal: OpenJournal));
             return;
         }
 
         if (HandleTutorialInput(input)) return;
         if (HandleDebugInput(input)) return;
         if (HandleInventoryInput(input)) return;
+        if (HandleJournalInput(input)) return;
 
         if (_openMap.Occurred(input))
         {
@@ -274,6 +275,7 @@ public partial class ExploreScreen : GameScreen
         foreach (Npc npc in _npcs) npc.Update(gameTime);
         foreach (TorchSprite torch in _torches) torch.Update(gameTime);
         _toast.Update(gameTime);
+        WatchQuests();
         if (UpdateArrival(gameTime)) return;
         if (ResumeSavedFight()) return;
         if (PlayScenes()) return;

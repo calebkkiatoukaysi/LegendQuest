@@ -252,6 +252,11 @@ public sealed class DialogueRunner
                     Experience(effect.Amount);
                     break;
 
+                case EffectKind.Loot:
+                    _game.Bag.Add(effect.Id, effect.Amount);
+                    _events.Add(new DialogueEvent(DialogueEventKind.Item, effect.Id, effect.Amount));
+                    break;
+
                 case EffectKind.SupportOff:
                 case EffectKind.FightAdd:
                 case EffectKind.FightGuest:

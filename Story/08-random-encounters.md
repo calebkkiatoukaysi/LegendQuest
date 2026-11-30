@@ -605,6 +605,177 @@ VALENCIA: You let the Order have me. You were going to.
 
 `valencia-found` makes A2-C2-03 playable; its opening line becomes `VALENCIA: Valencia Morvaine. You've met me twice now. The second time was in a cave, which I'd rather not discuss.` (written as a conditional first node).
 
+### 5.3 The townsfolk's four (Act 1)
+
+As built: `Dialogue/Scripts/SideQuests.cs` has every line, and `Story/Quests.cs` their steps for the journal. Each opens at its hook's flag, set by its townsperson in `Dialogue/Scripts/Townspeople.cs` from Chapter 1 (`sq-widow-heard`, `sq-cellar-heard`, `sq-ledger-heard`, `sq-tollroad-heard`), and none of them reads or sets a main-quest flag. The scripts below are the shape of each, its choices, checks and effects, not every line.
+
+**SQ-Widow: the bellringer's widow.**
+
+Maud's hook (`sq-widow`) sets `sq-widow-engraving` too when its INSIGHT passes.
+
+#### script sq-widow-posts · map `docks` · trigger at the jetty posts on the pier (the map marks it) · needs `sq-widow-heard` · unless `sq-widow-searched` · as-built
+
+```
+NARRATOR: The tide's out. Black mud, weed, and the stumps of the old jetty posts, green to the knee.
+SB: Low water. If it's anywhere, it's in that.
+?
+  1. [PERCEPTION · WIS · adv class:rogue, class:lodgeranger] (Wade in and look.)  → pass holes · fail crab
+  2. (Let {sb} look. It's their kind of mud.)  → cove
+#mudlark SB: Cove kids dig the flats at low water for whatever the boats drop. If the ring was here, it's in somebody's pocket.
+{if with:sera} SERA: One child, barefoot. Came down twice and went up running.
+YOU: The girl on the boardwalk had mud to the knee.  ~ set sq-widow-searched
+```
+
+#### script sq-widow-brat · map `docks` · with `harbour-brat` · needs `sq-widow-searched` · unless `sq-widow-ring` · marker quest · as-built
+
+```
+HARBOUR-BRAT: Might have. Finders keepers. That's the harbour's law, that is.
+?
+  1. [locked sq-widow-engraving] It says 'Ring true' inside. Doesn't it?  → engraved
+  2. [PERSUADE · adv voice:honorable] It's the bellringer's widow's. Edric's wife.  → pass bell-man · fail law
+  3. [locked gold>=5] Five gold says finders sell.  ~ gold -5  → sold
+  4. [locked item:tomas-hook] Trade you. Tomas's lucky hook.  ~ take tomas-hook  → hook
+#got NARRATOR: A thin gold ring, muddy, and warm from her pocket.  ~ give edric-ring · set sq-widow-ring
+```
+
+#### script sq-widow-return · map `docks` · with `maud` · needs `sq-widow-ring` · unless `sq-widow-done` · marker quest · as-built
+
+```
+MAUD: This was his. Thirty years up and down that tower, and he never once ran out of wind.  ~ take edric-ring · loot amulet-of-vigour
+MAUD: And something for your trouble. It isn't much, but it's yours.
+?
+  1. Thank you, Maud.  ~ gold +15  → thanks
+  2. Keep it. Buy the gulls something.  ~ set sq-widow-refused · bond +2 · fame +1  → gulls
+  3. [locked voice:pragmatic] We'll take it. Gulls eat for free.  ~ gold +15  → free
+#close SB [to {name}, quietly]: First thing in this city that's gone right for someone who doesn't own a ship.  ~ set sq-widow-done · xp +150
+```
+
+**SQ-Cellar: rats in the Flagon.**
+
+The cellar is a room of `gilded-flagon` down a stair behind the bar, open once Pip's told you.
+
+#### script sq-cellar-dark · map `gilded-flagon` · trigger in the cellar's dark (the map marks it; it goes off again if you back away) · needs `sq-cellar-heard` · unless `sq-cellar-cleared` · as-built
+
+```
+NARRATOR: Barrels, cold stone, and the smell of the canal. Low down in the dark, eyes. More than two, and they don't blink.
+{if with:sera} SERA: Those aren't rats. Gloomfang whelps, three. The smoke's in their eyes already.
+NARRATOR: Behind them a grate stands open on black water. They've been chewing the Flagon's hams.
+?
+  1. (Draw steel.)  ~ fight sq-cellar-whelps  → end
+  2. [HANDLE ANIMAL · WIS · adv with:sera, class:druid, class:lodgeranger] (Raise the lamp and drive them back to the grate.)  → pass scared · fail lunge
+  3. (Back up the stair and think about it.)  → back
+#scared NARRATOR: One of them breaks for the grate and the black water past it. The other two don't.  ~ set sq-cellar-scared
+SB: Two. Two I can manage.  ~ fight sq-cellar-whelps-few  → end
+#lunge NARRATOR: The lamp gutters. They come all at once.
+SB: Here they come!  ~ fight sq-cellar-whelps  → end
+```
+
+#### script sq-cellar-whelps-after · plays when `sq-cellar-whelps` or `sq-cellar-whelps-few` is won · as-built
+
+```
+NARRATOR: In the back wall the canal grate hangs off one hinge. Somebody levered it out from the water side.  ~ set sq-cellar-scared
+SB [jaw tight]: Red Gulls. They've been using the Flagon's cellar for a back door. That's their dock tax, that is.
+?
+  1. (Pocket the purse.)  ~ gold +12 · bond -1  → pocket
+  2. It goes back to the harbour. Netty will know whose.  ~ set sq-cellar-coins-back · bond +2  → harbour
+  3. [locked voice:pragmatic] Half for us. Half for the harbour.  ~ gold +6 · set sq-cellar-coins-back · bond +1  → half
+```
+
+#### script sq-cellar-return · map `gilded-flagon` · with `pip` · needs `sq-cellar-cleared` · unless `sq-cellar-done` · marker quest · as-built
+
+```
+PIP: She says this is from the board. And potions from behind the bar, for the bites.  ~ gold +25 · loot healing-potion 2 · xp +150
+SB: Free stew?  ~ set sq-cellar-done
+```
+
+**SQ-Ledger: the missing ledger.**
+
+#### script sq-ledger-wren · map `questeria` · with `wren` · needs `sq-ledger-heard` · unless `sq-ledger-lead` · marker quest · as-built
+
+```
+WREN [narrowing her eyes]: Lots of boys have red scarves. It's the fashion. The Red Gulls' fashion.
+?
+  1. [locked gold>=2] (Give her two gold.)  ~ gold -2  → tell
+  2. [PERSUADE · adv voice:honorable] We put the Red Gulls in the harbour. You saw.  → pass tell · fail nope
+  3. [locked voice:witty] Tell me, and I'll tell you which pocket the money's in.  → pocket
+#tell WREN: That's Gil. He runs for the Red Gulls. He took it down to the docks, to the warehouse they never rob.
+SB: A warehouse the Red Gulls never rob. Because it's theirs.  ~ set sq-ledger-lead
+```
+
+#### script sq-ledger-clerk · map `warehouse` · with `tally-clerk` · needs `sq-ledger-lead` · unless `sq-ledger-got` · marker quest · as-built
+
+Two Red Gulls (`ledger-gull-1`, `ledger-gull-2`) stand in the warehouse from `sq-ledger-lead` till `sq-ledger-got`.
+
+```
+RED-GULL: It's the two from the harbour. Grell's still walking funny.
+?
+  1. [INTIMIDATE 15 · STR · adv with:brannock, class:fighter] Hand it over and nobody goes in the harbour.  → pass folds · fail fight
+  2. [DECEIVE · adv voice:witty] Osric's sent for the Watch. They're a street away.  → pass folds · fail fight
+  3. (Draw steel.)  → fight
+#fight RED-GULL: Get them!  ~ fight sq-ledger-gulls  → end
+#folds TALLY-CLERK: Take it. I only count things. I count them for whoever's paying.  ~ give osric-ledger · set sq-ledger-got
+NARRATOR: A green book with brass corners. The clasp isn't locked.
+?
+  1. (Open it.)  ~ set sq-ledger-read  → read
+  2. (Leave it shut. Osric said unopened.)  → shut
+#read NARRATOR: On the last page: 'The Lord Chancellor's household. Plum silk, forty yards. Eleven months unpaid.'
+```
+
+`sq-ledger-gulls-after` (plays when `sq-ledger-gulls` is won) is the clerk handing it over, `give osric-ledger · set sq-ledger-got`, and the same question about the clasp.
+
+#### script sq-ledger-return · map `questeria` · with `osric` · needs `sq-ledger-got` · unless `sq-ledger-done` · marker quest · as-built
+
+```
+OSRIC: Was it, ah. Was it opened at all?
+?
+  1. Not by us.  → unopened
+  2. [locked sq-ledger-read] We read it. The Chancellor owes you for forty yards of silk.  → chancellor
+  3. Does it matter?  → matter
+#pay OSRIC: Here. The best cloak in my shop, and I'm not only saying that because you're standing in it.  ~ take osric-ledger · loot cloak-of-protection · gold +30 · xp +150 · set sq-ledger-done
+```
+
+**SQ-Tollroad: the tollroad bandits.**
+
+Brisk's hook (`sq-tollroad`) sets `sq-tollroad-friends` too when its PERSUADE passes. Hob and two charcoal-burners (`hob`, `toll-1`, `toll-2`) stand at the fork from `sq-tollroad-heard` till `sq-tollroad-settled`.
+
+#### script sq-tollroad-camp · map `road` · trigger at the camp by the fork (the map marks it) · needs `sq-tollroad-heard` · unless `sq-tollroad-settled` · as-built
+
+```
+HOB: Road's got a toll on it now. A crown a head. Two for anybody with a sword.
+NARRATOR: Their axes are notched, and their hands are black to the wrist.
+?
+  1. (Draw steel.)  → steel
+  2. [INSIGHT · WIS · adv with:sera] Those are charcoal-burners' hands. What happened?  → pass burners · fail toll
+  3. [locked gold>=3] Here's a crown each. Now give the carter his cart.  ~ gold -3  → paid
+#steel SB: Then don't.  ~ fight sq-tollroad-bandits  → end
+#burners HOB: Fernhollow. We burned charcoal on the Mirewood's edge forty years. My da before me.  ~ set sq-tollroad-burners
+HOB: We took up eating.
+?
+  1. [PERSUADE · adv voice:honorable, sq-tollroad-friends] Give the carter his cargo and go home. We'll say nothing.  → pass home · fail proud
+  2. [INTIMIDATE · STR · adv with:brannock, class:fighter] Go home, or go to Brisk's cells.  → pass home · fail proud
+  3. Robbing's robbing. (Draw steel.)  → steel
+#home NARRATOR: They roll their bedrolls and go west, round the city wall, for the river farms.  ~ set sq-tollroad-spared · bond +1
+SB: Somebody should be paying them for the charcoal nobody'll buy. Nobody will, though.  ~ set sq-tollroad-settled
+```
+
+#### script sq-tollroad-bandits-after · plays when `sq-tollroad-bandits` is won (they yield) · as-built
+
+```
+HOB [on one knee, his axe in the grass]: Enough. We yield. We're charcoal-burners, not soldiers.
+?
+  1. You'll answer to Sergeant Brisk.  → cells
+  2. Take your axes and go home.  ~ set sq-tollroad-spared · bond +1  → home
+#settled SB: Road's clear, anyway. Brisk will want to hear it.  ~ set sq-tollroad-settled
+```
+
+#### script sq-tollroad-return · map `questeria` · with `brisk` · needs `sq-tollroad-settled` · unless `sq-tollroad-done` · marker quest · as-built
+
+```
+BRISK: The Watch pays when the Watch has coin. Today it has. And a helm nobody's using, since its owner's in Greywatch.  ~ gold +40 · loot iron-helm · xp +150 · set sq-tollroad-done
+```
+
+`sq-tollroad-carter` (with `carter`, needs `sq-tollroad-settled`, unless `sq-tollroad-carter`) is the carter's thanks, `gold +8`.
+
 ---
 
 ## 6. Thornbridge: the still lives

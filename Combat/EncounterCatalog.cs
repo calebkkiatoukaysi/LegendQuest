@@ -186,6 +186,31 @@ public static partial class EncounterCatalog
             },
             Guests = new[] { new EncounterGuest(Kael) },
         },
+
+        // The side quests (SideQuests), each open from Act 1's first chapter and tuned for it. SQ-Cellar:
+        // the whelps in the Flagon's cellar, all three, or two once the lamp's driven one off down the
+        // culvert. SQ-Ledger: the two Red Gulls minding the docks warehouse's clerk, a brawl like the
+        // harbour's. SQ-Tollroad: Hob and his charcoal-burners at the fork, who yield rather than die.
+        new()
+        {
+            Id = SideQuests.WhelpsFight, Name = "Black-eyed Whelps", Victory = SideQuests.CellarCleared, Then = "sq-cellar-whelps-after", ExpectedLevel = 1,
+            Foes = new[] { Npc("black-eyed-whelp", "whelp-1", F(1)), Npc("black-eyed-whelp", "whelp-2", F(2)), Npc("black-eyed-whelp", "whelp-3", F(3)) },
+        },
+        new()
+        {
+            Id = SideQuests.FewWhelpsFight, Name = "Black-eyed Whelps", Victory = SideQuests.CellarCleared, Then = "sq-cellar-whelps-after", ExpectedLevel = 1,
+            Foes = new[] { Npc("black-eyed-whelp", "whelp-1", F(1)), Npc("black-eyed-whelp", "whelp-2", F(2)) },
+        },
+        new()
+        {
+            Id = SideQuests.GullsFight, Name = "The Warehouse Gulls", Victory = SideQuests.LedgerGullsBeaten, Then = "sq-ledger-gulls-after", Nonlethal = true, ExpectedLevel = 1,
+            Foes = new[] { Npc("red-gull-thug", "ledger-gull-1", F(1)), Npc("red-gull-thug", "ledger-gull-2", F(2)) },
+        },
+        new()
+        {
+            Id = SideQuests.BanditsFight, Name = "The Tollroad Bandits", Victory = SideQuests.TollroadBeaten, Then = "sq-tollroad-bandits-after", Nonlethal = true, ExpectedLevel = 1,
+            Foes = new[] { Npc("highwayman-hob", "hob", F(1)), Npc("highwayman", "toll-1", F(2)), Npc("highwayman", "toll-2", F(3)) },
+        },
     };
 
     private static readonly Dictionary<string, EncounterDefinition> ById = new();

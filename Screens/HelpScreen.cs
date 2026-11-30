@@ -86,6 +86,7 @@ public class HelpScreen : MenuScreen
         ("Change who you control", new[] { "TAB", "F1-F4", KeyCaps.Click }, "Right shoulder"),
         ("Rest, out of a fight", new[] { "R" }, string.Empty),
         ("The map, and the world", new[] { "M", "TAB" }, "Y, then the shoulders"),
+        ("The quest journal", new[] { "J" }, string.Empty),
         ("Every badge, name and way out", new[] { "ALT" }, string.Empty),
         ("Put a tip away", new[] { "ENTER", KeyCaps.Click }, "X"),
         ("Go on, or roll the dice", new[] { "ENTER", "SPACE", KeyCaps.Click }, "A"),

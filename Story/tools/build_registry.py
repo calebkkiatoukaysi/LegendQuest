@@ -22,6 +22,9 @@ BUILT_FLAGS = {  # set by code that's already in the repo (Act 1 Chapters 1-4, C
     "vale-clue-1", "vale-clue-2", "vale-clue-3",              # set by examine objects on saint-lumen (map)
     "winter-two-done", "liberations-two-done",                # gate flags set by code when two of a header's flags are
     "letters-doors-done", "siege-eve-three",                  # all ten letters delivered; three companions in the party
+    "sq-widow-heard", "sq-cellar-heard", "sq-ledger-heard", "sq-tollroad-heard",   # the side quests' hooks (Townspeople.cs)
+    "sq-widow-engraving", "sq-tollroad-friends",                                   # set by those hooks' checks (Townspeople.cs)
+    "sq-cellar-cleared",                                      # sq-cellar-whelps' victory (EncounterCatalog)
 }
 SYSTEM_PREFIXES = ("enc-",)
 ENC_FIELD = re.compile(r"^(?:fight|event|merchant|companion|rare|once|(?:regions|acts|party|time|approach) .+|(?:weight|cooldown) \d+)$")
