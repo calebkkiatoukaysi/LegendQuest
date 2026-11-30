@@ -86,6 +86,11 @@ public readonly record struct DialogueEffect(EffectKind Kind, string Id, int Amo
     /// <param name="amount">How much each. More than 0.</param>
     public static DialogueEffect Experience(int amount) => new(EffectKind.Experience, "xp", amount);
 
+    /// <summary>Puts something from the item catalogue in the bag: a reward that's gear or potions rather than a key item.</summary>
+    /// <param name="item">The item, by its id in ItemCatalog.</param>
+    /// <param name="count">How many. 1 or more.</param>
+    public static DialogueEffect Loot(string item, int count = 1) => new(EffectKind.Loot, item, count);
+
     /// <summary>A support in the fight that's going stops acting for the rest of it (support-off): the wall falls, the battlemages are spent. Only in a fight's interlude.</summary>
     /// <param name="support">The support, by its id in the encounter.</param>
     public static DialogueEffect SupportOff(string support) => new(EffectKind.SupportOff, support);
@@ -150,6 +155,8 @@ public readonly record struct DialogueEffect(EffectKind Kind, string Id, int Amo
             EffectKind.FightAdd when !EnemyCatalog.Exists(Id) => $"adds {Id} to the fight, which isn't in EnemyCatalog",
             EffectKind.FightAdd when Amount < 1 => $"adds {Amount} {Id} to the fight",
             EffectKind.FightGuest when !Origins.Exists(Id) && !EnemyCatalog.Exists(Id) => $"brings {Id} into the fight as a guest, who's neither an origin nor an enemy",
+            EffectKind.Loot when !ItemCatalog.Exists(Id) => $"puts {Id} in the bag, which isn't in ItemCatalog",
+            EffectKind.Loot when Amount < 1 => $"puts {Amount} {Id} in the bag",
             EffectKind.FightGuest when Id is Origins.You or Origins.SoulBound => $"brings {Id} into the fight as a guest, who's always in the party",
             _ => null,
         };

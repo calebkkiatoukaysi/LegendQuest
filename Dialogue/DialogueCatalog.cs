@@ -34,6 +34,9 @@ public static class DialogueCatalog
         StoryPrologueAct1.A1_C1_01_Gulls_After,
         StoryPrologueAct1.A1_C1_02,
 
+        // Brisk's pay for the tollroad, ahead of his chapter lines so it wins wherever he's standing.
+        SideQuests.TollroadReturn,
+
         // The later chapters' lines for people who already had some, ahead of their old ones so
         // they win while they can start: Fennick's pay, Tamsin and Lark once you're back from the
         // Mirewood, and Brisk out at Thornbridge.
@@ -57,14 +60,22 @@ public static class DialogueCatalog
         Townspeople.TomasAfter,
         Townspeople.Netty,
         Townspeople.NettyAfter,
+        SideQuests.WidowReturn,
+        SideQuests.WidowAfter,
         Townspeople.Widow,
         Townspeople.WidowWaiting,
+        SideQuests.CellarReturn,
+        SideQuests.CellarThanks,
         Townspeople.Cellar,
         Townspeople.CellarAfter,
+        SideQuests.LedgerReturn,
+        SideQuests.LedgerThanks,
         Townspeople.Ledger,
         Townspeople.LedgerAfter,
+        SideQuests.TollroadThanks,
         Townspeople.Tollroad,
         Townspeople.TollroadAfter,
+        SideQuests.LedgerWren,
         Townspeople.Wren,
         Townspeople.WrenAfter,
         Townspeople.Lark,
@@ -78,6 +89,17 @@ public static class DialogueCatalog
         Townspeople.OswinAfter,
         Townspeople.Hesper,
         Townspeople.HesperAfter,
+
+        // The side quests' scenes: the ones a trigger or a fight starts, and the people only a quest gives lines to.
+        SideQuests.WidowPosts,
+        SideQuests.WidowBrat,
+        SideQuests.CellarDark,
+        SideQuests.CellarWhelpsAfter,
+        SideQuests.LedgerClerk,
+        SideQuests.LedgerGullsAfter,
+        SideQuests.TollroadCamp,
+        SideQuests.TollroadAfterFight,
+        SideQuests.Carter,
         Shops.TraderHello,
         Shops.TraderAgain,
         Shops.SmithHello,

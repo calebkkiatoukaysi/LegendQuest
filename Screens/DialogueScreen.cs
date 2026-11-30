@@ -8,6 +8,7 @@ using LegendQuest.Audio;
 using LegendQuest.Characters;
 using LegendQuest.Components;
 using LegendQuest.Dialogue;
+using LegendQuest.Items;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
 using LegendQuest.Story;
@@ -517,7 +518,8 @@ public class DialogueScreen : GameScreen
 
             case DialogueEventKind.Item:
                 if (happened.Amount == 0) break;
-                _toast.Show("Received  ·  " + KeyItems.Get(happened.Id).Name);
+                _toast.Show("Received  ·  " + (KeyItems.Exists(happened.Id) ? KeyItems.Get(happened.Id).Name
+                    : ItemCatalog.Get(happened.Id).Name + (happened.Amount > 1 ? " x" + happened.Amount : string.Empty)));
                 _audio.Play(Sfx.Pickup);
                 break;
 

@@ -10,8 +10,9 @@ namespace LegendQuest.Dialogue.Scripts;
 /// <remarks>
 /// Only Old Tomas and Sergeant Brisk are the story's; the rest are mine, written round its bible (the
 /// Watch sent east, the Mirewood going wrong, the Princess riding out on her own). The side quests
-/// (SQ-Cellar, SQ-Ledger, SQ-Tollroad and SQ-Widow) are only hooks until they're built: hearing one
-/// sets a flag, and none of them touches what you're to do next, which stays the main quest's. Each
+/// (SQ-Cellar, SQ-Ledger, SQ-Tollroad and SQ-Widow) start here: hearing one sets the flag its quest
+/// starts on (SideQuests has the rest of each), and none of them touches what you're to do next,
+/// which stays the main quest's. Each
 /// person has a conversation that sets a flag, then something shorter to say once it has. The hooks
 /// get the quest marker over their heads until you've heard them out.
 /// </remarks>
@@ -175,7 +176,11 @@ public static class Townspeople
                 },
             },
             new() { Id = "eye-out", Speaker = "maud", Line = "Would you? Edric would have liked you. He liked anyone who'd stop.", Next = "promise" },
-            new() { Id = "engraved", Speaker = "maud", Direction = "after a while", Line = "...It's engraved inside. 'Ring true.' A bellringer's joke. He thought it was very funny.", Next = "promise" },
+            new()
+            {
+                Id = "engraved", Speaker = "maud", Direction = "after a while", Line = "...It's engraved inside. 'Ring true.' A bellringer's joke. He thought it was very funny.",
+                Effects = new[] { DialogueEffect.Set(SideQuests.WidowEngraving) }, Next = "promise",
+            },
             new() { Id = "only-ring", Speaker = "maud", Line = "Nothing more, dear. Just an old woman and her ring.", Next = "promise" },
             new() { Id = "gulls", Speaker = "maud", Direction = "a small laugh", Line = "He talked to them too. They never answered him either." },
             new()
@@ -363,7 +368,7 @@ public static class Townspeople
             new()
             {
                 Id = "friends", Speaker = "brisk", Line = "Can't deputise you. But I'll tell the gate you're friends of the Watch.",
-                Effects = new[] { DialogueEffect.Add(Meters.Fame, 1) }, Next = "board",
+                Effects = new[] { DialogueEffect.Add(Meters.Fame, 1), DialogueEffect.Set(SideQuests.TollroadFriends) }, Next = "board",
             },
             new() { Id = "triplicate", Speaker = "brisk", Line = "Nice try. That's forms in triplicate, and the clerk's in Greywatch too." },
             new()

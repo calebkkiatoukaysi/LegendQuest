@@ -20,6 +20,8 @@ public static class KeyItems
         new("courier-letter", "Courier's Letter", "Charred paper with a cube pressed into its seal."),
         new("black-iron-coin", "Black-Iron Coin", "A black coin stamped with a cube."),
         new("sunheart", "The Sunheart", "A gold gem with a warm light inside it."),
+        new("edric-ring", "Maud's Ring", "A thin gold wedding ring, worn smooth. Inside it says 'Ring true'."),
+        new("osric-ledger", "Osric's Ledger", "A green book with brass corners: fifteen years of sales and debts."),
     };
 
     private static readonly Dictionary<string, KeyItem> ById = new();

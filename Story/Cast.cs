@@ -112,6 +112,13 @@ public static class Cast
         new("royal-guard", "Royal Guard", null,
             new CharacterLook { Skin = 2, Face = 3, Eyes = 1, Hair = 1, HairColour = 0, Beard = 1, Hat = 3, Shirt = 1, Vest = 0, LegsColour = 2, Cloak = 5 }),
 
+        // SQ-Tollroad (SideQuests): the charcoal-burners of Fernhollow turned highwaymen, in sacking and
+        // leather black with soot, and Hob, the oldest of them, grey in the beard.
+        new("highwayman", "A Charcoal-burner", null,
+            new CharacterLook { Skin = 2, Face = 3, Eyes = 1, Hair = 1, HairColour = 1, Beard = 1, Shirt = 4, Vest = 6, LegsColour = 0, Cloak = 4 }),
+        new("highwayman-hob", "Hob of Fernhollow", null,
+            new CharacterLook { Skin = 3, Face = 3, Eyes = 4, Hair = 5, HairColour = 4, Beard = 3, Shirt = 4, Vest = 6, LegsColour = 1, Cloak = 4 }),
+
         // The Rusty Anvil's barkeep: a Wildkin of the bear line, who's seen every fight on the docks.
         new("anvil-barkeep", "Hessa the Barkeep", null,
             new CharacterLook { Ancestry = Ancestry.Wildkin, Lineage = 2, Skin = 2, Face = 5, Eyes = 1, Hair = 3, HairColour = 1, Shirt = 4, Vest = 6, LegsColour = 1 }),

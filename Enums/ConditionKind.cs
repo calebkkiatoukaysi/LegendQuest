@@ -43,4 +43,7 @@ public enum ConditionKind
 
     /// <summary>At least one of several other conditions is true.</summary>
     AnyOf,
+
+    /// <summary>There's at least this much gold in the purse.</summary>
+    GoldAtLeast,
 }

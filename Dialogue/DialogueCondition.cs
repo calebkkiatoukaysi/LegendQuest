@@ -67,6 +67,9 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         return new(ConditionKind.MeterCompare, comparison[..sign], orEqual ? 0 : 1) { Against = right };
     }
 
+    /// <summary>There's at least this much gold in the purse, for an option that costs some.</summary>
+    public static DialogueCondition HasGold(int amount) => new(ConditionKind.GoldAtLeast, "gold", amount);
+
     /// <summary>Any one of these is true. An option locked behind it says what the first one needs.</summary>
     public static DialogueCondition AnyOf(params DialogueCondition[] conditions) => new(ConditionKind.AnyOf, null) { Children = conditions };
 
@@ -87,6 +90,7 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         ConditionKind.HasItem => game.Items.Contains(Id),
         ConditionKind.LacksItem => !game.Items.Contains(Id),
         ConditionKind.AnyOf => AnyHolds(game),
+        ConditionKind.GoldAtLeast => game.Gold >= Amount,
         _ => throw new InvalidOperationException($"A condition can't look at {Kind}."),
     };
 
@@ -99,6 +103,7 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         ConditionKind.Act => "ACT " + Amount,
         ConditionKind.HasItem when KeyItems.Exists(Id) => KeyItems.Get(Id).Name.ToUpperInvariant(),
         ConditionKind.AnyOf when Children is { Length: > 0 } => Children[0].Reason,
+        ConditionKind.GoldAtLeast => Amount + " GOLD",
         _ => "LOCKED",
     };
 
@@ -117,6 +122,7 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         ConditionKind.MeterCompare when !Meters.Exists(Against) => $"compares a meter, {Against}, that doesn't exist",
         ConditionKind.Act when Amount < Meters.Get(Meters.Act).Min || Amount > Meters.Get(Meters.Act).Max => $"names act {Amount}, which there isn't",
         ConditionKind.HasItem or ConditionKind.LacksItem when !KeyItems.Exists(Id) => $"names an item, {Id}, that doesn't exist",
+        ConditionKind.GoldAtLeast when Amount < 1 => $"asks for {Amount} gold, and it has to be some",
         _ => null,
     };
 
