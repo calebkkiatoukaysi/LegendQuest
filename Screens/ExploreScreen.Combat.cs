@@ -290,6 +290,7 @@ public partial class ExploreScreen
         walker.Opacity = 0f;
         FadeTo(walker, 1f, ArriveSeconds);
         _effects.Motes(walker.Position - new Vector2(0f, walker.Size.Y / 2f), new Point((int)walker.Size.X, (int)walker.Size.Y), CombatStyle.Blessing, false);
+        Arrival(walker);
     }
 
     /// <summary>A point in the room as the engine has it.</summary>
