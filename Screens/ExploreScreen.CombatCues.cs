@@ -624,6 +624,7 @@ public partial class ExploreScreen
         AtShown(_shownMs + lies * 1000f, () =>
         {
             _effects.DeathMotes(gone.Position - new Vector2(0f, gone.Size.Y * 0.2f), gone.Size * new Vector2(1f, 0.5f), Fading);
+            _effects.Coins(gone.Position - new Vector2(0f, gone.Size.Y * 0.3f));
             FadeTo(gone, 0f, FadeOutSeconds);
         });
     }
