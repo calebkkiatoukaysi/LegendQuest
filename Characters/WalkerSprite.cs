@@ -407,6 +407,9 @@ public class WalkerSprite
         _knockClock = _knockLength * 0.2f;
     }
 
+    /// <summary>Whether a pose or a clip struck outside a fight is holding them (Play, PlayClip): someone seated, kneeling, or acting a cue.</summary>
+    public bool Posed => _gesture is not null || _pose != WalkerPose.None;
+
     /// <summary>Whether they're a figure from parts that plays clips.</summary>
     public bool PlaysClips => Body is { Joints: not null } && Skeleton.Current is not null;
 

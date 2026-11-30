@@ -763,6 +763,68 @@ def moves():
 
 
 # --------------------------------------------------------------------------- #
+# Talking: the gestures a line is said with, by its face (Dialogue/Expressions.cs)
+# --------------------------------------------------------------------------- #
+
+def talking():
+    """What someone standing in the room does as their line comes up, picked by the face it's said
+    with (ExploreScreen.Gesture): a hand that talks for a plain line, both opened for a glad one, a
+    laugh that shakes the shoulders, a shrug for a smirk, a sigh for a sad or tired one, the hands
+    pulled in to the chest when worried or afraid, a fist shaken in anger, and a start for a shock.
+    Each starts and ends at rest, so it lays over the idle and gives way to it, and none takes a step,
+    so whoever says it stays where the scene put them."""
+    # In front of the belly, a little out, and a little higher: the hand that says the words.
+    low = reach("near", 440, 640)
+    out = P(reach("near", 500, 590), {"hand_near": -15})
+    high = P(reach("near", 470, 560), {"hand_near": -25})
+    clip("talk", 1.5, [(0, REST), (0.3, P(low, {"head": 2})), (0.55, P(out, {"head": -2, "torso": 2})),
+                       (0.8, P(low, {"head": 2})), (1.05, P(high, {"head": -1, "torso": 2})), (1.5, REST)],
+         notes="the near hand comes up in front and beats with the words, the head nodding with it")
+    clip("nod", 0.9, [(0, REST), (0.2, {"head": 9, "torso": 1}), (0.4, {"head": -2}), (0.6, {"head": 7, "torso": 1}),
+                      (0.9, REST)], notes="two nods, the second smaller")
+    opened = P(reach("near", 300, 620), reach("far", 780, 650), {"head": -4, "torso": -2, "hand_near": -20, "hand_far": 20})
+    clip("talk-open", 1.4, [(0, REST), (0.35, opened), (0.6, P(opened, {"head": 2})), (0.85, P(opened, {"head": -3})),
+                            (1.4, REST)], notes="both hands opened out to the sides, glad")
+    belly = reach("near", 450, 660)
+    clip("laugh", 1.5, [(0, REST), (0.2, P(belly, {"torso": -6, "head": -12})),
+                        (0.4, P(belly, {"torso": -3, "head": -6, "torso.sy": 0.985})),
+                        (0.6, P(belly, {"torso": -7, "head": -13, "torso.sy": 1.0})),
+                        (0.8, P(belly, {"torso": -3, "head": -6, "torso.sy": 0.985})),
+                        (1.0, P(belly, {"torso": -6, "head": -10, "torso.sy": 1.0})), (1.5, REST)],
+         notes="thrown back, a hand at the belly, the shoulders shaking with it")
+    shrugged = P(reach("near", 330, 590), reach("far", 730, 570), {"head": 8, "torso": -1, "hand_near": -30, "hand_far": 30})
+    clip("shrug", 1.2, [(0, REST), (0.3, shrugged), (0.65, P(shrugged, {"head": 10})), (1.2, REST)],
+         notes="the forearms turned up and out and the head cocked: what can you do")
+    slumped = P(crouch(4), {"torso": 9, "head": 16, "arm_near_up": 4, "arm_far_up": 3})
+    clip("sigh", 1.8, [(0, REST), (0.3, {"torso": -3, "head": -4, "torso.sy": 1.012}), (0.9, slumped),
+                       (1.3, slumped), (1.8, REST)], notes="a breath in, then the shoulders and the head drop")
+    chest = P(reach("near", 520, 480), reach("far", 610, 500), {"torso": -4, "head": 7})
+    clip("fret", 1.4, [(0, REST), (0.3, chest), (0.6, P(chest, {"head": 9, "torso": -5})), (0.9, chest), (1.4, REST)],
+         notes="both hands pulled in to the chest, leaning a little away")
+    fist = P(reach("near", 500, 430), {"torso": 6, "head": 3})
+    clip("fist-shake", 1.3, [(0, REST), (0.3, fist), (0.45, P(fist, {"arm_near_low": fist["arm_near_low"] - 14})),
+                             (0.6, fist), (0.75, P(fist, {"arm_near_low": fist["arm_near_low"] - 14})), (0.9, fist), (1.3, REST)],
+         swaps=[(0.2, "hand_near", "fist")], notes="a fist brought up in front and shaken, leaning in")
+    start = P(reach("near", 500, 420), reach("far", 640, 470), {"torso": -10, "head": -10, "hips.x": -3})
+    clip("gasp", 1.2, [(0, REST), (0.12, start, "out"), (0.6, P(start, {"torso": -8, "head": -7})), (1.2, REST)],
+         notes="a start back, the hands flying up to the chest")
+
+    # Standing about between glances (Characters/Npc.cs): small things a body does on its own.
+    overhead = {"arm_near_up": -160, "arm_near_low": -20, "arm_far_up": -155, "arm_far_low": -20, "torso": -6, "head": -12, "torso.sy": 1.02}
+    clip("fidget-stretch", 2.0, [(0, REST), (0.6, overhead), (1.1, P(overhead, {"torso": -8, "head": -14})), (2.0, REST)],
+         notes="a long stretch, both arms up over the head")
+    clip("fidget-shrug-off", 1.4, [(0, REST), (0.3, P(stand_on(4, 0.5), {"torso": -3, "head": 4, "arm_near_up": -6, "arm_far_up": -6})),
+                                   (0.7, P(stand_on(-4, 0.5), {"torso": 3, "head": -5, "arm_near_up": 5, "arm_far_up": 5})), (1.4, REST)],
+         notes="the weight rocked from one foot to the other, the shoulders rolled")
+    clip("fidget-look", 2.0, [(0, REST), (0.5, {"head": -14, "torso": -3}), (1.2, {"head": -10, "torso": -2}), (2.0, REST)],
+         notes="a look up at the sky and back")
+    scratch = {"arm_near_up": -150, "arm_near_low": -100, "head": 8, "torso": 2}
+    clip("fidget-scratch", 1.6, [(0, REST), (0.4, scratch), (0.6, P(scratch, {"arm_near_low": scratch["arm_near_low"] - 10})),
+                                 (0.8, scratch), (1.0, P(scratch, {"arm_near_low": scratch["arm_near_low"] - 10})), (1.6, REST)],
+         notes="a hand up to scratch the head")
+
+
+# --------------------------------------------------------------------------- #
 # Hands and items
 # --------------------------------------------------------------------------- #
 
@@ -1067,6 +1129,7 @@ def humanoid():
     PLANT_RATE.clear()
     standing()
     moves()
+    talking()
     hands()
     two_actors()
     combat()

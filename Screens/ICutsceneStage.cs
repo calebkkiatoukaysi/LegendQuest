@@ -79,6 +79,11 @@ public interface ICutsceneStage
     /// <summary>Lets go of the poses the last line's clips struck, as the next line's cues start. Someone downed stays down.</summary>
     void EndGestures();
 
+    /// <summary>Someone saying their line moves with it, by the face it's said with (a hand that talks, a laugh, a shrug, a start), if they're standing here and no cue of the line has them doing something else.</summary>
+    /// <param name="speaker">Who's speaking, as the line names them.</param>
+    /// <param name="expression">The face it's said with (Expressions), or null for neutral.</param>
+    void Gesture(string speaker, string expression) { }
+
     /// <summary>Puts a glow round someone, or takes it off.</summary>
     /// <param name="actor">Who.</param>
     /// <param name="colour">The glow's colour, or null for none.</param>
