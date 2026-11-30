@@ -1,0 +1,89 @@
+Self-test of the real-time engine. Clips from C:\Users\Owner\OneDrive\Documents\ChatGPT\LegendQuest\tmp\game-art-publication\bin\Debug\net9.0\Content\Characters\Parts\clips.json.
+
+Determinism: every fight twice from the same seed, and once from another.
+  p-05-wraiths               33.5 s  a0c45af0961fe5f1 same, other seed differs  ok
+  a1-c1-01-gulls             34.3 s  d01f271b477b9413 same, other seed differs  ok
+  a1-c2-01-gloomfangs        31.7 s  dc1d3aa4e65b0ef1 same, other seed differs  ok
+  a1-c2-02-thornmother       96.7 s  6a3704512c0d687f same, other seed differs  ok
+  a1-c2-02-guard-wave        44.1 s  70b27137a2263a34 same, other seed differs  ok
+  a1-c3-02-raid              65.0 s  552be277bc0ebeaa same, other seed differs  ok
+  a1-c4-02-kael              51.6 s  47420490187983de same, other seed differs  ok
+  a1-c4-02-sappers           54.4 s  1c229ed7924dcbb9 same, other seed differs  ok
+
+Every skill: each class's seven at level 5, rank 10, against three footmen, with a hurt ally beside them.
+  Swordhand    fighter-strike ok; fighter-cleave ok; fighter-second-wind ok; fighter-riposte ok; fighter-action-surge ok; fighter-fighting-style ok; fighter-indomitable ok
+  Shadowstep   rogue-strike ok; rogue-backstab ok; rogue-smoke-step ok; rogue-poisoned-edge ok; rogue-shadow-dance ok; rogue-cunning ok; rogue-evasion ok
+  Lightbearer  cleric-sacred-flame ok; cleric-cure-wounds ok; cleric-bless ok; cleric-guiding-bolt ok; cleric-dawnlight ok; cleric-disciple-of-life ok; cleric-blessed-healer ok
+  Arcanist     wizard-fire-bolt ok; wizard-magic-missile ok; wizard-burning-hands ok; wizard-shield ok; wizard-fireball ok; wizard-arcane-recovery ok; wizard-empowered ok
+  Warden       paladin-strike ok; paladin-divine-smite ok; paladin-lay-on-hands ok; paladin-raise-shield ok; paladin-unbroken-oath ok; paladin-aura-of-protection ok; paladin-radiant-strikes ok
+  Wildcaller   druid-thorn-whip ok; druid-entangle ok; druid-healing-word ok; druid-moonbeam ok; druid-bear-claws ok; druid-bear-maul ok; druid-wild-shape-bear ok; druid-natural-recovery ok; druid-natures-ward ok
+  Hexblade     warlock-eldritch-blast ok; warlock-hex ok; warlock-hellish-rebuke ok; warlock-armour-of-shadows ok; warlock-void-maw ok; warlock-agonising-blast ok; warlock-devils-sight ok
+  Skald        bard-vicious-mockery ok; bard-inspiration ok; bard-healing-word ok; bard-thunderwave ok; bard-battle-hymn ok; bard-song-of-rest ok; bard-countercharm ok
+  Watchblade   watchblade-cudgel-blow ok; watchblade-hold-the-line ok; watchblade-arrest ok; watchblade-whistle-for-the-watch ok; watchblade-shield-wall ok; watchblade-twenty-years-on-the-beat ok; watchblade-keeper-of-the-peace ok
+  Netcaster    netcaster-gaff ok; netcaster-cast-the-net ok; netcaster-mend ok; netcaster-haul-in ok; netcaster-high-tide ok; netcaster-weather-eye ok; netcaster-knots-hold ok
+  Deckhand     deckhand-cutlass ok; deckhand-belaying-pin ok; deckhand-rum-ration ok; deckhand-swing-across ok; deckhand-broadside ok; deckhand-sea-legs ok; deckhand-captains-share ok
+  Lodge Ranger lodge-ranger-shot ok; lodge-ranger-hunters-mark ok; lodge-ranger-hawk-strike ok; lodge-ranger-volley ok; lodge-ranger-rain-of-arrows ok; lodge-ranger-count-the-ground ok; lodge-ranger-old-growth ok
+  Guild Battlemage battlemage-force-bolt ok; battlemage-ward ok; battlemage-counterspell ok; battlemage-chain-lightning ok; battlemage-spire-lance ok; battlemage-spire-training ok; battlemage-archmages-patience ok
+  Ashwalker    ashwalker-ember-edge ok; ashwalker-ash-cloud ok; ashwalker-endure ok; ashwalker-burn-the-fields ok; ashwalker-last-harvest ok; ashwalker-doomward-born ok; ashwalker-nothing-left-to-lose ok
+  Ironvein Bulwark bulwark-shield-bash ok; bulwark-cover ok; bulwark-hold ok; bulwark-stone-skin ok; bulwark-nobody-left-behind ok; bulwark-forty-one-names ok; bulwark-staying-behind ok
+  Ember Mender ember-mender-cinder ok; ember-mender-cauterise ok; ember-mender-read-the-wound ok; ember-mender-warm-hands ok; ember-mender-rekindle ok; ember-mender-index-of-remedies ok; ember-mender-notes-in-the-margin ok
+  Lanerunner   lanerunner-twin-cuts ok; lanerunner-pick-pocket ok; lanerunner-rooftops ok; lanerunner-low-blow ok; lanerunner-everyones-pocket ok; lanerunner-lane-rules ok; lanerunner-name-on-the-door ok
+  Wayfarer     wayfarer-walking-stick ok; wayfarer-throw-anything ok; wayfarer-duchess-kicks ok; wayfarer-rummage ok; wayfarer-lucky-stone ok; wayfarer-haggle ok; wayfarer-seen-it-all ok
+  Gilded Knight gilded-knight-morning-strike ok; gilded-knight-sunburst ok; gilded-knight-vigil ok; gilded-knight-call-the-order ok; gilded-knight-gilded-dawn ok; gilded-knight-where-the-dark-gathers ok; gilded-knight-sorry-somewhere-useful ok
+  Hemomancer   hemomancer-blood-lash ok; hemomancer-drain ok; hemomancer-blood-shield ok; hemomancer-given-freely ok; hemomancer-crimson-tide ok; hemomancer-the-old-enemy ok; hemomancer-forty-years-of-manners ok
+  Hivekeeper   hivekeeper-swarm ok; hivekeeper-honey-salve ok; hivekeeper-smoke-pot ok; hivekeeper-angry-hive ok; hivekeeper-the-whole-hive ok; hivekeeper-thirty-summers ok; hivekeeper-they-know-me ok
+  Glasswright  glasswright-prism-ray ok; glasswright-mirror-image ok; glasswright-refract ok; glasswright-glasshouse ok; glasswright-given-in-love ok; glasswright-night-flowers ok; glasswright-choose-it-yourself ok
+  Lamplighter  lamplighter-lantern-swing ok; lamplighter-sanctuary ok; lamplighter-vespers ok; lamplighter-reveal ok; lamplighter-the-bell ok; lamplighter-everyone-who-knocks ok; lamplighter-bees-guard-the-honey ok
+  Crownsworn   crownsworn-riposte-strike ok; crownsworn-command ok; crownsworn-told-rudely ok; crownsworn-rally ok; crownsworn-my-fathers-sword ok; crownsworn-no-procedure ok; crownsworn-somebody-allowed-to-say-no ok
+  Hourwarden   hourwarden-second-hand ok; hourwarden-rewind ok; hourwarden-haste ok; hourwarden-stop ok; hourwarden-bleed-the-clock ok; hourwarden-echo-strike ok; hourwarden-stolen-minute ok
+  175 skills, all ok.
+
+Mechanics: the advanced kits' own kinds of effect, each set up in a scripted fight.
+  Broadside outdoors: fire on every foe: ok
+  Broadside indoors: Grapeshot on foes within 60 px only: ok
+  Whistle for the Watch: a Watchman joins and fights: ok
+  Call the Order: a knight joins and fights: ok
+  Arrest: takes a quartered foe out of a nonlethal fight: ok
+  Pick Pocket: a fifth of the loot, once a foe: ok
+  Captain's Share: the fight's gold bonus: ok
+  Throw Anything: the bag's Alchemist's Fire, used up: ok
+  Lucky Stone: an ally's next attack is a natural 20: ok
+  Cover: the next attack on the ally comes at you: ok
+  Hold: foes pick nobody behind you: ok
+  Counterspell: a foe's cast fails: ok
+  Mirror Image: three images, struck instead of you, then gone: ok
+  Refract: a ranged attack on an ally hits a foe instead: ok
+  Sanctuary: a foe that fails its save won't go at them: ok
+  Reveal: images off, hiding over, every foe Marked: ok
+  Rewind: hit points back to 6 s ago: ok
+  Bleed the Clock: every foe Frozen or Slowed; the Frozen do nothing: ok
+  Echo Strike: a skill happens again: ok
+  Somebody Allowed to Say No: a foe's big wind-up is stopped, once: ok
+  Staying Behind: once a fight, 1 hit point instead of 0: ok
+
+Every foe move: each stat block's moves (its phases' too), forced on the nearest of the party.
+  bosun-grell/foe-hook-pull ok
+  gloomfang/foe-trip ok
+  thornmother/foe-trip ok
+  thornmother/foe-thorn-burst ok
+  thornmother/foe-uprooting-charge ok
+  hollowed-footman/foe-overhead-chop ok
+  hollowed-hexer/foe-hex ok
+  hollowed-hexer/foe-ashen-bolt ok
+  hollowed-sapper/foe-blasting-charge ok
+  sapper-chief/foe-blasting-charge ok
+  vault-construct/foe-trip ok
+  kael-duel/foe-feint ok
+  kael-duel/foe-cunning-disengage ok
+  kael-duel/foe-smoke-bomb ok
+
+No stalls: every fight 25 times on each difficulty.
+  p-05-wraiths             Story ok (longest 24 s), Balanced ok (longest 46 s), Tactician ok (longest 65 s)
+  a1-c1-01-gulls           Story ok (longest 30 s), Balanced ok (longest 42 s), Tactician ok (longest 49 s)
+  a1-c2-01-gloomfangs      Story ok (longest 41 s), Balanced ok (longest 50 s), Tactician ok (longest 56 s)
+  a1-c2-02-thornmother     Story ok (longest 89 s), Balanced ok (longest 159 s), Tactician ok (longest 172 s)
+  a1-c2-02-guard-wave      Story ok (longest 41 s), Balanced ok (longest 45 s), Tactician ok (longest 45 s)
+  a1-c3-02-raid            Story ok (longest 44 s), Balanced ok (longest 70 s), Tactician ok (longest 94 s)
+  a1-c4-02-kael            Story ok (longest 44 s), Balanced ok (longest 57 s), Tactician ok (longest 86 s)
+  a1-c4-02-sappers         Story ok (longest 37 s), Balanced ok (longest 63 s), Tactician ok (longest 115 s)
+SELFTEST PASS

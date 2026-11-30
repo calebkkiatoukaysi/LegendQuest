@@ -1,0 +1,3 @@
+1281 rectangles; 0 rig pieces with islands; 0 fragmented held items
+{}
+Raw findings before reviewed exceptions: {"flat_edges": 1, "holes": 48, "islands": 69, "opaque_card": 868}

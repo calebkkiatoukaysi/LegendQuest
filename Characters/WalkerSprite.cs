@@ -294,6 +294,9 @@ public class WalkerSprite
     /// <summary>Whether they're in a fight: standing, they hold the ready stance (the "ready" clip, breathing) rather than the town's idle.</summary>
     public bool InFight { get; set; }
 
+    /// <summary>The equipped class's base animation style; weapon grips still select its stance.</summary>
+    public string ReadyStyle { get; set; }
+
     /// <summary>The move the fight asked for that's playing, or null.</summary>
     public Clip Move => _move;
 
@@ -1023,7 +1026,10 @@ public class WalkerSprite
             else if (_groundSpeed > InPlace && _groundSpeed < StrollUnder) _strolling = true;
             clip = ClipLibrary.Get(_strolling ? StrollClip : JogClip, body.Base);
         }
-        clip ??= (InFight ? ClipLibrary.Get(ReadyClip, body.Base) : null) ?? ClipLibrary.Get(IdleClip, body.Base);
+        clip ??= (InFight ?
+            (ReadyStyle is not null ? ClipLibrary.Get($"ready-{ReadyStyle}-{WeaponKind}", body.Base) : null)
+            ?? ClipLibrary.Get($"ready-{WeaponKind}", body.Base)
+            ?? ClipLibrary.Get(ReadyClip, body.Base) : null) ?? ClipLibrary.Get(IdleClip, body.Base);
 
         // A clip that goes somewhere plays at the pace they're really going, so the feet stay put.
         float pace = 1f;

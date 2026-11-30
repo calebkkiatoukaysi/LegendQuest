@@ -278,6 +278,8 @@ public partial class ExploreScreen
     {
         walker.InFight = true;
         walker.WeaponKind = WeaponKinds.Clip(fighter.Form?.Weapon ?? fighter.WeaponKind);
+        walker.ReadyStyle = fighter.ClassId is ClassId job
+            ? ClassCatalog.Get(job).InterimKit.ToString().ToLowerInvariant() : null;
         walker.Facing = fighter.Facing < 0 ? Direction.Left : Direction.Right;
         walker.Release();
     }

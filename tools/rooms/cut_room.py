@@ -278,6 +278,8 @@ def main():
     ap.add_argument("--painted-floor", action="store_true", help="keep the painted floor in the mid layer, over the tile strip")
     ap.add_argument("--fit", help="reviewed floor and door-centre measurements, bound to the source pixels")
     ap.add_argument("--background-only", action="store_true", help="import backgrounds while leaving optional foreground sources for a separate fitting pass")
+    ap.add_argument("--pixel-scale", type=int, choices=(1, 2, 4), default=1,
+                    help="export crisp square art pixels at this canvas scale (default: unchanged)")
     args = ap.parse_args()
     fit = json.load(open(args.fit, encoding="utf-8"))["panels"] if args.fit else None
     try:
@@ -309,6 +311,13 @@ def main():
             fg = {}
         try:
             layers = cut(zone, room, bg, fg, args.painted_floor, fit)
+            if args.pixel_scale > 1:
+                step = args.pixel_scale
+                for key, layer in layers.items():
+                    if layer is not None:
+                        # Sample once per art pixel; never blur neighboring pixel clusters.
+                        small = layer[step // 2::step, step // 2::step]
+                        layers[key] = np.repeat(np.repeat(small, step, axis=0), step, axis=1)[:layer.shape[0], :layer.shape[1]]
         except (sk.SourceError, KeyError) as e:
             print("  " + str(e))
             failed.append("%s/%s" % (zone.id, room.id))

@@ -1,0 +1,23 @@
+{
+  "head_variants": 14,
+  "actual_model_faces": 7,
+  "before_seam_pixels": 4853,
+  "after_seam_pixels": 0,
+  "after_enclosed_hole_pixels": 0,
+  "changed_part_pixels": 21,
+  "changed_parts_scope": "named cast faces and hair only",
+  "hair_alpha": "binary",
+  "checks": {
+    "model_head_geometry": "pass",
+    "head_hair_gaps": "pass_all_14",
+    "atlas_audit": "pass_reviewed_exact_fingerprints",
+    "asset_manifest": "pass",
+    "game_build": "pass_zero_warnings_errors",
+    "game_validate": "pass",
+    "cast_proof": "pass_standing_right_walk_left_walk",
+    "normal_import_check": "pass",
+    "publication_build": "pass_zero_warnings_errors",
+    "publication_validate": "pass",
+    "publication_assets": "pass"
+  }
+}

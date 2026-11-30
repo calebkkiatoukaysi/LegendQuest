@@ -1,40 +1,39 @@
 {
   "armor-brannock/arm_far_up": {
-    "_rgba_sha256": "6509796a997571e3a151585a368e9acac6a4830b3433e6b036096320e541747b",
-    "opaque_card": "armor-brannock/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "5a7be0b3db0bcb721c6b905daa9d1ab3341f7ebe3519889c26ad34907e8318a0",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 0) and the cast/class game captures."
   },
   "armor-brannock/arm_far_low": {
-    "_rgba_sha256": "0093a5f49aa9e75f40aefc0d998882c0ed47918a9bbe4082feb4df8c4eeb5b3a",
-    "opaque_card": "armor-brannock/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "aa33b62598f96009bfafd657a951fb7eb10ef0572138b47102c3c815f84d4f54",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 1) and the cast/class game captures."
   },
   "armor-brannock/hand_far": {
-    "_rgba_sha256": "40bec0044ce24b3f24c1657201384c91b98870e57ef77209885af4f2356bd47e",
-    "opaque_card": "armor-brannock/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "bddf914d8439279e569afc751931e2cb6c44f8aa439c54cbd7b9a909cbea5323",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 2) and the cast/class game captures."
   },
   "armor-brannock/leg_far_up": {
-    "_rgba_sha256": "d01d8ed6c9daf3590087f05ee4dfeabf1c16b69e6b9cad301e300b1f0243faa4",
-    "opaque_card": "armor-brannock/leg_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "94dd3d459d502164972e9e2113cc45b936f84e6295fb6aa55a70228f5d097d80",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 3) and the cast/class game captures."
   },
   "armor-brannock/leg_far_low": {
-    "_rgba_sha256": "b80cf48595d14f640543f65c21e54f4da2da8ffc97e9ad0f2e3ff04a1ed6cc1c",
-    "opaque_card": "armor-brannock/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "6103ebec1d1fd770b0bd7d7325f8b853b894582cbcaa79e72ad255d7bec62573",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 4) and the cast/class game captures."
   },
   "armor-brannock/foot_far": {
-    "_rgba_sha256": "5a707881185ccc080dbb2827ca84a9777851eb30a029683b46e7cbec844d60cd",
-    "opaque_card": "armor-brannock/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "ea1c3b3fc257fed2f6412f1ed206537a7020eec545e7ef24a07cedf25b9873e0",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 5) and the cast/class game captures."
   },
   "armor-brannock/leg_near_low": {
-    "_rgba_sha256": "91952fddf138c7c8c002b391d0bae9c8376885841ffaf24e515f111b5dd64061",
-    "opaque_card": "armor-brannock/leg_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "38f42a9028814b41ece12cec4c0f5d9f59ca5e8fe3ef5fcaa577ffe45221e8df",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 7) and the cast/class game captures."
   },
   "armor-brannock/foot_near": {
-    "_rgba_sha256": "aa19ee1af3313e19be1fd6ea460a3e6566383addb703e1de76b431b8f4c0318c",
-    "opaque_card": "armor-brannock/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "3f53ca5a17bccf6afea553560142121d1f2b6d96f878150b4f23914d614f7653",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 8) and the cast/class game captures."
   },
   "armor-brannock/skirt": {
-    "_rgba_sha256": "47274ebbd5f9c9f31bf1ef0dc00b96e6f7e98685140da8252d8c4300dcb17b5e",
-    "holes": "armor-brannock/skirt: painted openings between coat/cloth or straps and the overlapping body; the body supplies the underlying limb. Reviewed in atlas review sheet 0 and the armour strips.",
-    "opaque_card": "armor-brannock/skirt: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "bca4cb8ad57d253be2daae5eada3efd2c46dd1746ff8aff1204dbddd54949937",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 10) and the cast/class game captures."
   },
   "armor-busker/leg_far_low": {
     "_rgba_sha256": "95ce6ca49bd919834ef7d80270f94f1398c37edf4b6315b78aa68cc12a51ff20",
@@ -65,8 +64,8 @@
     "opaque_card": "armor-chain-mail/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-chain-mail/foot_far": {
-    "_rgba_sha256": "58877416741db9d96f561273bc404f97ae9c4e0ef11023850542e532cf54f2c5",
-    "opaque_card": "armor-chain-mail/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "88ecd7ae7e0d1fd26d1cad43bdcf1813917d990db3bd7c7ed17b0120d1c71cab",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 13) and the cast/class game captures."
   },
   "armor-chain-mail/foot_near": {
     "_rgba_sha256": "23c2239800219d234e707d8cd2e8524d7ff9b934d02eccb26c7cf30805685769",
@@ -86,28 +85,28 @@
     "opaque_card": "armor-chain-mail/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-chain-mail/arm_near_low": {
-    "_rgba_sha256": "4993e63dc03509014bd581abf57c7cf859393ffb9dc28ddc42ef64a2b587fde5",
-    "opaque_card": "armor-chain-mail/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "8647ca465f55ddc897e16c98dd2dad85f7cd52cd1d9c92565b5c327e4bb2bc64",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 14) and the cast/class game captures."
   },
   "armor-chain-mail-f/arm_far_up": {
     "_rgba_sha256": "9a5608bc8c195667fad3ad6b0204d08f9097e46b83d9a6d0cd23ba58a7bca62a",
     "opaque_card": "armor-chain-mail-f/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-chain-mail-f/arm_far_low": {
-    "_rgba_sha256": "6723f8f983159887f28f7d257da762ec7e3f273d63dfa68cdf542e4cde6afbfb",
-    "opaque_card": "armor-chain-mail-f/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "641a71a47d474b909bdb9ca694badd63636e5ab3d4695570647b64224461a16a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 15) and the cast/class game captures."
   },
   "armor-chain-mail-f/hand_far": {
-    "_rgba_sha256": "13e8b33c850cf2d90206e9ba4c2fdffd3bb5ccef1c9edfd6b1ac0b1db8217734",
-    "opaque_card": "armor-chain-mail-f/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "c05bd7bf60e550d8ddb800a99a5c02321d03b61172bbee2065c2c620b497ff56",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 16) and the cast/class game captures."
   },
   "armor-chain-mail-f/leg_far_up": {
     "_rgba_sha256": "f83bdf9e4a8931a38ceecc2c142c1a0150287fc8abaff0cba4a624a79521e234",
     "opaque_card": "armor-chain-mail-f/leg_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-chain-mail-f/leg_far_low": {
-    "_rgba_sha256": "b7e04f933156f5c1ce68aafbd7191785b6eb321b53d106c3f0291f4c92e2fab8",
-    "opaque_card": "armor-chain-mail-f/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "51c4d02923ed8d03f1cd7b650f8efb322067c6cfb8831fa5a00274cc5b403bc5",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 17) and the cast/class game captures."
   },
   "armor-chain-mail-f/foot_far": {
     "_rgba_sha256": "7316724ac2b8200f8774f8c5c93a38607c3d50eaa29bae833a0fdb3526bd0908",
@@ -134,8 +133,8 @@
     "opaque_card": "armor-chain-mail-f/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-chain-mail-f/arm_near_low": {
-    "_rgba_sha256": "14f23a9123a9432c3c6fb1817122cea8cec6952be50a432c2d47242d7a329ced",
-    "opaque_card": "armor-chain-mail-f/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "911712c6feff0194d45cc6bd0198e67ad2646f74e3501ce07dc02cce69a7ad41",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 18) and the cast/class game captures."
   },
   "armor-chain-mail-f/hand_near": {
     "_rgba_sha256": "fff233d6ac8d8b79e4532283030830babb72d28ee9b4c18304513c72b3650176",
@@ -300,40 +299,40 @@
     "opaque_card": "armor-construct-stone/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
   },
   "armor-corra/arm_far_up": {
-    "_rgba_sha256": "4ba8744737377a1f47940a6b72ec34b7d6639d77cb2c113973256d6c1e95316e",
-    "opaque_card": "armor-corra/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "bc152d9af99932e45b1bab8e8ed85167fda8ec81d5ada5cd3ec5ef8519963191",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 19) and the cast/class game captures."
   },
   "armor-corra/arm_far_low": {
-    "_rgba_sha256": "c228366ce7dc8c2911b7200cbd188ae412a98847571e7a377358b621df6ed170",
-    "opaque_card": "armor-corra/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "9a046947ee6e8b154f225ba79356deeaba1d4838c588f7729dab76f3600e8f20",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 20) and the cast/class game captures."
   },
   "armor-corra/hand_far": {
-    "_rgba_sha256": "60a90f4b0111d121f44385771f366b21d5fe01150ff67e8e061e24a9f1d8f0a5",
-    "opaque_card": "armor-corra/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "fc9c4a026d818e6ac07ad4e1a5bef21ac96f4b07e5843e953046f2fa79a60d60",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 21) and the cast/class game captures."
   },
   "armor-corra/leg_far_low": {
-    "_rgba_sha256": "6eac25fea07465b83881bebc5b1dd0d1cbdda77e9247fa29f2d57b0107fea59d",
-    "opaque_card": "armor-corra/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "4c425de69cf5595b1d2fb2a068d814193ad01808e1245f89d2a73e29be6adcb4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 23) and the cast/class game captures."
   },
   "armor-corra/foot_far": {
-    "_rgba_sha256": "795c055de6b5b396c17d6f6065d590c82405cbed4297b7845a50d5561c7f262c",
-    "opaque_card": "armor-corra/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "76b3e8fe78774cde629d68cab785d9b6c88f78143a4f40517ab19b6a2232d328",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 24) and the cast/class game captures."
   },
   "armor-corra/foot_near": {
-    "_rgba_sha256": "3eba16db5c445ac48084ae0c95e4789f3c70ae2c10343d49905df80e516bce29",
-    "opaque_card": "armor-corra/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 0."
+    "_rgba_sha256": "94e871d6b737b492cb8ea9f87106c78ffef254f3cfd6410f54ba65ed5943aa81",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 26) and the cast/class game captures."
   },
   "armor-corra/arm_near_up": {
     "_rgba_sha256": "993765c3dd394a11ebb6f640fe97d1720b679aa887de56fbdb2e3cb75a3ed46c",
     "opaque_card": "armor-corra/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
   },
   "armor-corra/arm_near_low": {
-    "_rgba_sha256": "d6f15baf3104c0db74dd6b0577fc14fb8186fee3c0fa0d2940029f5165d29ccd",
-    "opaque_card": "armor-corra/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "c064f48f9127f0f39e204219ee33f297d2fd4463e8b42923c6b4fc1032c26c99",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 27) and the cast/class game captures."
   },
   "armor-corra/hand_near": {
-    "_rgba_sha256": "9cec586824f08855e7d069cdc15c5cf9561948ec97d88edd13d289a04a7306ad",
-    "opaque_card": "armor-corra/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "6bfa2d675a6a92a12271b844cbf844e6e014a25c9de530d546058073cc56ed3d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 28) and the cast/class game captures."
   },
   "armor-courier/hand_far": {
     "_rgba_sha256": "88619957149a0fb813ab2dbb562b3ac224b8b6c930b3c6e1cee6edbcefbbc710",
@@ -582,52 +581,52 @@
     "opaque_card": "armor-glassblower/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
   },
   "armor-hide/arm_far_up": {
-    "_rgba_sha256": "957097c0ef547148507be13903b897afdd1bac0195c8f4fc2a150d1fcc299997",
-    "opaque_card": "armor-hide/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "e076538c85c5253bc587c1b2c3b4186897dca3585470c3b749681dce8f29dd68",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 29) and the cast/class game captures."
   },
   "armor-hide/arm_far_low": {
-    "_rgba_sha256": "df45ea271dd3a8a6e77efd992526c92f83f3e654d3806819ddb1415f4be41fd3",
-    "opaque_card": "armor-hide/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "e76eef106fd7b863f815600b9614089c06100b55886fc5b899f4bcdcc876e2b4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 30) and the cast/class game captures."
   },
   "armor-hide/foot_near": {
-    "_rgba_sha256": "0afc8dd8746127f154514a311f083fb422cfd43d305eb3d04829a4fe3d7f963c",
-    "opaque_card": "armor-hide/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "fbe91be66833d6a055e21c8f554ae307c70b8b0e4c8f73576be3e69ea6aeaf72",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 37) and the cast/class game captures."
   },
   "armor-hide/hand_near": {
-    "_rgba_sha256": "d5ea566451069b2d6bb77cfc1af02b42daf89af7a489bd3b1eb79c9314ae2a64",
-    "opaque_card": "armor-hide/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "5a1092aee3be3338667f7ece9e36de553c5a38dfbe0ab31e3bb5291d0d524405",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 42) and the cast/class game captures."
   },
   "armor-hide-f/arm_far_up": {
-    "_rgba_sha256": "d2446f966e9e3136b8e3f1b41c7cbf2cde5bae58b03bd479692e795c57adab18",
-    "opaque_card": "armor-hide-f/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "b217989f095befb4bae2830bf9bfe5b1e73fdb20bff48c5381a206ac472c1730",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 43) and the cast/class game captures."
   },
   "armor-hide-f/arm_far_low": {
-    "_rgba_sha256": "15c2328777d90c1568cc4dea4c670ea4e8405d7b78cdda126851ed78eb99202e",
-    "opaque_card": "armor-hide-f/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "b8d2d6f69ced8a9683a864f5b583faad1af61e27f6890fe55fd3ea0d3a690f1c",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 44) and the cast/class game captures."
   },
   "armor-hide-f/hand_far": {
-    "_rgba_sha256": "0fccb8d8e8383ed31ed2672fe17181f0403c75f4c313caf906c856295f8d3942",
-    "opaque_card": "armor-hide-f/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "cf33b15f3a64b181f89518f664133411d351431d73191ce13bd50c18786f7fc5",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 45) and the cast/class game captures."
   },
   "armor-hide-f/leg_far_low": {
-    "_rgba_sha256": "6de7f929488d55d3eabe5d2f177a48138d96328e1c6705a5f94a5015aaa0eb47",
-    "opaque_card": "armor-hide-f/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "9d199c75b4081b5d5e458ba121c45b3089a66e966a572929e599f2a785eee00e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 47) and the cast/class game captures."
   },
   "armor-hide-f/foot_far": {
-    "_rgba_sha256": "3e44e4dae0954630e0603ec896a30055935083bdea526e76515a5cf575a6703c",
-    "opaque_card": "armor-hide-f/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "fc9942a60783481ef8abb2ad62c9f0e16c47f38da58bb280ac452f52f4fbca7c",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 48) and the cast/class game captures."
   },
   "armor-hide-f/skirt": {
-    "_rgba_sha256": "a52af559bfe5199e081c2148e8c64b56fbce37513731fb110a7a6bb961bbe55d",
-    "opaque_card": "armor-hide-f/skirt: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "0934e32a2e39060ccf9766bcd57764e3c1aee26835c84c8d443eab3674e5a6e2",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 52) and the cast/class game captures."
   },
   "armor-hide-f/arm_near_up": {
-    "_rgba_sha256": "db9aacd5c7d8e351ad2eaff06700b8d83b28baac6d3a373c6263cae1a406da56",
-    "opaque_card": "armor-hide-f/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "910661741f76a8e3ddae29a472807f03eac0d9876aea59e8f4f0dc1d52915680",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 53) and the cast/class game captures."
   },
   "armor-hide-f/arm_near_low": {
-    "_rgba_sha256": "5c98fed73ce11b7a51017e6b706c2cdd2d4cae6a72a2c8a5bd422cff578be26c",
-    "opaque_card": "armor-hide-f/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 1."
+    "_rgba_sha256": "b32cd84e57d2cace8019fb5b4e6c3d6cac913adbb1296659ab61dac5fd17af16",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 54) and the cast/class game captures."
   },
   "armor-hollowed-chief/arm_far_up": {
     "_rgba_sha256": "51f1345a6d3cab01678bf406fee471f01cb062a47b2d56d12eefe6fcea826c03",
@@ -755,104 +754,104 @@
     "opaque_card": "armor-hollowed-sapper/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-kael/arm_far_up": {
-    "_rgba_sha256": "093306272239fb82761ec9efab5cc9aff0239fbfd4a55b5397127d286d96929b",
-    "opaque_card": "armor-kael/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "51179c6e03f849c52c6d979b27a0bc0e6511f2f2442f48de095090ec05ddce4b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 56) and the cast/class game captures."
   },
   "armor-kael/arm_far_low": {
     "_rgba_sha256": "e9c231ac99caafc4eeac0c90c87962948adeebdece1300ed2c6798fd96f94a08",
     "opaque_card": "armor-kael/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-kael/hand_far": {
-    "_rgba_sha256": "c5830c07e22bf194206290cfe3f9f2c2b4196efb7322dd87be661dbd71db4514",
-    "opaque_card": "armor-kael/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "5810e2134702d1d89fdf5e469a11dbb5c3e98207468c1cf5fc58e13641a61969",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 57) and the cast/class game captures."
   },
   "armor-kael/leg_far_low": {
-    "_rgba_sha256": "c9d49808997165ff0856d404c0cc85757d2770632c63861a173ed97574ecfbb9",
-    "opaque_card": "armor-kael/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "8fd0324902eab6288b5494fa8a1a7074af65edad63fcac5b55d45f905c804cc4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 59) and the cast/class game captures."
   },
   "armor-kael/foot_far": {
-    "_rgba_sha256": "63698bfab6f73a5bbb95f5a1d6e0d08f65fdc47158cf2e196f6f6adb8284951b",
-    "opaque_card": "armor-kael/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "6ee7529224d67d5366ab6da1fb8cae854cbf6f0eed3eafdcc68a51fa632f3f42",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 60) and the cast/class game captures."
   },
   "armor-kael/leg_near_up": {
-    "_rgba_sha256": "a496ec381ebe8939d7fa5c64c6477d0e4782a61f93275a52b804d816eb2b21d7",
-    "opaque_card": "armor-kael/leg_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "050d1b94afc4e82a84b4c0fa1ffb481d56812f6bee11f6365f0efba0f84bd1fd",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 61) and the cast/class game captures."
   },
   "armor-kael/foot_near": {
-    "_rgba_sha256": "0088db7764760d51dc999d23be3deab8105797ce8e7378262a7c1817ba908f9e",
-    "opaque_card": "armor-kael/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "94cc405247f41d87fe05a782cf7789989653db1c42d5429645bcf3ed193f72e9",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 63) and the cast/class game captures."
   },
   "armor-kael/torso": {
-    "_rgba_sha256": "a95728e061aaeaf2d4645c3c111f9d03775542aa65c58982e32316c1f7b2d6f9",
-    "opaque_card": "armor-kael/torso: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "cb553410243604da9721ecb8fbc62cbb9890661a4b7a9b736b6d9dbc3e768587",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 64) and the cast/class game captures."
   },
   "armor-kael/skirt": {
     "_rgba_sha256": "67bc90b0478108cd5db7cf642cc5f5590619a632776d1eb75f7fbf73bbbcf842",
     "opaque_card": "armor-kael/skirt: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-kael/arm_near_up": {
-    "_rgba_sha256": "d5266194ab4cd3f787e5fcfcf3af9b34b4fde3f3909c03b8a5eab153e9cf72b5",
-    "opaque_card": "armor-kael/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "88e0364fe55758755a59ceadaa769ca3f6f85a56576b2fa558510277248d60c5",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 65) and the cast/class game captures."
   },
   "armor-kael/arm_near_low": {
-    "_rgba_sha256": "c609a6908e3d4bc0c4a7e86026ca294b333db0be41c5db391e5760bbcbdf6ae6",
-    "opaque_card": "armor-kael/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "818e68bee889a0b0642735550e9001313bdc49d93532f341d4b37280699b6676",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 66) and the cast/class game captures."
   },
   "armor-kael/hand_near": {
-    "_rgba_sha256": "959e2f2f8a0a38cb3ed5fa5e3fed2321532b7f206284eda36269c5203787674a",
-    "opaque_card": "armor-kael/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "3c0f97bda32c832541a652b27ecc6b22f795399eb649629da7276e8c764ece53",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 67) and the cast/class game captures."
   },
   "armor-leather/arm_far_low": {
-    "_rgba_sha256": "44fcbf3f8064d177a531bc3a7165cc0ce3a12a8b9be7ad8c33f92e9910501c78",
-    "opaque_card": "armor-leather/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "1c3ab99c9837ed616299669f76f6ff3f78e81be97e0ec4eff315d3d273502f0d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 69) and the cast/class game captures."
   },
   "armor-leather/leg_near_up": {
     "_rgba_sha256": "17751a67b3ae133137d5cb4eb2fe2219539d0aeea6a31ae06f3708f0fab286bb",
     "opaque_card": "armor-leather/leg_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-leather-f/arm_far_up": {
-    "_rgba_sha256": "103a07a1fc476889646666459f99fd7b659dbfac7df61a31a9e10392d3432155",
-    "opaque_card": "armor-leather-f/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "aae5df8a3677a99c74b19cb1786188f85268d58f4e212d6e4d553edcfe6ceb50",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 81) and the cast/class game captures."
   },
   "armor-leather-f/hand_far": {
-    "_rgba_sha256": "afedc72052814d3b6c519f744df85c29f91ef4321c21ebbf5b252079c7327186",
-    "opaque_card": "armor-leather-f/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "72c075544818755962fb9c7cf9ecb0a567a582fdccdf2bd6d88be92738a2d84d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 83) and the cast/class game captures."
   },
   "armor-leather-f/leg_far_low": {
-    "_rgba_sha256": "e6700cc8264d8afe185bba63e750d49ec33be26dfdc29a152b5ef5f2ddbd0aa4",
-    "opaque_card": "armor-leather-f/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "5d1dded032660dce2e8b762b62d4372112416a0fc9dfeabf4e48203da781bf12",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 85) and the cast/class game captures."
   },
   "armor-leather-f/foot_far": {
-    "_rgba_sha256": "a1e70895c40222c8c3c896c4f9fdd9f18ab71bc86fea0a0978a5eae3253c75d5",
-    "opaque_card": "armor-leather-f/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "299c8f2e8f7bb46a0b76f9f8a4bbdd19ca1e8f7044d087de1781505d2690f470",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 86) and the cast/class game captures."
   },
   "armor-leather-f/foot_near": {
-    "_rgba_sha256": "cd9839cb3c0647d17fd3b29c204cb8583d0f1a35b6067b9af5c8a4a74e1acf6c",
-    "opaque_card": "armor-leather-f/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "54ea06501384d7a9b13e93391b9c3cc20c350fbdb823dd77b1f58908d05ed663",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 88) and the cast/class game captures."
   },
   "armor-leather-f/skirt": {
     "_rgba_sha256": "e42e6977f71398e4073caa20398d341bf35be50054c0efc99a972f3deb41c273",
     "holes": "armor-leather-f/skirt: painted openings between coat/cloth or straps and the overlapping body; the body supplies the underlying limb. Reviewed in atlas review sheet 2 and the armour strips."
   },
   "armor-leather-f/arm_near_up": {
-    "_rgba_sha256": "54a5b9cbaf2e9b90f0741256fa553bb6a6f2a9c677be25bd53c38aeff73cb9f3",
-    "opaque_card": "armor-leather-f/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "546009b9e0180900fa9f94c60b73017c25c563aa1b87a14db4f236725d406338",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 90) and the cast/class game captures."
   },
   "armor-leather-f/hand_near": {
-    "_rgba_sha256": "cb2586b25062be76c0ff712f0ed9397bfafc1e1558964f71930ba028a54741f8",
-    "opaque_card": "armor-leather-f/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "71baf6fc43978b84db0f53823a0db31d14550e6bf25fa5baad9c6e6f02f11ad9",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 92) and the cast/class game captures."
   },
   "armor-leon/hand_far": {
-    "_rgba_sha256": "644bf0ee0abf63e5e4e1e2ca6a929bc2238cbab8275b495b179760d23ed832b3",
-    "opaque_card": "armor-leon/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "10541636466fb0acf7ba3701a216ec510b7b4344b4f0465b1828546f185d2d9f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 95) and the cast/class game captures."
   },
   "armor-leon/foot_far": {
-    "_rgba_sha256": "ce2285f9c52f024e8b0f9bd0725f8c91c10ddba21d160fa665f60237db178ed2",
-    "opaque_card": "armor-leon/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "e08c6f491d584b12f7f135f0eadc462dc7313ef2eafc8203482178fd6fb6230e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 98) and the cast/class game captures."
   },
   "armor-leon/foot_near": {
-    "_rgba_sha256": "f028e90f551130438062197cd2eb262cc0dea248aca9d8e6ebfea935c7a6e1fb",
-    "opaque_card": "armor-leon/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "9538e5b5cfd80cc51804d0e05e353bbd4be1742c4f6d1379a62176a289232078",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 101) and the cast/class game captures."
   },
   "armor-lodge-ranger/arm_far_up": {
     "_rgba_sha256": "b88ab2372852560d0dc7016bcd0625e85a13941ca4285d4343df4b481456f393",
@@ -887,16 +886,16 @@
     "opaque_card": "armor-lodge-ranger/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-mage-robes-f/arm_far_up": {
-    "_rgba_sha256": "61fc2df461b63c752be8cf0445de7414e9e346e0a73fc058bb3e65be0bc84214",
-    "opaque_card": "armor-mage-robes-f/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "cc2f3c05ca3107c2beca47ec0148c9eac82ca7f7447437e3c71cd8f4081a473a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 119) and the cast/class game captures."
   },
   "armor-mage-robes-f/arm_far_low": {
-    "_rgba_sha256": "5d6567fc7833bc9ea87b8e3abcdce7821c1feab1260a3f0c2c9b969100a75c85",
-    "opaque_card": "armor-mage-robes-f/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "9238079f35c9ce25582103ac661a5d70eb65eb4b318c155dc0107dbc5e876566",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 120) and the cast/class game captures."
   },
   "armor-mage-robes-f/hand_far": {
-    "_rgba_sha256": "471461b2b3b5c51310aee6bc55e7fbdc22e0ea5f5b34142c866cf6e131639de3",
-    "opaque_card": "armor-mage-robes-f/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "e2da0bd362334f5d60c5fb0634bbdef19a459d73cf3208c44b2852fa4c4c4985",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 121) and the cast/class game captures."
   },
   "armor-mage-robes-f/leg_far_up": {
     "_rgba_sha256": "cf65db9f8d617044dca7e6f134c588ed75d6e4b26222e8d7e8bf3dcca3e074e3",
@@ -911,8 +910,8 @@
     "opaque_card": "armor-mage-robes-f/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
   },
   "armor-mage-robes-f/leg_near_up": {
-    "_rgba_sha256": "82d3edc1f6c256a987b5ef0ad7ca83069b5a102d870cf97fa92dcc735b2934ad",
-    "opaque_card": "armor-mage-robes-f/leg_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 2."
+    "_rgba_sha256": "9d8eef56814dfc393c15aaea00903721a141ee3ae03676a147b4f5610b10a271",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 122) and the cast/class game captures."
   },
   "armor-mage-robes-f/leg_near_low": {
     "_rgba_sha256": "9411769347cbc743bd943bc2f1ff41aa858f3cb3de83ac3a2843c235ac448910",
@@ -1549,48 +1548,48 @@
     "opaque_card": "armor-sailor/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
   },
   "armor-sb-traveller/arm_far_up": {
-    "_rgba_sha256": "ec779a13a9b44f51f90369fb440fb6a80811b811cd9307e00d03a9625a59180b",
-    "opaque_card": "armor-sb-traveller/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "73eaa31e9252ae8d38ef4fd742bbfb7e404df190333a8b76b683657fecee6447",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 130) and the cast/class game captures."
   },
   "armor-sb-traveller/arm_far_low": {
-    "_rgba_sha256": "84eee2d65b2fbd16a9beb57eb5c815f552f329b2d2d79a6b00fc95eb86533c48",
-    "opaque_card": "armor-sb-traveller/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "a9633dc9c5001e5a7669acf781e4bc4d1baaf6c9383dda616735c9b78cb1fc30",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 131) and the cast/class game captures."
   },
   "armor-sb-traveller/hand_far": {
-    "_rgba_sha256": "18b7a759ed9c7d124d476f0b3a90c597995a79f3b99103914470628260323ceb",
-    "opaque_card": "armor-sb-traveller/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "859177fd72285bc8501f540efb992c3dde71250bf0c63609b5ebc27ced8f2444",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 132) and the cast/class game captures."
   },
   "armor-sb-traveller/leg_far_low": {
-    "_rgba_sha256": "a872ec65b6aed351b164f81f2da788c278a38f066e862d251a91d5f4abd53ffd",
-    "opaque_card": "armor-sb-traveller/leg_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "7b5cf32803bc0fd283f5fa3964429a417456e9effa26d2ad807ddd9a2f3f7083",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 134) and the cast/class game captures."
   },
   "armor-sb-traveller/foot_far": {
-    "_rgba_sha256": "00e795842dc2abc964f651c8d2d7d00187de434369568954faaa388d49af2f7c",
-    "opaque_card": "armor-sb-traveller/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "a9c534047911ed865c8ab14265079f7140999b2fc5617603bf01b0a3b45ebbe0",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 135) and the cast/class game captures."
   },
   "armor-sb-traveller/leg_near_up": {
-    "_rgba_sha256": "271c348ce36336d9ca51ca0ad1beda99598a448c39a612bace6120d7e8a41248",
-    "opaque_card": "armor-sb-traveller/leg_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "8f8ab115bb8e8307cc0f45c6a79308a7c82057c83946968f22c82431665b20bb",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 136) and the cast/class game captures."
   },
   "armor-sb-traveller/foot_near": {
-    "_rgba_sha256": "4162cbe8729b0bdc360734563135bfd9dcb44ec21f00c91c5b2678d06c003e5d",
-    "opaque_card": "armor-sb-traveller/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "3b824de7ee71c98817bffed394abd94a008845cdafd231a5a4d391f131c81b67",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 138) and the cast/class game captures."
   },
   "armor-sb-traveller/skirt": {
     "_rgba_sha256": "b64016b673c98e54d3303d0974b31903b402f2f610aaa688502f08166dd986d9",
     "holes": "armor-sb-traveller/skirt: painted openings between coat/cloth or straps and the overlapping body; the body supplies the underlying limb. Reviewed in atlas review sheet 4 and the armour strips."
   },
   "armor-sb-traveller/arm_near_up": {
-    "_rgba_sha256": "8d3780fdb883361fef8894206f6eaab19fe7bf1cf89401771d6a657cca4e54ce",
-    "opaque_card": "armor-sb-traveller/arm_near_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "f7f050f966ffa87b548dd891dfd7c761ee246f6588b99fd216367238e6a08e4d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 140) and the cast/class game captures."
   },
   "armor-sb-traveller/arm_near_low": {
-    "_rgba_sha256": "6188f6070c152761c2a910ad146171236e4d103ce32e5fca1a92e8cc83a040a8",
-    "opaque_card": "armor-sb-traveller/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "1a81d291def2e7e36a17421d06eee49cf685e583ab942e15859627b2789fdcbf",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 141) and the cast/class game captures."
   },
   "armor-sb-traveller/hand_near": {
-    "_rgba_sha256": "85cdfa5960f623947aed4add928b521e37b88817d7336360c417b6012ad2650e",
-    "opaque_card": "armor-sb-traveller/hand_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 4."
+    "_rgba_sha256": "7b826c3b621bb7d622af1cad9524e7e7bf03beeb04f2a1f7d01f22361df63321",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 142) and the cast/class game captures."
   },
   "armor-scale-f/arm_far_up": {
     "_rgba_sha256": "23719aed8c6175e7b24d844740cf428c5f5b4581600326b327d118f84735554d",
@@ -1634,28 +1633,28 @@
     "opaque_card": "armor-scale-f/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
   },
   "armor-sera/arm_far_up": {
-    "_rgba_sha256": "14a196e5a858bdcaa10cb4552d9e19f8a387768ec6040581ce34a15f538278fb",
-    "opaque_card": "armor-sera/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "1a38dfb35b88b0d4e1620d526cf6fb1d702b95785296de79b4e474a703ec56ab",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 143) and the cast/class game captures."
   },
   "armor-sera/hand_far": {
-    "_rgba_sha256": "64f32a8b443d401db816ddc06e45fe3e458a7715153d2b8c7a11d4ee8d237f56",
-    "opaque_card": "armor-sera/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "85929377bb2c5f5b5c0a3d088015e9712a34c4c31aaa42e38efd0d26ea370b6d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 145) and the cast/class game captures."
   },
   "armor-sera/foot_far": {
-    "_rgba_sha256": "eb9790bafd37dceae12366f42ae49397bdf39607b3e061a5e5d1a0b57b167146",
-    "opaque_card": "armor-sera/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "09b366881a7f3d38c65753086464d1f83b7758c3f76e862859a7b12349e2baad",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 148) and the cast/class game captures."
   },
   "armor-sera/leg_near_up": {
-    "_rgba_sha256": "95795ed13e06ea88b1367b846854770c789a5507c791fdf48dca3f254638a909",
-    "holes": "armor-sera/leg_near_up: painted openings between coat/cloth or straps and the overlapping body; the body supplies the underlying limb. Reviewed in atlas review sheet 5 and the armour strips."
+    "_rgba_sha256": "7944c34d165cb64b7d1e7faaeafdb7d0fc638d2f83a88434245e5cb90b636fa2",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 149) and the cast/class game captures."
   },
   "armor-sera/foot_near": {
-    "_rgba_sha256": "c65899ddfaf5f7858aad2b414518e717426cedc1eb7a13398285b2b9f1abd73e",
-    "opaque_card": "armor-sera/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "ef02236c31eb4dba7a32c4eb6d7d7875211e987fadf810eef71085b8fbc6ec96",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 150) and the cast/class game captures."
   },
   "armor-sera/arm_near_low": {
-    "_rgba_sha256": "f6f945520612337d6701dc110720c1be54fdcd9fe537c621f37d3bf1266e5942",
-    "opaque_card": "armor-sera/arm_near_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "69efbb846b925d7751803c85bdd6c912e418d5561cd143194b7e03ff0c5e07da",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 154) and the cast/class game captures."
   },
   "armor-smith/arm_far_up": {
     "_rgba_sha256": "ae61a7017e95522e9038659d0d7191fd7658cc572e0874f5157e7e8bfffe9847",
@@ -1847,12 +1846,12 @@
     "opaque_card": "armor-traveller/arm_far_up: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
   },
   "armor-traveller/hand_far": {
-    "_rgba_sha256": "585acd2e9db1f42789060bed7a2cf6fd7df9437320b733d3ead869c54bea974d",
-    "opaque_card": "armor-traveller/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "de9dfc3f5cdc04012d83ad36880acfe772c44c6cf1e0cdab8afc7edbb1756727",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 156) and the cast/class game captures."
   },
   "armor-traveller/foot_far": {
-    "_rgba_sha256": "1e057660361432343eff2328814cbd592b85e09672dd85da740b9284092b1e4c",
-    "opaque_card": "armor-traveller/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "f89ad28ab8d5dd7c7dd6178446aebb51fc77113033cbb58610cb1e1e6e19f27d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 157) and the cast/class game captures."
   },
   "armor-traveller/leg_near_low": {
     "_rgba_sha256": "663c63b9e67dfc2b596ff2312e33dc307c769523be4ae8366f9b3eb77cc764d8",
@@ -1871,16 +1870,16 @@
     "opaque_card": "armor-traveller-f/arm_far_low: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
   },
   "armor-traveller-f/hand_far": {
-    "_rgba_sha256": "03114d80d2d67539e13e5e937d15b4b9a76c3e6ec652a17caae2e7f633573544",
-    "opaque_card": "armor-traveller-f/hand_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "b44193674c9f93c1d8220493b9b8a828eb6cf86e726517155e015851512b217a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 159) and the cast/class game captures."
   },
   "armor-traveller-f/foot_far": {
-    "_rgba_sha256": "bba9427a20a91451b6fcd9a6f332c26359ce10f22991020f024b81cfa6892d6e",
-    "opaque_card": "armor-traveller-f/foot_far: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "ea65a95f2c2e6775bc2f788b204448ad5bb20207a3c57277ec7568e22a599345",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 160) and the cast/class game captures."
   },
   "armor-traveller-f/foot_near": {
-    "_rgba_sha256": "db2949bd43c94209b4706115a1425bbe7a5d3a7d3bcfeded4ab989e96e3c0f27",
-    "opaque_card": "armor-traveller-f/foot_near: the dark outline, material shadows and edging on this bone’s clothing; visible transparency around the silhouette, without a backing card. Reviewed in atlas review sheet 5."
+    "_rgba_sha256": "e788dfcd3cf5c5660f111c230bbbc96131d858875400ee98d9f044004db4e81b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 161) and the cast/class game captures."
   },
   "armor-traveller-f/skirt": {
     "_rgba_sha256": "f127259f8c05a2dd9455e5110f20f890c4e975ca3828265bed5376ba8eef647e",
@@ -3452,5 +3451,467 @@
   "weapon-watch-kit": {
     "_rgba_sha256": "aef2acb34d70c3f69c35b640821097a5f797aacc2513d7826653fdd3bc3866bd",
     "opaque_card": "weapon-watch-kit: the item’s dark contour and shaded material; visible transparency around the silhouette, without a backing card. Reviewed in the complete held-item atlas review."
+  },
+  "armor-brannock/leg_near_up": {
+    "_rgba_sha256": "410e322e841ac5a4cb97471b5be80658690779d4fc49506d9fbbee80b69bb002",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 6) and the cast/class game captures."
+  },
+  "armor-brannock/torso": {
+    "_rgba_sha256": "d7184bde455b2c09ed47e0ffba2c793d2ae21abe5c238da6dec02ccb76ae5ea6",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 9) and the cast/class game captures."
+  },
+  "armor-brannock/arm_near_up": {
+    "_rgba_sha256": "9931ac138dc0d0e974e0a6369459cf8bacea5dcb175a52652f724a43d1bad072",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 11) and the cast/class game captures."
+  },
+  "armor-brannock/arm_near_low": {
+    "_rgba_sha256": "48cf877f0f02ca371f6b0637cd03a8130e9f3ec05a653ba7b4ea026c1462ac6f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 12) and the cast/class game captures."
+  },
+  "armor-corra/leg_far_up": {
+    "_rgba_sha256": "501f2749aa135570636af563540000824f7c540770370d8019d5e58ba28d2e72",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 22) and the cast/class game captures."
+  },
+  "armor-corra/leg_near_low": {
+    "_rgba_sha256": "8b5b1a127535032700a3a419942cfc476ccc5dab2a0df38c9234654f5006c913",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 25) and the cast/class game captures."
+  },
+  "armor-hide/hand_far": {
+    "_rgba_sha256": "ed33d66d35070bbf796710c3df4144742f01c9fb79c63dd44303e608eaf2f8a9",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 31) and the cast/class game captures."
+  },
+  "armor-hide/leg_far_up": {
+    "_rgba_sha256": "f68b8cd8f0356b7b6454299b54f7e84b29d154b17c0f926b2451c11941d62b0a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 32) and the cast/class game captures."
+  },
+  "armor-hide/leg_far_low": {
+    "_rgba_sha256": "3a94fcb0600afba006132a7a77993c2643fdd8cefe23110982612d5703927d97",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 33) and the cast/class game captures."
+  },
+  "armor-hide/foot_far": {
+    "_rgba_sha256": "3decfcdfd66135093f7c5aa937f84b4b84479045baf5bcd2724da8b172721902",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 34) and the cast/class game captures."
+  },
+  "armor-hide/leg_near_up": {
+    "_rgba_sha256": "a9f3fe6d19ef625d288bb6daf12a2c0dfd38db0e0440343082f414fe07b56b98",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 35) and the cast/class game captures."
+  },
+  "armor-hide/leg_near_low": {
+    "_rgba_sha256": "0531a6a50c0e8990297a952ce44cf4918df09688399977fcec3af3db5bab0f96",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 36) and the cast/class game captures."
+  },
+  "armor-hide/torso": {
+    "_rgba_sha256": "c77999fa289f35ff078cedc1bf65f17b04e04cf1e386a95637f999da98b419a8",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 38) and the cast/class game captures."
+  },
+  "armor-hide/skirt": {
+    "_rgba_sha256": "c61a36f1de7fcba176097b3a44cb06c8113e85ae03a5b7c4dd4765fd1db35c3b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 39) and the cast/class game captures."
+  },
+  "armor-hide/arm_near_up": {
+    "_rgba_sha256": "a19f7c55681ef5af1cb94652bd5ea8716984c879e2c7fd7516c73865d97ed517",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 40) and the cast/class game captures."
+  },
+  "armor-hide/arm_near_low": {
+    "_rgba_sha256": "a9697efcfe62d7ba4df78457870fe383805d8253cbc714aa631b8339d6938351",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 41) and the cast/class game captures."
+  },
+  "armor-hide-f/leg_far_up": {
+    "_rgba_sha256": "af12cfcbbc430b90f1a3ae79efd3a46f8836a41dfda9c515895d61a757fced09",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 46) and the cast/class game captures."
+  },
+  "armor-hide-f/leg_near_up": {
+    "_rgba_sha256": "f78ce064f512361199259ac1d75689ec3a95f6a757c08a3590571dfef4cd5996",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 49) and the cast/class game captures."
+  },
+  "armor-hide-f/leg_near_low": {
+    "_rgba_sha256": "377b843e9e2992cb6cfa4152d61e41b9b2b0db984ad61c9644f1728c43b61ca1",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 50) and the cast/class game captures."
+  },
+  "armor-hide-f/foot_near": {
+    "_rgba_sha256": "8c42adf4e7090c58124bb6c333ab074220fee7d902abaea754d22a962275351b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-0.png (cell 51) and the cast/class game captures."
+  },
+  "armor-hide-f/hand_near": {
+    "_rgba_sha256": "f51290a79c405596e7c30d8a4441b49ea70921d8b4e7125d17f59f554d1d164a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 55) and the cast/class game captures."
+  },
+  "armor-kael/leg_far_up": {
+    "_rgba_sha256": "8fa7eb1db3fa90720d32773ae143c5168d6d62c7622004910ebfd0108a346e4a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 58) and the cast/class game captures."
+  },
+  "armor-kael/leg_near_low": {
+    "_rgba_sha256": "50e11b4b6428961a87fd6bdfbf93dc0280538aeca206e87a1c5dd5c0a58b6a21",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 62) and the cast/class game captures."
+  },
+  "armor-leather/arm_far_up": {
+    "_rgba_sha256": "87969072f29b3ffac91ba1300d485ddb555e0569b2d061406057316e47b51f26",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 68) and the cast/class game captures."
+  },
+  "armor-leather/hand_far": {
+    "_rgba_sha256": "b1641eef5105581518b4f65204662d14d705b10a51ed850d92d1f71a5edec6f9",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 70) and the cast/class game captures."
+  },
+  "armor-leather/leg_far_up": {
+    "_rgba_sha256": "7941f65d4b6df406d10f815d1e2f58be165f51ca9a765b99bda57af7b3c2198d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 71) and the cast/class game captures."
+  },
+  "armor-leather/leg_far_low": {
+    "_rgba_sha256": "e1b9977b6be9344c60e45e788859e0cc7bfdf968201891c1380a5f3e23b2d484",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 72) and the cast/class game captures."
+  },
+  "armor-leather/foot_far": {
+    "_rgba_sha256": "28a2fee922659003ed3a407a2a71e624b044a535b153875a2a83a9e2e453ff39",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 73) and the cast/class game captures."
+  },
+  "armor-leather/leg_near_low": {
+    "_rgba_sha256": "69a644e1b7138d9287a826fed053923a86e0a2cc88030895ea88b22fc8b2cd0d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 74) and the cast/class game captures."
+  },
+  "armor-leather/foot_near": {
+    "_rgba_sha256": "9331cee0d09caf3b4797e1b7bbf789c86be30812fe5a3508ad96741f89679644",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 75) and the cast/class game captures."
+  },
+  "armor-leather/torso": {
+    "_rgba_sha256": "cf2e789566c3fc197dc489c16fc2e95ba936b33bf83986d9e5ac3444939462ca",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 76) and the cast/class game captures."
+  },
+  "armor-leather/skirt": {
+    "_rgba_sha256": "ea3ca77959430822900f9403e4826b485b0ef1b5a082be15789b3b651fa29a83",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 77) and the cast/class game captures."
+  },
+  "armor-leather/arm_near_up": {
+    "_rgba_sha256": "12dcdc9ea819e7889324af4ef14088c9cadd9047cd9769f645d1d8751828e13f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 78) and the cast/class game captures."
+  },
+  "armor-leather/arm_near_low": {
+    "_rgba_sha256": "39595cfb51be3d200a2d4fa3ac22482bd3898f9bb1024184067da955b86e42e3",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 79) and the cast/class game captures."
+  },
+  "armor-leather/hand_near": {
+    "_rgba_sha256": "0195700b8f6b96f095183ad943143286b9e636ccbac04d36960fe92803ec3c59",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 80) and the cast/class game captures."
+  },
+  "armor-leather-f/arm_far_low": {
+    "_rgba_sha256": "2256e2b473ede042d398de34c8fb39ccdeff145de307e7dd949a368036506609",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 82) and the cast/class game captures."
+  },
+  "armor-leather-f/leg_far_up": {
+    "_rgba_sha256": "bcaef82e7148b2d2ba7339d657f38655b4335249770474b229ff97d8bf00107a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 84) and the cast/class game captures."
+  },
+  "armor-leather-f/leg_near_up": {
+    "_rgba_sha256": "cce3c652a064239ff1c76b5cc41068786bc03bf0818681c8a19157109253fe6a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 87) and the cast/class game captures."
+  },
+  "armor-leather-f/torso": {
+    "_rgba_sha256": "e7e6348fd5b39564003b864031ea1d24212be8b65804917a67f4d27dc53e62bc",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 89) and the cast/class game captures."
+  },
+  "armor-leather-f/arm_near_low": {
+    "_rgba_sha256": "1487a8d898899f66d6234d3dae0eae6087c2c8bc02099fe665c9da36051c9eac",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 91) and the cast/class game captures."
+  },
+  "armor-leon/arm_far_up": {
+    "_rgba_sha256": "61df73d737b786bc33095abef01ea317902c8d4b04a77f99a86596814a2dff47",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 93) and the cast/class game captures."
+  },
+  "armor-leon/arm_far_low": {
+    "_rgba_sha256": "ad59d5d2b40b122676fd82cc2f7dbc8bcacce04269c30800ba0d2fb31abee00d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 94) and the cast/class game captures."
+  },
+  "armor-leon/leg_far_up": {
+    "_rgba_sha256": "eaba49452286ae9a02c656b7e39deb8749d61c5727cb92869a3e308a4efe5d8b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 96) and the cast/class game captures."
+  },
+  "armor-leon/leg_far_low": {
+    "_rgba_sha256": "c1812dc866c9427146a2c4e5510b9d8e440ddfd98cc87c0240b28fb1541a0c0a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 97) and the cast/class game captures."
+  },
+  "armor-leon/leg_near_up": {
+    "_rgba_sha256": "daa84d659b9a75acdae8fa49a86bfaf9e0d267247fd1e4f51e894c8ff0e2a82e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 99) and the cast/class game captures."
+  },
+  "armor-leon/leg_near_low": {
+    "_rgba_sha256": "9d38051905392b50c7d0927b237a5c175ad19c022ada4b32a4f392cf73827b25",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 100) and the cast/class game captures."
+  },
+  "armor-leon/arm_near_up": {
+    "_rgba_sha256": "35b22a215a5231d5bc0665698cba040c81701c724f359d35e77fe7b9e1cc66f4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 102) and the cast/class game captures."
+  },
+  "armor-leon/arm_near_low": {
+    "_rgba_sha256": "157fda1b89763f056f73e3a3b07335d718f9098bb0a54f4674d124dc5770ceee",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 103) and the cast/class game captures."
+  },
+  "armor-leon/hand_near": {
+    "_rgba_sha256": "4871ac33213e0ac41380defb79d2e2316ac6841a46e9e188227385c75ba91f2f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 104) and the cast/class game captures."
+  },
+  "armor-mage-robes/arm_far_up": {
+    "_rgba_sha256": "e60c7df5ffcd0f70419fb0412c1c6f656ee7c7ad0a039e9cb9057a73ffe38562",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 105) and the cast/class game captures."
+  },
+  "armor-mage-robes/arm_far_low": {
+    "_rgba_sha256": "f5c8076c76a3a2c1d3528790c3576cd396732bc3b941b8742a66708bab1547e5",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 106) and the cast/class game captures."
+  },
+  "armor-mage-robes/hand_far": {
+    "_rgba_sha256": "8e0caf030fcb079ac49d5dad94e558f538943893b4cbcce40ba464a1c5630090",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-1.png (cell 107) and the cast/class game captures."
+  },
+  "armor-mage-robes/leg_far_up": {
+    "_rgba_sha256": "6be89b618a8c82c8a0f50a3f872908a7fde90e0124b5676ac25f6262d417b159",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 108) and the cast/class game captures."
+  },
+  "armor-mage-robes/leg_far_low": {
+    "_rgba_sha256": "f1a53333363a30c6e7b135dadc6c3fcadb337ef0f02106e26a3d0478a566011c",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 109) and the cast/class game captures."
+  },
+  "armor-mage-robes/foot_far": {
+    "_rgba_sha256": "e6cae53fa0fedc8f29bdb2661554348044f502eb3acf57584a56336887ee1f62",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 110) and the cast/class game captures."
+  },
+  "armor-mage-robes/leg_near_up": {
+    "_rgba_sha256": "056edcea9b80cb021d0c854953c1b96063ce20ef2542e811cdaac90e3abaf9b1",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 111) and the cast/class game captures."
+  },
+  "armor-mage-robes/leg_near_low": {
+    "_rgba_sha256": "0f921c11810eb7519e233d351d001b647e65fec858052009d26f23fe51751226",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 112) and the cast/class game captures."
+  },
+  "armor-mage-robes/foot_near": {
+    "_rgba_sha256": "7aab755fd99710ee3561c544b7aa2799a55168d1f1dc0bd543cb9b943537a042",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 113) and the cast/class game captures."
+  },
+  "armor-mage-robes/torso": {
+    "_rgba_sha256": "7fd2dec7d171d870940066b20f0850e60ac0313219dae949f5907419e6afd92a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 114) and the cast/class game captures."
+  },
+  "armor-mage-robes/skirt": {
+    "_rgba_sha256": "570bac7db6f47ac22547c71bc66f9bcedd49117754029c9c3efa9fb7abe313e4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 115) and the cast/class game captures."
+  },
+  "armor-mage-robes/arm_near_up": {
+    "_rgba_sha256": "0949be657ad6f8da1017e0894958415bc591f73798fb9155b713affb136bb00d",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 116) and the cast/class game captures."
+  },
+  "armor-mage-robes/arm_near_low": {
+    "_rgba_sha256": "8ffaf9a32fd36e3a0667ff1ca562cd95152b455c0187bed5eb371940809bd40f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 117) and the cast/class game captures."
+  },
+  "armor-mage-robes/hand_near": {
+    "_rgba_sha256": "d6c796d1d16b9709e0e971743c5e200c255873b12f12268171ac70bbdb0e01c2",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 118) and the cast/class game captures."
+  },
+  "armor-mira/arm_far_low": {
+    "_rgba_sha256": "0a688d2870cd173fb4901a14b868b74c772c5a3aefee6591997de1fba7325336",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 123) and the cast/class game captures."
+  },
+  "armor-mira/hand_far": {
+    "_rgba_sha256": "e51206ff8c7235bad5c9ba0a2730c1046cf6ef6ba9507a1da69459cec0dec59a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 124) and the cast/class game captures."
+  },
+  "armor-mira/leg_near_up": {
+    "_rgba_sha256": "3325dbd4ec84635978ba4c1cab4d1487bb13e9e0ffa37bfdb7ccd13af3edcb4c",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 125) and the cast/class game captures."
+  },
+  "armor-mira/leg_near_low": {
+    "_rgba_sha256": "3a2fb803f6e3145e966f1387d0b4b489fc7f0a45c761e2e773de6d050fb4cb28",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 126) and the cast/class game captures."
+  },
+  "armor-mira/arm_near_up": {
+    "_rgba_sha256": "02b3ab3c4f82f252a7cde350bfbab4252e69e4b30824c1d8bd2f6bfa0a468ee5",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 127) and the cast/class game captures."
+  },
+  "armor-mira/arm_near_low": {
+    "_rgba_sha256": "5f44eaadb7abf43934cee97f4f6323c3e0c682ee3382ca9a17ee6fd2693438fb",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 128) and the cast/class game captures."
+  },
+  "armor-mira/hand_near": {
+    "_rgba_sha256": "7ef560fd07d4d535c7b6bd59d1160487f71c413c32f2aa5da2790a171273e588",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 129) and the cast/class game captures."
+  },
+  "armor-sb-traveller/leg_far_up": {
+    "_rgba_sha256": "b1a7cf2df38ff18f3d8eef9e88634e1ad2de8b159840fffef6aee46f97c22f5b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 133) and the cast/class game captures."
+  },
+  "armor-sb-traveller/leg_near_low": {
+    "_rgba_sha256": "cfdd27038d3c67f0debcb23516c320f9f70ad18f33e34bce85780c7fdca79b07",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 137) and the cast/class game captures."
+  },
+  "armor-sb-traveller/torso": {
+    "_rgba_sha256": "829a6fc1c2c4c876d933058267a488fb7d9e967b36ea8de33191400091f33fa4",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 139) and the cast/class game captures."
+  },
+  "armor-sera/arm_far_low": {
+    "_rgba_sha256": "accb1a66fad30cb0ec07aa69174141c8e9cca6f0a90ee5e349359b81011f5eff",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 144) and the cast/class game captures."
+  },
+  "armor-sera/leg_far_up": {
+    "_rgba_sha256": "347034e72624fa797d1e063645e3a9166ef9fd0efaaba3cd176f0ace0e81a3d0",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 146) and the cast/class game captures."
+  },
+  "armor-sera/leg_far_low": {
+    "_rgba_sha256": "fa19e437d2283021818630e5a3029f17751282dde5e19c1f912382f1723c0381",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 147) and the cast/class game captures."
+  },
+  "armor-sera/torso": {
+    "_rgba_sha256": "230c2f8bd84c5dbcaf4859e7a4c1e16316560a3684ec1c04841c10985a54b097",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 151) and the cast/class game captures."
+  },
+  "armor-sera/skirt": {
+    "_rgba_sha256": "1478fa51f9dee29e12ee3fb71d65ded13a006a6265536908e15a52ceeacb0e25",
+    "flat_edges": "Straight waist seam of the skirt layer, hidden under the torso in the assembled outfit. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 152) and the cast/class game captures.",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 152) and the cast/class game captures."
+  },
+  "armor-sera/arm_near_up": {
+    "_rgba_sha256": "1b646730a5833d8c669d8b94a8292bcb773462245860e00e79fdd3ed7801b695",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 153) and the cast/class game captures."
+  },
+  "armor-sera/hand_near": {
+    "_rgba_sha256": "286194d316a903539efd76d2cc39e4267c8070c4f6f347ce21a5a47ed704ab7b",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 155) and the cast/class game captures."
+  },
+  "armor-traveller/hand_near": {
+    "_rgba_sha256": "fcc2d3b65fa7ac79e3b4516fda415ce214cb8f6e1111d32d79a09fe8121f4599",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-2.png (cell 158) and the cast/class game captures."
+  },
+  "armor-valencia/arm_far_up": {
+    "_rgba_sha256": "5bf97f211568dbc91de1995f3af5906584a7c0115b1ca960d3a45d49efe3815e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 162) and the cast/class game captures."
+  },
+  "armor-valencia/arm_far_low": {
+    "_rgba_sha256": "adaafe382c7ca49dfc84c7b942fd7dd8b5d1e729b698d62b3d276ec6d9b92df1",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 163) and the cast/class game captures."
+  },
+  "armor-valencia/hand_far": {
+    "_rgba_sha256": "f7da88c94138c8d536107e5d97d76f05ea7e0fdd3c87a39ed6f3b7d01767b024",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 164) and the cast/class game captures."
+  },
+  "armor-valencia/leg_far_up": {
+    "_rgba_sha256": "e9af8cca59603c9524fd9adc562c0b1ff999591abe34ef299dc1a9f89df1b1d0",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 165) and the cast/class game captures."
+  },
+  "armor-valencia/leg_far_low": {
+    "_rgba_sha256": "7a30a8a64b49371acdac0323b00d6011728493ecabce08f095a30474337e44ff",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 166) and the cast/class game captures."
+  },
+  "armor-valencia/foot_far": {
+    "_rgba_sha256": "c7701e422b11a824a2a09ca307a459c13b23deca6082d746c609e2395476266e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 167) and the cast/class game captures."
+  },
+  "armor-valencia/leg_near_up": {
+    "_rgba_sha256": "721ce32361c307bff53e7bbbe2179e3ca7b86cb84a06fae4caf5069aea2f7ca7",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 168) and the cast/class game captures."
+  },
+  "armor-valencia/leg_near_low": {
+    "_rgba_sha256": "1726ceb54750c39327c06964dcf45486827432a724b92de4656ad238b6e54a5a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 169) and the cast/class game captures."
+  },
+  "armor-valencia/foot_near": {
+    "_rgba_sha256": "e0c724410e71ceef37d77423b285578afc6da38ea1210544c3f687f1cc53854f",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 170) and the cast/class game captures."
+  },
+  "armor-valencia/skirt": {
+    "_rgba_sha256": "7b300724025625e324cd2bcd07b32e7814d7a885b017622a95b002c40d945777",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 171) and the cast/class game captures."
+  },
+  "armor-valencia/arm_near_up": {
+    "_rgba_sha256": "27b87e7f71946420f93c292c5a7b975bd418fa08a7d214e5f71b3e88aa995e6a",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 172) and the cast/class game captures."
+  },
+  "armor-valencia/arm_near_low": {
+    "_rgba_sha256": "cad8eac8cdfad8725bc2de9528458d4f1017fa54b95cc2c4000f9c92d73e946e",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 173) and the cast/class game captures."
+  },
+  "armor-valencia/hand_near": {
+    "_rgba_sha256": "786aafa93c6173aed286d0d99ba913a8967fb75b42b7fca5c83eea011483a948",
+    "opaque_card": "Dark plum outline, material shading or deliberately filled overlap under clothing; transparent silhouette, no backing rectangle. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 174) and the cast/class game captures."
+  },
+  "face-cast-corra": {
+    "_rgba_sha256": "05a31166091f26e056e8c7c0569ece2a308b5545eb1cceabf5a7d7ea83255626",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 175) and the cast/class game captures."
+  },
+  "face-cast-kael": {
+    "_rgba_sha256": "62ea100474006ace863fb09b7b2370c7e510733d805b3eb7b5058d71665cb649",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 176) and the cast/class game captures."
+  },
+  "face-cast-leon": {
+    "_rgba_sha256": "b21ff33b92affcda6535e30b1349525bfaec261cc1684372ea429cb6c310a206",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 177) and the cast/class game captures."
+  },
+  "face-cast-mira": {
+    "_rgba_sha256": "94c6e25197e2853fa9836f45421897762d0c4a7ce503094b0205e46819188b38",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 178) and the cast/class game captures."
+  },
+  "face-cast-sera": {
+    "_rgba_sha256": "763dac758770fc2874d3de5ca79de5ed5aff4226345b025dd83b7d7ee0786dd4",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 179) and the cast/class game captures."
+  },
+  "face-cast-valencia": {
+    "_rgba_sha256": "c37043c832defd46e2c6531cd8708dfaac0eabc40c71eab61168ba66abec05d6",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 180) and the cast/class game captures."
+  },
+  "hair-cast-brannock": {
+    "_rgba_sha256": "b9f0a15146f74348f6c9e8c413587bedbe91b1fd2463753fd8af3f301827638b",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 181) and the cast/class game captures."
+  },
+  "hair-cast-brannock-f": {
+    "_rgba_sha256": "ba8424e59d46178429cd056a434efcf3c2b56efe964242d63f813e3a69dabdd5",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 182) and the cast/class game captures."
+  },
+  "hair-cast-corra": {
+    "_rgba_sha256": "4609645b16bade6b1d31185b15ed2da1355abccd986610a9783e3ec7b07255d3",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-corra-f": {
+    "_rgba_sha256": "fb4ccbfa72c011b95f46391e57b28b827d5f001f434ab3c17fc3fa82f9540675",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-kael": {
+    "_rgba_sha256": "8b26ecb48ad8f930bec2fc98605d195003511694f6ba31a493d6f395faf25ec9",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-kael-f": {
+    "_rgba_sha256": "07538cd7735e907d09cdee3924fc3588e5c965bb9002ef0bb94ec7451a74480d",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-leon": {
+    "_rgba_sha256": "babcd27fadf95b30b3e30be3ec43ab3053783647ef07df57d80711155b2611c9",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 187) and the cast/class game captures."
+  },
+  "hair-cast-leon-f": {
+    "_rgba_sha256": "2eeb4b9fa09a0b1e88197ae6b14be914c0feb3246e5e339fe2c668ddb5fe0159",
+    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 188) and the cast/class game captures."
+  },
+  "hair-cast-mira": {
+    "_rgba_sha256": "86edb5067b48bab6876c1f36c4b6e8441d966444120a6386d906ac4cd03bbe1e",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-mira-f": {
+    "_rgba_sha256": "38ae442c1a13da0f69248bccb757887c07fd655ed047a8a0c359bb99c1a6097f",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-sera": {
+    "_rgba_sha256": "69e70b11e77209ed0f8b2afe2fc5252675b4e41e661f5d60245fd9ac03569914",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-sera-f": {
+    "_rgba_sha256": "e36ba1f4296f2c92afb3be08b0c9403d113f55ebb4fc3ae9bc1cc69984189f17",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-valencia": {
+    "_rgba_sha256": "3856516ba11fd02f73090bf4f19e2ec544c0f0533fbac8017ebd664cc5ced054",
+    "islands": "Long rear locks separated where the template body occludes the hair; intentional visible locks in the full Valencia figure, away from the fitted scalp. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
+  },
+  "hair-cast-valencia-f": {
+    "_rgba_sha256": "daf8091f606a0ed35b8d6a84ab1b42eb9b316012d03532c46c7ce15785a6c969",
+    "islands": "Long rear locks separated where the template body occludes the hair; intentional visible locks in the full Valencia figure, away from the fitted scalp. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   }
 }

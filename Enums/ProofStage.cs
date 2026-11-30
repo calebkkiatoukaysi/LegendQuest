@@ -110,4 +110,7 @@ public enum ProofStage
 
     /// <summary>Every room through the runtime scene loader, at its ends and middle, with a figure for scale (--proof &lt;dir&gt; Rooms).</summary>
     Rooms,
+
+    /// <summary>The current named cast's neutral faces, hair and fitted outfits, standing and walking.</summary>
+    Cast,
 }

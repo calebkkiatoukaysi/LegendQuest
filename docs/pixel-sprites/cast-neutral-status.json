@@ -1,0 +1,30 @@
+{
+  "status": "neutral_cast_runtime_integrated",
+  "characters": [
+    "valencia",
+    "sera",
+    "mira",
+    "corra",
+    "leon",
+    "kael",
+    "brannock"
+  ],
+  "neutral_faces": 7,
+  "hairstyles": 7,
+  "hair_base_variants": 14,
+  "source_sheets": [
+    "tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png",
+    "tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png",
+    "tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png",
+    "tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png"
+  ],
+  "expressions_requested": false,
+  "deferred_expression_jobs": 280,
+  "runtime_imported": true,
+  "notes": [
+    "Four neutral-only cast source sheets. Female faces and hair plus male faces corrected to coarse pixels with preserved edits. Valencia hair darkened to plum-black; ruby eyes and two ivory fangs retained.",
+    "All template bodies, blank cells and placeholders are references only. Import only the intended head/hair layers after fitting.",
+    "Imported into the runtime atlas and reviewed through Cast proof neutral and walking frames. See docs/art-animation-integration-handoff.md for checks and remaining work.",
+    "Beards, horns, elf ears and circlets remain separate slots; existing versions are preserved. These sheets add scalp hair and neutral facial features only."
+  ]
+}

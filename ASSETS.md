@@ -1283,8 +1283,6 @@ tools/source/characters/armors/armor-kael/leg_near_low.png - armor-kael's leg ne
 
 tools/source/characters/armors/armor-kael/leg_near_up.png - armor-kael's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-kael/skirt.png - armor-kael's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
-
 tools/source/characters/armors/armor-kael/torso.png - armor-kael's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-leather.png - armor-leather as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-leather; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -1415,6 +1413,36 @@ tools/source/characters/armors/armor-lodge-ranger/skirt.png - armor-lodge-ranger
 
 tools/source/characters/armors/armor-lodge-ranger/torso.png - armor-lodge-ranger's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
+tools/source/characters/whole/armor-mage-robes.png - armor-mage-robes as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mage-robes; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_low.png - armor-mage-robes's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_up.png - armor-mage-robes's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_low.png - armor-mage-robes's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_up.png - armor-mage-robes's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_far.png - armor-mage-robes's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_near.png - armor-mage-robes's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_far.png - armor-mage-robes's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_near.png - armor-mage-robes's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_low.png - armor-mage-robes's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_up.png - armor-mage-robes's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_low.png - armor-mage-robes's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_up.png - armor-mage-robes's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/skirt.png - armor-mage-robes's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/torso.png - armor-mage-robes's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
 tools/source/characters/whole/armor-mage-robes-f.png - armor-mage-robes-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mage-robes-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/sheets/armor-mage-robes-f.png - armor-mage-robes-f as ChatGPT painted it on its armor template (Story/13 §5), kept as it came; painted again whole since, and kept for the record; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -1510,6 +1538,36 @@ tools/source/characters/armors/armor-merchant/leg_near_up.png - armor-merchant's
 tools/source/characters/armors/armor-merchant/skirt.png - armor-merchant's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-merchant/torso.png - armor-merchant's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-mira.png - armor-mira as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mira; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_low.png - armor-mira's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_up.png - armor-mira's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_low.png - armor-mira's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_up.png - armor-mira's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_far.png - armor-mira's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_near.png - armor-mira's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_far.png - armor-mira's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_near.png - armor-mira's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_low.png - armor-mira's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_up.png - armor-mira's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_low.png - armor-mira's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_up.png - armor-mira's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/skirt.png - armor-mira's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/torso.png - armor-mira's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-noble.png - armor-noble as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-noble; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -1959,6 +2017,36 @@ tools/source/characters/armors/armor-sb-traveller/skirt.png - armor-sb-traveller
 
 tools/source/characters/armors/armor-sb-traveller/torso.png - armor-sb-traveller's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
+tools/source/characters/whole/armor-scale.png - armor-scale as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-scale; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_low.png - armor-scale's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_up.png - armor-scale's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_low.png - armor-scale's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_up.png - armor-scale's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_far.png - armor-scale's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_near.png - armor-scale's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_far.png - armor-scale's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_near.png - armor-scale's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_low.png - armor-scale's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_up.png - armor-scale's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_low.png - armor-scale's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_up.png - armor-scale's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/skirt.png - armor-scale's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/torso.png - armor-scale's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
 tools/source/characters/whole/armor-scale-f.png - armor-scale-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-scale-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/sheets/armor-scale-f.png - armor-scale-f as ChatGPT painted it on its armor template (Story/13 §5), kept as it came; painted again whole since, and kept for the record; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -2211,8 +2299,6 @@ tools/source/characters/armors/armor-traveller/leg_near_low.png - armor-travelle
 
 tools/source/characters/armors/armor-traveller/leg_near_up.png - armor-traveller's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-traveller/skirt.png - armor-traveller's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
-
 tools/source/characters/armors/armor-traveller/torso.png - armor-traveller's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-traveller-f.png - armor-traveller-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-traveller-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -2310,6 +2396,36 @@ tools/source/characters/armors/armor-urchin-f/leg_near_up.png - armor-urchin-f's
 tools/source/characters/armors/armor-urchin-f/skirt.png - armor-urchin-f's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-urchin-f/torso.png - armor-urchin-f's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-valencia.png - armor-valencia as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-valencia; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_low.png - armor-valencia's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_up.png - armor-valencia's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_low.png - armor-valencia's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_up.png - armor-valencia's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_far.png - armor-valencia's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_near.png - armor-valencia's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_far.png - armor-valencia's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_near.png - armor-valencia's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_low.png - armor-valencia's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_up.png - armor-valencia's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_low.png - armor-valencia's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_up.png - armor-valencia's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/skirt.png - armor-valencia's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/torso.png - armor-valencia's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-villager-man.png - armor-villager-man as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-villager-man; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -2451,35 +2567,37 @@ tools/vectorize.py - written by Caleb Kiatoukaysi for Legend Quest, redraws a pi
 
 Content/Characters/Parts/parts.json - the sockets and joints of each base, the skeleton, where every part (or each of its pieces) is on its page and which socket it hangs from, and every recipe from Story/13-art-prompts.md §7; written by tools/import_parts.py
 
-Content/Characters/Parts/armor-0.png - an atlas page of 23 parts (armor-brannock@torso, armor-construct-stone@torso, armor-corra@leg_near_low, armor-courier@torso, armor-crane-f@torso, armor-elder-woman@leg_near_low, armor-elder-woman@skirt, armor-hide@torso, armor-hollowed-footman@skirt, armor-hollowed-hexer@skirt, armor-hollowed-sapper@skirt, armor-leon@skirt, armor-leon@torso, armor-mage-robes-f@skirt, armor-noble-gown@skirt, armor-padded-f@skirt, armor-pilgrim@skirt, armor-road@leg_near_low, armor-royal-guard@skirt, armor-studded@torso, armor-villager-woman@skirt, armor-watch-captain@torso, armor-watch@torso) and 23 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-0.png - an atlas page of 12 parts (armor-brannock@skirt, armor-corra@skirt, armor-elder-woman@leg_near_low, armor-hide-f@skirt, armor-hide@skirt, armor-hollowed-hexer@skirt, armor-leon@skirt, armor-mage-robes-f@skirt, armor-mage-robes@skirt, armor-mira@skirt, armor-scale@skirt, armor-valencia@skirt) and 12 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-1.png - an atlas page of 28 parts (armor-busker@torso, armor-chain-mail-f@skirt, armor-chain-mail@torso, armor-chain-shirt-f@skirt, armor-chain-shirt@torso, armor-elder-coat@skirt, armor-elder-coat@torso, armor-hollowed-chief@torso, armor-hollowed-footman@torso, armor-hollowed-hexer@torso, armor-hollowed-sapper@torso, armor-kael@torso, armor-leather@torso, armor-lodge-ranger@skirt, armor-merchant@torso, armor-noble@torso, armor-padded@torso, armor-road@torso, armor-royal-guard@torso, armor-royal-livery@torso, armor-sailor@torso, armor-smith@torso, armor-tavern-m@leg_near_low, armor-tavern-m@torso, armor-temple@skirt, armor-traveller@torso, armor-urchin@torso, armor-villager-man@torso) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-1.png - an atlas page of 24 parts (armor-chain-shirt@torso, armor-construct-stone@torso, armor-courier@torso, armor-crane-f@torso, armor-elder-woman@skirt, armor-hollowed-chief@torso, armor-hollowed-footman@skirt, armor-hollowed-hexer@torso, armor-hollowed-sapper@skirt, armor-mage-robes@torso, armor-noble-gown@skirt, armor-padded-f@skirt, armor-padded@torso, armor-pilgrim@skirt, armor-road@leg_near_low, armor-royal-guard@skirt, armor-royal-guard@torso, armor-royal-livery@torso, armor-smith@torso, armor-studded@torso, armor-temple@skirt, armor-villager-woman@skirt, armor-watch-captain@torso, armor-watch@torso) and 24 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-2.png - an atlas page of 29 parts (armor-chain-mail-f@torso, armor-chain-mail@skirt, armor-chain-shirt-f@torso, armor-chain-shirt@skirt, armor-elara@skirt, armor-fencer@skirt, armor-fencer@torso, armor-hide-f@torso, armor-kael@skirt, armor-leather-f@torso, armor-leather@skirt, armor-lodge-ranger@torso, armor-mage-robes-f@torso, armor-padded-f@torso, armor-padded@skirt, armor-pilgrim@torso, armor-plate-f@torso, armor-refugee-man-f@torso, armor-refugee-woman@skirt, armor-refugee-woman@torso, armor-sb-traveller@skirt, armor-scale-f@skirt, armor-scale-f@torso, armor-studded@skirt, armor-temple@torso, armor-traveller-f@skirt, armor-traveller-f@torso, armor-urchin-f@torso, armor-watch@skirt) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-2.png - an atlas page of 25 parts (armor-brannock@torso, armor-busker@torso, armor-chain-mail@torso, armor-chain-shirt-f@skirt, armor-elder-coat@skirt, armor-elder-coat@torso, armor-fencer@skirt, armor-hide@torso, armor-hollowed-footman@torso, armor-hollowed-sapper@torso, armor-kael@torso, armor-leather@torso, armor-leon@torso, armor-lodge-ranger@skirt, armor-merchant@torso, armor-noble@torso, armor-road@torso, armor-sailor@torso, armor-scale@torso, armor-tavern-m@leg_near_low, armor-tavern-m@torso, armor-traveller@torso, armor-urchin@torso, armor-villager-man@torso, armor-watch@skirt) and 25 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-3.png - an atlas page of 42 parts (armor-brannock@leg_near_low, armor-chain-mail@leg_near_low, armor-child-cove-f@torso, armor-clerk-f@torso, armor-construct-stone@arm_near_up, armor-construct-stone@leg_near_low, armor-construct-stone@skirt, armor-corra@skirt, armor-corra@torso, armor-courier@leg_near_low, armor-crane-f@skirt, armor-elara@torso, armor-elder-coat@leg_near_low, armor-elder-woman@torso, armor-glassblower@skirt, armor-glassblower@torso, armor-hide@leg_near_low, armor-hide@skirt, armor-hollowed-chief@leg_near_low, armor-hollowed-chief@skirt, armor-hollowed-hexer@leg_near_low, armor-kael@leg_near_low, armor-leather-f@skirt, armor-leather@leg_near_low, armor-maid@skirt, armor-maid@torso, armor-noble-gown@torso, armor-noble@leg_near_low, armor-plate-f@leg_near_up, armor-refugee-child@torso, armor-refugee-man-f@skirt, armor-road@leg_far_low, armor-sb-traveller@torso, armor-sera@torso, armor-smith@leg_near_low, armor-studded@leg_near_low, armor-tavern-m@skirt, armor-trader@torso, armor-urchin-f@leg_near_low, armor-villager-woman@torso, armor-watch-captain@leg_near_low, armor-watch@leg_near_low) and 42 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-3.png - an atlas page of 31 parts (armor-chain-mail-f@torso, armor-chain-shirt-f@torso, armor-chain-shirt@skirt, armor-child-cove-f@torso, armor-clerk-f@torso, armor-corra@torso, armor-elara@skirt, armor-elara@torso, armor-elder-woman@torso, armor-fencer@torso, armor-glassblower@torso, armor-hide-f@torso, armor-lodge-ranger@torso, armor-mage-robes-f@torso, armor-maid@torso, armor-mira@torso, armor-noble-gown@torso, armor-padded-f@torso, armor-padded@skirt, armor-pilgrim@torso, armor-plate-f@torso, armor-refugee-child@torso, armor-refugee-man-f@torso, armor-refugee-woman@skirt, armor-refugee-woman@torso, armor-studded@skirt, armor-temple@torso, armor-trader@torso, armor-urchin-f@torso, armor-valencia@torso, armor-villager-woman@torso) and 30 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-4.png - an atlas page of 70 parts (armor-brannock@arm_near_up, armor-brannock@skirt, armor-busker@leg_near_low, armor-chain-mail@leg_near_up, armor-chain-shirt-f@leg_far_up, armor-chain-shirt-f@leg_near_up, armor-chain-shirt@leg_near_low, armor-chain-shirt@leg_near_up, armor-child-cove-f@leg_near_up, armor-corra@leg_far_up, armor-corra@leg_near_up, armor-courier@leg_near_up, armor-crane-f@leg_far_up, armor-crane-f@leg_near_up, armor-elara@leg_far_up, armor-elara@leg_near_up, armor-elder-coat@leg_near_up, armor-elder-woman@leg_near_up, armor-fencer@leg_near_up, armor-glassblower@leg_far_up, armor-glassblower@leg_near_up, armor-hide-f@leg_far_up, armor-hide-f@leg_near_up, armor-hide-f@skirt, armor-hide@leg_near_up, armor-hollowed-chief@arm_near_up, armor-kael@leg_far_up, armor-kael@leg_near_up, armor-leather-f@leg_far_up, armor-leather@leg_near_up, armor-lodge-ranger@leg_near_up, armor-mage-robes-f@leg_far_up, armor-mage-robes-f@leg_near_up, armor-maid@leg_far_up, armor-maid@leg_near_up, armor-noble-gown@leg_far_up, armor-noble-gown@leg_near_up, armor-noble@leg_near_up, armor-padded@leg_near_low, armor-plate-f@leg_far_up, armor-refugee-child@leg_far_up, armor-refugee-child@leg_near_up, armor-refugee-woman@leg_far_up, armor-road@leg_near_up, armor-royal-guard@arm_near_up, armor-royal-livery@leg_near_low, armor-royal-livery@leg_near_up, armor-sb-traveller@leg_far_up, armor-sb-traveller@leg_near_up, armor-scale-f@leg_far_up, armor-sera@leg_far_up, armor-sera@leg_near_up, armor-studded@arm_near_up, armor-temple@leg_far_up, armor-trader@leg_far_up, armor-trader@leg_near_up, armor-traveller@leg_far_up, armor-traveller@leg_near_low, armor-traveller@leg_near_up, armor-urchin-f@leg_far_up, armor-urchin-f@leg_near_up, armor-urchin@leg_far_up, armor-urchin@leg_near_low, armor-urchin@leg_near_up, armor-villager-man@leg_near_low, armor-villager-woman@leg_far_up, armor-villager-woman@leg_near_up, armor-watch-captain@leg_far_up, armor-watch-captain@leg_near_up, armor-watch@leg_near_up) and 70 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-4.png - an atlas page of 52 parts (armor-brannock@leg_near_low, armor-chain-mail@leg_near_low, armor-chain-shirt-f@leg_near_up, armor-chain-shirt@leg_near_low, armor-construct-stone@arm_near_up, armor-construct-stone@leg_near_low, armor-construct-stone@skirt, armor-courier@leg_near_low, armor-crane-f@leg_near_up, armor-crane-f@skirt, armor-elara@leg_far_up, armor-elara@leg_near_up, armor-elder-coat@leg_near_low, armor-elder-woman@leg_near_up, armor-fencer@leg_near_up, armor-glassblower@skirt, armor-hollowed-chief@arm_near_up, armor-hollowed-chief@leg_near_low, armor-hollowed-chief@skirt, armor-hollowed-hexer@leg_near_low, armor-leather-f@torso, armor-leather@leg_near_low, armor-lodge-ranger@leg_near_up, armor-maid@leg_near_up, armor-maid@skirt, armor-mira@leg_near_up, armor-noble-gown@leg_near_up, armor-noble@leg_near_low, armor-plate-f@leg_near_up, armor-refugee-child@leg_near_up, armor-refugee-man-f@skirt, armor-road@leg_far_low, armor-royal-guard@arm_near_up, armor-sb-traveller@leg_near_up, armor-sb-traveller@torso, armor-scale-f@leg_near_up, armor-scale-f@torso, armor-sera@leg_near_up, armor-sera@torso, armor-smith@leg_near_low, armor-studded@arm_near_up, armor-studded@leg_near_low, armor-tavern-m@skirt, armor-trader@leg_far_up, armor-trader@leg_near_up, armor-traveller-f@torso, armor-urchin-f@leg_near_low, armor-urchin@leg_near_low, armor-villager-woman@leg_far_up, armor-villager-woman@leg_near_up, armor-watch-captain@leg_near_low, armor-watch@leg_near_low) and 53 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-5.png - an atlas page of 82 parts (armor-brannock@leg_far_low, armor-brannock@leg_far_up, armor-busker@arm_far_low, armor-busker@leg_far_up, armor-busker@leg_near_up, armor-chain-mail-f@leg_near_low, armor-chain-mail@arm_near_up, armor-chain-mail@leg_far_low, armor-chain-mail@leg_far_up, armor-chain-shirt-f@leg_near_low, armor-chain-shirt@arm_near_up, armor-child-cove-f@leg_far_up, armor-child-cove-f@leg_near_low, armor-clerk-f@leg_far_up, armor-clerk-f@leg_near_low, armor-clerk-f@leg_near_up, armor-construct-stone@leg_far_low, armor-courier@leg_far_up, armor-crane-f@leg_near_low, armor-elara@leg_near_low, armor-elder-coat@leg_far_up, armor-elder-woman@leg_far_up, armor-fencer@leg_near_low, armor-glassblower@leg_near_low, armor-hide-f@leg_near_low, armor-hide@arm_near_up, armor-hide@leg_far_low, armor-hollowed-chief@leg_far_low, armor-hollowed-footman@arm_near_up, armor-hollowed-footman@leg_far_low, armor-hollowed-footman@leg_near_low, armor-hollowed-hexer@arm_near_up, armor-hollowed-hexer@leg_far_low, armor-hollowed-sapper@arm_near_up, armor-hollowed-sapper@leg_near_low, armor-kael@leg_far_low, armor-leather-f@leg_near_up, armor-leather@arm_near_up, armor-leather@leg_far_low, armor-leon@leg_near_low, armor-lodge-ranger@leg_near_low, armor-maid@leg_near_low, armor-merchant@leg_far_up, armor-merchant@leg_near_low, armor-merchant@leg_near_up, armor-noble-gown@leg_near_low, armor-noble@leg_far_up, armor-padded@arm_near_up, armor-pilgrim@leg_near_low, armor-plate-f@leg_near_low, armor-refugee-man-f@leg_near_low, armor-refugee-man-f@leg_near_up, armor-refugee-woman@leg_near_low, armor-refugee-woman@leg_near_up, armor-road@arm_near_up, armor-road@leg_far_up, armor-royal-guard@leg_far_low, armor-royal-guard@leg_near_low, armor-royal-livery@leg_far_up, armor-sailor@leg_near_low, armor-sailor@leg_near_up, armor-sb-traveller@leg_near_low, armor-scale-f@leg_near_low, armor-sera@leg_near_low, armor-sera@skirt, armor-smith@leg_far_low, armor-studded@leg_far_low, armor-tavern-m@leg_far_low, armor-tavern-m@leg_near_up, armor-temple@leg_near_low, armor-temple@leg_near_up, armor-traveller-f@leg_near_up, armor-traveller@arm_near_up, armor-villager-man@leg_far_up, armor-villager-man@leg_near_up, armor-villager-woman@leg_near_low, armor-watch-captain@arm_near_up, armor-watch-captain@leg_far_low, armor-watch-captain@skirt, armor-watch@arm_near_up, armor-watch@leg_far_low, armor-watch@leg_far_up) and 83 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-5.png - an atlas page of 74 parts (armor-brannock@leg_far_up, armor-brannock@leg_near_up, armor-busker@leg_near_low, armor-chain-mail-f@leg_near_low, armor-chain-mail@leg_near_up, armor-chain-shirt-f@leg_far_up, armor-chain-shirt@leg_near_up, armor-child-cove-f@leg_far_up, armor-child-cove-f@leg_near_up, armor-courier@leg_near_up, armor-crane-f@leg_far_up, armor-crane-f@leg_near_low, armor-elara@leg_near_low, armor-elder-coat@leg_far_up, armor-elder-coat@leg_near_up, armor-elder-woman@leg_far_up, armor-fencer@leg_near_low, armor-glassblower@leg_far_up, armor-glassblower@leg_near_low, armor-glassblower@leg_near_up, armor-hollowed-footman@arm_near_up, armor-hollowed-hexer@arm_near_up, armor-kael@leg_far_up, armor-kael@leg_near_low, armor-kael@leg_near_up, armor-leather-f@leg_far_up, armor-leather-f@leg_near_low, armor-leather-f@leg_near_up, armor-leather-f@skirt, armor-leather@leg_far_up, armor-leather@leg_near_up, armor-lodge-ranger@leg_near_low, armor-maid@leg_far_up, armor-merchant@leg_far_up, armor-merchant@leg_near_up, armor-noble-gown@leg_far_up, armor-noble-gown@leg_near_low, armor-noble@leg_far_up, armor-noble@leg_near_up, armor-padded@arm_near_up, armor-padded@leg_near_low, armor-pilgrim@leg_near_low, armor-plate-f@leg_far_up, armor-refugee-child@leg_far_up, armor-refugee-man-f@leg_near_low, armor-refugee-woman@leg_far_up, armor-refugee-woman@leg_near_low, armor-road@leg_near_up, armor-royal-livery@leg_near_low, armor-royal-livery@leg_near_up, armor-sailor@leg_near_low, armor-sb-traveller@leg_far_up, armor-scale-f@leg_near_low, armor-scale@leg_near_up, armor-sera@leg_far_up, armor-temple@leg_far_up, armor-temple@leg_near_low, armor-traveller-f@leg_far_up, armor-traveller@leg_far_up, armor-traveller@leg_near_low, armor-traveller@leg_near_up, armor-urchin-f@leg_far_up, armor-urchin-f@leg_near_up, armor-urchin@leg_far_up, armor-urchin@leg_near_up, armor-villager-man@leg_far_up, armor-villager-man@leg_near_low, armor-villager-man@leg_near_up, armor-villager-woman@leg_near_low, armor-watch-captain@leg_far_up, armor-watch-captain@leg_near_up, armor-watch@arm_near_up, armor-watch@leg_far_up, armor-watch@leg_near_up) and 74 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-6.png - an atlas page of 109 parts (armor-brannock@leg_near_up, armor-busker@arm_near_up, armor-busker@leg_far_low, armor-chain-mail-f@arm_near_up, armor-chain-mail-f@leg_far_low, armor-chain-mail-f@leg_far_up, armor-chain-mail-f@leg_near_up, armor-chain-shirt-f@arm_near_up, armor-chain-shirt-f@leg_far_low, armor-chain-shirt@leg_far_low, armor-chain-shirt@leg_far_up, armor-child-cove-f@leg_far_low, armor-clerk-f@leg_far_low, armor-construct-stone@leg_far_up, armor-construct-stone@leg_near_up, armor-corra@leg_far_low, armor-courier@leg_far_low, armor-crane-f@leg_far_low, armor-elara@leg_far_low, armor-elder-coat@leg_far_low, armor-elder-woman@leg_far_low, armor-fencer@arm_near_up, armor-fencer@leg_far_low, armor-fencer@leg_far_up, armor-glassblower@leg_far_low, armor-hide-f@arm_near_up, armor-hide-f@leg_far_low, armor-hide@leg_far_up, armor-hollowed-chief@leg_far_up, armor-hollowed-chief@leg_near_up, armor-hollowed-footman@leg_far_up, armor-hollowed-footman@leg_near_up, armor-hollowed-hexer@leg_far_up, armor-hollowed-hexer@leg_near_up, armor-hollowed-sapper@leg_far_low, armor-hollowed-sapper@leg_far_up, armor-hollowed-sapper@leg_near_up, armor-kael@arm_near_up, armor-leather-f@arm_near_up, armor-leather-f@leg_far_low, armor-leather-f@leg_near_low, armor-leather@leg_far_up, armor-leon@arm_near_up, armor-leon@leg_far_low, armor-leon@leg_far_up, armor-leon@leg_near_up, armor-lodge-ranger@leg_far_low, armor-lodge-ranger@leg_far_up, armor-mage-robes-f@arm_near_low, armor-mage-robes-f@arm_near_up, armor-mage-robes-f@leg_near_low, armor-maid@leg_far_low, armor-merchant@arm_near_up, armor-merchant@leg_far_low, armor-noble-gown@leg_far_low, armor-noble@arm_near_up, armor-noble@leg_far_low, armor-padded-f@arm_far_up, armor-padded-f@arm_near_up, armor-padded-f@leg_far_up, armor-padded-f@leg_near_low, armor-padded-f@leg_near_up, armor-padded@leg_far_low, armor-padded@leg_far_up, armor-padded@leg_near_up, armor-pilgrim@arm_near_up, armor-pilgrim@leg_far_low, armor-pilgrim@leg_far_up, armor-pilgrim@leg_near_up, armor-plate-f@leg_far_low, armor-plate-f@skirt, armor-refugee-child@leg_far_low, armor-refugee-child@leg_near_low, armor-refugee-man-f@leg_far_low, armor-refugee-man-f@leg_far_up, armor-refugee-woman@leg_far_low, armor-royal-guard@leg_far_up, armor-royal-guard@leg_near_up, armor-royal-livery@leg_far_low, armor-sailor@leg_far_low, armor-sailor@leg_far_up, armor-sb-traveller@arm_far_up, armor-sb-traveller@leg_far_low, armor-scale-f@leg_far_low, armor-scale-f@leg_near_up, armor-sera@arm_near_up, armor-sera@leg_far_low, armor-smith@leg_far_up, armor-smith@leg_near_up, armor-smith@skirt, armor-studded@leg_far_up, armor-studded@leg_near_up, armor-tavern-m@arm_near_up, armor-tavern-m@leg_far_up, armor-temple@leg_far_low, armor-trader@leg_far_low, armor-trader@leg_near_low, armor-traveller-f@arm_near_up, armor-traveller-f@leg_far_low, armor-traveller-f@leg_far_up, armor-traveller-f@leg_near_low, armor-traveller@leg_far_low, armor-traveller@skirt, armor-urchin-f@leg_far_low, armor-urchin@leg_far_low, armor-villager-man@arm_near_up, armor-villager-man@leg_far_low, armor-villager-woman@leg_far_low, armor-watch-captain@arm_far_up) and 108 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-6.png - an atlas page of 90 parts (armor-busker@arm_far_low, armor-busker@leg_far_up, armor-busker@leg_near_up, armor-chain-mail-f@leg_far_up, armor-chain-mail-f@leg_near_up, armor-chain-mail@leg_far_low, armor-chain-mail@leg_far_up, armor-chain-shirt-f@leg_near_low, armor-chain-shirt@arm_near_up, armor-chain-shirt@leg_far_low, armor-chain-shirt@leg_far_up, armor-child-cove-f@leg_near_low, armor-clerk-f@leg_far_low, armor-clerk-f@leg_far_up, armor-clerk-f@leg_near_low, armor-clerk-f@leg_near_up, armor-construct-stone@leg_far_low, armor-corra@leg_near_up, armor-courier@leg_far_low, armor-courier@leg_far_up, armor-crane-f@leg_far_low, armor-elara@leg_far_low, armor-elder-coat@leg_far_low, armor-elder-woman@leg_far_low, armor-fencer@leg_far_low, armor-glassblower@leg_far_low, armor-hide-f@leg_near_up, armor-hide@leg_near_low, armor-hollowed-chief@leg_far_low, armor-hollowed-footman@leg_far_low, armor-hollowed-footman@leg_near_low, armor-hollowed-hexer@leg_far_low, armor-hollowed-sapper@arm_near_up, armor-hollowed-sapper@leg_near_low, armor-leather-f@leg_far_low, armor-leather@leg_far_low, armor-leon@leg_far_up, armor-leon@leg_near_low, armor-lodge-ranger@leg_far_low, armor-mage-robes-f@leg_near_up, armor-mage-robes@leg_near_low, armor-maid@leg_far_low, armor-maid@leg_near_low, armor-merchant@leg_near_low, armor-noble-gown@leg_far_low, armor-noble@arm_near_up, armor-padded-f@leg_near_up, armor-pilgrim@leg_far_low, armor-pilgrim@leg_near_up, armor-plate-f@leg_near_low, armor-plate-f@skirt, armor-refugee-child@leg_near_low, armor-refugee-man-f@leg_far_low, armor-refugee-man-f@leg_near_up, armor-refugee-woman@leg_far_low, armor-refugee-woman@leg_near_up, armor-road@arm_near_up, armor-road@leg_far_up, armor-royal-guard@leg_far_low, armor-royal-guard@leg_near_low, armor-royal-guard@leg_near_up, armor-royal-livery@leg_far_low, armor-royal-livery@leg_far_up, armor-sailor@leg_far_up, armor-sailor@leg_near_up, armor-sb-traveller@leg_near_low, armor-scale-f@leg_far_low, armor-scale-f@leg_far_up, armor-scale@leg_far_up, armor-scale@leg_near_low, armor-sera@leg_near_low, armor-smith@leg_far_low, armor-smith@skirt, armor-studded@leg_far_low, armor-tavern-m@leg_far_low, armor-tavern-m@leg_near_up, armor-temple@leg_far_low, armor-temple@leg_near_up, armor-trader@leg_near_low, armor-traveller-f@leg_near_low, armor-traveller-f@leg_near_up, armor-traveller@leg_far_low, armor-urchin@leg_far_low, armor-valencia@leg_near_up, armor-villager-man@arm_near_up, armor-villager-woman@leg_far_low, armor-watch-captain@arm_near_up, armor-watch-captain@leg_far_low, armor-watch-captain@skirt, armor-watch@leg_far_low) and 90 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-7.png - an atlas page of 153 parts (armor-brannock@arm_far_up, armor-brannock@arm_near_low, armor-busker@arm_far_up, armor-busker@arm_near_low, armor-busker@foot_near, armor-chain-mail-f@arm_far_up, armor-chain-mail@arm_far_up, armor-chain-mail@arm_near_low, armor-chain-mail@hand_near, armor-chain-shirt-f@arm_far_low, armor-chain-shirt-f@arm_far_up, armor-chain-shirt-f@hand_near, armor-chain-shirt@arm_far_low, armor-chain-shirt@arm_far_up, armor-chain-shirt@arm_near_low, armor-chain-shirt@hand_near, armor-child-cove-f@arm_far_up, armor-child-cove-f@arm_near_low, armor-child-cove-f@arm_near_up, armor-clerk-f@arm_far_up, armor-clerk-f@arm_near_up, armor-construct-stone@arm_far_low, armor-construct-stone@arm_far_up, armor-construct-stone@arm_near_low, armor-corra@arm_far_up, armor-corra@arm_near_up, armor-courier@arm_far_low, armor-courier@arm_far_up, armor-courier@arm_near_low, armor-courier@arm_near_up, armor-crane-f@arm_far_up, armor-crane-f@arm_near_up, armor-elara@arm_far_up, armor-elara@arm_near_up, armor-elder-coat@arm_far_up, armor-elder-coat@arm_near_low, armor-elder-coat@arm_near_up, armor-elder-woman@arm_far_low, armor-elder-woman@arm_far_up, armor-elder-woman@arm_near_low, armor-elder-woman@arm_near_up, armor-fencer@arm_far_low, armor-fencer@arm_far_up, armor-fencer@arm_near_low, armor-fencer@hand_near, armor-glassblower@arm_far_up, armor-glassblower@arm_near_up, armor-hide-f@arm_far_up, armor-hide@arm_far_low, armor-hide@arm_far_up, armor-hide@arm_near_low, armor-hide@hand_near, armor-hollowed-chief@arm_far_low, armor-hollowed-chief@arm_far_up, armor-hollowed-chief@arm_near_low, armor-hollowed-footman@arm_far_low, armor-hollowed-footman@arm_far_up, armor-hollowed-footman@arm_near_low, armor-hollowed-hexer@arm_far_low, armor-hollowed-hexer@arm_far_up, armor-hollowed-hexer@arm_near_low, armor-hollowed-sapper@arm_far_up, armor-kael@arm_far_low, armor-kael@arm_far_up, armor-kael@arm_near_low, armor-kael@hand_near, armor-leather-f@arm_far_low, armor-leather-f@arm_far_up, armor-leather@arm_far_low, armor-leather@arm_far_up, armor-leather@arm_near_low, armor-leon@arm_far_up, armor-leon@arm_near_low, armor-lodge-ranger@arm_far_up, armor-lodge-ranger@arm_near_up, armor-mage-robes-f@arm_far_up, armor-mage-robes-f@leg_far_low, armor-maid@arm_far_up, armor-maid@arm_near_low, armor-maid@arm_near_up, armor-merchant@arm_far_up, armor-merchant@arm_near_low, armor-noble-gown@arm_far_low, armor-noble-gown@arm_far_up, armor-noble-gown@arm_near_up, armor-noble@arm_far_low, armor-noble@arm_far_up, armor-noble@arm_near_low, armor-noble@skirt, armor-padded-f@arm_near_low, armor-padded-f@leg_far_low, armor-padded@arm_far_low, armor-padded@arm_far_up, armor-padded@arm_near_low, armor-plate-f@arm_far_up, armor-plate-f@arm_near_up, armor-refugee-child@arm_far_up, armor-refugee-child@arm_near_low, armor-refugee-child@arm_near_up, armor-refugee-man-f@arm_far_up, armor-refugee-man-f@arm_near_up, armor-refugee-woman@arm_far_up, armor-refugee-woman@arm_near_up, armor-road@arm_far_up, armor-road@arm_near_low, armor-royal-guard@arm_far_up, armor-royal-guard@arm_near_low, armor-royal-livery@arm_far_up, armor-royal-livery@arm_near_up, armor-sailor@arm_far_low, armor-sailor@arm_far_up, armor-sailor@arm_near_up, armor-sailor@hand_near, armor-sb-traveller@arm_far_low, armor-sb-traveller@arm_near_low, armor-sb-traveller@arm_near_up, armor-scale-f@arm_far_up, armor-scale-f@arm_near_up, armor-scale-f@hand_near, armor-sera@arm_far_up, armor-sera@hand_near, armor-smith@arm_far_up, armor-smith@arm_near_up, armor-studded@arm_far_low, armor-studded@arm_far_up, armor-studded@arm_near_low, armor-tavern-m@arm_far_up, armor-tavern-m@arm_near_low, armor-temple@arm_far_up, armor-temple@arm_near_up, armor-trader@arm_far_up, armor-trader@arm_near_up, armor-traveller-f@arm_far_low, armor-traveller-f@arm_far_up, armor-traveller@arm_far_up, armor-traveller@arm_near_low, armor-urchin-f@arm_far_up, armor-urchin-f@arm_near_low, armor-urchin-f@arm_near_up, armor-urchin-f@skirt, armor-urchin@arm_far_up, armor-urchin@arm_near_low, armor-urchin@arm_near_up, armor-villager-man@arm_far_up, armor-villager-man@arm_near_low, armor-villager-woman@arm_far_up, armor-villager-woman@arm_near_up, armor-watch-captain@arm_far_low, armor-watch-captain@arm_near_low, armor-watch@arm_far_low, armor-watch@arm_far_up, armor-watch@arm_near_low, armor-watch@hand_near) and 154 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-7.png - an atlas page of 137 parts (armor-brannock@arm_near_up, armor-brannock@leg_far_low, armor-busker@arm_far_up, armor-busker@arm_near_up, armor-busker@leg_far_low, armor-chain-mail-f@leg_far_low, armor-chain-mail@arm_far_up, armor-chain-mail@arm_near_up, armor-chain-shirt-f@arm_far_up, armor-chain-shirt-f@arm_near_up, armor-chain-shirt-f@leg_far_low, armor-chain-shirt@arm_far_up, armor-child-cove-f@arm_near_up, armor-child-cove-f@leg_far_low, armor-clerk-f@arm_near_up, armor-construct-stone@arm_far_up, armor-construct-stone@leg_far_up, armor-construct-stone@leg_near_up, armor-corra@leg_far_low, armor-corra@leg_far_up, armor-corra@leg_near_low, armor-courier@arm_near_up, armor-elara@arm_near_up, armor-elder-coat@arm_near_up, armor-elder-woman@arm_near_up, armor-fencer@arm_far_up, armor-fencer@arm_near_up, armor-fencer@leg_far_up, armor-hide-f@arm_near_up, armor-hide-f@leg_far_low, armor-hide-f@leg_far_up, armor-hide-f@leg_near_low, armor-hide@leg_far_low, armor-hide@leg_far_up, armor-hide@leg_near_up, armor-hollowed-chief@arm_far_up, armor-hollowed-chief@leg_far_up, armor-hollowed-chief@leg_near_up, armor-hollowed-footman@arm_far_up, armor-hollowed-footman@leg_far_up, armor-hollowed-footman@leg_near_up, armor-hollowed-hexer@arm_far_up, armor-hollowed-hexer@leg_far_up, armor-hollowed-hexer@leg_near_up, armor-hollowed-sapper@arm_far_up, armor-hollowed-sapper@leg_far_low, armor-hollowed-sapper@leg_far_up, armor-hollowed-sapper@leg_near_up, armor-kael@arm_far_up, armor-kael@arm_near_up, armor-kael@leg_far_low, armor-leather@arm_far_up, armor-leather@arm_near_up, armor-leather@skirt, armor-leon@arm_far_up, armor-leon@arm_near_up, armor-leon@leg_far_low, armor-leon@leg_near_up, armor-lodge-ranger@arm_far_up, armor-lodge-ranger@arm_near_up, armor-lodge-ranger@leg_far_up, armor-mage-robes-f@leg_far_low, armor-mage-robes-f@leg_far_up, armor-mage-robes-f@leg_near_low, armor-mage-robes@arm_near_up, armor-mage-robes@leg_far_low, armor-mage-robes@leg_far_up, armor-mage-robes@leg_near_up, armor-maid@arm_far_up, armor-maid@arm_near_low, armor-maid@arm_near_up, armor-merchant@arm_far_up, armor-merchant@arm_near_up, armor-merchant@leg_far_low, armor-mira@leg_far_low, armor-mira@leg_far_up, armor-mira@leg_near_low, armor-noble-gown@arm_far_low, armor-noble@arm_far_up, armor-noble@leg_far_low, armor-padded-f@arm_far_up, armor-padded-f@arm_near_up, armor-padded-f@leg_far_low, armor-padded-f@leg_far_up, armor-padded-f@leg_near_low, armor-padded@arm_far_up, armor-padded@leg_far_low, armor-padded@leg_far_up, armor-padded@leg_near_up, armor-pilgrim@arm_near_up, armor-pilgrim@leg_far_up, armor-plate-f@arm_far_up, armor-plate-f@arm_near_up, armor-plate-f@leg_far_low, armor-refugee-child@arm_near_low, armor-refugee-child@arm_near_up, armor-refugee-child@leg_far_low, armor-refugee-man-f@arm_near_up, armor-refugee-man-f@leg_far_up, armor-refugee-woman@arm_near_up, armor-royal-guard@arm_far_up, armor-royal-guard@leg_far_up, armor-royal-livery@arm_far_up, armor-royal-livery@arm_near_up, armor-sailor@arm_near_up, armor-sailor@leg_far_low, armor-sb-traveller@leg_far_low, armor-scale@arm_near_up, armor-scale@leg_far_low, armor-sera@leg_far_low, armor-smith@arm_far_up, armor-smith@arm_near_up, armor-smith@leg_far_up, armor-smith@leg_near_up, armor-studded@arm_far_up, armor-studded@leg_far_up, armor-studded@leg_near_up, armor-tavern-m@arm_far_up, armor-tavern-m@arm_near_up, armor-tavern-m@leg_far_up, armor-temple@arm_near_up, armor-trader@leg_far_low, armor-traveller-f@leg_far_low, armor-traveller@arm_far_up, armor-traveller@arm_near_up, armor-urchin-f@arm_near_up, armor-urchin-f@leg_far_low, armor-urchin@arm_far_up, armor-urchin@arm_near_up, armor-valencia@leg_far_low, armor-valencia@leg_far_up, armor-valencia@leg_near_low, armor-villager-man@arm_far_up, armor-villager-man@leg_far_low, armor-villager-woman@arm_near_up, armor-watch-captain@arm_far_up, armor-watch@arm_far_up) and 137 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-8.png - an atlas page of 257 parts (armor-brannock@arm_far_low, armor-brannock@foot_far, armor-brannock@foot_near, armor-brannock@hand_far, armor-brannock@hand_near, armor-busker@foot_far, armor-busker@hand_far, armor-busker@hand_near, armor-chain-mail-f@arm_far_low, armor-chain-mail-f@arm_near_low, armor-chain-mail-f@foot_far, armor-chain-mail-f@foot_near, armor-chain-mail-f@hand_near, armor-chain-mail@arm_far_low, armor-chain-mail@foot_far, armor-chain-mail@foot_near, armor-chain-mail@hand_far, armor-chain-shirt-f@arm_near_low, armor-chain-shirt-f@foot_far, armor-chain-shirt-f@foot_near, armor-chain-shirt@foot_far, armor-chain-shirt@foot_near, armor-chain-shirt@hand_far, armor-child-cove-f@arm_far_low, armor-child-cove-f@foot_near, armor-child-cove-f@hand_far, armor-child-cove-f@hand_near, armor-child-cove-f@skirt, armor-clerk-f@arm_far_low, armor-clerk-f@arm_near_low, armor-clerk-f@foot_far, armor-clerk-f@foot_near, armor-clerk-f@hand_near, armor-construct-stone@foot_far, armor-construct-stone@foot_near, armor-construct-stone@hand_far, armor-construct-stone@hand_near, armor-corra@arm_far_low, armor-corra@arm_near_low, armor-corra@foot_far, armor-corra@foot_near, armor-corra@hand_near, armor-courier@foot_far, armor-courier@foot_near, armor-courier@hand_near, armor-courier@skirt, armor-crane-f@arm_far_low, armor-crane-f@arm_near_low, armor-crane-f@foot_far, armor-crane-f@foot_near, armor-elara@arm_far_low, armor-elara@arm_near_low, armor-elara@foot_far, armor-elara@foot_near, armor-elara@hand_near, armor-elder-coat@arm_far_low, armor-elder-coat@foot_far, armor-elder-coat@foot_near, armor-elder-coat@hand_near, armor-elder-woman@foot_far, armor-elder-woman@foot_near, armor-elder-woman@hand_near, armor-fencer@foot_far, armor-fencer@foot_near, armor-glassblower@arm_far_low, armor-glassblower@arm_near_low, armor-glassblower@foot_far, armor-glassblower@foot_near, armor-glassblower@hand_near, armor-hide-f@arm_far_low, armor-hide-f@arm_near_low, armor-hide-f@foot_far, armor-hide-f@foot_near, armor-hide-f@hand_far, armor-hide-f@hand_near, armor-hide@foot_far, armor-hide@foot_near, armor-hide@hand_far, armor-hollowed-chief@foot_far, armor-hollowed-chief@foot_near, armor-hollowed-chief@hand_far, armor-hollowed-chief@hand_near, armor-hollowed-footman@foot_far, armor-hollowed-footman@foot_near, armor-hollowed-footman@hand_near, armor-hollowed-hexer@foot_far, armor-hollowed-hexer@foot_near, armor-hollowed-hexer@hand_far, armor-hollowed-hexer@hand_near, armor-hollowed-sapper@arm_far_low, armor-hollowed-sapper@arm_near_low, armor-hollowed-sapper@foot_far, armor-hollowed-sapper@foot_near, armor-hollowed-sapper@hand_near, armor-kael@foot_far, armor-kael@foot_near, armor-kael@hand_far, armor-leather-f@arm_near_low, armor-leather-f@foot_far, armor-leather-f@foot_near, armor-leather-f@hand_far, armor-leather-f@hand_near, armor-leather@foot_far, armor-leather@foot_near, armor-leather@hand_far, armor-leather@hand_near, armor-leon@arm_far_low, armor-leon@foot_far, armor-leon@foot_near, armor-leon@hand_near, armor-lodge-ranger@arm_far_low, armor-lodge-ranger@arm_near_low, armor-lodge-ranger@foot_far, armor-lodge-ranger@foot_near, armor-lodge-ranger@hand_near, armor-mage-robes-f@arm_far_low, armor-mage-robes-f@foot_far, armor-mage-robes-f@foot_near, armor-mage-robes-f@hand_near, armor-maid@arm_far_low, armor-maid@foot_far, armor-maid@foot_near, armor-maid@hand_near, armor-merchant@arm_far_low, armor-merchant@foot_far, armor-merchant@foot_near, armor-merchant@hand_near, armor-noble-gown@arm_near_low, armor-noble-gown@foot_far, armor-noble-gown@foot_near, armor-noble-gown@hand_near, armor-noble@foot_far, armor-noble@foot_near, armor-noble@hand_far, armor-noble@hand_near, armor-padded-f@arm_far_low, armor-padded-f@foot_far, armor-padded-f@foot_near, armor-padded-f@hand_near, armor-padded@foot_far, armor-padded@foot_near, armor-padded@hand_near, armor-pilgrim@arm_far_low, armor-pilgrim@arm_far_up, armor-pilgrim@arm_near_low, armor-pilgrim@foot_far, armor-pilgrim@foot_near, armor-pilgrim@hand_near, armor-plate-f@arm_far_low, armor-plate-f@arm_near_low, armor-plate-f@foot_far, armor-plate-f@foot_near, armor-plate-f@hand_near, armor-refugee-child@arm_far_low, armor-refugee-child@foot_far, armor-refugee-child@foot_near, armor-refugee-child@hand_near, armor-refugee-child@skirt, armor-refugee-man-f@arm_far_low, armor-refugee-man-f@arm_near_low, armor-refugee-man-f@foot_far, armor-refugee-man-f@foot_near, armor-refugee-man-f@hand_near, armor-refugee-woman@arm_far_low, armor-refugee-woman@arm_near_low, armor-refugee-woman@foot_far, armor-refugee-woman@foot_near, armor-refugee-woman@hand_near, armor-road@arm_far_low, armor-road@foot_far, armor-road@foot_near, armor-road@hand_near, armor-road@skirt, armor-royal-guard@arm_far_low, armor-royal-guard@foot_far, armor-royal-guard@foot_near, armor-royal-guard@hand_far, armor-royal-guard@hand_near, armor-royal-livery@arm_far_low, armor-royal-livery@arm_near_low, armor-royal-livery@foot_far, armor-royal-livery@foot_near, armor-royal-livery@hand_near, armor-royal-livery@skirt, armor-sailor@arm_near_low, armor-sailor@foot_far, armor-sailor@foot_near, armor-sb-traveller@foot_far, armor-sb-traveller@foot_near, armor-sb-traveller@hand_near, armor-scale-f@arm_far_low, armor-scale-f@arm_near_low, armor-scale-f@foot_far, armor-scale-f@foot_near, armor-scale-f@hand_far, armor-sera@arm_far_low, armor-sera@arm_near_low, armor-sera@foot_far, armor-sera@foot_near, armor-sera@hand_far, armor-smith@arm_far_low, armor-smith@arm_near_low, armor-smith@foot_far, armor-smith@foot_near, armor-smith@hand_near, armor-studded@foot_far, armor-studded@foot_near, armor-studded@hand_near, armor-tavern-m@arm_far_low, armor-tavern-m@foot_far, armor-tavern-m@foot_near, armor-tavern-m@hand_near, armor-temple@arm_far_low, armor-temple@arm_near_low, armor-temple@foot_far, armor-temple@foot_near, armor-temple@hand_near, armor-trader@arm_far_low, armor-trader@arm_near_low, armor-trader@foot_far, armor-trader@foot_near, armor-trader@hand_near, armor-trader@skirt, armor-traveller-f@arm_near_low, armor-traveller-f@foot_far, armor-traveller-f@foot_near, armor-traveller-f@hand_near, armor-traveller@arm_far_low, armor-traveller@foot_far, armor-traveller@foot_near, armor-traveller@hand_near, armor-urchin-f@arm_far_low, armor-urchin-f@foot_far, armor-urchin-f@foot_near, armor-urchin-f@hand_near, armor-urchin@arm_far_low, armor-urchin@foot_far, armor-urchin@foot_near, armor-urchin@hand_far, armor-urchin@hand_near, armor-urchin@skirt, armor-villager-man@arm_far_low, armor-villager-man@foot_far, armor-villager-man@foot_near, armor-villager-man@hand_near, armor-villager-man@skirt, armor-villager-woman@arm_far_low, armor-villager-woman@arm_near_low, armor-villager-woman@foot_near, armor-villager-woman@hand_near, armor-watch-captain@foot_far, armor-watch-captain@foot_near, armor-watch-captain@hand_far, armor-watch-captain@hand_near, armor-watch@foot_far, armor-watch@foot_near, armor-watch@hand_far) and 256 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-8.png - an atlas page of 186 parts (armor-brannock@arm_far_low, armor-brannock@arm_far_up, armor-brannock@arm_near_low, armor-brannock@foot_near, armor-busker@arm_near_low, armor-busker@foot_far, armor-busker@foot_near, armor-chain-mail-f@arm_far_low, armor-chain-mail-f@arm_far_up, armor-chain-mail-f@arm_near_low, armor-chain-mail-f@arm_near_up, armor-chain-mail-f@skirt, armor-chain-mail@arm_far_low, armor-chain-mail@arm_near_low, armor-chain-mail@skirt, armor-chain-shirt-f@arm_far_low, armor-chain-shirt-f@arm_near_low, armor-chain-shirt-f@hand_near, armor-chain-shirt@arm_far_low, armor-chain-shirt@arm_near_low, armor-chain-shirt@hand_near, armor-child-cove-f@arm_far_low, armor-child-cove-f@arm_far_up, armor-child-cove-f@arm_near_low, armor-clerk-f@arm_far_low, armor-clerk-f@arm_far_up, armor-clerk-f@arm_near_low, armor-construct-stone@arm_far_low, armor-construct-stone@arm_near_low, armor-corra@arm_far_low, armor-corra@arm_far_up, armor-courier@arm_far_low, armor-courier@arm_far_up, armor-courier@arm_near_low, armor-courier@skirt, armor-crane-f@arm_far_low, armor-crane-f@arm_far_up, armor-crane-f@arm_near_low, armor-crane-f@arm_near_up, armor-elara@arm_far_low, armor-elara@arm_far_up, armor-elara@arm_near_low, armor-elara@hand_near, armor-elder-coat@arm_far_low, armor-elder-coat@arm_far_up, armor-elder-coat@arm_near_low, armor-elder-woman@arm_far_low, armor-elder-woman@arm_far_up, armor-elder-woman@arm_near_low, armor-fencer@arm_far_low, armor-fencer@arm_near_low, armor-fencer@hand_near, armor-glassblower@arm_far_low, armor-glassblower@arm_far_up, armor-glassblower@arm_near_low, armor-glassblower@arm_near_up, armor-glassblower@foot_near, armor-hide-f@arm_far_low, armor-hide-f@arm_far_up, armor-hide@arm_far_low, armor-hide@arm_far_up, armor-hide@arm_near_up, armor-hollowed-chief@arm_far_low, armor-hollowed-chief@arm_near_low, armor-hollowed-footman@arm_far_low, armor-hollowed-footman@arm_near_low, armor-hollowed-footman@foot_near, armor-hollowed-hexer@arm_far_low, armor-hollowed-hexer@arm_near_low, armor-hollowed-sapper@arm_far_low, armor-hollowed-sapper@arm_near_low, armor-hollowed-sapper@hand_near, armor-kael@arm_far_low, armor-kael@arm_near_low, armor-leather-f@arm_far_low, armor-leather-f@arm_far_up, armor-leather-f@arm_near_low, armor-leather-f@arm_near_up, armor-leather-f@foot_near, armor-leather@arm_far_low, armor-leather@arm_near_low, armor-leon@arm_far_low, armor-leon@arm_near_low, armor-lodge-ranger@arm_far_low, armor-lodge-ranger@arm_near_low, armor-mage-robes-f@arm_far_up, armor-mage-robes-f@arm_near_up, armor-mage-robes@arm_far_low, armor-mage-robes@arm_far_up, armor-mage-robes@arm_near_low, armor-merchant@arm_far_low, armor-merchant@arm_near_low, armor-mira@arm_far_low, armor-mira@arm_far_up, armor-noble-gown@arm_far_up, armor-noble-gown@arm_near_low, armor-noble-gown@arm_near_up, armor-noble@arm_far_low, armor-noble@arm_near_low, armor-noble@skirt, armor-padded-f@arm_far_low, armor-padded-f@arm_near_low, armor-padded@arm_far_low, armor-padded@arm_near_low, armor-pilgrim@arm_far_up, armor-pilgrim@arm_near_low, armor-plate-f@arm_far_low, armor-plate-f@arm_near_low, armor-plate-f@hand_near, armor-refugee-child@arm_far_up, armor-refugee-man-f@arm_far_low, armor-refugee-man-f@arm_far_up, armor-refugee-man-f@arm_near_low, armor-refugee-woman@arm_far_low, armor-refugee-woman@arm_far_up, armor-refugee-woman@arm_near_low, armor-road@arm_far_low, armor-road@arm_far_up, armor-road@arm_near_low, armor-royal-guard@arm_far_low, armor-royal-guard@arm_near_low, armor-royal-livery@arm_far_low, armor-royal-livery@arm_near_low, armor-royal-livery@skirt, armor-sailor@arm_far_low, armor-sailor@arm_far_up, armor-sailor@arm_near_low, armor-sailor@foot_far, armor-sailor@hand_near, armor-sb-traveller@arm_far_low, armor-sb-traveller@arm_far_up, armor-sb-traveller@arm_near_low, armor-sb-traveller@arm_near_up, armor-sb-traveller@skirt, armor-scale-f@arm_far_up, armor-scale-f@arm_near_low, armor-scale-f@arm_near_up, armor-scale-f@skirt, armor-scale@arm_far_low, armor-scale@arm_far_up, armor-scale@arm_near_low, armor-sera@arm_far_low, armor-sera@arm_far_up, armor-sera@arm_near_low, armor-sera@arm_near_up, armor-smith@arm_far_low, armor-smith@arm_near_low, armor-studded@arm_far_low, armor-studded@arm_near_low, armor-tavern-m@arm_far_low, armor-tavern-m@arm_near_low, armor-temple@arm_far_low, armor-temple@arm_far_up, armor-temple@arm_near_low, armor-trader@arm_far_low, armor-trader@arm_far_up, armor-trader@arm_near_low, armor-trader@arm_near_up, armor-traveller-f@arm_far_low, armor-traveller-f@arm_far_up, armor-traveller-f@arm_near_low, armor-traveller-f@arm_near_up, armor-traveller@arm_far_low, armor-traveller@arm_near_low, armor-urchin-f@arm_far_low, armor-urchin-f@arm_far_up, armor-urchin-f@arm_near_low, armor-urchin-f@skirt, armor-urchin@arm_far_low, armor-urchin@arm_near_low, armor-urchin@hand_far, armor-urchin@skirt, armor-valencia@arm_far_low, armor-valencia@arm_far_up, armor-valencia@arm_near_low, armor-villager-man@arm_far_low, armor-villager-man@arm_near_low, armor-villager-woman@arm_far_low, armor-villager-woman@arm_far_up, armor-villager-woman@arm_near_low, armor-watch-captain@arm_far_low, armor-watch-captain@arm_near_low, armor-watch-captain@hand_near, armor-watch@arm_far_low, armor-watch@arm_near_low, armor-watch@hand_near) and 186 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-9.png - an atlas page of 45 parts (armor-chain-mail-f@hand_far, armor-chain-shirt-f@hand_far, armor-child-cove-f@foot_far, armor-clerk-f@hand_far, armor-corra@hand_far, armor-courier@hand_far, armor-crane-f@hand_far, armor-crane-f@hand_near, armor-elara@hand_far, armor-elder-coat@hand_far, armor-elder-woman@hand_far, armor-fencer@hand_far, armor-glassblower@hand_far, armor-hollowed-footman@hand_far, armor-hollowed-sapper@hand_far, armor-leon@hand_far, armor-lodge-ranger@hand_far, armor-mage-robes-f@hand_far, armor-maid@hand_far, armor-merchant@hand_far, armor-merchant@skirt, armor-noble-gown@hand_far, armor-padded-f@hand_far, armor-padded@hand_far, armor-pilgrim@hand_far, armor-plate-f@hand_far, armor-refugee-child@hand_far, armor-refugee-man-f@hand_far, armor-refugee-woman@hand_far, armor-road@hand_far, armor-royal-livery@hand_far, armor-sailor@hand_far, armor-sailor@skirt, armor-sb-traveller@hand_far, armor-smith@hand_far, armor-studded@hand_far, armor-tavern-m@hand_far, armor-temple@hand_far, armor-trader@hand_far, armor-traveller-f@hand_far, armor-traveller@hand_far, armor-urchin-f@hand_far, armor-villager-man@hand_far, armor-villager-woman@foot_far, armor-villager-woman@hand_far) and 46 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-9.png - an atlas page of 261 parts (armor-brannock@foot_far, armor-brannock@hand_far, armor-brannock@hand_near, armor-busker@hand_far, armor-busker@hand_near, armor-chain-mail-f@foot_far, armor-chain-mail-f@foot_near, armor-chain-mail-f@hand_far, armor-chain-mail-f@hand_near, armor-chain-mail@foot_far, armor-chain-mail@foot_near, armor-chain-mail@hand_far, armor-chain-mail@hand_near, armor-chain-shirt-f@foot_far, armor-chain-shirt-f@foot_near, armor-chain-shirt-f@hand_far, armor-chain-shirt@foot_far, armor-chain-shirt@foot_near, armor-chain-shirt@hand_far, armor-child-cove-f@foot_far, armor-child-cove-f@foot_near, armor-child-cove-f@hand_far, armor-child-cove-f@hand_near, armor-child-cove-f@skirt, armor-clerk-f@foot_far, armor-clerk-f@foot_near, armor-clerk-f@hand_far, armor-clerk-f@hand_near, armor-construct-stone@foot_far, armor-construct-stone@foot_near, armor-construct-stone@hand_far, armor-construct-stone@hand_near, armor-corra@arm_near_low, armor-corra@arm_near_up, armor-corra@foot_far, armor-corra@foot_near, armor-corra@hand_far, armor-corra@hand_near, armor-courier@foot_far, armor-courier@foot_near, armor-courier@hand_far, armor-courier@hand_near, armor-crane-f@foot_far, armor-crane-f@foot_near, armor-crane-f@hand_far, armor-crane-f@hand_near, armor-elara@foot_far, armor-elara@foot_near, armor-elara@hand_far, armor-elder-coat@foot_far, armor-elder-coat@foot_near, armor-elder-coat@hand_far, armor-elder-coat@hand_near, armor-elder-woman@foot_far, armor-elder-woman@foot_near, armor-elder-woman@hand_far, armor-elder-woman@hand_near, armor-fencer@foot_far, armor-fencer@foot_near, armor-fencer@hand_far, armor-glassblower@foot_far, armor-glassblower@hand_far, armor-glassblower@hand_near, armor-hide-f@arm_near_low, armor-hide-f@foot_far, armor-hide-f@foot_near, armor-hide-f@hand_far, armor-hide-f@hand_near, armor-hide@arm_near_low, armor-hide@foot_far, armor-hide@foot_near, armor-hide@hand_far, armor-hide@hand_near, armor-hollowed-chief@foot_far, armor-hollowed-chief@foot_near, armor-hollowed-chief@hand_far, armor-hollowed-chief@hand_near, armor-hollowed-footman@foot_far, armor-hollowed-footman@hand_far, armor-hollowed-footman@hand_near, armor-hollowed-hexer@foot_far, armor-hollowed-hexer@foot_near, armor-hollowed-hexer@hand_far, armor-hollowed-hexer@hand_near, armor-hollowed-sapper@foot_far, armor-hollowed-sapper@foot_near, armor-hollowed-sapper@hand_far, armor-kael@foot_far, armor-kael@foot_near, armor-kael@hand_far, armor-kael@hand_near, armor-leather-f@foot_far, armor-leather-f@hand_far, armor-leather-f@hand_near, armor-leather@foot_far, armor-leather@foot_near, armor-leather@hand_far, armor-leather@hand_near, armor-leon@foot_far, armor-leon@foot_near, armor-leon@hand_far, armor-leon@hand_near, armor-lodge-ranger@foot_far, armor-lodge-ranger@foot_near, armor-lodge-ranger@hand_far, armor-lodge-ranger@hand_near, armor-mage-robes-f@arm_far_low, armor-mage-robes-f@arm_near_low, armor-mage-robes-f@foot_far, armor-mage-robes-f@foot_near, armor-mage-robes-f@hand_far, armor-mage-robes-f@hand_near, armor-mage-robes@foot_far, armor-mage-robes@foot_near, armor-mage-robes@hand_far, armor-mage-robes@hand_near, armor-maid@arm_far_low, armor-maid@foot_far, armor-maid@foot_near, armor-maid@hand_far, armor-maid@hand_near, armor-merchant@foot_far, armor-merchant@foot_near, armor-merchant@hand_far, armor-merchant@hand_near, armor-merchant@skirt, armor-mira@arm_near_low, armor-mira@arm_near_up, armor-mira@foot_far, armor-mira@foot_near, armor-mira@hand_far, armor-mira@hand_near, armor-noble-gown@foot_far, armor-noble-gown@foot_near, armor-noble-gown@hand_far, armor-noble-gown@hand_near, armor-noble@foot_far, armor-noble@foot_near, armor-noble@hand_far, armor-noble@hand_near, armor-padded-f@foot_far, armor-padded-f@foot_near, armor-padded-f@hand_far, armor-padded-f@hand_near, armor-padded@foot_far, armor-padded@foot_near, armor-padded@hand_far, armor-padded@hand_near, armor-pilgrim@arm_far_low, armor-pilgrim@foot_far, armor-pilgrim@foot_near, armor-pilgrim@hand_far, armor-pilgrim@hand_near, armor-plate-f@foot_far, armor-plate-f@foot_near, armor-plate-f@hand_far, armor-refugee-child@arm_far_low, armor-refugee-child@foot_far, armor-refugee-child@foot_near, armor-refugee-child@hand_far, armor-refugee-child@hand_near, armor-refugee-child@skirt, armor-refugee-man-f@foot_far, armor-refugee-man-f@foot_near, armor-refugee-man-f@hand_far, armor-refugee-man-f@hand_near, armor-refugee-woman@foot_far, armor-refugee-woman@foot_near, armor-refugee-woman@hand_far, armor-refugee-woman@hand_near, armor-road@foot_far, armor-road@foot_near, armor-road@hand_far, armor-road@hand_near, armor-road@skirt, armor-royal-guard@foot_far, armor-royal-guard@foot_near, armor-royal-guard@hand_far, armor-royal-guard@hand_near, armor-royal-livery@foot_far, armor-royal-livery@foot_near, armor-royal-livery@hand_far, armor-royal-livery@hand_near, armor-sailor@foot_near, armor-sailor@hand_far, armor-sailor@skirt, armor-sb-traveller@foot_far, armor-sb-traveller@foot_near, armor-sb-traveller@hand_far, armor-sb-traveller@hand_near, armor-scale-f@arm_far_low, armor-scale-f@foot_far, armor-scale-f@foot_near, armor-scale-f@hand_far, armor-scale-f@hand_near, armor-scale@foot_far, armor-scale@foot_near, armor-scale@hand_far, armor-scale@hand_near, armor-sera@foot_far, armor-sera@foot_near, armor-sera@hand_far, armor-sera@hand_near, armor-sera@skirt, armor-smith@foot_far, armor-smith@foot_near, armor-smith@hand_far, armor-smith@hand_near, armor-studded@foot_far, armor-studded@foot_near, armor-studded@hand_far, armor-studded@hand_near, armor-tavern-m@foot_far, armor-tavern-m@foot_near, armor-tavern-m@hand_far, armor-tavern-m@hand_near, armor-temple@foot_far, armor-temple@foot_near, armor-temple@hand_far, armor-temple@hand_near, armor-trader@foot_far, armor-trader@foot_near, armor-trader@hand_far, armor-trader@hand_near, armor-trader@skirt, armor-traveller-f@foot_far, armor-traveller-f@foot_near, armor-traveller-f@hand_far, armor-traveller-f@hand_near, armor-traveller-f@skirt, armor-traveller@foot_far, armor-traveller@foot_near, armor-traveller@hand_far, armor-traveller@hand_near, armor-urchin-f@foot_far, armor-urchin-f@foot_near, armor-urchin-f@hand_far, armor-urchin-f@hand_near, armor-urchin@foot_far, armor-urchin@foot_near, armor-urchin@hand_near, armor-valencia@arm_near_up, armor-valencia@foot_far, armor-valencia@foot_near, armor-valencia@hand_far, armor-valencia@hand_near, armor-villager-man@foot_far, armor-villager-man@foot_near, armor-villager-man@hand_far, armor-villager-man@hand_near, armor-villager-man@skirt, armor-villager-woman@foot_far, armor-villager-woman@foot_near, armor-villager-woman@hand_far, armor-villager-woman@hand_near, armor-watch-captain@foot_far, armor-watch-captain@foot_near, armor-watch-captain@hand_far, armor-watch@foot_far, armor-watch@foot_near, armor-watch@hand_far) and 261 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/base-0.png - an atlas page of 28 parts (base-female.body@arm_far_low, base-female.body@arm_far_up, base-female.body@arm_near_low, base-female.body@arm_near_up, base-female.body@foot_far, base-female.body@foot_near, base-female.body@hand_far, base-female.body@hand_near, base-female.body@leg_far_low, base-female.body@leg_far_up, base-female.body@leg_near_low, base-female.body@leg_near_up, base-female.body@torso, base-female.head, base-male.body@arm_far_low, base-male.body@arm_far_up, base-male.body@arm_near_low, base-male.body@arm_near_up, base-male.body@foot_far, base-male.body@foot_near, base-male.body@hand_far, base-male.body@hand_near, base-male.body@leg_far_low, base-male.body@leg_far_up, base-male.body@leg_near_low, base-male.body@leg_near_up, base-male.body@torso, base-male.head) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/cape-0.png - an atlas page of 1 part (cape-travelling) and 1 mask, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/face-0.png - an atlas page of 20 parts (face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10, face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10) and 20 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/face-0.png - an atlas page of 27 parts (face-cast-brannock, face-cast-corra, face-cast-kael, face-cast-leon, face-cast-mira, face-cast-sera, face-cast-valencia, face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10, face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10) and 27 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/facial-0.png - an atlas page of 72 parts (beard-01, beard-02, beard-03, beard-04, beard-05, beard-06, beard-07, beard-08, beard-09, beard-10, beard-11, beard-12, jewel-01, jewel-01-f, jewel-02, jewel-02-f, jewel-03, jewel-03-f, jewel-04, jewel-04-f, jewel-05, jewel-05-f, jewel-06, jewel-06-f, jewel-07, jewel-07-f, jewel-08, jewel-08-f, jewel-09, jewel-09-f, jewel-10, jewel-10-f, jewel-11, jewel-11-f, jewel-12, jewel-12-f, jewel-13, jewel-13-f, jewel-14, jewel-14-f, jewel-15, jewel-15-f, jewel-16, jewel-16-f, jewel-17, jewel-17-f, jewel-18, jewel-18-f, jewel-19, jewel-19-f, jewel-20, jewel-20-f, jewel-21, jewel-21-f, jewel-22, jewel-22-f, jewel-23, jewel-23-f, jewel-24, jewel-24-f, skin-01, skin-01-f, skin-02, skin-02-f, skin-03, skin-03-f, skin-04, skin-04-f, skin-05, skin-05-f, skin-06, skin-06-f) and 72 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/helm-0.png - an atlas page of 96 parts (hair-01, hair-01-f, hair-02, hair-02-f, hair-03, hair-03-f, hair-04, hair-04-f, hair-05, hair-05-f, hair-06, hair-06-f, hair-07, hair-07-f, hair-08, hair-08-f, hair-09, hair-09-f, hair-10, hair-10-f, hair-11, hair-11-f, hair-12, hair-12-f, hair-13, hair-13-f, hair-14, hair-14-f, hair-15, hair-15-f, hair-16, hair-16-f, hair-17, hair-17-f, hair-18, hair-18-f, hair-19, hair-19-f, hair-20, hair-20-f, hair-21, hair-21-f, hair-22, hair-22-f, hair-23, hair-23-f, hair-24, hair-24-f, hair-25, hair-25-f, hair-26, hair-26-f, hair-27, hair-27-f, hair-28, hair-28-f, hair-29, hair-29-f, hair-30, hair-30-f, hair-31, hair-31-f, hair-32, hair-32-f, hair-33, hair-33-f, hair-34, hair-34-f, hair-35, hair-35-f, hair-36, hair-36-f, hair-37, hair-37-f, hair-38, hair-38-f, hair-39, hair-39-f, hair-40, hair-40-f, hair-41, hair-41-f, hair-42, hair-42-f, hair-43, hair-43-f, hair-44, hair-44-f, hair-45, hair-45-f, hair-46, hair-46-f, hair-47, hair-47-f, hair-48, hair-48-f) and 96 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+Content/Characters/Parts/helm-0.png - an atlas page of 64 parts (hair-17, hair-17-f, hair-18-f, hair-19, hair-19-f, hair-20-f, hair-21, hair-21-f, hair-22, hair-22-f, hair-23, hair-23-f, hair-24, hair-24-f, hair-25, hair-25-f, hair-26, hair-26-f, hair-27, hair-27-f, hair-28, hair-28-f, hair-29, hair-29-f, hair-30, hair-30-f, hair-31, hair-31-f, hair-32, hair-32-f, hair-33, hair-33-f, hair-34, hair-34-f, hair-35, hair-35-f, hair-38, hair-38-f, hair-41, hair-41-f, hair-42-f, hair-43, hair-43-f, hair-44, hair-44-f, hair-45, hair-45-f, hair-46, hair-46-f, hair-47, hair-47-f, hair-48, hair-48-f, hair-cast-brannock-f, hair-cast-corra, hair-cast-corra-f, hair-cast-kael-f, hair-cast-leon-f, hair-cast-mira, hair-cast-mira-f, hair-cast-sera, hair-cast-sera-f, hair-cast-valencia, hair-cast-valencia-f) and 63 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+
+Content/Characters/Parts/helm-1.png - an atlas page of 46 parts (hair-01, hair-01-f, hair-02, hair-02-f, hair-03, hair-03-f, hair-04, hair-04-f, hair-05, hair-05-f, hair-06, hair-06-f, hair-07, hair-07-f, hair-08, hair-08-f, hair-09, hair-09-f, hair-10, hair-10-f, hair-11, hair-11-f, hair-12, hair-12-f, hair-13, hair-13-f, hair-14, hair-14-f, hair-15, hair-15-f, hair-16, hair-16-f, hair-18, hair-20, hair-36, hair-36-f, hair-37, hair-37-f, hair-39, hair-39-f, hair-40, hair-40-f, hair-42, hair-cast-brannock, hair-cast-kael, hair-cast-leon) and 47 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/marks-0.png - an atlas page of 24 parts (ears-01, ears-01-f, ears-02, ears-02-f, ears-03, ears-03-f, ears-04, ears-04-f, ears-05, ears-05-f, ears-06, ears-06-f, horns-01, horns-01-f, horns-02, horns-02-f, horns-03, horns-03-f, horns-04, horns-04-f, horns-05, horns-05-f, horns-06, horns-06-f) and 24 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
@@ -2540,6 +2658,10 @@ tools/source/characters/sheets/extra-sheet-07.png - extra sheet extra-sheet-07 (
 
 tools/source/characters/sheets/extra-sheet-08.png - extra sheet extra-sheet-08 (jewel-19, jewel-20, jewel-21, jewel-22, jewel-23, jewel-24), painted on tools/source/characters/extra-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
+tools/source/characters/sheets/face-sheet-cast-f01.png - face sheet face-sheet-cast-f01 (face-cast-valencia, face-cast-sera, face-cast-mira, face-cast-corra), painted on tools/source/characters/face-sheet-female.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/face-sheet-cast-m01.png - face sheet face-sheet-cast-m01 (face-cast-leon, face-cast-kael, face-cast-brannock), painted on tools/source/characters/face-sheet-male.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
 tools/source/characters/sheets/face-sheet-f01.png - face sheet face-sheet-f01 (face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10), painted on tools/source/characters/face-sheet-female.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/sheets/face-sheet-m01.png - face sheet face-sheet-m01 (face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10), painted on tools/source/characters/face-sheet-male.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
@@ -2555,6 +2677,10 @@ tools/source/characters/sheets/hair-sheet-04.png - hair sheet hair-sheet-04 (hai
 tools/source/characters/sheets/hair-sheet-05.png - hair sheet hair-sheet-05 (hair-33, hair-34, hair-35, hair-36, hair-37, hair-38, hair-39, hair-40), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/sheets/hair-sheet-06.png - hair sheet hair-sheet-06 (hair-41, hair-42, hair-43, hair-44, hair-45, hair-46, hair-47, hair-48), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for hair-47-f, hair-48-f, painted again with Google's Gemini image model by Claude at his request (2026-11-19)
+
+tools/source/characters/sheets/hair-sheet-cast-f01.png - hair sheet hair-sheet-cast-f01 (hair-cast-valencia, hair-cast-sera, hair-cast-mira, hair-cast-corra), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/hair-sheet-cast-m01.png - hair sheet hair-sheet-cast-m01 (hair-cast-leon, hair-cast-kael, hair-cast-brannock), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/extras/beard-01.png - beard-01 on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/extra-sheet-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
@@ -2747,6 +2873,20 @@ tools/source/characters/extras/jewel-22-f.png - jewel-22-f on its base's canvas,
 tools/source/characters/extras/jewel-23-f.png - jewel-23-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/extra-sheet-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
 tools/source/characters/extras/jewel-24-f.png - jewel-24-f on its base's canvas, cut by tools/part_sheet.py from cell 12 of tools/source/characters/sheets/extra-sheet-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
+
+tools/source/characters/faces/face-cast-valencia.png - face-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-sera.png - face-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-mira.png - face-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-corra.png - face-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-leon.png - face-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-kael.png - face-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-brannock.png - face-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/faces/face-f01.png - face-f01 on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
@@ -2979,6 +3119,34 @@ tools/source/characters/hairs/hair-46-f.png - hair-46-f on its base's canvas, cu
 tools/source/characters/hairs/hair-47-f.png - hair-47-f on its base's canvas, cut by tools/part_sheet.py from cell 15 of tools/source/characters/sheets/hair-sheet-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
 tools/source/characters/hairs/hair-48-f.png - hair-48-f on its base's canvas, cut by tools/part_sheet.py from cell 16 of tools/source/characters/sheets/hair-sheet-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
+
+tools/source/characters/hairs/hair-cast-valencia.png - hair-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera.png - hair-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira.png - hair-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra.png - hair-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-valencia-f.png - hair-cast-valencia-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera-f.png - hair-cast-sera-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira-f.png - hair-cast-mira-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra-f.png - hair-cast-corra-f on its base's canvas, cut by tools/part_sheet.py from cell 12 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon.png - hair-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael.png - hair-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock.png - hair-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon-f.png - hair-cast-leon-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael-f.png - hair-cast-kael-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock-f.png - hair-cast-brannock-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 <!-- end part sheets -->
 
@@ -4410,7 +4578,9 @@ Content/Rooms/cottage-b/inside/mid.png, Content/Rooms/cottage-b/inside/doors.txt
 
 art/rooms/generated/cottage-b/inside/bg-1.png - A Cottage in A Cottage, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/docks/pier/mid.png, Content/Rooms/docks/pier/doors.txt, Content/Rooms/docks/pier/thumb.png, Content/Rooms/docks/pier/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Pier in Saltwind Docks (art/rooms/generated/docks/pier/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+Content/Rooms/docks/pier/mid.png, Content/Rooms/docks/pier/doors.txt, Content/Rooms/docks/pier/thumb.png, Content/Rooms/docks/pier/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Pier in Saltwind Docks (tools/source/pixel/runtime-rooms/docks/pier/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+tools/source/pixel/runtime-rooms/docks/pier/bg-1.png - The Pier in Saltwind Docks, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
 art/rooms/generated/docks/pier/bg-1.png - The Pier in Saltwind Docks, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
@@ -4430,7 +4600,9 @@ Content/Rooms/gilded-flagon/taproom/mid.png, Content/Rooms/gilded-flagon/taproom
 
 art/rooms/generated/gilded-flagon/taproom/bg-1.png, art/rooms/generated/gilded-flagon/taproom/bg-2.png - The Taproom in The Gilded Flagon, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 2 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/gulls-wager/deck/mid.png, Content/Rooms/gulls-wager/deck/doors.txt, Content/Rooms/gulls-wager/deck/thumb.png, Content/Rooms/gulls-wager/deck/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Main Deck in The Gull's Wager (art/rooms/generated/gulls-wager/deck/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+Content/Rooms/gulls-wager/deck/mid.png, Content/Rooms/gulls-wager/deck/doors.txt, Content/Rooms/gulls-wager/deck/thumb.png, Content/Rooms/gulls-wager/deck/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Main Deck in The Gull's Wager (tools/source/pixel/runtime-rooms/gulls-wager/deck/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-1.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-2.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-3.png - The Main Deck in The Gull's Wager, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
 art/rooms/generated/gulls-wager/deck/bg-1.png, art/rooms/generated/gulls-wager/deck/bg-2.png, art/rooms/generated/gulls-wager/deck/bg-3.png - The Main Deck in The Gull's Wager, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
@@ -5556,1790 +5728,1485 @@ tools/source/characters/armors/armor-elder-woman/foot_near.png and tools/source/
 
 The following source paintings were supplied by Caleb Kiatoukaysi, made in ChatGPT with the built-in image generation tool, from the original Legend Quest designs and the batch cards. Original exports and selected repair versions are preserved under art/pixel-batch-1; source and export fingerprints are in docs/pixel-art-batch-1/generation.json. They are source candidates for the documented conversion pass, not imported runtime art. Released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/portrait-brannock.neutral.png - portrait source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portraits/brannock/portrait-brannock.angry.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portraits/brannock/portrait-brannock.disgust.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portraits/brannock/portrait-brannock.smile.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portraits/brannock/portrait-brannock.laugh.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portraits/brannock/portrait-brannock.sad.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.neutral.png - portrait source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.angry.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.disgust.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.smile.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.laugh.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-m01.sad.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.neutral.png - portrait source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.angry.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.disgust.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.smile.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.laugh.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/faces/pface-f01.sad.png - expression source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/hair/phair-04.png - hair source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/portrait-kit/collars/pcollar-armor-brannock.png - collar source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/repaints/armor-brannock.png - armour source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/creatures/gloomfang/creature-gloomfang.look.png - creature source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/emotes/emotes-01.png - emotes source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.png - room source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png - room-layer source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png - room-layer source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png - room-layer source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png - room-layer source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
-tools/source/pixel/rooms/gulls-wager/deck/life-1.png - life source; prompt and references recorded in docs/pixel-art-batch-1/prompts.json, targeted follow-ups in revisions.json. Square exports normalized with nearest-neighbour sizing by explicit owner approval, using tools/pixel/check_batch_1.py; no palette, background, pixel-grid or registration conversion applied.
 
-tools/pixel/check_batch_1.py - written by Caleb Kiatoukaysi for Legend Quest; checks source exports and records conversion warnings, and replays approved size-only normalization from preserved originals; public domain.
-tools/pixel/templates.py - written by Caleb Kiatoukaysi for Legend Quest; copied unchanged from the supplied checkout, makes the portrait and 4-by-3 sheet guides from the original base mannequins.
-tools/source/pixel/templates/portrait-template-male.png - supplied Legend Quest guide, copied unchanged from the owner’s checkout; built by tools/pixel/templates.py. Original project art and tooling credit retained.
-tools/source/pixel/templates/portrait-template-female.png - supplied Legend Quest guide, copied unchanged from the owner’s checkout; built by tools/pixel/templates.py. Original project art and tooling credit retained.
-tools/source/pixel/templates/emote-sheet.png - supplied Legend Quest guide, copied unchanged from the owner’s checkout; built by tools/pixel/templates.py. Original project art and tooling credit retained.
-tools/source/pixel/templates/life-sheet.png - supplied Legend Quest guide, copied unchanged from the owner’s checkout; built by tools/pixel/templates.py. Original project art and tooling credit retained.
-tools/source/pixel/templates/gulls-wager-deck-1.png - supplied room guide, copied unchanged from the owner’s checkout; built by tools/rooms/make_room_template.py for the first deck panel.
+(generation archive retained locally) - supplied room guide, copied unchanged from the owner’s checkout; built by tools/rooms/make_room_template.py for the first deck panel.
 
 ## Front-facing portrait series — 20 November 2026
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.neutral.png - picture1, original Brannock neutral source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the supplied front-facing template and the new portrait card. Untouched original in art/pixel-portraits; exact prompt and fingerprints in docs/pixel-art-portraits. Export normalized from1254-square to1024-square by owner-approved nearest-neighbour sizing only. Draft for owner review and subsequent pixel conversion; released for Legend Quest by its owner.
-tools/source/pixel/templates/front-facing/portrait-template-male.png - updated front-facing Legend Quest guide supplied in the owner’s checkout and copied unchanged for this portrait series; original project credit retained.
-tools/source/pixel/templates/front-facing/portrait-template-female.png - updated front-facing Legend Quest guide supplied in the owner’s checkout and copied unchanged for this portrait series; original project credit retained.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.angry.png - picture2, Brannock angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation as an expression edit of the front-facing neutral portrait. Prompt and fingerprints in docs/pixel-art-portraits; untouched original in art/pixel-portraits. Export normalized to1024-square by the owner-approved nearest-neighbour sizing method. Draft for review and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.disgust.png - picture3, Brannock Ironvein disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.smile.png - picture4, Brannock Ironvein smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.laugh.png - picture5, Brannock Ironvein laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.sad.png - picture6, Brannock Ironvein sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/pixel/portrait_sources.py - written by Caleb Kiatoukaysi for Legend Quest; parses the626-picture portrait brief, records sequential source exports and provenance, replays approved size normalization, and makes diagnostic contact sheets; public domain.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.grin.png - picture7, Brannock Ironvein grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.smirk.png - picture8, Brannock Ironvein smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.worried.png - picture9, Brannock Ironvein worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.afraid.png - picture10, Brannock Ironvein afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.cold.png - picture11, Brannock Ironvein cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.tired.png - picture12, Brannock Ironvein tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock.shock.png - picture13, Brannock Ironvein shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-clasps-gone.neutral.png - picture14, Brannock Ironvein neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-clasps-gone.sad.png - picture15, Brannock Ironvein sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-clasps-gone.angry.png - picture16, Brannock Ironvein angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-clasps-gone.smile.png - picture17, Brannock Ironvein smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-sling.neutral.png - picture18, Brannock Ironvein neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-sling.smile.png - picture19, Brannock Ironvein smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brannock/front-facing/portrait-brannock-sling.sad.png - picture20, Brannock Ironvein sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png - picture21, Sera Vantis neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.angry.png - picture22, Sera Vantis angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.disgust.png - picture23, Sera Vantis disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.smile.png - picture24, Sera Vantis smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.laugh.png - picture25, Sera Vantis laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.sad.png - picture26, Sera Vantis sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.grin.png - picture27, Sera Vantis grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.smirk.png - picture28, Sera Vantis smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.worried.png - picture29, Sera Vantis worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.afraid.png - picture30, Sera Vantis afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.cold.png - picture31, Sera Vantis cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.tired.png - picture32, Sera Vantis tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/sera/front-facing/portrait-sera.shock.png - picture33, Sera Vantis shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.neutral.png - picture34, Mira Ashgrove neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.angry.png - picture35, Mira Ashgrove angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.disgust.png - picture36, Mira Ashgrove disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.smile.png - picture37, Mira Ashgrove smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.laugh.png - picture38, Mira Ashgrove laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.sad.png - picture39, Mira Ashgrove sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.grin.png - picture40, Mira Ashgrove grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.smirk.png - picture41, Mira Ashgrove smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.worried.png - picture42, Mira Ashgrove worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.afraid.png - picture43, Mira Ashgrove afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.cold.png - picture44, Mira Ashgrove cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.tired.png - picture45, Mira Ashgrove tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira.shock.png - picture46, Mira Ashgrove shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira-young.neutral.png - picture47, Mira Ashgrove neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira-young.smile.png - picture48, Mira Ashgrove smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira-young.sad.png - picture49, Mira Ashgrove sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mira/front-facing/portrait-mira-young.afraid.png - picture50, Mira Ashgrove afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png - picture51, Kael Duskmantle neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.angry.png - picture52, Kael Duskmantle angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.disgust.png - picture53, Kael Duskmantle disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.smile.png - picture54, Kael Duskmantle smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.laugh.png - picture55, Kael Duskmantle laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.sad.png - picture56, Kael Duskmantle sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.grin.png - picture57, Kael Duskmantle grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.smirk.png - picture58, Kael Duskmantle smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.worried.png - picture59, Kael Duskmantle worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.afraid.png - picture60, Kael Duskmantle afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.cold.png - picture61, Kael Duskmantle cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.tired.png - picture62, Kael Duskmantle tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael.shock.png - picture63, Kael Duskmantle shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael-shadow.neutral.png - picture64, Kael Duskmantle neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael-shadow.angry.png - picture65, Kael Duskmantle angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael-shadow.cold.png - picture66, Kael Duskmantle cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael-shadow.smirk.png - picture67, Kael Duskmantle smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/kael/front-facing/portrait-kael-shadow.sad.png - picture68, Kael Duskmantle sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.neutral.png - picture69, Valencia Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.angry.png - picture70, Valencia Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.disgust.png - picture71, Valencia Morvaine disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.smile.png - picture72, Valencia Morvaine smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.laugh.png - picture73, Valencia Morvaine laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.sad.png - picture74, Valencia Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.grin.png - picture75, Valencia Morvaine grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.smirk.png - picture76, Valencia Morvaine smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.worried.png - picture77, Valencia Morvaine worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.afraid.png - picture78, Valencia Morvaine afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.cold.png - picture79, Valencia Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.tired.png - picture80, Valencia Morvaine tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/portrait-valencia.shock.png - picture81, Valencia Morvaine shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.neutral.png - picture69, Valencia Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.angry.png - picture70, Valencia Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.disgust.png - picture71, Valencia Morvaine disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.smile.png - picture72, Valencia Morvaine smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.laugh.png - picture73, Valencia Morvaine laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.sad.png - picture74, Valencia Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.grin.png - picture75, Valencia Morvaine grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.smirk.png - picture76, Valencia Morvaine smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.worried.png - picture77, Valencia Morvaine worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.afraid.png - picture78, Valencia Morvaine afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.cold.png - picture79, Valencia Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.tired.png - picture80, Valencia Morvaine tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia.shock.png - picture81, Valencia Morvaine shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.neutral.png - picture82, Valencia Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.smile.png - picture83, Valencia Morvaine smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.laugh.png - picture84, Valencia Morvaine laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.sad.png - picture85, Valencia Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.worried.png - picture86, Valencia Morvaine worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.angry.png - picture87, Valencia Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.shock.png - picture88, Valencia Morvaine shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-sister-vale.disgust.png - picture89, Valencia Morvaine disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-unhooded.neutral.png - picture90, Valencia Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-unhooded.angry.png - picture91, Valencia Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-unhooded.sad.png - picture92, Valencia Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-unhooded.shock.png - picture93, Valencia Morvaine shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-unhooded.cold.png - picture94, Valencia Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-child.neutral.png - picture95, Valencia Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-child.smile.png - picture96, Valencia Morvaine smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/valencia/front-facing/black-hair-red-eyes/portrait-valencia-child.sad.png - picture97, Valencia Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.neutral.png - picture98, Princess Elara Aurelian neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.angry.png - picture99, Princess Elara Aurelian angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.disgust.png - picture100, Princess Elara Aurelian disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.smile.png - picture101, Princess Elara Aurelian smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.laugh.png - picture102, Princess Elara Aurelian laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.sad.png - picture103, Princess Elara Aurelian sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.grin.png - picture104, Princess Elara Aurelian grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.smirk.png - picture105, Princess Elara Aurelian smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.worried.png - picture106, Princess Elara Aurelian worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.afraid.png - picture107, Princess Elara Aurelian afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.cold.png - picture108, Princess Elara Aurelian cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.tired.png - picture109, Princess Elara Aurelian tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara.shock.png - picture110, Princess Elara Aurelian shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.neutral.png - picture111, Princess Elara Aurelian neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.smile.png - picture112, Princess Elara Aurelian smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.smirk.png - picture113, Princess Elara Aurelian smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.angry.png - picture114, Princess Elara Aurelian angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.worried.png - picture115, Princess Elara Aurelian worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-hooded.shock.png - picture116, Princess Elara Aurelian shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.neutral.png - picture117, Princess Elara Aurelian neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.angry.png - picture118, Princess Elara Aurelian angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.sad.png - picture119, Princess Elara Aurelian sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.worried.png - picture120, Princess Elara Aurelian worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.tired.png - picture121, Princess Elara Aurelian tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.smile.png - picture122, Princess Elara Aurelian smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.shock.png - picture123, Princess Elara Aurelian shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-field.disgust.png - picture124, Princess Elara Aurelian disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-crowned.neutral.png - picture125, Princess Elara Aurelian neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-crowned.smile.png - picture126, Princess Elara Aurelian smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/elara/front-facing/portrait-elara-crowned.sad.png - picture127, Princess Elara Aurelian sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.neutral.png - picture128, King Leon neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.angry.png - picture129, King Leon angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.disgust.png - picture130, King Leon disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.smile.png - picture131, King Leon smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.laugh.png - picture132, King Leon laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.sad.png - picture133, King Leon sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.grin.png - picture134, King Leon grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.smirk.png - picture135, King Leon smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.worried.png - picture136, King Leon worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.afraid.png - picture137, King Leon afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.cold.png - picture138, King Leon cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.tired.png - picture139, King Leon tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon.shock.png - picture140, King Leon shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon-furs.neutral.png - picture141, King Leon neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon-furs.tired.png - picture142, King Leon tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon-furs.sad.png - picture143, King Leon sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon-furs.smile.png - picture144, King Leon smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/leon/front-facing/portrait-leon-furs.worried.png - picture145, King Leon worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.neutral.png - picture146, Archmage Thessaly Varn neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.angry.png - picture147, Archmage Thessaly Varn angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.disgust.png - picture148, Archmage Thessaly Varn disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.smile.png - picture149, Archmage Thessaly Varn smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.laugh.png - picture150, Archmage Thessaly Varn laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.sad.png - picture151, Archmage Thessaly Varn sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.grin.png - picture152, Archmage Thessaly Varn grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.smirk.png - picture153, Archmage Thessaly Varn smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.worried.png - picture154, Archmage Thessaly Varn worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.afraid.png - picture155, Archmage Thessaly Varn afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.cold.png - picture156, Archmage Thessaly Varn cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.tired.png - picture157, Archmage Thessaly Varn tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly.shock.png - picture158, Archmage Thessaly Varn shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/thessaly/front-facing/portrait-thessaly-crystal.neutral.png - picture159, Archmage Thessaly Varn neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.neutral.png - picture160, Captain Roderic Hale neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.angry.png - picture161, Captain Roderic Hale angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.disgust.png - picture162, Captain Roderic Hale disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.smile.png - picture163, Captain Roderic Hale smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.laugh.png - picture164, Captain Roderic Hale laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.sad.png - picture165, Captain Roderic Hale sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.grin.png - picture166, Captain Roderic Hale grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.smirk.png - picture167, Captain Roderic Hale smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.worried.png - picture168, Captain Roderic Hale worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.afraid.png - picture169, Captain Roderic Hale afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.cold.png - picture170, Captain Roderic Hale cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.tired.png - picture171, Captain Roderic Hale tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale.shock.png - picture172, Captain Roderic Hale shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.neutral.png - picture173, Captain Roderic Hale neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.angry.png - picture174, Captain Roderic Hale angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.cold.png - picture175, Captain Roderic Hale cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.worried.png - picture176, Captain Roderic Hale worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.sad.png - picture177, Captain Roderic Hale sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hale/front-facing/portrait-hale-protectorate.shock.png - picture178, Captain Roderic Hale shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.neutral.png - picture179, Commander Aldric Voss neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.angry.png - picture180, Commander Aldric Voss angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.disgust.png - picture181, Commander Aldric Voss disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.smile.png - picture182, Commander Aldric Voss smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.laugh.png - picture183, Commander Aldric Voss laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.sad.png - picture184, Commander Aldric Voss sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.shock.png - picture185, Commander Aldric Voss shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/aldric/front-facing/portrait-aldric.worried.png - picture186, Commander Aldric Voss worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.neutral.png - picture187, Brenna of Ashfall neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.angry.png - picture188, Brenna of Ashfall angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.disgust.png - picture189, Brenna of Ashfall disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.smile.png - picture190, Brenna of Ashfall smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.laugh.png - picture191, Brenna of Ashfall laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.sad.png - picture192, Brenna of Ashfall sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.grin.png - picture193, Brenna of Ashfall grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.smirk.png - picture194, Brenna of Ashfall smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.worried.png - picture195, Brenna of Ashfall worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.afraid.png - picture196, Brenna of Ashfall afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.cold.png - picture197, Brenna of Ashfall cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.tired.png - picture198, Brenna of Ashfall tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna.shock.png - picture199, Brenna of Ashfall shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna-protectorate.neutral.png - picture200, Brenna of Ashfall neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna-protectorate.angry.png - picture201, Brenna of Ashfall angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna-protectorate.cold.png - picture202, Brenna of Ashfall cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brenna/front-facing/portrait-brenna-protectorate.smirk.png - picture203, Brenna of Ashfall smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.neutral.png - picture204, Sir Corwin Halbeck neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.angry.png - picture205, Sir Corwin Halbeck angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.disgust.png - picture206, Sir Corwin Halbeck disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.smile.png - picture207, Sir Corwin Halbeck smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.laugh.png - picture208, Sir Corwin Halbeck laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.sad.png - picture209, Sir Corwin Halbeck sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.grin.png - picture210, Sir Corwin Halbeck grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.smirk.png - picture211, Sir Corwin Halbeck smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.worried.png - picture212, Sir Corwin Halbeck worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.afraid.png - picture213, Sir Corwin Halbeck afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.cold.png - picture214, Sir Corwin Halbeck cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.tired.png - picture215, Sir Corwin Halbeck tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corwin/front-facing/portrait-corwin.shock.png - picture216, Sir Corwin Halbeck shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.neutral.png - picture217, Davin neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.angry.png - picture218, Davin angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.disgust.png - picture219, Davin disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.smile.png - picture220, Davin smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.laugh.png - picture221, Davin laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.sad.png - picture222, Davin sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.shock.png - picture223, Davin shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/davin/front-facing/portrait-davin.worried.png - picture224, Davin worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.neutral.png - picture225, Mother Superior Anselle neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.angry.png - picture226, Mother Superior Anselle angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.disgust.png - picture227, Mother Superior Anselle disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.smile.png - picture228, Mother Superior Anselle smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.laugh.png - picture229, Mother Superior Anselle laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.sad.png - picture230, Mother Superior Anselle sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.shock.png - picture231, Mother Superior Anselle shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anselle/front-facing/portrait-anselle.worried.png - picture232, Mother Superior Anselle worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.neutral.png - picture233, Sister Orla neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.angry.png - picture234, Sister Orla angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.disgust.png - picture235, Sister Orla disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.smile.png - picture236, Sister Orla smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.laugh.png - picture237, Sister Orla laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.sad.png - picture238, Sister Orla sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.shock.png - picture239, Sister Orla shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/orla/front-facing/portrait-orla.worried.png - picture240, Sister Orla worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.neutral.png - picture241, Lady Isadora neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.angry.png - picture242, Lady Isadora angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.disgust.png - picture243, Lady Isadora disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.smile.png - picture244, Lady Isadora smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.laugh.png - picture245, Lady Isadora laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.sad.png - picture246, Lady Isadora sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.shock.png - picture247, Lady Isadora shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/isadora/front-facing/portrait-isadora.worried.png - picture248, Lady Isadora worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.neutral.png - picture249, Corra neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.angry.png - picture250, Corra angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.disgust.png - picture251, Corra disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.smile.png - picture252, Corra smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.laugh.png - picture253, Corra laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.sad.png - picture254, Corra sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.shock.png - picture255, Corra shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra.worried.png - picture256, Corra worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra-young.neutral.png - picture257, Corra neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra-young.smile.png - picture258, Corra smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra-young.worried.png - picture259, Corra worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/corra/front-facing/portrait-corra-young.sad.png - picture260, Corra sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.neutral.png - picture261, Maleficio neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.angry.png - picture262, Maleficio angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.disgust.png - picture263, Maleficio disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.smile.png - picture264, Maleficio smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.laugh.png - picture265, Maleficio laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.sad.png - picture266, Maleficio sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.grin.png - picture267, Maleficio grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.smirk.png - picture268, Maleficio smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.worried.png - picture269, Maleficio worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.afraid.png - picture270, Maleficio afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.cold.png - picture271, Maleficio cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.tired.png - picture272, Maleficio tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio.shock.png - picture273, Maleficio shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-young.neutral.png - picture274, Maleficio neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-young.smile.png - picture275, Maleficio smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-young.laugh.png - picture276, Maleficio laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-young.worried.png - picture277, Maleficio worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-sovereign.neutral.png - picture278, Maleficio neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-sovereign.angry.png - picture279, Maleficio angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-sovereign.laugh.png - picture280, Maleficio laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maleficio/front-facing/portrait-maleficio-sovereign.cold.png - picture281, Maleficio cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.neutral.png - picture282, Varkhul, the Hollow Knight neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.angry.png - picture283, Varkhul, the Hollow Knight angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.disgust.png - picture284, Varkhul, the Hollow Knight disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.smile.png - picture285, Varkhul, the Hollow Knight smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.laugh.png - picture286, Varkhul, the Hollow Knight laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.sad.png - picture287, Varkhul, the Hollow Knight sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.shock.png - picture288, Varkhul, the Hollow Knight shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul.worried.png - picture289, Varkhul, the Hollow Knight worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul-unmasked.neutral.png - picture290, Varkhul, the Hollow Knight neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul-unmasked.sad.png - picture291, Varkhul, the Hollow Knight sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul-unmasked.tired.png - picture292, Varkhul, the Hollow Knight tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/varkhul/front-facing/portrait-varkhul-unmasked.smile.png - picture293, Varkhul, the Hollow Knight smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.neutral.png - picture294, Lord Severin Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.angry.png - picture295, Lord Severin Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.disgust.png - picture296, Lord Severin Morvaine disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.smile.png - picture297, Lord Severin Morvaine smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.laugh.png - picture298, Lord Severin Morvaine laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.sad.png - picture299, Lord Severin Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.grin.png - picture300, Lord Severin Morvaine grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.smirk.png - picture301, Lord Severin Morvaine smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.worried.png - picture302, Lord Severin Morvaine worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.afraid.png - picture303, Lord Severin Morvaine afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.cold.png - picture304, Lord Severin Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.tired.png - picture305, Lord Severin Morvaine tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin.shock.png - picture306, Lord Severin Morvaine shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-unbound.neutral.png - picture307, Lord Severin Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-unbound.angry.png - picture308, Lord Severin Morvaine angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-unbound.laugh.png - picture309, Lord Severin Morvaine laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-unbound.cold.png - picture310, Lord Severin Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-cell.neutral.png - picture311, Lord Severin Morvaine neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-cell.sad.png - picture312, Lord Severin Morvaine sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-cell.tired.png - picture313, Lord Severin Morvaine tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-cell.cold.png - picture314, Lord Severin Morvaine cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/severin/front-facing/portrait-severin-cell.smirk.png - picture315, Lord Severin Morvaine smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.neutral.png - picture316, Vorlaith, the Unmade King neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.angry.png - picture317, Vorlaith, the Unmade King angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.disgust.png - picture318, Vorlaith, the Unmade King disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.smile.png - picture319, Vorlaith, the Unmade King smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.laugh.png - picture320, Vorlaith, the Unmade King laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.sad.png - picture321, Vorlaith, the Unmade King sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.grin.png - picture322, Vorlaith, the Unmade King grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.smirk.png - picture323, Vorlaith, the Unmade King smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.worried.png - picture324, Vorlaith, the Unmade King worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.afraid.png - picture325, Vorlaith, the Unmade King afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.cold.png - picture326, Vorlaith, the Unmade King cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.tired.png - picture327, Vorlaith, the Unmade King tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vorlaith/front-facing/portrait-vorlaith.shock.png - picture328, Vorlaith, the Unmade King shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.neutral.png - picture329, Lord Chancellor Vesper Crane neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.angry.png - picture330, Lord Chancellor Vesper Crane angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.disgust.png - picture331, Lord Chancellor Vesper Crane disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.smile.png - picture332, Lord Chancellor Vesper Crane smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.laugh.png - picture333, Lord Chancellor Vesper Crane laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.sad.png - picture334, Lord Chancellor Vesper Crane sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.grin.png - picture335, Lord Chancellor Vesper Crane grin, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.smirk.png - picture336, Lord Chancellor Vesper Crane smirk, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.worried.png - picture337, Lord Chancellor Vesper Crane worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.afraid.png - picture338, Lord Chancellor Vesper Crane afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.cold.png - picture339, Lord Chancellor Vesper Crane cold, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.tired.png - picture340, Lord Chancellor Vesper Crane tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/crane/front-facing/portrait-crane.shock.png - picture341, Lord Chancellor Vesper Crane shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.neutral.png - picture342, Vesk neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.angry.png - picture343, Vesk angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.disgust.png - picture344, Vesk disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.smile.png - picture345, Vesk smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.laugh.png - picture346, Vesk laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.sad.png - picture347, Vesk sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.shock.png - picture348, Vesk shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vesk/front-facing/portrait-vesk.worried.png - picture349, Vesk worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.neutral.png - picture350, Vreya neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.angry.png - picture351, Vreya angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.disgust.png - picture352, Vreya disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.smile.png - picture353, Vreya smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.laugh.png - picture354, Vreya laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.sad.png - picture355, Vreya sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.shock.png - picture356, Vreya shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/vreya/front-facing/portrait-vreya.worried.png - picture357, Vreya worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.neutral.png - picture358, Mordain neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.angry.png - picture359, Mordain angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.disgust.png - picture360, Mordain disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.smile.png - picture361, Mordain smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.laugh.png - picture362, Mordain laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.sad.png - picture363, Mordain sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.shock.png - picture364, Mordain shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mordain/front-facing/portrait-mordain.worried.png - picture365, Mordain worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.neutral.png - picture366, Bosun Grell neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.angry.png - picture367, Bosun Grell angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.disgust.png - picture368, Bosun Grell disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.smile.png - picture369, Bosun Grell smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.laugh.png - picture370, Bosun Grell laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.sad.png - picture371, Bosun Grell sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.shock.png - picture372, Bosun Grell shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/grell/front-facing/portrait-grell.worried.png - picture373, Bosun Grell worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.neutral.png - picture374, Mother Gannet neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.angry.png - picture375, Mother Gannet angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.disgust.png - picture376, Mother Gannet disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.smile.png - picture377, Mother Gannet smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.laugh.png - picture378, Mother Gannet laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.sad.png - picture379, Mother Gannet sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.shock.png - picture380, Mother Gannet shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/gannet/front-facing/portrait-gannet.worried.png - picture381, Mother Gannet worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.neutral.png - picture382, Lord Harrow of Heronsgate neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.angry.png - picture383, Lord Harrow of Heronsgate angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.disgust.png - picture384, Lord Harrow of Heronsgate disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.smile.png - picture385, Lord Harrow of Heronsgate smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.laugh.png - picture386, Lord Harrow of Heronsgate laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.sad.png - picture387, Lord Harrow of Heronsgate sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.shock.png - picture388, Lord Harrow of Heronsgate shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/harrow/front-facing/portrait-harrow.worried.png - picture389, Lord Harrow of Heronsgate worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.neutral.png - picture390, Old Tomas neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.angry.png - picture391, Old Tomas angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.disgust.png - picture392, Old Tomas disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.smile.png - picture393, Old Tomas smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.laugh.png - picture394, Old Tomas laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.sad.png - picture395, Old Tomas sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.shock.png - picture396, Old Tomas shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.worried.png - picture397, Old Tomas worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.neutral.png - picture398, Captain Odelle Marsh neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.angry.png - picture399, Captain Odelle Marsh angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.disgust.png - picture400, Captain Odelle Marsh disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.smile.png - picture401, Captain Odelle Marsh smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.laugh.png - picture402, Captain Odelle Marsh laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.sad.png - picture403, Captain Odelle Marsh sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.shock.png - picture404, Captain Odelle Marsh shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.worried.png - picture405, Captain Odelle Marsh worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.neutral.png - picture406, Ruck neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.angry.png - picture407, Ruck angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.disgust.png - picture408, Ruck disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.smile.png - picture409, Ruck smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.laugh.png - picture410, Ruck laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.sad.png - picture411, Ruck sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.shock.png - picture412, Ruck shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ruck/front-facing/portrait-ruck.worried.png - picture413, Ruck worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.neutral.png - picture414, Questmaster Fennick neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.angry.png - picture415, Questmaster Fennick angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.disgust.png - picture416, Questmaster Fennick disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.smile.png - picture417, Questmaster Fennick smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.laugh.png - picture418, Questmaster Fennick laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.sad.png - picture419, Questmaster Fennick sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.shock.png - picture420, Questmaster Fennick shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/fennick/front-facing/portrait-fennick.worried.png - picture421, Questmaster Fennick worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.neutral.png - picture422, Sergeant Brisk neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.angry.png - picture423, Sergeant Brisk angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.disgust.png - picture424, Sergeant Brisk disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.smile.png - picture425, Sergeant Brisk smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.laugh.png - picture426, Sergeant Brisk laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.sad.png - picture427, Sergeant Brisk sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.shock.png - picture428, Sergeant Brisk shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/brisk/front-facing/portrait-brisk.worried.png - picture429, Sergeant Brisk worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.neutral.png - picture430, Pip the Potboy neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.angry.png - picture431, Pip the Potboy angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.disgust.png - picture432, Pip the Potboy disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.smile.png - picture433, Pip the Potboy smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.laugh.png - picture434, Pip the Potboy laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.sad.png - picture435, Pip the Potboy sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.shock.png - picture436, Pip the Potboy shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pip/front-facing/portrait-pip.worried.png - picture437, Pip the Potboy worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.neutral.png - picture438, Osric Penhallow neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.angry.png - picture439, Osric Penhallow angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.disgust.png - picture440, Osric Penhallow disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.smile.png - picture441, Osric Penhallow smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.laugh.png - picture442, Osric Penhallow laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.sad.png - picture443, Osric Penhallow sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.shock.png - picture444, Osric Penhallow shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/osric/front-facing/portrait-osric.worried.png - picture445, Osric Penhallow worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.neutral.png - picture446, Maud Tolley neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.angry.png - picture447, Maud Tolley angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.disgust.png - picture448, Maud Tolley disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.smile.png - picture449, Maud Tolley smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.laugh.png - picture450, Maud Tolley laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.sad.png - picture451, Maud Tolley sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.shock.png - picture452, Maud Tolley shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maud/front-facing/portrait-maud.worried.png - picture453, Maud Tolley worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.neutral.png - picture454, Wren neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.angry.png - picture455, Wren angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.disgust.png - picture456, Wren disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.smile.png - picture457, Wren smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.laugh.png - picture458, Wren laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.sad.png - picture459, Wren sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.shock.png - picture460, Wren shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/wren/front-facing/portrait-wren.worried.png - picture461, Wren worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.neutral.png - picture462, Ranger Tamsin neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.angry.png - picture463, Ranger Tamsin angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.disgust.png - picture464, Ranger Tamsin disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.smile.png - picture465, Ranger Tamsin smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.laugh.png - picture466, Ranger Tamsin laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.sad.png - picture467, Ranger Tamsin sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.shock.png - picture468, Ranger Tamsin shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tamsin/front-facing/portrait-tamsin.worried.png - picture469, Ranger Tamsin worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.neutral.png - picture470, Master Imra Vell neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.angry.png - picture471, Master Imra Vell angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.disgust.png - picture472, Master Imra Vell disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.smile.png - picture473, Master Imra Vell smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.laugh.png - picture474, Master Imra Vell laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.sad.png - picture475, Master Imra Vell sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.shock.png - picture476, Master Imra Vell shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/imra-vell/front-facing/portrait-imra-vell.worried.png - picture477, Master Imra Vell worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.neutral.png - picture478, Hedda neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.angry.png - picture479, Hedda angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.disgust.png - picture480, Hedda disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.smile.png - picture481, Hedda smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.laugh.png - picture482, Hedda laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.sad.png - picture483, Hedda sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.shock.png - picture484, Hedda shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hedda/front-facing/portrait-hedda.worried.png - picture485, Hedda worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.neutral.png - picture486, Lise neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.angry.png - picture487, Lise angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.disgust.png - picture488, Lise disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.smile.png - picture489, Lise smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.laugh.png - picture490, Lise laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.sad.png - picture491, Lise sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.shock.png - picture492, Lise shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-refugee-child.worried.png - picture493, Lise worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-lise-aged.neutral.png - picture494, Lise neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-lise-aged.shock.png - picture495, Lise shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-lise-aged.afraid.png - picture496, Lise afraid, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-child/front-facing/portrait-lise-aged.sad.png - picture497, Lise sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.neutral.png - picture498, Garrick neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.angry.png - picture499, Garrick angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.disgust.png - picture500, Garrick disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.smile.png - picture501, Garrick smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.laugh.png - picture502, Garrick laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.sad.png - picture503, Garrick sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.shock.png - picture504, Garrick shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/garrick/front-facing/portrait-garrick.worried.png - picture505, Garrick worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.neutral.png - picture506, Hester Hollis neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.angry.png - picture507, Hester Hollis angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.disgust.png - picture508, Hester Hollis disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.smile.png - picture509, Hester Hollis smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.laugh.png - picture510, Hester Hollis laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.sad.png - picture511, Hester Hollis sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.shock.png - picture512, Hester Hollis shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hester/front-facing/portrait-hester.worried.png - picture513, Hester Hollis worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.neutral.png - picture514, Tobin Ashgrove neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.angry.png - picture515, Tobin Ashgrove angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.disgust.png - picture516, Tobin Ashgrove disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.smile.png - picture517, Tobin Ashgrove smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.laugh.png - picture518, Tobin Ashgrove laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.sad.png - picture519, Tobin Ashgrove sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.shock.png - picture520, Tobin Ashgrove shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin.worried.png - picture521, Tobin Ashgrove worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin-levy.neutral.png - picture522, Tobin Ashgrove neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin-levy.tired.png - picture523, Tobin Ashgrove tired, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin-levy.sad.png - picture524, Tobin Ashgrove sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin-levy.shock.png - picture525, Tobin Ashgrove shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/tobin/front-facing/portrait-tobin-levy.smile.png - picture526, Tobin Ashgrove smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.neutral.png - picture527, Hobb neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.angry.png - picture528, Hobb angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.disgust.png - picture529, Hobb disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.smile.png - picture530, Hobb smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.laugh.png - picture531, Hobb laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.sad.png - picture532, Hobb sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.shock.png - picture533, Hobb shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hobb/front-facing/portrait-hobb.worried.png - picture534, Hobb worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.neutral.png - picture535, Pedlar Mags neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.angry.png - picture536, Pedlar Mags angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.disgust.png - picture537, Pedlar Mags disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.smile.png - picture538, Pedlar Mags smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.laugh.png - picture539, Pedlar Mags laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.sad.png - picture540, Pedlar Mags sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.shock.png - picture541, Pedlar Mags shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/mags/front-facing/portrait-mags.worried.png - picture542, Pedlar Mags worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.neutral.png - picture543, Pell neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.angry.png - picture544, Pell angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.disgust.png - picture545, Pell disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.smile.png - picture546, Pell smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.laugh.png - picture547, Pell laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.sad.png - picture548, Pell sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.shock.png - picture549, Pell shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/pell/front-facing/portrait-pell.worried.png - picture550, Pell worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.neutral.png - picture551, Ide neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.angry.png - picture552, Ide angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.disgust.png - picture553, Ide disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.smile.png - picture554, Ide smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.laugh.png - picture555, Ide laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.sad.png - picture556, Ide sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.shock.png - picture557, Ide shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ide/front-facing/portrait-ide.worried.png - picture558, Ide worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.neutral.png - picture559, Maren neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.angry.png - picture560, Maren angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.disgust.png - picture561, Maren disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.smile.png - picture562, Maren smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.laugh.png - picture563, Maren laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.sad.png - picture564, Maren sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.shock.png - picture565, Maren shock, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/maren-elder/front-facing/portrait-maren-elder.worried.png - picture566, Maren worried, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.neutral.png - picture567, Netty the Net-Mender neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.angry.png - picture568, Netty the Net-Mender angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.disgust.png - picture569, Netty the Net-Mender disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.smile.png - picture570, Netty the Net-Mender smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.laugh.png - picture571, Netty the Net-Mender laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/netty/front-facing/portrait-netty.sad.png - picture572, Netty the Net-Mender sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.neutral.png - picture573, Lark the Busker neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.angry.png - picture574, Lark the Busker angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.disgust.png - picture575, Lark the Busker disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.smile.png - picture576, Lark the Busker smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.laugh.png - picture577, Lark the Busker laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lark/front-facing/portrait-lark.sad.png - picture578, Lark the Busker sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.neutral.png - picture579, Ilsa Fenwright neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.angry.png - picture580, Ilsa Fenwright angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.disgust.png - picture581, Ilsa Fenwright disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.smile.png - picture582, Ilsa Fenwright smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.laugh.png - picture583, Ilsa Fenwright laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/ilsa/front-facing/portrait-ilsa.sad.png - picture584, Ilsa Fenwright sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.neutral.png - picture585, Guardsman Oswin neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.angry.png - picture586, Guardsman Oswin angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.disgust.png - picture587, Guardsman Oswin disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.smile.png - picture588, Guardsman Oswin smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.laugh.png - picture589, Guardsman Oswin laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/oswin/front-facing/portrait-oswin.sad.png - picture590, Guardsman Oswin sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.neutral.png - picture591, Sister Hesper neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.angry.png - picture592, Sister Hesper angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.disgust.png - picture593, Sister Hesper disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.smile.png - picture594, Sister Hesper smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.laugh.png - picture595, Sister Hesper laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/hesper/front-facing/portrait-hesper.sad.png - picture596, Sister Hesper sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.neutral.png - picture597, Hessa the Barkeep neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.angry.png - picture598, Hessa the Barkeep angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.disgust.png - picture599, Hessa the Barkeep disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.smile.png - picture600, Hessa the Barkeep smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.laugh.png - picture601, Hessa the Barkeep laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/anvil-barkeep/front-facing/portrait-anvil-barkeep.sad.png - picture602, Hessa the Barkeep sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.neutral.png - picture603, Old Aurek neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.angry.png - picture604, Old Aurek angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.disgust.png - picture605, Old Aurek disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.smile.png - picture606, Old Aurek smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.laugh.png - picture607, Old Aurek laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-1/front-facing/portrait-refugee-1.sad.png - picture608, Old Aurek sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.neutral.png - picture609, Teodor neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.angry.png - picture610, Teodor angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.disgust.png - picture611, Teodor disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.smile.png - picture612, Teodor smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.laugh.png - picture613, Teodor laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-2/front-facing/portrait-refugee-2.sad.png - picture614, Teodor sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.neutral.png - picture615, Yselle the Glassblower neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.angry.png - picture616, Yselle the Glassblower angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.disgust.png - picture617, Yselle the Glassblower disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.smile.png - picture618, Yselle the Glassblower smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.laugh.png - picture619, Yselle the Glassblower laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/refugee-3/front-facing/portrait-refugee-3.sad.png - picture620, Yselle the Glassblower sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.neutral.png - picture621, The recruit neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.angry.png - picture622, The recruit angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.disgust.png - picture623, The recruit disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.smile.png - picture624, The recruit smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.laugh.png - picture625, The recruit laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/recruit/front-facing/portrait-recruit.sad.png - picture626, The recruit sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.neutral.png - picture627, The Trader neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.angry.png - picture628, The Trader angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.disgust.png - picture629, The Trader disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.smile.png - picture630, The Trader smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.laugh.png - picture631, The Trader laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/trader/front-facing/portrait-trader.sad.png - picture632, The Trader sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.neutral.png - picture633, The Smith of Halden's Forge neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.angry.png - picture634, The Smith of Halden's Forge angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.disgust.png - picture635, The Smith of Halden's Forge disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.smile.png - picture636, The Smith of Halden's Forge smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.laugh.png - picture637, The Smith of Halden's Forge laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/smith/front-facing/portrait-smith.sad.png - picture638, The Smith of Halden's Forge sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.neutral.png - picture639, The Chandler neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.angry.png - picture640, The Chandler angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.disgust.png - picture641, The Chandler disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.smile.png - picture642, The Chandler smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.laugh.png - picture643, The Chandler laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/shopkeeper/front-facing/portrait-shopkeeper.sad.png - picture644, The Chandler sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.neutral.png - picture645, The Innkeeper neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.angry.png - picture646, The Innkeeper angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.disgust.png - picture647, The Innkeeper disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.smile.png - picture648, The Innkeeper smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.laugh.png - picture649, The Innkeeper laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/innkeeper/front-facing/portrait-innkeeper.sad.png - picture650, The Innkeeper sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.neutral.png - picture651, The Spice Seller neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.angry.png - picture652, The Spice Seller angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.disgust.png - picture653, The Spice Seller disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.smile.png - picture654, The Spice Seller smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.laugh.png - picture655, The Spice Seller laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/spice-seller/front-facing/portrait-spice-seller.sad.png - picture656, The Spice Seller sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.neutral.png - picture657, The Flower Seller neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.angry.png - picture658, The Flower Seller angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.disgust.png - picture659, The Flower Seller disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.smile.png - picture660, The Flower Seller smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.laugh.png - picture661, The Flower Seller laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/flower-seller/front-facing/portrait-flower-seller.sad.png - picture662, The Flower Seller sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.neutral.png - picture663, The Lookout neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.angry.png - picture664, The Lookout angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.disgust.png - picture665, The Lookout disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.smile.png - picture666, The Lookout smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.laugh.png - picture667, The Lookout laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/lookout/front-facing/portrait-lookout.sad.png - picture668, The Lookout sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.neutral.png - picture669, Red Gull Thug neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.angry.png - picture670, Red Gull Thug angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.disgust.png - picture671, Red Gull Thug disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.smile.png - picture672, Red Gull Thug smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.laugh.png - picture673, Red Gull Thug laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/red-gull/front-facing/portrait-red-gull.sad.png - picture674, Red Gull Thug sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.neutral.png - picture675, Royal Messenger neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.angry.png - picture676, Royal Messenger angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.disgust.png - picture677, Royal Messenger disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.smile.png - picture678, Royal Messenger smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.laugh.png - picture679, Royal Messenger laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-messenger/front-facing/portrait-royal-messenger.sad.png - picture680, Royal Messenger sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.neutral.png - picture681, Royal Guard neutral, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.angry.png - picture682, Royal Guard angry, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.disgust.png - picture683, Royal Guard disgust, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.smile.png - picture684, Royal Guard smile, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.laugh.png - picture685, Royal Guard laugh, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/portraits/royal-guard/front-facing/portrait-royal-guard.sad.png - picture686, Royal Guard sad, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation from the ordered portrait brief. Original and reference/export fingerprints retained in art/pixel-portraits and docs/pixel-art-portraits; owner-approved nearest-neighbour export sizing only. Source draft for pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/gulls-wager/deck/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/harbourside/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/fish-market/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/pier/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/pier/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/pier/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/pier/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/docks/pier/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/gate-plaza/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/festival-square/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/lantern-market/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/farmland/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/road/fork/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/edge/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-2.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-2.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-2.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-2.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-2.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-3.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-3.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-3.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-3.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/deep/bg-3.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/camp/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/camp/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/camp/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/camp/bg-1.mid.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/mirewood/camp/bg-1.fg.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.sky.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
 
-tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png - batch 2 room source, supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Prompt, originals and fingerprints retained in docs/pixel-art-batch-2-rooms and art/pixel-batch-2-rooms. Source draft awaiting alignment and pixel conversion; released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-traveller-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-sb-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+tools/source/pixel/sprites/armors/armor-sera.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mira.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-kael.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-brannock.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-corra.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-leon.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-leather.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-hide.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-chain-mail.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-mage-robes.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-leather-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-hide-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-chain-mail-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-mage-robes-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-valencia.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Imported through tools/import_parts.py and tools/pixel_head_fit.py into the runtime character atlas. Released for Legend Quest by its owner.
+`tools/source/characters/pixel-runtime.json` — named cast recipes and source mappings, written for Legend Quest by Caleb Kiatoukaysi.
+`tools/pixel_head_fit.py` and `tools/review_head_fit.py` — actual model-head fitting, palette-preserving hair seam repair and atlas QA, written for Legend Quest by Caleb Kiatoukaysi; public domain.
+tools/pixel/cut_gold_braid.py - deterministic alpha-layer conversion of the owner-supplied Sera hair, written for Legend Quest; public domain.
