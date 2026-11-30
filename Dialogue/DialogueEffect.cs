@@ -134,7 +134,8 @@ public readonly record struct DialogueEffect(EffectKind Kind, string Id, int Amo
         {
             _ when string.IsNullOrWhiteSpace(Id) => "names nothing",
             EffectKind.AddMeter or EffectKind.SetMeter when !Meters.Exists(Id) => $"names a meter, {Id}, that doesn't exist",
-            EffectKind.GiveItem or EffectKind.TakeItem when !KeyItems.Exists(Id) => $"names an item, {Id}, that doesn't exist",
+            EffectKind.GiveItem when !KeyItems.Exists(Id) && !ItemCatalog.Exists(Id) => $"names an item, {Id}, that doesn't exist",
+            EffectKind.TakeItem when !KeyItems.Exists(Id) => $"names an item, {Id}, that doesn't exist",
             EffectKind.Recruit when !Origins.Exists(Id) => $"recruits {Id}, who has no origin",
             EffectKind.Swap when Id.Split(' ') is not [_, _] => $"swaps '{Id}', which isn't who's waiting and whose place they take",
             EffectKind.Swap when Id.Split(' ') is [string waiting, string member] && (!Origins.Exists(waiting) || !Origins.Exists(member)) => $"swaps '{Id}', and one of them has no origin",

@@ -517,7 +517,7 @@ public class DialogueScreen : GameScreen
 
             case DialogueEventKind.Item:
                 if (happened.Amount == 0) break;
-                _toast.Show("Received  ·  " + KeyItems.Get(happened.Id).Name);
+                _toast.Show("Received  ·  " + (KeyItems.Exists(happened.Id) ? KeyItems.Get(happened.Id).Name : Items.ItemCatalog.Get(happened.Id).Name));
                 _audio.Play(Sfx.Pickup);
                 break;
 

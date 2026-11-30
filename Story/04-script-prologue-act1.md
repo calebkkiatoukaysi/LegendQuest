@@ -138,6 +138,7 @@ The guided fight as built. {sb}'s barks:
 ! fade out 1 · backdrop questeria-dawn · fade in 1
 ODELLE: There she is. Questeria. Pretty from out here.
 ODELLE: Keep a hand on your purses once you're in.
+ODELLE: Here. Two draughts from the ship's chest, for whatever's waiting on the pier.  ~ give healing-potion · give healing-potion
 SB (smile): Look at the size of it.
 CHAPTER: Prologue  ·  Two Names, One Oath  ~ rest · set prologue-done · travel docks start
 ```

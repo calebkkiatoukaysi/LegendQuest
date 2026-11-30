@@ -171,6 +171,8 @@ class Tables:
         if not self.origins:
             raise Fatal("found no origins in Characters/Origins.cs")
         self.key_items = _ids("Story/KeyItems.cs", r'^\s*new\("([a-z0-9][\w-]*)",', "key items")
+        # Things for the bag a conversation can give (a potion): every id the item catalog spells out.
+        self.bag_items = set(re.findall(r'"([a-z0-9][\w-]*)"', _read("Items/ItemCatalog.cs")))
         self.paintings = _ids("Story/Paintings.cs", r'^\s*\["([a-z0-9][\w-]*)"\]\s*=', "paintings")
         meters = _read("Story/Meters.cs")
         consts = _consts(meters)
@@ -418,7 +420,7 @@ def parse_effect(e, s, n, tables):
     if verb in one_id:
         if not takes(1, "one id"):
             return []
-        if verb in ("give", "take") and words[1] not in tables.key_items:
+        if verb in ("give", "take") and words[1] not in tables.key_items and not (verb == "give" and words[1] in tables.bag_items):
             s.note(n, f"`{e}`: {words[1]} isn't in Story/KeyItems.cs yet", WARN)
         out = [f"DialogueEffect.{one_id[verb]}({cs_str(words[1])})"]
         if verb == "rejoin" and words[1] in REJOIN_BUMPS:

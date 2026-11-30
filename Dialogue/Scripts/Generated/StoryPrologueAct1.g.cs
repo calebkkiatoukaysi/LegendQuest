@@ -182,6 +182,12 @@ public static class StoryPrologueAct1
                 Painting = "questeria-dawn",
             },
             new() { Speaker = "odelle", Line = "Keep a hand on your purses once you're in.", Painting = "questeria-dawn" },
+            new()
+            {
+                Speaker = "odelle", Line = "Here. Two draughts from the ship's chest, for whatever's waiting on the pier.",
+                Effects = new[] { DialogueEffect.Give("healing-potion"), DialogueEffect.Give("healing-potion") },
+                Painting = "questeria-dawn",
+            },
             new() { Speaker = Origins.SoulBound, Expression = "smile", Line = "Look at the size of it.", Painting = "questeria-dawn" },
             new()
             {
