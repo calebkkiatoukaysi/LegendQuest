@@ -37,14 +37,17 @@ public static class EnemyCatalog
         // Each takes two hits to put down (13 hit points, past almost any single level-1 hit), so you
         // and the Soul-Bound both get to hit the same one and the Soul-Link fills, twice, before the
         // last of them; and their grasp only chills (1d2), so going down while you learn takes a lot
-        // of bad luck.
+        // of bad luck. In real time they swing every 3 s at +4 (not the usual quick 2 s at +10) and have
+        // 8 times their hit dice: at the usual numbers three of them on a 12 hit point Shadowstep or Skald
+        // put it down every few seconds, and a Skald and a Wildcaller together lost the tutorial three
+        // times in four.
         new()
         {
             Id = "sea-wraith", Name = "Sea-wraith", Creature = "sea-wraith", ArmourClass = 10, HitDice = Dice("3d8"), Speed = 7.5f,
             Scores = new AbilityScores { Strength = 10, Dexterity = 10, Constitution = 10, Intelligence = 6, Wisdom = 10, Charisma = 6 },
             Attacks = new[] { new EnemyAttack("Clammy Grasp", 2, Dice("1d2"), DamageType.Cold, Reach.Melee, WeaponProperty.None) },
             LootTable = "sea-wraith", Xp = 25,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Undead = true, HpScale = 9f,
+            AttackMs = 3000, Weapon = WeaponKind.Unarmed, Undead = true, HpScale = 8f, HitShift = 4,
         },
 
         // A1-C1-01: the Red Gulls shaking Tomas down, and their bosun. Still a brawl with cudgels, but in

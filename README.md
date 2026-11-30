@@ -893,6 +893,10 @@ dotnet run -- --simulate a1-c1-01-gulls@rogue+druid # the same with a class in t
 dotnet run -- --simulate skill:glasswright-refract # the self-test's scripted fight for one skill, its whole log
 ```
 
+Set `LQ_SIM_POTIONS` to fight with that many healing potions in the bag instead of two (`0` is a party
+that drank theirs in the fight before, which is how a game really comes off the tutorial without
+Odelle's two).
+
 `--simulate` opens no window and drives the real-time engine (`Combat/Realtime/BattleSimulator`).
 Each run lines up the party the story would have there (you as a Swordhand, the Soul-Bound as a
 Shadowstep, and the companions who'd be with you) at `LevelTable.Expected` and the class rank the
@@ -960,7 +964,7 @@ every time):
 | Encounter | Kind | Lv | Won | Seconds | Who goes down most | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | `p-05-wraiths` | Tutorial | 1 | 100% | 29 | you, 10% | pass |
-| `a1-c1-01-gulls` | Story | 1 | 97% | 30 | you, 14% | pass |
+| `a1-c1-01-gulls` | Story | 1 | 99% | 29 | you, 6% | too easy (with Tomas sooner, so the other classes win 70 to 98%) |
 | `a1-c2-01-gloomfangs` | Story | 2 | 97% | 34 | you, 21% | pass |
 | `a1-c2-02-thornmother` | Boss | 2 | 87% (91% with the wardens) | 93 | the Soul-Bound, 54% | pass |
 | `a1-c2-02-guard-wave` | Story | 2 | 97% | 44 | the Soul-Bound, 18% | pass |
@@ -1053,7 +1057,7 @@ that move a fight; the damage scale only starts to matter above about a third.
 
 | Foe | Hit points × | Damage × | To-hit + |
 | --- | --- | --- | --- |
-| Sea-wraith | 9 | 0.23 | 10 |
+| Sea-wraith | 8 (a swing every 3 s) | 0.23 | 4 |
 | Red Gull thug | 7.5 | 0.24 | 8 |
 | Bosun Grell | 8 | 0.25 | 8 |
 | Gloomfang wolf | 7 | 0.25 | 10 |

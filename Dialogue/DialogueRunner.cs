@@ -198,7 +198,9 @@ public sealed class DialogueRunner
                     break;
 
                 case EffectKind.GiveItem:
-                    if (!_game.Items.Contains(effect.Id)) _game.Items.Add(effect.Id);
+                    // A key item goes with the key items; anything else the game sells or drops (a potion) goes in the bag.
+                    if (!LegendQuest.Story.KeyItems.Exists(effect.Id) && LegendQuest.Items.ItemCatalog.Exists(effect.Id)) _game.Bag.Add(effect.Id, 1);
+                    else if (!_game.Items.Contains(effect.Id)) _game.Items.Add(effect.Id);
                     _events.Add(new DialogueEvent(DialogueEventKind.Item, effect.Id, 1));
                     break;
 

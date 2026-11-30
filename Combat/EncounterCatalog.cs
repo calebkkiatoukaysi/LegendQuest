@@ -64,14 +64,15 @@ public static partial class EncounterCatalog
             Supports = new[]
             {
                 new EncounterSupport("odelle-crew", "Odelle's crew", "odelle",
-                    new SupportAbility("A boat-hook: 1d6 to a wraith", SupportTarget.RandomFoe, Dice("1d6"), DamageType.Piercing)),
+                    new SupportAbility("A boat-hook: 2d6 to a wraith", SupportTarget.RandomFoe, Dice("2d6"), DamageType.Piercing)) { EverySeconds = 4 },
             },
         },
 
         // A1-C1-01: the three thugs and Grell, round Tomas on the docks. A brawl with cudgels, so
         // nobody dies in it: Grell's got to be on his knees after, begging, and nobody's soul-bound
         // friend is beaten to death in their first hour ashore. Grell's at the front of his Gulls, and
-        // from the third round Tomas has had enough of them and gets his net out.
+        // Tomas soon has had enough of them and gets his net out: from 4 s, one Gull every 5 s for 4 s,
+        // since four on two swamped every class but the Swordhand (an Arcanist won 60%, a Hexblade 54%).
         new()
         {
             Id = "a1-c1-01-gulls", Name = "The Red Gulls", Victory = Act1Chapter1.GullsBeaten, Then = "a1-c1-01-gulls-after", Nonlethal = true,
@@ -83,9 +84,9 @@ public static partial class EncounterCatalog
             Supports = new[]
             {
                 new EncounterSupport("tomas", "Old Tomas", "tomas",
-                    new SupportAbility("A net over one Gull: Restrained 3 s", SupportTarget.RandomFoe, DiceExpression.None, DamageType.Bludgeoning,
-                        ConditionId.Restrained, 1) { ConditionMs = 3000 },
-                    FromRound: 3) { FromSeconds = 8, EverySeconds = 8 },
+                    new SupportAbility("A net over one Gull: Restrained 4 s", SupportTarget.RandomFoe, DiceExpression.None, DamageType.Bludgeoning,
+                        ConditionId.Restrained, 1) { ConditionMs = 4000 },
+                    FromRound: 3) { FromSeconds = 4, EverySeconds = 5 },
             },
         },
 

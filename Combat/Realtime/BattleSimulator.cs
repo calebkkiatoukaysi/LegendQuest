@@ -62,8 +62,8 @@ public static partial class BattleSimulator
     /// <summary>The fight time after which a fight still going counts as unfinished.</summary>
     public const int CapMs = 600_000;
 
-    /// <summary>The healing potions in the bag at the start of every run.</summary>
-    private const int StartingPotions = 2;
+    /// <summary>The healing potions in the bag at the start of every run: two, or LQ_SIM_POTIONS if it's set (0 is a party that drank theirs in the last fight).</summary>
+    private static readonly int StartingPotions = int.TryParse(System.Environment.GetEnvironmentVariable("LQ_SIM_POTIONS"), out int p) ? p : 2;
 
     /// <summary>How far under Balanced's band Tactician is expected to land.</summary>
     private const double TacticianDrop = 0.15;
@@ -161,7 +161,7 @@ public static partial class BattleSimulator
         ulong seed = RunSeed(encounter, run, false);
         List<PartyMember> party = Party(encounter, youAs);
         var bag = new Inventory(new List<ItemStack>());
-        bag.Add(ItemCatalog.HealingPotion, StartingPotions);
+        if (StartingPotions > 0) bag.Add(ItemCatalog.HealingPotion, StartingPotions);
         var battle = new Battle(encounter, BattleRoster.Build(encounter, party), new BattleRules(difficulty, null, null, bag) { HumanHandicap = true }, seed);
         Console.WriteLine($"Trace of {encounter.Id}, run {run} (seed {seed}) on {difficulty}.");
         foreach (Fighter f in battle.Fighters)
@@ -219,7 +219,7 @@ public static partial class BattleSimulator
         SortedSet<string> conditional = Conditional(encounter);
         bool Flag(string id) => flagged && conditional.Contains(id);
         var bag = new Inventory(new List<ItemStack>());
-        bag.Add(ItemCatalog.HealingPotion, StartingPotions);
+        if (StartingPotions > 0) bag.Add(ItemCatalog.HealingPotion, StartingPotions);
         var rules = new BattleRules(difficulty, Flag, null, bag) { HumanHandicap = true };
         var battle = new Battle(encounter, BattleRoster.Build(encounter, party, Flag), rules, seed);
         hash = 14695981039346656037UL;
@@ -258,6 +258,7 @@ public static partial class BattleSimulator
             var pace = new Pace();
             Battle battle = Fight(encounter, party, difficulty, flagged, RunSeed(encounter, run, flagged), out _, pace);
             pace.Finish(battle);
+            if (battle.Outcome == FightOutcome.Ongoing) Console.WriteLine($"   run {run} was still going at {CapMs / 1000} s: trace:{encounter.Id}{(youAs is ClassId c ? "@" + ClassCatalog.Get(c).Code : "")} {run} replays it");
             tally.Add(battle, pace);
         }
         return tally;

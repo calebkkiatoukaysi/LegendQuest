@@ -248,7 +248,7 @@ public class CombatResult
             float lineShown = shown * LineShown(i);
             if (lineShown <= 0f) continue;
             (string text, Color colour) = _lines[i];
-            Text.Draw(spriteBatch, _font, text, panel.Center.X, MathF.Round(LineTop(panel, i)), colour * lineShown, Palette.Shadow * lineShown, centred: true);
+            Text.Draw(spriteBatch, _font, text, panel.Center.X, MathF.Round(LineTop(panel, i)), colour * lineShown, Palette.Shadow * lineShown, centred: true, width: Width - Inset * 2);
         }
 
         for (int i = 0; i < _loot.Count; i++)
