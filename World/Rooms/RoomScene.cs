@@ -133,7 +133,8 @@ public sealed class RoomScene
         _fore = foreground ? Layer("fore") : null;
         if (_far is null && !_flat) ComposePieces("far", _farParallax, FarScale);
         if (_mid is null) ComposePieces("mid", 1f, MidScale);
-        if (_fore is null && !_flat) ComposePieces("fore", Parallax(_foreParallax), ForeScale);
+        // A painted room whose layers.txt says it has no foreground has none: the props' own trees don't stand in for it.
+        if (_fore is null && !_flat && foreground) ComposePieces("fore", Parallax(_foreParallax), ForeScale);
 
         ReadDoorArt();
         _life.LoadContent(_content);
