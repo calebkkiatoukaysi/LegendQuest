@@ -258,6 +258,7 @@ public static partial class BattleSimulator
             var pace = new Pace();
             Battle battle = Fight(encounter, party, difficulty, flagged, RunSeed(encounter, run, flagged), out _, pace);
             pace.Finish(battle);
+            if (battle.Outcome == FightOutcome.Ongoing) Console.WriteLine($"   run {run} was still going at {CapMs / 1000} s: trace:{encounter.Id}{(youAs is ClassId c ? "@" + ClassCatalog.Get(c).Code : "")} {run} replays it");
             tally.Add(battle, pace);
         }
         return tally;
