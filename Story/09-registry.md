@@ -822,6 +822,7 @@ What starts each script, from the prose in its header: for whoever places the tr
 | `grain-sack` | enc-granary |
 | `harrow-notice` | sb-heron-crane |
 | `harrow-petition` | sb-heron-1, sb-heron-elara |
+| `healing-potion` | p-05-wraiths-after |
 | `herring-charm` | a3-c1-04, a3-c2-04, p-04 |
 | `herring-new` | sb-birthday-parcel |
 | `herring-pair` | sb-birthday-parcel |
