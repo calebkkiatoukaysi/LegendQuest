@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using LegendQuest.Characters;
 using LegendQuest.Components;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
@@ -114,7 +115,7 @@ public class OptionsScreen : MenuScreen
         MenuEntries.Add(_flashes);
         MenuEntries.Add(_numbers);
         MenuEntries.Add(_display);
-        MenuEntries.Add(_look);
+        if (!Mannequins.On) MenuEntries.Add(_look);
         MenuEntries.Add(back);
     }
 

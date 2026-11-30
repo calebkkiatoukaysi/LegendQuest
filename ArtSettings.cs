@@ -42,8 +42,8 @@ public static class ArtSettings
     /// <summary>The look the world is drawn in now.</summary>
     public static ArtLook Look { get; set; } = FromEnvironment() ?? Default;
 
-    /// <summary>Whether the world is drawn as pixel art.</summary>
-    public static bool Pixel => Look == ArtLook.Pixel;
+    /// <summary>Whether the world is drawn as pixel art: always, while people are drawn as mannequins (Characters.Mannequins), since the painted look's figures are what they stand in for.</summary>
+    public static bool Pixel => Look == ArtLook.Pixel || Characters.Mannequins.On;
 
     /// <summary>Takes the look from the settings, unless the environment names one.</summary>
     /// <param name="saved">The settings' look.</param>

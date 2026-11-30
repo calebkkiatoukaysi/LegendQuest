@@ -388,7 +388,8 @@ public sealed class PixelPoser : IDisposable
                 Color colour, flash = Color.Transparent;
                 if (own != 0)
                 {
-                    colour = Crossed(at, x, y, w, h) ? shade[own] : colours[own];
+                    bool crossed = Crossed(at, x, y, w, h);
+                    colour = Mannequins.On ? Mannequins.Of(_limb[at] & Limb, crossed) : crossed ? shade[own] : colours[own];
                     flash = Color.White;
                 }
                 else
@@ -398,7 +399,7 @@ public sealed class PixelPoser : IDisposable
                         : y > 0 && _index[at - w] != 0 ? _index[at - w]
                         : x > 0 && _index[at - 1] != 0 ? _index[at - 1]
                         : x + 1 < w && _index[at + 1] != 0 ? _index[at + 1] : (byte)0;
-                    colour = beside != 0 ? outline[beside] : Color.Transparent;
+                    colour = beside == 0 ? Color.Transparent : Mannequins.On ? Mannequins.Outline : outline[beside];
                 }
                 _upload[y * stride + x] = colour;
                 _upload[y * stride + w + x] = flash;
