@@ -303,3 +303,20 @@ until then each slot falls back on its own, so the batches can land in any order
 - **Creatures** are not part of the kit; they keep their own pipeline (`docs/pixel-art-brief.md` §6).
 - **The painted parts** stay for the painted look. If the owner retires that look, the painted atlases (43 MB) and
   the converter (`PixelArt.Convert`) can go once `--list` is empty.
+
+### 8.4 Parts after ChatGPT's painted sprites
+
+`convert.py` brings a painted part from the atlas down to the kit's grid (a head part by the painted head's box onto
+the kit skull; an outfit piece by piece through the build's own scaling) and cuts its colours into kit ramps.
+
+- **The named cast's faces and hair** (`parts/cast_heads.py`, in the `face` and `hair` packs): the faces are rows of
+  the kit's own face choices picked to match, with each character's marks; the hair takes its outline and its lights
+  from the conversion (`cast_grids.py`, written by `python -m tools.pixel.kit.convert cast`) and is then fitted to the
+  kit skull by `fit`: cut back to a hairline, the scalp behind it covered whole, nothing over the eyes or in front of
+  the face. What hangs (Sera's braid, Valencia's fall) is drawn the kit's way, down the back.
+- **Outfits** (`parts/painted.py`): the converter works, but the sprites are painted at about twice the kit's
+  resolution and a two-to-one reduction blurs their laces, straps and trims, so wherever the kit already draws the
+  same design its own drawing is kept (`KEPT` says which were tried). `LQ_KIT_PAINTED=armor-x python -m
+  tools.pixel.kit.review <recipe>` shows a conversion without keeping it; adding an id to `OUTFITS` keeps it
+  (`@part(..., replace=True)` lets it stand in for the kit's drawing). Kael's outfit, whose design had changed, was
+  redrawn by hand in `parts/armor_cast.py`.

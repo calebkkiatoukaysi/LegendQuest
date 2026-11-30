@@ -43,20 +43,28 @@ class Entry:
 PARTS = {}
 
 
-def part(*ids, slot, pack, bases=None, shield=False):
-    """Registers a drawing function for one or more part ids."""
+def part(*ids, slot, pack, bases=None, shield=False, replace=False):
+    """
+    Registers a drawing function for one or more part ids. With `replace`, it takes the place of
+    another module's drawing of the same id whichever is loaded first (a part converted from a
+    painted sprite, standing in for the kit's own drawing: parts/painted.py).
+    """
     if pack not in PACKS:
         raise ValueError("%s: no pack called %s" % (ids[0], pack))
 
     def wrap(func):
         for pid in ids:
             if pid in PARTS:
-                raise ValueError("%s is registered twice" % pid)
+                if PARTS[pid].replaces and not replace:
+                    continue
+                if PARTS[pid].replaces or not replace:
+                    raise ValueError("%s is registered twice" % pid)
             on = bases
             if on is None and SCOPE[slot] == "head":
                 # A library part's two copies: the man's id, and the woman's with -f.
                 on = "f" if pid.endswith("-f") or pid.startswith("face-f") or pid.startswith("base-female") else "m" if _paired(pid) else "mf"
             PARTS[pid] = Entry(pid, slot, pack, func, on or "mf", shield)
+            PARTS[pid].replaces = replace
         return func
     return wrap
 
