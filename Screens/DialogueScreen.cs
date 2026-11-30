@@ -438,6 +438,7 @@ public class DialogueScreen : GameScreen
 
         DialogueNode node = _runner.Current;
         _runner.Say();
+        _stage?.Gesture(node.Speaker, node.Expression);
         foreach (DialogueEvent happened in _runner.Drain()) Cue(happened);
 
         _lineUp = true;

@@ -15,7 +15,9 @@ namespace LegendQuest.Components;
 /// It comes up over the dimmed map once the last blow's been shown, and holds until it's been read
 /// (a moment at least, so the click that won the fight doesn't also put it away). The loot is shown
 /// the way the bag shows it, each thing in its well with its count, and it's already in the bag by
-/// the time this is up.
+/// the time this is up. It comes in with a little life: the panel drops into place and settles, the
+/// heading pops in over slow turning rays of its colour, the lines come up one after another, each
+/// piece of loot pops into its well with a glint, and a level or a rank gained glows and twinkles.
 /// </remarks>
 public class CombatResult
 {
@@ -42,6 +44,22 @@ public class CombatResult
 
     private const string ContinueLine = "ENTER  ·  CONTINUE";
 
+    /// <summary>How far above its place the panel starts, in screen pixels, and how long it takes to drop in and settle.</summary>
+    private const float DropPixels = 48f, DropSeconds = 0.45f;
+
+    /// <summary>When the heading pops, and how long a pop takes.</summary>
+    private const float HeadingAt = 0.05f, PopSeconds = 0.3f;
+
+    /// <summary>When the first line comes up, how long after it each next one does, and how far each rises into place.</summary>
+    private const float LinesAt = 0.15f, LineStagger = 0.07f, LineRise = 10f;
+
+    /// <summary>How long after the last line the loot starts popping in, and how long after each the next does.</summary>
+    private const float LootAfter = 0.02f, LootStagger = 0.04f;
+
+    /// <summary>How many rays turn behind the heading, and how long and wide they are, in screen pixels.</summary>
+    private const int Rays = 12;
+    private const float RayLength = 340f, RayWidth = 16f;
+
     private readonly ItemIcons _icons = new();
     private readonly List<(string Text, Color Colour)> _lines = new();
     private readonly List<(ItemDefinition Item, int Count)> _loot = new();
@@ -56,8 +74,8 @@ public class CombatResult
     /// <summary>Whether it's up.</summary>
     public bool Showing { get; private set; }
 
-    /// <summary>Whether it's been up long enough to be put away.</summary>
-    public bool Ready => Showing && _clock >= ReadySeconds;
+    /// <summary>Whether it's been up long enough to be put away, and everything on it has come in.</summary>
+    public bool Ready => Showing && _clock >= MathF.Max(ReadySeconds, LootStart + _loot.Count * LootStagger + PopSeconds);
 
     /// <summary>Loads the fonts and the item icons.</summary>
     /// <param name="content">The content manager to load with.</param>
@@ -112,14 +130,97 @@ public class CombatResult
 
         spriteBatch.Draw(_pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), Palette.Veil * (Veil * shown));
         Rectangle panel = Panel();
+        DrawRays(spriteBatch, panel, shown);
         CombatStyle.DrawPanel(spriteBatch, _pixel, panel, shown);
+        DrawCelebrations(spriteBatch, panel, shown);
 
         for (int i = 0; i < _loot.Count; i++)
         {
-            Rectangle slot = LootSlot(i);
-            _icons.DrawWell(spriteBatch, slot, WellLook.Plain, shown);
-            _icons.DrawItem(spriteBatch, slot, _loot[i].Item, shown);
+            float pop = Pop(LootStart + i * LootStagger);
+            if (pop <= 0f) continue;
+            Rectangle slot = Scaled(LootSlot(i), pop);
+            _icons.DrawWell(spriteBatch, slot, WellLook.Plain, shown * MathF.Min(1f, pop));
+            _icons.DrawItem(spriteBatch, slot, _loot[i].Item, shown * MathF.Min(1f, pop));
+            float glint = _clock - (LootStart + i * LootStagger + PopSeconds * 0.6f);
+            if (glint is > 0f and < 0.3f) DrawTwinkle(spriteBatch, new Vector2(slot.Right - 8, slot.Top + 8), 14f * (1f - glint / 0.3f), Color.White * shown);
         }
+    }
+
+    /// <summary>When the loot starts popping in: a moment after the last line's come up.</summary>
+    private float LootStart => LinesAt + _lines.Count * LineStagger + LootAfter;
+
+    /// <summary>How far through its pop something starting at a moment is: 0 before, a little past 1 and settling on it.</summary>
+    private float Pop(float at) => BackOut(MathHelper.Clamp((_clock - at) / PopSeconds, 0f, 1f));
+
+    /// <summary>The "back" ease out: past 1 a little and back.</summary>
+    private static float BackOut(float t)
+    {
+        const float C1 = 1.70158f, C3 = C1 + 1f;
+        if (t <= 0f) return 0f;
+        float u = t - 1f;
+        return 1f + C3 * u * u * u + C1 * u * u;
+    }
+
+    /// <summary>A rectangle grown or shrunk about its middle.</summary>
+    private static Rectangle Scaled(Rectangle r, float scale)
+    {
+        int w = (int)MathF.Round(r.Width * scale), h = (int)MathF.Round(r.Height * scale);
+        return new Rectangle(r.Center.X - w / 2, r.Center.Y - h / 2, w, h);
+    }
+
+    /// <summary>Slow turning rays of the heading's colour behind the panel's top, swelling in with the heading.</summary>
+    private void DrawRays(SpriteBatch spriteBatch, Rectangle panel, float shown)
+    {
+        float swell = MathHelper.Clamp((_clock - HeadingAt) / PopSeconds, 0f, 1f);
+        if (swell <= 0f) return;
+        var centre = new Vector2(panel.Center.X, panel.Top + Inset + _title.LineSpacing * HeadingScale * 0.5f);
+        for (int i = 0; i < Rays; i++)
+        {
+            float angle = _clock * 0.35f + i * MathHelper.TwoPi / Rays;
+            float length = RayLength * swell * (i % 2 == 0 ? 1f : 0.7f);
+            spriteBatch.Draw(_pixel, centre, null, _headingColour * (0.32f * shown), angle, new Vector2(0f, 0.5f), new Vector2(length, RayWidth), SpriteEffects.None, 0f);
+        }
+    }
+
+    /// <summary>A level or a rank gained (a line in the heading's colour): a soft band of gold glowing behind it and stars twinkling at its ends.</summary>
+    private void DrawCelebrations(SpriteBatch spriteBatch, Rectangle panel, float shown)
+    {
+        for (int i = 0; i < _lines.Count; i++)
+        {
+            if (_lines[i].Colour != Palette.Heading) continue;
+            float since = _clock - (LinesAt + i * LineStagger);
+            if (since <= 0f) continue;
+            float y = LineTop(panel, i) + _font.LineSpacing / 2f;
+            float width = _font.MeasureString(_lines[i].Text).X;
+            float pulse = 0.5f + 0.5f * MathF.Sin(since * 4f);
+            float grow = MathHelper.Clamp(since / 0.3f, 0f, 1f);
+            var band = new Rectangle((int)(panel.Center.X - (width / 2f + 24f) * grow), (int)(y - _font.LineSpacing * 0.5f), (int)((width + 48f) * grow), _font.LineSpacing);
+            spriteBatch.Draw(_pixel, band, Palette.Gold * ((0.16f + 0.14f * pulse) * shown));
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float twinkle = 0.5f + 0.5f * MathF.Sin(since * 6f + side * 1.7f);
+                DrawTwinkle(spriteBatch, new Vector2(panel.Center.X + side * (width / 2f + 16f), y), (6f + 8f * twinkle) * grow, Palette.Gold * shown);
+            }
+        }
+    }
+
+    /// <summary>A four-pointed twinkle: two thin crossed bars and a small diamond in the middle.</summary>
+    private void DrawTwinkle(SpriteBatch spriteBatch, Vector2 at, float size, Color colour)
+    {
+        if (size < 1f) return;
+        spriteBatch.Draw(_pixel, at, null, colour, 0f, new Vector2(0.5f, 0.5f), new Vector2(size * 2f, 2f), SpriteEffects.None, 0f);
+        spriteBatch.Draw(_pixel, at, null, colour, 0f, new Vector2(0.5f, 0.5f), new Vector2(2f, size * 2f), SpriteEffects.None, 0f);
+        spriteBatch.Draw(_pixel, at, null, colour, MathHelper.PiOver4, new Vector2(0.5f, 0.5f), new Vector2(size * 0.45f, size * 0.45f), SpriteEffects.None, 0f);
+    }
+
+    /// <summary>How far in a line is, 0 to 1.</summary>
+    private float LineShown(int index) => MathHelper.Clamp((_clock - (LinesAt + index * LineStagger)) / 0.25f, 0f, 1f);
+
+    /// <summary>Where a line's top is, as it rises into place.</summary>
+    private float LineTop(Rectangle panel, int index)
+    {
+        float rise = 1f - LineShown(index);
+        return panel.Top + Inset + _title.LineSpacing * HeadingScale + PartGap + index * _font.LineSpacing + LineRise * rise * rise;
     }
 
     /// <summary>Writes the heading, the lines, the loot's counts and ENTER to go on. Goes in a linear sampled batch after DrawArt.</summary>
@@ -131,21 +232,28 @@ public class CombatResult
         float shown = Shown(alpha);
         Rectangle panel = Panel();
 
-        Vector2 size = _title.MeasureString(_heading) * HeadingScale;
-        var at = new Vector2(MathF.Round(panel.Center.X - size.X / 2f), panel.Top + Inset);
-        spriteBatch.DrawString(_title, _heading, at + Palette.ShadowOffset, Palette.Shadow * shown, 0f, Vector2.Zero, HeadingScale, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(_title, _heading, at, _headingColour * shown, 0f, Vector2.Zero, HeadingScale, SpriteEffects.None, 0f);
-
-        float y = at.Y + size.Y + PartGap;
-        foreach ((string text, Color colour) in _lines)
+        // The heading pops in about its middle, a little past its size and back.
+        float pop = Pop(HeadingAt);
+        if (pop > 0f)
         {
-            Text.Draw(spriteBatch, _font, text, panel.Center.X, y, colour * shown, Palette.Shadow * shown, centred: true);
-            y += _font.LineSpacing;
+            Vector2 natural = _title.MeasureString(_heading);
+            var middle = new Vector2(panel.Center.X, panel.Top + Inset + natural.Y * HeadingScale / 2f);
+            float headingShown = shown * MathF.Min(1f, pop);
+            spriteBatch.DrawString(_title, _heading, middle + Palette.ShadowOffset, Palette.Shadow * headingShown, 0f, natural / 2f, HeadingScale * pop, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(_title, _heading, middle, _headingColour * headingShown, 0f, natural / 2f, HeadingScale * pop, SpriteEffects.None, 0f);
+        }
+
+        for (int i = 0; i < _lines.Count; i++)
+        {
+            float lineShown = shown * LineShown(i);
+            if (lineShown <= 0f) continue;
+            (string text, Color colour) = _lines[i];
+            Text.Draw(spriteBatch, _font, text, panel.Center.X, MathF.Round(LineTop(panel, i)), colour * lineShown, Palette.Shadow * lineShown, centred: true);
         }
 
         for (int i = 0; i < _loot.Count; i++)
         {
-            if (_loot[i].Count < 2) continue;
+            if (_loot[i].Count < 2 || _clock < LootStart + i * LootStagger + PopSeconds) continue;
             Rectangle slot = LootSlot(i);
             Text.Draw(spriteBatch, _font, "x" + _loot[i].Count, slot.Right - 4, slot.Bottom - _font.LineSpacing, Palette.Gold * shown, Palette.Shadow * shown, rightAligned: true);
         }
@@ -166,7 +274,9 @@ public class CombatResult
         int heading = (int)(_title.LineSpacing * HeadingScale);
         int loot = LootRows == 0 ? 0 : LootRows * (ItemIcons.Size + LootGap) + PartGap;
         int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + _font.LineSpacing;
-        return new Rectangle((LegendQuestGame.ScreenWidth - Width) / 2, (LegendQuestGame.ScreenHeight - height) / 2, Width, height);
+        // It drops in from a little above and settles.
+        float drop = (1f - BackOut(MathHelper.Clamp(_clock / DropSeconds, 0f, 1f))) * DropPixels;
+        return new Rectangle((LegendQuestGame.ScreenWidth - Width) / 2, (LegendQuestGame.ScreenHeight - height) / 2 - (int)MathF.Round(drop), Width, height);
     }
 
     /// <summary>Where one piece of loot's well is: in rows under the lines, each row centred.</summary>

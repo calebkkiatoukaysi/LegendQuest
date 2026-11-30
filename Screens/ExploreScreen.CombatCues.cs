@@ -247,6 +247,7 @@ public partial class ExploreScreen
 
             case BattleEventKind.Taunted:
                 if (on is not null) Callout(on, "TAUNTED", Palette.Ember);
+                if (by is not null) _effects.Shockwave(ChestOf(by), by.Position, Palette.Ember, 0.9f);
                 break;
 
             case BattleEventKind.Denied:
@@ -294,6 +295,7 @@ public partial class ExploreScreen
         string school = SchoolOf(skill);
         bool potion = happened.SkillId == Battle.Potion.Id;
         bool weapon = !potion && (skill is null || skill.Weapon || skill.Id == SkillCatalog.FoeAttack || happened.Motion?.StartsWith("auto-", StringComparison.Ordinal) == true);
+        NoteFx(by, actor, skill, weapon ? null : school, school is not null && !weapon);
         if (school is not null && !weapon)
         {
             Play(CombatSounds.Cast(school), by);
@@ -369,6 +371,7 @@ public partial class ExploreScreen
         bool area = AreaBolt(skill) && happened.Area is not null;
         Vector2 to = on is not null && !area ? ChestOf(on) : ToScreen(happened.Area?.To ?? happened.Position) - new Vector2(0f, 12f);
         DamageType type = happened.DamageType;
+        LaunchFlash(from, to, type);
 
         if (type is DamageType.Piercing or DamageType.Slashing or DamageType.Bludgeoning)
         {
@@ -472,6 +475,7 @@ public partial class ExploreScreen
             Vector2 swing = by?.SwingDirection ?? Vector2.Zero;
             if (swing.LengthSquared() < 1e-3f) swing = toward;
             _effects.Impact(by is null ? chest : contact, swing, element, critical, heavy, BlowOf(actor, happened.DamageType));
+            if (heavy && by is not null) SkillArcOn(actor, skill, contact, swing, critical);
         }
 
         Play(magic ? CombatSounds.Impact(school) : CombatSounds.Hit(actor is null ? "bow" : FamilyOf(actor)), on);
@@ -479,6 +483,7 @@ public partial class ExploreScreen
 
         _popups.Damage(target.Id, numbers, happened.Amount, critical, taken);
 
+        if (kill) _effects.Shockwave(ChestOf(on), on.Position, Color.White, 0.7f);
         if (!kill && on.Move is not { IsAction: true } && !target.IsDown && !Prone(target))
             on.PlayMove(critical || heavy ? "hurt-big" : "hurt");
 
@@ -546,6 +551,7 @@ public partial class ExploreScreen
         }
         _popups.Heal(target.Id, numbers, happened.Amount);
         _effects.HealGlow(ChestOf(on));
+        _effects.Pillar(on.Position, on.Size.Y, DamagePopups.HealColour, 0.9f);
         on.FlashTint(DamagePopups.HealColour, 10);
         Play(SoundKeys.Heal, on);
     }
@@ -559,6 +565,8 @@ public partial class ExploreScreen
             if (each.Id == happened.AuraId) aura = each;
         bool good = aura?.Beneficial ?? target.Side == actor?.Side;
         _effects.Motes(ChestOf(on), new Point(12, 18), good ? CombatStyle.Blessing : CombatStyle.Threat, false);
+        if (good) BlessingOn(actor, on);
+        else CurseOn(actor, SkillOf(happened.SkillId), on);
         if (actor == _battle.Leader || target == _battle.Leader) Play(good ? SoundKeys.Buff : SoundKeys.Debuff, on, QuietVolume);
     }
 
@@ -616,6 +624,7 @@ public partial class ExploreScreen
         AtShown(_shownMs + lies * 1000f, () =>
         {
             _effects.DeathMotes(gone.Position - new Vector2(0f, gone.Size.Y * 0.2f), gone.Size * new Vector2(1f, 0.5f), Fading);
+            _effects.Coins(gone.Position - new Vector2(0f, gone.Size.Y * 0.3f));
             FadeTo(gone, 0f, FadeOutSeconds);
         });
     }
@@ -690,6 +699,7 @@ public partial class ExploreScreen
             if (fighter.Side != Side.Party || !fighter.Present || fighter.HasLeft || !_fighters.TryGetValue(fighter.Id, out WalkerSprite walker)) continue;
             if (walker.Move is { Name: "collapse" }) walker.PlayMove("revive");
             else walker.PlayMove("victory-" + WeaponKinds.Clip(fighter.Form?.Weapon ?? fighter.WeaponKind), hold: true);
+            _effects.Pillar(walker.Position, walker.Size.Y, FlourishOf(fighter, null));
         }
     }
 

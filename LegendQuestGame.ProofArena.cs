@@ -202,6 +202,9 @@ public partial class LegendQuestGame
         // the skills whose moves were made their own (a guard, a breath, a shield rapped), and again on a
         // go with nobody stood over the leader if the first had somebody.
         ProofStage.Classes => new[] { ClassId.Fighter, ClassId.Wizard, ClassId.Cleric, ClassId.Paladin, ClassId.Hemomancer, ClassId.LodgeRanger, ClassId.Warlock }
+            // LQ_CLASSES_ONLY=Fighter,Warlock runs only those (by ClassId's name), to look at a change quickly.
+            .Where(cls => System.Environment.GetEnvironmentVariable("LQ_CLASSES_ONLY") is not string only
+                || only.Split(',').Contains(cls.ToString(), System.StringComparer.OrdinalIgnoreCase))
             .Select((cls, i) => new ArenaBout("a1-c3-02-raid", "thornbridge", "river-edge", new Vector2(620, 740), null,
                 new ArenaPlan
                 {

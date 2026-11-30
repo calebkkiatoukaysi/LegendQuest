@@ -426,6 +426,7 @@ public partial class ExploreScreen : ICutsceneStage
             moved = true;
         }
         if (moved) BuildNav();
+        KeepFiguresAlive(time);
     }
 
     /// <inheritdoc/>

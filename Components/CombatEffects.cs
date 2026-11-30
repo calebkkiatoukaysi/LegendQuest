@@ -90,7 +90,7 @@ public enum MarkerShape
 /// DrawFlying after the people.
 /// </para>
 /// </remarks>
-public class CombatEffects
+public partial class CombatEffects
 {
     /// <summary>How many bursts of one colour of sparks, and clouds of one colour of motes, can be in the air at once.</summary>
     private const int BurstsPerColour = 8;
@@ -184,6 +184,7 @@ public class CombatEffects
     {
         public Func<Vector2> Where;
         public Element Element;
+        public Color? Tint;
         public float Seconds, Clock, Emit;
     }
 
@@ -626,6 +627,7 @@ public class CombatEffects
         }
         _shake.Update(seconds);
         _particles.Update(seconds);
+        UpdateWaves(seconds);
 
         for (int i = _flying.Count - 1; i >= 0; i--)
         {
@@ -695,7 +697,7 @@ public class CombatEffects
                 _particles.Add(new EffectParticle
                 {
                     Position = at + off, Velocity = -off / 0.2f, Life = 0.2f, Size0 = 2.5f, Size1 = 1f,
-                    Colour0 = ColourOf(charge.Element), Colour1 = Color.White, Strength = 0.9f, Shape = EffectShape.Dot,
+                    Colour0 = charge.Tint ?? ColourOf(charge.Element), Colour1 = Color.White, Strength = 0.9f, Shape = EffectShape.Dot,
                 });
             }
             if (charge.Clock >= charge.Seconds) _charges.RemoveAt(i);
@@ -715,9 +717,10 @@ public class CombatEffects
     /// <param name="world">The camera's matrix, the shake included.</param>
     public void DrawGround(Matrix world)
     {
-        if (_ribbons is null || _markers.Count == 0) return;
+        if (_ribbons is null || _markers.Count + _waves.Count == 0) return;
         _ribbons.Begin(world, BlendState.AlphaBlend);
         foreach (Marker marker in _markers) DrawMarker(marker);
+        DrawWaves();
         _ribbons.End();
     }
 
@@ -747,7 +750,7 @@ public class CombatEffects
         foreach (Charge charge in _charges)
         {
             float grow = MathHelper.Clamp(charge.Clock / charge.Seconds, 0f, 1f);
-            Glow(spriteBatch, EffectShape.Dot, charge.Where(), 6f + 14f * grow, ColourOf(charge.Element) * (0.5f + 0.5f * grow), 0f);
+            Glow(spriteBatch, EffectShape.Dot, charge.Where(), 6f + 14f * grow, (charge.Tint ?? ColourOf(charge.Element)) * (0.5f + 0.5f * grow), 0f);
             Glow(spriteBatch, EffectShape.Star, charge.Where(), 4f + 10f * grow, Color.White * (0.4f + 0.4f * grow), charge.Clock * 3f);
         }
         foreach (Beam beam in _beams)
@@ -785,6 +788,7 @@ public class CombatEffects
         _forks.Clear();
         _charges.Clear();
         _markers.Clear();
+        _waves.Clear();
         _particles.Clear();
     }
 

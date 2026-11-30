@@ -145,6 +145,7 @@ public class Npc
         {
             _glanceClock = GlanceSeconds * (0.6f + (float)_random.NextDouble() * 0.8f);
             Walker.Facing = Glances[_random.Next(Glances.Length)];
+            if (FidgetDice.Next(FidgetOneIn) == 0) Gesture(Fidgets[FidgetDice.Next(Fidgets.Length)]);
         }
 
         Walker.Update(gameTime);
@@ -213,5 +214,22 @@ public class Npc
         _nextLine = (_nextLine + 1) % Definition.Say.Count;
         _unprompted = unprompted;
         _lineClock = LineSeconds + _line.Length * LineSecondsPerLetter + LineFadeSeconds;
+        Gesture("talk");
+    }
+
+    /// <summary>One time in so many that they glance round, they do some small thing a body does standing about instead (tools/rig/clips.py's talking()).</summary>
+    private const int FidgetOneIn = 4;
+
+    /// <summary>The dice for the fidgets, apart from theirs, so a fidget never changes where anyone strolls.</summary>
+    private static readonly Random FidgetDice = new(17);
+
+    /// <summary>The small things: a stretch, the weight rocked across, a look up at the sky, a scratch of the head.</summary>
+    private static readonly string[] Fidgets = { "fidget-stretch", "fidget-shrug-off", "fidget-look", "fidget-scratch" };
+
+    /// <summary>Plays a gesture on their figure if it's one from parts standing free: not walking, not in a fight, not posed by a scene or already moving.</summary>
+    private void Gesture(string clip)
+    {
+        if (!Walker.PlaysClips || Walker.IsWalking || Walker.InFight || Walker.Posed || Walker.Move is not null || Walker.Opacity <= 0f) return;
+        Walker.PlayMove(clip);
     }
 }

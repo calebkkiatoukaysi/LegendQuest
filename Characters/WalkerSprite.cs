@@ -274,6 +274,14 @@ public class WalkerSprite
         set
         {
             if (SideOnly && value is Direction.Up or Direction.Down) return;
+            // Turning round from one side to the other, the pixel look shows the turn (DrawPosed).
+            if (value != _facing && value is Direction.Left or Direction.Right && _facing is Direction.Left or Direction.Right)
+            {
+                // Turned back before the turn showed: no turn at all.
+                Direction shown = _turnClock < TurnSeconds / 2f ? _turnedFrom : _facing;
+                _turnedFrom = shown;
+                _turnClock = value == shown ? TurnSeconds : 0f;
+            }
             _facing = value;
         }
     }
@@ -409,6 +417,16 @@ public class WalkerSprite
         _knockLength = GetUpSeconds / 0.8f;
         _knockClock = _knockLength * 0.2f;
     }
+
+    /// <summary>Whether a pose or a clip struck outside a fight is holding them (Play, PlayClip): someone seated, kneeling, or acting a cue.</summary>
+    public bool Posed => _gesture is not null || _pose != WalkerPose.None;
+
+    /// <summary>How long turning round takes in the pixel look: the figure narrows to a sliver facing the old way and widens out facing the new.</summary>
+    private const float TurnSeconds = 0.14f;
+
+    /// <summary>How far through a turn they are, and which way they were facing before it.</summary>
+    private float _turnClock = TurnSeconds;
+    private Direction _turnedFrom = Direction.Right;
 
     /// <summary>Whether they're a figure from parts that plays clips.</summary>
     public bool PlaysClips => Body is { Joints: not null } && Skeleton.Current is not null;
@@ -605,6 +623,7 @@ public class WalkerSprite
         _whiteClock = MathF.Min(_whiteHold + _whiteFade + 1f, _whiteClock + seconds);
         _tintClock = MathF.Min(_tintLength, _tintClock + seconds);
         _squashClock = MathF.Min(_squashLength, _squashClock + own);
+        _turnClock = MathF.Min(TurnSeconds, _turnClock + seconds);
         _knockClock = MathF.Min(_knockLength, _knockClock + own);
         if (_pose != WalkerPose.None && !_poseHeld)
         {
@@ -1038,11 +1057,14 @@ public class WalkerSprite
         if (_sprite is null) return;
         _sprite.Used = PixelFrames.Now;
 
-        bool left = Facing == Direction.Left;
+        // Mid-turn: the old way while it narrows, the new way as it widens again.
+        float turn = _turnClock / TurnSeconds;
+        bool left = (turn < 0.5f ? _turnedFrom : Facing) == Direction.Left;
         Vector2 origin = _sprite.Feet;
         if (left) origin.X = _sprite.Source.Width - origin.X;
         SpriteEffects flip = left ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         var scale = new Vector2(ImportedFigure.Texel * ArtSettings.ArtScale);
+        if (turn < 1f) scale.X *= MathF.Max(0.2f, MathF.Abs(MathF.Cos(turn * MathF.PI)));
         spriteBatch.Draw(_sprite.Texture, at, _sprite.Source, colour, 0f, origin, scale, flip, layerDepth);
         if (overlay.A > 0) spriteBatch.Draw(_sprite.Texture, at, _sprite.Flash, overlay, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }
