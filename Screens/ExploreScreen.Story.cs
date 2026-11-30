@@ -17,28 +17,23 @@ namespace LegendQuest.Screens;
 
 /// <summary>
 /// The story in a room: conversations, the scenes that play by themselves, what you're to do next in
-/// the corner of the screen, the townsfolk strolling about, and the ship coming in.
+/// the corner of the screen, the townsfolk strolling about, and landing at the harbour.
 /// </summary>
 /// <remarks>
-/// The ship comes into the harbourside once the Prologue's over, side on at the back of the floor:
-/// she sails in from the east with you and the Soul-Bound on her deck behind her near rail, her sail
-/// coming in as she slows, ties up, the gangplank slides out of her rail and down onto the quay, you
-/// both walk along the deck, down the plank and along the quay to the harbourside's start, and Act 1's
-/// card comes up. Then the harbour's own scene takes over (the Red Gulls). Her crew stand on her deck
-/// the whole time, wherever she is. It's steps on a clock, not a general cutscene system; the scenes
-/// are data, in the zone files. Nothing you press moves you while the ship's coming in, but Escape
-/// skips it.
+/// Once the Prologue's over you land on the harbourside's quay with the Soul-Bound, the ship already
+/// tied up behind you, and Act 1's card comes up. Then the harbour's own scene takes over (the Red
+/// Gulls). The ship's crew stand on her deck. The scenes are data, in the zone files. Escape skips
+/// the card.
 /// </remarks>
 public partial class ExploreScreen
 {
-    private const string SkipHint = "ESC  ·  SKIP";
     private const string FirstChapter = "Chapter 1  ·  Saltwind Welcome";
     private const string ControlsLine = "WASD or click to walk  ·  E to talk  ·  ALT to show all  ·  M for the zone map";
 
-    /// <summary>The flag the ship coming in sets once you're off it.</summary>
+    /// <summary>The flag landing at the harbour sets once Act 1's card is done.</summary>
     public const string Arrived = "arrived";
 
-    /// <summary>The zone she comes in to, and the props that are her and her near rail there.</summary>
+    /// <summary>The harbour, and the props that are the ship and her near rail there.</summary>
     private const string HarbourZone = "docks";
     private const string ShipProp = "ship";
     private const string RailProp = "gangplank";
@@ -46,66 +41,17 @@ public partial class ExploreScreen
     /// <summary>Where what you're to do next goes, under the zone's name.</summary>
     private const float ObjectiveY = 50f;
 
-    /// <summary>How far east of where she ties up the ship starts, and how long she takes to sail in.</summary>
-    private const float SailFrom = 560f;
-    private const float SailSeconds = 8f;
-
-    /// <summary>How fast she's still going, as a share of her top speed, when her sail starts coming in, when it's nearly up, and when it's furled.</summary>
-    private const float HaulAt = 0.3f;
-    private const float NearlyUpAt = 0.08f;
-    private const float FurledAt = 0.01f;
-
-    /// <summary>How long each of the two pictures of her wake is up while she's moving.</summary>
-    private const float WakeSeconds = 0.22f;
-
-    /// <summary>When, after she stops, her lines go ashore, the gate in her rail opens and the plank starts sliding out, how long each push of it takes, and when the Soul-Bound sets off down it.</summary>
-    private const float TieUpAt = 0.5f;
-    private const float GateAt = 0.9f;
-    private const float PlankAt = 1.1f;
-    private const float PlankStepSeconds = 0.14f;
-    private const float OffAt = 1.9f;
-
-    /// <summary>How far behind the Soul-Bound you set off, how fast you both walk off (art pixels a second), and how long the act's card is up.</summary>
-    private const float FollowGap = 0.8f;
-    private const float DisembarkSpeed = 52f;
-    private const float CardSeconds = 4.2f;
-
-    /// <summary>How much the ship rocks up and down, in art pixels, how fast, and how long she takes to settle once she's stopped.</summary>
-    private const float Bob = 1.2f;
-    private const float BobRate = 1.8f;
-    private const float SettleSeconds = 0.8f;
-
-    /// <summary>The ship's pictures, as tools/generate_harbour.py's SHIP_FRAMES has them: tied up, then the sail full with her wake behind her (two of those), the sail being hauled up (two), nearly up, and furled with her lines not ashore yet.</summary>
+    /// <summary>The ship's picture tied up, and her near rail's with the plank down on the pier, as tools/generate_harbour.py has them.</summary>
     private const int ShipMoored = 0;
-    private const int ShipFullSail = 1;
-    private const int ShipHauling = 3;
-    private const int ShipNearlyUp = 5;
-    private const int ShipFurled = 6;
-
-    /// <summary>Her near rail's pictures, as RAIL_FRAMES has them: the plank down on the pier, the gate in the rail shut, the gate open, then the plank sliding out, a picture a push.</summary>
     private const int PlankDown = 0;
-    private const int GateShut = 1;
-    private const int GateOpen = 2;
-    private const int PlankSliding = 3;
-    private const int PlankPushes = 3;
 
-    /// <summary>The black bars across the top and bottom while it plays, and how fast they come and go.</summary>
+    /// <summary>The black bars across the top and bottom while Act 1's card is up, how fast they come and go, and how long the card is up.</summary>
     private const int BarHeight = 70;
     private const float BarSeconds = 0.8f;
+    private const float CardSeconds = 4.2f;
 
-    /// <summary>Where the camera looks while she sails in, from the ship's foot: the middle of her deck.</summary>
-    private static readonly Vector2 ShipViewOffset = new(-40f, -50f);
-
-    /// <summary>
-    /// Where you and the Soul-Bound stand on her deck, from the ship's foot, behind her near rail so it
-    /// hides your feet, and where her crew stand on it; and the way off: along the deck to the gangway
-    /// and down the plank onto the quay, from the ship's foot, before the walk along the quay to the
-    /// harbourside's start. Everyone on her deck sorts between her and her rail, by their feet.
-    /// </summary>
-    private static readonly Vector2 YouOnDeck = new(-80f, -46f);
-    private static readonly Vector2 SoulBoundOnDeck = new(-56f, -37f);
+    /// <summary>How far up her side from her foot the ship's crew stand on her deck.</summary>
     private const float CrewOnDeck = -44f;
-    private static readonly Vector2[] OffTheShip = { new(-44f, -34f), new(-44f, 22f) };
 
     /// <summary>Where the Soul-Bound ends up from you on the quay: a little ahead and a little deeper, so you're both looking along it at the trouble.</summary>
     private static readonly Vector2 SoulBoundAshore = new(20f, -12f);
@@ -115,8 +61,8 @@ public partial class ExploreScreen
     /// <summary>Chapter 1's card, which the arrival ends on.</summary>
     private readonly ChapterCard _chapterCard = new();
 
-    /// <summary>Which part of the arrival is playing, or None when it isn't.</summary>
-    private enum Arriving { None, Sailing, Docked, Disembarking, Card }
+    /// <summary>Whether Act 1's card is up after landing, or None when it isn't.</summary>
+    private enum Arriving { None, Card }
 
     private Arriving _arriving;
     private float _arrivalClock;
@@ -124,9 +70,6 @@ public partial class ExploreScreen
     private PropSprite _ship;
     private PropSprite _gangplank;
     private bool _talking;
-
-    /// <summary>Who's walking off the ship and the way they're going, a point at a time.</summary>
-    private readonly List<(WalkerSprite Walker, Queue<Vector2> Way, float Wait)> _disembarking = new();
 
     /// <summary>Stands everyone aboard a prop on its deck, wherever it's got to: in this room, that's the ship's crew. Called whenever the room's put together.</summary>
     /// <remarks>The zone file stands them at the back of the floor in front of her; the deck is CrewOnDeck up her side from her foot.</remarks>
@@ -142,25 +85,22 @@ public partial class ExploreScreen
         if (_ship is not null) MoveShip(_ship.Offset);
     }
 
-    /// <summary>Starts the ship coming in if she's in this room of the harbour, the Prologue's over, and you've not landed yet.</summary>
-    /// <remarks>Otherwise she's left as the zone has her: tied up, with her plank down on the quay.</remarks>
+    /// <summary>Lands you on the harbourside's quay and puts Act 1's card up, if this is the harbour, the Prologue's over, and you've not landed yet.</summary>
+    /// <remarks>The ship stays as the zone has her: tied up, with her plank down on the quay.</remarks>
     private void BeginArrival()
     {
         if (_zone.Id != HarbourZone || !_game.Flags.Contains(Prologue.Done) || _game.Flags.Contains(Arrived)) return;
-        if (_ship is null || _gangplank is null || _walkers.Count < 2) return;
+        if (_walkers.Count < 2) return;
 
-        _arriving = Arriving.Sailing;
+        _arriving = Arriving.Card;
         _arrivalClock = 0f;
         _bars = 1f;
-        _ship.Frame = ShipFullSail;
-        _gangplank.Frame = GateShut;
-        MoveShip(new Vector2(SailFrom, 0f));
-        PlaceOnDeck();
-        _camera.SnapTo(ShipView());
+        PlaceAshore();
+        _camera.SnapTo((_walkers[0].Position + _walkers[1].Position) / 2f);
     }
 
-    /// <summary>Esc skips the ship coming in. Nothing else does anything while it plays.</summary>
-    /// <returns>True if it's playing, so nothing else should look at the input.</returns>
+    /// <summary>Esc skips Act 1's card. Nothing else does anything while it's up.</summary>
+    /// <returns>True if it's up, so nothing else should look at the input.</returns>
     private bool HandleArrivalInput(InputState input)
     {
         if (_arriving == Arriving.None) return false;
@@ -169,8 +109,8 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Runs the ship coming in a frame on.</summary>
-    /// <returns>True if it's playing, so the party and the camera are its to move.</returns>
+    /// <summary>Runs Act 1's card a frame on.</summary>
+    /// <returns>True if it's up, so the party and the camera are its to move.</returns>
     private bool UpdateArrival(GameTime gameTime)
     {
         if (_arriving == Arriving.None)
@@ -180,85 +120,11 @@ public partial class ExploreScreen
         }
 
         _arrivalClock += (float)gameTime.ElapsedGameTime.TotalSeconds;
-
-        switch (_arriving)
-        {
-            case Arriving.Sailing:
-                // She comes in fast and slows to a stop (an ease out), and how fast she's still
-                // going says how much of her sail's up and how much wake she's leaving.
-                float left = 1f - MathF.Min(1f, _arrivalClock / SailSeconds);
-                MoveShip(new Vector2(MathF.Round(SailFrom * left * left * left), Rock(_arrivalClock, 1f)));
-                _ship.Frame = SailingFrame(left * left);
-                PlaceOnDeck();
-                if (left <= 0f) Next(Arriving.Docked);
-                break;
-
-            case Arriving.Docked:
-                MoveShip(new Vector2(0f, Rock(SailSeconds + _arrivalClock, MathF.Max(0f, 1f - _arrivalClock / SettleSeconds))));
-                PlaceOnDeck();
-                TieUp();
-                if (_arrivalClock >= OffAt) StartDisembarking();
-                break;
-
-            case Arriving.Disembarking:
-                if (Disembark(gameTime))
-                {
-                    _walkers[1].Face(_walkers[0].Position);
-                    _walkers[0].Face(_walkers[1].Position);
-                    Next(Arriving.Card);
-                }
-                break;
-
-            case Arriving.Card:
-                if (_arrivalClock >= CardSeconds) EndArrival();
-                break;
-        }
+        if (_arrivalClock >= CardSeconds) EndArrival();
 
         foreach (WalkerSprite walker in _walkers) walker.Update(gameTime);
-        _camera.Follow(_arriving == Arriving.Sailing ? ShipView() : (_walkers[0].Position + _walkers[1].Position) / 2f, gameTime);
+        _camera.Follow((_walkers[0].Position + _walkers[1].Position) / 2f, gameTime);
         return true;
-    }
-
-    /// <summary>Puts the arrival on to its next part, and starts that part's clock.</summary>
-    private void Next(Arriving step)
-    {
-        _arriving = step;
-        _arrivalClock = 0f;
-    }
-
-    /// <summary>How far up or down the swell has the ship, in whole art pixels, at a moment of the arrival.</summary>
-    /// <param name="seconds">How long since she started sailing in. It carries on from sailing into tying up, so she doesn't jump.</param>
-    /// <param name="size">How much of the rocking's left: all of it while she's sailing, dying away as she settles.</param>
-    private static float Rock(float seconds, float size) => MathF.Round(MathF.Sin(seconds * BobRate) * Bob * size);
-
-    /// <summary>Which picture of the ship goes with how fast she's going, as a share of her top speed: the sail full and her wake churning while she's making way, then the sail coming in as she slows, and furled by the time she stops.</summary>
-    private int SailingFrame(float speed)
-    {
-        int wake = (int)(_arrivalClock / WakeSeconds) % 2;
-        if (speed > HaulAt) return ShipFullSail + wake;
-        if (speed > NearlyUpAt) return ShipHauling + wake;
-        return speed > FurledAt ? ShipNearlyUp : ShipFurled;
-    }
-
-    /// <summary>Ties her up a step at a time once she's stopped: her lines ashore with the bell, the gate in her rail open, then the plank sliding out a push at a time and down onto the pier.</summary>
-    private void TieUp()
-    {
-        if (_arrivalClock >= TieUpAt && _ship.Frame != ShipMoored)
-        {
-            _ship.Frame = ShipMoored;
-            _audio.Play(Sfx.ShipBell);
-        }
-
-        int push = (int)((_arrivalClock - PlankAt) / PlankStepSeconds);
-        int frame = _arrivalClock < GateAt ? GateShut
-            : _arrivalClock < PlankAt ? GateOpen
-            : push < PlankPushes ? PlankSliding + push
-            : PlankDown;
-        if (frame == _gangplank.Frame) return;
-
-        _gangplank.Frame = frame;
-        if (frame == GateOpen) _audio.Play(Sfx.Lever);
-        if (frame == PlankDown) _audio.Play(Sfx.Door);
     }
 
     /// <summary>Moves the ship off where she ties up, her near rail with her, and her crew on her deck.</summary>
@@ -273,86 +139,32 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>The middle of the ship's deck, which the camera keeps on while she sails in.</summary>
-    private Vector2 ShipView() => _ship.Foot + _ship.Offset + ShipViewOffset;
-
-    /// <summary>Stands you and the Soul-Bound on her deck, wherever she's got to, both looking ahead to the city over her bow.</summary>
-    private void PlaceOnDeck()
-    {
-        Vector2 deck = _ship.Foot + _ship.Offset;
-        _walkers[0].Position = deck + YouOnDeck;
-        _walkers[1].Position = deck + SoulBoundOnDeck;
-        _walkers[0].Facing = Direction.Left;
-        _walkers[1].Facing = Direction.Left;
-    }
-
-    /// <summary>Sets the Soul-Bound off down the gangplank, and you after them.</summary>
-    private void StartDisembarking()
-    {
-        Next(Arriving.Disembarking);
-        MoveShip(Vector2.Zero);
-        _disembarking.Clear();
-        _disembarking.Add((_walkers[1], Way(YouAshore() + SoulBoundAshore), 0f));
-        _disembarking.Add((_walkers[0], Way(YouAshore()), FollowGap));
-    }
-
-    /// <summary>A way off the ship: along the deck to the gangway, down the plank, and along the quay to where they end up.</summary>
-    private Queue<Vector2> Way(Vector2 ashore)
-    {
-        var way = new Queue<Vector2>();
-        foreach (Vector2 point in OffTheShip) way.Enqueue(_ship.Foot + point);
-        way.Enqueue(ashore);
-        return way;
-    }
-
-    /// <summary>Where you end up on the quay: the room's start, or the foot of the plank if it hasn't one.</summary>
+    /// <summary>Where you end up on the quay: the room's start, or where you are if it hasn't one.</summary>
     private Vector2 YouAshore() =>
-        _room.Spawns.TryGetValue(ZoneLoader.StartSpawn, out MapSpawn start) ? start.Feet : _ship.Foot + OffTheShip[^1];
+        _room.Spawns.TryGetValue(ZoneLoader.StartSpawn, out MapSpawn start) ? start.Feet : _walkers[0].Position;
 
-    /// <summary>Walks each of you a step along your way off, straight there, the gangplank and all.</summary>
-    /// <returns>True once you're both on the boardwalk.</returns>
-    private bool Disembark(GameTime gameTime)
+    /// <summary>Stands you and the Soul-Bound on the quay, both looking along it at the trouble.</summary>
+    private void PlaceAshore()
     {
-        bool done = true;
-        foreach ((WalkerSprite walker, Queue<Vector2> way, float wait) in _disembarking)
-        {
-            if (_arrivalClock < wait || way.Count == 0)
-            {
-                walker.IsWalking = false;
-                done &= way.Count == 0;
-                continue;
-            }
-
-            Vector2 to = way.Peek(), gap = to - walker.Position;
-            float step = DisembarkSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
-            walker.Face(to);
-            walker.IsWalking = true;
-            if (gap.Length() <= step)
-            {
-                walker.Position = to;
-                way.Dequeue();
-            }
-            else
-            {
-                walker.Position += Vector2.Normalize(gap) * step;
-            }
-            done = false;
-        }
-        return done;
-    }
-
-    /// <summary>Ends the ship coming in, whether it played out or got skipped: tied up with her plank down, you both on the quay looking along it at the trouble, and the harbour's scene next.</summary>
-    /// <remarks>The controls go up as a toast only with the tutorial's tips off. With them on, the tips teach the same things one at a time.</remarks>
-    private void EndArrival()
-    {
-        MoveShip(Vector2.Zero);
-        _ship.Frame = ShipMoored;
-        _gangplank.Frame = PlankDown;
-        _walkers[1].Position = YouAshore() + SoulBoundAshore;
-        _walkers[0].Position = YouAshore();
+        Vector2 you = YouAshore();
+        _walkers[0].Position = you;
+        _walkers[1].Position = you + SoulBoundAshore;
         foreach (WalkerSprite walker in _walkers) walker.IsWalking = false;
         _walkers[0].Facing = Direction.Right;
         _walkers[1].Facing = Direction.Right;
+    }
+
+    /// <summary>Ends Act 1's card, whether it played out or got skipped: the ship tied up with her plank down, you both on the quay looking along it at the trouble, and the harbour's scene next.</summary>
+    /// <remarks>The controls go up as a toast only with the tutorial's tips off. With them on, the tips teach the same things one at a time.</remarks>
+    private void EndArrival()
+    {
+        if (_ship is not null)
+        {
+            MoveShip(Vector2.Zero);
+            _ship.Frame = ShipMoored;
+        }
+        if (_gangplank is not null) _gangplank.Frame = PlankDown;
+        PlaceAshore();
         _arriving = Arriving.None;
 
         _game.Flags.Add(Arrived);
@@ -537,10 +349,6 @@ public partial class ExploreScreen
             Color.Black * alpha, 0f, Vector2.Zero, SpriteEffects.None, Layers.Veil);
         spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle(0, LegendQuestGame.ScreenHeight - height, LegendQuestGame.ScreenWidth, height), null,
             Color.Black * alpha, 0f, Vector2.Zero, SpriteEffects.None, Layers.Veil);
-
-        if (_arriving is Arriving.Sailing or Arriving.Docked or Arriving.Disembarking)
-            Text.Draw(spriteBatch, _detailFont, SkipHint, LegendQuestGame.ScreenWidth - Margin, LegendQuestGame.ScreenHeight - height / 2f - _detailFont.LineSpacing / 2f,
-                Palette.Note * alpha, Palette.Shadow * alpha, rightAligned: true);
 
         if (_arriving != Arriving.Card) return;
 

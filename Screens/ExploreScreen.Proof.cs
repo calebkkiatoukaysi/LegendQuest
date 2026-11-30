@@ -21,8 +21,8 @@ namespace LegendQuest.Screens;
 /// key does, Alt through the same flag it sets, and the mouse is a pretend one in InputState that the
 /// screen reads like the real one, so the shots actually test the floor, the paths, the triggers, the
 /// doors, the ways out, the room changes and the rules. I only teleport between scenes to keep the run
-/// short, like the lobby's schedule in The Black Box. The ship coming in keeps its timed shots, on
-/// the arrival's own clock.
+/// short, like the lobby's schedule in The Black Box. Act 1's card after landing is shot on its own
+/// clock.
 /// </remarks>
 public partial class ExploreScreen
 {
@@ -109,16 +109,15 @@ public partial class ExploreScreen
     private const float ProofToTheBow = 160f;
 
     /// <summary>
-    /// The harbour: the ship sailing in with the two of you on deck, the sail coming in, tied up, the
-    /// plank going out, the walk ashore and Act 1's card, each on the arrival's own clock; then the red
+    /// The harbour: landing on the quay and Act 1's card, on the card's own clock; then the red
     /// "!" over the Red Gulls, a rest (R) to get back what the sea-wraiths took, as a player would
     /// before walking into a fight, and a walk east into them (talked down, with the dice, and Grell let
     /// off), the fight, Captain Hale, and on through the fish market and up into the city.
     /// </summary>
     private IEnumerable<ProofBeat> DocksBeats()
     {
-        // The arrival's shots are beats only while the ship's coming in; loaded from the autosave
-        // after a lost fight there's no arrival, so each is a beat that does nothing instead, and the
+        // The card's shot is a beat only while it's up after landing; loaded from the autosave
+        // after a lost fight there's no card, so it's a beat that does nothing instead, and the
         // visit has as many beats either way (ProofResumeAt counts them to pick up where it was).
         var beats = new List<object>();
         if (_arriving == Arriving.None)
@@ -127,12 +126,6 @@ public partial class ExploreScreen
         }
         else
         {
-            beats.Add(ArrivalShot(Arriving.Sailing, 3.3f, "arrival-sailing.png"));
-            beats.Add(ArrivalShot(Arriving.Sailing, 5f, "arrival-furling.png"));
-            beats.Add(ArrivalShot(Arriving.Docked, 0.67f, "arrival-docked.png"));
-            beats.Add(ArrivalShot(Arriving.Docked, 1.33f, "arrival-plank.png"));
-            beats.Add(ArrivalShot(Arriving.Disembarking, 0.77f, "arrival-gangplank.png"));
-            beats.Add(ArrivalShot(Arriving.Disembarking, 3f, "arrival-ashore.png"));
             beats.Add(ArrivalShot(Arriving.Card, 1.7f, "arrival-card.png"));
         }
 
@@ -151,13 +144,13 @@ public partial class ExploreScreen
             Out("city"));
     }
 
-    /// <summary>How many shots of the ship coming in the docks' visit takes.</summary>
-    private const int ProofArrivalShots = 7;
+    /// <summary>How many shots of landing the docks' visit takes.</summary>
+    private const int ProofArrivalShots = 1;
 
     /// <summary>How far east the walk into the Red Gulls goes at most, in art pixels: the conversation stops it once it's in their trigger.</summary>
     private const float ProofIntoTheGulls = 120f;
 
-    /// <summary>A shot of the ship coming in, once the arrival's part has run so long, or as soon as it's past that part.</summary>
+    /// <summary>A shot of landing, once its part has run so long, or as soon as it's past that part.</summary>
     /// <param name="part">The part of the arrival.</param>
     /// <param name="seconds">How far into it, on its own clock.</param>
     /// <param name="shot">The shot.</param>
