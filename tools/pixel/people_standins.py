@@ -389,11 +389,9 @@ def clean():
             manifest = json.load(f)
         for pid in grids:
             manifest["portraits"].pop(pid, None)
-        with open(pk.MANIFEST, "w", encoding="utf-8", newline="
-") as f:
+        with open(pk.MANIFEST, "w", encoding="utf-8", newline="\n") as f:
             json.dump(manifest, f, indent=1)
-            f.write("
-")
+            f.write("\n")
         pk.register(sorted(manifest["portraits"]), pk.sources())
         print("removed the portraits of", ", ".join(grids))
 
