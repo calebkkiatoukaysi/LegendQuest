@@ -2111,7 +2111,7 @@ hang over the road the way the city's trees do.
 
 ## Supplied art
 
-The detailed pixel-art source pilot is documented in [pixel art batch 1](docs/pixel-art-batch-1/README.md): 29 paintings, preserved originals, exact-size exports, review sheets and explicit conversion/registration findings. The current painted runtime remains available while that pilot is converted and reviewed.
+The pixel-art source pilot is documented in [pixel art batch 1](docs/pixel-art-batch-1/README.md): 29 paintings and their conversion/registration findings. Only its Gull's Wager pictures were used, so the rest of it, and its originals and review sheets, were taken out in the 2026-11-30 clean-up; its records keep their fingerprints.
 
 After the fourth milestone the look changed to a brighter, more mystical fantasy, from pictures I
 made with ChatGPT: the title, the capital, Questeria, and the people in it. They're in
