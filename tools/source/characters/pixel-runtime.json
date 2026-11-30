@@ -104,5 +104,32 @@
     "hair-cast-sera-f",
     "hair-cast-valencia",
     "hair-cast-valencia-f"
-  ]
+  ],
+  "head_fit": {
+    "faces": [
+      "face-cast-valencia",
+      "face-cast-sera",
+      "face-cast-mira",
+      "face-cast-corra",
+      "face-cast-leon",
+      "face-cast-kael",
+      "face-cast-brannock"
+    ],
+    "hair": {
+      "hair-cast-valencia": null,
+      "hair-cast-valencia-f": "face-cast-valencia",
+      "hair-cast-sera": null,
+      "hair-cast-sera-f": "face-cast-sera",
+      "hair-cast-mira": null,
+      "hair-cast-mira-f": "face-cast-mira",
+      "hair-cast-corra": null,
+      "hair-cast-corra-f": "face-cast-corra",
+      "hair-cast-leon": "face-cast-leon",
+      "hair-cast-leon-f": null,
+      "hair-cast-kael": "face-cast-kael",
+      "hair-cast-kael-f": null,
+      "hair-cast-brannock": "face-cast-brannock",
+      "hair-cast-brannock-f": null
+    }
+  }
 }

@@ -1,0 +1,79 @@
+{
+  "valencia": {
+    "uncovered_seam_pixels": 1168,
+    "enclosed_hole_pixels": 1315,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "sera": {
+    "uncovered_seam_pixels": 619,
+    "enclosed_hole_pixels": 331,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "mira": {
+    "uncovered_seam_pixels": 876,
+    "enclosed_hole_pixels": 0,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "corra": {
+    "uncovered_seam_pixels": 47,
+    "enclosed_hole_pixels": 0,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "leon": {
+    "uncovered_seam_pixels": 25,
+    "enclosed_hole_pixels": 1,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "kael": {
+    "uncovered_seam_pixels": 47,
+    "enclosed_hole_pixels": 38,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "brannock": {
+    "uncovered_seam_pixels": 41,
+    "enclosed_hole_pixels": 0,
+    "hair_binary_alpha": false,
+    "uses_model_head_alpha": false
+  },
+  "valencia alternate base": {
+    "uncovered_seam_pixels": 833,
+    "enclosed_hole_pixels": 791,
+    "hair_binary_alpha": false
+  },
+  "sera alternate base": {
+    "uncovered_seam_pixels": 472,
+    "enclosed_hole_pixels": 9,
+    "hair_binary_alpha": false
+  },
+  "mira alternate base": {
+    "uncovered_seam_pixels": 115,
+    "enclosed_hole_pixels": 15,
+    "hair_binary_alpha": false
+  },
+  "corra alternate base": {
+    "uncovered_seam_pixels": 130,
+    "enclosed_hole_pixels": 9,
+    "hair_binary_alpha": false
+  },
+  "leon alternate base": {
+    "uncovered_seam_pixels": 54,
+    "enclosed_hole_pixels": 4,
+    "hair_binary_alpha": false
+  },
+  "kael alternate base": {
+    "uncovered_seam_pixels": 376,
+    "enclosed_hole_pixels": 85,
+    "hair_binary_alpha": false
+  },
+  "brannock alternate base": {
+    "uncovered_seam_pixels": 50,
+    "enclosed_hole_pixels": 5,
+    "hair_binary_alpha": false
+  }
+}

@@ -767,26 +767,27 @@ def seam_fade(base):
     return np.clip((base.seam[None, :] - rows()) / SEAM_FEATHER, 0.0, 1.0)
 
 
-def on_head(base, rgb, colour):
+def on_head(base, rgb, colour, reference=None):
     """A face painted on the blank base, given the head's own edge: (colour, alpha). Nobody's head
     changes shape, so its alpha is the blank's own smooth outline down to the seam (seam_fade),
     whatever ChatGPT drew a pixel in or out of it, with nothing keyed out inside; and its colour is
     as painted, but the blank's own where it's anti-aliased, and no lighter than the blank's outline
     within OUTLINE_BAND of the edge, so every face has the mannequin's clean outline round it."""
-    alpha = base.alpha * seam_fade(base)
+    edge_colour, edge_alpha = reference if reference is not None else (base.colour, base.alpha)
+    alpha = edge_alpha.copy() if reference is not None else base.alpha * seam_fade(base)
     there = alpha > 0
     colour = colour.copy()
     colour[there] = rgb[there]
-    solid = base.alpha > 0.5
-    dark = (base.colour @ np.array([0.299, 0.587, 0.114])) < OUTLINE_DARK * 255.0
+    solid = edge_alpha > 0.5
+    dark = (edge_colour @ np.array([0.299, 0.587, 0.114])) < OUTLINE_DARK * 255.0
     lines = solid & ~erode(solid, OUTLINE_BAND) & dark & there
-    colour[lines] = np.minimum(colour[lines], base.colour[lines])
-    rim = there & (base.alpha < 0.99)
-    colour[rim] = base.colour[rim]
+    colour[lines] = np.minimum(colour[lines], edge_colour[lines])
+    rim = there & (edge_alpha < 0.99)
+    colour[rim] = edge_colour[rim]
     return colour, alpha
 
 
-def face_layer(base, rgb, on_blank=False):
+def face_layer(base, rgb, on_blank=False, reference=None):
     """A face's layer on its base: (colour, alpha, its skin against the base's, notes). One
     `on_blank` (painted on the blank base) is the head, edged as the blank is (on_head)."""
     notes = []
@@ -831,7 +832,7 @@ def face_layer(base, rgb, on_blank=False):
         notes.append("too little bare skin to measure it by; left as the base's")
 
     if on_blank:
-        colour, alpha = on_head(base, rgb, colour)
+        colour, alpha = on_head(base, rgb, colour, reference)
     else:
         alpha = old_face_alpha(base, rgb, alpha, ratio, changed, figure, (x0, y0, x1, y1), notes)
     skin, hair, eyes, hair_tone, eye_tone = face_dyes(base, rgb, alpha > 0.5, ratio)
@@ -1951,6 +1952,10 @@ def build(check, vector=VECTOR):
         pieced[name + ".body"], prior[name] = cut_pieces(name, b.colour, b.alpha * under, b.skin * under)
 
     report, previews = [], {name: ([], []) for name in BASES}
+    head_fit = pixel_runtime().get("head_fit", {})
+    model_heads = {name: piece_picture(os.path.join(SOURCE, BODIES, name, "head.png"))
+                   for name in BASES} if head_fit else {}
+    fitted_heads = {}
     # The faces: the new ones, features on the blank base, and the old head-and-hair ones (split)
     # where there's no new one yet.
     faces = {os.path.basename(p)[:-4]: (p, True) for p in glob.glob(os.path.join(OLD_FACES, "face-*.png"))}
@@ -1960,7 +1965,10 @@ def build(check, vector=VECTOR):
         if base is None:
             fail("%s isn't a face in Story/13-art-prompts.md §4, or what it edits isn't" % rel(path))
         b = bases[base] if old else blanks[base]
-        colour, alpha, ratio, notes, mask, tones = face_layer(b, load(path), on_blank=not old)
+        reference = model_heads.get(base) if fid in head_fit.get("faces", []) else None
+        colour, alpha, ratio, notes, mask, tones = face_layer(b, load(path), on_blank=not old, reference=reference)
+        if reference is not None:
+            fitted_heads[fid] = alpha
         hair = mask[:, :, 1] > 0.5
         if old:
             face_alpha, hair_alpha = split_face(b, load(path), alpha, hair, ratio)
@@ -1997,11 +2005,28 @@ def build(check, vector=VECTOR):
                     colour, alpha, mask, tones = cut_piece(ic.read_png(source)[0], True)
                 else:
                     colour, alpha, mask, tones = head_piece(blanks[base], load(source), slot == "hair")
+                if pid in head_fit.get("hair", {}):
+                    from pixel_head_fit import stitch
+                    face_id = head_fit["hair"][pid]
+                    head_alpha = fitted_heads[face_id] if face_id else model_heads[base][1]
+                    colour, alpha, mask = stitch(colour, alpha, mask, head_alpha)
                 colour, alpha = drawn(pid, colour, alpha)
                 return shrink(colour, alpha, mask), tones
 
+            fit_sources = []
+            if pid in head_fit.get("hair", {}):
+                fit_sources = [os.path.join(HERE, "pixel_head_fit.py"), os.path.join(SOURCE, "pixel-runtime.json"),
+                               os.path.join(SOURCE, BODIES, base, "head.png")]
+                face_id = head_fit["hair"][pid]
+                if face_id:
+                    fit_sources.append(os.path.join(SOURCE, FOLDERS["face"], face_id + ".png"))
             layer, tones = remembered("helm|%s|%s|%s|%s" % (pid, base, vectored(pid),
-                                      pid in pixel_runtime().get("alpha_hair", [])), [source] + base_files(base), make)
+                                      pid in pixel_runtime().get("alpha_hair", [])), [source] + base_files(base) + fit_sources, make)
+            if pid in head_fit.get("hair", {}):
+                from pixel_head_fit import finish
+                face_id = head_fit["hair"][pid]
+                head_layer = layers[face_id if face_id else base + ".head"][2]
+                layer = finish(layer, head_layer, (int(CANVAS[0]*PART_SCALE), int(CANVAS[1]*PART_SCALE)))
             layers[pid] = ("helm", base, layer, {"tones": tones})
             report.append("  %-24s %s" % (pid, base))
     extra_layers(blanks, edits, layers, report, drawn, vectored)

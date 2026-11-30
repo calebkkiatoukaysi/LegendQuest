@@ -1,8 +1,8 @@
 {
   "summary": {},
   "raw_summary": {
-    "opaque_card": 878,
-    "holes": 50,
+    "opaque_card": 868,
+    "holes": 48,
     "flat_edges": 1,
     "islands": 69
   },
@@ -26151,16 +26151,16 @@
       "flat_edges": [],
       "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5908,
+      "opaque": 6187,
       "colour_share": {
-        "white": 0.0005077860528097495,
-        "black": 0.06770480704129993
+        "white": 0.00048488766769031843,
+        "black": 0.06836916114433489
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.025897088693297224
+        "black": 0.005010505899466624
       },
-      "rgba_sha256": "4ffc9c25217b33da7dab2a6e2dca276157ca24446b756cc8769c0eb8b8fc5f4e",
+      "rgba_sha256": "a6a29f88599980c579eb8d64700e436c8aeaaf449b47285eed5b38046da52daa",
       "key": "face-cast-brannock",
       "part": "face-cast-brannock",
       "bone": "",
@@ -26174,174 +26174,150 @@
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5515,
+      "opaque": 5703,
       "colour_share": {
         "white": 0.0,
-        "black": 0.1300090661831369
+        "black": 0.13168507802910748
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.09410698096101541
+        "black": 0.0
       },
-      "rgba_sha256": "05a31166091f26e056e8c7c0569ece2a308b5545eb1cceabf5a7d7ea83255626",
+      "rgba_sha256": "d24526f471f70375d30873c8c08337b2c8daad5c261c0aa6580bd31d09ee044b",
       "key": "face-cast-corra",
       "part": "face-cast-corra",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5908,
+      "opaque": 6187,
       "colour_share": {
-        "white": 0.0008463100880162492,
-        "black": 0.1953283683141503
+        "white": 0.0008081461128171974,
+        "black": 0.19217714562792954
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.07227488151658767
+        "black": 0.011637304024567642
       },
-      "rgba_sha256": "62ea100474006ace863fb09b7b2370c7e510733d805b3eb7b5058d71665cb649",
+      "rgba_sha256": "b7329fa0b18d971a03f0c69c5d0844f40e7db3b0abaa6214b2f2522741c5d2ed",
       "key": "face-cast-kael",
       "part": "face-cast-kael",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5908,
+      "opaque": 6187,
       "colour_share": {
-        "white": 0.0016926201760324984,
-        "black": 0.08107650643195667
+        "white": 0.0016162922256343947,
+        "black": 0.08081461128171974
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.037237643872714964
+        "black": 0.005010505899466624
       },
-      "rgba_sha256": "b21ff33b92affcda6535e30b1349525bfaec261cc1684372ea429cb6c310a206",
+      "rgba_sha256": "448b7f12b1aa4a09a3fad0034d926b240e0b5283c70d5972d254c5f319bec9d2",
       "key": "face-cast-leon",
       "part": "face-cast-leon",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5515,
+      "opaque": 5703,
       "colour_share": {
         "white": 0.0,
-        "black": 0.13526745240253854
+        "black": 0.13764685253375417
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.09392565729827743
+        "black": 0.0
       },
-      "rgba_sha256": "94c6e25197e2853fa9836f45421897762d0c4a7ce503094b0205e46819188b38",
+      "rgba_sha256": "08ae49cce1341a8298c4dc50ea2c997f0e9d28b44e86d4859c93afe0a4b3b494",
       "key": "face-cast-mira",
       "part": "face-cast-mira",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5515,
+      "opaque": 5703,
       "colour_share": {
         "white": 0.0,
-        "black": 0.1526745240253853
+        "black": 0.15448009819393302
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.10045330915684497
+        "black": 0.0
       },
-      "rgba_sha256": "763dac758770fc2874d3de5ca79de5ed5aff4226345b025dd83b7d7ee0786dd4",
+      "rgba_sha256": "940635e8446a72a8c23c3b33ab5f4d72e311e607c1a5049e02ecdfb89e6ee651",
       "key": "face-cast-sera",
       "part": "face-cast-sera",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 5515,
+      "opaque": 5703,
       "colour_share": {
-        "white": 0.00018132366273798732,
-        "black": 0.19093381686310062
+        "white": 0.0001753463089601964,
+        "black": 0.19182886200245486
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.10970081595648232
+        "black": 0.0
       },
-      "rgba_sha256": "c37043c832defd46e2c6531cd8708dfaac0eabc40c71eab61168ba66abec05d6",
+      "rgba_sha256": "3ee691e5bdf7384d1574d34a957693512d40af3e05df7887cef1bff284862500",
       "key": "face-cast-valencia",
       "part": "face-cast-valencia",
       "bone": "",
       "slot": "face",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
@@ -29729,58 +29705,50 @@
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 8466,
+      "opaque": 8109,
       "colour_share": {
         "white": 0.0,
-        "black": 0.1019371604063312
+        "black": 0.07177210506844248
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.07476966690290573
+        "black": 0.01936120360093723
       },
-      "rgba_sha256": "b9f0a15146f74348f6c9e8c413587bedbe91b1fd2463753fd8af3f301827638b",
+      "rgba_sha256": "afa92097c444385d7779a448d752c4ee170773f82df70331b138d0b4c2a32774",
       "key": "hair-cast-brannock",
       "part": "hair-cast-brannock",
       "bone": "",
       "slot": "helm",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 8976,
+      "opaque": 8520,
       "colour_share": {
         "white": 0.0,
-        "black": 0.0964795008912656
+        "black": 0.06267605633802817
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.07308377896613191
+        "black": 0.00868544600938967
       },
-      "rgba_sha256": "ba8424e59d46178429cd056a434efcf3c2b56efe964242d63f813e3a69dabdd5",
+      "rgba_sha256": "67a27f983044505260d286f44361b3244a1cd4046fdf3cc9b7a6bde090fca1d6",
       "key": "hair-cast-brannock-f",
       "part": "hair-cast-brannock-f",
       "bone": "",
       "slot": "helm",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
@@ -29791,16 +29759,16 @@
         "black"
       ],
       "largest_share": 1.0,
-      "opaque": 17060,
+      "opaque": 16636,
       "colour_share": {
         "white": 0.0,
-        "black": 0.29536928487690506
+        "black": 0.2812575138254388
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.20797186400937867
+        "black": 0.08385429189709065
       },
-      "rgba_sha256": "92c66d27d0daff83688e52aaf66f1d88513b3cbe71302f15313360fab529efce",
+      "rgba_sha256": "4609645b16bade6b1d31185b15ed2da1355abccd986610a9783e3ec7b07255d3",
       "key": "hair-cast-corra",
       "part": "hair-cast-corra",
       "bone": "",
@@ -29820,16 +29788,16 @@
         "black"
       ],
       "largest_share": 1.0,
-      "opaque": 18995,
+      "opaque": 18417,
       "colour_share": {
         "white": 0.0,
-        "black": 0.29255067122927086
+        "black": 0.27724385079003094
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.2613319294551198
+        "black": 0.18401476896345767
       },
-      "rgba_sha256": "9cc0cd994d641fd0f7f4126effad4ad8f823a4ea3405c8d8d9b1118ebdc9eb27",
+      "rgba_sha256": "fb4ccbfa72c011b95f46391e57b28b827d5f001f434ab3c17fc3fa82f9540675",
       "key": "hair-cast-corra-f",
       "part": "hair-cast-corra-f",
       "bone": "",
@@ -29844,23 +29812,23 @@
     {
       "islands": [],
       "holes": [
-        227
+        276
       ],
       "flat_edges": [],
       "opaque_card": [
         "black"
       ],
       "largest_share": 1.0,
-      "opaque": 9142,
+      "opaque": 8589,
       "colour_share": {
         "white": 0.0,
-        "black": 0.5002187705097353
+        "black": 0.47700547211549654
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.4958433603150295
+        "black": 0.47095121667248807
       },
-      "rgba_sha256": "5527c7187fc8b9eadef744af5462ed565403c49de3fe238ff43a84df832e1f35",
+      "rgba_sha256": "8b26ecb48ad8f930bec2fc98605d195003511694f6ba31a493d6f395faf25ec9",
       "key": "hair-cast-kael",
       "part": "hair-cast-kael",
       "bone": "",
@@ -29876,23 +29844,23 @@
     {
       "islands": [],
       "holes": [
-        330
+        328
       ],
       "flat_edges": [],
       "opaque_card": [
         "black"
       ],
-      "largest_share": 1.0,
-      "opaque": 10087,
+      "largest_share": 0.9998980839788014,
+      "opaque": 9812,
       "colour_share": {
         "white": 0.0,
-        "black": 0.491920293447011
+        "black": 0.47941296371789643
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.4877565182908694
+        "black": 0.463819812474521
       },
-      "rgba_sha256": "4112e67ef11b6f7e16c15af67b3e24cebfed604bf3716235ff3babd2f2808dc8",
+      "rgba_sha256": "07538cd7735e907d09cdee3924fc3588e5c965bb9002ef0bb94ec7451a74480d",
       "key": "hair-cast-kael-f",
       "part": "hair-cast-kael-f",
       "bone": "",
@@ -29909,80 +29877,72 @@
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 8143,
+      "opaque": 7742,
       "colour_share": {
         "white": 0.0,
-        "black": 0.08940194031683654
+        "black": 0.057737018858176184
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.08534937983544148
+        "black": 0.006716610694910876
       },
-      "rgba_sha256": "babcd27fadf95b30b3e30be3ec43ab3053783647ef07df57d80711155b2611c9",
+      "rgba_sha256": "726895610f56c74f0ce00a4bb7d7559a15c04848e1c4a6b782889d61f1da0195",
       "key": "hair-cast-leon",
       "part": "hair-cast-leon",
       "bone": "",
       "slot": "helm",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [],
       "flat_edges": [],
-      "opaque_card": [
-        "black"
-      ],
+      "opaque_card": [],
       "largest_share": 1.0,
-      "opaque": 8835,
+      "opaque": 8451,
       "colour_share": {
         "white": 0.0,
-        "black": 0.0810413129598189
+        "black": 0.05005324813631523
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.07809847198641766
+        "black": 0.0066264347414507156
       },
-      "rgba_sha256": "2eeb4b9fa09a0b1e88197ae6b14be914c0feb3246e5e339fe2c668ddb5fe0159",
+      "rgba_sha256": "de470f90d7f9d6cb9e932ff92a37bbc2c704b031bb520fe7fe16b1f16ae90779",
       "key": "hair-cast-leon-f",
       "part": "hair-cast-leon-f",
       "bone": "",
       "slot": "helm",
       "bleed": 0,
       "fragmented": false,
-      "findings": [
-        "opaque_card"
-      ],
+      "findings": [],
       "unexpected": []
     },
     {
       "islands": [],
       "holes": [
-        560
+        657
       ],
       "flat_edges": [],
       "opaque_card": [
         "black"
       ],
       "largest_share": 1.0,
-      "opaque": 16748,
+      "opaque": 16169,
       "colour_share": {
         "white": 0.0,
-        "black": 0.34021972772868403
+        "black": 0.3270455810501577
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.2710174349176021
+        "black": 0.1920959861463294
       },
-      "rgba_sha256": "534bdd9e27c9890c72aeb180ff137de82dd246aac810c036dd004a801b52c38f",
+      "rgba_sha256": "86edb5067b48bab6876c1f36c4b6e8441d966444120a6386d906ac4cd03bbe1e",
       "key": "hair-cast-mira",
       "part": "hair-cast-mira",
       "bone": "",
@@ -30003,16 +29963,16 @@
         "black"
       ],
       "largest_share": 1.0,
-      "opaque": 17651,
+      "opaque": 17865,
       "colour_share": {
         "white": 0.0,
-        "black": 0.3430400543878534
+        "black": 0.3338930870417017
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.2635544728344003
+        "black": 0.17313182199832075
       },
-      "rgba_sha256": "6e399648ab7cac39e3d15d2b1c62cd775fc6996cd93d4bf39e8308c8570b610b",
+      "rgba_sha256": "38ae442c1a13da0f69248bccb757887c07fd655ed047a8a0c359bb99c1a6097f",
       "key": "hair-cast-mira-f",
       "part": "hair-cast-mira-f",
       "bone": "",
@@ -30031,17 +29991,17 @@
       "opaque_card": [
         "black"
       ],
-      "largest_share": 0.9853492010810299,
-      "opaque": 21091,
+      "largest_share": 0.9999514468828898,
+      "opaque": 20596,
       "colour_share": {
         "white": 0.0,
-        "black": 0.2428524014982694
+        "black": 0.22625752573315208
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.11749087288416861
+        "black": 0.08457953000582637
       },
-      "rgba_sha256": "ff06d47b7e5ccc04fd7c1e930393041cbc9812f8dccd3152f0613fd20532e80a",
+      "rgba_sha256": "69e70b11e77209ed0f8b2afe2fc5252675b4e41e661f5d60245fd9ac03569914",
       "key": "hair-cast-sera",
       "part": "hair-cast-sera",
       "bone": "",
@@ -30060,17 +30020,17 @@
       "opaque_card": [
         "black"
       ],
-      "largest_share": 0.9824855177407675,
-      "opaque": 22096,
+      "largest_share": 1.0,
+      "opaque": 21634,
       "colour_share": {
         "white": 0.0,
-        "black": 0.2520365677045619
+        "black": 0.23181103818064158
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.146316075307748
+        "black": 0.12253859665341592
       },
-      "rgba_sha256": "4f468f1db76dee705d2fd83183027231e03212a973964d6e4e9d166415c904c5",
+      "rgba_sha256": "e36ba1f4296f2c92afb3be08b0c9403d113f55ebb4fc3ae9bc1cc69984189f17",
       "key": "hair-cast-sera-f",
       "part": "hair-cast-sera-f",
       "bone": "",
@@ -30084,27 +30044,25 @@
     },
     {
       "islands": [
-        4105,
-        415
+        3890,
+        333
       ],
-      "holes": [
-        242
-      ],
+      "holes": [],
       "flat_edges": [],
       "opaque_card": [
         "black"
       ],
-      "largest_share": 0.7884885353299017,
-      "opaque": 21370,
+      "largest_share": 0.7984633005631383,
+      "opaque": 20954,
       "colour_share": {
         "white": 0.0,
-        "black": 0.7922321010762752
+        "black": 0.7881072826190704
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.7922321010762752
+        "black": 0.5514460246253698
       },
-      "rgba_sha256": "1f8dac8190fb7f1e75f43cb32f867458b02905a84604295ee924f6a0937c6055",
+      "rgba_sha256": "3856516ba11fd02f73090bf4f19e2ec544c0f0533fbac8017ebd664cc5ced054",
       "key": "hair-cast-valencia",
       "part": "hair-cast-valencia",
       "bone": "",
@@ -30113,34 +30071,31 @@
       "fragmented": false,
       "findings": [
         "islands",
-        "holes",
         "opaque_card"
       ],
       "unexpected": []
     },
     {
       "islands": [
-        4071,
-        293
+        3821,
+        223
       ],
-      "holes": [
-        242
-      ],
+      "holes": [],
       "flat_edges": [],
       "opaque_card": [
         "black"
       ],
-      "largest_share": 0.8354635599291181,
-      "opaque": 26523,
+      "largest_share": 0.8465915557072948,
+      "opaque": 26361,
       "colour_share": {
         "white": 0.0,
-        "black": 0.7564001055687517
+        "black": 0.754903076514548
       },
       "border_share": {
         "white": 0.0,
-        "black": 0.6012140406439694
+        "black": 0.7427639315655703
       },
-      "rgba_sha256": "1ef4b38c0762989052efc52d9b8d917575da7314da3ff41004923ef12d7ef9ea",
+      "rgba_sha256": "daf8091f606a0ed35b8d6a84ab1b42eb9b316012d03532c46c7ce15785a6c969",
       "key": "hair-cast-valencia-f",
       "part": "hair-cast-valencia-f",
       "bone": "",
@@ -30149,7 +30104,6 @@
       "fragmented": false,
       "findings": [
         "islands",
-        "holes",
         "opaque_card"
       ],
       "unexpected": []

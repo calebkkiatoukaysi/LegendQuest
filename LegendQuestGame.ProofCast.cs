@@ -34,7 +34,7 @@ public partial class LegendQuestGame
         private ContentManager _content;
         private SpriteFont _font;
         private int _frame;
-        public bool Done => _frame > 33;
+        public bool Done => _frame > 45;
 
         public override void Activate()
         {
@@ -56,12 +56,15 @@ public partial class LegendQuestGame
             _frame++;
             if (_frame == 9)
                 foreach (WalkerSprite walker in _figures) walker.PlayMove("jog", restart: true, hold: true);
+            if (_frame == 35)
+                foreach (WalkerSprite walker in _figures) walker.Facing = Direction.Left;
             foreach (WalkerSprite walker in _figures) walker.Update(1f / 60f);
             return _frame switch
             {
                 4 => "cast/neutral.png",
                 20 => "cast/walk-contact.png",
                 31 => "cast/walk-passing.png",
+                41 => "cast/walk-left.png",
                 _ => null,
             };
         }

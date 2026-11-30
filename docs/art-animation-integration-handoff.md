@@ -59,3 +59,7 @@ Remote fetch on this pass confirmed origin/master had no incoming changes. Final
 6. Continue neutral faces/hair only unless the owner requests expressions again.
 
 This document is the continuation checkpoint if usage or a later session interrupts work. Check the current branch, remote and actual files before resuming; do not repeat completed generation or publish the retained draft archives.
+
+## Head and hair follow-up
+
+Named faces now use the actual painted model head silhouette. All fourteen hair variants are fitted on the final atlas pixel grid: zero detected seams or enclosed head/hair holes, with hard pixel alpha. Sera’s residual template jaw trace is removed and the braid fastening connects to the braid. Standing and walking in both directions were reviewed in the actual game. See docs/head-hair-fit.md and docs/art-runtime-review/head-fit-status.json for reproduction and current checks. Continue future art from this fitted head pipeline; keep the original neutral source sheets.

@@ -46,7 +46,8 @@ def main():
     review.mkdir(parents=True, exist_ok=True)
     for source in (ROOT/'docs/art-runtime-review').glob('*.json'):
         shutil.copyfile(source, review/source.name)
-    for pattern in ('atlas-candidates-*.png', 'cast-*.png', 'class-*.png', 'room-docks.png'):
+    for pattern in ('atlas-candidates-*.png', 'cast-*.png', 'class-*.png', 'room-docks.png',
+                    'head-fit-before.png', 'head-fit-after.png'):
         for source in (ROOT/'docs/art-runtime-review').glob(pattern):
             shutil.copyfile(source, review/source.name)
     # Keep accurate attribution while dropping references to unpublished local archives.

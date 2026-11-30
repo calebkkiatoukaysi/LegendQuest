@@ -1,0 +1,1 @@
+check_assets: ASSETS.md, Content.mgcb and the files agree (1164 content files, 1879 sources, 64 scripts).

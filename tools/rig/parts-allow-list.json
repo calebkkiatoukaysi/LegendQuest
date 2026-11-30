@@ -3862,22 +3862,22 @@
     "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 182) and the cast/class game captures."
   },
   "hair-cast-corra": {
-    "_rgba_sha256": "92c66d27d0daff83688e52aaf66f1d88513b3cbe71302f15313360fab529efce",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 183) and the cast/class game captures."
+    "_rgba_sha256": "4609645b16bade6b1d31185b15ed2da1355abccd986610a9783e3ec7b07255d3",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-corra-f": {
-    "_rgba_sha256": "9cc0cd994d641fd0f7f4126effad4ad8f823a4ea3405c8d8d9b1118ebdc9eb27",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 184) and the cast/class game captures."
+    "_rgba_sha256": "fb4ccbfa72c011b95f46391e57b28b827d5f001f434ab3c17fc3fa82f9540675",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-kael": {
-    "_rgba_sha256": "5527c7187fc8b9eadef744af5462ed565403c49de3fe238ff43a84df832e1f35",
-    "holes": "Transparent opening between hair and the face/ear; the bald head and face beneath fill it in the composed portrait. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 185) and the cast/class game captures.",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 185) and the cast/class game captures."
+    "_rgba_sha256": "8b26ecb48ad8f930bec2fc98605d195003511694f6ba31a493d6f395faf25ec9",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-kael-f": {
-    "_rgba_sha256": "4112e67ef11b6f7e16c15af67b3e24cebfed604bf3716235ff3babd2f2808dc8",
-    "holes": "Transparent opening between hair and the face/ear; the bald head and face beneath fill it in the composed portrait. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 186) and the cast/class game captures.",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 186) and the cast/class game captures."
+    "_rgba_sha256": "07538cd7735e907d09cdee3924fc3588e5c965bb9002ef0bb94ec7451a74480d",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-leon": {
     "_rgba_sha256": "babcd27fadf95b30b3e30be3ec43ab3053783647ef07df57d80711155b2611c9",
@@ -3888,32 +3888,30 @@
     "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 188) and the cast/class game captures."
   },
   "hair-cast-mira": {
-    "_rgba_sha256": "534bdd9e27c9890c72aeb180ff137de82dd246aac810c036dd004a801b52c38f",
-    "holes": "Transparent opening between hair and the face/ear; the bald head and face beneath fill it in the composed portrait. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 189) and the cast/class game captures.",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 189) and the cast/class game captures."
+    "_rgba_sha256": "86edb5067b48bab6876c1f36c4b6e8441d966444120a6386d906ac4cd03bbe1e",
+    "holes": "Opening for the actual model head and face, filled by that head in the assembled sprite. The composed head/hair audit detects zero enclosed holes. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-mira-f": {
-    "_rgba_sha256": "6e399648ab7cac39e3d15d2b1c62cd775fc6996cd93d4bf39e8308c8570b610b",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 190) and the cast/class game captures."
+    "_rgba_sha256": "38ae442c1a13da0f69248bccb757887c07fd655ed047a8a0c359bb99c1a6097f",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-sera": {
-    "_rgba_sha256": "ff06d47b7e5ccc04fd7c1e930393041cbc9812f8dccd3152f0613fd20532e80a",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 191) and the cast/class game captures."
+    "_rgba_sha256": "69e70b11e77209ed0f8b2afe2fc5252675b4e41e661f5d60245fd9ac03569914",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-sera-f": {
-    "_rgba_sha256": "4f468f1db76dee705d2fd83183027231e03212a973964d6e4e9d166415c904c5",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 192) and the cast/class game captures."
+    "_rgba_sha256": "e36ba1f4296f2c92afb3be08b0c9403d113f55ebb4fc3ae9bc1cc69984189f17",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-valencia": {
-    "_rgba_sha256": "1f8dac8190fb7f1e75f43cb32f867458b02905a84604295ee924f6a0937c6055",
-    "islands": "Separated long side and rear hair locks around the face and shoulders; intentional in the reviewed composed Valencia figure. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 193) and the cast/class game captures.",
-    "holes": "Transparent opening between hair and the face/ear; the bald head and face beneath fill it in the composed portrait. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 193) and the cast/class game captures.",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 193) and the cast/class game captures."
+    "_rgba_sha256": "3856516ba11fd02f73090bf4f19e2ec544c0f0533fbac8017ebd664cc5ced054",
+    "islands": "Long rear locks separated where the template body occludes the hair; intentional visible locks in the full Valencia figure, away from the fitted scalp. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   },
   "hair-cast-valencia-f": {
-    "_rgba_sha256": "1ef4b38c0762989052efc52d9b8d917575da7314da3ff41004923ef12d7ef9ea",
-    "islands": "Separated long side and rear hair locks around the face and shoulders; intentional in the reviewed composed Valencia figure. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 194) and the cast/class game captures.",
-    "holes": "Transparent opening between hair and the face/ear; the bald head and face beneath fill it in the composed portrait. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 194) and the cast/class game captures.",
-    "opaque_card": "Dark eyebrows, hair clusters and outline around a transparent head or hair silhouette, not a backing card. Reviewed in docs/art-runtime-review/atlas-candidates-3.png (cell 194) and the cast/class game captures."
+    "_rgba_sha256": "daf8091f606a0ed35b8d6a84ab1b42eb9b316012d03532c46c7ce15785a6c969",
+    "islands": "Long rear locks separated where the template body occludes the hair; intentional visible locks in the full Valencia figure, away from the fitted scalp. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof.",
+    "opaque_card": "Dark plum hair outline and shadow clusters on a transparent hairstyle silhouette; no backing card. Reviewed in docs/art-runtime-review/head-fit-after.png and final Cast proof."
   }
 }
