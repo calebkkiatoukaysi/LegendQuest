@@ -403,6 +403,7 @@ public partial class ExploreScreen
 
         Halt();
         _talking = true;
+        _toast.Clear(); // the room's last line would sit over the conversation's first
         var talk = new DialogueScreen(script, _game, Speaker, _random, this);
         talk.Happened += OnDialogue;
         talk.Finished += travel =>
