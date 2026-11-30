@@ -268,6 +268,8 @@ public sealed class ImportedFigure
     /// <param name="size">The well's size, in pixels.</param>
     public Texture2D Portrait(Point size)
     {
+        // The player's and the Soul-Bound's portrait put together from the new portrait parts, if theirs are there.
+        if (PlayerPortraits.Bust(this, size) is Texture2D composed) return composed;
         if (_portraits.TryGetValue(size, out Texture2D portrait)) return portrait;
         portrait = new Texture2D(_device, size.X, size.Y);
         portrait.SetData(Face(size));

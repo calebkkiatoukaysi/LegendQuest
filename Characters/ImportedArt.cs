@@ -124,14 +124,14 @@ public static class ImportedArt
     public static ImportedFigure Get(string id)
     {
         if (id is null) return null;
-        if (Figures.TryGetValue(id, out ImportedFigure figure)) return figure;
-        if (SharedPictures.TryGetValue(id, out string shared)) return Figures.GetValueOrDefault(shared) ?? PartCatalog.Figure(shared) ?? PartCatalog.CrowdFigure(id);
-        return PartCatalog.Figure(id) ?? PartCatalog.CrowdFigure(id);
+        if (Figures.TryGetValue(id, out ImportedFigure figure)) return PeopleArt.Tagged(figure, id);
+        if (SharedPictures.TryGetValue(id, out string shared)) return PeopleArt.Tagged(Figures.GetValueOrDefault(shared) ?? PartCatalog.Figure(shared) ?? PartCatalog.CrowdFigure(id), id);
+        return PeopleArt.Tagged(PartCatalog.Figure(id) ?? PartCatalog.CrowdFigure(id), id);
     }
 
     /// <summary>A party member's picture: put together with the painted face they picked on the creation screen if they picked one, or else whatever Get gives for them.</summary>
     /// <param name="member">Who.</param>
-    public static ImportedFigure For(PartyMember member) => PartCatalog.Dress(member) ?? Get(member.Id);
+    public static ImportedFigure For(PartyMember member) => PeopleArt.Tagged(PartCatalog.Dress(member) ?? Get(member.Id), member);
 
     /// <summary>Whether an id is someone's in the game's tables.</summary>
     private static bool Knows(string id) =>

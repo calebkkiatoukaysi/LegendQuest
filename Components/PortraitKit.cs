@@ -120,6 +120,42 @@ public sealed class PortraitKit
         Place(spriteBatch, face, 0, well, Offset(null, talking), tint);
     }
 
+    /// <summary>
+    /// Draws a face off a sheet that isn't one of the cast's (PlayerPortraits: the player's and the
+    /// Soul-Bound's, put together from their parts) at the line's expression, or the nearest the sheet
+    /// has, the same way as theirs: breathing, bobbing with the words, dipping when it changes.
+    /// </summary>
+    /// <param name="spriteBatch">A batch begun with point sampling.</param>
+    /// <param name="id">Whose face.</param>
+    /// <param name="sheet">The sheet, a Grid-square face to a row.</param>
+    /// <param name="rows">The expression on each row.</param>
+    /// <param name="expression">The line's expression, or null for neutral.</param>
+    /// <param name="well">Where it goes; square.</param>
+    /// <param name="talking">Whether the line's still typing out.</param>
+    /// <param name="tint">What it's drawn with.</param>
+    public void Draw(SpriteBatch spriteBatch, string id, Texture2D sheet, IReadOnlyList<string> rows, string expression, Rectangle well, bool talking, Color tint)
+    {
+        string face = rows.Count > 0 ? rows[0] : Expressions.Neutral;
+        foreach (string near in Expressions.Nearest(expression))
+        {
+            int at = IndexOf(rows, near);
+            if (at >= 0)
+            {
+                face = near;
+                break;
+            }
+        }
+        Shown(id, face);
+        Place(spriteBatch, sheet, Math.Max(0, IndexOf(rows, face)) * Grid, well, Offset(expression, talking), tint);
+    }
+
+    private static int IndexOf(IReadOnlyList<string> rows, string face)
+    {
+        for (int i = 0; i < rows.Count; i++)
+            if (rows[i] == face) return i;
+        return -1;
+    }
+
     /// <summary>Notes who's shown at what: a new speaker starts still; the same one changing expression dips.</summary>
     private void Shown(string id, string face)
     {

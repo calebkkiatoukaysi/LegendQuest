@@ -47,7 +47,7 @@ namespace LegendQuest.Characters;
 /// head piece, so it moves with the head and has no spring of its own.
 /// </para>
 /// </remarks>
-public class WalkerSprite
+public partial class WalkerSprite
 {
     /// <summary>How many walking frames come after the standing one.</summary>
     private const int WalkFrames = 4;
@@ -781,6 +781,11 @@ public class WalkerSprite
         Color overlay = Overlay;
         if (posed.Tint.A > 0) overlay = new Color(Vector4.Min(overlay.ToVector4() + posed.Tint.ToVector4(), Vector4.One));
         overlay *= opacity;
+        if (People is PeopleSheet people)
+        {
+            DrawPeople(spriteBatch, people, feet, colour, overlay, layerDepth);
+            return;
+        }
         if (Body is not null)
         {
             DrawArt(spriteBatch, feet, pixel, colour, overlay, layerDepth, fall, posed);

@@ -122,6 +122,7 @@ public partial class LegendQuestGame : Game
         }
 
         ImportedArt.LoadContent(Services, GraphicsDevice);
+        PeopleArt.LoadContent(Services, GraphicsDevice);
         PartCatalog.LoadContent(Services, GraphicsDevice);
         RegisterCrowds();
         // The Sprites part only wants the figures on its sheets, made as it asks for them.
