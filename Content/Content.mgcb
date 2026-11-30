@@ -12594,6 +12594,32 @@
 #begin Rooms/thornbridge/camp-gate/layers.txt
 /copy:Rooms/thornbridge/camp-gate/layers.txt
 
+#begin Rooms/thornbridge/camp-gate/far.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/camp-gate/far.png
+
+#begin Rooms/thornbridge/camp-gate/sky.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/camp-gate/sky.png
+
 #begin Rooms/thornbridge/tents/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -12626,6 +12652,32 @@
 #begin Rooms/thornbridge/tents/layers.txt
 /copy:Rooms/thornbridge/tents/layers.txt
 
+#begin Rooms/thornbridge/tents/far.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/tents/far.png
+
+#begin Rooms/thornbridge/tents/sky.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/tents/sky.png
+
 #begin Rooms/thornbridge/river-edge/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -12657,6 +12709,32 @@
 
 #begin Rooms/thornbridge/river-edge/layers.txt
 /copy:Rooms/thornbridge/river-edge/layers.txt
+
+#begin Rooms/thornbridge/river-edge/far.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/river-edge/far.png
+
+#begin Rooms/thornbridge/river-edge/sky.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Rooms/thornbridge/river-edge/sky.png
 
 #begin Rooms/warehouse/inside/mid.png
 /importer:TextureImporter
