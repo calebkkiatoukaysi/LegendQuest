@@ -20,7 +20,6 @@ public class TorchSprite
 {
     /// <summary>One frame of the flame in art pixels, and how many frames there are. A sheet can be painted at any number of texels to an art pixel (its frames are Width / Frames across); has to match FLAME in tools/rooms/paint_life.py.</summary>
     private const int FrameWidth = 12;
-    private const int FrameHeight = 20;
     private const int Frames = 6;
 
     /// <summary>Seconds per flame frame.</summary>
@@ -43,21 +42,18 @@ public class TorchSprite
     private Texture2D _glow;
     private float _clock;
 
-    /// <summary>Texels to an art pixel on the flame's sheet, known once it's loaded.</summary>
-    private int _texels = 1;
-
     /// <summary>How bright the light is this frame, about 0.7 to 1.</summary>
     private float _flicker = FlickerBase;
 
     /// <summary>The bottom middle of the flame, where it sits in its sconce.</summary>
     public Vector2 Position { get; }
 
-    /// <summary>How big the flame is: 1 is FrameWidth by FrameHeight art pixels.</summary>
+    /// <summary>How big the flame is: 1 is FrameWidth art pixels across.</summary>
     public float Scale { get; }
 
     /// <summary>Puts a torch somewhere.</summary>
     /// <param name="position">The bottom middle of the flame.</param>
-    /// <param name="scale">How big the flame is: 1 is FrameWidth by FrameHeight art pixels.</param>
+    /// <param name="scale">How big the flame is: 1 is FrameWidth art pixels across.</param>
     /// <param name="sheet">The flame's sheet, by content name: a torch's, or a candle's painted at its own smaller size.</param>
     public TorchSprite(Vector2 position, float scale, string sheet = "Rooms/Life/flame")
     {
@@ -77,7 +73,6 @@ public class TorchSprite
     {
         _flame = content.Load<Texture2D>(_sheet);
         _glow = content.Load<Texture2D>("glow");
-        _texels = Math.Max(1, _flame.Width / Frames / FrameWidth);
     }
 
     /// <summary>Runs the flame and the flicker.</summary>

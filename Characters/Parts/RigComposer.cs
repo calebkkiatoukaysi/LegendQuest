@@ -69,16 +69,16 @@ public static class RigComposer
     /// <summary>The bone the cape moves with, and the hands that hold things.</summary>
     private const string Torso = "torso", NearHand = "hand_near", FarHand = "hand_far", HeadBone = "head";
 
-    /// <summary>A figure put together: the whole picture (premultiplied), its size, the root, the head box, its pieces back to front, the near hand, and each bone's joint, all on the picture.</summary>
+    /// <summary>A figure put together: the whole picture (premultiplied), its size, the root, the head box, its pieces back to front, and each bone's joint, all on the picture.</summary>
     /// <param name="Pixels">The whole figure, premultiplied, row by row.</param>
     /// <param name="Width">How wide it is.</param>
     /// <param name="Height">How tall it is.</param>
     /// <param name="Root">The root (the ground between the feet).</param>
     /// <param name="Head">The box round the head.</param>
     /// <param name="Layers">Its pieces back to front.</param>
-    /// <param name="Hand">Where the near hand is.</param>
+
     /// <param name="Joints">Each bone's joint, by the bone's name.</param>
-    public sealed record Result(Color[] Pixels, int Width, int Height, Vector2 Root, Rectangle Head, IReadOnlyList<Layer> Layers, Vector2 Hand, IReadOnlyDictionary<string, Vector2> Joints)
+    public sealed record Result(Color[] Pixels, int Width, int Height, Vector2 Root, Rectangle Head, IReadOnlyList<Layer> Layers, IReadOnlyDictionary<string, Vector2> Joints)
     {
         /// <summary>The figure as pixel art, once it's been converted (PixelArt.Convert); null till then.</summary>
         public PixelRig Pixel { get; set; }
@@ -184,7 +184,7 @@ public static class RigComposer
         float headLeft = neckAt.X + (head[0] - neck.X) * s - x0, headTop = neckAt.Y + (head[1] - neck.Y) * s - y0;
         var box = new Rectangle((int)MathF.Floor(headLeft), (int)MathF.Floor(headTop), (int)MathF.Ceiling(head[2] * s), (int)MathF.Ceiling(head[3] * s));
         box = Rectangle.Intersect(box, new Rectangle(0, 0, canvasWidth, canvasHeight));
-        return new Result(canvas, canvasWidth, canvasHeight, root - at0, box, layers, morph.Move(sockets[Sockets.NearHand], root) - at0, jointAt);
+        return new Result(canvas, canvasWidth, canvasHeight, root - at0, box, layers, jointAt);
     }
 
     /// <summary>Whether a part is a shield in the far hand, which goes over the fist that holds it.</summary>

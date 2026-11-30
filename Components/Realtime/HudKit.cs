@@ -23,7 +23,6 @@ public class HudKit
     public const string WordsFont = "spectral-detail";
     public const string TimerFont = "spectral-timer";
     public const string SmallFont = "spectral-small";
-    public const string HeadingFont = "spectral-ui";
 
     /// <summary>A bar's dark back and its edge.</summary>
     public static readonly Color BarBack = new(44, 36, 92);
@@ -66,7 +65,6 @@ public class HudKit
     public SpriteFont Words { get; private set; }
     public SpriteFont Timer { get; private set; }
     public SpriteFont Small { get; private set; }
-    public SpriteFont Heading { get; private set; }
 
     /// <summary>Loads the sheets, the index, the fonts and the glow.</summary>
     /// <param name="content">The content manager to load with.</param>
@@ -82,7 +80,6 @@ public class HudKit
         Words = content.Load<SpriteFont>(WordsFont);
         Timer = content.Load<SpriteFont>(TimerFont);
         Small = content.Load<SpriteFont>(SmallFont);
-        Heading = content.Load<SpriteFont>(HeadingFont);
     }
 
     /// <summary>Moves the clock on: once a frame, before anything's drawn.</summary>

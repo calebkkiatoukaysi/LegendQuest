@@ -58,7 +58,6 @@ public sealed partial class Battle
         Encounter = encounter ?? throw new ArgumentNullException(nameof(encounter));
         Rules = rules ?? new BattleRules(Difficulty.Balanced);
         Arena = arena ?? BattleArena.Default();
-        Seed = seed;
         _rng = new Pcg32(seed);
 
         int partyPlace = 0;
@@ -77,9 +76,6 @@ public sealed partial class Battle
     /// <summary>The floor.</summary>
     public BattleArena Arena { get; }
 
-    /// <summary>The seed it was started from.</summary>
-    public ulong Seed { get; }
-
     /// <summary>How long it's been going, in milliseconds.</summary>
     public int NowMs { get; private set; }
 
@@ -91,9 +87,6 @@ public sealed partial class Battle
 
     /// <summary>The fighter the player drives, or null when the AI drives everyone.</summary>
     public Fighter Leader { get; }
-
-    /// <summary>The dice, for the brains (so their choices replay from the seed too).</summary>
-    internal Pcg32 Random => _rng;
 
     /// <summary>Advances the fight one tick and returns everything that happened in it, in order.</summary>
     public IReadOnlyList<BattleEvent> Step()
@@ -227,14 +220,6 @@ public sealed partial class Battle
             fighter.AuraList.RemoveAll(aura => aura.Gone);
     }
 
-    /// <summary>Gives the fight up.</summary>
-    private void Concede()
-    {
-        if (Outcome != FightOutcome.Ongoing) return;
-        Outcome = FightOutcome.Conceded;
-        Emit(BattleEventKind.FightLost, null, text: "The fight is given up.");
-    }
-
     /// <summary>Wins or loses it, if that's how it stands: every foe beaten with no wave to come (or a time limit lasted, or a health share reached), or every party member down.</summary>
     private void CheckOutcome()
     {
@@ -356,12 +341,6 @@ public sealed partial class Battle
     /// <summary>Applies one command.</summary>
     private void Apply(BattleCommand command)
     {
-        if (command.Kind == CommandKind.Concede)
-        {
-            Concede();
-            return;
-        }
-
         Fighter actor = Find(command.ActorId);
         if (actor is null || !actor.Present || actor.IsDead || actor.HasLeft) return;
         Fighter target = Find(command.TargetId);

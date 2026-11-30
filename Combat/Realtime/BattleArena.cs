@@ -47,10 +47,6 @@ public sealed class BattleArena
     /// <param name="point">The point.</param>
     public Vector2 Clamp(Vector2 point) => new(Math.Clamp(point.X, Left, Right), Math.Clamp(point.Y, Top, Bottom));
 
-    /// <summary>Whether a point is on the floor.</summary>
-    /// <param name="point">The point.</param>
-    public bool Holds(Vector2 point) => point.X >= Left && point.X <= Right && point.Y >= Top && point.Y <= Bottom;
-
     /// <summary>Where a foe in a slot starts.</summary>
     /// <param name="slot">The slot.</param>
     public Vector2 FoeStart(Slot slot)

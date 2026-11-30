@@ -72,7 +72,7 @@ public sealed class ImportedFigure
     /// <param name="hasBody">Whether it has a body to stand in a room with. One put together from parts before its armor's made has only a face to give the portraits.</param>
     /// <param name="onBase">For a figure from parts, the base it's built on (base-male, base-female), so it plays the clips worked out for its own proportions.</param>
     public ImportedFigure(GraphicsDevice device, ImportedArtInfo info, Color[] pixels, float fileHeight = ImportedArt.FileHeight, bool hasBody = true,
-        IReadOnlyList<RigComposer.Layer> layers = null, Vector2? hand = null, IReadOnlyDictionary<string, Vector2> joints = null, float rigPx = 0f,
+        IReadOnlyList<RigComposer.Layer> layers = null, IReadOnlyDictionary<string, Vector2> joints = null, float rigPx = 0f,
         string onBase = null, PixelRig pixel = null)
     {
         _device = device;
@@ -127,7 +127,6 @@ public sealed class ImportedFigure
             }
         }
         Rig = rig;
-        if (hand is Vector2 h) Hand = h * new Vector2((float)roomWidth / width, (float)roomHeight / height);
     }
 
     /// <summary>
@@ -196,9 +195,6 @@ public sealed class ImportedFigure
 
     /// <summary>The figure as pixel art, for the pixel look (ArtSettings): its palette and its pieces on the art-pixel grid; null if it wasn't converted.</summary>
     public PixelRig Pixel { get; }
-
-    /// <summary>Where the near hand is on the picture, for a figure from parts (a cast glows there); null for a whole picture.</summary>
-    public Vector2? Hand { get; }
 
     /// <summary>One piece of a figure at the rooms' size: which it is and the bone it moves with; its picture, trimmed; where its top left is on the whole picture; and its bone's joint, on the whole picture.</summary>
     /// <param name="Key">Which piece: a bone's name, or RigComposer's Cape, Weapon or Offhand.</param>

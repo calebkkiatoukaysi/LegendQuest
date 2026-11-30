@@ -62,9 +62,6 @@ public struct HitStop
         _axis = axis ?? Vector2.UnitX;
     }
 
-    /// <summary>Lets it go at once.</summary>
-    public void Stop() => _left = 0f;
-
     /// <summary>Runs its own clock (in real seconds, not the figure's) and says how many of the figure's seconds pass this update: none while a victim's frozen, a creep while an attacker is, all of them otherwise.</summary>
     /// <param name="seconds">Real seconds since the last update.</param>
     public float Scale(float seconds)

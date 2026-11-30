@@ -32,10 +32,9 @@ public static class Feel
     /// <summary>How long a spell's element tint stays on the target, in frames, after its white flash.</summary>
     public const int ElementTintFrames = 6;
 
-    /// <summary>How far a blow knocks its target, in world pixels: an auto attack, a heavy skill, a spell, and a kill's pop; a critical knocks half as far again.</summary>
+    /// <summary>How far a blow knocks its target, in world pixels: an auto attack, a heavy skill, and a kill's pop; a critical knocks half as far again.</summary>
     public const float LightKnock = 3f;
     public const float HeavyKnock = 10f;
-    public const float SpellKnock = 5f;
     public const float KillKnock = 20f;
     public const float CriticalKnock = 1.5f;
 

@@ -49,9 +49,8 @@ public sealed record CastView(string Name, string IconId, float Progress, float 
 
 /// <summary>A foe's telegraph over its head: the move it's winding up and how full the warning is.</summary>
 /// <param name="IconId">The move's icon ("foe-hook-pull"), or null for the plain warning.</param>
-/// <param name="Name">The move, for the nameplate when it's the target's.</param>
 /// <param name="Progress">How full the warning is, 0 to 1: it lands when it's full.</param>
-public sealed record TelegraphView(string IconId, string Name, float Progress);
+public sealed record TelegraphView(string IconId, float Progress);
 
 /// <summary>
 /// Someone in the fight as the frames draw them: the player's frame, the target's, a party row, and

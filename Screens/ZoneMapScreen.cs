@@ -291,9 +291,6 @@ public class ZoneMapScreen : GameScreen
         Go();
     }
 
-    /// <summary>For the proof run: shows the world side.</summary>
-    internal void ProofWorldTab() => _view = MapView.World;
-
     /// <summary>Picking a room, by the mouse or the arrows, and jumping to it with a click or Enter if you can.</summary>
     private void HandleRooms(InputState input)
     {

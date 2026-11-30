@@ -319,7 +319,7 @@ public sealed partial class Battle
             return;
         }
 
-        var action = new ActionState { Skill = skill, Target = target, Auto = auto, Strikes = Math.Max(1, skill.StrikesAt(f.Level)), Serial = (int)_sequence, Echo = echo };
+        var action = new ActionState { Skill = skill, Target = target, Auto = auto, Strikes = Math.Max(1, skill.StrikesAt(f.Level)), Echo = echo };
         action.Aim = target?.Position ?? f.Position;
         f.Action = action;
         f.Goal = null;

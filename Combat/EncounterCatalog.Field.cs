@@ -98,9 +98,6 @@ public static partial class EncounterCatalog
         Foes = new[] { Npc("vault-construct", $"construct-{number}", F(1)) },
     };
 
-    /// <summary>Every field fight, in the order of the rooms they're in.</summary>
-    public static IEnumerable<EncounterDefinition> Field => FieldTable;
-
     /// <summary>The fields in one room, there or not with the flags as they are.</summary>
     /// <param name="zone">The zone.</param>
     /// <param name="room">The room.</param>

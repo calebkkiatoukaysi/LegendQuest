@@ -134,9 +134,6 @@ public static class Quests
     /// <summary>Every side quest, in the journal's order.</summary>
     public static IReadOnlyList<Quest> All => Table;
 
-    /// <summary>One quest by id, or null.</summary>
-    public static Quest Get(string id) => ById.GetValueOrDefault(id ?? string.Empty);
-
     /// <summary>Where a quest is with these flags set.</summary>
     /// <param name="quest">The quest.</param>
     /// <param name="flags">The game's flags.</param>

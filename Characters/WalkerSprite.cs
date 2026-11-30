@@ -64,8 +64,6 @@ public partial class WalkerSprite
     /// <summary>How dark the shadow under the feet is.</summary>
     private static readonly Color ShadowColor = new Color(0, 0, 0) * 0.5f;
 
-    /// <summary>What a flash tints the figure toward at its height: a hot red, multiplied into whatever the map's tint is.</summary>
-    private static readonly Color FlashColour = new(255, 90, 76);
 
     /// <summary>An imported picture's breath: how much taller it stands at the top of one, and how long one takes, in seconds.</summary>
     private const float Breath = 0.012f;
@@ -150,9 +148,6 @@ public partial class WalkerSprite
     private float _nudgeClock = 1f;
     private float _nudgeLength = 1f;
 
-    /// <summary>The flash playing: how long it's been going, and how long it takes to die away. It starts as one that's died away.</summary>
-    private float _flashClock = 1f;
-    private float _flashLength = 1f;
 
     /// <summary>An imported picture's lean (radians toward the way it faces) and stretch for its pose, and how far it's lying down (0 standing, 1 flat), each eased toward the pose's.</summary>
     private float _lean;
@@ -501,14 +496,6 @@ public partial class WalkerSprite
         _nudgeLength = MathF.Max(seconds, float.Epsilon);
     }
 
-    /// <summary>Flashes the figure red, from full and dying away, for a hit.</summary>
-    /// <param name="seconds">How long it takes to die away.</param>
-    public void Flash(float seconds)
-    {
-        _flashClock = 0f;
-        _flashLength = MathF.Max(seconds, float.Epsilon);
-    }
-
     /// <summary>Freezes this figure alone for a hit-stop: its clip, nudges, squash, knock and springs stand still for a number of frames while the world goes on. The victim shakes a pixel or two across (up and down if it's in the air), tapering; the attacker creeps on.</summary>
     /// <param name="frames">How many frames, at 60 a second (Feel.HitStopFrames).</param>
     /// <param name="role">Which side of the blow it's on.</param>
@@ -612,7 +599,6 @@ public partial class WalkerSprite
         // The figure's own clock: frozen (or creeping) through a hit-stop.
         float own = _hitStop.Scale(seconds);
         _nudgeClock = MathF.Min(_nudgeLength, _nudgeClock + own);
-        _flashClock = MathF.Min(_flashLength, _flashClock + seconds);
         _whiteClock = MathF.Min(_whiteHold + _whiteFade + 1f, _whiteClock + seconds);
         _tintClock = MathF.Min(_tintLength, _tintClock + seconds);
         _squashClock = MathF.Min(_squashLength, _squashClock + own);
@@ -769,8 +755,7 @@ public partial class WalkerSprite
         }
         else spriteBatch.Draw(_shadow, shadow, null, ShadowColor * opacity, 0f, Vector2.Zero, SpriteEffects.None, MathF.Min(1f, layerDepth + 0.0001f));
 
-        float flash = 1f - _flashClock / _flashLength;
-        Color colour = Color.Lerp(tint, new Color(tint.ToVector4() * FlashColour.ToVector4()), flash * flash) * opacity;
+        Color colour = tint * opacity;
         Color overlay = Overlay;
         if (posed.Tint.A > 0) overlay = new Color(Vector4.Min(overlay.ToVector4() + posed.Tint.ToVector4(), Vector4.One));
         overlay *= opacity;

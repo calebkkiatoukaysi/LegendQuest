@@ -22,7 +22,6 @@ namespace LegendQuest.Dialogue.Scripts;
 /// </remarks>
 public static class Act1Chapter2
 {
-    private const string You = Origins.You;
     private const string SoulBound = Origins.SoulBound;
 
     /// <summary>What the Rangers' contract pays: triple, the way Fennick said.</summary>

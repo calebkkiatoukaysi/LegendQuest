@@ -71,7 +71,7 @@ public static class Wardrobe
         if (!bag.Remove(item.Id)) throw new InvalidOperationException($"There's no {item.Id} in the bag to drink.");
 
         int before = member.Hp;
-        member.Hp = Math.Min(member.MaxHp, member.Hp + item.Heals.Roll(random, item.Name).Total);
+        member.Hp = Math.Min(member.MaxHp, member.Hp + item.Heals.Roll(random).Total);
         return member.Hp - before;
     }
 }

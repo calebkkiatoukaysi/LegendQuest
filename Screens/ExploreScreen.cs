@@ -153,9 +153,6 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Which zone this is, so the proof run and the zone map can tell one zone's screen from the last one's.</summary>
     internal string ZoneId => _zone.Id;
 
-    /// <summary>Which room of the zone you're in.</summary>
-    internal string RoomId => _room.Id;
-
     /// <summary>Loads the room and everyone in it, puts the party where the save says, and starts the zone's song.</summary>
     public override void Activate()
     {

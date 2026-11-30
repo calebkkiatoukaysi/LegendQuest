@@ -16,9 +16,4 @@ public sealed record EncounterGuest(string Id, Row Row = Row.Front, int FromRoun
 
     /// <summary>The second they join at in real time.</summary>
     public int JoinsAtSeconds => FromSeconds >= 0 ? FromSeconds : (FromRound - 1) * EncounterDefinition.SecondsPerRound;
-
-    /// <summary>The guest's id, for code from before guests were more than an id.</summary>
-    /// <remarks>M4 transition only, so the grid's screen and simulator build until they read Id. Nothing new should lean on it.</remarks>
-    /// <param name="guest">The guest.</param>
-    public static implicit operator string(EncounterGuest guest) => guest?.Id;
 }

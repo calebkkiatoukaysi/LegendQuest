@@ -68,11 +68,6 @@ public sealed class PortraitKit
     private static string Resolve(string id) =>
         id is not null && _aliases is not null && _aliases.TryGetValue(id, out string to) ? to : id;
 
-    /// <summary>The expressions a portrait has, in its sheet's order, or none.</summary>
-    /// <param name="id">A speaker's id, or a variant's.</param>
-    public static IReadOnlyList<string> FacesOf(string id) =>
-        id is not null && _rows is not null && _rows.TryGetValue(Resolve(id), out string[] rows) ? rows : Array.Empty<string>();
-
     /// <summary>Moves the breathing, the talking and the dip on.</summary>
     /// <param name="seconds">The frame's length.</param>
     public void Update(float seconds)

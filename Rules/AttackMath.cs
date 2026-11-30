@@ -37,13 +37,6 @@ public static class AttackMath
         };
     }
 
-    /// <summary>Whether a roll hits.</summary>
-    /// <param name="kept">The d20 that counts.</param>
-    /// <param name="attackBonus">Everything added to it.</param>
-    /// <param name="armourClass">The target's AC.</param>
-    public static bool Hits(int kept, int attackBonus, int armourClass) =>
-        kept == CriticalRoll || kept != FumbleRoll && kept + attackBonus >= armourClass;
-
     /// <summary>What several reasons for advantage and disadvantage come to.</summary>
     /// <remarks>5e's rule: any of each cancels out to a straight roll, however many more of one there are.</remarks>
     /// <param name="advantages">How many things give advantage.</param>

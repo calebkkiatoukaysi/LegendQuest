@@ -92,8 +92,7 @@ public enum MarkerShape
 /// </remarks>
 public partial class CombatEffects
 {
-    /// <summary>How many bursts of one colour of sparks, and clouds of one colour of motes, can be in the air at once.</summary>
-    private const int BurstsPerColour = 8;
+    /// <summary>How many clouds of one colour of motes can be in the air at once.</summary>
     private const int CloudsPerColour = 10;
 
     /// <summary>How long each frame of something flying is up, in seconds.</summary>
@@ -126,7 +125,7 @@ public partial class CombatEffects
     public static readonly Color Warning = new(255, 84, 40);
 
     private readonly ScreenShake _shake = new();
-    private readonly Dictionary<Color, SparkParticleSystem> _sparks = new();
+
     private readonly Dictionary<Color, MoteParticleSystem> _motes = new();
     private readonly List<Flight> _flying = new();
     private readonly EffectParticles _particles = new();
@@ -272,27 +271,6 @@ public partial class CombatEffects
         "blood" => Element.Blood,
         _ => Element.Physical,
     };
-
-    /// <summary>Shakes the screen for a hit.</summary>
-    /// <param name="amount">How hard, from 0 to 1.</param>
-    /// <param name="focus">Where it landed, in screen pixels.</param>
-    public void Kick(float amount, Vector2 focus) => _shake.Kick(amount, focus);
-
-    /// <summary>Throws a burst of sparks, the old way: one colour cooling.</summary>
-    /// <param name="where">Where from, in world pixels.</param>
-    /// <param name="colour">The colour they cool through.</param>
-    /// <param name="facing">Which way the middle of the burst goes, in radians. Up the screen is -pi/2.</param>
-    /// <param name="spread">How far either side of that they fan, in radians.</param>
-    public void Sparks(Vector2 where, Color colour, float facing, float spread)
-    {
-        if (!_sparks.TryGetValue(colour, out SparkParticleSystem system))
-        {
-            system = new SparkParticleSystem(BurstsPerColour, colour);
-            system.LoadContent(_content);
-            _sparks[colour] = system;
-        }
-        system.Burst(where, facing, spread);
-    }
 
     /// <summary>Lets a cloud of motes go.</summary>
     /// <param name="centre">The middle of where they start, in world pixels.</param>
@@ -605,26 +583,11 @@ public partial class CombatEffects
     public void Cancel(int id) => _markers.RemoveAll(marker => marker.Id == id);
 
     /// <summary>Moves the particles and what's flying on, drops the trails, and lets the shake settle.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    public void Update(GameTime gameTime)
-    {
-        foreach (SparkParticleSystem system in _sparks.Values) system.Update(gameTime);
-        foreach (MoteParticleSystem system in _motes.Values) system.Update(gameTime);
-        Update((float)gameTime.ElapsedGameTime.TotalSeconds, oldSystems: false);
-    }
-
-    /// <summary>Moves everything on by a number of seconds (the proof run's fixed step).</summary>
     /// <param name="seconds">Seconds since the last update.</param>
-    public void Update(float seconds) => Update(seconds, oldSystems: true);
-
-    private void Update(float seconds, bool oldSystems)
+    public void Update(float seconds)
     {
-        if (oldSystems)
-        {
-            var time = new GameTime(TimeSpan.Zero, TimeSpan.FromSeconds(seconds));
-            foreach (SparkParticleSystem system in _sparks.Values) system.Update(time);
-            foreach (MoteParticleSystem system in _motes.Values) system.Update(time);
-        }
+        var time = new GameTime(TimeSpan.Zero, TimeSpan.FromSeconds(seconds));
+        foreach (MoteParticleSystem system in _motes.Values) system.Update(time);
         _shake.Update(seconds);
         _particles.Update(seconds);
         UpdateWaves(seconds);
@@ -730,7 +693,7 @@ public partial class CombatEffects
     public void DrawParticles(SpriteBatch spriteBatch, Matrix world)
     {
         foreach (MoteParticleSystem system in _motes.Values) system.Draw(spriteBatch, world);
-        foreach (SparkParticleSystem system in _sparks.Values) system.Draw(spriteBatch, world);
+
         if (_textures is null) return;
 
         _particles.Draw(spriteBatch, _textures, world, matter: true);

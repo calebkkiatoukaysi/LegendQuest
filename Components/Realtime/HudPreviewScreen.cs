@@ -340,9 +340,9 @@ public class HudPreviewScreen : GameScreen
             {
                 "footman-1" => ("Hollowed Footman", 0.62f, null, true, false),
                 "footman-2" => ("Hollowed Footman", 1f, null, false, false),
-                "hexer" => ("Hollowed Hexer", 0.9f, new TelegraphView("foe-ashen-bolt", "Ashen Bolt", 0.6f), false, false),
-                "thornmother" => ("The Thornmother", 0.52f, new TelegraphView("foe-thorn-burst", "Thorn Burst", 0.35f), false, false),
-                "whelp" => ("Gloomfang Whelp", 0.45f, new TelegraphView("foe-bite", "Bite", 0.8f), true, false),
+                "hexer" => ("Hollowed Hexer", 0.9f, new TelegraphView("foe-ashen-bolt", 0.6f), false, false),
+                "thornmother" => ("The Thornmother", 0.52f, new TelegraphView("foe-thorn-burst", 0.35f), false, false),
+                "whelp" => ("Gloomfang Whelp", 0.45f, new TelegraphView("foe-bite", 0.8f), true, false),
                 "sera" => ("Sera", State == Shot.Reach ? 0.38f : 0.8f, null, State == Shot.Reach, false),
                 "mira" => ("Mira", State == Shot.Boss ? 0f : 0.95f, null, false, State == Shot.Boss),
                 _ => ("Brannock", 0.7f, null, false, false),

@@ -17,12 +17,6 @@ public sealed record CombatantSetup(string Id, Side Side, PartyMember Member, En
     /// <summary>The slot they start in, or null for the engine to find them one.</summary>
     public Slot? Slot { get; init; }
 
-    /// <summary>The row they'd rather stand in when they've no slot or it's taken, or null to go by their kit: a melee auto in front, the rest at the back.</summary>
-    public Row? Row { get; init; }
-
-    /// <summary>The round they join at the start of: 1 to be there from the beginning, later for a guest who turns up.</summary>
-    public int FromRound { get; init; } = 1;
-
     /// <summary>In real time, where their feet are when it starts, in world pixels, or null for the arena to place them (their slot, or the party's next start).</summary>
     public System.Numerics.Vector2? At { get; init; }
 
@@ -49,6 +43,6 @@ public sealed record CombatantSetup(string Id, Side Side, PartyMember Member, En
         CombatantSetup setup = Origins.Exists(guest.Id) ? new(guest.Id, Side.Party, Origins.Create(guest.Id), null, true)
             : EnemyCatalog.Exists(guest.Id) ? new(guest.Id, Side.Party, null, EnemyCatalog.Get(guest.Id), true)
             : throw new ArgumentException($"Guest {guest.Id} is neither an origin nor an enemy.", nameof(guest));
-        return setup with { Row = guest.Row, FromRound = guest.FromRound, FromSeconds = guest.JoinsAtSeconds };
+        return setup with { FromSeconds = guest.JoinsAtSeconds };
     }
 }

@@ -310,7 +310,7 @@ public sealed partial class Battle
             if (aura.Gone || aura.Source is not Fighter keeper || !keeper.IsStanding || !HasMod(aura.Definition, Stat.Sanctuary)) continue;
             int amount = 0;
             foreach ((StatMod mod, Fighter from) in Mods(keeper, Stat.SanctuaryHeal))
-                if (from == keeper && !mod.Dice.IsNone) amount += mod.Dice.Roll(_rng, "sanctuary").Total;
+                if (from == keeper && !mod.Dice.IsNone) amount += mod.Dice.Roll(_rng).Total;
             if (amount > 0) Heal(keeper, t, amount, aura.Skill, tick: true);
             return;
         }

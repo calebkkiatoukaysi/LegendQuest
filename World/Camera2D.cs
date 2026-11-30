@@ -20,17 +20,8 @@ public class Camera2D
     /// <summary>How fast the camera catches up to its target. Higher is tighter.</summary>
     private const float Stiffness = 7f;
 
-    /// <summary>The furthest out the wheel goes. Shows more of the map.</summary>
-    private const int MinZoom = 2;
-
-    /// <summary>The furthest in the wheel goes, for looking closely.</summary>
-    private const int MaxZoom = 4;
-
     /// <summary>Where the zoom starts. 3x is the size all the art is drawn for.</summary>
     private const int DefaultZoom = 3;
-
-    /// <summary>Whether it's locked to a room, so the wheel doesn't zoom it.</summary>
-    private bool _locked;
 
     /// <summary>How big the view is, in screen pixels.</summary>
     public Point ViewSize { get; }
@@ -93,14 +84,13 @@ public class Camera2D
     /// <param name="world">The point, in world pixels.</param>
     public Vector2 ToScreen(Vector2 world) => Vector2.Transform(world, Transform);
 
-    /// <summary>Locks the camera to a room: its bounds, and the one zoom a room is drawn at, which the wheel can't change.</summary>
+    /// <summary>Locks the camera to a room: its bounds, and the one zoom a room is drawn at.</summary>
     /// <param name="bounds">The room, in world pixels.</param>
     /// <param name="zoom">Screen pixels to a world pixel: ZoneCatalog.RoomScale.</param>
     public void LockTo(Rectangle bounds, int zoom)
     {
         Bounds = bounds;
         Zoom = zoom;
-        _locked = true;
         Centre = Clamp(Centre);
     }
 
@@ -122,23 +112,6 @@ public class Camera2D
     /// <param name="target">The world point.</param>
     /// <param name="within">How near counts, in world pixels.</param>
     public bool IsNear(Vector2 target, float within) => Vector2.Distance(Centre, Clamp(target)) <= within;
-
-    /// <summary>Zooms in or out by whole steps, staying between MinZoom and MaxZoom. Not while it's locked to a room.</summary>
-    /// <param name="steps">How many steps in (positive) or out (negative).</param>
-    /// <returns>True if the zoom changed.</returns>
-    public bool ZoomBy(int steps)
-    {
-        if (_locked) return false;
-
-        int zoom = Math.Clamp(Zoom + steps, MinZoom, MaxZoom);
-        if (zoom == Zoom) return false;
-
-        Zoom = zoom;
-
-        // A different zoom shows a different amount of map, so the edge might be in view now.
-        Centre = Clamp(Centre);
-        return true;
-    }
 
     /// <summary>Keeps the view inside the map.</summary>
     private Vector2 Clamp(Vector2 centre)

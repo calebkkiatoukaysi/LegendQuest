@@ -399,7 +399,7 @@ public static partial class BattleSimulator
         var usage = new List<(string Name, int TopRank, Dictionary<string, long> Used, List<string> Unused)>();
         foreach (ClassDefinition cls in ClassCatalog.All.Where(c => only is null || only.Contains(c.Code)))
         {
-            var line = new ClassLine { Id = cls.Id, Name = cls.Name, Own = SkillCatalog.HasKit(cls.Id) };
+            var line = new ClassLine { Name = cls.Name, Own = SkillCatalog.HasKit(cls.Id) };
             int topRank = 0;
             var used = new Dictionary<string, long>(StringComparer.Ordinal);
             foreach (EncounterDefinition encounter in StoryFights)
@@ -477,7 +477,6 @@ public static partial class BattleSimulator
     /// <summary>One class's numbers in your place, summed over the fights.</summary>
     private sealed class ClassLine
     {
-        public ClassId Id;
         public string Name;
         public bool Own;
         public int Fights;

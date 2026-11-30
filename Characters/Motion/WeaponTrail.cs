@@ -84,9 +84,6 @@ public sealed class WeaponTrail
         }
     }
 
-    /// <summary>Lets every sample go.</summary>
-    public void Clear() => _samples.Clear();
-
     /// <summary>Draws the ribbon: a band between each sample and the next, fading by age and in toward the hilt, brightest along the tip's path.</summary>
     /// <param name="batch">The ribbon batch, begun.</param>
     /// <param name="strength">How strong, 0 to 1 (the figure's opacity).</param>
