@@ -1331,7 +1331,16 @@ when there isn't one gets their `say` line over their head instead.
   for (`! place sera at treeline facing left · anim sera bow-lowered`), and the ones after the last
   line are its `Closing`, played once that line's put away.
 
-How the cues play is `Story/01-build-plan.md` §5. `StageDirection` reads a cue's words, the same
+How the cues play is `Story/01-build-plan.md` §5. As a line comes up, whoever says it, if
+they're standing in the room and none of its cues has them busy, moves with it by the face it's said
+with (`ExploreScreen.Gesture`, the clips from `tools/rig/clips.py`'s `talking()`): a plain line goes
+round a hand that talks, a nod and a still moment; smile or grin opens both hands, laugh shakes the
+shoulders, smirk shrugs, sad or tired sighs, worried or afraid pulls the hands in to the chest, angry
+or disgust shakes a fist, shock starts back, and cold is said quite still. The room is paused under a
+conversation, so the stage's clock keeps its figures breathing and playing their clips meanwhile.
+Out of one, the townsfolk now and then stretch, rock their weight across, look up or scratch their
+heads (`fidget-*`), and talk with a hand when they say a line by themselves; the party fidget the
+same way when they've stood still a while. `StageDirection` reads a cue's words, the same
 way for the game and for the start-up check. `CutsceneDirector` plays a line's cues as the line comes
 up: everyone has a queue of their own, so a cue waits for the last one on the same person (walking
 and clips take time; the rest is at once) while cues on different people go together; a fade, a
@@ -1606,6 +1615,18 @@ lunge), and a `skill-<id>` for every class skill that isn't passive or a weapon 
 reactions: `block`, `dodge`, `hurt`, `hurt-big`, `knockdown` and `getup`, `downed`, `die`, `revive`,
 `victory-<kind>`, `ready` (with `ready-<kind>` for each weapon's guard), `cast`, `channel`,
 `drink-potion` and `soul-link-strike`.
+
+`ExploreScreen.CombatFx` plays every clip's `fx` and `land` in a fight, drawn in the colour of what
+the move is made of: its school's for a spell, its class's for steel (a Swordhand's is a cold steel
+blue, a Lightbearer's gold, a Hemomancer's crimson, a foe's the warning orange). A glow gathers in
+the hand, the hands, the body or on the weapon until the clip's release or hit; a burst off the self
+is a shockwave of rings; off the ground, rings across the floor and dust; a `ring` is a bigger
+shockwave; and dust, smoke, sparks, coins and an echo are what they say (`Components/CombatEffects.Flourish`).
+A skill's blow with steel also lands with an arc in its class's colour, a blessing rises round
+whoever gets it as a pillar of light, a curse closes in on its target, a heal rises green, a kill
+rings white, a taunt rings out, the victory pose has its light, and a foe turning up arrives as its
+kind would: the dead claw up out of the ground (their get-up), the rest step out of a puff of smoke.
+None of it moves a blow: the engine timed them all already.
 
 Each skill clip comes from an archetype with its own numbers. The archetypes are a heavy blow, a
 combo, a leap and slam, a spin, a dash, one- and two-handed casts, a throw, a war cry, a shield
