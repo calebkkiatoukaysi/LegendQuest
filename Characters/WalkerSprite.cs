@@ -288,7 +288,10 @@ public class WalkerSprite
     public WalkerPose Pose => _pose;
 
     /// <summary>Whether their sheet has the fighting poses: all ten columns, not just the townsfolk's five.</summary>
-    public bool HasPoses => Sheet is not null && Sheet.Width >= (1 + WalkFrames + Poses) * Shape.Frame.X;
+    public bool HasPoses => Sheet is not null && Sheet.Width >= (1 + WalkFrames + Poses) * Shape.Frame.X * SheetTexels;
+
+    /// <summary>How many of their sheet's texels there are to one of their shape's art pixels, each way: 1 for the old sheets, 2 for a creature cut at the kit's finer pixel (tools/pixel/cut_creature.py). Read off the sheet's height, which is always four rows of frames.</summary>
+    private int SheetTexels => Sheet is null ? 1 : Math.Max(1, Sheet.Height / (Rows * Shape.Frame.Y));
 
     /// <summary>Fires when a foot hits the ground.</summary>
     public event Action Stepped;
@@ -765,14 +768,16 @@ public class WalkerSprite
             return;
         }
 
-        Point frame = Shape.Frame;
+        int texels = SheetTexels;
+        var frame = new Point(Shape.Frame.X * texels, Shape.Frame.Y * texels);
         int column = posed.Column >= 0 && HasPoses ? posed.Column : _pose != WalkerPose.None && HasPoses ? WalkFrames + (int)_pose : _frame;
         var source = new Rectangle(column * frame.X, (int)Facing * frame.Y, frame.X, frame.Y);
-        Vector2 squash = SquashNow * posed.Scale;
+        Vector2 squash = SquashNow * posed.Scale / texels;
+        Vector2 origin = Shape.Feet * texels;
         float lean = posed.Lean * sign;
-        spriteBatch.Draw(Sheet, feet, source, colour, lean, Shape.Feet, squash, SpriteEffects.None, layerDepth);
+        spriteBatch.Draw(Sheet, feet, source, colour, lean, origin, squash, SpriteEffects.None, layerDepth);
         if (overlay.A > 0 && Silhouettes.Of(Sheet) is Texture2D white)
-            spriteBatch.Draw(white, feet, source, overlay, lean, Shape.Feet, squash, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep / 2f));
+            spriteBatch.Draw(white, feet, source, overlay, lean, origin, squash, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }
 
     /// <summary>A figure that doesn't play clips, posed by its move now (CreatureMotion), or breathing if it's standing still with none.</summary>
