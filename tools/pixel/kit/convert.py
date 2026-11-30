@@ -233,6 +233,168 @@ def picture(grid, zoom=8):
     return im.resize((im.width * zoom, im.height * zoom), Image.NEAREST)
 
 
+# --- what's worn on the body ---------------------------------------------------------------------
+
+#: How much of a painted outfit's edge is its own outline, in atlas pixels.
+OUTLINE_PX = 2
+
+#: The most materials an outfit is cut into (a part can have sixteen; a few is cleaner).
+MOST = 6
+
+_integrals = {}
+
+
+def _integral(pid, key):
+    """A painted piece ready to be sampled: its place on the canvas and running sums of its colour and cover."""
+    if (pid, key) not in _integrals:
+        f = parts_file()
+        p = f["parts"][pid]
+        piece = p["pieces"][key] if "pieces" in p else p
+        b = f["bases"][p["base"]]
+        x, y, w, h = piece["rect"]
+        cut = page(piece["page"])[y:y + h, x:x + w]
+        s = b["sockets"][p["socket"]]
+        alpha = _erode(cut[..., 3] > 128, OUTLINE_PX).astype(np.float64)
+        sums = np.zeros((h + 1, w + 1, 4), np.float64)
+        sums[1:, 1:, :3] = np.cumsum(np.cumsum(cut[..., :3] * alpha[..., None], axis=0), axis=1)
+        sums[1:, 1:, 3] = np.cumsum(np.cumsum(alpha, axis=0), axis=1)
+        _integrals[(pid, key)] = (sums, s[0] - piece["pivot"][0], s[1] - piece["pivot"][1], w, h)
+    return _integrals[(pid, key)]
+
+
+def piece_keys(pid):
+    p = parts_file()["parts"][pid]
+    return list(p["pieces"]) if "pieces" in p else [p["slot"]]
+
+
+def body_cells(pid, key, wide=1.0, tall=1.0, cover=0.5):
+    """
+    One piece of a painted outfit on a build's grid: (left, top, covered, rgb), in art pixels from
+    the ground between the feet. The kit lays a build's joints on the grid as the painted canvas
+    scaled about the root by the build's width and height (rig.Figure), so a painted piece is
+    sampled through the same scaling and lands on the build's own joints.
+    """
+    from . import rig
+    f = parts_file()
+    p = f["parts"][pid]
+    root = f["bases"][p["base"]]["sockets"]["root"]
+    k = rig.STANDARD / f["standardHeight"]
+    sums, left, top, w, h = _integral(pid, key)
+    sx, sy = wide * k, tall * k
+    gx0, gx1 = int(np.floor((left - root[0]) * sx)), int(np.ceil((left + w - root[0]) * sx))
+    gy0, gy1 = int(np.floor((top - root[1]) * sy)), int(np.ceil((top + h - root[1]) * sy))
+    ex = np.clip(np.round(root[0] + np.arange(gx0, gx1 + 1) / sx - left).astype(int), 0, w)
+    ey = np.clip(np.round(root[1] + np.arange(gy0, gy1 + 1) / sy - top).astype(int), 0, h)
+    def boxes(x0, x1, y0, y1):
+        return sums[y1][:, x1] - sums[y0][:, x1] - sums[y1][:, x0] + sums[y0][:, x0]
+
+    box = boxes(ex[:-1], ex[1:], ey[:-1], ey[1:])
+    area = (1.0 / sx) * (1.0 / sy)
+    covered = box[..., 3] >= cover * area
+    # The colour is the middle of the cell's, not all of it: a painted pixel-style block's own colour, not a blend across its edges.
+    cx = np.clip(np.round(root[0] + (np.arange(gx0, gx1)[:, None] + np.array([0.25, 0.75])[None, :]) / sx - left).astype(int), 0, w)
+    cy = np.clip(np.round(root[1] + (np.arange(gy0, gy1)[:, None] + np.array([0.25, 0.75])[None, :]) / sy - top).astype(int), 0, h)
+    inner = boxes(cx[:, 0], np.maximum(cx[:, 1], cx[:, 0] + 1).clip(0, w), cy[:, 0], np.maximum(cy[:, 1], cy[:, 0] + 1).clip(0, h))
+    use = np.where(inner[..., 3:4] >= 1.0, inner, box)
+    rgb = np.where(covered[..., None], use[..., :3] / np.maximum(use[..., 3:4], 1.0), 0.0).astype(np.float32)
+    return gx0, gy0, covered, rgb
+
+
+def _oklab(rgb):
+    """Colours (n, 3) in 0..255 as Oklab (n, 3)."""
+    c = np.asarray(rgb, np.float64) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    l = 0.4122214708 * c[:, 0] + 0.5363325363 * c[:, 1] + 0.0514459929 * c[:, 2]
+    m = 0.2119034982 * c[:, 0] + 0.6806995451 * c[:, 1] + 0.1073969566 * c[:, 2]
+    s = 0.0883024619 * c[:, 0] + 0.2817188376 * c[:, 1] + 0.6299787005 * c[:, 2]
+    l, m, s = np.cbrt(l), np.cbrt(m), np.cbrt(s)
+    return np.stack([0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                     1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                     0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s], axis=1)
+
+
+#: How much lightness counts beside hue when an outfit's colours are sorted into materials: little, since a ramp spans it.
+LIGHT_WEIGHT = 0.3
+
+#: How near the base's skin colour (in Oklab) a group of an outfit's colours is to be taken for bare skin.
+SKIN_NEAR = 0.06
+
+_materials = {}
+
+
+def materials(pid, most=MOST):
+    """
+    The materials a painted outfit is cut into: its colours on the standard build sorted into a few
+    groups by hue (lightness counting little, since each becomes a whole ramp), biggest first.
+    Returns a list of dicts: key (the hex colour the ramp is made from), style, ramp (rgb rows),
+    and centre (where it sits among the colours).
+    """
+    if pid in _materials:
+        return _materials[pid]
+    colours = []
+    for key in piece_keys(pid):
+        _, _, covered, rgb = body_cells(pid, key)
+        colours.append(rgb[covered])
+    colours = np.concatenate(colours) if colours else np.zeros((0, 3))
+    lab = _oklab(colours)
+    feature = lab * np.array([LIGHT_WEIGHT, 1.0, 1.0])
+    # The outfit's lines and deepest shadows have no hue of their own; they join whatever they lie on.
+    lit = lab[:, 0] > 0.3
+    pool = feature[lit] if lit.sum() >= 8 else feature
+    centres = [pool.mean(axis=0)]
+    while len(centres) < most:
+        far = np.min([((pool - c) ** 2).sum(axis=1) for c in centres], axis=0)
+        if far.max() < 0.06 ** 2:
+            break
+        centres.append(pool[int(far.argmax())])
+    centres = np.array(centres)
+    for _ in range(16):
+        nearest = np.argmin(((pool[:, None, :] - centres[None, :, :]) ** 2).sum(axis=2), axis=1)
+        for i in range(len(centres)):
+            if (nearest == i).any():
+                centres[i] = pool[nearest == i].mean(axis=0)
+    nearest = np.argmin(((pool[:, None, :] - centres[None, :, :]) ** 2).sum(axis=2), axis=1)
+    counts = np.bincount(nearest, minlength=len(centres))
+    pool_rgb = colours[lit] if lit.sum() >= 8 else colours
+    pool_l = lab[lit, 0] if lit.sum() >= 8 else lab[:, 0]
+    out = []
+    for i in np.argsort(-counts, kind="stable"):
+        if counts[i] < max(3, 0.004 * len(pool)):
+            continue
+        mine = nearest == i
+        # The key is the group's middling colour: its ramp reaches about as far down as up.
+        middle = np.quantile(pool_l[mine], 0.55)
+        close = mine & (np.abs(pool_l - middle) <= 0.04)
+        rgb = pool_rgb[close if close.any() else mine].mean(axis=0)
+        key = palette.rgb_hex(rgb)
+        L, C, h = palette.oklch(tuple(float(v) for v in rgb))
+        style = "metal" if C < 0.03 and 0.45 < L < 0.85 else "leather" if 30 <= h <= 85 and 0.04 < C and L < 0.62 else "cloth"
+        ramp = np.array([palette.hex_rgb(c) for c in palette.ramp(key, style)], np.float64)
+        # Bare skin painted into the outfit (a hand, a forearm under a rolled sleeve) isn't the outfit's: the kit body's own skin shows there.
+        base_skin = parts_file()["bases"][parts_file()["parts"][pid]["base"]]["skin"]
+        skin = float(np.sqrt(((_oklab([rgb]) - _oklab([base_skin])) ** 2).sum())) < SKIN_NEAR
+        out.append(dict(key=key, style=style, ramp=ramp, centre=centres[i], lab=_oklab(ramp), skin=skin))
+    _materials[pid] = out
+    return out
+
+
+def cut_outfit(pid, covered, rgb):
+    """Each covered cell's material (its place in `materials(pid)`, from 0) and tone (0 line .. 5 shine)."""
+    mats = materials(pid)
+    lab = _oklab(rgb.reshape(-1, 3))
+    feature = lab * np.array([LIGHT_WEIGHT, 1.0, 1.0])
+    centres = np.array([m["centre"] for m in mats])
+    which = np.argmin(((feature[:, None, :] - centres[None, :, :]) ** 2).sum(axis=2), axis=1)
+    tone = np.zeros(len(lab), np.int8)
+    for i, m in enumerate(mats):
+        mine = which == i
+        if not mine.any():
+            continue
+        steps = m["lab"][palette.LINE:palette.SHINE + 1, 0]
+        tone[mine] = np.argmin(np.abs(lab[mine, 0][:, None] - steps[None, :]), axis=1)
+    return which.reshape(covered.shape), tone.reshape(covered.shape)
+
+
 #: The named cast's hairstyles as ChatGPT painted them: which painted part each is read from (the
 #: copy fitted to its own character's head), how much of its edge is outline, and how much it's
 #: brought in about the head (the women's were painted far bigger against the head than the men's).

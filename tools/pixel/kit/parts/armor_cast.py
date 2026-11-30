@@ -274,39 +274,32 @@ def mira(p, fig):
 
 @part("armor-kael", slot="armor", pack="armor-cast")
 def kael(p, fig):
-    """Kael: a close dark leather coat in layered panels (Base), a charcoal half-cloak, a wide ember-red sash (Trim), grey trousers, soft boots with wrapped legs."""
+    """Kael, as ChatGPT painted him: a close russet leather jerkin with two buckled straps across the chest (Base), its sleeves rolled to the elbow, a wide red sash knotted at the far hip (Trim), dark trousers, tan wraps to the knee over soft brown shoes, fingerless gloves."""
     w = Wear(p, fig)
     b, J = w.b, w.J
-    p.dye("base", "leather-black")
-    p.dye("trim", "ember")
-    p.colour("slate", "#565864")
-    p.colour("cloak", "#50505e")
+    p.dye("base", "#8a4a2c", "leather")
+    p.dye("trim", "#c8372a")
+    p.colour("trousers", "#4a3038")
+    p.colour("wrap", "#a8785a")
     hips, sy = J["hips"][1], b.shoulder_y
     torso = p["torso"]
-    w.legs("slate")
-    w.boots("leather-black", top=0.82, grow=0.7, toe=0.3, sole="leather-dark")
+    w.legs("trousers")
+    w.shoes("leather", sole="leather-dark", grow=0.6, toe=0.4)
     for s in ("far", "near"):
-        g = b.shin(s, 0.8).along(0.08, 0.84)
-        p["leg_%s_low" % s].put(g, "charcoal")
-    wraps(w, top=0.08, to=0.84, bands=4)
+        g = b.shin(s, 0.8).along(0.18, 0.96)
+        p["leg_%s_low" % s].put(g, "wrap")
+    wraps(w, top=0.18, to=0.96, bands=4)
     coat = w.top("base", neck="high", grow=0.8, to=hips + 3.0)
     torso.set(coat.mask & edge(coat.mask, "bottom"), DEEP)
-    w.sleeve("base", to=1.0, grow=0.7)
-    # Layered panels: a lit seam across the chest and the ribs; straps and buckles over them.
-    for y in (sy + 5.0, sy + 9.0):
-        l, r = b.torso_edges(y, 0.8)
-        torso.set(coat.mask & (np.floor(PY) == math.floor(y)), SHADOW)
-    l, r = b.torso_edges(sy + 2.0, 0.8)
-    w.strap("leather", (int(l) + 1, int(sy) + 1), (int(r) - 1, int(sy) + 7), width=1, tone=BASE)
-    w.strap("leather", (int(l) + 1, int(sy) + 6), (int(r) - 2, int(sy) + 2), width=1, tone=BASE)
+    w.sleeve("base", to=0.52, grow=0.8, cuff="leather-pale")
+    # The jerkin's front seam, and the two straps across the chest, each with its buckle.
+    w.front_line(top=sy + 1.0, to=hips - 4.0)
     cx = int(math.floor(b.chest_line()(sy + 4.0)))
-    torso.dot(cx, int(sy) + 4, "silver", LIGHT)
-    torso.dot(cx - 3, int(sy) + 3, "silver", BASE)
-    # The half-cloak over the shoulders, its hood hanging behind the neck.
-    nk = J["neck"]
-    hood = ball((nk[0] - 4.5, sy - 2.2), 2.9, 2.5)
-    torso.put(hood, "cloak", by=-0.08)
-    mantle(w, "cloak", drop=2.6, grow=1.2, cap=0.8, arm=0.36)
+    for y in (sy + 3.0, sy + 7.0):
+        l, r = b.torso_edges(y, 0.8)
+        w.strap("leather-dark", (int(l) + 1, int(y)), (int(r) - 1, int(y)), width=1, tone=SHADOW)
+        torso.dot(cx + 1, int(y), "brass", LIGHT)
+        torso.dot(cx + 2, int(y), "brass", BASE)
     # The sash, wound twice, its ends hanging at the far hip.
     sash = b.torso(1.1).where((PY > hips - 4.0) & (PY <= hips + 0.2))
     torso.put(sash, "trim")
@@ -318,11 +311,7 @@ def kael(p, fig):
     L.put(limb((fx - 4.5, hips - 1.0), (fx - 5.0, hips + 6.5), [(0, 1.2), (1, 0.9)], round_start=False, round_end=False), "trim", by=-0.14)
     L.set(L.of("trim") & edge(L.of("trim"), "bottom"), DEEP)
     L.put(ball((fx - 3.0, hips - 1.5), 1.7), "trim", by=0.08)
-    w.glove("leather-black")
-    # Lockpicks in a strap on the near forearm.
-    g = b.arm_low("near", 0.8).along(0.35, 0.5)
-    p["arm_near_low"].trim(g, "leather")
-    p["arm_near_low"].set(g.mask & (g.u > 0.1) & (g.u < 0.5), LIGHT)
+    w.glove("leather-dark")
 
 
 # --- the docks --------------------------------------------------------------------------------
