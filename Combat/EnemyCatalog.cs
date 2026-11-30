@@ -87,7 +87,7 @@ public static class EnemyCatalog
         },
         new()
         {
-            Id = "highwayman", Name = "Charcoal-burner", Cast = "highwayman", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
+            Id = "highwayman", Name = "Charcoal-burner", Cast = "bandit", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
             Scores = new AbilityScores { Strength = 12, Dexterity = 10, Constitution = 11, Intelligence = 9, Wisdom = 10, Charisma = 9 },
             Attacks = new[] { new EnemyAttack("Hatchet", 2, Dice("1d4"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 25,
@@ -95,7 +95,7 @@ public static class EnemyCatalog
         },
         new()
         {
-            Id = "highwayman-hob", Name = "Hob of Fernhollow", Cast = "highwayman-hob", ArmourClass = 11, HitDice = Dice("3d8+3"), Speed = 9f,
+            Id = "highwayman-hob", Name = "Hob of Fernhollow", Cast = "bandit", ArmourClass = 11, HitDice = Dice("3d8+3"), Speed = 9f,
             Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 11 },
             Attacks = new[] { new EnemyAttack("Woodaxe", 4, Dice("1d6+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 75,

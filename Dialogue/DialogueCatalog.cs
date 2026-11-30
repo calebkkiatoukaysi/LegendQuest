@@ -58,6 +58,7 @@ public static class DialogueCatalog
         Scripts.Questeria.InnkeeperAfter,
         Townspeople.Tomas,
         Townspeople.TomasAfter,
+        SideQuests.CellarNetty,
         Townspeople.Netty,
         Townspeople.NettyAfter,
         SideQuests.WidowReturn,
@@ -87,6 +88,7 @@ public static class DialogueCatalog
         Townspeople.TamsinAfter,
         Townspeople.Oswin,
         Townspeople.OswinAfter,
+        SideQuests.WidowHesper,
         Townspeople.Hesper,
         Townspeople.HesperAfter,
 

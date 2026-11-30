@@ -7,8 +7,8 @@ namespace LegendQuest.Story;
 /// </summary>
 /// <remarks>
 /// The story's A1-C1-02: the main quest's posting, from the Rangers' Lodge, glows among the side
-/// quests, which are hooks for now (Rats in the Flagon, the Missing Ledger, the Tollroad Bandits and
-/// the Bellringer's Widow). Placeholders, like every line.
+/// quests (Rats in the Flagon, the Missing Ledger, the Tollroad Bandits and the Bellringer's Widow),
+/// whose townsfolk start them (Townspeople, SideQuests) and whose titles the journal uses (Quests).
 /// </remarks>
 public static class Postings
 {

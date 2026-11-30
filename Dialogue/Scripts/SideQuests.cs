@@ -86,6 +86,12 @@ public static class SideQuests
     /// <summary>SQ-Tollroad: the carter's thanked you for his cart.</summary>
     public const string CarterThanked = "sq-tollroad-carter";
 
+    /// <summary>Sister Hesper's told you about Maud at the bells.</summary>
+    private const string HesperHeard = "sq-widow-hesper";
+
+    /// <summary>Netty's told you what came of the Red Gulls' purse.</summary>
+    private const string NettyHeard = "sq-cellar-netty";
+
     /// <summary>The key item SQ-Widow is about.</summary>
     public const string Ring = "edric-ring";
 
@@ -266,6 +272,22 @@ public static class SideQuests
         Nodes = new DialogueNode[] { new() { Speaker = "maud", Line = "I've a mind to go up the tower and ring the bells myself. Badly. He'd laugh." } },
     };
 
+    /// <summary>Sister Hesper, once Maud has her ring: what Maud did with the noon bell.</summary>
+    /// <remarks>Ahead of Townspeople's Hesper in the catalogue, so it wins once, whether you've met her or not.</remarks>
+    public static readonly DialogueScript WidowHesper = new()
+    {
+        Id = "sq-widow-hesper",
+        With = "hesper",
+        Needs = new[] { WidowDone },
+        Unless = new[] { HesperHeard },
+        Nodes = new DialogueNode[]
+        {
+            new() { Speaker = "hesper", Line = "Maud came up the steps this morning with her ring on, and asked to ring the noon bell herself." },
+            new() { Speaker = "hesper", Direction = "smiling", Line = "She rang it badly. It's the first time this year the bells have sounded like somebody meant them." },
+            new() { Speaker = SoulBound, Line = "Ring true.", Effects = new[] { DialogueEffect.Set(HesperHeard) } },
+        },
+    };
+
     // ------------------------------------------------------------------------------------------
     // SQ-Cellar: rats in the Flagon.
     // ------------------------------------------------------------------------------------------
@@ -371,9 +393,9 @@ public static class SideQuests
         Unless = new[] { CellarDone },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "pip", Line = "You went down. And you came up. Both of you. All your fingers?" },
+            new() { Speaker = "pip", Line = "You went down there and came back up, both of you. All your fingers?" },
             new() { Speaker = SoulBound, Line = "Wolf pups, Pip. Not rats. They came up the canal culvert after the hams." },
-            new() { Speaker = "pip", Direction = "going pale", Line = "Wolf pups. In my cellar. I'm telling the boss you're heroes, and I'm telling her I'm retired from cellars." },
+            new() { Speaker = "pip", Direction = "going pale", Line = "Wolf pups in my cellar. I'm telling the boss you're heroes, and I'm telling her I'm retired from cellars." },
             new()
             {
                 Speaker = "pip", Line = "She says this is from the board. And potions from behind the bar, for the bites.",
@@ -413,6 +435,22 @@ public static class SideQuests
         With = "pip",
         Needs = new[] { CellarDone },
         Nodes = new DialogueNode[] { new() { Speaker = "pip", Line = "Cellar's barred. I still go down the stairs backwards. Just in case." } },
+    };
+
+    /// <summary>Netty, once the Red Gulls' purse has gone back to the harbour.</summary>
+    /// <remarks>Ahead of Townspeople's Netty in the catalogue, so it wins once.</remarks>
+    public static readonly DialogueScript CellarNetty = new()
+    {
+        Id = "sq-cellar-netty",
+        With = "netty",
+        Needs = new[] { CellarCoinsBack, CellarDone },
+        Unless = new[] { NettyHeard },
+        Nodes = new DialogueNode[]
+        {
+            new() { Speaker = "netty", Direction = "not looking up from the net", Line = "Somebody left a purse of copper on my step. Note in it, in Pip's hand: 'From the Red Gulls, sorry.'" },
+            new() { Speaker = "netty", Line = "I've a list. Tomas is getting his back first. He'll pretend he doesn't want it." },
+            new() { Speaker = SoulBound, Line = "Make him take it.", Effects = new[] { DialogueEffect.Set(NettyHeard) } },
+        },
     };
 
     // ------------------------------------------------------------------------------------------
@@ -562,7 +600,7 @@ public static class SideQuests
         Unless = new[] { LedgerDone },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "osric", Direction = "both hands out", Line = "Is that. That's it. Green, brass corners. Fifteen years." },
+            new() { Speaker = "osric", Direction = "both hands out", Line = "That's it. Green, with the brass corners. Fifteen years of it." },
             new()
             {
                 Speaker = "osric", Line = "Was it, ah. Was it opened at all?",
@@ -719,7 +757,7 @@ public static class SideQuests
                 },
             },
             new() { Id = "cells", Speaker = "hob", Line = "Aye. The cells have a roof, at least. The cart's behind the big oak." },
-            new() { Speaker = SoulBound, Direction = "flatly", Line = "They're charcoal-burners, {name}. Not Red Gulls.", Next = "settled" },
+            new() { Speaker = SoulBound, Direction = "flatly", Line = "They're charcoal-burners, {name}. Brisk's cells are full of men like them already.", Next = "settled" },
             new() { Id = "home", Speaker = "hob", Line = "The cart's behind the big oak. All of it. Tell him we never touched his cheese." },
             new() { Speaker = Speakers.Narrator, Line = "They pick up their bedrolls and go west, round the city wall, for the river farms." },
             new()

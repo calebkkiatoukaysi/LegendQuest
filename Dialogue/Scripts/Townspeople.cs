@@ -731,12 +731,12 @@ public static class Townspeople
             new()
             {
                 Speaker = SoulBound, Line = "Edric. His widow's down on the docks. She lost her ring in the harbour.",
-                Conditions = new[] { new DialogueCondition(ConditionKind.Flag, WidowHeard) },
+                Conditions = new[] { new DialogueCondition(ConditionKind.Flag, WidowHeard), DialogueCondition.Not(SideQuests.WidowDone) },
             },
             new()
             {
                 Speaker = "hesper", Line = "Maud. Poor Maud. If you find it, bring it by. I'd like to see her face.",
-                Conditions = new[] { new DialogueCondition(ConditionKind.Flag, WidowHeard) },
+                Conditions = new[] { new DialogueCondition(ConditionKind.Flag, WidowHeard), DialogueCondition.Not(SideQuests.WidowDone) },
             },
             new()
             {

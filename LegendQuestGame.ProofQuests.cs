@@ -29,6 +29,9 @@ namespace LegendQuest;
 /// </remarks>
 public partial class LegendQuestGame
 {
+    /// <summary>An environment variable that, when it's set, keeps only the quests whose names have it in them ("tollroad"), to look at one again without the rest.</summary>
+    private const string QuestOnly = "LQ_QUEST_ONLY";
+
     /// <summary>One quest played through: its name (which ExploreScreen.QuestBeats knows), where it starts, the fight whose party it borrows, the story's flags, and the zones of its visits in order.</summary>
     private sealed record QuestRun(string Name, string Zone, string Room, Vector2 Feet, string PartyAs, string[] Flags, string[] Visits);
 
@@ -45,7 +48,7 @@ public partial class LegendQuestGame
     /// <summary>One frame of the Quests stage.</summary>
     private string ProofQuests()
     {
-        _questRuns ??= QuestRuns();
+        _questRuns ??= QuestRuns().FindAll(run => Environment.GetEnvironmentVariable(QuestOnly) is not string only || run.Name.Contains(only));
 
         if (Find<GameOverScreen>() is not null)
         {
