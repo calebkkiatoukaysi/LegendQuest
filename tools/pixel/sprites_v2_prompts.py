@@ -17,6 +17,8 @@ Written by Caleb Kiatoukaysi for Legend Quest.
 
 import json
 import os
+import re
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -322,7 +324,14 @@ def prompt(*parts):
     return "```text\n" + "\n\n".join(p.strip() for p in parts if p) + "\n```\n"
 
 
+#: Every card as a job, in the brief's order, for the bundle ChatGPT works through on its own (--bundle).
+JOBS = []
+
+
 def card(title, attach, save, body):
+    files = re.findall(r"`([^`]+\.png)`", attach)
+    JOBS.append(dict(title=title, attach=files, needs_moves="moves picture" in attach, save=save,
+                     prompt=body.strip().removeprefix("```text\n").removesuffix("\n```").strip()))
     return f"#### {title}\n\n- **Attach:** {attach}\n- **Save as:** `{save}`\n\n{body}\n"
 
 
@@ -335,6 +344,25 @@ def full_cards(out, cid, name, look, extra, kind):
     out.append(card(f"{name}: fight", attach + ", and the moves picture once you have it",
                     f"{SOURCES}/{kind}/{cid}.fight.png",
                     prompt(who + f"\nSPECIAL (cell 4): {extra['special']}.", STYLE, FIGHT, MAGENTA, AVOID)))
+
+
+def hero_cards(w, classes):
+    """Two cards (moves, fight) for each class and base of the player's and the Soul-Bound's sprites."""
+    for code, shown, outfit, held, special in classes:
+        for base, tmpl in (("male", "a man"), ("female", "a woman")):
+            who = (f"CHARACTER: the hero, {tmpl} of average build in their twenties, dressed as a {shown} "
+                   f"(the class): {outfit}. Holds: {held}.\n{HERO_HEAD}")
+            style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
+                                  "The same face and clothes in every pose.").replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)")
+            ref = "kael" if base == "male" else "sera"
+            att = (f"`{portrait_of(ref)}` (style only) and `{TEMPLATES}/portrait-template-{base}.png` "
+                   f"(the body type)")
+            w(card(f"{shown}, {base}: moves", att, f"{SOURCES}/heroes/hero-{code}-{base}.moves.png",
+                   prompt(who, style, MOVES, MAGENTA, AVOID)))
+            w(card(f"{shown}, {base}: fight", att + ", and the moves picture",
+                   f"{SOURCES}/heroes/hero-{code}-{base}.fight.png",
+                   prompt(who + f"\nSPECIAL (cell 4): {special}.", style, FIGHT, MAGENTA, AVOID)))
 
 
 def build(cast):
@@ -482,28 +510,9 @@ screen makes), and **Sera's or Kael's portrait for the style only**.
 
 ### 6.1 Priority 0: the eight base classes, man and woman (32 pictures)
 """)
-    for code, shown, outfit, held, special in CLASSES:
-        for base, tmpl in (("male", "a man"), ("female", "a woman")):
-            who = (f"CHARACTER: the hero, {tmpl} of average build in their twenties, dressed as a {shown} "
-                   f"(the class): {outfit}. Holds: {held}.\n{HERO_HEAD}")
-            style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
-                                  "The same face and clothes in every pose.").replace(
-                "the attached dialogue portrait", "the attached dialogue portrait (style only)")
-            ref = "kael" if base == "male" else "sera"
-            att = (f"`{portrait_of(ref)}` (style only) and `{TEMPLATES}/portrait-template-{base}.png` "
-                   f"(the body type)")
-            w(card(f"{shown}, {base}: moves", att, f"{SOURCES}/heroes/hero-{code}-{base}.moves.png",
-                   prompt(who, style, MOVES, MAGENTA, AVOID)))
-            w(card(f"{shown}, {base}: fight", att + ", and the moves picture",
-                   f"{SOURCES}/heroes/hero-{code}-{base}.fight.png",
-                   prompt(who + f"\nSPECIAL (cell 4): {special}.", style, FIGHT, MAGENTA, AVOID)))
+    hero_cards(w, CLASSES)
     w("### 6.2 Priority 2: the advanced classes the trainers teach (32 pictures)\n")
-    w("The same prompts as §6.1 with these outfits (copy a §6.1 card and swap the CHARACTER and SPECIAL "
-      "lines):\n")
-    w("| Class | Save as `hero-<code>-<base>` | Outfit | Holds | Special |\n| --- | --- | --- | --- | --- |")
-    for code, shown, outfit, held, special in ADVANCED:
-        w(f"| {shown} | `hero-{code}-male`, `hero-{code}-female` | {outfit} | {held} | {special} |")
-    w("")
+    hero_cards(w, ADVANCED)
     w(f"""### 6.3 Priority 1: hairstyles on the hero (20 pictures)
 
 **Wait for Claude before painting these.** Once the first hero sprites are converted, Claude makes a hair
@@ -696,8 +705,144 @@ Tick a file when it's saved. Claude converts in this order too.
     return "\n".join(out).rstrip() + "\n"
 
 
+def priority(save):
+    """A job's priority (0 first), the brief's §10."""
+    name = os.path.basename(save)
+    if "/characters/" in save:
+        cid = name.split(".")[0]
+        return 0 if cid in ("sera", "mira", "kael", "brannock") else 3 if cid in ("valencia", "corra") else 1
+    if "/heroes/" in save:
+        return 0 if any(name.startswith(f"hero-{c[0]}-") for c in CLASSES) else 2
+    if "/portrait-parts/" in save:
+        return 0 if name.startswith(("face-", "hair-")) else 1
+    if "/hero-hair/" in save:
+        return 1
+    return 2
+
+
+AUTO = """# START HERE: Legend Quest character art (for ChatGPT, working on its own)
+
+You are making the character art for Legend Quest, a side-on fantasy pixel-art RPG, by yourself, job
+after job, without waiting to be asked. The owner (Caleb Kiatoukaysi) has approved every job in
+`jobs.json`. Everything you need is in this folder:
+
+- `jobs.json`: every picture to make, in order: its `id`, `priority`, the files to `attach`, the exact
+  `prompt`, and where to `save` it.
+- `progress.json`: what's done. **Read it first, update it after every job.** It's how you pick up again
+  after a usage limit or a new chat.
+- `attach/`: every picture a job attaches (the dialogue portraits, the templates), at the paths the jobs
+  name.
+- `output/`: where you save what you make, at the path the job's `save` gives.
+- `BRIEF.md`: the whole brief for people (the rules, the sizes, why). Read §1 and §2 once.
+
+## The loop
+
+1. Open `progress.json`. Take the first job in `jobs.json` whose status there is `todo` (or missing),
+   lowest `priority` first, in file order within a priority. Skip jobs whose status is `blocked`.
+2. Attach every file in the job's `attach` list (from `attach/`). If `attach_output` is set, also attach
+   that picture from `output/` (the moves picture a fight picture must match). If it isn't made yet,
+   do that job first.
+3. Generate ONE picture with the job's `prompt`, word for word. Don't add to it or shorten it.
+4. Check what came back against **The checks** below. If it fails, ask again with the matching fix-up
+   prompt from BRIEF.md §9 (attach the failed picture), up to 3 tries in all.
+5. Save it as a PNG at `output/<save>`, exactly the size the prompt says (1536 x 1024, or 1024 x 1024
+   for portrait parts). Don't crop, rescale or retouch it yourself.
+6. Write the job into `progress.json`: `"status": "done"` (or `"needs-review"` with a `note` if it
+   still fails after 3 tries), `"tries"`, and the date.
+7. Go straight on to the next job. Don't stop to ask; don't summarise after each one. After every 10
+   jobs, write one line in `progress.json`'s `log` saying where you are.
+
+Start a new chat for each character (each `moves` + `fight` pair), and after about eight pictures in any
+chat, because long chats drift. A new chat starts by reading this file and `progress.json` again.
+
+When every priority-0 job is done, say so in `progress.json`'s `log` ("priority 0 complete") so the owner
+can send it to Claude to convert while you carry on.
+
+## The checks (every picture)
+
+- The exact size, with the background the prompt says (flat magenta #FF00FF for sprites, flat green
+  #00FF00 for portrait parts) and nothing else on it: no text, labels, grid lines, borders or shadow.
+- The right number of figures (8 on a moves or fight sheet, 4 on a standing sheet, 13 heads on a face
+  grid, 4 busts on a quad), each whole inside its cell, **all the same size**, feet on one line.
+- Every sprite facing RIGHT.
+- The same person as the attached portrait in every pose: face, hair, colours, clothes, and what they
+  hold. A fight sheet matches its moves sheet.
+- Real pixel art: crisp square pixels, flat colours, a one-pixel deep brown-plum outline, **no black**,
+  no blur or soft painting.
+- For hero sprites: a BALD head and the four fixed skin tones. For hair, beard, hat and ear layers:
+  only that layer is painted; the template's peach, grey and green are left as they were.
+
+## Never
+
+- Never use another game's characters, names, art or logos; never attach another game's pictures.
+- Never change a job's design: if a prompt seems wrong, do it as written and add a `note`.
+- Never paint the `blocked` jobs (the hairstyles on the hero sprites): they wait for templates Claude
+  makes from the finished hero sprites. Claude will put the templates in `attach/` and change their
+  status to `todo`.
+- Never overwrite a `done` picture unless the owner asks.
+
+## If you're working in the Legend Quest checkout (Codex)
+
+Also copy `output/` into the repository at the same paths (they all start with
+`tools/source/pixel/sprites-v2/`), and commit each finished character under the owner's identity
+(calebkkiatoukaysi-ksu) with a plain message and no co-author lines. Don't push unless the owner asks.
+"""
+
+
+def write_bundle(folder, text):
+    """The folder ChatGPT works through on its own: START-HERE.md, jobs.json, progress.json, attach/, output/."""
+    os.makedirs(folder, exist_ok=True)
+    jobs, seen = [], set()
+    for k, j in enumerate(JOBS):
+        rel = j["save"].replace(SOURCES + "/", "")
+        jid = rel[:-4].replace("/", "--")
+        if jid in seen:
+            continue
+        seen.add(jid)
+        job = dict(id=jid, priority=priority(j["save"]), title=j["title"],
+                   attach=[f"attach/{a}" for a in j["attach"]],
+                   attach_output=(f"output/{j['save'].replace('.fight.png', '.moves.png')}"
+                                  if j["needs_moves"] else None),
+                   save=j["save"], prompt=j["prompt"])
+        if "/hero-hair/" in j["save"]:
+            job["blocked"] = "waits for Claude's hero-head templates"
+        jobs.append(job)
+    jobs.sort(key=lambda j: j["priority"])
+    missing = []
+    for j in jobs:
+        for a in j["attach"]:
+            src = os.path.join(ROOT, a[len("attach/"):])
+            dst = os.path.join(folder, a)
+            if os.path.exists(src):
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copyfile(src, dst)
+            elif "/hero-hair/templates/" not in a:
+                missing.append(a)
+    os.makedirs(os.path.join(folder, "output", SOURCES), exist_ok=True)
+    with open(os.path.join(folder, "jobs.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict(about="Legend Quest character art jobs; see START-HERE.md", jobs=jobs), f, indent=2,
+                  ensure_ascii=False)
+    progress = os.path.join(folder, "progress.json")
+    if not os.path.exists(progress):
+        with open(progress, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dict(log=[], jobs={j["id"]: dict(status="blocked" if j.get("blocked") else "todo")
+                                         for j in jobs}), f, indent=2)
+    with open(os.path.join(folder, "START-HERE.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(AUTO)
+    with open(os.path.join(folder, "BRIEF.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    counts = {p: sum(1 for j in jobs if j["priority"] == p) for p in sorted({j["priority"] for j in jobs})}
+    print("wrote the bundle to", folder, f"({len(jobs)} jobs by priority {counts})")
+    if missing:
+        print("MISSING attachments:", *sorted(set(missing)), sep="\n  ")
+        return 1
+    return 0
+
+
 def main(argv):
     text = build(load_cast())
+    if "--bundle" in argv:
+        return write_bundle(argv[argv.index("--bundle") + 1], text)
     if "--check" in argv:
         with open(OUT, encoding="utf-8") as f:
             if f.read().replace("\r\n", "\n") != text:

@@ -1910,18 +1910,885 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 ### 6.2 Priority 2: the advanced classes the trainers teach (32 pictures)
 
-The same prompts as §6.1 with these outfits (copy a §6.1 card and swap the CHARACTER and SPECIAL lines):
+#### Watchblade, male: moves
 
-| Class | Save as `hero-<code>-<base>` | Outfit | Holds | Special |
-| --- | --- | --- | --- | --- |
-| Watchblade | `hero-watchblade-male`, `hero-watchblade-female` | the City Watch's navy coat over scale mail, a brass lantern badge, an open-faced steel helm hung at the belt | a longsword and a round navy-and-brass shield | a shield bash, a whistle in the teeth |
-| Netcaster | `hero-netcaster-male`, `hero-netcaster-female` | a fisher's oilskin coat over leather, a knitted cap tucked in the belt, rope coiled over the shoulder | a fishing spear and a weighted net | the net flung wide |
-| Deckhand | `hero-deckhand-male`, `hero-deckhand-female` | a striped sailor's shirt, a leather vest, a red sash, rolled trousers, boots | a cutlass | a running slash off a swinging rope |
-| Lodge Ranger | `hero-lodge-ranger-male`, `hero-lodge-ranger-female` | an olive ranger's coat over leather, a hawk-feather badge, a hood down, tall boots | a longbow, a quiver on the back | the bow drawn, a hawk swooping past |
-| Guild Battlemage | `hero-battlemage-male`, `hero-battlemage-female` | a short guild battle-coat in deep blue with silver trim over leather, bracers with runes | a quarterstaff shod in steel | both hands thrust out, a lance of white light |
-| Ironvein Bulwark | `hero-bulwark-male`, `hero-bulwark-female` | heavy chain mail with broad steel pauldrons, an iron-grey tabard with a copper anvil | a warhammer and a big steel shield | the shield slammed down, a shockwave |
-| Ember Mender | `hero-ember-mender-male`, `hero-ember-mender-female` | a healer's ember-orange robe over leather, a satchel of bandages, rolled sleeves | a quarterstaff wrapped in a glowing ember-bright cord | warm embers rising around the open hands |
-| Lanerunner | `hero-lanerunner-male`, `hero-lanerunner-female` | a dark leather jacket with many pockets, a scarf over the lower face, soft boots | a dagger in each hand | a flipping spin, both daggers out |
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-watchblade-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Watchblade (the class): the City Watch's navy coat over scale mail, a brass lantern badge, an open-faced steel helm hung at the belt. Holds: a longsword and a round navy-and-brass shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Watchblade, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-watchblade-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Watchblade (the class): the City Watch's navy coat over scale mail, a brass lantern badge, an open-faced steel helm hung at the belt. Holds: a longsword and a round navy-and-brass shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a shield bash, a whistle in the teeth.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Watchblade, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-watchblade-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Watchblade (the class): the City Watch's navy coat over scale mail, a brass lantern badge, an open-faced steel helm hung at the belt. Holds: a longsword and a round navy-and-brass shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Watchblade, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-watchblade-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Watchblade (the class): the City Watch's navy coat over scale mail, a brass lantern badge, an open-faced steel helm hung at the belt. Holds: a longsword and a round navy-and-brass shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a shield bash, a whistle in the teeth.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Netcaster, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-netcaster-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Netcaster (the class): a fisher's oilskin coat over leather, a knitted cap tucked in the belt, rope coiled over the shoulder. Holds: a fishing spear and a weighted net.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Netcaster, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-netcaster-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Netcaster (the class): a fisher's oilskin coat over leather, a knitted cap tucked in the belt, rope coiled over the shoulder. Holds: a fishing spear and a weighted net.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the net flung wide.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Netcaster, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-netcaster-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Netcaster (the class): a fisher's oilskin coat over leather, a knitted cap tucked in the belt, rope coiled over the shoulder. Holds: a fishing spear and a weighted net.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Netcaster, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-netcaster-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Netcaster (the class): a fisher's oilskin coat over leather, a knitted cap tucked in the belt, rope coiled over the shoulder. Holds: a fishing spear and a weighted net.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the net flung wide.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Deckhand, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-deckhand-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Deckhand (the class): a striped sailor's shirt, a leather vest, a red sash, rolled trousers, boots. Holds: a cutlass.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Deckhand, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-deckhand-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Deckhand (the class): a striped sailor's shirt, a leather vest, a red sash, rolled trousers, boots. Holds: a cutlass.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a running slash off a swinging rope.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Deckhand, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-deckhand-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Deckhand (the class): a striped sailor's shirt, a leather vest, a red sash, rolled trousers, boots. Holds: a cutlass.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Deckhand, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-deckhand-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Deckhand (the class): a striped sailor's shirt, a leather vest, a red sash, rolled trousers, boots. Holds: a cutlass.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a running slash off a swinging rope.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lodge Ranger, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Lodge Ranger (the class): an olive ranger's coat over leather, a hawk-feather badge, a hood down, tall boots. Holds: a longbow, a quiver on the back.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lodge Ranger, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Lodge Ranger (the class): an olive ranger's coat over leather, a hawk-feather badge, a hood down, tall boots. Holds: a longbow, a quiver on the back.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the bow drawn, a hawk swooping past.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lodge Ranger, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Lodge Ranger (the class): an olive ranger's coat over leather, a hawk-feather badge, a hood down, tall boots. Holds: a longbow, a quiver on the back.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lodge Ranger, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Lodge Ranger (the class): an olive ranger's coat over leather, a hawk-feather badge, a hood down, tall boots. Holds: a longbow, a quiver on the back.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the bow drawn, a hawk swooping past.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Guild Battlemage, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-battlemage-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Guild Battlemage (the class): a short guild battle-coat in deep blue with silver trim over leather, bracers with runes. Holds: a quarterstaff shod in steel.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Guild Battlemage, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-battlemage-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Guild Battlemage (the class): a short guild battle-coat in deep blue with silver trim over leather, bracers with runes. Holds: a quarterstaff shod in steel.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): both hands thrust out, a lance of white light.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Guild Battlemage, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-battlemage-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Guild Battlemage (the class): a short guild battle-coat in deep blue with silver trim over leather, bracers with runes. Holds: a quarterstaff shod in steel.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Guild Battlemage, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-battlemage-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Guild Battlemage (the class): a short guild battle-coat in deep blue with silver trim over leather, bracers with runes. Holds: a quarterstaff shod in steel.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): both hands thrust out, a lance of white light.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ironvein Bulwark, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-bulwark-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Ironvein Bulwark (the class): heavy chain mail with broad steel pauldrons, an iron-grey tabard with a copper anvil. Holds: a warhammer and a big steel shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ironvein Bulwark, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-bulwark-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Ironvein Bulwark (the class): heavy chain mail with broad steel pauldrons, an iron-grey tabard with a copper anvil. Holds: a warhammer and a big steel shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the shield slammed down, a shockwave.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ironvein Bulwark, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-bulwark-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Ironvein Bulwark (the class): heavy chain mail with broad steel pauldrons, an iron-grey tabard with a copper anvil. Holds: a warhammer and a big steel shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ironvein Bulwark, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-bulwark-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Ironvein Bulwark (the class): heavy chain mail with broad steel pauldrons, an iron-grey tabard with a copper anvil. Holds: a warhammer and a big steel shield.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): the shield slammed down, a shockwave.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ember Mender, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-ember-mender-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Ember Mender (the class): a healer's ember-orange robe over leather, a satchel of bandages, rolled sleeves. Holds: a quarterstaff wrapped in a glowing ember-bright cord.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ember Mender, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-ember-mender-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Ember Mender (the class): a healer's ember-orange robe over leather, a satchel of bandages, rolled sleeves. Holds: a quarterstaff wrapped in a glowing ember-bright cord.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): warm embers rising around the open hands.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ember Mender, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-ember-mender-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Ember Mender (the class): a healer's ember-orange robe over leather, a satchel of bandages, rolled sleeves. Holds: a quarterstaff wrapped in a glowing ember-bright cord.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Ember Mender, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-ember-mender-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Ember Mender (the class): a healer's ember-orange robe over leather, a satchel of bandages, rolled sleeves. Holds: a quarterstaff wrapped in a glowing ember-bright cord.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): warm embers rising around the open hands.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lanerunner, male: moves
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lanerunner-male.moves.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Lanerunner (the class): a dark leather jacket with many pockets, a scarf over the lower face, soft boots. Holds: a dagger in each hand.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lanerunner, male: fight
+
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lanerunner-male.fight.png`
+
+```text
+CHARACTER: the hero, a man of average build in their twenties, dressed as a Lanerunner (the class): a dark leather jacket with many pockets, a scarf over the lower face, soft boots. Holds: a dagger in each hand.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a flipping spin, both daggers out.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lanerunner, female: moves
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lanerunner-female.moves.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Lanerunner (the class): a dark leather jacket with many pockets, a scarf over the lower face, soft boots. Holds: a dagger in each hand.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Lanerunner, female: fight
+
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/heroes/hero-lanerunner-female.fight.png`
+
+```text
+CHARACTER: the hero, a woman of average build in their twenties, dressed as a Lanerunner (the class): a dark leather jacket with many pockets, a scarf over the lower face, soft boots. Holds: a dagger in each hand.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+SPECIAL (cell 4): a flipping spin, both daggers out.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
 
 ### 6.3 Priority 1: hairstyles on the hero (20 pictures)
 
