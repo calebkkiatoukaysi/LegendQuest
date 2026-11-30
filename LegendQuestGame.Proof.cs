@@ -299,6 +299,8 @@ public partial class LegendQuestGame
             case ProofStage.Arena:
             case ProofStage.Boss:
             case ProofStage.Classes:
+            case ProofStage.Advanced:
+            case ProofStage.Trainers:
                 _proofPending = ProofArena();
                 break;
 

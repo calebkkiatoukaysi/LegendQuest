@@ -489,6 +489,19 @@ A trial is a short fight that teaches the class's idea. It's fought with the cla
 | `trial-ash` | Ashwalker | Three Hollowed in the Ashfall ash-pits | You and Brenna (an ally). Teaches Ash Cloud |
 | `trial-vigil` | Gilded Knight | The chapterhouse at night: two wights out of the crypt | You alone. Teaches Sunburst |
 
+### 4.4 As built (Act 1)
+
+The game has `TrainerCatalog`, the `train` and `cp` effects, the Class Trainer screen (which is also the Classes page, on **K**) and `trial-watch`. The scenes are hand-written in `Dialogue/Scripts/Trainers.cs` from §5's lines, each as a first scene and a repeat of its last node. Where the design's place or person isn't in the game yet, the teacher is somewhere near that is, and these stand in until the later chapters land:
+
+- Hale teaches on the Harbourside, where he stands after the Red Gulls; his sergeants' "yard" is the boardwalk. Its lost-fight line is `trial-watch-lost`. The trial is fought alone (`EncounterDefinition.Alone`) and worth 60 CP as a fight of `EncounterKind.Trial`, so `trial-watch-after` carries no `cp +60`.
+- Tamsin teaches at her place in the Lantern Market. Tomas needs his first talk (`met-tomas`) as well as `a1-c1-01`.
+- The Guild Battlemage comes from Ilsa on the Sunspire steps, with the Archmage's leave, after the vault (`train-ilsa`, needs `a1-c4-02` and `met-ilsa`; the trainer id is still `thessaly`).
+- Pedlar Mags stands at the Fork on the old road (`mags-road`), with a small shop, `mags`, until random encounters come.
+- Brannock, Mira and Kael teach once they've joined and had their first talk (`brannock-talk-1-done`, `mira-talk-1-done`, `kael-talk-1-done`): their quests and 40 affinity aren't reachable in Act 1 yet. Their repeat asks before it opens the screen.
+- Not yet taught: the Ashwalker (Brenna, Ashfall, `trial-ash`), Imra Vell's base classes (the Proving Hall), and the Act 2 and 3 classes.
+
+New flags, all set by those scripts: `trainer-hale-met`, `trainer-tomas-met`, `trainer-odelle-met`, `trainer-tamsin-met`, `trainer-ilsa-met`, `trainer-mags-met`, `brannock-teach-done`, `mira-teach-done`, `kael-teach-done`, and `trial-watch-done` (the trial's Victory).
+
 ---
 
 ## 5. The trainer scenes

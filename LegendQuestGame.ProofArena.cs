@@ -59,7 +59,7 @@ public partial class LegendQuestGame
     /// <summary>Starts the run at Arena, Boss or Classes when that's the part asked for.</summary>
     private void BeginArenaProof()
     {
-        if (ProofLast is ProofStage.Arena or ProofStage.Boss or ProofStage.Classes) _proofStage = ProofLast;
+        if (ProofLast is ProofStage.Arena or ProofStage.Boss or ProofStage.Classes or ProofStage.Advanced or ProofStage.Trainers) _proofStage = ProofLast;
     }
 
     /// <summary>One frame of a fight stage: the next bout put up when the last is done, a lost one fought again, and the bout's step.</summary>
@@ -216,6 +216,34 @@ public partial class LegendQuestGame
                 },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.SuppliesDone }, cls, 5))
             .ToList(),
+
+        // The ten Act 1 advanced classes (10-classes.md §3.1) in the same raid at rank 5, each pressing
+        // its skills and its ultimate filmed.
+        ProofStage.Advanced => new[]
+            {
+                ClassId.Watchblade, ClassId.Netcaster, ClassId.Deckhand, ClassId.LodgeRanger, ClassId.Battlemage,
+                ClassId.Ashwalker, ClassId.Bulwark, ClassId.EmberMender, ClassId.Lanerunner, ClassId.Wayfarer,
+            }
+            .Select(cls => new ArenaBout("a1-c3-02-raid", "thornbridge", "river-edge", new Vector2(620, 740), null,
+                new ArenaPlan
+                {
+                    Prefix = "advanced/" + Rules.ClassCatalog.Get(cls).Code, PressSkills = true,
+                    FilmSkills = new[] { SkillCatalog.Kit(cls).Ultimate.Id },
+                },
+                new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.SuppliesDone }, cls, 5))
+            .ToList(),
+
+        // The trainers: Hale on the Harbourside, the Watchblade learned and its trial fought alone, and
+        // Tamsin in the Lantern Market, the Lodge Ranger learned; each switched to on the Classes page.
+        ProofStage.Trainers => new List<ArenaBout>
+        {
+            new("trial-watch", "docks", "harbourside", new Vector2(900, 760), "a1-c4-02-sappers",
+                new ArenaPlan { Prefix = "trainers/hale", Start = ArenaStart.Trainer, Trainer = "hale", FilmSkills = new[] { "watchblade-hold-the-line" } },
+                new[] { Act1Chapter1.GullsBeaten, Act1Chapter1.GrellGone, Act1Chapter1.DocksDone, Act1Chapter3.ChapterDone }),
+            new("a1-c4-02-sappers", "questeria", "lantern-market", new Vector2(600, 780), null,
+                new ArenaPlan { Prefix = "trainers/tamsin", Start = ArenaStart.Trainer, Trainer = "tamsin" },
+                new[] { Act1Chapter1.GullsBeaten, Act1Chapter1.DocksDone, Act1Chapter3.ChapterDone }),
+        },
 
         _ => new List<ArenaBout>(),
     };

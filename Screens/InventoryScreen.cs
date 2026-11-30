@@ -127,7 +127,7 @@ public class InventoryScreen : GameScreen
     private const string KeyItemsHeading = "KEY ITEMS";
     private const string NoKeyItems = "Nothing yet.";
     private const string BagHint = "ENTER  ·  USE      Q  E  ·  WHO      TAB  ·  SHEET      I  ·  CLOSE";
-    private const string SheetHint = "UP  DOWN  ·  ABILITIES      Q  E  ·  WHO      TAB  ·  BAG      C  ·  CLOSE";
+    private const string SheetHint = "UP  DOWN  ·  ABILITIES      Q  E  ·  WHO      K  ·  CLASSES      TAB  ·  BAG      C  ·  CLOSE";
     private const string PutOn = "CLICK  ·  PUT IT ON";
     private const string Drink = "CLICK  ·  DRINK IT";
     private const string TakeOff = "CLICK  ·  TAKE IT OFF";
@@ -139,6 +139,7 @@ public class InventoryScreen : GameScreen
     private readonly InputAction _bagKey = new(Array.Empty<Buttons>(), new[] { Keys.I }, true);
     private readonly InputAction _sheetKey = new(Array.Empty<Buttons>(), new[] { Keys.C }, true);
     private readonly InputAction _switchPage = new(new[] { Buttons.Y }, new[] { Keys.Tab }, true);
+    private readonly InputAction _classesKey = new(Array.Empty<Buttons>(), new[] { Keys.K }, true);
     private readonly InputAction _previousMember = new(new[] { Buttons.LeftShoulder }, new[] { Keys.Q }, true);
     private readonly InputAction _nextMember = new(new[] { Buttons.RightShoulder }, new[] { Keys.E }, true);
     private readonly InputAction _up = new(new[] { Buttons.DPadUp, Buttons.LeftThumbstickUp }, new[] { Keys.Up, Keys.W }, true);
@@ -289,6 +290,20 @@ public class InventoryScreen : GameScreen
         {
             _audio.Play(Sfx.MenuBack);
             ExitScreen();
+            return;
+        }
+
+        if (_classesKey.Occurred(input) && _page == InventoryPage.Character)
+        {
+            if (_selected >= _partyCount)
+            {
+                Refuse(AtCampLine(Member));
+                return;
+            }
+            var classes = new ClassTrainerScreen(_game, null, _selected);
+            PartyMember picked = Member;
+            classes.Changed += () => AfterChange(picked, true);
+            ScreenManager.AddScreen(classes);
             return;
         }
 

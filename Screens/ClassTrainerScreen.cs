@@ -43,25 +43,25 @@ public class ClassTrainerScreen : GameScreen
 
     /// <summary>The panel, and its three columns: the party, the classes, and the picked class.</summary>
     private static readonly Rectangle Panel = new(40, 24, 1520, 820);
-    private static readonly Rectangle WhoColumn = new(80, 150, 300, 640);
-    private static readonly Rectangle ClassColumn = new(400, 150, 400, 640);
-    private static readonly Rectangle DetailColumn = new(830, 150, 690, 640);
+    private static readonly Rectangle WhoColumn = new(80, 190, 300, 610);
+    private static readonly Rectangle ClassColumn = new(400, 190, 400, 610);
+    private static readonly Rectangle DetailColumn = new(830, 160, 690, 640);
 
     /// <summary>How tall a row of the party and of the classes is, and the room between rows.</summary>
-    private const int WhoRow = 64, ClassRow = 78, RowGap = 6;
+    private const int WhoRow = 80, ClassRow = 92, RowGap = 6;
 
     /// <summary>The line along the bottom of the screen, and how long a line about what's just happened stays up.</summary>
     private const float HintTop = 856f;
     private const float SayingSeconds = 3.5f;
     private const float SayingFade = 0.5f;
 
-    /// <summary>How many lines of a skill's description show under it, and how far its words start in from its icon.</summary>
-    private const int DescriptionLines = 2;
+    /// <summary>How many lines of the picked skill's description show under the list, and how far a skill's name starts in from its icon.</summary>
+    private const int DescriptionLines = 3;
     private const int IconRoom = 30;
 
     private const string Separator = "  ·  ";
-    private const string TrainerHint = "UP  DOWN  ·  CLASS      Q  E  ·  WHO      ENTER  ·  LEARN OR SWITCH      ESC  ·  LEAVE";
-    private const string ClassesHint = "UP  DOWN  ·  CLASS      Q  E  ·  WHO      ENTER  ·  SWITCH TO IT      K  ·  CLOSE";
+    private const string TrainerHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  LEARN OR SWITCH      ESC  ·  LEAVE";
+    private const string ClassesHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  SWITCH      K  ·  CLOSE";
 
     /// <summary>The rank each of a kit's seven opens at, in ClassKit.All's order.</summary>
     private static readonly int[] OpensAt =
@@ -76,7 +76,11 @@ public class ClassTrainerScreen : GameScreen
     private readonly InputAction _up = new(new[] { Buttons.DPadUp, Buttons.LeftThumbstickUp }, new[] { Keys.Up, Keys.W }, true);
     private readonly InputAction _down = new(new[] { Buttons.DPadDown, Buttons.LeftThumbstickDown }, new[] { Keys.Down, Keys.S }, true);
     private readonly InputAction _act = new(new[] { Buttons.A }, new[] { Keys.Enter, Keys.Space }, true);
+    private readonly InputAction _left = new(new[] { Buttons.DPadLeft, Buttons.LeftThumbstickLeft }, new[] { Keys.Left, Keys.A }, true);
+    private readonly InputAction _right = new(new[] { Buttons.DPadRight, Buttons.LeftThumbstickRight }, new[] { Keys.Right, Keys.D }, true);
 
+    /// <summary>Which of the picked class's seven skills has its words under the list.</summary>
+    private int _skill;
     private readonly SaveData _game;
     private readonly TrainerDefinition _trainer;
     private readonly FormPanel _panel = new();
@@ -125,6 +129,19 @@ public class ClassTrainerScreen : GameScreen
 
     private ClassId? PickedClass => _picked < _classes.Count ? _classes[_picked] : null;
 
+    /// <summary>The class picked in the middle, for the proof run.</summary>
+    internal ClassId? Picked => PickedClass;
+
+    /// <summary>Picks a class in the middle, for the proof run, as a click on it would.</summary>
+    internal void ProofPick(ClassId id)
+    {
+        int at = _classes.IndexOf(id);
+        if (at >= 0) _picked = at;
+    }
+
+    /// <summary>Does what Enter would, for the proof run.</summary>
+    internal void ProofAct() => Act();
+
     /// <summary>Loads the panel, the fonts and the skill icons.</summary>
     public override void Activate()
     {
@@ -154,6 +171,8 @@ public class ClassTrainerScreen : GameScreen
         if (_nextMember.Occurred(input)) PickMember((_member + 1) % _game.Party.Count);
         if (_up.Occurred(input)) PickClass(_picked - 1);
         if (_down.Occurred(input)) PickClass(_picked + 1);
+        if (_left.Occurred(input)) _skill = (_skill + 6) % 7;
+        if (_right.Occurred(input)) _skill = (_skill + 1) % 7;
 
         Point mouse = input.MousePosition;
         if (input.MouseMoved || input.IsNewLeftClick)
@@ -162,6 +181,9 @@ public class ClassTrainerScreen : GameScreen
                 if (WhoRect(i).Contains(mouse) && input.IsNewLeftClick && i != _member) PickMember(i);
             for (int i = 0; i < _classes.Count; i++)
                 if (ClassRect(i).Contains(mouse) && input.IsNewLeftClick && i != _picked) PickClass(i);
+            if (PickedClass is ClassId shown)
+                foreach ((SkillDefinition _, float top, bool _, int index) in SkillRows(shown))
+                    if (new Rectangle(DetailColumn.Left, (int)top, DetailColumn.Width, _detailFont.LineSpacing).Contains(mouse)) _skill = index;
             if (input.IsNewLeftClick && _actionArea.Contains(mouse))
             {
                 Act();
@@ -347,12 +369,12 @@ public class ClassTrainerScreen : GameScreen
     {
         if (PickedClass is not ClassId id) return;
         float scale = MathF.Min(1f, (_detailFont.LineSpacing - 2f) / _icons.Size);
-        foreach ((SkillDefinition skill, float y, bool locked) in SkillRows(id))
+        foreach ((SkillDefinition skill, float y, bool locked, _) in SkillRows(id))
             _icons.Draw(batch, skill.Id, new Vector2(DetailColumn.Left, y + 2), scale, (locked ? Color.Gray * 0.45f : Color.White) * alpha);
     }
 
     /// <summary>Where each of the picked class's seven skills goes, and whether its rank is still to come for the picked person.</summary>
-    private IEnumerable<(SkillDefinition Skill, float Y, bool Locked)> SkillRows(ClassId id)
+    private IEnumerable<(SkillDefinition Skill, float Y, bool Locked, int Index)> SkillRows(ClassId id)
     {
         IReadOnlyList<SkillDefinition> kit = SkillCatalog.Kit(id).All;
         int rank = Member.Knows(id) ? Member.RankIn(id) : 0;
@@ -360,9 +382,8 @@ public class ClassTrainerScreen : GameScreen
         for (int i = 0; i < kit.Count; i++)
         {
             if (kit[i] is null) continue;
-            int lines = Math.Min(DescriptionLines, Text.Wrap(kit[i].Description, _detailFont, DetailColumn.Width - IconRoom).Count);
-            yield return (kit[i], y, rank < OpensAt[i]);
-            y += _detailFont.LineSpacing * (1 + lines) + 4;
+            yield return (kit[i], y, rank < OpensAt[i], i);
+            y += _detailFont.LineSpacing;
         }
     }
 
@@ -447,17 +468,25 @@ public class ClassTrainerScreen : GameScreen
         Text.Draw(batch, _detailFont, skills, x, SkillsTop() - _detailFont.LineSpacing - 4, Palette.Heading * alpha, Palette.Shadow * alpha);
 
         float bottom = 0f;
-        foreach ((SkillDefinition skill, float top, bool locked) in SkillRows(id))
+        SkillDefinition described = null;
+        foreach ((SkillDefinition skill, float top, bool locked, int index) in SkillRows(id))
         {
-            Color name = locked ? Palette.Note : Palette.Bone;
+            Color name = index == _skill ? Palette.Torch : locked ? Palette.Note : Palette.Bone;
             Text.Draw(batch, _detailFont, skill.Name, x + IconRoom, top, name * alpha, Palette.Shadow * alpha);
             Text.Draw(batch, _detailFont, locked ? $"RANK {OpensAtOf(id, skill)}" : Tag(skill), x + width, top, (locked ? Palette.Note : Palette.Gold) * alpha, Palette.Shadow * alpha, rightAligned: true);
-            float line = top + _detailFont.LineSpacing;
-            List<string> rows = Text.Wrap(skill.Description, _detailFont, width - IconRoom);
+            if (index == _skill) described = skill;
+            bottom = top + _detailFont.LineSpacing;
+        }
+
+        // The picked skill's words under the list: left and right, or the mouse, pick which.
+        if (described is not null)
+        {
+            List<string> rows = Text.Wrap(described.Description.Replace("⁺", string.Empty), _detailFont, width);
+            float line = bottom + 6;
             for (int i = 0; i < Math.Min(DescriptionLines, rows.Count); i++)
             {
                 string text = i == DescriptionLines - 1 && rows.Count > DescriptionLines ? rows[i].TrimEnd('.', ',', ' ') + "..." : rows[i];
-                Text.Draw(batch, _detailFont, text, x + IconRoom, line, (locked ? Palette.Note * 0.8f : Palette.Narration) * alpha, Palette.Shadow * alpha);
+                Text.Draw(batch, _detailFont, text, x, line, Palette.Narration * alpha, Palette.Shadow * alpha);
                 line += _detailFont.LineSpacing;
             }
             bottom = line;

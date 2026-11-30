@@ -86,6 +86,8 @@ dotnet run -- --proof shots Hud   # only the real-time HUD, drawn from made-up v
 dotnet run -- --proof shots Arena   # story fights from the gulls to the sappers, and the fields, each a fresh game (Combat, On screen)
 dotnet run -- --proof shots Boss    # the Thornmother through her three phases, her Thorn Burst filmed frame by frame
 dotnet run -- --proof shots Classes # seven classes in your place, each pressing its skills, three ultimates filmed
+dotnet run -- --proof shots Advanced # the ten Act 1 advanced classes in the raid, each pressing its skills, its ultimate filmed
+dotnet run -- --proof shots Trainers # Hale's and Tamsin's trainer screens, a class learned, the Watchblade's trial, the Classes page
 ```
 
 Set `LQ_ARENA_ONLY` to part of a bout's shot path (`field/`, `sappers`) to run only those bouts of
@@ -185,6 +187,7 @@ lever's pulled. A second switch, `--simulate`, fights an encounter headless (see
 | Debug builds only | **F9** puts whoever you're controlling in the next class (all twenty-five), dressed in its kit; **F10** gives them the next rank in it. For trying a class's skills, in a scratch game |
 | The inventory | **I** for the bag, **C** for the character sheet, or **Esc** and then INVENTORY. **Q** and **E** (or **F1** to **F4**, or a **click** on a face) pick who you're looking at, **Tab** turns between the bag and the sheet, and **I**, **C** or **Esc** closes it. On a pad, the shoulders pick who, Y turns the page, A uses and B closes |
 | In the inventory | The **arrows** move round the slots, the bag and the key items. **Enter** or a **click** puts on what's in the bag (whatever was there goes back in it), drinks a potion, or takes off what's in a slot; on an empty slot it finds something in the bag for it. The **mouse wheel** scrolls the bag. On the sheet, **up** and **down** pick an ability to read |
+| Classes | **K** in a room, or on the character sheet, opens the Classes page: **up** and **down** pick a class the picked person knows, **Q** and **E** pick who, **Enter** switches to it, **K** or **Esc** closes it. A trainer (crossed swords by their name) opens the same screen with what they teach: **Enter** learns it for whoever's picked |
 | A shop | Talk to the keeper. **Enter** or a **click** buys one or sells one, and with **Shift** held it sells the whole stack. **Tab** crosses the counter, **Q** and **E** pick who the cards measure against, **Esc** leaves |
 
 A gamepad works anywhere the keyboard does outside a fight: the d-pad or left stick, A to use, B to
@@ -606,6 +609,35 @@ Arcanist), and whatever anything worn adds. Everyone levels up as Difficulty and
   it's waiting for you. They draw over the roofs and the dark, they show on the map screen, and one
   that's off the screen gets an arrow at its edge pointing the way. Who's marked is only worked out
   again when a flag changes, the party does, or you take control of someone else.
+
+### Classes and trainers
+
+Everyone knows their own class and can learn more (10-classes.md §1 to §5). Each class keeps its own
+rank and class points; only the equipped one earns them. **K** opens the Classes page (also from
+the character sheet), where anyone in the party switches to a class they know, any time outside a
+fight; the hotbar, the stance (an advanced class fights in its base kit's ready stance) and the AC
+come from the equipped class at the next fight. Switching takes the class's own weapons out of the
+bag if what's in hand is another kind or untrained (`ClassChange`), and warns about armour it isn't
+trained in. Learned classes and their points are in the save (`PartyMember.ClassPoints`).
+
+Trainers are `TrainerCatalog` rows; a scene's `train <id>` (`DialogueEffect.Train`) opens the Class
+Trainer screen (`ClassTrainerScreen`) when the talking's done, the way `shop` does. It shows each
+class's role, training, seven skills (greyed until the rank that opens them), its price, and who in
+the party knows it; learning pays per person, puts it in their classes at rank 1 and hands over its
+weapons. The scenes are `Dialogue/Scripts/Trainers.cs`, the design's lines where its places exist:
+
+| Class | Teacher | Where (as built) | Needs | Cost |
+| --- | --- | --- | --- | --- |
+| Watchblade | Captain Hale | the Harbourside (no Watch House room yet) | `a1-c3` | 150 and `trial-watch`: two sergeants, alone, nonlethal, worth 60 CP; losing it is a line and another go |
+| Netcaster | Old Tomas | the Harbourside | `a1-c1-01`, after his first talk | 100 |
+| Deckhand | Captain Odelle | the *Gull's Wager*, at the Harbourside | `a1-c1-01` | 120 |
+| Lodge Ranger | Ranger Tamsin | the Lantern Market (no Rangers' Lodge yet) | `a1-c3` | 150 |
+| Guild Battlemage | Ilsa, for the Archmage | the Sunspire steps (no Arcanum Spire or Thessaly yet) | `a1-c4-02` | 300 |
+| Wayfarer | Pedlar Mags | standing at the Fork on the old road (no random encounters yet), with a small shop | none | 400 |
+| Ironvein Bulwark, Ember Mender, Lanerunner | Brannock, Mira, Kael | wherever they are | joined and their first talk had (the design's quests and affinity 40 aren't reachable in Act 1 yet) | free |
+
+The Ashwalker (Brenna at Ashfall, Chapter 7) isn't taught anywhere yet; the base classes from Master
+Imra Vell wait for the Proving Hall.
 
 ## Items
 

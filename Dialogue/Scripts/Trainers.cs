@@ -233,7 +233,7 @@ public static class Trainers
     /// <summary>Pedlar Mags at the fork in the old road (08-random-encounters.md, enc-mags, Act 1's line).</summary>
     public static readonly DialogueScript Mags = new()
     {
-        Id = "enc-mags",
+        Id = "mags-road",
         With = "mags",
         Unless = new[] { MagsMet },
         Marker = MarkerKind.Event,
@@ -252,7 +252,7 @@ public static class Trainers
     /// <summary>Mags after that: the question again.</summary>
     public static readonly DialogueScript MagsAgain = new()
     {
-        Id = "enc-mags-again",
+        Id = "mags-road-again",
         With = "mags",
         Needs = new[] { MagsMet },
         Nodes = new DialogueNode[] { MagsAsks(), MagsTeaches() },

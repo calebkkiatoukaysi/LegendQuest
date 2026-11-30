@@ -116,4 +116,10 @@ public enum ProofStage
 
     /// <summary>The current named cast's neutral faces, hair and fitted outfits, standing and walking.</summary>
     Cast,
+
+    /// <summary>Not part of the run: the ten Act 1 advanced classes in your place in the raid on Thornbridge, each pressing its skills, its ultimate filmed, asked for on its own (--proof &lt;dir&gt; Advanced).</summary>
+    Advanced,
+
+    /// <summary>Not part of the run: the Act 1 trainers' screens, a class learned and switched to on the Classes page, and the Watchblade's trial fought (--proof &lt;dir&gt; Trainers).</summary>
+    Trainers,
 }
