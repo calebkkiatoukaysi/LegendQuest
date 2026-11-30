@@ -64,7 +64,7 @@ public static partial class EncounterCatalog
             Supports = new[]
             {
                 new EncounterSupport("odelle-crew", "Odelle's crew", "odelle",
-                    new SupportAbility("A boat-hook: 1d6 to a wraith", SupportTarget.RandomFoe, Dice("1d6"), DamageType.Piercing)),
+                    new SupportAbility("A boat-hook: 2d6 to a wraith", SupportTarget.RandomFoe, Dice("2d6"), DamageType.Piercing)) { EverySeconds = 4 },
             },
         },
 

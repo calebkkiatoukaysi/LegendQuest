@@ -993,7 +993,7 @@ that move a fight; the damage scale only starts to matter above about a third.
 
 | Foe | Hit points × | Damage × | To-hit + |
 | --- | --- | --- | --- |
-| Sea-wraith | 9 | 0.23 | 10 |
+| Sea-wraith | 8 (a swing every 3 s) | 0.23 | 4 |
 | Red Gull thug | 7.5 | 0.24 | 8 |
 | Bosun Grell | 8 | 0.25 | 8 |
 | Gloomfang wolf | 7 | 0.25 | 10 |
