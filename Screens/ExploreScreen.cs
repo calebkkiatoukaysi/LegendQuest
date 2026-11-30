@@ -280,6 +280,7 @@ public partial class ExploreScreen : GameScreen
 
         MoveFollowers(gameTime);
         foreach (WalkerSprite walker in _walkers) walker.Update(gameTime);
+        FidgetParty(gameTime);
         _camera.Follow(Leader.Position, gameTime);
 
         FindNearest();
