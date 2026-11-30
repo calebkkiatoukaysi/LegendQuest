@@ -116,4 +116,7 @@ public enum ProofStage
 
     /// <summary>The current named cast's neutral faces, hair and fitted outfits, standing and walking.</summary>
     Cast,
+
+    /// <summary>Not part of the run: each side quest played start to finish, each a fresh game in the room its hook's in, then the journal with all four under way (LegendQuestGame.ProofQuests), asked for on its own (--proof &lt;dir&gt; Quests).</summary>
+    Quests,
 }

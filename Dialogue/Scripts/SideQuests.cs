@@ -131,13 +131,13 @@ public static class SideQuests
             new() { Id = "holes", Speaker = Speakers.Narrator, Line = "Round the third post the mud's been dug. Small holes, a lot of them, and bare footprints going back up the steps.", Next = "mudlark" },
             new() { Id = "crab", Speaker = Speakers.Narrator, Line = "A crab takes hold of your thumb, and doesn't think much of letting go." },
             new() { Speaker = SoulBound, Direction = "grinning", Line = "Mind the locals. Look, though. Somebody's been digging round that post. Small feet, no boots.", Next = "mudlark" },
-            new() { Id = "cove", Speaker = SoulBound, Direction = "rolling up their sleeves", Line = "Kettle Cove mud. I learned to walk in this stuff." },
+            new() { Id = "cove", Speaker = SoulBound, Direction = "sleeves rolled up", Line = "Kettle Cove mud. I learned to walk in this stuff." },
             new() { Speaker = SoulBound, Line = "There. Holes round the third post, and little bare feet going up the steps." },
             new() { Id = "mudlark", Speaker = SoulBound, Line = "Cove kids dig the flats at low water for whatever the boats drop. If the ring was here, it's in somebody's pocket." },
-            new() { Speaker = "sera", Line = "One child. Barefoot. Came down twice and went up running.", Conditions = new[] { DialogueCondition.With("sera") } },
+            new() { Speaker = "sera", Line = "One child, barefoot. Came down twice and went up running.", Conditions = new[] { DialogueCondition.With("sera") } },
             new()
             {
-                Speaker = You, Line = "The boy on the boardwalk had mud to the knee.",
+                Speaker = You, Line = "The girl on the boardwalk had mud to the knee.",
                 Effects = new[] { DialogueEffect.Set(WidowSearched) },
             },
         },
@@ -154,7 +154,7 @@ public static class SideQuests
         Nodes = new DialogueNode[]
         {
             new() { Speaker = "harbour-brat", Line = "Wasn't me. Whatever it was, I was over there." },
-            new() { Speaker = SoulBound, Direction = "crouching to his height", Line = "Low water this morning. Find anything good by the posts?" },
+            new() { Speaker = SoulBound, Direction = "crouching to her height", Line = "Low water this morning. Find anything good by the posts?" },
             new()
             {
                 Speaker = "harbour-brat", Line = "Might have. Finders keepers. That's the harbour's law, that is.",
@@ -193,17 +193,17 @@ public static class SideQuests
             new() { Speaker = SoulBound, Line = "When I was your size I dug flats like these every low water. Know what we never kept?" },
             new() { Speaker = "harbour-brat", Line = "What?" },
             new() { Speaker = SoulBound, Line = "Anything with writing in it. The sea comes back for it." },
-            new() { Speaker = "harbour-brat", Direction = "digging in his pocket, fast", Line = "Take it, then. I don't want the sea coming round.", Next = "got" },
+            new() { Speaker = "harbour-brat", Direction = "digging in her pocket, fast", Line = "Take it, then. I don't want the sea coming round.", Next = "got" },
             new() { Id = "sold", Speaker = "harbour-brat", Line = "Pleasure doing business. Mind, I'd have taken three.", Next = "got" },
             new() { Id = "hook", Speaker = "harbour-brat", Direction = "turning it over", Line = "A real fishing hook. Brass. Done. No backsies." },
             new() { Speaker = SoulBound, Direction = "to {name}, quietly", Line = "Tomas would like that. Him and his luck.", Next = "got" },
             new()
             {
-                Id = "got", Speaker = Speakers.Narrator, Line = "A thin gold ring, muddy, and warm from his pocket.",
+                Id = "got", Speaker = Speakers.Narrator, Line = "A thin gold ring, muddy, and warm from her pocket.",
                 Effects = new[] { DialogueEffect.Give(Ring), DialogueEffect.Set(WidowRing) },
             },
             new() { Speaker = "kael", Line = "Eight crowns of gold, melted down. You're giving it back. Of course you are, chief.", Conditions = new[] { DialogueCondition.With("kael") } },
-            new() { Speaker = "brannock", Line = "Lad'll make a quartermaster one day. Or a pirate.", Conditions = new[] { DialogueCondition.With("brannock") } },
+            new() { Speaker = "brannock", Line = "Lass'll make a quartermaster one day. Or a pirate.", Conditions = new[] { DialogueCondition.With("brannock") } },
             new() { Speaker = "mira", Line = "Gold worn that thin has been on one finger forty years at least.", Conditions = new[] { DialogueCondition.With("mira") } },
         },
     };

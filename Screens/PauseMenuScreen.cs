@@ -7,7 +7,7 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Escape while playing: RESUME, INVENTORY, OPTIONS, HOW TO PLAY, or QUIT TO TITLE. It's a popup so
+/// Escape while playing: RESUME, INVENTORY, JOURNAL, OPTIONS, HOW TO PLAY, or QUIT TO TITLE. It's a popup so
 /// the paused screen stays drawn underneath.
 /// </summary>
 /// <remarks>
@@ -20,6 +20,7 @@ public class PauseMenuScreen : MenuScreen
     private const string Note = "THE ROAD WILL WAIT.";
     private const string ResumeLabel = "RESUME";
     private const string InventoryLabel = "INVENTORY";
+    private const string JournalLabel = "JOURNAL";
     private const string OptionsLabel = "OPTIONS";
     private const string HelpLabel = "HOW TO PLAY";
     private const string TitleLabel = "QUIT TO TITLE";
@@ -44,7 +45,8 @@ public class PauseMenuScreen : MenuScreen
     /// <param name="inventory">What INVENTORY does once the menu's closed, or null for a menu without it.</param>
     /// <param name="note">The line under the heading, or null for the usual one. A fight uses it to say why there's no saving.</param>
     /// <param name="lockDifficulty">Whether a fight's on, so OPTIONS holds the difficulty where it is.</param>
-    public PauseMenuScreen(Action inventory = null, string note = null, bool lockDifficulty = false)
+    /// <param name="journal">What JOURNAL does once the menu's closed, or null for a menu without it.</param>
+    public PauseMenuScreen(Action inventory = null, string note = null, bool lockDifficulty = false, Action journal = null)
     {
         _note = note ?? Note;
         IsPopup = true;
@@ -72,6 +74,16 @@ public class PauseMenuScreen : MenuScreen
                 inventory();
             };
             MenuEntries.Add(bag);
+        }
+        if (journal is not null)
+        {
+            var book = new MenuEntry(JournalLabel, Palette.Bone);
+            book.Selected += () =>
+            {
+                ExitScreen();
+                journal();
+            };
+            MenuEntries.Add(book);
         }
         MenuEntries.Add(options);
         MenuEntries.Add(help);

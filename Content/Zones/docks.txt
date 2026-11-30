@@ -58,7 +58,7 @@ prop lamp-arm = 1520 658
 trigger bark-docks-boardwalk = 882 600 1209 860 · bark docks-boardwalk
 trigger bark-docks-boardwalk-grell = 882 600 1209 860 · bark docks-boardwalk-grell
 trigger bark-docks-gulls = 391 600 800 860 · bark docks-gulls
-trigger sq-widow-posts = 80 760 470 860 · talk sq-widow-posts · mark · when sq-widow-heard · unless sq-widow-searched
+trigger sq-widow-posts = 1230 760 1530 860 · talk sq-widow-posts · mark · when sq-widow-heard · unless sq-widow-searched
 
 [room harbourside]
 name = The Harbourside

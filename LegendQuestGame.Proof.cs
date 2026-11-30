@@ -141,6 +141,7 @@ public partial class LegendQuestGame
         if (ProofLast == ProofStage.Rooms) _proofStage = ProofStage.Rooms;
         if (ProofLast == ProofStage.Sprites) _proofStage = ProofStage.Sprites;
         if (ProofLast == ProofStage.Cast) _proofStage = ProofStage.Cast;
+        if (ProofLast == ProofStage.Quests) _proofStage = ProofStage.Quests;
     }
 
     /// <summary>Runs the proof schedule, one drawn frame at a time.</summary>
@@ -300,6 +301,10 @@ public partial class LegendQuestGame
             case ProofStage.Boss:
             case ProofStage.Classes:
                 _proofPending = ProofArena();
+                break;
+
+            case ProofStage.Quests:
+                _proofPending = ProofQuests();
                 break;
 
             default:
