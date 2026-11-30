@@ -57,6 +57,7 @@ public partial class ExploreScreen
             || _gestures.Contains(walker) || _downed.Contains(walker) || _cueWalks.ContainsKey(walker))
             return;
         walker.PlayMove(clip);
+        if (FxLog) System.Console.Error.WriteLine($"gesture: {clip} on {speaker} ({expression ?? Expressions.Neutral})");
     }
 
     /// <summary>How long one of the party stands still before they fidget, at the least, and how much longer at random.</summary>
