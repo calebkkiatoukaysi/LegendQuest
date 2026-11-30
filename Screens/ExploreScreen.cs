@@ -407,7 +407,10 @@ public partial class ExploreScreen : GameScreen
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
         if (!playing)
         {
-            DrawHeading(spriteBatch, (_zone.Name + HeadingJoin + _room.Name).ToUpperInvariant(), Margin, false, alpha);
+            // Where you are, kept clear of the keys on the right: a long zone and room ("THE OLD CROWN
+            // VAULT  ·  THE RELIC GALLERY") ran into TAB  ·  SWITCH, so it's drawn smaller to fit.
+            float room = LegendQuestGame.ScreenWidth - Margin * 2f - _detailFont.MeasureString(Hint).X - HeadingSpread.X * 2f;
+            DrawHeading(spriteBatch, (_zone.Name + HeadingJoin + _room.Name).ToUpperInvariant(), Margin, false, alpha, room);
             DrawHeading(spriteBatch, Hint, LegendQuestGame.ScreenWidth - Margin, true, alpha);
             DrawObjective(spriteBatch, alpha);
             _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);
@@ -564,13 +567,15 @@ public partial class ExploreScreen : GameScreen
     /// <param name="x">Where it starts, or where it ends if it's right-aligned.</param>
     /// <param name="rightAligned">Whether x is its right edge.</param>
     /// <param name="alpha">How faded in the screen is.</param>
-    private void DrawHeading(SpriteBatch spriteBatch, string text, float x, bool rightAligned, float alpha)
+    /// <param name="width">The most room it has, or 0 for as much as it likes: wider, it's drawn smaller.</param>
+    private void DrawHeading(SpriteBatch spriteBatch, string text, float x, bool rightAligned, float alpha, float width = 0f)
     {
         Vector2 size = _detailFont.MeasureString(text);
+        if (width > 0f && size.X > width) size.X = width;
         float left = rightAligned ? x - size.X : x;
         var area = new Rectangle((int)left, (int)(HeadingY - HeadingSpread.Y), (int)size.X, (int)(size.Y + HeadingSpread.Y * 2f));
         Text.DrawBacking(spriteBatch, _glow, area, (int)HeadingSpread.X, HeadingBacking * alpha);
-        Text.Draw(spriteBatch, _detailFont, text, x, HeadingY, Palette.Bone * alpha, Palette.Shadow * alpha, rightAligned: rightAligned);
+        Text.Draw(spriteBatch, _detailFont, text, x, HeadingY, Palette.Bone * alpha, Palette.Shadow * alpha, rightAligned: rightAligned, width: width);
     }
 
     /// <summary>Builds the band across the top: one column of pixels, dark down past the objective and then easing off to nothing, which gets stretched across the screen.</summary>
