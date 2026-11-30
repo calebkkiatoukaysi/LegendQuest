@@ -40,11 +40,11 @@ public partial class ExploreScreen
     /// <summary>Each class's colour for what its skills throw about: bright, like the rest of the fight.</summary>
     private static readonly Dictionary<ClassId, Color> ClassColours = new()
     {
-        [ClassId.Fighter] = new Color(196, 226, 255),
+        [ClassId.Fighter] = new Color(110, 176, 255),
         [ClassId.Rogue] = new Color(196, 150, 255),
-        [ClassId.Cleric] = new Color(255, 232, 150),
+        [ClassId.Cleric] = new Color(255, 236, 140),
         [ClassId.Wizard] = new Color(120, 176, 255),
-        [ClassId.Paladin] = new Color(255, 240, 176),
+        [ClassId.Paladin] = new Color(255, 214, 110),
         [ClassId.Druid] = new Color(146, 222, 104),
         [ClassId.Warlock] = new Color(232, 118, 222),
         [ClassId.Bard] = new Color(255, 156, 204),
@@ -61,11 +61,14 @@ public partial class ExploreScreen
         [ClassId.GildedKnight] = new Color(255, 214, 96),
         [ClassId.Hemomancer] = new Color(240, 78, 98),
         [ClassId.Hivekeeper] = new Color(255, 204, 70),
-        [ClassId.Glasswright] = new Color(168, 240, 255),
+        [ClassId.Glasswright] = new Color(120, 232, 255),
         [ClassId.Lamplighter] = new Color(255, 222, 128),
         [ClassId.Crownsworn] = new Color(204, 156, 255),
-        [ClassId.Hourwarden] = new Color(196, 232, 240),
+        [ClassId.Hourwarden] = new Color(150, 220, 236),
     };
+
+    /// <summary>Whether to write each flourish played on the error stream (LQ_FX_LOG=1), to check a run's clips named theirs.</summary>
+    private static readonly bool FxLog = Environment.GetEnvironmentVariable("LQ_FX_LOG") == "1";
 
     /// <summary>A foe's colour for its own moves: the warning's orange.</summary>
     private static readonly Color FoeFlourish = new(255, 140, 76);
@@ -111,6 +114,7 @@ public partial class ExploreScreen
             return;
         }
         if (ev.Name != ClipEvent.Fx || ev.Arg is null) return;
+        if (FxLog) Console.Error.WriteLine($"fx: {ev.Arg} at {walker.Position} ({walker.Move?.Name})");
 
         (Color colour, Element element, bool charged) = _fxOf.TryGetValue(walker, out var noted) ? noted : (Palette.Gold, Element.Physical, false);
         Vector2 feet = walker.Position, chest = ChestOf(walker);

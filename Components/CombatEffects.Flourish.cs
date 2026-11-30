@@ -50,7 +50,10 @@ public partial class CombatEffects
     {
         if (_textures is null) return;
         float half = 9f * size;
-        for (int i = 0; i < 14; i++)
+        // The column itself: a soft upright band of light swelling and going, brightest at the feet.
+        Pop(EffectShape.Streak, feet - new Vector2(0f, height * 0.45f), -MathHelper.PiOver2, height * 0.7f, height * 1.25f, colour, 0.45f);
+        Pop(EffectShape.Streak, feet - new Vector2(0f, height * 0.3f), -MathHelper.PiOver2, height * 0.4f, height * 0.8f, Color.White, 0.3f);
+        for (int i = 0; i < 20; i++)
         {
             _particles.Add(new EffectParticle
             {
@@ -58,9 +61,9 @@ public partial class CombatEffects
                 Velocity = new Vector2(0f, -_particles.Range(60f, 120f) * MathF.Sqrt(height / 48f)),
                 Drag = 1.2f,
                 Life = _particles.Range(0.35f, 0.6f),
-                Size0 = 2.4f, Size1 = 1.2f,
-                Colour0 = Color.White, Colour1 = colour, Strength = 0.9f,
-                Shape = EffectShape.Streak, Stretch = 0.08f, Delay = _particles.Range(0f, 0.18f),
+                Size0 = 3.4f, Size1 = 1.6f,
+                Colour0 = Color.White, Colour1 = colour, Strength = 1f,
+                Shape = EffectShape.Streak, Stretch = 0.1f, Delay = _particles.Range(0f, 0.18f),
             });
         }
         for (int i = 0; i < 8; i++)
@@ -111,9 +114,10 @@ public partial class CombatEffects
         if (_textures is null) return;
         Vector2 dir = swing.LengthSquared() > 1e-4f ? Vector2.Normalize(swing) : Vector2.UnitX;
         float angle = MathF.Atan2(dir.Y, dir.X);
-        Pop(EffectShape.Slash, where - dir * 4f, angle, 40f * size, 70f * size, colour, 0.2f);
+        Pop(EffectShape.Slash, where - dir * 4f, angle, 50f * size, 86f * size, colour, 0.24f);
+        Pop(EffectShape.Slash, where - dir * 6f, angle + 0.35f, 40f * size, 66f * size, colour, 0.2f, delay: 0.03f);
         Pop(EffectShape.Slash, where - dir * 2f, angle, 30f * size, 52f * size, Color.White, 0.12f);
-        Pop(EffectShape.Ring, where, 0f, 8f * size, 40f * size, Color.Lerp(colour, Color.White, 0.5f), 0.22f);
+        Pop(EffectShape.Ring, where, 0f, 8f * size, 46f * size, Color.Lerp(colour, Color.White, 0.3f), 0.24f);
         for (int i = 0; i < 10; i++)
         {
             float a = angle + _particles.Range(-1f, 1f);
@@ -138,8 +142,9 @@ public partial class CombatEffects
     public void Shockwave(Vector2 centre, Vector2 feet, Color colour, float size = 1f)
     {
         if (_textures is null) return;
+        Pop(EffectShape.Dot, centre, 0f, 20f * size, 44f * size, colour, 0.25f);
         for (int i = 0; i < 3; i++)
-            Pop(EffectShape.Ring, centre, 0f, 8f * size, (40f + 18f * i) * size, i == 0 ? Color.White : colour, 0.3f + 0.05f * i, delay: 0.07f * i);
+            Pop(EffectShape.Ring, centre, 0f, 8f * size, (48f + 20f * i) * size, i == 0 ? Color.White : colour, 0.32f + 0.05f * i, delay: 0.07f * i);
         Wave(feet, colour, 36f * size, 0.5f);
         Wave(feet, Color.White, 26f * size, 0.4f, 0.08f);
     }

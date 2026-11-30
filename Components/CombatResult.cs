@@ -48,17 +48,17 @@ public class CombatResult
     private const float DropPixels = 48f, DropSeconds = 0.45f;
 
     /// <summary>When the heading pops, and how long a pop takes.</summary>
-    private const float HeadingAt = 0.1f, PopSeconds = 0.35f;
+    private const float HeadingAt = 0.05f, PopSeconds = 0.3f;
 
     /// <summary>When the first line comes up, how long after it each next one does, and how far each rises into place.</summary>
-    private const float LinesAt = 0.3f, LineStagger = 0.12f, LineRise = 10f;
+    private const float LinesAt = 0.15f, LineStagger = 0.07f, LineRise = 10f;
 
     /// <summary>How long after the last line the loot starts popping in, and how long after each the next does.</summary>
-    private const float LootAfter = 0.1f, LootStagger = 0.07f;
+    private const float LootAfter = 0.02f, LootStagger = 0.04f;
 
     /// <summary>How many rays turn behind the heading, and how long and wide they are, in screen pixels.</summary>
     private const int Rays = 12;
-    private const float RayLength = 150f, RayWidth = 10f;
+    private const float RayLength = 340f, RayWidth = 16f;
 
     private readonly ItemIcons _icons = new();
     private readonly List<(string Text, Color Colour)> _lines = new();
@@ -74,8 +74,8 @@ public class CombatResult
     /// <summary>Whether it's up.</summary>
     public bool Showing { get; private set; }
 
-    /// <summary>Whether it's been up long enough to be put away.</summary>
-    public bool Ready => Showing && _clock >= ReadySeconds;
+    /// <summary>Whether it's been up long enough to be put away, and everything on it has come in.</summary>
+    public bool Ready => Showing && _clock >= MathF.Max(ReadySeconds, LootStart + _loot.Count * LootStagger + PopSeconds);
 
     /// <summary>Loads the fonts and the item icons.</summary>
     /// <param name="content">The content manager to load with.</param>
@@ -178,7 +178,7 @@ public class CombatResult
         {
             float angle = _clock * 0.35f + i * MathHelper.TwoPi / Rays;
             float length = RayLength * swell * (i % 2 == 0 ? 1f : 0.7f);
-            spriteBatch.Draw(_pixel, centre, null, _headingColour * (0.28f * shown), angle, new Vector2(0f, 0.5f), new Vector2(length, RayWidth), SpriteEffects.None, 0f);
+            spriteBatch.Draw(_pixel, centre, null, _headingColour * (0.32f * shown), angle, new Vector2(0f, 0.5f), new Vector2(length, RayWidth), SpriteEffects.None, 0f);
         }
     }
 
