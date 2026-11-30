@@ -1,0 +1,715 @@
+"""
+Writes docs/characters-for-ChatGPT.md: the second sprite brief, the new art direction for the people in
+the game. Every character gets a sprite of their own, painted whole by ChatGPT in the style of their
+dialogue portrait (the portraits stay exactly as they are); the player and the Soul-Bound get a
+front-facing dialogue portrait put together from the face, hair and the rest the player picks.
+
+    python tools/pixel/sprites_v2_prompts.py          # writes the brief
+    python tools/pixel/sprites_v2_prompts.py --check  # fails if the brief is out of date
+
+Each card in the brief is one whole prompt, ready to paste, with the picture to attach and the name to
+save what comes back as. The characters' looks come from tools/pixel/portrait_cast.json (the same words
+their portraits were painted from); what the portrait doesn't show (legs, boots, what they hold) is in
+the tables here.
+
+Written by Caleb Kiatoukaysi for Legend Quest.
+"""
+
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+OUT = os.path.join(ROOT, "docs", "characters-for-ChatGPT.md")
+CAST = os.path.join(HERE, "portrait_cast.json")
+SOURCES = "tools/source/pixel/sprites-v2"
+PORTRAITS = "tools/source/pixel/portraits"
+TEMPLATES = "tools/source/pixel/templates/front-facing"
+
+# --------------------------------------------------------------------------------------------- blocks
+
+STYLE = (
+    "STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square "
+    "pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean "
+    "one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. "
+    "Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth "
+    "skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the "
+    "figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the "
+    "portrait, in every pose."
+)
+
+AVOID = (
+    "AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); "
+    "text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in "
+    "the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; "
+    "anything cropped by a cell's edge; a second character; changing the design, colours or size between "
+    "poses; any other game's characters, names or logos."
+)
+
+MAGENTA = "The background is flat pure magenta #FF00FF everywhere, with nothing else on it."
+
+MOVES = (
+    "SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal "
+    "cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all "
+    "eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on "
+    "the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, "
+    "FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):\n"
+    "1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.\n"
+    "2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle "
+    "breath; tiny difference).\n"
+    "3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.\n"
+    "4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.\n"
+    "5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.\n"
+    "6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.\n"
+    "7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.\n"
+    "8. TALK: standing, one hand raised and open as if explaining, head tilted a little up."
+)
+
+FIGHT = (
+    "SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, "
+    "384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves "
+    "sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the "
+    "bottom of the cell. FACING RIGHT in every cell. In reading order:\n"
+    "1. READY: combat stance, knees bent, weight forward, weapon up in guard.\n"
+    "2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the "
+    "quiver; a caster gathers both hands at the hip).\n"
+    "3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body "
+    "(an archer looses, the bow arm straight; a caster thrusts both palms forward).\n"
+    "4. SPECIAL: the character's big move, described on the card.\n"
+    "5. BLOCK: braced, the shield or weapon held across the body, leaning into it.\n"
+    "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.\n"
+    "7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them "
+    "(this figure is long and low; keep it inside its cell).\n"
+    "8. VICTORY: standing tall, the weapon or a fist raised high, smiling."
+)
+
+STAND = (
+    "SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, "
+    "384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size "
+    "(about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. "
+    "Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy "
+    "MMO town. In order:\n"
+    "1. STAND: relaxed and natural, in character, holding what they hold.\n"
+    "2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.\n"
+    "3. TALK: the same stance, one hand gesturing, mouth open as if speaking.\n"
+    "4. STEP: one walking step, the near foot forward, for when a scene moves them."
+)
+
+HERO_HEAD = (
+    "THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and "
+    "no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral "
+    "face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for "
+    "nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the "
+    "skin and eyes and adds the hairstyle the player chose on top.)"
+)
+
+GREEN = "The background is flat pure green #00FF00, like the template's."
+
+# ------------------------------------------------------------------------------------------- the cast
+
+# What the portrait doesn't show: the rest of the figure, what they hold, the build, and the special.
+MAIN = {
+    "sera": dict(
+        build="tall and slender",
+        body="the green hooded mantle from the portrait over a fitted green tunic, a brown leather belt and "
+             "a quiver strap across the chest, fitted brown leggings, tall laced brown boots; her long honey "
+             "braid over the left shoulder",
+        held="a recurve longbow in the left hand, a quiver of arrows on her back",
+        special="kneeling on one knee, the bow drawn to full with the arrow pointed up at a steep angle"),
+    "mira": dict(
+        build="average height, soft",
+        body="the outfit from the portrait continued: a cream blouse, a blue laced bodice, a long cream skirt "
+             "to the ankles, a satchel of books and bottles on a strap, sturdy brown boots; copper bun with a "
+             "pen through it",
+        held="a wooden staff topped with a green crystal in the right hand",
+        special="the staff raised high in both hands, the crystal shining, healing light around her feet"),
+    "kael": dict(
+        build="lean and agile",
+        body="Emberkin horns swept back from the temples, black hair; a fitted brown leather jacket with "
+             "buckled straps, a red sash at the waist, dark trousers, wrapped shins, soft boots",
+        held="a slim rapier in the right hand and a parrying dagger in the left",
+        special="a low lunge, the rapier thrust straight out at full stretch, the dagger held back"),
+    "brannock": dict(
+        build="Stoneborn: short and very broad, about four fifths of a person's height and a third wider",
+        body="steel pauldrons and a steel breastplate over brown leather, a wide belt with a big buckle, "
+             "leather tassets, heavy boots; his copper beard in braids",
+        held="a heavy one-handed sword in the right hand and a round wooden shield with a steel boss on "
+             "the left arm",
+        special="the shield thrust forward and planted, the sword raised behind it, a bellowing shout"),
+    "valencia": dict(
+        build="slender",
+        body="the outfit from the portrait continued to a long gown to the ankles, with long sleeves and "
+             "soft shoes",
+        held="a slim silver dagger in the right hand",
+        special="one hand raised, a ribbon of red light curling from the palm"),
+    "corra": dict(
+        build="average, sturdy",
+        body="her knitted shawl from the portrait over a work dress and apron, sleeves rolled, boots",
+        held="a coil of fishing net over one arm",
+        special="casting the net out wide in front of her"),
+}
+
+FOES = {
+    "red-gull": dict(
+        build="heavy-set",
+        body="a sleeveless blood-red leather jerkin over a dirty shirt, patched brown trousers, boots, the "
+             "red bandana with a gull feather from the portrait",
+        held="a stout wooden cudgel",
+        special="a two-handed overhead smash with the cudgel"),
+    "grell": dict(
+        build="Stoneborn: short, very broad and very wide",
+        body="bald, a full bushy copper beard, tar-stained skin; a sleeveless leather vest open over his "
+             "chest, a wide belt, sailor's trousers, heavy boots",
+        held="a heavy iron belaying pin as a club",
+        special="a roaring shoulder charge, the club held back"),
+    "bandit": dict(
+        build="wiry",
+        body="a charcoal-burner turned highwayman: a soot-smudged hooded smock, a rope belt, patched "
+             "trousers, rag-wrapped boots, a cloth over the lower face",
+        held="a woodcutter's hatchet",
+        special="a desperate wild two-handed chop"),
+    "watch": dict(
+        build="solid",
+        body="a City Watch guard: an open-faced steel helm with a brass rim, a navy Watch coat with brass "
+             "buttons and a small brass lantern badge, a leather belt, grey trousers, boots",
+        held="a short sword in the right hand and a round navy-and-brass shield on the left arm",
+        special="a shield bash, stepping in hard"),
+    "brisk": dict(
+        build="solid, a little round",
+        body="the Watch helm and navy coat from the portrait, a short navy cape with a brass clasp, grey "
+             "trousers, boots",
+        held="a longsword",
+        special="a sergeant's sweeping cut, shouting an order"),
+    "hale": dict(
+        build="broad",
+        body="the crested Watch helm from the portrait, a navy coat over a steel half-plate, a brass-buckled "
+             "belt, armoured boots",
+        held="a longsword and a navy kite shield with a brass lantern on it",
+        special="the shield raised high as a rallying signal, the sword pointed forward"),
+}
+
+#: Foes with no portrait: the whole look is here.
+FOES_NO_PORTRAIT = {
+    "hollowed-footman": "a Hollowed footman: an undead soldier of Doomward, ash-grey skin, empty eyes with a "
+                        "faint violet glow, rusted dusk plum-grey armour plates over rotten grey cloth, a "
+                        "notched sword and a cracked round shield",
+    "hollowed-hexer": "a Hollowed hexer: an undead caster of Doomward, ash-grey skin, glowing violet eyes, "
+                      "tattered hooded plum robes with bone charms, a crooked staff topped with a violet "
+                      "flame; SPECIAL: the staff raised, violet fire swirling",
+    "hollowed-sapper": "a Hollowed sapper: an undead digger, ash-grey skin, violet eye-glow, a leather apron "
+                       "over rags, a miner's pick, a satchel of black powder; SPECIAL: hurling a fizzing "
+                       "powder bomb",
+    "sapper-chief": "the Hollowed sapper chief: bigger and broader, a battered iron helm, a heavy leather "
+                    "coat with iron plates, a great pick in one hand and a lantern in the other; SPECIAL: "
+                    "the pick slammed into the ground, sparks flying",
+    "gilded-order-knight": "a knight of the Gilded Order: polished steel plate trimmed in gold, a white "
+                           "tabard with a golden sun, a closed helm with a white plume, a longsword and a "
+                           "gold-edged kite shield; SPECIAL: a radiant overhead cut, the blade shining",
+}
+
+#: Everyone who only stands about (and is moved now and then by a scene): AdventureQuest-style NPCs.
+NPCS = [
+    "odelle", "tomas", "fennick", "netty", "maud", "pip", "osric", "wren", "lark", "ilsa", "tamsin",
+    "oswin", "hesper", "mags", "hedda", "refugee-child", "refugee-1", "refugee-2", "refugee-3",
+    "elara-hooded", "elara", "leon", "crane", "royal-messenger", "royal-guard", "anvil-barkeep",
+    "lookout", "smith", "shopkeeper", "innkeeper", "flower-seller", "spice-seller", "trader",
+]
+
+#: The player's and the Soul-Bound's class looks: (code, shown name, outfit, held, special).
+CLASSES = [
+    ("fighter", "Swordhand", "a chain-mail hauberk over a padded gambeson, a blue tabard, a leather belt, "
+     "leather gloves, sturdy boots", "a longsword and a round wooden shield",
+     "a spinning two-handed sweep of the sword"),
+    ("rogue", "Shadowstep", "a fitted dark-teal leather jerkin, a hood down around the shoulders, belts "
+     "with pouches, dark trousers, soft boots", "a short sword in the right hand and a dagger in the left",
+     "a low crouching dash, both blades crossed"),
+    ("cleric", "Lightbearer", "scale mail under a white-and-gold surcoat with a golden sun, a white "
+     "half-cape, armoured boots", "a flanged mace and a round wooden shield with a sun painted on it",
+     "the mace raised high, warm golden light pouring down"),
+    ("wizard", "Arcanist", "long periwinkle mage robes with gold trim and wide sleeves, a sash with "
+     "scroll-cases, soft boots", "a tall quarterstaff topped with a sky-blue crystal",
+     "the staff thrust forward, a burst of arcane light at its tip"),
+    ("paladin", "Warden", "chain mail with steel pauldrons and greaves, a royal-blue tabard with a silver "
+     "tower, a short blue cape", "a longsword and a steel kite shield", "the shield planted, the sword "
+     "raised in an oath, a halo of light"),
+    ("druid", "Wildcaller", "hide armour trimmed with fur, leaf-and-vine motifs, a mossy green cloak, "
+     "wrapped boots", "a gnarled quarterstaff with leaves growing from it, a small wooden shield",
+     "the staff swept low, roots and leaves spiralling up"),
+    ("warlock", "Hexblade", "dark plum leather armour with crimson accents and silver buckles, a tattered "
+     "plum half-cloak", "a short sword etched with faint violet runes", "the blade held up, violet fire "
+     "running along it"),
+    ("bard", "Skald", "a bright crimson doublet over leather armour, a feathered cap tucked in the belt, "
+     "high boots, a lute on the back", "a rapier", "the rapier flourished overhead mid-song, music notes "
+     "in the air"),
+]
+
+#: The advanced classes the player can learn in Act 1 (Rules/ClassCatalog.cs, TrainerCatalog).
+ADVANCED = [
+    ("watchblade", "Watchblade", "the City Watch's navy coat over scale mail, a brass lantern badge, an "
+     "open-faced steel helm hung at the belt", "a longsword and a round navy-and-brass shield",
+     "a shield bash, a whistle in the teeth"),
+    ("netcaster", "Netcaster", "a fisher's oilskin coat over leather, a knitted cap tucked in the belt, "
+     "rope coiled over the shoulder", "a fishing spear and a weighted net", "the net flung wide"),
+    ("deckhand", "Deckhand", "a striped sailor's shirt, a leather vest, a red sash, rolled trousers, "
+     "boots", "a cutlass", "a running slash off a swinging rope"),
+    ("lodge-ranger", "Lodge Ranger", "an olive ranger's coat over leather, a hawk-feather badge, a hood "
+     "down, tall boots", "a longbow, a quiver on the back", "the bow drawn, a hawk swooping past"),
+    ("battlemage", "Guild Battlemage", "a short guild battle-coat in deep blue with silver trim over "
+     "leather, bracers with runes", "a quarterstaff shod in steel", "both hands thrust out, a lance of "
+     "white light"),
+    ("bulwark", "Ironvein Bulwark", "heavy chain mail with broad steel pauldrons, an iron-grey tabard with "
+     "a copper anvil", "a warhammer and a big steel shield", "the shield slammed down, a shockwave"),
+    ("ember-mender", "Ember Mender", "a healer's ember-orange robe over leather, a satchel of bandages, "
+     "rolled sleeves", "a quarterstaff wrapped in a glowing ember-bright cord", "warm embers rising around "
+     "the open hands"),
+    ("lanerunner", "Lanerunner", "a dark leather jacket with many pockets, a scarf over the lower face, "
+     "soft boots", "a dagger in each hand", "a flipping spin, both daggers out"),
+]
+
+FACES = [
+    ("bright", "BRIGHT", "an open, friendly face with bright wide eyes and a ready smile"),
+    ("gentle", "GENTLE", "soft rounded eyes, soft brows, a kind face"),
+    ("lashed", "LASHED", "long dark lashes and defined eyeliner, elegant arched brows"),
+    ("stern", "STERN", "heavy straight brows, a firm mouth, a stronger jaw"),
+    ("freckled", "FRECKLED", "a dusting of freckles over the nose and cheeks, a lively look"),
+    ("scarred", "SCARRED", "a pale old scar through one brow and down the cheek, a steady look"),
+]
+
+#: The order of a portrait's thirteen expressions (Dialogue/Expressions, the portraits' sheets).
+EXPRESSIONS = ["neutral", "smile", "grin", "laugh", "smirk", "sad", "worried", "afraid", "shock",
+               "angry", "disgust", "cold", "tired"]
+
+HAIRS = [
+    ("tousled", "TOUSLED", "short-to-medium tousled hair, a soft messy fringe swept to one side"),
+    ("cropped", "CROPPED", "short neat cropped hair, close at the sides"),
+    ("long", "LONG", "long straight hair falling past the shoulders, parted in the middle"),
+    ("tail", "TIED BACK", "hair tied back in a ponytail, a few loose strands framing the face"),
+    ("braid", "BRAIDED", "hair in one long braid over the shoulder, a neat fringe"),
+]
+
+BEARDS = [("stubble", "STUBBLE"), ("moustache", "MOUSTACHE"), ("beard", "BEARD"), ("full", "FULL BEARD")]
+HATS = [("bandana", "a knotted bandana"), ("tricorn", "a weathered tricorn hat"),
+        ("helm", "an open-faced steel helm with a brass rim"), ("crown", "a small gold crown"),
+        ("hood", "a deep travelling hood that covers all the hair"), ("circlet", "a slim silver circlet")]
+PEOPLE = [("sylvan-ears", "long pointed Sylvan ears, replacing the human ears"),
+          ("horns-curled", "Emberkin curled horns, curling back and down from the temples like a ram's"),
+          ("horns-swept", "Emberkin swept horns, sweeping straight back from the temples"),
+          ("wolf-ears", "Wildkin wolf ears on top of the head, furry, the human ears gone"),
+          ("hawk-tufts", "Wildkin hawk feather tufts rising from the top of the head, barred brown and cream, "
+                         "the human ears gone"),
+          ("bear-ears", "Wildkin round bear ears on top of the head, the human ears gone")]
+
+
+# ------------------------------------------------------------------------------------------- writing
+
+def load_cast():
+    """The cast's portrait looks, each without the name it starts with (the card says the name)."""
+    with open(CAST, encoding="utf-8") as f:
+        cast = {c["id"]: dict(c) for c in json.load(f)}
+    for c in cast.values():
+        head, _, rest = c["look"].partition(": ")
+        if rest and head.strip() in (c["name"], c["name"].split(" (")[0]):
+            c["look"] = rest
+    return cast
+
+
+def portrait_of(cid):
+    return f"{PORTRAITS}/{cid}/front-facing/portrait-{cid}.neutral.png"
+
+
+def prompt(*parts):
+    return "```text\n" + "\n\n".join(p.strip() for p in parts if p) + "\n```\n"
+
+
+def card(title, attach, save, body):
+    return f"#### {title}\n\n- **Attach:** {attach}\n- **Save as:** `{save}`\n\n{body}\n"
+
+
+def full_cards(out, cid, name, look, extra, kind):
+    who = (f"CHARACTER: {name}. {look}\nBuild: {extra['build']}. The whole figure: {extra['body']}. "
+           f"Holds: {extra['held']}.")
+    attach = f"`{portrait_of(cid)}` (their dialogue portrait: the face, hair and colours to match)"
+    out.append(card(f"{name}: moves", attach, f"{SOURCES}/{kind}/{cid}.moves.png",
+                    prompt(who, STYLE, MOVES, MAGENTA, AVOID)))
+    out.append(card(f"{name}: fight", attach + ", and the moves picture once you have it",
+                    f"{SOURCES}/{kind}/{cid}.fight.png",
+                    prompt(who + f"\nSPECIAL (cell 4): {extra['special']}.", STYLE, FIGHT, MAGENTA, AVOID)))
+
+
+def build(cast):
+    out = []
+    w = out.append
+    w("# Characters for ChatGPT: the new art direction for the people in the game\n")
+    w("Written by `tools/pixel/sprites_v2_prompts.py`; run it again after changing it, don't edit this file "
+      "by hand.\n")
+    w("""This brief replaces how the game draws its people. **The dialogue portraits stay exactly as they are**:
+they're the look everything else now follows.
+
+- **Every character gets a sprite of their own**, painted whole by ChatGPT in the style of their dialogue
+  portrait: same face, hair, colours and clothes, as a full figure. No more bodies cut into pieces and
+  dressed in swappable parts.
+- **Main characters are fully animated**: two pictures of eight poses each (moves and fight), which the
+  game plays for walking, running, talking, fighting, being hurt, going down and winning. That covers your
+  companions, the fighting cast and every humanoid foe.
+- **Townsfolk stand still, the way a fantasy MMO town's NPCs do** (AdventureQuest Worlds style): one
+  picture of four poses (stand, breathe, talk, a step) that the game idles, talks and nudges along with.
+- **The player and the Soul-Bound** are made on the creation screen, so they're built from parts:
+  - **in the world**, a sprite for each class (its outfit and weapon), painted with a bald head and
+    fixed skin tones, then recoloured to the skin and eye colour the player chose with their hairstyle
+    on top (§6);
+  - **in conversation**, a front-facing dialogue portrait in the same style as everyone else's, put
+    together from the face, hair, beard, hat, ears or horns and colours the player picked, with all
+    thirteen expressions (§7).
+
+Creatures already have their own painted sheets (`docs/sprites-for-ChatGPT.md` §11; the sea-wraith,
+gloomfang, Thornmother and vault construct are in the game). Rooms are unchanged.
+""")
+    w("""## 1. Rules
+
+1. **Original content only.** No prompt names another game, studio, artist or brand; never attach another
+   game's pictures. "Fantasy MMO town" describes how NPCs stand, nothing more.
+2. **One picture per message**, at exactly the size its block says (1536 x 1024, or 1024 x 1024 for
+   portrait parts). If it comes back another size, cropped or with a figure cut off, use the fix-up
+   prompts in §9.
+3. **Always attach what the card says**: the character's own dialogue portrait for a sprite (it's what
+   keeps the face the same), or the template for a portrait part.
+4. **Name each file exactly as the card says** and save it where the card says. Claude's tools find
+   pictures by name.
+5. **No black anywhere.** Outlines are deep brown-plum; shadows are plum, violet or brown.
+6. **How it looks never changes how it fights.** Balance stays where it is.
+7. Every picture is credited in `ASSETS.md` as supplied by the owner and made in ChatGPT; Claude adds the
+   lines when converting.
+
+## 2. Sizes (why these numbers)
+
+The game draws its world at 800 x 450 art pixels, blown up twice to the 1600 x 900 screen, and the rooms
+are pixel art at that size. A grown-up character stands about **100 art pixels** tall (a Stoneborn about
+80, a Hearthling about 65), with the head about a fifth of that, so a face is around 20 pixels high:
+enough for clear eyes.
+
+On a sprite sheet a figure is painted about **400 image pixels** tall, so **one art pixel is a block of
+about 4 x 4 image pixels**. ChatGPT doesn't have to hit that grid exactly: Claude snaps every picture to
+the true grid, limits its colours, cleans the outline and takes off the magenta. What can't be fixed
+afterwards is soft paint, tiny detail, a figure that changes size between cells, or a face that changes
+between poses; those are what the blocks guard against.
+
+Portrait parts are painted at 1024 x 1024 on the same front-facing template every dialogue portrait was
+painted on; the game shows a portrait at 96 x 96.
+
+## 3. How to work
+
+- **One chat per character** (its moves and fight pictures together), or per group of up to six NPCs or
+  portrait parts. Start a new chat when one drifts; after about eight pictures every chat drifts.
+- **For each picture**, attach what the card says and paste the card's whole prompt. The prompts already
+  contain the style, the avoid list and the sheet layout.
+- **For the fight picture, attach the moves picture too** (once you have it), so both match.
+- **Save what comes back** under the card's name. Send Claude a character at a time; Claude converts it,
+  checks it in the game and says if a pose needs painting again.
+- **If a pose is wrong** (facing left, a missing weapon, a figure cut off), ask for that picture again
+  with the fix-up prompt; don't edit by hand.
+
+## 4. What Claude does with them
+
+| You save | Claude's tool | In the game |
+| --- | --- | --- |
+| `sprites-v2/characters/<id>.moves.png`, `.fight.png` | `tools/pixel/cut_character.py` (from `cut_creature.py`): keys off the magenta, finds the eight figures, scales them by the standing one to the character's height, stands them on the feet line, snaps to the art-pixel grid and palette | `Content/People/<id>.png`: sixteen frames; the walker plays them from the skeleton's clips (walk cycle, run, talk, ready, wind-up, strike, special, block, hurt, down, victory) with the fight's timing unchanged |
+| `sprites-v2/npcs/<id>.stand.png` | the same, four frames | standing townsfolk: idle with a breath and a blink, the talk pose while they speak, the step when a scene moves them |
+| `sprites-v2/heroes/hero-<class>-<base>.moves.png`, `.fight.png` | the same, plus the skin tones and blue irises mapped to the player's choice | the player's and Soul-Bound's sprite for that class |
+| `sprites-v2/hero-hair/<style>-<base>.moves.png`, `.fight.png` | hair keyed off the template and fitted to each frame's head; recoloured to the chosen hair colour | the hairstyle on the hero sprite |
+| `sprites-v2/portrait-parts/*.png` | `tools/pixel/portrait_kit.py`'s conversion, then layered | the player's and Soul-Bound's portraits, all 13 expressions |
+
+Until a character's pictures arrive, the game keeps drawing them the way it does now, so nothing breaks
+half-way and they can arrive in any order.
+""")
+
+    # ---- 5. Main characters
+    w("## 5. Main characters: fully animated (two pictures each)\n")
+    w("Priority 0 is what a demo shows first: the four companions who join in Act 1, and the first fight.\n")
+    w("### 5.1 Priority 0: the companions\n")
+    for cid in ("sera", "mira", "kael", "brannock"):
+        c = cast[cid]
+        full_cards(out, cid, c["name"], c["look"], MAIN[cid], "characters")
+    w("### 5.2 Priority 1: the first fights and the Watch\n")
+    for cid in ("red-gull", "grell", "bandit", "watch", "brisk", "hale"):
+        c = cast.get(cid)
+        name = c["name"] if c else "A Charcoal-burner"
+        look = c["look"] if c else ""
+        attach_id = cid if c else "red-gull"
+        if not c:
+            # No portrait of their own: the bandits share the Red Gulls' style reference.
+            extra = FOES[cid]
+            who = (f"CHARACTER: {name}. Build: {extra['build']}. The whole figure: {extra['body']}. "
+                   f"Holds: {extra['held']}.")
+            att = f"`{portrait_of(attach_id)}` (for the style only: this is a different person)"
+            w(card(f"{name}: moves", att, f"{SOURCES}/characters/{cid}.moves.png",
+                   prompt(who, STYLE.replace("as the portrait", "as described"), MOVES, MAGENTA, AVOID)))
+            w(card(f"{name}: fight", att, f"{SOURCES}/characters/{cid}.fight.png",
+                   prompt(who + f"\nSPECIAL (cell 4): {extra['special']}.",
+                          STYLE.replace("as the portrait", "as described"), FIGHT, MAGENTA, AVOID)))
+        else:
+            full_cards(out, cid, name, look, FOES[cid], "characters")
+    w("### 5.3 Priority 1: the Hollowed and the knights\n")
+    w("These have no portrait of their own; attach Grell's portrait for the style only.\n")
+    for cid, desc in FOES_NO_PORTRAIT.items():
+        special = ""
+        if "SPECIAL:" in desc:
+            desc, special = desc.split("; SPECIAL: ")
+        who = f"CHARACTER: {desc}." + (f"\nSPECIAL (cell 4): {special}." if special else
+                                       "\nSPECIAL (cell 4): a heavy overhead blow.")
+        style = STYLE.replace("as the portrait", "as described").replace(
+            "the attached dialogue portrait", "the attached dialogue portrait (style only: a different person)")
+        att = f"`{portrait_of('grell')}` (style only)"
+        w(card(f"{cid}: moves", att, f"{SOURCES}/characters/{cid}.moves.png",
+               prompt(who.split("\nSPECIAL")[0], style, MOVES, MAGENTA, AVOID)))
+        w(card(f"{cid}: fight", att + ", and the moves picture", f"{SOURCES}/characters/{cid}.fight.png",
+               prompt(who, style, FIGHT, MAGENTA, AVOID)))
+    w("### 5.4 Priority 3: later companions\n")
+    for cid in ("valencia", "corra"):
+        c = cast[cid]
+        full_cards(out, cid, c["name"], c["look"], MAIN[cid], "characters")
+
+    # ---- 6. Heroes
+    w("""## 6. The player and the Soul-Bound in the world
+
+The player and the Soul-Bound wear their class: one sprite per class and base, painted with a bald head
+and fixed skin tones. The game recolours skin and eyes to the player's choice and puts their hairstyle on
+top. A Stoneborn or Hearthling hero is the same sprite made shorter by the game (rows taken out, the way
+a pixel artist shrinks a sprite), so there's nothing extra to paint for them.
+
+Attach the base's front-facing portrait template for the body type (it's the same person as the creation
+screen makes), and **Sera's or Kael's portrait for the style only**.
+
+### 6.1 Priority 0: the eight base classes, man and woman (32 pictures)
+""")
+    for code, shown, outfit, held, special in CLASSES:
+        for base, tmpl in (("male", "a man"), ("female", "a woman")):
+            who = (f"CHARACTER: the hero, {tmpl} of average build in their twenties, dressed as a {shown} "
+                   f"(the class): {outfit}. Holds: {held}.\n{HERO_HEAD}")
+            style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
+                                  "The same face and clothes in every pose.").replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)")
+            ref = "kael" if base == "male" else "sera"
+            att = (f"`{portrait_of(ref)}` (style only) and `{TEMPLATES}/portrait-template-{base}.png` "
+                   f"(the body type)")
+            w(card(f"{shown}, {base}: moves", att, f"{SOURCES}/heroes/hero-{code}-{base}.moves.png",
+                   prompt(who, style, MOVES, MAGENTA, AVOID)))
+            w(card(f"{shown}, {base}: fight", att + ", and the moves picture",
+                   f"{SOURCES}/heroes/hero-{code}-{base}.fight.png",
+                   prompt(who + f"\nSPECIAL (cell 4): {special}.", style, FIGHT, MAGENTA, AVOID)))
+    w("### 6.2 Priority 2: the advanced classes the trainers teach (32 pictures)\n")
+    w("The same prompts as §6.1 with these outfits (copy a §6.1 card and swap the CHARACTER and SPECIAL "
+      "lines):\n")
+    w("| Class | Save as `hero-<code>-<base>` | Outfit | Holds | Special |\n| --- | --- | --- | --- | --- |")
+    for code, shown, outfit, held, special in ADVANCED:
+        w(f"| {shown} | `hero-{code}-male`, `hero-{code}-female` | {outfit} | {held} | {special} |")
+    w("")
+    w(f"""### 6.3 Priority 1: hairstyles on the hero (20 pictures)
+
+**Wait for Claude before painting these.** Once the first hero sprites are converted, Claude makes a hair
+template for each base and sheet: `{SOURCES}/hero-hair/templates/hero-head-<base>.moves.png` and
+`.fight.png`, the hero's sixteen poses as flat grey silhouettes with the bald heads flat peach, on magenta,
+exactly where the sprites' heads are.
+
+For each hairstyle and base, attach the template and paste:
+""")
+    for hid, shown, desc in HAIRS:
+        for base in ("male", "female"):
+            body = prompt(
+                f"HAIR LAYER: paint ONLY hair on this template: {desc}. Paint it on each of the eight peach "
+                "heads, in the same pose as that head (falling with gravity, swinging a little in the walk "
+                "and run, flying back in the hurt pose, spread on the floor in the down pose). Paint the "
+                "hair in neutral grey shades only (from near-white #E6E6E6 to deep #3C3C46), so the game "
+                "can colour it; outline it in the deepest grey.",
+                STYLE.split("Appealing faces")[0].strip(),
+                "Leave everything else exactly as it is: the grey bodies, the peach faces and the magenta. "
+                "Don't move, resize or redraw them. 1536 x 1024.", AVOID)
+            for sheet in ("moves", "fight"):
+                w(card(f"{shown} hair, {base}, {sheet}",
+                       f"`{SOURCES}/hero-hair/templates/hero-head-{base}.{sheet}.png`",
+                       f"{SOURCES}/hero-hair/{hid}-{base}.{sheet}.png", body))
+    w("Beards, hats, ears and horns on the hero sprite are drawn by Claude from the portrait parts below "
+      "(they're a few pixels at sprite size).\n")
+
+    # ---- 7. Portrait parts
+    w(f"""## 7. The player's and the Soul-Bound's dialogue portraits
+
+These are built from layers, all painted on the same front-facing template every dialogue portrait was
+painted on, so they line up exactly. The templates are in `{TEMPLATES}/` (made by
+`tools/pixel/sprites_v2_templates.py`):
+
+- `portrait-grid-<base>.png`: thirteen bald heads in a 4 x 4 grid, for a face's thirteen expressions;
+- `portrait-layer-<base>.png`: the head and shoulders flat peach, for one hairstyle;
+- `portrait-quad-layer-<base>.png`: four peach busts, for four small layers (beards, hats, ears, horns);
+- `portrait-quad-<base>.png`: four grey busts, for four classes' shoulders.
+
+Skin is painted in the four fixed skin tones and hair in neutral greys, so the game can colour them to the
+player's choice; eyes have clear blue irises, which it recolours.
+
+### 7.1 Priority 0: faces (12 pictures, thirteen expressions each)
+""")
+    expr = ", ".join(f"{i + 1}. {e}" for i, e in enumerate(EXPRESSIONS))
+    for fid, shown, desc in FACES:
+        for base, who in (("male", "a young man"), ("female", "a young woman")):
+            body = prompt(
+                f"PORTRAIT FACE, {shown}: paint {who}'s face on each of the thirteen bald heads, front-facing "
+                f"as the template is, the same person in every cell: {desc}. BALD: no hair, no hat, no beard; "
+                "plain human ears; eyebrows yes. Neck and bare shoulders in skin. The thirteen expressions in "
+                f"reading order, one per head: {expr}. Keep each head exactly where and as big as the "
+                "template's; the last three cells stay empty green.",
+                "Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, "
+                "deep #7A4535. Irises clear medium blue. Brows and lashes deep brown.",
+                STYLE.replace("Slightly stylised proportions: the head is about one fifth of the figure's "
+                              "whole height, so the face reads when small. ", "").replace(
+                    "The same face, hair, colours and clothes as the portrait, in every pose.",
+                    "Match the attached portrait's style, not its person.").replace(
+                    "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+                GREEN + " 1024 x 1024.", AVOID)
+            ref = "kael" if base == "male" else "sera"
+            w(card(f"Face {shown}, {base}",
+                   f"`{TEMPLATES}/portrait-grid-{base}.png` and `{portrait_of(ref)}` (style only)",
+                   f"{SOURCES}/portrait-parts/face-{fid}-{base}.png", body))
+    w("### 7.2 Priority 0: hairstyles (10 pictures)\n")
+    for hid, shown, desc in HAIRS:
+        for base in ("male", "female"):
+            body = prompt(
+                f"PORTRAIT HAIR, {shown}: paint ONLY hair on this front-facing template: {desc}. Hair that "
+                "falls behind the head is painted behind the shoulders; a fringe may cross the forehead but "
+                "never the eyes (the eyes sit on the template's middle guide line).",
+                "Paint the hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in "
+                "the deepest grey, so the game can colour it.",
+                "Leave the peach head and shoulders and the green exactly as they are: don't paint a face, "
+                "don't move or resize anything. 1024 x 1024.",
+                STYLE.split("Appealing faces")[0].strip().replace(
+                    "the attached dialogue portrait", "the attached dialogue portrait (style only)"), AVOID)
+            ref = "kael" if base == "male" else "sera"
+            w(card(f"Hair {shown}, {base}", f"`{TEMPLATES}/portrait-layer-{base}.png` and "
+                   f"`{portrait_of(ref)}` (style only)", f"{SOURCES}/portrait-parts/hair-{hid}-{base}.png", body))
+    w("### 7.3 Priority 1: beards, hats, ears and horns (four to a picture)\n")
+    groups = [
+        ("beards-male", "male", "BEARDS, one per bust in reading order: " + ", ".join(
+            f"{i + 1}. {s.lower()}" for i, (_, s) in enumerate(BEARDS)) +
+         ". Paint ONLY the facial hair, in neutral greys (near-white #E6E6E6 to deep #3C3C46), on the lower "
+         "face where it grows; nothing else."),
+    ]
+    for base in ("male", "female"):
+        for k in range(0, len(HATS), 4):
+            chunk = HATS[k:k + 4]
+            groups.append((f"hats-{base}-{k // 4 + 1}", base, "HATS, one per bust in reading order: " + "; ".join(
+                f"{i + 1}. {d}" for i, (_, d) in enumerate(chunk)) +
+                (f"; {len(chunk) + 1}-4. leave empty" if len(chunk) < 4 else "") +
+                ". Paint ONLY the hat, sitting on the head as worn over short hair, in its own colours."))
+        for k in range(0, len(PEOPLE), 4):
+            chunk = PEOPLE[k:k + 4]
+            groups.append((f"people-{base}-{k // 4 + 1}", base, "PEOPLES' EARS AND HORNS, one per bust in "
+                           "reading order: " + "; ".join(f"{i + 1}. {d}" for i, (_, d) in enumerate(chunk)) +
+                           (f"; {len(chunk) + 1}-4. leave empty" if len(chunk) < 4 else "") +
+                           ". Paint ONLY these; ears and horns in their own colours, any skin on them in the "
+                           "skin tones light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535."))
+    for gid, base, what in groups:
+        body = prompt(f"PORTRAIT LAYERS: {what}",
+                      "Leave the four peach busts and the green exactly as they are: don't paint faces, don't "
+                      "move or resize anything. 1024 x 1024.",
+                      STYLE.split("Appealing faces")[0].strip().replace(
+                          "the attached dialogue portrait", "the attached dialogue portrait (style only)"), AVOID)
+        w(card(gid, f"`{TEMPLATES}/portrait-quad-layer-{base}.png` and `{portrait_of('kael')}` (style only)",
+               f"{SOURCES}/portrait-parts/{gid}.png", body))
+    w("### 7.4 Priority 1: the class outfits at the shoulders (4 pictures)\n")
+    for base in ("male", "female"):
+        for k in range(0, len(CLASSES), 4):
+            chunk = CLASSES[k:k + 4]
+            what = "; ".join(f"{i + 1}. {shown}: {outfit}" for i, (_, shown, outfit, _, _) in enumerate(chunk))
+            body = prompt(
+                f"PORTRAIT OUTFITS, one per bust in reading order, painted over the grey neck and shoulders as "
+                f"the collar and shoulders of the outfit, as a dialogue portrait shows them: {what}.",
+                "Leave the grey heads exactly as they are (no face, no hair) and the green as it is. Don't move "
+                "or resize anything. 1024 x 1024.",
+                STYLE.split("Appealing faces")[0].strip().replace(
+                    "the attached dialogue portrait", "the attached dialogue portrait (style only)"), AVOID)
+            w(card(f"Outfits {base} {k // 4 + 1}", f"`{TEMPLATES}/portrait-quad-{base}.png` and "
+                   f"`{portrait_of('kael' if base == 'male' else 'sera')}` (style only)",
+                   f"{SOURCES}/portrait-parts/outfits-{base}-{k // 4 + 1}.png", body))
+
+    # ---- 8. NPCs
+    w("""## 8. Townsfolk: standing NPCs (one picture each)
+
+Everyone here mostly stands where they are, the way NPCs stand in a fantasy MMO town; the game idles
+them with a breath and a blink, shows the talk pose while they speak, and uses the step when a scene
+walks them somewhere. Priority 2, in the order a player meets them.
+""")
+    for cid in NPCS:
+        c = cast.get(cid)
+        if not c:
+            continue
+        who = (f"CHARACTER: {c['name']}. {c['look']}\nThe whole figure: continue the outfit in the portrait down "
+               "to the feet in the same colours and spirit (practical trousers or a skirt, boots or shoes "
+               "that suit them), holding whatever their work suggests.")
+        w(card(c["name"], f"`{portrait_of(cid)}` (their dialogue portrait)", f"{SOURCES}/npcs/{cid}.stand.png",
+               prompt(who, STYLE, STAND, MAGENTA, AVOID)))
+
+    # ---- 9. Fix-ups
+    w("""## 9. Fix-up prompts
+
+Paste one of these in the same chat, with the picture that came back attached.
+
+```text
+FIX THE SIZE: this must be exactly 1536 x 1024 (or 1024 x 1024 for a portrait part), with every figure
+whole inside its cell and all of them the same size. Redraw it at that size; change nothing else.
+```
+
+```text
+FIX THE FACING: every figure must face RIGHT. Redraw the ones facing left, changing nothing else.
+```
+
+```text
+FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF (green #00FF00 for portrait parts),
+one flat colour, no texture, no shadow, no gradient. Change nothing else.
+```
+
+```text
+FIX THE FACE: the face must be the same person as the attached portrait in every pose: same eyes, brows,
+nose, mouth and hair. Redraw the faces that drifted, changing nothing else.
+```
+
+```text
+FIX THE PIXELS: crisper pixel art: bigger, cleaner square pixels, flat colours, a clean one-pixel outline,
+no soft painting, no tiny noisy detail. Same poses, same design.
+```
+
+## 10. Checklist
+
+Tick a file when it's saved. Claude converts in this order too.
+
+| Priority | Pictures | What |
+| --- | --- | --- |
+| 0 | 8 | Sera, Mira, Kael, Brannock (moves + fight) |
+| 0 | 32 | the eight base classes' heroes, man and woman (moves + fight) |
+| 0 | 22 | portrait faces (12) and hairstyles (10) |
+| 1 | 12 | Red Gull thug, Grell, the charcoal-burners, the Watch, Brisk, Hale |
+| 1 | 10 | the Hollowed (footman, hexer, sapper, chief) and the Gilded knight |
+| 1 | 20 | hairstyles on the hero (after Claude's templates) |
+| 1 | 9 | beards, hats, ears and horns; the class outfits at the shoulders (4) |
+| 2 | 32 | the advanced classes' heroes |
+| 2 | 33 | standing townsfolk |
+| 3 | 4 | Valencia and Corra |
+""")
+    return "\n".join(out).rstrip() + "\n"
+
+
+def main(argv):
+    text = build(load_cast())
+    if "--check" in argv:
+        with open(OUT, encoding="utf-8") as f:
+            if f.read() != text:
+                print("docs/characters-for-ChatGPT.md is out of date: run tools/pixel/sprites_v2_prompts.py")
+                return 1
+        print("up to date")
+        return 0
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote", os.path.relpath(OUT, ROOT), f"({text.count('#### ')} cards)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
