@@ -39,9 +39,6 @@ public class SwingTimer
         _flash = MathF.Max(0f, _flash - seconds);
     }
 
-    /// <summary>Flashes it, as if a swing had just landed.</summary>
-    public void Land() => _flash = FlashSeconds;
-
     /// <summary>Forgets the last swing it saw and its flash, for a new fight.</summary>
     public void Reset()
     {

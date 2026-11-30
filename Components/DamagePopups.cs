@@ -227,18 +227,6 @@ public class DamagePopups
         _wordGlyphs = _words.GetGlyphs();
     }
 
-    /// <summary>Pops up a number: damage with a minus, healing with a plus. The old screen's call, in the colour it gives.</summary>
-    /// <param name="anchor">The point it's over, in world pixels: the top of someone's head.</param>
-    /// <param name="amount">How much.</param>
-    /// <param name="heal">Whether it's healing.</param>
-    /// <param name="critical">Whether it's a critical's, drawn bigger.</param>
-    /// <param name="colour">Its colour.</param>
-    public void Number(Vector2 anchor, int amount, bool heal, bool critical, Color colour)
-    {
-        if (!Shown) return;
-        Add(null, null, anchor, heal ? "+" : "-", amount, PopupKind.Other, colour, true, critical ? CriticalScale : NumberScale, NumberSeconds, false);
-    }
-
     /// <summary>Pops up a callout, a word or two: a skill's name, INTERRUPTED, TAUNTED, DOWN!. It waits while Holding.</summary>
     /// <param name="anchor">The point it's over, in world pixels.</param>
     /// <param name="text">What it says, in capitals.</param>
@@ -303,10 +291,6 @@ public class DamagePopups
             if (popup.Owner == owner) count++;
         return count;
     }
-
-    /// <summary>Runs every popup's clock and lets the finished ones go.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    public void Update(GameTime gameTime) => Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
     /// <summary>Runs every popup's clock and lets the finished ones go; one that isn't up yet (a callout held while Holding, or one with no room) keeps waiting, its clock still, and goes if it's waited too long.</summary>
     /// <param name="seconds">Seconds since the last update.</param>

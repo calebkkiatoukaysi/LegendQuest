@@ -205,7 +205,7 @@ public partial class ExploreScreen
             if (fighter.Side == Side.Foes && fighter.Casting is Combat.Realtime.CastView cast)
             {
                 float length = Math.Max(1, cast.ImpactMs - cast.StartMs);
-                warn = new TelegraphView(cast.SkillId, cast.Name, MathHelper.Clamp((_battle.NowMs - cast.StartMs) / length, 0f, 1f));
+                warn = new TelegraphView(cast.SkillId, MathHelper.Clamp((_battle.NowMs - cast.StartMs) / length, 0f, 1f));
             }
             string numbers = _showAll || fighter == aimed ? $"{fighter.Hp} / {fighter.MaxHp}" : null;
             plates.Add(new NameplateView(fighter.Id, fighter.Name, head, feet, width, (float)fighter.HpShare, fighter.Side == Side.Foes,

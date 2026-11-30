@@ -54,9 +54,8 @@ public struct EffectParticle
 /// one pool and two draws (light added, matter laid over) cover every school's burst.
 /// </summary>
 /// <remarks>
-/// The old particle systems (SparkParticleSystem, MoteParticleSystem) are one colour and one
-/// behaviour a system; a burst of fire is embers rising, a flame lick and a flash together, so these
-/// carry everything per particle. A fixed pool: when it's full the oldest go first. A particle's
+/// The old particle system (MoteParticleSystem) is one colour and one behaviour a system; a burst
+/// of fire is embers rising, a flame lick and a flash together, so these carry everything per particle. A fixed pool: when it's full the oldest go first. A particle's
 /// colour runs from its birth colour to its death colour, and its strength falls as the square of
 /// its age, so nothing pops out. Drawn in world pixels through the camera, smooth-sampled.
 /// </remarks>
@@ -71,18 +70,6 @@ public sealed class EffectParticles
     {
         _pool = new EffectParticle[size];
         _random = new Random(seed);
-    }
-
-    /// <summary>How many are alive.</summary>
-    public int Count
-    {
-        get
-        {
-            int n = 0;
-            foreach (EffectParticle p in _pool)
-                if (p.Alive) n++;
-            return n;
-        }
     }
 
     /// <summary>A number between two, from the pool's dice.</summary>
