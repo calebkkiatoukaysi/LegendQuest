@@ -1,7 +1,12 @@
 {
   "saved": 195,
   "total": 265,
-  "problems": [],
+  "problems": [
+    "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-1.png",
+    "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-2.png",
+    "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-3.png",
+    "art/pixel-batch-2-rooms/originals/docks/pier/bg-1.png"
+  ],
   "runtime_imported": false,
   "alignment_accepted": false,
   "pixel_conversion_accepted": false

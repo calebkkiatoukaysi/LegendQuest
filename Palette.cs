@@ -36,8 +36,7 @@ public static class Palette
     public static readonly Color EnamelDeep = new(48, 42, 108);
     public static readonly Color EnamelLight = new(128, 122, 210);
 
-    /// <summary>The cream marble and the gold the frames are made of.</summary>
-    public static readonly Color Marble = new(244, 232, 212);
+    /// <summary>The gold the frames are made of.</summary>
     public static readonly Color Trim = new(246, 198, 96);
 
     /// <summary>The heading on a form.</summary>

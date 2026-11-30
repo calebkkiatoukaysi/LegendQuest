@@ -22,10 +22,6 @@ public class CombatArt
     /// <summary>A person's face on their sheet: the head and shoulders of the standing frame facing you, the same crop the party's cards use. It's the size of a portrait's well.</summary>
     public static readonly Rectangle Bust = new(4, 3, 24, 26);
 
-    /// <summary>How much darker someone's face is drawn when they're down, and when they've fallen.</summary>
-    private static readonly Color DownTint = new(150, 150, 160);
-    private static readonly Color FallenTint = new(80, 80, 90);
-
     /// <summary>The ability icons' sheet.</summary>
     public Texture2D Abilities { get; private set; }
 

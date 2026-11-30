@@ -1,6 +1,12 @@
 {
   "files": 29,
-  "errors": [],
+  "errors": [
+    "Export changed since approved normalization: C:\\lq\\play-cleanup\\tools\\source\\pixel\\rooms\\gulls-wager\\deck\\bg-1.png",
+    "Export changed since approved normalization: C:\\lq\\play-cleanup\\tools\\source\\pixel\\rooms\\gulls-wager\\deck\\bg-1.sky.png",
+    "Export changed since approved normalization: C:\\lq\\play-cleanup\\tools\\source\\pixel\\rooms\\gulls-wager\\deck\\bg-1.far.png",
+    "Export changed since approved normalization: C:\\lq\\play-cleanup\\tools\\source\\pixel\\rooms\\gulls-wager\\deck\\bg-1.mid.png",
+    "Export changed since approved normalization: C:\\lq\\play-cleanup\\tools\\source\\pixel\\rooms\\gulls-wager\\deck\\bg-1.fg.png"
+  ],
   "conversion_warnings": [
     "tools/source/pixel/portraits/brannock/portrait-brannock.neutral.png: near-key colour noise; converter must flatten/key it",
     "tools/source/pixel/portraits/brannock/portrait-brannock.neutral.png: not yet a strict 128x128 grid; converter must snap it",
@@ -43,7 +49,6 @@
     "tools/source/pixel/portrait-kit/collars/pcollar-armor-brannock.png: near-key colour noise; converter must flatten/key it",
     "tools/source/pixel/portrait-kit/collars/pcollar-armor-brannock.png: not yet a strict 128x128 grid; converter must snap it",
     "tools/source/pixel/emotes/emotes-01.png: near-key colour noise; converter must flatten/key it",
-    "tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png: near-key colour noise; converter must flatten/key it",
     "tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png: near-key colour noise; converter must flatten/key it",
     "tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png: near-key colour noise; converter must flatten/key it",
     "tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png: near-key colour noise; converter must flatten/key it",
@@ -695,8 +700,8 @@
         1536,
         1024
       ],
-      "sha256": "f14a3851aba2a8f144b6242ed394951186e90cedd002affea5108b89d28ebd31",
-      "unique_colours": 215020
+      "sha256": "1a990d79473aa539cd5d46c2e64dad9a326e75d6cf7f37ff7d539e22659a3858",
+      "unique_colours": 222290
     },
     {
       "index": 24,
@@ -709,15 +714,15 @@
         1536,
         1024
       ],
-      "sha256": "3092c5e9b97b73564af9923578d0585fe95258b55d0db1453e91866c36ec2b9c",
-      "unique_colours": 18151,
-      "key_region_fraction": 0.5,
-      "off_key_pixels_in_key_region": 786432,
+      "sha256": "72cb90c24ad84b1626c5e14eabd7b668dade13013da308b472dd342d12a3aee5",
+      "unique_colours": 13582,
+      "key_region_fraction": 0.0,
+      "off_key_pixels_in_key_region": 0,
       "art_bounds": [
         0,
         0,
         1536,
-        512
+        1024
       ]
     },
     {
@@ -731,15 +736,15 @@
         1536,
         1024
       ],
-      "sha256": "52ddf072a1dbbe82623a64691f399583ba6520037fd7c04a8ca9a6bfc782570f",
-      "unique_colours": 15099,
-      "key_region_fraction": 0.954111,
-      "off_key_pixels_in_key_region": 1500687,
+      "sha256": "38bc8c922757cc5e1f58ec9e1b8f40c5e0e86d6dd5b0d086e170ba9846ff201d",
+      "unique_colours": 15609,
+      "key_region_fraction": 0.93819,
+      "off_key_pixels_in_key_region": 1475645,
       "art_bounds": [
         0,
-        506,
+        485,
         1536,
-        554
+        549
       ]
     },
     {
@@ -753,10 +758,10 @@
         1536,
         1024
       ],
-      "sha256": "f969bcbfb3b66416c47e7ff890df81e8173e44d7da2c25674c79789f28998830",
-      "unique_colours": 260728,
-      "key_region_fraction": 0.371321,
-      "off_key_pixels_in_key_region": 584027,
+      "sha256": "8ca8097cc3ed0da8cdfa29ebe34464c34b3a1e827571fddf5904bfb416f5010e",
+      "unique_colours": 259173,
+      "key_region_fraction": 0.381592,
+      "off_key_pixels_in_key_region": 600172,
       "art_bounds": [
         0,
         0,
@@ -775,11 +780,16 @@
         1536,
         1024
       ],
-      "sha256": "062dffaadf12491b0efc83583626eebee8442eda199368a24aaab5f2f98635bc",
-      "unique_colours": 325,
-      "key_region_fraction": 1.0,
-      "off_key_pixels_in_key_region": 1572864,
-      "art_bounds": null
+      "sha256": "9380e5faf2531c3c145b73b9a817b3b0e35078fc1cd5069825d1b9e56eea196e",
+      "unique_colours": 37301,
+      "key_region_fraction": 0.972577,
+      "off_key_pixels_in_key_region": 1529729,
+      "art_bounds": [
+        46,
+        831,
+        344,
+        1024
+      ]
     },
     {
       "index": 28,

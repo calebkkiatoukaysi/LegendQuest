@@ -107,7 +107,7 @@
         "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
       },
       {
-        "path": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+        "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
         "sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e"
       }
     ],
@@ -147,7 +147,7 @@
         "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
       },
       {
-        "path": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+        "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
         "sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e"
       }
     ],

@@ -339,13 +339,6 @@ public class WalkerSprite
     /// <summary>Whether they're frozen in a hit-stop now.</summary>
     public bool Frozen => _hitStop.Active;
 
-    /// <summary>The colour of the ribbon behind their weapon (not premultiplied): a warm white unless it's lit with something.</summary>
-    public Color TrailColour
-    {
-        get => _trail.Colour;
-        set => _trail.Colour = value;
-    }
-
     /// <summary>Which way the weapon's tip was last going, in world pixels a sample, or zero if it isn't trailing: for turning sparks along the swing.</summary>
     public Vector2 SwingDirection
     {

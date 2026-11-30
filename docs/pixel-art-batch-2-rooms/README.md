@@ -4,7 +4,7 @@ The 265 prompts are parsed from the supplied batch document. Generation follows 
 
 The deck's 15 source pictures are saved at 1536 × 1024. Its batch-1 pilot exports are preserved in `art/pixel-batch-2-rooms/preserved-batch-1/`; the original batch-1 generation files and provenance also remain. New room sources replace only the requested source paths, not runtime content.
 
-These are source drafts. The key-colour report found near-magenta rather than exact #FF00FF in generated cutouts. A targeted generator repair of the first sea layer is retained in repair-attempts for comparison. Exact keying, flat palette/grid conversion, pixel registration, panel overlap and composite reconstruction require review before import. The sky bands also retain tonal variation. No acceptance or runtime integration is implied by the file/fingerprint check. Foreground dimensions and door clearance need the final registration pass.
+These are source drafts. The key-colour report found near-magenta rather than exact #FF00FF in generated cutouts. Exact keying, flat palette/grid conversion, pixel registration, panel overlap and composite reconstruction require review before import. The sky bands also retain tonal variation. No acceptance or runtime integration is implied by the file/fingerprint check. Foreground dimensions and door clearance need the final registration pass.
 
 Use `tools/pixel/room_sources.py plan`, `ready`, `save`, `review <zone/room>` and `check`. `progress.json` records the next picture. Original game panels remain untouched in `art/rooms/generated/`.
 
@@ -34,7 +34,7 @@ Checkpoint: 165/265 saved and reviewed through Deep Mirewood. Kept the bridge/ne
 
 Checkpoint: 170/265 saved and reviewed through Mirewood Camp. Kept moon/stars in sky, ruins/hills in distance, and complete campsite/fire/lanterns/weapon rack in middle ground. Extended far woods behind tents and narrowed foreground trunks, shifting the middle one clear of the fire and tent entrance. File/dimension/fingerprint and asset-credit checks passed. Exact keying, grid/palette, registration and runtime import remain pending. Next: Thornbridge Camp Gate.
 
-Checkpoint: 173/265 saved. Camp Gate full redraw, sky and far layer are saved; built-in image generation returned HTTP429 at image174 (middle ground), reporting58730seconds to reset, roughly11:10a.m. Central on26November2026. Next: first extend image173 lower far fill using camp-gate-far-fill-pending.txt, then continue174. See docs/pixel-art-batch-2-checkpoint.md for full resume state. No174 output exists. File/dimension/fingerprint and asset-credit checks passed; runtime import remains false.
+Checkpoint: 173/265 saved. Camp Gate full redraw, sky and far layer are saved; built-in image generation returned HTTP429 at image174 (middle ground), reporting58730seconds to reset, roughly11:10a.m. Central on26November2026. Next: first extend image173 lower far fill using camp-gate-far-fill-pending.txt, then continue174. No174 output exists. File/dimension/fingerprint and asset-credit checks passed; runtime import remains false.
 
 26 November checkpoint: generation resumed; Camp Gate distant fill extended and its middle/foreground saved, 175/265 images. Narrowed the foreground stake and log pile. File/dimension/fingerprint and asset-credit checks passed; exact keying, palette/grid, registration and runtime import remain pending. Next: Thornbridge Tents.
 

@@ -26,7 +26,7 @@
     {
       "number": 2,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -49,7 +49,7 @@
     {
       "number": 3,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-1.far.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -72,7 +72,7 @@
     {
       "number": 4,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -95,7 +95,7 @@
     {
       "number": 5,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -145,7 +145,7 @@
     {
       "number": 7,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -172,7 +172,7 @@
     {
       "number": 8,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -199,7 +199,7 @@
     {
       "number": 9,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -226,7 +226,7 @@
     {
       "number": 10,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -280,7 +280,7 @@
     {
       "number": 12,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -307,7 +307,7 @@
     {
       "number": 13,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -334,7 +334,7 @@
     {
       "number": 14,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -361,7 +361,7 @@
     {
       "number": 15,
       "path": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/gulls-wager/deck/bg-3.fg.png",
+      "original": "tools/source/pixel/rooms/gulls-wager/deck/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -388,7 +388,7 @@
     {
       "number": 16,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-1.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -411,7 +411,7 @@
     {
       "number": 17,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -434,7 +434,7 @@
     {
       "number": 18,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/018-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -475,14 +475,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 19,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -505,7 +506,7 @@
     {
       "number": 20,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -528,7 +529,7 @@
     {
       "number": 21,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-2.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -555,7 +556,7 @@
     {
       "number": 22,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -582,7 +583,7 @@
     {
       "number": 23,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/023-revision-2.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -631,7 +632,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 23,
@@ -685,16 +687,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-2.far.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 24,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -721,7 +725,7 @@
     {
       "number": 25,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -748,7 +752,7 @@
     {
       "number": 26,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-3.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -775,7 +779,7 @@
     {
       "number": 27,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/revisions/027-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -824,14 +828,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-3.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 28,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -858,7 +863,7 @@
     {
       "number": 29,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/revisions/029-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -907,14 +912,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/harbourside/bg-3.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 30,
       "path": "tools/source/pixel/rooms/docks/harbourside/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/harbourside/bg-3.fg.png",
+      "original": "tools/source/pixel/rooms/docks/harbourside/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -941,7 +947,7 @@
     {
       "number": 31,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-1.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -964,7 +970,7 @@
     {
       "number": 32,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -987,7 +993,7 @@
     {
       "number": 33,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/033-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -1028,14 +1034,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/fish-market/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 34,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -1058,7 +1065,7 @@
     {
       "number": 35,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -1081,7 +1088,7 @@
     {
       "number": 36,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-2.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -1108,7 +1115,7 @@
     {
       "number": 37,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -1135,7 +1142,7 @@
     {
       "number": 38,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -1162,7 +1169,7 @@
     {
       "number": 39,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -1189,7 +1196,7 @@
     {
       "number": 40,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -1216,7 +1223,7 @@
     {
       "number": 41,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-3.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -1243,7 +1250,7 @@
     {
       "number": 42,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -1270,7 +1277,7 @@
     {
       "number": 43,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -1297,7 +1304,7 @@
     {
       "number": 44,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/fish-market/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -1324,7 +1331,7 @@
     {
       "number": 45,
       "path": "tools/source/pixel/rooms/docks/fish-market/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/045-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/fish-market/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -1373,7 +1380,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/fish-market/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
@@ -1403,7 +1411,7 @@
     {
       "number": 47,
       "path": "tools/source/pixel/rooms/docks/pier/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/pier/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/docks/pier/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -1426,7 +1434,7 @@
     {
       "number": 48,
       "path": "tools/source/pixel/rooms/docks/pier/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/pier/bg-1.far.png",
+      "original": "tools/source/pixel/rooms/docks/pier/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -1449,7 +1457,7 @@
     {
       "number": 49,
       "path": "tools/source/pixel/rooms/docks/pier/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/docks/pier/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/docks/pier/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -1472,7 +1480,7 @@
     {
       "number": 50,
       "path": "tools/source/pixel/rooms/docks/pier/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/050-revision-1.png",
+      "original": "tools/source/pixel/rooms/docks/pier/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -1513,14 +1521,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/docks/pier/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 51,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-1.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -1543,7 +1552,7 @@
     {
       "number": 52,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/revisions/052-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -1584,14 +1593,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 53,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/053-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -1632,14 +1642,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 54,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -1662,7 +1673,7 @@
     {
       "number": 55,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/055-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -1703,14 +1714,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 56,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-2.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -1737,7 +1749,7 @@
     {
       "number": 57,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -1764,7 +1776,7 @@
     {
       "number": 58,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -1791,7 +1803,7 @@
     {
       "number": 59,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -1818,7 +1830,7 @@
     {
       "number": 60,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -1845,7 +1857,7 @@
     {
       "number": 61,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-3.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -1872,7 +1884,7 @@
     {
       "number": 62,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -1899,7 +1911,7 @@
     {
       "number": 63,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -1926,7 +1938,7 @@
     {
       "number": 64,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/gate-plaza/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -1953,7 +1965,7 @@
     {
       "number": 65,
       "path": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/065-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/gate-plaza/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -2002,14 +2014,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/gate-plaza/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 66,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -2032,7 +2045,7 @@
     {
       "number": 67,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -2055,7 +2068,7 @@
     {
       "number": 68,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/068-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -2096,14 +2109,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 69,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -2126,7 +2140,7 @@
     {
       "number": 70,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/070-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -2167,14 +2181,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 71,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-2.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -2201,7 +2216,7 @@
     {
       "number": 72,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -2228,7 +2243,7 @@
     {
       "number": 73,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/073-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -2277,14 +2292,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 74,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -2311,7 +2327,7 @@
     {
       "number": 75,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/075-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -2360,14 +2376,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 76,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-3.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -2394,7 +2411,7 @@
     {
       "number": 77,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -2421,7 +2438,7 @@
     {
       "number": 78,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/078-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -2470,14 +2487,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-3.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 79,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/festival-square/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -2504,7 +2522,7 @@
     {
       "number": 80,
       "path": "tools/source/pixel/rooms/questeria/festival-square/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/080-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/festival-square/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -2553,14 +2571,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/festival-square/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 81,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-1.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -2583,7 +2602,7 @@
     {
       "number": 82,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/revisions/082-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -2624,14 +2643,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.sky.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 83,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/083-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -2672,14 +2692,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 84,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -2702,7 +2723,7 @@
     {
       "number": 85,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/085-revision-2.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -2743,7 +2764,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 85,
@@ -2789,16 +2811,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 86,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-2.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -2825,7 +2849,7 @@
     {
       "number": 87,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -2852,7 +2876,7 @@
     {
       "number": 88,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -2879,7 +2903,7 @@
     {
       "number": 89,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/revisions/089-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -2928,14 +2952,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-2.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 90,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -2962,7 +2987,7 @@
     {
       "number": 91,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-3.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -2989,7 +3014,7 @@
     {
       "number": 92,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -3016,7 +3041,7 @@
     {
       "number": 93,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -3043,7 +3068,7 @@
     {
       "number": 94,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/lantern-market/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -3070,7 +3095,7 @@
     {
       "number": 95,
       "path": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/095-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/lantern-market/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -3119,14 +3144,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/lantern-market/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 96,
       "path": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/sunspire-steps/bg-1.png",
+      "original": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -3149,7 +3175,7 @@
     {
       "number": 97,
       "path": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/sunspire-steps/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -3172,7 +3198,7 @@
     {
       "number": 98,
       "path": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/098-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -3213,14 +3239,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 99,
       "path": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/revisions/099-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -3261,14 +3288,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.mid.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 100,
       "path": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/100-revision-2.png",
+      "original": "tools/source/pixel/rooms/questeria/sunspire-steps/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -3309,7 +3337,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 100,
@@ -3355,16 +3384,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/sunspire-steps/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 101,
       "path": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/thornbridge-gate/bg-1.png",
+      "original": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -3387,7 +3418,7 @@
     {
       "number": 102,
       "path": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/thornbridge-gate/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -3410,7 +3441,7 @@
     {
       "number": 103,
       "path": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/103-revision-1.png",
+      "original": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -3451,14 +3482,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/questeria/thornbridge-gate/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 104,
       "path": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/thornbridge-gate/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -3481,7 +3513,7 @@
     {
       "number": 105,
       "path": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/questeria/thornbridge-gate/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/questeria/thornbridge-gate/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -3504,7 +3536,7 @@
     {
       "number": 106,
       "path": "tools/source/pixel/rooms/road/farmland/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-1.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -3527,7 +3559,7 @@
     {
       "number": 107,
       "path": "tools/source/pixel/rooms/road/farmland/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -3550,7 +3582,7 @@
     {
       "number": 108,
       "path": "tools/source/pixel/rooms/road/farmland/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/108-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -3591,14 +3623,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/farmland/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 109,
       "path": "tools/source/pixel/rooms/road/farmland/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -3621,7 +3654,7 @@
     {
       "number": 110,
       "path": "tools/source/pixel/rooms/road/farmland/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -3644,7 +3677,7 @@
     {
       "number": 111,
       "path": "tools/source/pixel/rooms/road/farmland/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-2.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -3671,7 +3704,7 @@
     {
       "number": 112,
       "path": "tools/source/pixel/rooms/road/farmland/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -3698,7 +3731,7 @@
     {
       "number": 113,
       "path": "tools/source/pixel/rooms/road/farmland/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/113-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -3747,14 +3780,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/farmland/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 114,
       "path": "tools/source/pixel/rooms/road/farmland/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -3781,7 +3815,7 @@
     {
       "number": 115,
       "path": "tools/source/pixel/rooms/road/farmland/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-2.fg.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -3808,7 +3842,7 @@
     {
       "number": 116,
       "path": "tools/source/pixel/rooms/road/farmland/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-3.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -3835,7 +3869,7 @@
     {
       "number": 117,
       "path": "tools/source/pixel/rooms/road/farmland/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -3862,7 +3896,7 @@
     {
       "number": 118,
       "path": "tools/source/pixel/rooms/road/farmland/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -3889,7 +3923,7 @@
     {
       "number": 119,
       "path": "tools/source/pixel/rooms/road/farmland/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -3916,7 +3950,7 @@
     {
       "number": 120,
       "path": "tools/source/pixel/rooms/road/farmland/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/farmland/bg-3.fg.png",
+      "original": "tools/source/pixel/rooms/road/farmland/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -3943,7 +3977,7 @@
     {
       "number": 121,
       "path": "tools/source/pixel/rooms/road/fork/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-1.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -3966,7 +4000,7 @@
     {
       "number": 122,
       "path": "tools/source/pixel/rooms/road/fork/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -3989,7 +4023,7 @@
     {
       "number": 123,
       "path": "tools/source/pixel/rooms/road/fork/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/123-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -4030,14 +4064,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 124,
       "path": "tools/source/pixel/rooms/road/fork/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -4060,7 +4095,7 @@
     {
       "number": 125,
       "path": "tools/source/pixel/rooms/road/fork/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/125-revision-2.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -4101,7 +4136,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 125,
@@ -4147,16 +4183,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-1.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 126,
       "path": "tools/source/pixel/rooms/road/fork/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-2.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -4183,7 +4221,7 @@
     {
       "number": 127,
       "path": "tools/source/pixel/rooms/road/fork/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -4210,7 +4248,7 @@
     {
       "number": 128,
       "path": "tools/source/pixel/rooms/road/fork/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/128-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -4259,14 +4297,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-2.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 129,
       "path": "tools/source/pixel/rooms/road/fork/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -4293,7 +4332,7 @@
     {
       "number": 130,
       "path": "tools/source/pixel/rooms/road/fork/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/130-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -4342,14 +4381,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 131,
       "path": "tools/source/pixel/rooms/road/fork/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-3.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -4376,7 +4416,7 @@
     {
       "number": 132,
       "path": "tools/source/pixel/rooms/road/fork/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -4403,7 +4443,7 @@
     {
       "number": 133,
       "path": "tools/source/pixel/rooms/road/fork/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -4430,7 +4470,7 @@
     {
       "number": 134,
       "path": "tools/source/pixel/rooms/road/fork/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/road/fork/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -4457,7 +4497,7 @@
     {
       "number": 135,
       "path": "tools/source/pixel/rooms/road/fork/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/135-revision-1.png",
+      "original": "tools/source/pixel/rooms/road/fork/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -4506,14 +4546,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/road/fork/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 136,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -4536,7 +4577,7 @@
     {
       "number": 137,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -4559,7 +4600,7 @@
     {
       "number": 138,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-1.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -4582,7 +4623,7 @@
     {
       "number": 139,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -4605,7 +4646,7 @@
     {
       "number": 140,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -4628,7 +4669,7 @@
     {
       "number": 141,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-2.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -4655,7 +4696,7 @@
     {
       "number": 142,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -4682,7 +4723,7 @@
     {
       "number": 143,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -4709,7 +4750,7 @@
     {
       "number": 144,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -4736,7 +4777,7 @@
     {
       "number": 145,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/145-revision-2.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -4785,7 +4826,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 145,
@@ -4839,16 +4881,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-2.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 146,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-3.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -4875,7 +4919,7 @@
     {
       "number": 147,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -4902,7 +4946,7 @@
     {
       "number": 148,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -4929,7 +4973,7 @@
     {
       "number": 149,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/edge/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -4956,7 +5000,7 @@
     {
       "number": 150,
       "path": "tools/source/pixel/rooms/mirewood/edge/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/150-revision-2.png",
+      "original": "tools/source/pixel/rooms/mirewood/edge/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -5005,7 +5049,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         },
         {
           "number": 150,
@@ -5059,16 +5104,18 @@
                 }
               ],
               "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/edge/bg-3.fg.png.txt",
-              "status": "source draft; alignment, pixel conversion and runtime registration pending"
+              "status": "source draft; alignment, pixel conversion and runtime registration pending",
+              "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
             }
-          ]
+          ],
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 151,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -5091,7 +5138,7 @@
     {
       "number": 152,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -5114,7 +5161,7 @@
     {
       "number": 153,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-1.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -5137,7 +5184,7 @@
     {
       "number": 154,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -5160,7 +5207,7 @@
     {
       "number": 155,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/155-revision-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -5201,14 +5248,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 156,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-2.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -5235,7 +5283,7 @@
     {
       "number": 157,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -5262,7 +5310,7 @@
     {
       "number": 158,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -5289,7 +5337,7 @@
     {
       "number": 159,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -5316,7 +5364,7 @@
     {
       "number": 160,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/160-revision-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -5365,14 +5413,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 161,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-3.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -5399,7 +5448,7 @@
     {
       "number": 162,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -5426,7 +5475,7 @@
     {
       "number": 163,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -5453,7 +5502,7 @@
     {
       "number": 164,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/deep/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -5480,7 +5529,7 @@
     {
       "number": 165,
       "path": "tools/source/pixel/rooms/mirewood/deep/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/165-revision-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/deep/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -5529,14 +5578,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/deep/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 166,
       "path": "tools/source/pixel/rooms/mirewood/camp/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/camp/bg-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/camp/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -5559,7 +5609,7 @@
     {
       "number": 167,
       "path": "tools/source/pixel/rooms/mirewood/camp/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/camp/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/mirewood/camp/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -5582,7 +5632,7 @@
     {
       "number": 168,
       "path": "tools/source/pixel/rooms/mirewood/camp/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/168-revision-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/camp/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -5623,14 +5673,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/camp/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 169,
       "path": "tools/source/pixel/rooms/mirewood/camp/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/mirewood/camp/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/mirewood/camp/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -5653,7 +5704,7 @@
     {
       "number": 170,
       "path": "tools/source/pixel/rooms/mirewood/camp/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/170-revision-1.png",
+      "original": "tools/source/pixel/rooms/mirewood/camp/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -5694,14 +5745,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/mirewood/camp/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 171,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -5724,7 +5776,7 @@
     {
       "number": 172,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -5747,7 +5799,7 @@
     {
       "number": 173,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/173-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -5788,14 +5840,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 174,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/camp-gate/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -5818,7 +5871,7 @@
     {
       "number": 175,
       "path": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/175-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/camp-gate/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -5859,14 +5912,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/camp-gate/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 176,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -5889,7 +5943,7 @@
     {
       "number": 177,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -5912,7 +5966,7 @@
     {
       "number": 178,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/revisions/178-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -5953,14 +6007,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-1.far.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 179,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -5983,7 +6038,7 @@
     {
       "number": 180,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-1.fg.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -6006,7 +6061,7 @@
     {
       "number": 181,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-2.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-2.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-2.png",
       "native_size": [
         1536,
         1024
@@ -6033,7 +6088,7 @@
     {
       "number": 182,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-2.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-2.sky.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-2.sky.png",
       "native_size": [
         1536,
         1024
@@ -6060,7 +6115,7 @@
     {
       "number": 183,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-2.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-2.far.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-2.far.png",
       "native_size": [
         1536,
         1024
@@ -6087,7 +6142,7 @@
     {
       "number": 184,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-2.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-2.mid.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-2.mid.png",
       "native_size": [
         1536,
         1024
@@ -6114,7 +6169,7 @@
     {
       "number": 185,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-2.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/185-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-2.fg.png",
       "native_size": [
         1536,
         1024
@@ -6163,14 +6218,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-2.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 186,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-3.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-3.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-3.png",
       "native_size": [
         1536,
         1024
@@ -6197,7 +6253,7 @@
     {
       "number": 187,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-3.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-3.sky.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-3.sky.png",
       "native_size": [
         1536,
         1024
@@ -6224,7 +6280,7 @@
     {
       "number": 188,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-3.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-3.far.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-3.far.png",
       "native_size": [
         1536,
         1024
@@ -6251,7 +6307,7 @@
     {
       "number": 189,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-3.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/tents/bg-3.mid.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-3.mid.png",
       "native_size": [
         1536,
         1024
@@ -6278,7 +6334,7 @@
     {
       "number": 190,
       "path": "tools/source/pixel/rooms/thornbridge/tents/bg-3.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/190-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/tents/bg-3.fg.png",
       "native_size": [
         1536,
         1024
@@ -6327,14 +6383,15 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/tents/bg-3.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     },
     {
       "number": 191,
       "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.png",
       "native_size": [
         1536,
         1024
@@ -6357,7 +6414,7 @@
     {
       "number": 192,
       "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.sky.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.sky.png",
+      "original": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.sky.png",
       "native_size": [
         1536,
         1024
@@ -6380,7 +6437,7 @@
     {
       "number": 193,
       "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.far.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.far.png",
+      "original": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.far.png",
       "native_size": [
         1536,
         1024
@@ -6403,7 +6460,7 @@
     {
       "number": 194,
       "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.mid.png",
-      "original": "art/pixel-batch-2-rooms/originals/thornbridge/river-edge/bg-1.mid.png",
+      "original": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.mid.png",
       "native_size": [
         1536,
         1024
@@ -6426,7 +6483,7 @@
     {
       "number": 195,
       "path": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png",
-      "original": "art/pixel-batch-2-rooms/revisions/195-revision-1.png",
+      "original": "tools/source/pixel/rooms/thornbridge/river-edge/bg-1.fg.png",
       "native_size": [
         1536,
         1024
@@ -6467,7 +6524,8 @@
             }
           ],
           "prompt": "docs/pixel-art-batch-2-rooms/prompts/thornbridge/river-edge/bg-1.fg.png.txt",
-          "status": "source draft; alignment, pixel conversion and runtime registration pending"
+          "status": "source draft; alignment, pixel conversion and runtime registration pending",
+          "original_removed": "Superseded attempt; its picture was removed in the 2026-11-29 clean-up and only its fingerprint is kept here."
         }
       ]
     }

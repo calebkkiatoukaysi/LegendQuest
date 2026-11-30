@@ -3,14 +3,12 @@ using System;
 namespace LegendQuest.Rules;
 
 /// <summary>
-/// The arithmetic of an attack: the d20 with advantage or disadvantage, whether it hits, and the
-/// exact chance that it will.
+/// The arithmetic of an attack: the d20 with advantage or disadvantage, and whether it hits.
 /// </summary>
 /// <remarks>
 /// 5e's, from the SRD 5.1. A natural 20 always hits (and is a critical), a natural 1 always misses,
-/// and anything else hits if it and the attack bonus meet the target's AC. HitChance counts the
-/// faces of the d20 that hit rather than estimating, so the tooltip's number is the true one. It
-/// takes its Random, so a seeded one gives the same rolls every time.
+/// and anything else hits if it and the attack bonus meet the target's AC. It takes its Random, so a
+/// seeded one gives the same rolls every time.
 /// </remarks>
 public static class AttackMath
 {
@@ -45,26 +43,6 @@ public static class AttackMath
     /// <param name="armourClass">The target's AC.</param>
     public static bool Hits(int kept, int attackBonus, int armourClass) =>
         kept == CriticalRoll || kept != FumbleRoll && kept + attackBonus >= armourClass;
-
-    /// <summary>The chance an attack hits, from 0 to 1.</summary>
-    /// <remarks>With advantage it misses only if both dice miss; with disadvantage it hits only if both hit.</remarks>
-    /// <param name="attackBonus">Everything added to the d20.</param>
-    /// <param name="armourClass">The target's AC.</param>
-    /// <param name="advantage">Whether it's rolled with advantage or disadvantage.</param>
-    public static double HitChance(int attackBonus, int armourClass, Advantage advantage)
-    {
-        int faces = 0;
-        for (int roll = 1; roll <= Dice.D20; roll++)
-            if (Hits(roll, attackBonus, armourClass)) faces++;
-
-        double once = faces / (double)Dice.D20;
-        return advantage switch
-        {
-            Advantage.Advantage => 1.0 - (1.0 - once) * (1.0 - once),
-            Advantage.Disadvantage => once * once,
-            _ => once,
-        };
-    }
 
     /// <summary>What several reasons for advantage and disadvantage come to.</summary>
     /// <remarks>5e's rule: any of each cancels out to a straight roll, however many more of one there are.</remarks>

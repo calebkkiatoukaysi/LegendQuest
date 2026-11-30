@@ -149,9 +149,6 @@ public class AudioManager : GameComponent
     /// <summary>Every sound asked for while Silent is on, in order, so the proof run can check them.</summary>
     public List<string> Log { get; } = new();
 
-    /// <summary>Whether a fight's music is on: from BeginBattle until EndBattle.</summary>
-    public bool InBattle => _inBattle;
-
     /// <summary>The combat keys with no takes loaded, which PlayCombat skips. Empty when every file's there.</summary>
     public List<string> MissingCombatSounds { get; } = new();
 

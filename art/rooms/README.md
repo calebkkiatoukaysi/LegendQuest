@@ -40,30 +40,6 @@ Integrity validation passed: all 186 planned sources exist, decode as PNG, have 
 
 After fitting a complete room, copy panels to their manifest importDestination paths under tools/source/rooms, then use the existing cut_room.py and asset checks. Fit and normalize tiles before passing them to cut_tiles.py. Do not import an unfitted room as production art.
 
-## Background review sheets
+## Review sheets
 
-![Backgrounds 1](previews/contact-1.jpg)
-
-![Backgrounds 2](previews/contact-2.jpg)
-
-![Backgrounds 3](previews/contact-3.jpg)
-
-![Backgrounds 4](previews/contact-4.jpg)
-
-## Foreground review sheets
-
-Checkerboards show transparent space.
-
-![Foregrounds 1](previews/foregrounds-1.jpg)
-
-![Foregrounds 2](previews/foregrounds-2.jpg)
-
-## Tile review sheets
-
-![Tiles 1](previews/tiles-1.jpg)
-
-![Tiles 2](previews/tiles-2.jpg)
-
-![Tiles 3](previews/tiles-3.jpg)
-
-![Tiles 4](previews/tiles-4.jpg)
+The contact sheets of the backgrounds, foregrounds and tiles were review images only and were removed in the clean-up; the sources above are unchanged.

@@ -23,7 +23,7 @@
     "Ten poses visually reviewed; precise registration, walk phase separation, frame cutting and animation timing require conversion review.",
     "Heads require template fitting; generated reference torsos and blank cells were redrawn. Do not import unchanged areas as game art.",
     "Exact grid, palette, key cleanup and runtime acceptance pending.",
-    "Wrong-aspect sea-wraith sheet retained in rejected; corrected sheet used. Construct cloth removed and enemy hair removed in preserved revisions.",
+    "Wrong-aspect sea-wraith sheet rejected; corrected sheet used. Construct cloth removed and enemy hair removed in preserved revisions.",
     "Thornmother extras: thorn spine, Thorn Burst cluster, Uprooting Charge ground debris and rearing phase pose. Layout corrected with a preserved edit; fit, palette and runtime review pending. Other core creatures have no named special effect in Story/11-combat.md section6.1; no new attacks invented."
   ],
   "creature_extras_sheets": 1
