@@ -775,7 +775,7 @@ on the floor; there are no rows. Time is whole milliseconds, moved on by `Step()
 time, and every roll comes from the fight's own `Pcg32`, never `System.Random`, so the game (which
 calls `Step` from `Update` with an accumulator) and the simulator play the same fight from the same
 seed and the same commands. `Command(BattleCommand)` queues an order (Target, MoveTo, Use a skill on
-someone, Potion, SoulLink, AutoAttack on or off, Help, Stop, Concede) for the next tick; `Step()`
+someone, Potion, SoulLink, AutoAttack on or off, Help, Stop) for the next tick; `Step()`
 hands back that tick's `BattleEvent`s: a clip starting (with when its blows land), a telegraph and
 its ground marker, a cast, a projectile, hits, misses, dodges, blocks, damage, healing, auras,
 movement, downs, death saves, joins, supports acting, phases, barks, the Soul-Link, and the fight
@@ -853,8 +853,7 @@ flight), and its events carry that tick, so the number shows on the frame the bl
   sooner if the field's clear, guests join at theirs, and a fight you only have to last ends at
   `EndsAfterSeconds`. The old rounds are kept beside them in the data.
 - **For the HUD.** `Battle.Bar(fighter)` (the seven slots with cooldowns, the GCD, costs, reach and
-  why not), `WhyNot`, `InReach`, `Threat(foe)`, `Phase(boss)`, `Supports`, `SurviveShare`,
-  `SoulLinkCharge`; every `Fighter` has its position, facing, hit points, temporary hit points,
+  why not), `WhyNot`, `InReach`, `Phase(boss)`, `Supports` and `SurviveShare`; every `Fighter` has its position, facing, hit points, temporary hit points,
   Focus, auras, cast, swing, target, weapon kind and current clip. `ApplyToParty()` writes the
   party's hit points back when it's over.
 

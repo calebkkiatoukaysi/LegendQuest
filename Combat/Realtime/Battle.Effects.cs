@@ -704,7 +704,7 @@ public sealed partial class Battle
             }
             case Delivery.Save:
             {
-                var against = new ModContext { Other = f, Area = blow.Area };
+                var against = new ModContext { Other = f };
                 bool evasion = blow.Area && Any(t, Stat.Evasion, against);
                 bool made = Save(t, e.Save ?? Ability.Dexterity, Dc(f, skill), null, f, e.UndeadDisadvantage && t.Enemy?.Undead == true, type);
                 if (made && (!e.Half || evasion))
@@ -720,7 +720,7 @@ public sealed partial class Battle
 
         var context = new ModContext
         {
-            Other = t, Melee = kind == BlowKind.Melee, Ranged = kind == BlowKind.Ranged, Spell = kind == BlowKind.Spell, Area = blow.Area, Type = type,
+            Other = t, Melee = kind == BlowKind.Melee, Ranged = kind == BlowKind.Ranged, Spell = kind == BlowKind.Spell, Type = type,
             ClassSkill = skill?.Class is not null,
         };
 
@@ -733,7 +733,7 @@ public sealed partial class Battle
             amount += TakenExtra(t, f, context, crit);
             if (sneakReady)
             {
-                amount += Scaled(new DiceExpression(SneakDice, 6, 0), f.Level).Roll(_rng, "Sneak Attack", crit).Total;
+                amount += Scaled(new DiceExpression(SneakDice, 6, 0), f.Level).Roll(_rng, crit).Total;
                 f.LastSneakMs = NowMs;
             }
         }
@@ -792,15 +792,15 @@ public sealed partial class Battle
             attack ??= f.MainAttack;
             for (int i = 0; i < Math.Max(1, e.WeaponTimes); i++)
             {
-                amount += attack.Damage.Roll(_rng, attack.Name, crit).Total;
-                if (!attack.Extra.IsNone) amount += attack.Extra.Roll(_rng, attack.Name, crit).Total;
+                amount += attack.Damage.Roll(_rng, crit).Total;
+                if (!attack.Extra.IsNone) amount += attack.Extra.Roll(_rng, crit).Total;
             }
         }
-        if (!e.Dice.IsNone) amount += (e.Plus ? Scaled(e.Dice, f.Level) : e.Dice).Roll(_rng, "skill", crit).Total;
+        if (!e.Dice.IsNone) amount += (e.Plus ? Scaled(e.Dice, f.Level) : e.Dice).Roll(_rng, crit).Total;
         if (e.AddAbility is Ability ability) amount += f.Scores.Modifier(ability);
         if (e.AddCasting) amount += f.Scores.Modifier(f.CastingAbility);
         amount += e.LevelTimes * f.Level + e.Flat;
-        if (!e.VsUndead.IsNone && t?.Enemy?.Undead == true) amount += e.VsUndead.Roll(_rng, "undead", crit).Total;
+        if (!e.VsUndead.IsNone && t?.Enemy?.Undead == true) amount += e.VsUndead.Roll(_rng, crit).Total;
         return amount;
     }
 
@@ -809,9 +809,9 @@ public sealed partial class Battle
     {
         int total = 0;
         foreach ((StatMod mod, Fighter source) in Mods(t, Stat.TakenFromSource))
-            if (source == from && !mod.Dice.IsNone) total += mod.Dice.Roll(_rng, "curse", crit).Total + mod.Amount;
+            if (source == from && !mod.Dice.IsNone) total += mod.Dice.Roll(_rng, crit).Total + mod.Amount;
         foreach ((StatMod mod, Fighter _) in Mods(t, Stat.TakenFromAll))
-            total += (mod.Dice.IsNone ? 0 : mod.Dice.Roll(_rng, "mark", crit).Total) + mod.Amount;
+            total += (mod.Dice.IsNone ? 0 : mod.Dice.Roll(_rng, crit).Total) + mod.Amount;
         return total;
     }
 
@@ -901,7 +901,7 @@ public sealed partial class Battle
             ItemDefinition potion = BestPotion();
             if (potion is null) return false;
             Rules.Bag.Remove(potion.Id);
-            amount = potion.Heals.Roll(_rng, potion.Name).Total;
+            amount = potion.Heals.Roll(_rng).Total;
             amount += (int)Math.Round(amount * Sum(on, Stat.PotionPct, default) / 100.0);
             Emit(new BattleEvent { Kind = BattleEventKind.PotionDrunk, ActorId = on.Id, SkillId = Potion.Id, Text = $"{on.Name} drinks a {potion.Name}." });
         }

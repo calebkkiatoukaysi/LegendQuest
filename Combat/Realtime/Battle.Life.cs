@@ -57,7 +57,7 @@ public sealed partial class Battle
             return 0;
         }
 
-        var context = new ModContext { Other = source, Type = type, Area = area };
+        var context = new ModContext { Other = source, Type = type };
         if (!ignoreResistance)
         {
             if (Any(t, Stat.Resist, context)) amount /= 2;
@@ -536,9 +536,6 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>The Soul-Link's charges, 0 to 2: at two, either of the duo can spend it on the Soul-Link Strike.</summary>
-    public int SoulLinkCharge => _soulCharges;
-
     /// <summary>The other half of the duo, or null.</summary>
     internal Fighter PartnerOf(Fighter f) =>
         f.Id == Origins.You ? Find(Origins.SoulBound) : f.Id == Origins.SoulBound ? Find(Origins.You) : null;
@@ -615,7 +612,7 @@ public sealed partial class Battle
             f.GcdTotalMs = GcdLength(f);
             f.GcdUntilMs = NowMs + f.GcdTotalMs;
         }
-        var action = new ActionState { Skill = skill, Target = target, SoulLink = true, Partner = partner, Strikes = 1, Serial = (int)_sequence, Aim = target.Position };
+        var action = new ActionState { Skill = skill, Target = target, SoulLink = true, Partner = partner, Strikes = 1, Aim = target.Position };
         f.Action = action;
         f.Goal = null;
         BeginMotion(f, action);

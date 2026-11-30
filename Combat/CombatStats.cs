@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using LegendQuest.Characters;
 using LegendQuest.Items;
@@ -114,15 +113,11 @@ public static class CombatStats
 
         int proficiency = ClassCatalog.Get(member.Class).Proficient(item) ? LevelTable.Proficiency(member.Level) : 0;
 
-        var modifiers = new List<(string, int)> { (Abbreviation(ability), modifier) };
-        if (proficiency != 0) modifiers.Add(("PROF", proficiency));
-        if (item.AttackBonus != 0) modifiers.Add(("MAGIC", item.AttackBonus));
-
         bool twoHands = item.Has(WeaponProperty.Versatile) && slot == EquipmentSlot.MainHand && member.WornIn(EquipmentSlot.OffHand) is null;
         DiceExpression dice = twoHands && !item.VersatileDamage.IsNone ? item.VersatileDamage : item.Damage;
         int flat = (slot == EquipmentSlot.OffHand ? Math.Min(0, modifier) : modifier) + item.DamageBonus + WornDamageBonus(member);
 
-        return new AttackProfile(item.Name, modifier + proficiency + item.AttackBonus, modifiers, dice with { Bonus = dice.Bonus + flat },
+        return new AttackProfile(item.Name, modifier + proficiency + item.AttackBonus, dice with { Bonus = dice.Bonus + flat },
             item.DamageType, item.ExtraDamage, item.ExtraDamageType, AttackProfile.ReachOf(item.Properties), item.Properties);
     }
 
@@ -133,8 +128,7 @@ public static class CombatStats
     {
         int strength = scores.Modifier(Ability.Strength);
         int proficiency = LevelTable.Proficiency(level);
-        var modifiers = new List<(string, int)> { ("STR", strength), ("PROF", proficiency) };
-        return new AttackProfile("Unarmed Strike", strength + proficiency, modifiers,
+        return new AttackProfile("Unarmed Strike", strength + proficiency,
             new DiceExpression(0, 0, Math.Max(UnarmedDamage, UnarmedDamage + strength)), DamageType.Bludgeoning,
             DiceExpression.None, DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None);
     }
@@ -142,7 +136,7 @@ public static class CombatStats
     /// <summary>One of a foe's attacks, as a profile.</summary>
     /// <param name="attack">The attack from its stat block.</param>
     public static AttackProfile Of(EnemyAttack attack) =>
-        new(attack.Name, attack.Bonus, new List<(string, int)> { ("ATTACK", attack.Bonus) }, attack.Damage, attack.DamageType,
+        new(attack.Name, attack.Bonus, attack.Damage, attack.DamageType,
             DiceExpression.None, attack.DamageType, attack.Reach, attack.Properties);
 
     /// <summary>The damage bonus from anything worn that isn't a weapon (gauntlets of might), which every weapon hit gets.</summary>

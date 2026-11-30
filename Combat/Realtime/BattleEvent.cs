@@ -257,9 +257,6 @@ public enum FightOutcome
 
     /// <summary>Lost: the whole party is down.</summary>
     Lost,
-
-    /// <summary>Given up.</summary>
-    Conceded,
 }
 
 /// <summary>Who a fighter is to the fight.</summary>

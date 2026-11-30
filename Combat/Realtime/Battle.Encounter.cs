@@ -108,7 +108,7 @@ public sealed partial class Battle
 
         foreach (Fighter t in targets)
         {
-            int amount = ability.Damage.IsNone ? 0 : Math.Max(0, ability.Damage.Roll(_rng, run.Support.Name).Total);
+            int amount = ability.Damage.IsNone ? 0 : Math.Max(0, ability.Damage.Roll(_rng).Total);
             Emit(new BattleEvent
             {
                 Kind = BattleEventKind.SupportActed, ActorId = run.Support.Id, TargetId = t.Id, Amount = amount, DamageType = ability.Type, Position = Arena.SupportSpot,

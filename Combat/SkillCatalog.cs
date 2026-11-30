@@ -161,9 +161,6 @@ public static partial class SkillCatalog
     /// <param name="forms">The list to add them to.</param>
     static partial void AdvancedForms(List<FormDefinition> forms);
 
-    /// <summary>Every skill, in the order they were written.</summary>
-    public static IReadOnlyList<SkillDefinition> All => Rows;
-
     /// <summary>Whether there's a skill with this id.</summary>
     /// <param name="id">Which.</param>
     public static bool Exists(string id) => id is not null && ById.ContainsKey(id);
@@ -344,9 +341,6 @@ public sealed record ClassKit(SkillDefinition Auto, SkillDefinition Skill1, Skil
 {
     /// <summary>The bar's five class slots in order: the auto, the three skills, the ultimate.</summary>
     public IReadOnlyList<SkillDefinition> Bar => new[] { Auto, Skill1, Skill2, Skill3, Ultimate };
-
-    /// <summary>The two passives.</summary>
-    public IReadOnlyList<SkillDefinition> Passives => new[] { Passive1, Passive2 };
 
     /// <summary>All seven.</summary>
     public IReadOnlyList<SkillDefinition> All => new[] { Auto, Skill1, Skill2, Skill3, Ultimate, Passive1, Passive2 };

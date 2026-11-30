@@ -43,9 +43,6 @@ public sealed record BattleCommand(CommandKind Kind, string ActorId, string Targ
 
     /// <summary>Stop what you're doing: the walk, the queued skill, a cast.</summary>
     public static BattleCommand Stop(string actor) => new(CommandKind.Stop, actor);
-
-    /// <summary>Give the fight up.</summary>
-    public static BattleCommand Concede() => new(CommandKind.Concede, null);
 }
 
 /// <summary>What a BattleCommand asks for.</summary>
@@ -74,7 +71,4 @@ public enum CommandKind
 
     /// <summary>Stop.</summary>
     Stop,
-
-    /// <summary>Give up.</summary>
-    Concede,
 }

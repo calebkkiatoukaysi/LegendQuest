@@ -58,10 +58,6 @@ public sealed partial class Battle
     /// <param name="target">At whom, or null for the skill's own choice.</param>
     public string WhyNot(Fighter f, SkillDefinition skill, Fighter target = null) => Problem(f, skill, target);
 
-    /// <summary>A foe's threat table, highest first.</summary>
-    /// <param name="foe">The foe.</param>
-    public IReadOnlyList<ThreatEntry> Threat(Fighter foe) => foe.Threat;
-
     /// <summary>A boss's phases, for its frame's pips: the one it's in, how many it has, and the name of the one it's in.</summary>
     /// <param name="boss">The boss.</param>
     public PhaseView Phase(Fighter boss)

@@ -421,7 +421,6 @@ internal sealed class ActionState
     public int NextBlow;
     public int Strikes;
     public bool Partner;
-    public int Serial;
     public bool Echo;
 }
 

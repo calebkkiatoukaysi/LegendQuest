@@ -42,12 +42,6 @@ public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
     /// <summary>Whether it's None. A flat number isn't: it has something added.</summary>
     public bool IsNone => this == None;
 
-    /// <summary>The lowest it can roll: every die a 1.</summary>
-    public int Min => Count + Bonus;
-
-    /// <summary>The highest it can roll: every die on its top face.</summary>
-    public int Max => Count * Sides + Bonus;
-
     /// <summary>What it rolls on average: half of one more than the sides, for each die, plus the bonus.</summary>
     public double Average => Count * (Sides + 1) / 2.0 + Bonus;
 
@@ -78,25 +72,13 @@ public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
 
     /// <summary>Rolls it.</summary>
     /// <param name="random">Where the dice come from.</param>
-    /// <param name="source">Where the bonus comes from, as the log names it: the weapon, the potion.</param>
     /// <param name="critical">Whether it's a critical hit's damage, which rolls twice the dice and adds the bonus once.</param>
-    /// <returns>Every die, the bonus by its source if there is one, and the total.</returns>
-    public RollResult Roll(Random random, string source, bool critical = false)
+    /// <returns>The total.</returns>
+    public RollResult Roll(Random random, bool critical = false)
     {
-        var dice = new int[critical ? Count * 2 : Count];
         int total = Bonus;
-        for (int i = 0; i < dice.Length; i++)
-        {
-            dice[i] = Dice.Roll(random, Sides);
-            total += dice[i];
-        }
-
-        return new RollResult
-        {
-            Dice = dice,
-            Modifiers = Bonus == 0 ? Array.Empty<(string, int)>() : new (string, int)[] { (source, Bonus) },
-            Total = total,
-        };
+        for (int i = 0; i < (critical ? Count * 2 : Count); i++) total += Dice.Roll(random, Sides);
+        return new RollResult { Total = total };
     }
 
     /// <summary>Writes it the way Parse reads it: 2d6+3, 1d8, 1d10-1, or a flat 3.</summary>

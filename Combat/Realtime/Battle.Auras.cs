@@ -153,7 +153,7 @@ public sealed partial class Battle
     {
         int total = 0;
         foreach ((StatMod mod, Fighter from) in Mods(f, stat))
-            if (Counts(mod, f, context, from) && !mod.Dice.IsNone) total += mod.Dice.Roll(_rng, "aura").Total;
+            if (Counts(mod, f, context, from) && !mod.Dice.IsNone) total += mod.Dice.Roll(_rng).Total;
         return total;
     }
 
@@ -318,7 +318,7 @@ public sealed partial class Battle
             int level = aura.Source?.Level ?? 1;
             DiceExpression dice = definition.TickPlus ? Scaled(definition.TickDice, level) : definition.TickDice;
             int amount = 0;
-            for (int i = 0; i < aura.Stacks; i++) amount += Math.Max(0, dice.Roll(_rng, definition.Name).Total);
+            for (int i = 0; i < aura.Stacks; i++) amount += Math.Max(0, dice.Roll(_rng).Total);
             if (onDowned > 0) amount *= onDowned;
             Emit(new BattleEvent { Kind = BattleEventKind.AuraTicked, ActorId = aura.SourceId, TargetId = t.Id, AuraId = aura.Id, Amount = amount, Flags = HitFlags.Tick });
             if (definition.TickHeals) Heal(aura.Source ?? t, t, amount, aura.Skill, tick: true);
@@ -401,9 +401,6 @@ internal readonly struct ModContext
 
     /// <summary>Whether it's a spell (anything not a weapon blow).</summary>
     public bool Spell { get; init; }
-
-    /// <summary>Whether it's an area.</summary>
-    public bool Area { get; init; }
 
     /// <summary>The damage type, or null.</summary>
     public DamageType? Type { get; init; }
