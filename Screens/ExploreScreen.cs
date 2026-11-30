@@ -219,6 +219,7 @@ public partial class ExploreScreen : GameScreen
         if (HandleDebugInput(input)) return;
         if (HandleInventoryInput(input)) return;
         if (HandleJournalInput(input)) return;
+        if (HandleClassesInput(input)) return;
 
         if (_openMap.Occurred(input))
         {

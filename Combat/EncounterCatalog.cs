@@ -211,6 +211,15 @@ public static partial class EncounterCatalog
             Id = SideQuests.BanditsFight, Name = "The Tollroad Bandits", Victory = SideQuests.TollroadBeaten, Then = "sq-tollroad-bandits-after", Nonlethal = true, ExpectedLevel = 1,
             Foes = new[] { Npc("highwayman-hob", "hob", F(1)), Npc("highwayman", "toll-1", F(2)), Npc("highwayman", "toll-2", F(3)) },
         },
+        // The Watchblade's trial (10-classes.md §4.3): two of Hale's sergeants, whoever's learning it
+        // alone at rank 1, nonlethal. Fought where Hale is, on the Harbourside, since the Watch House
+        // isn't built; losing it is a line from Hale and another go, never game over.
+        new()
+        {
+            Id = "trial-watch", Name = "Two Rounds with the Watch", Kind = EncounterKind.Trial, Victory = "trial-watch-done", Then = "trial-watch-after",
+            Lost = "trial-watch-lost", Nonlethal = true, Alone = true, ExpectedLevel = 3,
+            Foes = new[] { Spawn("sergeant-brisk", F(1)), Spawn("watch-sergeant", F(2)) },
+        },
     };
 
     private static readonly Dictionary<string, EncounterDefinition> ById = new();

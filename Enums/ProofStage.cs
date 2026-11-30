@@ -119,4 +119,10 @@ public enum ProofStage
 
     /// <summary>Not part of the run: each side quest played start to finish, each a fresh game in the room its hook's in, then the journal with all four under way (LegendQuestGame.ProofQuests), asked for on its own (--proof &lt;dir&gt; Quests).</summary>
     Quests,
+
+    /// <summary>Not part of the run: the ten Act 1 advanced classes in your place in the raid on Thornbridge, each pressing its skills, its ultimate filmed, asked for on its own (--proof &lt;dir&gt; Advanced).</summary>
+    Advanced,
+
+    /// <summary>Not part of the run: the Act 1 trainers' screens, a class learned and switched to on the Classes page, and the Watchblade's trial fought (--proof &lt;dir&gt; Trainers).</summary>
+    Trainers,
 }

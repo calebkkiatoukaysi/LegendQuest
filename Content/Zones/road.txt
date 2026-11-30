@@ -158,6 +158,7 @@ door 1320 = barrow start · gate · "The Barrow" · id barrow
 spawn barrow = 1320 700 · facing right
 spawn mirewood = 2960 730 · facing left
 spawn fork-west = 160 730 · facing right
+npc mags = 2240 760 · cast mags · facing left · badge trainer · say "Rope! Salt! Liniment!|Duchess is resting. Don't wake her.|Lucky stones, two a copper. Unlucky ones free."
 npc woodcutter = 2821 689 · look 341 · name "A Woodcutter" · facing left · say "Sawed it through at first light. Took four of us.|Two of the lads went on into the Mirewood for oak. Not back yet.|Past here the trees have gone wrong. You'll see." · when a1-c1-02
 npc angler = 308 850 · look 257 · name "An Angler" · facing left · say "Shh. They're biting.|Caught a pike here once. This big. Bigger.|The stream comes down from the hills. Clean as anything."
 npc walker-a = 686 618 · look 207 · name "A Young Man" · facing right · say "Lovely day for it.|We walk out to the oak every rest day.|She says the oak's older than the city. I believe her."

@@ -257,6 +257,14 @@ public sealed class DialogueRunner
                     _events.Add(new DialogueEvent(DialogueEventKind.Item, effect.Id, effect.Amount));
                     break;
 
+                case EffectKind.Train:
+                    _events.Add(new DialogueEvent(DialogueEventKind.Train, effect.Id));
+                    break;
+
+                case EffectKind.ClassPoints:
+                    _game.LeaderMember.AddClassPoints(effect.Amount);
+                    break;
+
                 case EffectKind.SupportOff:
                 case EffectKind.FightAdd:
                 case EffectKind.FightGuest:

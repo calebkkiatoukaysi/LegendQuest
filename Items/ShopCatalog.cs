@@ -58,6 +58,14 @@ public static class ShopCatalog
                 "leather-boots", "dagger", "light-crossbow",
             },
         },
+
+        // Pedlar Mags's donkey packs, on the road: rope, salt and liniment, as she has it, which is
+        // potions, a cloak, boots and a walking stick.
+        new()
+        {
+            Id = "mags", Name = "Pedlar Mags", BuyMarkup = 1.15f,
+            Stock = new[] { ItemCatalog.HealingPotion, "alchemists-fire", "travelling-cloak", "leather-boots", "quarterstaff", "spear", "dagger" },
+        },
     };
 
     private static readonly Dictionary<string, ShopDefinition> ById = new();

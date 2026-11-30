@@ -49,6 +49,22 @@ public static class DialogueCatalog
         Act1Chapter3.BriskCamp,
         Act1Chapter3.BriskAfterRaid,
 
+        // The class trainers (10-classes.md §5.2), ahead of their old lines so they win once they teach.
+        Trainers.Hale,
+        Trainers.HaleAgain,
+        Trainers.WatchTrialAfter,
+        Trainers.WatchTrialLost,
+        Trainers.Tomas,
+        Trainers.TomasAgain,
+        Trainers.Odelle,
+        Trainers.OdelleAgain,
+        Trainers.Tamsin,
+        Trainers.TamsinAgain,
+        Trainers.Ilsa,
+        Trainers.IlsaAgain,
+        Trainers.Mags,
+        Trainers.MagsAgain,
+
         Act1Chapter1.FennickAfter,
         Scripts.Questeria.SoulBoundCity,
         Scripts.Questeria.InnkeeperWork,
@@ -166,6 +182,14 @@ public static class DialogueCatalog
         Companions.KaelJoined,
         Companions.KaelKnights,
         Companions.BrannockJoined,
+
+        // The companions' classes (10-classes.md §5.3), after all their other talks.
+        Trainers.Brannock,
+        Trainers.BrannockAgain,
+        Trainers.Mira,
+        Trainers.MiraAgain,
+        Trainers.Kael,
+        Trainers.KaelAgain,
     };
 
     /// <summary>Every script, in the order talking to someone looks through them: Table, then the generated scripts it doesn't hold.</summary>

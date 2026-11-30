@@ -412,6 +412,7 @@ public partial class ExploreScreen
             _cueTravel = null;
             then?.Invoke();
             OpenAwaitedShop();
+            OpenAwaitedTrainer();
             StartAwaitedFight();
             if (travel is null) return;
 
@@ -436,6 +437,10 @@ public partial class ExploreScreen
 
             case DialogueEventKind.Shop:
                 _shopAfterTalk = happened.Id;
+                break;
+
+            case DialogueEventKind.Train:
+                _trainAfterTalk = happened.Id;
                 break;
 
             case DialogueEventKind.Fight:

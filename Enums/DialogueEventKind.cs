@@ -43,4 +43,7 @@ public enum DialogueEventKind
 
     /// <summary>Someone went up a level. The id is theirs and the amount the level they reached, one event a level.</summary>
     LevelUp,
+
+    /// <summary>A trainer's screen is to open once the conversation's over. The id is the trainer's.</summary>
+    Train,
 }

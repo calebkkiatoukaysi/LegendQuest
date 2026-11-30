@@ -43,6 +43,9 @@ internal sealed class ArenaPlan
 
     /// <summary>Whether it opens your character sheet before the fight, for a shot of the class's kit, rank and class points.</summary>
     public bool SheetShot { get; init; }
+
+    /// <summary>For ArenaStart.Trainer, the trainer whose screen it opens and learns from, by TrainerCatalog id.</summary>
+    public string Trainer { get; init; }
 }
 
 /// <summary>How a bout's fight starts.</summary>
@@ -56,6 +59,9 @@ internal enum ArenaStart
 
     /// <summary>The pretend mouse goes over a field's foe and clicks it.</summary>
     Click,
+
+    /// <summary>A trainer's screen opens and you learn their class; its trial is fought if it has one, and then the Classes page switches you to it.</summary>
+    Trainer,
 }
 
 /// <summary>
@@ -182,6 +188,7 @@ public partial class ExploreScreen
     {
         if (plan.Start == ArenaStart.Saved || _arenaClock < ArenaSettle) return null;
         if (_arenaClock == ArenaSettle) return plan.Prefix + "-before.png";
+        if (plan.Start == ArenaStart.Trainer) return ArenaTrainer(plan, _arenaClock - ArenaSettle);
 
         // The sheet, opened the way C opens it, and put away again.
         int sheet = plan.SheetShot ? ArenaSheetFrames : 0;
@@ -209,6 +216,11 @@ public partial class ExploreScreen
     /// <summary>After a field fight's panel's put away: the party steps back from where the field stands, a shot of the room cleared, the party resting (R) with what it did to their hit points, and then one of the field filled again.</summary>
     private string ArenaAfter(ArenaPlan plan)
     {
+        if (plan.Start == ArenaStart.Trainer)
+        {
+            if (_arenaTaken.Add("after-trial")) _arenaClock = 0;
+            return ArenaAfterTrial(plan, _arenaClock);
+        }
         if (!plan.WaitForRespawn)
         {
             ArenaDone = true;
@@ -266,7 +278,7 @@ public partial class ExploreScreen
             _arenaEnding++;
             if (_arenaEnding == ProofFightEnding) return $"{plan.Prefix}-{(FightWon ? "won" : "lost")}.png";
             if (_arenaEnding < ProofFightEnding + ProofFightDismiss) return null;
-            if (plan.WaitForRespawn) ProofContinue();
+            if (plan.WaitForRespawn || plan.Start == ArenaStart.Trainer) ProofContinue();
             else ArenaDone = true;
             return null;
         }
@@ -419,4 +431,79 @@ public partial class ExploreScreen
 
     /// <summary>A prefix's last part, for a frame run's name: "boss/thornmother" is "thornmother".</summary>
     private static string Short(string prefix) => prefix[(prefix.LastIndexOf('/') + 1)..];
+}
+
+/// <summary>The proof run's Trainers stage: a trainer's screen, a class learned, its trial if it has one, and the Classes page switching to it.</summary>
+public partial class ExploreScreen
+{
+    /// <summary>The class the Trainers bout learned, to switch to on the Classes page.</summary>
+    private ClassId? _arenaLearned;
+
+    /// <summary>Before any trial: the trainer's screen, the class learned on it, and (with no trial) the Classes page.</summary>
+    /// <param name="plan">The bout.</param>
+    /// <param name="at">Frames since the room settled.</param>
+    private string ArenaTrainer(ArenaPlan plan, int at)
+    {
+        int settle = ProofScreenSettles;
+        if (at == 1)
+        {
+            _game.Gold = Math.Max(_game.Gold, 600);
+            OpenClasses(Rules.TrainerCatalog.Get(plan.Trainer));
+        }
+        if (at == settle) return plan.Prefix + "-trainer.png";
+        if (at == settle + 1 && Top<ClassTrainerScreen>() is ClassTrainerScreen screen)
+        {
+            _arenaLearned = screen.Picked;
+            screen.ProofAct();
+        }
+        if (at == settle * 2) return InCombat ? null : plan.Prefix + "-learned.png";
+        if (at == settle * 2 + 1) Top<ClassTrainerScreen>()?.ExitScreen();
+        return at > settle * 2 + 1 ? ArenaClassesPage(plan, at - settle * 2 - 1) : null;
+    }
+
+    /// <summary>After the trial: the line after it, then the Classes page.</summary>
+    private string ArenaAfterTrial(ArenaPlan plan, int at)
+    {
+        if (at == 40) return plan.Prefix + "-after.png";
+        if (at == 41)
+        {
+            foreach (StateManagement.GameScreen screen in ScreenManager.GetScreens())
+                if (screen is DialogueScreen) screen.ExitScreen();
+            _talking = false;
+        }
+        return at > 41 ? ArenaClassesPage(plan, at - 41) : null;
+    }
+
+    /// <summary>The Classes page (K) on the class learned, switching to it, and the room after with the class's weapon in hand.</summary>
+    private string ArenaClassesPage(ArenaPlan plan, int at)
+    {
+        int settle = ProofScreenSettles;
+        if (at == 10) OpenClasses(null);
+        if (at == 10 + settle && Top<ClassTrainerScreen>() is ClassTrainerScreen page && _arenaLearned is ClassId learned)
+        {
+            page.ProofPick(learned);
+            return plan.Prefix + "-classes.png";
+        }
+        if (at == 11 + settle) Top<ClassTrainerScreen>()?.ProofAct();
+        if (at == 10 + settle * 2) return plan.Prefix + "-switched.png";
+        if (at == 11 + settle * 2) Top<ClassTrainerScreen>()?.ExitScreen();
+        if (at == 40 + settle * 2)
+        {
+            ProofNote($"{plan.Prefix}: {LeaderMember().Name} is a {Rules.ClassCatalog.Get(LeaderMember().Class).Name} at rank {LeaderMember().Rank}, holding {LeaderMember().WornIn(EquipmentSlot.MainHand)?.Name ?? "nothing"}.");
+            ArenaDone = true;
+            return plan.Prefix + "-room.png";
+        }
+        return null;
+    }
+
+    private PartyMember LeaderMember() => _game.LeaderMember;
+
+    /// <summary>The topmost screen of a kind that's up, or null.</summary>
+    private T Top<T>() where T : StateManagement.GameScreen
+    {
+        T found = null;
+        foreach (StateManagement.GameScreen screen in ScreenManager.GetScreens())
+            if (screen is T each && !each.IsExiting) found = each;
+        return found;
+    }
 }

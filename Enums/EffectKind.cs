@@ -70,4 +70,10 @@ public enum EffectKind
 
     /// <summary>Puts something from the item catalogue in the bag (loot): the id is its ItemCatalog id and the amount how many.</summary>
     Loot,
+
+    /// <summary>The class trainer's screen opens once the talking's done (train): the id is the trainer's, in TrainerCatalog.</summary>
+    Train,
+
+    /// <summary>Class points to the equipped class of whoever you're controlling (cp +n): the amount's how many.</summary>
+    ClassPoints,
 }

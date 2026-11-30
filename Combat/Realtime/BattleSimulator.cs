@@ -274,6 +274,9 @@ public static partial class BattleSimulator
         return flags;
     }
 
+    /// <summary>The fights the classes table measures every class in: the story's, not a class trial, which is one class's own fight alone.</summary>
+    private static IEnumerable<EncounterDefinition> StoryFights => EncounterCatalog.All.Where(each => each.Kind != EncounterKind.Trial);
+
     // Judging.
 
     /// <summary>A kind of fight's targets on Balanced (11-combat.md §9.2).</summary>
@@ -398,7 +401,7 @@ public static partial class BattleSimulator
             var line = new ClassLine { Id = cls.Id, Name = cls.Name, Own = SkillCatalog.HasKit(cls.Id) };
             int topRank = 0;
             var used = new Dictionary<string, long>(StringComparer.Ordinal);
-            foreach (EncounterDefinition encounter in EncounterCatalog.All)
+            foreach (EncounterDefinition encounter in StoryFights)
             {
                 Tally tally = Fights(encounter, runs, difficulty, flagged: false, cls.Id);
                 MemberTally you = tally.Members.TryGetValue(Origins.You, out MemberTally found) ? found : null;
@@ -455,7 +458,7 @@ public static partial class BattleSimulator
             Console.WriteLine($"{line.Name,-20}{(line.Own ? "own" : "interim"),-9}{Pct(line.MeanWin),7}{line.Seconds / line.Fights,7:F0}{line.Dps / line.Fights,8:F1}{line.Hps / line.Fights,8:F1}{Pct(line.Threat / line.Fights),8}{Pct(line.Control / line.Fights),7}{line.Available / line.Fights,8:F1}{line.PressEvery / line.Fights,8:F1}{Pct(line.Ready / line.Fights),7}{line.Focus / line.Fights,6:F0}  {string.Join(", ", leads),-40}{(line.Own ? "" : "(info) ")}{(ok ? "PASS" : string.Join(", ", notes))}");
         }
         Console.WriteLine();
-        Console.WriteLine($"{"WON BY FIGHT",-20}{string.Join("", EncounterCatalog.All.Select(e => $"{e.Id.Split('-').Last(),12}"))}");
+        Console.WriteLine($"{"WON BY FIGHT",-20}{string.Join("", StoryFights.Select(e => $"{e.Id.Split('-').Last(),12}"))}");
         foreach (ClassLine line in lines) Console.WriteLine($"{line.Name,-20}{string.Join("", line.ByFight.Select(w => $"{Pct(w),12}"))}");
         Console.WriteLine($"Median class (own kits): {Pct(median)}. {(passed ? "Every class with a kit is within 5 points of it, and leads its party at something in half the fights or more." : "Some class is more than 5 points from it, or leads nothing.")}");
 
@@ -496,6 +499,7 @@ public static partial class BattleSimulator
         passed &= SelfTests.Mechanics();
         passed &= SelfTests.EveryFoeMove();
         passed &= SelfTests.NoStalls();
+        passed &= ClassSelfTests.Switching();
         Console.WriteLine(passed ? "SELFTEST PASS" : "SELFTEST FAIL");
         return passed;
     }
