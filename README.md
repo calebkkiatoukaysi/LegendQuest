@@ -111,9 +111,8 @@ a new game, then the Prologue: its card, the creation screen (you as you start, 
 each of its tabs), the question that picks your voice, the Soul-Bound as they start and then named,
 and the two paintings, the pier and the red moon. On the deck of the Gull's Wager it walks along to
 the red "!" at the bow, and the voyage gets read through, answering its questions, past the lookout
-seeing the sea-wraiths and the fight to Questeria at dawn. On the harbourside the arrival plays
-itself, its shots on its own clock: the ship sailing in, the sail coming in, tied up, the plank
-sliding out, the walk down it and along the quay, and Act 1's card. Then the red "!" over the Red
+seeing the sea-wraiths and the fight to Questeria at dawn. On the harbourside you land on the quay
+and Act 1's card is shot on its own clock. Then the red "!" over the Red
 Gulls, and a walk east into them: it tries talking first, the Persuade check comes up on the dice,
 it calls the Soul-Bound off Grell, and Captain Hale arrives; then through the fish market and up
 into the city. Questeria goes room by room. In the gate plaza, the Soul-Bound talking as you come
@@ -176,7 +175,7 @@ lever's pulled. A second switch, `--simulate`, fights an encounter headless (see
 | Making a character | **Up** and **down** pick a row, **left** and **right** change it, **Q** and **E** change the tab. On NAME, **Enter** and then type |
 | Conversations | **Enter**, **Space**, **E** or a click shows the rest of the line, then the next. At a question, **1** to **4**, a click, or the **arrows** and **Enter** |
 | The dice | **Space**, **Enter** or a click rolls, and the same again goes on |
-| The ship coming in | **Esc** skips it |
+| Act 1's card after landing | **Esc** skips it |
 | Anywhere | **F11** switches full screen on and off |
 | In a room | Hold **Alt** to see everything at once: every door's badge (a plain door's only shows under the mouse otherwise), every name, every way out's label and every glint on something still to use. A way out's label also shows once you're near it |
 | The zone map | **M** in a room shows the zone's rooms laid out the way they join, with their badges and "!"s. The **arrows** or the mouse pick a room, and **Enter** or a click jumps to it if you've been there, but not in a fight or a scene. **Tab** switches to the world, which is where it opens from a waypoint, to pick somewhere to travel to. **M** or **Esc** closes it |
@@ -197,6 +196,19 @@ back out, Y for the zone map, the right shoulder for the next in the party, the 
 for what Alt shows, X to put a tip away, and Start. In a fight a pad can walk and turn through the
 foes, but the bar (1 to 7), assist (T), the log (L) and resting (R) are the keyboard's and the
 mouse's for now.
+
+### Placeholder people
+
+Every walking person (you, the party, the cast, the townsfolk and the humanoid foes) is a plain grey
+mannequin for now. The figures were drawn by code (the pixel kit) or from Gemini's paintings, and the
+game's art is to be ChatGPT's, so they stand in until ChatGPT's own sprites for each character arrive
+(`docs/characters-for-ChatGPT.md`; `tools/pixel/cut_character.py` brings them in, and anyone with a
+sheet of their own is drawn from it). The skeleton still poses them, so walking, every skill and every
+blow's timing are exactly as they were. `Characters/Pixel/Mannequins.cs` does it, in the one place a
+figure's pixels are coloured (`PixelPoser`). The beasts and the dialogue portraits are ChatGPT's and
+are drawn as they are. While the mannequins are on, the world is always drawn as pixel art and the
+options don't offer the painted look. `LQ_MANNEQUINS=0` turns them off, to look at the old figures.
+The rest of the stand-in art (props, ground tiles, item icons) is under [Placeholders](#placeholders).
 
 ## Screens
 
@@ -1373,7 +1385,7 @@ when there isn't one gets their `say` line over their head instead.
 
 - **A line** has who says it (one of the cast, you, the Soul-Bound, a companion, the narrator in a
   colour of its own, a card big in the middle of the screen, or a chapter's card, the chapter's name
-  under the act the way the ship coming in ends on Chapter 1's), what they say, and a stage direction under
+  under the act the way landing at the harbour shows Chapter 1's), what they say, and a stage direction under
   their name. It can have conditions (it's skipped if they don't hold), effects for when it's said,
   where it goes next (the next line if it doesn't say), a painting or the quest board behind it, and
   a sound.
@@ -2033,7 +2045,7 @@ the hit-testing, the timers' wording, the fonts' marks and the sweep's frames.
 | `Tiles/ship.png` | `Tilemap` | The Gull's Wager's deck: planks, the rails, the hull, the hatch, the bow and the stern in blocks, the bowsprit, a lantern on the rail that swings, and the night sea, animated |
 | `Rooms/<zone>/<room>/*.png` | `RoomScene`, the zone map | Each room's sky (4x), far layer (2x), mid layer (3x) and foreground (4x), at art resolution and drawn at their scales with their parallax, and its 200x113 thumbnail. `doors.txt` beside them is where each door's doorway is painted, in canvas pixels |
 | `Tiles/interior.png` | `Tilemap` | Inside the buildings: wood and stone floors, a rug with its edges, the back wall's face (plaster over wainscoting, two tiles tall) and the tops of the walls |
-| The ship's and the inside's `Props/*.png` | `PropSprite` | The ship you arrive on, seven frames: under full sail with its wake, the sail hauling up, furled, and moored with its lines ashore. Its near rail with the gangplank, six frames of the gate opening and the plank sliding out. The rowing boat, the mast with its sails furled and the crow's nest, the lanterns, the wheel and coils of rope. Inside: the bar, tables, chairs and stools, the hearth and candle stands (lit), kegs, a wardrobe, bookshelves, a desk, an anvil and tool racks, tapestries and plants, cut from my props sheet, and a bed |
+| The ship's and the inside's `Props/*.png` | `PropSprite` | The ship in the harbour, moored with its lines ashore, and its near rail with the gangplank down (the other frames, from when it sailed in, aren't drawn since that scene went). The rowing boat, the mast with its sails furled and the crow's nest, the lanterns, the wheel and coils of rope. Inside: the bar, tables, chairs and stools, the hearth and candle stands (lit), kegs, a wardrobe, bookshelves, a desk, an anvil and tool racks, tapestries and plants, cut from my props sheet, and a bed |
 
 Text is drawn with `spectral-title` (Spectral Light, 92pt), `spectral-ui` (Spectral Medium, 26pt)
 and `spectral-detail` (Spectral Light, 17pt), letterspaced, the same faces as The Black Box. The
