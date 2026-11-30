@@ -99,7 +99,7 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>The paperdoll, full length: how much bigger than art pixels. And where their feet go on the deck, either way.</summary>
     private const float FigureScale = 11f;
-    private static readonly Vector2 FigureFeet = new(735f, 800f);
+    private static readonly Vector2 FigureFeet = new(665f, 800f);
 
     /// <summary>The paperdoll's face, blown up for the card: the head and shoulders of the frame facing down, and how big.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
@@ -142,11 +142,12 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>
     /// They stand in the open deck between the name card and the panel, so nothing on their head (horns,
-    /// antlers, tall ears) goes behind the card. Their scores are written under the card, with who they
+    /// antlers, tall ears) goes behind the card, and a hand held out to cast (a dagger in it) stops short
+    /// of the panel. Their scores are written under the card, with who they
     /// are; the preview's keys under their feet, no wider than the gap; each on a soft dark so it reads.
     /// </summary>
     private const float ScoresBelow = 12f, PreviewKeysY = 846f, PreviewKeysWidth = 400f;
-    private static readonly Rectangle UnderThem = new(555, 842, 360, 34);
+    private static readonly Rectangle UnderThem = new(485, 842, 360, 34);
     private const int UnderThemEnds = 40;
 
     /// <summary>A colour row's swatch: its size, the gap after it, and its frame.</summary>

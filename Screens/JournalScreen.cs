@@ -37,6 +37,9 @@ public class JournalScreen : GameScreen
     /// <summary>The gap under the heading, and round a row's two lines.</summary>
     private const float HeadingGap = 20f;
     private const int RowPadding = 14;
+
+    /// <summary>How big the line under a row's title is drawn, against the detail font: it gets two lines of its own.</summary>
+    private const float UnderScale = 0.85f;
     private const float LineGap = 6f;
     private const float SectionGap = 22f;
 
@@ -157,8 +160,11 @@ public class JournalScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>How tall a row of the list is: its two lines and the room round them.</summary>
-    private int RowHeight => _detailFont.LineSpacing * 2 + RowPadding;
+    /// <summary>How tall a row of the list is: its title, two lines under it and the room round them.</summary>
+    private int RowHeight => _detailFont.LineSpacing + (int)MathF.Ceiling(UnderLine * 2) + RowPadding;
+
+    /// <summary>How far apart the lines under a row's title are.</summary>
+    private float UnderLine => _detailFont.LineSpacing * UnderScale;
 
     /// <summary>Where the list starts, under the heading.</summary>
     private int ListTop => (int)(_bounds.Top + FormPanel.Padding + _font.LineSpacing + HeadingGap);
@@ -181,7 +187,8 @@ public class JournalScreen : GameScreen
         }
 
         int x = _bounds.Left + FormPanel.Padding + ListWidth + ColumnGap / 2;
-        spriteBatch.Draw(_pixel, new Rectangle(x, ListTop, 2, _bounds.Bottom - FormPanel.Padding * 2 - _detailFont.LineSpacing - ListTop), null,
+        int bottom = Math.Max(_bounds.Bottom - FormPanel.Padding * 2 - _detailFont.LineSpacing, RowBounds(_rows.Count - 1).Bottom);
+        spriteBatch.Draw(_pixel, new Rectangle(x, ListTop, 2, bottom - ListTop), null,
             Palette.Trim * (0.6f * alpha), 0f, Vector2.Zero, SpriteEffects.None, Layers.ButtonAccent);
     }
 
@@ -204,7 +211,7 @@ public class JournalScreen : GameScreen
                 Palette.FormShadow * alpha, rightAligned: true);
 
             string under = quest is null ? Quests.Chapter(_game.Flags) : done ? "Finished" : progress.Objective;
-            Text.Draw(spriteBatch, _detailFont, under, x, y + _detailFont.LineSpacing, Palette.Note * (0.9f * alpha), Palette.FormShadow * alpha, width: ListWidth - 34);
+            DrawUnder(spriteBatch, under, x, y + _detailFont.LineSpacing, ListWidth - 34, Palette.Note * (0.9f * alpha), Palette.FormShadow * alpha);
         }
 
         float footY = RowBounds(_rows.Count).Top + 10f;
@@ -214,6 +221,28 @@ public class JournalScreen : GameScreen
         {
             Text.Draw(spriteBatch, _detailFont, line, _bounds.Left + FormPanel.Padding + 6, footY, Palette.Note * (0.85f * alpha), Palette.FormShadow * alpha);
             footY += _detailFont.LineSpacing;
+        }
+    }
+
+    /// <summary>The line under a row's title, a little smaller than the title, on up to two lines, cut short with "..." past that.</summary>
+    private void DrawUnder(SpriteBatch spriteBatch, string text, float x, float y, float width, Color colour, Color shadow)
+    {
+        List<string> lines = Text.Wrap(text ?? string.Empty, _detailFont, width / UnderScale);
+        if (lines.Count > 2)
+        {
+            string last = lines[1];
+            while (last.Length > 0 && _detailFont.MeasureString(last + "...").X * UnderScale > width)
+            {
+                int space = last.LastIndexOf(' ');
+                last = last[..(space > 0 ? space : last.Length - 1)];
+            }
+            lines = new List<string> { lines[0], last.TrimEnd(',', ';', ' ') + "..." };
+        }
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var position = new Vector2(MathF.Round(x), MathF.Round(y + i * UnderLine));
+            spriteBatch.DrawString(_detailFont, lines[i], position + Palette.ShadowOffset, shadow, 0f, Vector2.Zero, UnderScale, SpriteEffects.None, Layers.TextShadow);
+            spriteBatch.DrawString(_detailFont, lines[i], position, colour, 0f, Vector2.Zero, UnderScale, SpriteEffects.None, Layers.Text);
         }
     }
 

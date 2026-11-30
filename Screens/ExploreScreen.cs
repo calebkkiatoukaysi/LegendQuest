@@ -553,6 +553,7 @@ public partial class ExploreScreen : GameScreen
         _room = _zone.Room(room);
         MapSpawn at = _room.Spawns[spawn];
         EnterRoom();
+        _toast.Clear(); // a line about the room you've left (the vault's plates) shouldn't follow you into the next
 
         Leader.Position = at.Feet;
         Leader.Facing = at.Facing;
