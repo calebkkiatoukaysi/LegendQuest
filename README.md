@@ -2042,7 +2042,41 @@ and `spectral-detail` (Spectral Light, 17pt), letterspaced, the same faces as Th
 
 ## Regenerating the art
 
-Every PNG in `Content/` is made by a script:
+### Placeholders
+
+The art that wasn't made in ChatGPT is a placeholder until ChatGPT paints it: the props, tilesets,
+item icons, paintings, creatures and character sheets that Claude's generators drew, and the
+character parts painted with Gemini. `docs/art-provenance.csv` says which (its `placeholder`
+column), and `ASSETS.md` credits each one as a placeholder and names the brief that asks for it.
+`tools/placeholders.py` writes them over the old pictures in place, at the same size and with the
+same alpha, so every frame, footprint and atlas rectangle still lines up and nothing in
+`Content.mgcb` or the game's data changes. A picture with transparency goes flat warm grey with a
+darker line inside its edge; an opaque picture or tile goes to a grey checker on its own grid. In
+the character atlases only the Gemini parts' rectangles change (and their dye masks are cleared),
+so ChatGPT's parts beside them stay as they are. The interface, the effects, ChatGPT's own art
+and the walkers' `.kit` files are left alone; the walkers are drawn as grey mannequins by the game.
+
+```
+python tools/placeholders.py --list    # what it changes and why
+python tools/placeholders.py           # writes them (a second run writes the same bytes)
+python tools/placeholders.py --check   # fails if one isn't a placeholder yet
+```
+
+To put real art back, bring ChatGPT's picture in through its pipeline (`tools/cut_supplied.py`,
+`tools/pixel/cut_character.py`, `tools/import_parts.py` and the rest), which overwrites the
+placeholder, then set its row in `docs/art-provenance.csv` to origin `chatgpt` and placeholder `no`
+and give it ChatGPT's credit in `ASSETS.md` (the script goes by the origin, so it leaves the file
+alone from then on); or, to have the old art back for now, rerun the file's generator.
+
+**Rerunning an old generator brings Claude's art back.** `tools/generate_*.py`,
+`tools/rooms/paint_tiles.py`, `tools/rooms/paint_props.py` and `tools/import_parts.py` (which cuts
+the Gemini parts again from `tools/source/characters/`) all write over the placeholders, and then
+`python tools/placeholders.py --check` fails. Run `python tools/placeholders.py` after one of them
+if the placeholders should stay.
+
+### The generators
+
+Every PNG in `Content/` was first made by a script:
 
 ```
 python tools/generate_ui.py           # button.png, panel.png, map-marks.png, cursors.png, dialogue-icons.png, markers.png and keycaps.png
