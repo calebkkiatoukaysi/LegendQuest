@@ -69,6 +69,9 @@ public class ClassTrainerScreen : GameScreen
         1, 1, ClassRanks.Skill2Rank, ClassRanks.Skill3Rank, ClassRanks.UltimateRank, ClassRanks.PassiveRank, ClassRanks.LastPassiveRank,
     };
 
+    /// <summary>The kit's seven in the order their ranks open them: the auto and skill 1, skills 2 and 3, the first passive, the ultimate, the last passive.</summary>
+    private static readonly int[] ByRank = { 0, 1, 2, 3, 5, 4, 6 };
+
     private readonly InputAction _close = new(new[] { Buttons.B, Buttons.Back }, new[] { Keys.Escape }, true);
     private readonly InputAction _classesKey = new(Array.Empty<Buttons>(), new[] { Keys.K }, true);
     private readonly InputAction _previousMember = new(new[] { Buttons.LeftShoulder }, new[] { Keys.Q }, true);
@@ -171,8 +174,8 @@ public class ClassTrainerScreen : GameScreen
         if (_nextMember.Occurred(input)) PickMember((_member + 1) % _game.Party.Count);
         if (_up.Occurred(input)) PickClass(_picked - 1);
         if (_down.Occurred(input)) PickClass(_picked + 1);
-        if (_left.Occurred(input)) _skill = (_skill + 6) % 7;
-        if (_right.Occurred(input)) _skill = (_skill + 1) % 7;
+        if (_left.Occurred(input)) _skill = ByRank[(Array.IndexOf(ByRank, _skill) + ByRank.Length - 1) % ByRank.Length];
+        if (_right.Occurred(input)) _skill = ByRank[(Array.IndexOf(ByRank, _skill) + 1) % ByRank.Length];
 
         Point mouse = input.MousePosition;
         if (input.MouseMoved || input.IsNewLeftClick)
@@ -379,16 +382,16 @@ public class ClassTrainerScreen : GameScreen
         IReadOnlyList<SkillDefinition> kit = SkillCatalog.Kit(id).All;
         int rank = Member.Knows(id) ? Member.RankIn(id) : 0;
         float y = SkillsTop();
-        for (int i = 0; i < kit.Count; i++)
+        foreach (int i in ByRank)
         {
-            if (kit[i] is null) continue;
+            if (i >= kit.Count || kit[i] is null) continue;
             yield return (kit[i], y, rank < OpensAt[i], i);
             y += _detailFont.LineSpacing;
         }
     }
 
     /// <summary>Where the skills start, under the class's name, role and training.</summary>
-    private float SkillsTop() => DetailColumn.Top + _font.LineSpacing + _detailFont.LineSpacing * 3 + 8;
+    private float SkillsTop() => DetailColumn.Top + _font.LineSpacing + _detailFont.LineSpacing * 4 + 8;
 
     // Drawing.
 
@@ -461,7 +464,10 @@ public class ClassTrainerScreen : GameScreen
         string hp = kind.HpModifier == 0 ? string.Empty : Separator + (kind.HpModifier > 0 ? "+" : "") + kind.HpModifier.ToString(CultureInfo.InvariantCulture) + "% hit points";
         Text.Draw(batch, _detailFont, kind.Role + hp, x, y, Palette.Note * alpha, Palette.Shadow * alpha, width: width);
         y += _detailFont.LineSpacing;
-        Text.Draw(batch, _detailFont, Training(kind), x, y, Palette.Note * alpha, Palette.Shadow * alpha, width: width);
+        (string armour, string weapons) = Training(kind);
+        Text.Draw(batch, _detailFont, armour, x, y, Palette.Note * alpha, Palette.Shadow * alpha, width: width);
+        y += _detailFont.LineSpacing;
+        Text.Draw(batch, _detailFont, weapons, x, y, Palette.Note * alpha, Palette.Shadow * alpha, width: width);
 
         int rank = Member.Knows(id) ? Member.RankIn(id) : 0;
         string skills = rank > 0 ? $"SKILLS  ·  {Member.Name.ToUpperInvariant()} IS RANK {rank}" : "SKILLS  ·  LEARNED AT RANK 1";
@@ -513,7 +519,7 @@ public class ClassTrainerScreen : GameScreen
     }
 
     /// <summary>What a class is trained in, in a line: its armour, shields, and weapons.</summary>
-    private static string Training(ClassDefinition kind)
+    private static (string Armour, string Weapons) Training(ClassDefinition kind)
     {
         string armour = kind.ArmourUpTo switch
         {
@@ -531,7 +537,7 @@ public class ClassTrainerScreen : GameScreen
             if (!weapons.Contains(name)) weapons.Add(name);
         }
         parts.Add(kind.MartialWeapons ? "every weapon" : "simple weapons");
-        return string.Join(", ", parts) + Separator + "Fights with: " + string.Join(", ", weapons);
+        return (string.Join(", ", parts) + ".", "Fights with " + string.Join(" and ", weapons) + ".");
     }
 
     /// <summary>What a skill costs in a fight, like "BONUS · 20 FOCUS · 9 S".</summary>

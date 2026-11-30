@@ -224,7 +224,7 @@ public static class Trainers
 
     private static DialogueNode IlsaTeaches() => new()
     {
-        Speaker = "ilsa", Line = "Three hundred to the Guild, and I'm to show you the first forms. Show, she said. Not teach. Please don't set the steps on fire.",
+        Speaker = "ilsa", Line = "Three hundred to the Guild, and I'm to show you the first forms. She was very firm that I show and don't teach. Please don't set the steps on fire.",
         Effects = new[] { DialogueEffect.Set(IlsaTaught), DialogueEffect.Train("thessaly") },
     };
 
