@@ -2,9 +2,15 @@
 
 All **29 source paintings** from the supplied batch brief are in
 `tools/source/pixel/`, with the requested names. Generated with the built-in
-ChatGPT image tool; the originals and selected repair attempts are preserved in
-`art/pixel-batch-1/`. This is the painting handoff for the converter described in
-the brief. It has not replaced the current game art.
+ChatGPT image tool. This was the painting handoff for the converter described in
+the brief.
+
+**Clean-up, 30 November 2026.** Only the Gull's Wager pictures were ever used (the
+deck's layers, since repainted by batch 2, and the life sheet the gull is cut
+from). The other 23 pilot pictures, which no tool converted and the game never
+loaded, were removed, and so was `art/pixel-batch-1/` (the originals, the repair
+attempts and the review sheets below). `generation.json` keeps every fingerprint.
+`check_batch_1.py` checks a pilot that is gone now.
 
 | Source group | Files | Export dimensions |
 |---|---:|---|

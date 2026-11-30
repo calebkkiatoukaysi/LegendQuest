@@ -21,3 +21,7 @@ Checkpoint:41/204 source drafts saved through leather pair, Leon, lodge ranger, 
 Checkpoint:50/204 source drafts saved, adding plate, three refugee outfits, road, royal guard/livery, scale and smith. Preserved patched clothing, tools, sun emblems, mail/scale construction and smith scorches. File/dimension/fingerprint and asset-credit checks pass; all new exports are native1024x1536. Geometry/key/palette-grid and runtime import remain pending. Next inventory51: studded armour.
 
 The owner stopped this queue and supplied docs/sprites-for-ChatGPT.md on26 November. Preserved59/204 repaint sources through villager-man; inventory60 remains next if this older queue is resumed. New work uses the separate tools/source/pixel/sprites path and bare templates. These earlier smooth source drafts are not the new pixel sprite exports.
+
+## Clean-up (30 November 2026)
+
+The 59 saved repaints (two body sheets and 57 outfits under tools/source/pixel/repaints/sheets and whole) were removed: none was ever converted or loaded by the game, the sprite brief (docs/pixel-sprites) superseded this queue, and the per-character sprites (docs/characters-for-ChatGPT.md) superseded that. Their records moved to `removed_images` in progress.json with every fingerprint kept; jobs.json still lists the queue.

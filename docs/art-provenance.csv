@@ -1,0 +1,968 @@
+path,category,origin,made_by,in_plan,evidence
+Content/Characters/Kit/armor-cast.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-court.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-foe.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-player.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-realm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-town.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/armor-trades.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/body.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/cape-realm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/cape.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/extra.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/face-foe.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/face.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/hair.kit,character,mixed,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; the named cast's seven hairstyles converted from ChatGPT's painted hair (tools/pixel/kit/convert.py, cast_grids.py); docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/helm-foe.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/helm-realm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/helm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/offhand-prop.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/offhand-realm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/offhand.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/weapon-prop.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/weapon-realm.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Kit/weapon.kit,character,code,tools/pixel/kit/build.py,yes,"native pixel kit drawn by code; docs/sprites-for-ChatGPT.md asks ChatGPT for every kit piece, and docs/characters-for-ChatGPT.md for the people"
+Content/Characters/Parts/armor-0.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 10 chatgpt, 2 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-1.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 1 chatgpt, 22 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-2.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 8 chatgpt, 15 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-3.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 6 chatgpt, 23 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-4.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 9 chatgpt, 30 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-5.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 12 chatgpt, 34 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-6.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 17 chatgpt, 42 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-7.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 18 chatgpt, 41 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-8.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 20 chatgpt, 43 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/armor-9.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 20 chatgpt, 44 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/base-0.png,character,chatgpt,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 4 chatgpt; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/cape-0.png,character,chatgpt,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 1 chatgpt; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/face-0.png,character,chatgpt,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 27 chatgpt; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/facial-0.png,character,gemini,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 72 gemini; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/helm-0.png,character,mixed,tools/import_parts.py,yes,"atlas page of painted parts from tools/source/characters (Story/13 parts brief): 62 chatgpt, 2 gemini; the people are asked for again in docs/characters-for-ChatGPT.md"
+Content/Characters/Parts/helm-1.png,character,chatgpt,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 46 chatgpt; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/marks-0.png,character,gemini,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 24 gemini; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/offhand-0.png,character,gemini,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 34 gemini; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/weapon-0.png,character,gemini,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 46 gemini; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Characters/Parts/weapon-1.png,character,gemini,tools/import_parts.py,yes,atlas page of painted parts from tools/source/characters (Story/13 parts brief): 47 gemini; the people are asked for again in docs/characters-for-ChatGPT.md
+Content/Combat/abilities.png,ui,code,tools/generate_combat_art.py,yes,drawn procedurally; Story/15: §5 ability icons
+Content/Combat/auras.png,ui,code,tools/generate_combat_art.py,no,drawn procedurally; Story/15: not listed
+Content/Combat/conditions.png,ui,code,tools/generate_combat_art.py,yes,drawn procedurally; Story/15: §6 condition icons
+Content/Combat/hud.png,ui,code,tools/generate_combat_art.py,yes,drawn procedurally; Story/15: §7 ui-combat-hud
+Content/Combat/skills.png,ui,code,tools/generate_combat_art.py,no,drawn procedurally; Story/15: not listed
+Content/Creatures/gloomfang.png,creature,chatgpt,tools/pixel/cut_creature.py,yes,"plan: docs/sprites-for-ChatGPT.md §11, Story/13 §8"
+Content/Creatures/hollowed-footman.png,creature,code,tools/generate_creatures.py,yes,"plan: Story/13 §7 recipe, docs/characters-for-ChatGPT.md (characters)"
+Content/Creatures/hollowed-hexer.png,creature,code,tools/generate_creatures.py,yes,"plan: Story/13 §7 recipe, docs/characters-for-ChatGPT.md (characters)"
+Content/Creatures/hollowed-sapper.png,creature,code,tools/generate_creatures.py,yes,"plan: Story/13 §7 recipe, docs/characters-for-ChatGPT.md (characters)"
+Content/Creatures/sea-wraith.png,creature,chatgpt,tools/pixel/cut_creature.py,yes,"plan: docs/sprites-for-ChatGPT.md §11, Story/13 §8"
+Content/Creatures/thornmother.png,creature,chatgpt,tools/pixel/cut_creature.py,yes,"plan: docs/sprites-for-ChatGPT.md §11, Story/13 §8"
+Content/Creatures/vault-construct.png,creature,chatgpt,tools/pixel/cut_creature.py,yes,"plan: docs/sprites-for-ChatGPT.md §11, Story/13 §7 recipe"
+Content/Items/icons.png,item-icon,code,tools/generate_items.py,yes,drawn procedurally; Story/15 §4 item icons: listed
+Content/Items/slots.png,ui,code,tools/generate_items.py,no,drawn procedurally; Story/15 §4 item icons: not listed
+Content/Paintings/bolts.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed
+Content/Paintings/glint.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed
+Content/Paintings/lantern.png,painting,chatgpt,tools/generate_paintings.py,no,sampled and recoloured from the title pictures in tools/source; Story/15 §9: not listed
+Content/Paintings/pier-memory-pier.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/pier-memory-sea.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/pier-memory-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/questeria-dawn-city.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/questeria-dawn-clouds.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/questeria-dawn-gulls.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed
+Content/Paintings/questeria-dawn-rail.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/questeria-dawn-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/red-moon-headland.png,painting,code,tools/generate_paintings.py,yes,drawn procedurally; Story/15 §9: listed
+Content/Paintings/red-moon-moon.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/red-moon-shore.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/red-moon-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed
+Content/Paintings/sigil.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed
+Content/Paintings/weather.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed
+Content/Paperdoll/Small/armour-chain-shirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-chain.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-hide.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-leather.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-padded.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-plate.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-robe.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-scale.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/armour-studded.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/beard-beard.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/beard-full.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/beard-moustache.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/beard-stubble.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/body.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/boots-iron.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/boots-leather.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/cape-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/cape-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/ears-bear.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/ears-hawk.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/ears-pointed.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/ears-wolf.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/face-freckled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/face-gentle.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/face-lashed.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/face-scarred.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/face-stern.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/gauntlets.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/gloves.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-bald.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-braid.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-cropped.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-long.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-tail.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hair-tousled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-bandana.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-circlet.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-crown.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-helm.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-hood.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/hat-tricorn.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/helm-cap.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/helm-circlet.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/helm-full.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/horns-curl.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/horns-swept.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/shield-heater.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/shield-round.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/skirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/tail-ember-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/tail-ember-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/tail-wolf-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/tail-wolf-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-axe.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-bow.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-crossbow.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-dagger.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-greatsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-hammer.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-longsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-mace.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-rapier.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-scimitar.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-shortsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-spear.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Small/weapon-staff.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-chain-shirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-chain.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-hide.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-leather.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-padded.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-plate.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-robe.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-scale.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/armour-studded.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/beard-beard.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/beard-full.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/beard-moustache.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/beard-stubble.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/body.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/boots-iron.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/boots-leather.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/cape-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/cape-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/ears-bear.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/ears-hawk.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/ears-pointed.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/ears-wolf.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/face-freckled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/face-gentle.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/face-lashed.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/face-scarred.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/face-stern.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/gauntlets.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/gloves.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-bald.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-braid.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-cropped.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-long.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-tail.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hair-tousled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-bandana.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-circlet.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-crown.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-helm.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-hood.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/hat-tricorn.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/helm-cap.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/helm-circlet.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/helm-full.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/horns-curl.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/horns-swept.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/shield-heater.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/shield-round.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/skirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/tail-ember-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/tail-ember-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/tail-wolf-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/tail-wolf-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-axe.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-bow.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-crossbow.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-dagger.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-greatsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-hammer.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-longsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-mace.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-rapier.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-scimitar.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-shortsword.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-spear.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/Stout/weapon-staff.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-chain-shirt.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-chain.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-hide.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-leather.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-padded.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-plate.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-robe.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-scale.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/armour-studded.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/beard-beard.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/beard-full.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/beard-moustache.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/beard-stubble.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/body.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/boots-iron.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/boots-leather.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/cape-back.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/cape-front.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/ears-bear.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/ears-hawk.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/ears-pointed.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/ears-wolf.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/face-freckled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/face-gentle.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/face-lashed.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/face-scarred.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/face-stern.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/gauntlets.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/gloves.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-bald.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-braid.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-cropped.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-long.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-tail.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hair-tousled.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-bandana.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-circlet.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-crown.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-helm.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-hood.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/hat-tricorn.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/helm-cap.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/helm-circlet.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/helm-full.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/horns-curl.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/horns-swept.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/shield-heater.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/shield-round.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/skirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/tail-ember-back.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/tail-ember-front.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/tail-wolf-back.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/tail-wolf-front.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-axe.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-bow.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-crossbow.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-dagger.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-greatsword.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-hammer.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-longsword.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-mace.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-rapier.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-scimitar.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-shortsword.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-spear.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/Paperdoll/weapon-staff.png,character,code,tools/generate_paperdoll.py,yes,gear drawn procedurally onto the youth's frames; the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6
+Content/People/baker.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/child.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/courier.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/elder.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/farmhand.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/flower-seller.png,character,chatgpt,tools/cut_supplied.py,yes,"townsfolk sheet cut from tools/source/npc-*.png; plan: docs/characters-for-ChatGPT.md (npcs), Story/13 §7 recipe"
+Content/People/maid.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/old-man.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/old-woman.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/pilgrim.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/porter.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/seamstress.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/smith.png,character,chatgpt,tools/cut_supplied.py,yes,"townsfolk sheet cut from tools/source/npc-*.png; plan: docs/characters-for-ChatGPT.md (npcs), Story/13 §7 recipe"
+Content/People/trader.png,character,chatgpt,tools/cut_supplied.py,yes,"townsfolk sheet cut from tools/source/npc-*.png; plan: docs/characters-for-ChatGPT.md (npcs), Story/13 §7 recipe"
+Content/People/traveller.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/weaver.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/People/youth.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe
+Content/Portraits/aldric.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/aldric; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/anselle.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/anselle; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/anvil-barkeep.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/anvil-barkeep; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brannock-clasps-gone.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brannock-clasps-gone; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brannock-sling.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brannock-sling; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brannock.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brannock; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brenna-protectorate.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brenna-protectorate; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brenna.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brenna; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/brisk.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/brisk; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/corra-young.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/corra-young; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/corra.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/corra; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/corwin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/corwin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/crane.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/crane; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/davin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/davin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/elara-crowned.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/elara-crowned; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/elara-field.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/elara-field; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/elara-hooded.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/elara-hooded; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/elara.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/elara; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/fennick.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/fennick; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/flower-seller.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/flower-seller; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/gannet.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/gannet; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/garrick.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/garrick; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/grell.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/grell; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hale-protectorate.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hale-protectorate; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hale.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hale; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/harrow.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/harrow; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hedda.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hedda; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hesper.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hesper; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hester.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hester; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/hobb.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/hobb; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/ide.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/ide; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/ilsa.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/ilsa; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/imra-vell.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/imra-vell; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/innkeeper.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/innkeeper; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/isadora.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/isadora; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/kael-shadow.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/kael-shadow; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/kael.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/kael; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/lark.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/lark; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/leon-furs.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/leon-furs; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/leon.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/leon; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/lise-aged.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/lise-aged; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/lookout.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/lookout; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/mags.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/mags; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/maleficio-sovereign.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/maleficio-sovereign; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/maleficio-young.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/maleficio-young; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/maleficio.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/maleficio; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/maren-elder.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/maren-elder; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/maud.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/maud; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/mira-young.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/mira-young; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/mira.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/mira; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/mordain.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/mordain; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/netty.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/netty; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/odelle.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/odelle; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/orla.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/orla; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/osric.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/osric; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/oswin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/oswin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/pell.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/pell; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/pip.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/pip; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/recruit.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/recruit; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/red-gull.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/red-gull; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/refugee-1.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/refugee-1; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/refugee-2.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/refugee-2; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/refugee-3.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/refugee-3; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/refugee-child.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/refugee-child; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/royal-guard.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/royal-guard; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/royal-messenger.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/royal-messenger; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/ruck.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/ruck; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/sera.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/sera; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/severin-cell.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/severin-cell; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/severin-unbound.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/severin-unbound; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/severin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/severin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/shopkeeper.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/shopkeeper; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/sister-vale.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/sister-vale; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/smith.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/smith; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/spice-seller.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/spice-seller; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/tamsin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/tamsin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/thessaly-crystal.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/thessaly-crystal; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/thessaly.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/thessaly; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/tobin-levy.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/tobin-levy; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/tobin.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/tobin; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/tomas.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/tomas; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/trader.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/trader; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/valencia-child.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/valencia-child; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/valencia-unhooded.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/valencia-unhooded; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/valencia.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/valencia; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/varkhul-unmasked.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/varkhul-unmasked; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/varkhul.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/varkhul; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/vesk.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/vesk; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/vorlaith.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/vorlaith; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/vreya.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/vreya; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Portraits/wren.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/wren; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed
+Content/Props/Painted/anvil.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/armchair.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/banner-blue.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/banner-pink.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bar-counter.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/barrel-flowers.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/barrel-salt.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/barrel-water.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/barrel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bed.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bedroll.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bench.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/black-crystal-purified.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/black-crystal-shattered.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/black-crystal.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/blossom-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bollard.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bones.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/book-crate.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bookshelf.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/booth.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/brazier.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bush-deep.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bush-flowers.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bush-pink.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bush-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/bush.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/campfire.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/candle-stand.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cargo-barrel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cargo-crate.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cask.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/chair.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/chalkboard.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cherry-tree-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/chest.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cookfire.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cot.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/courier-body.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crate-apples.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crate-onions.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crate-open.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crate-stack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crate.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/crystal-stone.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cypress-pot.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/cypress.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/dart-trap.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/dead-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/desk.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fallen-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fence-wood-post.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fence-wood.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fern.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fir-deep.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fir.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fish-stall.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/flower-cart.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/flowers-mixed.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/flowers-pink.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/flowers-white.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/fountain.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/gangplank.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/gloom-mushroom-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/gloom-mushroom.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/gold-pile-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/gold-pile.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/grass-tall.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/guard-statue.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/handcart.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/harbour-bell.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/hay-bale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/hearth.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/keep-arch.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/keg-stack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lamp-arm.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lamp-double.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lamp.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lantern-hanging.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lantern-post.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lantern-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/lever.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/log.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/mast.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/mushrooms-pale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/mushrooms.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/net-rack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/notice-board.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/oak-deep.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/oak-light.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/oak-pale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/oak-turning.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/oak.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/pillar-marble.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/planter.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/potted-plant.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/ranger-sign.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/refugee-bundle.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/relic-case-orb.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/relic-case.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/relic-shelf.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/rocks-mossy.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/rocks.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/root-wall.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/rope-coil.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/rope-posts.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/round-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/royal-desk.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/rubble-heap.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sack-pile.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sacks.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sapper-hole.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/satchel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sconce.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/ship-wheel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/ship.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/shop-counter.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/side-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sign.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/signpost-arrows.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/signpost.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/snag.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/stall-cloth.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/stall-teal.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/statue.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/stool.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/stump.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sun-banner.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sun-mosaic.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sun-throne.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/sunheart-pedestal.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tankard-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tapestry.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tar-pool.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tool-rack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/topiary.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tree-blackvein-bare.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tree-blackvein-pale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/tree-blackvein.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/urn-blue.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/urn.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/utensil-rack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-brazier.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-chest.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-lever.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-sconce.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-stair-shut.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/vault-stair.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/war-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/wardrobe.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/washing-line.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/waypoint.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/wildflowers-blue.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/wildflowers-yellow.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/wildflowers.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/wine-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/Painted/woodcutter-stump.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed
+Content/Props/anvil.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/armchair.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/bakery-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/bakery-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/bakery-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/bakery.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/banner-blue.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/banner-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/bar-counter.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/barrel-flowers.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/barrel-salt.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/barrel-water.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/barrel.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/bed.png,prop,code,tools/generate_interiors.py,yes,drawn by tools/generate_interiors.py; Story/15 props: listed
+Content/Props/bedroll.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/bench-iron.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/bench-plain.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/bench.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/black-crystal-purified.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/black-crystal-shattered.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/black-crystal.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/blossom-tree.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/bollard.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/bones.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/book-crate.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/bookshelf.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/booth.png,prop,code,tools/generate_interiors.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/brazier.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/bush-deep.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/bush-flowers.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/bush-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/bush-small.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/bush.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/campfire.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/candle-stand.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/cargo-barrel.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/cargo-crate.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/cask.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/chair.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/chalkboard.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/chapel-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/chapel-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/chapel-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/chapel.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/cherry-tree-small.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-garden.png; Story/15 props: listed
+Content/Props/cherry-tree.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/chest.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/city-gate.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed
+Content/Props/city-wall.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed
+Content/Props/cookfire.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/cot.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/cottage-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/cottage-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/cottage-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/cottage.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/courier-body.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/crate-apples.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/crate-onions.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/crate-open.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/crate-stack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/crate.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/crystal-pillar.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/crystal-stone.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/cypress-pot.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/cypress.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/dart-trap.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/dead-tree.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/desk.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/door.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/east-gate.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed
+Content/Props/fallen-tree.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/farmhouse.png,prop,chatgpt,tools/generate_meadow.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/fence-iron.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/fence-wood-post.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/fence-wood-side.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/fence-wood.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/fern.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/fir-deep.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/fir.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/fish-stall.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/fishmonger-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/fishmonger-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/fishmonger-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/fishmonger.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/flower-arch.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/flower-box.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/flower-cart.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/flowers-mixed.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/flowers-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/flowers-white.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/forge-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/forge-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/forge-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/forge.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/fountain.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/gangplank.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/garden-wall.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-garden.png; Story/15 props: listed
+Content/Props/gate.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/gilded-flagon-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/gilded-flagon-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/gilded-flagon-sign.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/gilded-flagon-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/gilded-flagon.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/gloom-mushroom-small.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/gloom-mushroom.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/gold-pile-small.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/gold-pile.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/grass-tall.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/great-oak.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/guard-statue.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/guildhall.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/handcart.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/harbour-bell.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/hay-bale.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/haystack.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/healer-station.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/hearth.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/house-awning-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-awning-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-awning-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-awning.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-ivy-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-ivy-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-ivy-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-ivy.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-rose-blue.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-rose-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-rose-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-rose.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-shop-blue.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-shop-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-shop-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-shop-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/house-shop.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/inn.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/keep-arch.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/keg-stack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/lamp-arm.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/lamp-double.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/lamp.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/lantern-hanging.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/lantern-post.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/lantern-small.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/lever.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/light-shaft.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/log.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/mast.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/mushrooms-pale.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/mushrooms.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/net-rack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/notice-board.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/oak-amber.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/oak-deep.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/oak-light.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/oak-pale.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/oak-turning.png,prop,chatgpt,tools/generate_mirewood.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/oak.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/palace.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed
+Content/Props/pillar-marble.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/planter-long.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/planter-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/planter-stone.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/planter.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/potted-plant.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/quarry-mouth.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/quest-board.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/ranger-bridge.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/ranger-sign.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/refugee-bundle.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/relic-case-orb.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/relic-case.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/relic-shelf.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/rocks-mossy.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/rocks.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/root-wall.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/rope-coil.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/rope-posts.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/round-table.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/rowboat.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/royal-desk.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/rubble-heap.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/rusty-anvil-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/rusty-anvil-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/rusty-anvil-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/rusty-anvil.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/sack-pile.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/sacks.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/sapper-hole.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sarcophagus.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/satchel.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/scarecrow.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sconce.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sewer-grate.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/ship-wheel.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/ship.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/shop-counter.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/side-table.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/sign.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/signpost-arrows.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/signpost.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/snag.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/stall-blue.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/stall-cloth.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/stall-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/stall-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/statue.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/stone-bridge.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/stool.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/stump.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/sun-banner.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sun-inlay.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sun-mosaic.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sun-throne.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/sunheart-pedestal.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/table.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/tankard-table.png,prop,code,tools/generate_interiors.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/tapestry.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/tar-pool.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/temple.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed
+Content/Props/tent-ragged-2.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/tent-ragged.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/tool-rack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/topiary.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/townhouse-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/townhouse-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/townhouse-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/townhouse.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/tree-blackvein-bare.png,prop,chatgpt,tools/generate_mirewood.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/tree-blackvein-pale.png,prop,chatgpt,tools/generate_mirewood.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/tree-blackvein.png,prop,chatgpt,tools/generate_mirewood.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/trough.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/turret-house-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/turret-house-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/turret-house-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/turret-house.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/urn-blue.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/urn.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/utensil-rack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/vault-brazier.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-chest.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-door.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-lever.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-sconce.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-stair-shut.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/vault-stair.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/war-table.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/wardrobe.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/warehouse-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/warehouse-plum.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/warehouse-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/warehouse.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed
+Content/Props/washing-line.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/washtub.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/watch-post.png,prop,chatgpt,tools/cut_supplied.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed"
+Content/Props/water-barrel.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/water-pump.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/waypoint.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/well-flowers.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed
+Content/Props/well-roofed.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed
+Content/Props/wheat.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/wildflowers-blue.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/wildflowers-yellow.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/wildflowers.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed
+Content/Props/windmill.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/wine-table.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed
+Content/Props/woodcutter-stump.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed
+Content/Rooms/Life/ash.png,fx,code,tools/rooms/paint_life.py,no,painted procedurally; Story/15 §10 room-life: not listed
+Content/Rooms/Life/candle.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/clouds.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/flag-pole.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/flag.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/flame.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/gull.png,fx,chatgpt,tools/pixel/life_sprites.py,yes,cut from the gull cells of tools/source/pixel/rooms/gulls-wager/deck/life-1.png; Story/15 §10 room-life: listed
+Content/Rooms/Life/leaf.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/mote.png,fx,code,tools/rooms/paint_life.py,no,painted procedurally; Story/15 §10 room-life: not listed
+Content/Rooms/Life/smoke.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/Life/sparkle.png,fx,code,tools/rooms/paint_life.py,yes,painted procedurally; Story/15 §10 room-life: listed
+Content/Rooms/bakery/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/bakery/inside; Story/14 lists the room
+Content/Rooms/bakery/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/bakery/inside; Story/14 lists the room
+Content/Rooms/barrow/hall/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/hall; Story/14 lists the room
+Content/Rooms/barrow/hall/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/hall; Story/14 lists the room
+Content/Rooms/barrow/side-room/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/side-room; Story/14 lists the room
+Content/Rooms/barrow/side-room/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/side-room; Story/14 lists the room
+Content/Rooms/barrow/steps/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/steps; Story/14 lists the room
+Content/Rooms/barrow/steps/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/barrow/steps; Story/14 lists the room
+Content/Rooms/chapel/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/chapel/inside; Story/14 lists the room
+Content/Rooms/chapel/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/chapel/inside; Story/14 lists the room
+Content/Rooms/cottage-a/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/cottage-a/inside; Story/14 lists the room
+Content/Rooms/cottage-a/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/cottage-a/inside; Story/14 lists the room
+Content/Rooms/cottage-b/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/cottage-b/inside; Story/14 lists the room
+Content/Rooms/cottage-b/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/cottage-b/inside; Story/14 lists the room
+Content/Rooms/docks/fish-market/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/fish-market (fitted on art/rooms/generated/docks/fish-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/fish-market/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/fish-market (fitted on art/rooms/generated/docks/fish-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/fish-market/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/fish-market (fitted on art/rooms/generated/docks/fish-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/fish-market/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/fish-market (fitted on art/rooms/generated/docks/fish-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/fish-market/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/fish-market (fitted on art/rooms/generated/docks/fish-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/harbourside/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/harbourside (fitted on art/rooms/generated/docks/harbourside); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/harbourside/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/harbourside (fitted on art/rooms/generated/docks/harbourside); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/harbourside/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/harbourside (fitted on art/rooms/generated/docks/harbourside); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/harbourside/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/harbourside (fitted on art/rooms/generated/docks/harbourside); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/harbourside/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/harbourside (fitted on art/rooms/generated/docks/harbourside); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/pier/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/pier (fitted on art/rooms/generated/docks/pier); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/pier/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/pier (fitted on art/rooms/generated/docks/pier); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/pier/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/pier (fitted on art/rooms/generated/docks/pier); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/pier/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/pier (fitted on art/rooms/generated/docks/pier); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/docks/pier/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/docks/pier (fitted on art/rooms/generated/docks/pier); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/forge/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/forge/inside; Story/14 lists the room
+Content/Rooms/forge/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/forge/inside; Story/14 lists the room
+Content/Rooms/gilded-flagon/taproom/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/gilded-flagon/taproom; Story/14 lists the room
+Content/Rooms/gilded-flagon/taproom/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/gilded-flagon/taproom; Story/14 lists the room
+Content/Rooms/gulls-wager/deck/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/gulls-wager/deck (fitted on art/rooms/generated/gulls-wager/deck); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/gulls-wager/deck/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/gulls-wager/deck (fitted on art/rooms/generated/gulls-wager/deck); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/gulls-wager/deck/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/gulls-wager/deck (fitted on art/rooms/generated/gulls-wager/deck); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/gulls-wager/deck/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/gulls-wager/deck (fitted on art/rooms/generated/gulls-wager/deck); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/gulls-wager/deck/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/gulls-wager/deck (fitted on art/rooms/generated/gulls-wager/deck); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood-quarry/cut/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/cut; Story/14 lists the room
+Content/Rooms/mirewood-quarry/cut/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/cut; Story/14 lists the room
+Content/Rooms/mirewood-quarry/floor/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/floor; Story/14 lists the room
+Content/Rooms/mirewood-quarry/floor/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/floor; Story/14 lists the room
+Content/Rooms/mirewood-quarry/lip/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/lip; Story/14 lists the room
+Content/Rooms/mirewood-quarry/lip/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/mirewood-quarry/lip; Story/14 lists the room
+Content/Rooms/mirewood/camp/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/camp (fitted on art/rooms/generated/mirewood/camp); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/camp/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/camp (fitted on art/rooms/generated/mirewood/camp); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/camp/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/camp (fitted on art/rooms/generated/mirewood/camp); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/camp/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/camp (fitted on art/rooms/generated/mirewood/camp); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/deep/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/deep (fitted on art/rooms/generated/mirewood/deep); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/deep/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/deep (fitted on art/rooms/generated/mirewood/deep); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/deep/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/deep (fitted on art/rooms/generated/mirewood/deep); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/deep/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/deep (fitted on art/rooms/generated/mirewood/deep); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/edge/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/edge (fitted on art/rooms/generated/mirewood/edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/edge/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/edge (fitted on art/rooms/generated/mirewood/edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/edge/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/edge (fitted on art/rooms/generated/mirewood/edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/edge/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/edge (fitted on art/rooms/generated/mirewood/edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/mirewood/edge/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/mirewood/edge (fitted on art/rooms/generated/mirewood/edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/old-crown-vault/entrance/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/entrance; Story/14 lists the room
+Content/Rooms/old-crown-vault/entrance/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/entrance; Story/14 lists the room
+Content/Rooms/old-crown-vault/halls/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/halls; Story/14 lists the room
+Content/Rooms/old-crown-vault/halls/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/halls; Story/14 lists the room
+Content/Rooms/old-crown-vault/strongroom/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/strongroom; Story/14 lists the room
+Content/Rooms/old-crown-vault/strongroom/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/strongroom; Story/14 lists the room
+Content/Rooms/old-crown-vault/treasury/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/treasury; Story/14 lists the room
+Content/Rooms/old-crown-vault/treasury/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/old-crown-vault/treasury; Story/14 lists the room
+Content/Rooms/questeria/festival-square/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/festival-square (fitted on art/rooms/generated/questeria/festival-square); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/festival-square/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/festival-square (fitted on art/rooms/generated/questeria/festival-square); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/festival-square/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/festival-square (fitted on art/rooms/generated/questeria/festival-square); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/festival-square/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/festival-square (fitted on art/rooms/generated/questeria/festival-square); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/festival-square/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/festival-square (fitted on art/rooms/generated/questeria/festival-square); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/gate-plaza/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/gate-plaza (fitted on art/rooms/generated/questeria/gate-plaza); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/gate-plaza/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/gate-plaza (fitted on art/rooms/generated/questeria/gate-plaza); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/gate-plaza/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/gate-plaza (fitted on art/rooms/generated/questeria/gate-plaza); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/gate-plaza/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/gate-plaza (fitted on art/rooms/generated/questeria/gate-plaza); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/gate-plaza/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/gate-plaza (fitted on art/rooms/generated/questeria/gate-plaza); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/lantern-market/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/lantern-market (fitted on art/rooms/generated/questeria/lantern-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/lantern-market/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/lantern-market (fitted on art/rooms/generated/questeria/lantern-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/lantern-market/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/lantern-market (fitted on art/rooms/generated/questeria/lantern-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/lantern-market/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/lantern-market (fitted on art/rooms/generated/questeria/lantern-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/lantern-market/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/lantern-market (fitted on art/rooms/generated/questeria/lantern-market); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/sunspire-steps/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/sunspire-steps (fitted on art/rooms/generated/questeria/sunspire-steps); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/sunspire-steps/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/sunspire-steps (fitted on art/rooms/generated/questeria/sunspire-steps); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/sunspire-steps/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/sunspire-steps (fitted on art/rooms/generated/questeria/sunspire-steps); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/sunspire-steps/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/sunspire-steps (fitted on art/rooms/generated/questeria/sunspire-steps); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/sunspire-steps/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/sunspire-steps (fitted on art/rooms/generated/questeria/sunspire-steps); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/thornbridge-gate/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/thornbridge-gate (fitted on art/rooms/generated/questeria/thornbridge-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/thornbridge-gate/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/thornbridge-gate (fitted on art/rooms/generated/questeria/thornbridge-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/thornbridge-gate/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/thornbridge-gate (fitted on art/rooms/generated/questeria/thornbridge-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/thornbridge-gate/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/thornbridge-gate (fitted on art/rooms/generated/questeria/thornbridge-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/questeria/thornbridge-gate/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/questeria/thornbridge-gate (fitted on art/rooms/generated/questeria/thornbridge-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/farmland/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/farmland (fitted on art/rooms/generated/road/farmland); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/farmland/fore.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/farmland (fitted on art/rooms/generated/road/farmland); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/farmland/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/farmland (fitted on art/rooms/generated/road/farmland); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/farmland/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/farmland (fitted on art/rooms/generated/road/farmland); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/farmland/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/farmland (fitted on art/rooms/generated/road/farmland); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/fork/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/fork (fitted on art/rooms/generated/road/fork); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/fork/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/fork (fitted on art/rooms/generated/road/fork); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/fork/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/fork (fitted on art/rooms/generated/road/fork); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/road/fork/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/road/fork (fitted on art/rooms/generated/road/fork); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/rusty-anvil/bar/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/rusty-anvil/bar; Story/14 lists the room
+Content/Rooms/rusty-anvil/bar/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/rusty-anvil/bar; Story/14 lists the room
+Content/Rooms/shop/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/shop/inside; Story/14 lists the room
+Content/Rooms/shop/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/shop/inside; Story/14 lists the room
+Content/Rooms/sunspire-keep/great-hall/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/sunspire-keep/great-hall; Story/14 lists the room
+Content/Rooms/sunspire-keep/great-hall/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/sunspire-keep/great-hall; Story/14 lists the room
+Content/Rooms/thornbridge/camp-gate/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/camp-gate (fitted on art/rooms/generated/thornbridge/camp-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/camp-gate/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/camp-gate (fitted on art/rooms/generated/thornbridge/camp-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/camp-gate/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/camp-gate (fitted on art/rooms/generated/thornbridge/camp-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/camp-gate/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/camp-gate (fitted on art/rooms/generated/thornbridge/camp-gate); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/river-edge/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/river-edge (fitted on art/rooms/generated/thornbridge/river-edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/river-edge/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/river-edge (fitted on art/rooms/generated/thornbridge/river-edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/river-edge/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/river-edge (fitted on art/rooms/generated/thornbridge/river-edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/river-edge/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/river-edge (fitted on art/rooms/generated/thornbridge/river-edge); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/tents/far.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/tents (fitted on art/rooms/generated/thornbridge/tents); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/tents/mid.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/tents (fitted on art/rooms/generated/thornbridge/tents); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/tents/sky.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/tents (fitted on art/rooms/generated/thornbridge/tents); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/thornbridge/tents/thumb.png,room,chatgpt,tools/rooms/cut_pixel_room.py,yes,cut from tools/source/pixel/rooms/thornbridge/tents (fitted on art/rooms/generated/thornbridge/tents); Story/14 lists the room; batch 2 pixel redraw (docs/pixel-art-batch-2-for-ChatGPT.md)
+Content/Rooms/warehouse/inside/mid.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/warehouse/inside; Story/14 lists the room
+Content/Rooms/warehouse/inside/thumb.png,room,chatgpt,tools/rooms/cut_room.py,yes,cut from art/rooms/generated/warehouse/inside; Story/14 lists the room
+Content/Tiles/crypt.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/forest.png,tile,code,tools/rooms/paint_tiles.py,no,painted procedurally; Story/14 tile cards: none for this tileset
+Content/Tiles/interior.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/keep.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/meadow.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/mirewood.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/quarry.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/questeria.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/ship.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Tiles/vault.png,tile,code,tools/rooms/paint_tiles.py,yes,painted procedurally; Story/14 tile cards: this tileset
+Content/Title/banner.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-banner
+Content/Title/city.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-city
+Content/Title/clouds.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-clouds
+Content/Title/foreground.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-foreground
+Content/Title/island.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-far
+Content/Title/petal.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-petal
+Content/Title/sky.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-sky
+Content/Title/spire.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-spire
+Content/Title/waterfall.png,painting,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/title-*.png; Story/15 §8: title-waterfall
+Content/button.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/button.png
+Content/character-palettes.png,character,chatgpt,tools/generate_paperdoll.py,no,"colour ramps sampled from the youth in tools/source/npc-townsperson.png; palette data, no brief asks for it"
+Content/cursors.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/cursors.png
+Content/dialogue-icons.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/dialogue-icons.png
+Content/gear-palettes.png,character,code,tools/generate_paperdoll.py,no,"colour ramps written by code; palette data, no brief asks for it"
+Content/glow.png,fx,code,tools/generate_world.py,no,drawn by code; no brief asks for it
+Content/indicators.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/indicators.png
+Content/keycaps.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/keycaps.png
+Content/map-marks.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/map-marks.png
+Content/markers.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/markers.png
+Content/mote.png,fx,code,tools/generate_world.py,no,drawn by code; no brief asks for it
+Content/panel.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/panel.png
+Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; no brief asks for it
+Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame"

@@ -2,7 +2,7 @@
 
 The 265 prompts are parsed from the supplied batch document. Generation follows the 195 outdoor pictures in story order; characters follow those, then the remaining 70 interior pictures. The helper records dependencies, original exports, prompt text and SHA-256 fingerprints. Every picture uses a separate built-in image-generation call, grouped into uninterrupted working batches where possible.
 
-The deck's 15 source pictures are saved at 1536 × 1024. Its batch-1 pilot exports are preserved in `art/pixel-batch-2-rooms/preserved-batch-1/`; the original batch-1 generation files and provenance also remain. New room sources replace only the requested source paths, not runtime content.
+The deck's 15 source pictures are saved at 1536 × 1024. Its batch-1 pilot exports (`art/pixel-batch-2-rooms/preserved-batch-1/`) and the batch-1 generation files were removed in the 2026-11-30 clean-up; their fingerprints remain in docs/pixel-art-batch-1/generation.json. New room sources replace only the requested source paths, not runtime content.
 
 These are source drafts. The key-colour report found near-magenta rather than exact #FF00FF in generated cutouts. Exact keying, flat palette/grid conversion, pixel registration, panel overlap and composite reconstruction require review before import. The sky bands also retain tonal variation. No acceptance or runtime integration is implied by the file/fingerprint check. Foreground dimensions and door clearance need the final registration pass.
 
