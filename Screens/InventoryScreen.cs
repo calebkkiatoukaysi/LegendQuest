@@ -158,6 +158,9 @@ public class InventoryScreen : GameScreen
     private readonly List<PartyMember> _members = new();
     private readonly int _partyCount;
     private readonly List<Texture2D> _sheets = new();
+
+    /// <summary>Each one's figure as the rooms and the fight draw them, for the face on their card (the HUD's portrait, not the old paperdoll's), or null.</summary>
+    private readonly List<ImportedFigure> _faces = new();
     private readonly Dictionary<EquipmentSlot, Rectangle> _slots = new();
     private readonly List<Rectangle> _tiles = new();
     private readonly ItemGrid _grid = new(new Point(PagePanel.Center.X - ItemGrid.WidthOf(GridColumns) / 2, PagePanel.Top + GridTop), GridColumns, GridRows, 0);
@@ -258,7 +261,11 @@ public class InventoryScreen : GameScreen
         _detailFont = _content.Load<SpriteFont>("spectral-detail");
         _glow = _content.Load<Texture2D>("glow");
 
-        foreach (PartyMember member in _members) _sheets.Add(Bake(member));
+        foreach (PartyMember member in _members)
+        {
+            _sheets.Add(Bake(member));
+            _faces.Add(ImportedArt.For(member));
+        }
         LayOut();
         Refill();
         _sheet.Show(Member, SheetArea());
@@ -335,7 +342,7 @@ public class InventoryScreen : GameScreen
         _panel.DrawVeil(spriteBatch, alpha, FormPanel.FullVeil);
         _panel.Draw(spriteBatch, MemberPanel, alpha);
         _panel.Draw(spriteBatch, PagePanel, alpha);
-        _rail.DrawCards(spriteBatch, _members, _sheets, _partyCount, _selected, _hoveredCard, alpha);
+        _rail.DrawCards(spriteBatch, _members, _sheets, _partyCount, _selected, _hoveredCard, alpha, _faces);
         DrawSlots(spriteBatch, alpha);
         foreach (Rectangle tile in _tiles) _statTiles.DrawTile(spriteBatch, tile, alpha);
         if (_page == InventoryPage.Bag) _grid.DrawCells(spriteBatch, _icons, _spot == InventorySpot.Bag ? _index : -1, alpha);
@@ -671,6 +678,7 @@ public class InventoryScreen : GameScreen
         int index = _members.IndexOf(member);
         _sheets[index].Dispose();
         _sheets[index] = Bake(member);
+        _faces[index] = ImportedArt.For(member);
 
         Refill();
         _sheet.Show(Member, SheetArea());
