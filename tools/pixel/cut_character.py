@@ -1,0 +1,628 @@
+"""
+Brings ChatGPT's character sprites (docs/characters-for-ChatGPT.md, written by sprites_v2_prompts.py)
+into the game: one command, run whenever pictures arrive, in any order.
+
+    python tools/pixel/cut_character.py                # everything there's a picture for
+    python tools/pixel/cut_character.py sera tomas     # just these (the rest already cut are kept)
+    python tools/pixel/cut_character.py --out <folder> # somewhere else; nothing is registered
+
+The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's cards give:
+
+- characters/<id>.moves.png and <id>.fight.png: 1536 x 1024, flat magenta, 4 x 2 cells of 384 x 512,
+  one figure each facing right, feet 40 px above the cell's bottom, about 400 px tall. Moves: stand,
+  breathe, walk A to D, run, talk. Fight: ready, wind-up, strike, special, block, hurt, down, victory.
+- npcs/<id>.stand.png: 4 x 1 cells of 384 x 1024: stand, breathe (a blink), talk, step.
+- heroes/hero-<class>-<base>.moves.png and .fight.png: the player's and the Soul-Bound's class
+  sprites, bald, the skin in the four fixed tones and blue irises, which stay exact so the game can
+  recolour them (and the hair goes on top, below).
+- hero-hair/<style>-<base>.moves.png and .fight.png: a hairstyle painted in greys on the hair template
+  this tool writes (hero-hair/templates/hero-head-<base>.<sheet>.png) once a base's first hero is cut.
+- portrait-parts/*.png: the player's portrait layers (tools/pixel/cut_portrait_parts.py, run from here).
+
+For each figure sheet it (the same way as tools/pixel/cut_creature.py):
+
+1. takes the picture off its magenta and finds the figures, one per cell by where their middle is;
+2. sizes them all by the one scale that makes the standing figure the character's height: about
+   100 art pixels for a grown-up (ImportedArt.RoomHeight, two room pixels to an art pixel) times their
+   recipe's height (Content/Characters/Parts/parts.json: Brannock and Grell 0.85, Sera 1.04);
+3. stands each on the feet line, placed across as it was placed in its cell, so a lunge stays a lunge;
+4. makes it pixel art the way the rooms are (tools/rooms/cut_pixel_room.py's majority colour per cell,
+   one palette per character), at one texel to an art pixel, the pixel kit's pixel;
+5. writes Content/People/v2/<id>.png (a row of FRAME-sized frames facing right, moves then fight, or
+   the four standing frames) and Content/People/v2/people.json, which the game reads
+   (Characters/People/PeopleArt.cs): the frame, the feet, how many frames each sheet has, each hero
+   frame's head box and the exact skin and iris colours to recolour;
+6. rewrites its sections of Content/Content.mgcb and ASSETS.md (the sources' lines too).
+
+A hero's head box is its biggest patch of the fixed skin tones; a hair layer's frames are cut with the
+same placement as the hero the template was made from, and the game moves each onto the head of
+whichever class it's drawn on. Deterministic. Needs numpy, scipy and Pillow.
+
+Written by Caleb Kiatoukaysi for Legend Quest.
+"""
+
+import argparse
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+from scipy import ndimage as ndi
+from scipy.cluster.vq import kmeans2
+from scipy.spatial import cKDTree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "rooms"))
+sys.path.insert(0, os.path.join(HERE, ".."))
+import sourcekit as sk  # noqa: E402
+from cut_creature import key_out  # noqa: E402
+from cut_pixel_room import ART, DARK_LUMA, DARK_WEIGHT, SOLID, tidy  # noqa: E402
+from import_character import rewrite  # noqa: E402
+
+ROOT = sk.ROOT
+SOURCES = os.path.join(ROOT, "tools", "source", "pixel", "sprites-v2")
+OUT = os.path.join(ROOT, "Content", "People", "v2")
+MANIFEST = "people.json"
+PARTS = os.path.join(ROOT, "Content", "Characters", "Parts", "parts.json")
+MGCB = os.path.join(ROOT, "Content", "Content.mgcb")
+ASSETS = os.path.join(ROOT, "ASSETS.md")
+
+#: A frame, in texels (one texel is one art pixel, half a world pixel: the pixel kit's), and where the
+#: feet are in it. Everything a cell holds at the brief's scale (384 x 512 at four picture pixels to an
+#: art pixel is 96 x 128) fits, lying down too.
+FRAME = (144, 144)
+FEET = (72, 140)
+#: A grown-up's height in art pixels: ImportedArt.RoomHeight (196 room pixels) at two to an art pixel.
+STANDARD = 98
+#: The cutter works at twice the texels and pixelate halves it.
+WORK = ART
+#: Colours per character.
+COLOURS = 30
+
+#: The grids, and which cell sets the scale.
+MOVES = ("stand", "breathe", "walk-a", "walk-b", "walk-c", "walk-d", "run", "talk")
+FIGHT = ("ready", "wind-up", "strike", "special", "block", "hurt", "down", "victory")
+STAND = ("stand", "blink", "talk", "step")
+
+#: The heroes' fixed skin tones (light, mid, shade, deep) and the iris they're painted with; the
+#: iris is kept exact only inside the head.
+SKIN = [(0xF2, 0xC2, 0x9B), (0xD9, 0x9A, 0x6C), (0xB0, 0x6E, 0x4B), (0x7A, 0x45, 0x35)]
+IRIS = (0x3C, 0x78, 0xD2)
+NEAR_SKIN = 30.0
+#: The hair's greys, lightest first: what a painted grey is snapped to by its lightness.
+HAIR_GREYS = [(230, 230, 230), (190, 190, 194), (150, 150, 158), (110, 110, 120), (60, 60, 70)]
+
+#: The hair template's colours: the body flat grey, the bald head flat peach, on magenta.
+T_BODY = (128, 132, 150)
+T_HEAD = (240, 200, 168)
+T_KEY = (255, 0, 255)
+
+
+class Problem(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------- #
+# Who's who
+# --------------------------------------------------------------------------- #
+
+def heights():
+    """Each recipe's height against a grown-up's, from parts.json; 1 for anyone without one."""
+    try:
+        with open(PARTS, encoding="utf-8") as f:
+            recipes = json.load(f)["recipes"]
+    except (OSError, KeyError, ValueError):
+        return {}
+    return {k: float(v["morph"][0]) for k, v in recipes.items() if v.get("morph")}
+
+
+def height_of(ident, table):
+    """How tall a character stands, in art pixels."""
+    if ident.startswith("hero-"):
+        return STANDARD
+    return int(round(STANDARD * table.get(ident, table.get(ident.split(".")[0], 1.0))))
+
+
+# --------------------------------------------------------------------------- #
+# Cutting a sheet
+# --------------------------------------------------------------------------- #
+
+def figures(cut, cols, rows):
+    """Each cell's figure mask (the whole picture's size): what's painted with its middle in the cell."""
+    h, w = cut.shape[:2]
+    labels, n = ndi.label(cut[..., 3] > 0, structure=np.ones((3, 3), bool))
+    masks = [np.zeros((h, w), bool) for _ in range(cols * rows)]
+    if n == 0:
+        return masks
+    index = np.arange(1, n + 1)
+    sizes = ndi.sum(np.ones((h, w)), labels, index)
+    centres = ndi.center_of_mass(np.ones((h, w)), labels, index)
+    cell_of = np.zeros(n + 1, np.int32) - 1
+    for i, (size, (cy, cx)) in enumerate(zip(sizes, centres), 1):
+        if size >= 40:
+            cell_of[i] = min(rows - 1, int(cy * rows / h)) * cols + min(cols - 1, int(cx * cols / w))
+    cells = cell_of[labels]
+    for f in range(cols * rows):
+        masks[f] = cells == f
+    return masks
+
+
+def box(mask):
+    ys, xs = np.nonzero(mask)
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def skin_marks(rgb, mask):
+    """Which fixed skin tone each pixel is nearest, where it's near enough to one (-1 elsewhere). A patch
+    with hardly any of the two light tones in it isn't skin (brown boots or leather near the deep tone)."""
+    d = np.stack([np.sqrt(((rgb.astype(np.float64) - np.array(s)) ** 2).sum(axis=2)) for s in SKIN], axis=-1)
+    which = np.where(mask & (d.min(axis=-1) < NEAR_SKIN), d.argmin(axis=-1), -1)
+    labels, n = ndi.label(which >= 0, structure=np.ones((3, 3), bool))
+    if n:
+        index = np.arange(1, n + 1)
+        total = ndi.sum(np.ones(which.shape), labels, index)
+        light = ndi.sum((which == 0) | (which == 1), labels, index)
+        dull = np.concatenate([[False], light < total * 0.15])
+        which[dull[labels]] = -1
+    return which
+
+
+def head_box(skin):
+    """The head's patch of skin as x0, y0, x1, y1, or None: of the patches, the biggest weighted toward
+    the top of the figure (so a raised hand or a patch low down loses to the head)."""
+    labels, n = ndi.label(skin, structure=np.ones((3, 3), bool))
+    if n == 0:
+        return None
+    index = np.arange(1, n + 1)
+    sizes = ndi.sum(np.ones(skin.shape), labels, index)
+    ys = np.nonzero(skin.any(axis=1))[0]
+    top, tall = ys.min(), max(1, ys.max() - ys.min())
+    centres = np.array([c[0] for c in ndi.center_of_mass(np.ones(skin.shape), labels, index)])
+    score = sizes * (1.2 - (centres - top) / tall) ** 2
+    return box(labels == int(np.argmax(score)) + 1)
+
+
+def read_sheet(path, cols, rows):
+    picture = sk.read_png(path)
+    if picture.shape[:2] != (1024, 1536):
+        raise Problem("%s is %dx%d; a sprite sheet is 1536x1024 (the fix-up prompts in the brief's section 9 ask again)."
+                      % (sk.shown(path), picture.shape[1], picture.shape[0]))
+    keyed = key_out(picture, True)
+    masks = figures(keyed, cols, rows)
+    for f, m in enumerate(masks):
+        if not m.any():
+            raise Problem("%s: nothing's painted in cell %d." % (sk.shown(path), f + 1))
+    return picture, keyed, masks
+
+
+def place(keyed, masks, per, cols, rows, marks=None):
+    """The figures on a strip of frames at the working size (float premultiplied), each stood on the
+    feet line and placed across as it was in its cell; and each frame's placement (for the hair), and
+    the fixed colours' marks carried along (nearest, so they stay exact)."""
+    h, w = keyed.shape[:2]
+    fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
+    feet_y = FEET[1] * WORK
+    n = cols * rows
+    strip = np.zeros((fh, fw * n, 4), np.float64)
+    marked = np.full((fh, fw * n), -1, np.int32)
+    placements = []
+    for f, m in enumerate(masks):
+        bx0, by0, bx1, by1 = box(m)
+        one = keyed[by0:by1, bx0:bx1].astype(np.float64).copy()
+        one[~m[by0:by1, bx0:bx1]] = 0
+        sw = max(2, int(round((bx1 - bx0) / per)))
+        sh = max(2, int(round((by1 - by0) / per)))
+        small = sk.resize(sk.premultiply(one), sw, sh)
+        cell_cx = (f % cols + 0.5) * w / cols
+        left = int(round((fw / 2 + (bx0 - cell_cx) / per) / WORK)) * WORK
+        top = int(round((feet_y - (by1 - by0) / per) / WORK)) * WORK
+        placements.append([bx0, by0, per, left, top])
+        if left < 0 or top < 0 or left + sw > fw or top + sh > fh:
+            print("  frame %d reaches outside its %dx%d frame; the edge is cut off" % (f + 1, FRAME[0], FRAME[1]))
+        sk.over(strip[:, f * fw:(f + 1) * fw], small, left, top)
+        if marks is not None:
+            mk = marks[by0:by1, bx0:bx1]
+            ys = np.clip(((np.arange(sh) + 0.5) * per).astype(int), 0, by1 - by0 - 1)
+            xs = np.clip(((np.arange(sw) + 0.5) * per).astype(int), 0, bx1 - bx0 - 1)
+            near = mk[np.ix_(ys, xs)]
+            x0, y0 = max(0, left), max(0, top)
+            x1, y1 = min(fw, left + sw), min(fh, top + sh)
+            if x1 > x0 and y1 > y0:
+                region = near[y0 - top:y1 - top, x0 - left:x1 - left]
+                target = marked[y0:y1, f * fw + x0:f * fw + x1]
+                target[region >= 0] = region[region >= 0]
+    return sk.unpremultiply(strip), marked, placements
+
+
+def pixelate(rgba, colours, fixed=(), marked=None):
+    """pixel art at half the size (cut_pixel_room.pixelate's way), with fixed colours: a pixel marked
+    with a fixed colour's number is that colour exactly, and the palette's other colours are chosen
+    from the rest, so nothing else ever lands on a fixed one. Returns uint8 RGBA."""
+    h, w = rgba.shape[:2]
+    h -= h % ART
+    w -= w % ART
+    rgba = rgba[:h, :w]
+    solid = rgba[..., 3] >= SOLID
+    free = solid if marked is None else solid & (marked[:h, :w] < 0)
+    pixels = rgba[..., :3][free][::4].astype(np.float64)
+    count = max(1, colours - len(fixed))
+    if len(pixels) == 0:
+        pal = np.zeros((1, 3))
+    elif len(np.unique(pixels, axis=0)) <= count:
+        pal = np.unique(pixels, axis=0)
+    else:
+        rng = np.random.default_rng(1)
+        pick = pixels[rng.choice(len(pixels), size=min(len(pixels), 120000), replace=False)]
+        centres, _ = kmeans2(pick, count, iter=12, minit="++", seed=rng)
+        pal = np.unique(np.rint(np.clip(centres, 0, 255)), axis=0)
+    first_fixed = len(pal)
+    if fixed:
+        pal = np.concatenate([pal, np.array(fixed, np.float64)])
+    _, index = cKDTree(pal[:first_fixed]).query(rgba[..., :3].reshape(-1, 3).astype(np.float64))
+    index = index.reshape(h, w).astype(np.int32)
+    if marked is not None:
+        m = marked[:h, :w]
+        index = np.where(m >= 0, first_fixed + m, index)
+    index[~solid] = -1
+    luma = pal @ np.array([0.299, 0.587, 0.114])
+    weight_of = np.where(luma < DARK_LUMA, DARK_WEIGHT, 1.0)
+    cells = [index[dy::ART, dx::ART] for dy in range(ART) for dx in range(ART)]
+    weights = [np.where(c < 0, 1.0, weight_of[np.maximum(c, 0)]) for c in cells]
+    best = cells[0]
+    best_score = np.full(best.shape, -1.0)
+    for candidate in cells:
+        score = sum(np.where(other == candidate, wt, 0.0) for other, wt in zip(cells, weights))
+        better = score > best_score
+        best = np.where(better, candidate, best)
+        best_score = np.where(better, score, best_score)
+    best = tidy(best)
+    out = np.zeros(best.shape + (4,), np.uint8)
+    ok = best >= 0
+    out[..., :3][ok] = pal[best[ok]].astype(np.uint8)
+    out[..., 3][ok] = 255
+    return out
+
+
+def frame_heads(strip, frames):
+    """Each frame's head box (x, y, w, h in the frame), its biggest patch of the exact skin tones."""
+    fw = FRAME[0]
+    heads = []
+    skin = np.zeros(strip.shape[:2], bool)
+    for s in SKIN:
+        skin |= (strip[..., 0] == s[0]) & (strip[..., 1] == s[1]) & (strip[..., 2] == s[2]) & (strip[..., 3] > 0)
+    for f in range(frames):
+        b = head_box(skin[:, f * fw:(f + 1) * fw])
+        heads.append([b[0], b[1], b[2] - b[0], b[3] - b[1]] if b else [fw // 2 - 8, 8, 16, 18])
+    return heads
+
+
+def clean_iris(strip, heads, pal_fixed_from):
+    """The iris colour anywhere but in a head goes to the colour round it, so only eyes recolour."""
+    fw = FRAME[0]
+    iris = (strip[..., 0] == IRIS[0]) & (strip[..., 1] == IRIS[1]) & (strip[..., 2] == IRIS[2]) & (strip[..., 3] > 0)
+    allowed = np.zeros(iris.shape, bool)
+    for f, (x, y, w, h) in enumerate(heads):
+        allowed[max(0, y - 2):y + h + 2, f * fw + max(0, x - 2):f * fw + x + w + 2] = True
+    stray = iris & ~allowed
+    if stray.any():
+        # Each stray takes the nearest colour of a pixel that isn't one.
+        keep = ~iris & (strip[..., 3] > 0)
+        _, (iy, ix) = ndi.distance_transform_edt(~keep, return_indices=True)
+        strip[stray] = strip[iy[stray], ix[stray]]
+    return strip
+
+
+def cut_figure(ident, paths, kind, table):
+    """A character's strip of frames facing right: (rgba, frames, info for people.json, placements)."""
+    tall = height_of(ident, table)
+    hero = kind == "heroes"
+    sheets = []
+    if kind == "npcs":
+        sheets.append(("stand", paths["stand"], 4, 1))
+    else:
+        for sheet in ("moves", "fight"):
+            if sheet in paths:
+                sheets.append((sheet, paths[sheet], 4, 2))
+    read = [(name, *read_sheet(p, c, r), c, r) for name, p, c, r in sheets]
+    # One scale for the character: the standing figure (moves 1, stand 1), or the fight's ready.
+    ref_name, _, _, ref_masks, _, _ = read[0]
+    x0, y0, x1, y1 = box(ref_masks[0])
+    per = (y1 - y0) / (tall * WORK) * (0.95 if ref_name == "fight" else 1.0)
+    strips, marks, placements = [], [], {}
+    for name, picture, keyed, masks, cols, rows in read:
+        m = None
+        if hero:
+            rgb = picture[..., :3]
+            alpha = keyed[..., 3] > 0
+            skin = skin_marks(rgb, alpha)
+            m = skin.copy()
+            # The iris: blue inside each figure's head.
+            for fm in masks:
+                hb = head_box((skin >= 0) & fm)
+                if hb is None:
+                    continue
+                hx0, hy0, hx1, hy1 = hb
+                pad = max(4, (hx1 - hx0) // 6)
+                region = np.zeros(alpha.shape, bool)
+                region[max(0, hy0 - pad):hy1 + pad, max(0, hx0 - pad):hx1 + pad] = True
+                r, g, b = (rgb[..., i].astype(int) for i in range(3))
+                blue = (b > r + 40) & (b > g + 12) & region & fm & (skin < 0)
+                m[blue] = len(SKIN)
+        work, marked, place_list = place(keyed, masks, per, cols, rows, m)
+        strips.append(work)
+        marks.append(marked)
+        placements[name] = place_list
+    work = np.concatenate(strips, axis=1)
+    marked = np.concatenate(marks, axis=1)
+    fixed = SKIN + [IRIS] if hero else ()
+    strip = pixelate(work, COLOURS, fixed, marked if hero else None)
+    frames = strip.shape[1] // FRAME[0]
+    info = {"frames": frames, "sheets": [name for name, *_ in read], "height": tall}
+    if hero:
+        heads = frame_heads(strip, frames)
+        strip = clean_iris(strip, heads, None)
+        info["heads"] = heads
+        info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
+        info["eyes"] = ["%02x%02x%02x" % IRIS]
+    return strip, frames, info, placements
+
+
+# --------------------------------------------------------------------------- #
+# The heroes' hair: the template, and the hair cut from it
+# --------------------------------------------------------------------------- #
+
+def write_template(base, hero, paths, placements, heads):
+    """hero-hair/templates/hero-head-<base>.<sheet>.png from a cut hero's own pictures: each figure
+    flat grey, its bald head flat peach, on magenta, where the picture has them; and a .json beside it
+    with the placement of each frame and the head boxes, for cutting the hair painted on it."""
+    folder = os.path.join(SOURCES, "hero-hair", "templates")
+    os.makedirs(folder, exist_ok=True)
+    written = []
+    for sheet, path in paths.items():
+        if sheet not in placements:
+            continue
+        picture, keyed, masks = read_sheet(path, 4, 2)
+        alpha = keyed[..., 3] > 0
+        skin = skin_marks(picture[..., :3], alpha) >= 0
+        out = np.zeros(picture.shape, np.uint8)
+        out[..., :3] = T_KEY
+        out[..., 3] = 255
+        for fm in masks:
+            out[fm, :3] = T_BODY
+            hb = head_box(skin & fm)
+            if hb is None:
+                continue
+            hx0, hy0, hx1, hy1 = hb
+            head = np.zeros(alpha.shape, bool)
+            head[hy0:hy1, hx0:hx1] = ndi.binary_fill_holes((skin & fm)[hy0:hy1, hx0:hx1])
+            # Only the head's own patch: the eyes and brows inside it go peach too.
+            labels, n = ndi.label(head)
+            if n:
+                sizes = ndi.sum(np.ones(head.shape), labels, np.arange(1, n + 1))
+                head = labels == int(np.argmax(sizes)) + 1
+            out[head, :3] = T_HEAD
+        name = "hero-head-%s.%s.png" % (base, sheet)
+        sk.write_png(os.path.join(folder, name), out)
+        written.append(os.path.join(folder, name))
+    with open(os.path.join(folder, "hero-head-%s.json" % base), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"hero": hero, "frame": list(FRAME), "feet": list(FEET), "placements": placements, "heads": heads},
+                  f, indent=1)
+        f.write("\n")
+    written.append(os.path.join(folder, "hero-head-%s.json" % base))
+    return written
+
+
+def cut_hair(style, base, paths):
+    """A hairstyle's strip of frames (greys only) placed as the template's hero's, or None."""
+    folder = os.path.join(SOURCES, "hero-hair", "templates")
+    meta_path = os.path.join(folder, "hero-head-%s.json" % base)
+    if not os.path.isfile(meta_path):
+        raise Problem("hero-hair/%s-%s: there's no template for %s yet (cut a %s hero first)." % (style, base, base, base))
+    with open(meta_path, encoding="utf-8") as f:
+        meta = json.load(f)
+    fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
+    strips, marks = [], []
+    for sheet in ("moves", "fight"):
+        if sheet not in meta["placements"]:
+            continue
+        template_path = os.path.join(folder, "hero-head-%s.%s.png" % (base, sheet))
+        n = len(meta["placements"][sheet])
+        strip = np.zeros((fh, fw * n, 4), np.float64)
+        marked = np.full((fh, fw * n), -1, np.int32)
+        if sheet in paths:
+            picture = sk.read_png(paths[sheet])
+            if picture.shape[:2] != (1024, 1536):
+                raise Problem("%s isn't 1536x1024." % sk.shown(paths[sheet]))
+            template = sk.read_png(template_path)[..., :3].astype(int)
+            rgb = picture[..., :3].astype(int)
+            magenta = np.sqrt(((rgb - np.array(T_KEY)) ** 2).sum(axis=2)) < 90
+            differs = np.abs(rgb - template).sum(axis=2) > 60
+            neutral = (np.abs(rgb[..., 0] - rgb[..., 1]) < 28) & (np.abs(rgb[..., 1] - rgb[..., 2]) < 34)
+            peachy = np.sqrt(((rgb - np.array(T_HEAD)) ** 2).sum(axis=2)) < 40
+            hair = ~magenta & differs & neutral & ~peachy
+            hair = ndi.binary_opening(hair, structure=np.ones((3, 3), bool))
+            light = rgb.mean(axis=2)
+            levels = np.array([np.mean(g) for g in HAIR_GREYS])
+            level = np.abs(light[..., None] - levels[None, None, :]).argmin(axis=-1)
+            h, w = hair.shape
+            for f, (bx0, by0, per, left, top) in enumerate(meta["placements"][sheet]):
+                cx0, cy0 = int((f % 4) * w / 4), int((f // 4) * h / 2)
+                cell = np.zeros(hair.shape, bool)
+                cell[cy0:cy0 + h // 2, cx0:cx0 + w // 4] = True
+                mine = hair & cell
+                if not mine.any():
+                    continue
+                hx0, hy0, hx1, hy1 = box(mine)
+                one = np.zeros((hy1 - hy0, hx1 - hx0, 4), np.float64)
+                sub = mine[hy0:hy1, hx0:hx1]
+                one[sub, :3] = np.array(HAIR_GREYS, np.float64)[level[hy0:hy1, hx0:hx1][sub]]
+                one[sub, 3] = 255
+                sw, sh = max(1, int(round((hx1 - hx0) / per))), max(1, int(round((hy1 - hy0) / per)))
+                small = sk.resize(sk.premultiply(one), sw, sh)
+                x = int(round(left + (hx0 - bx0) / per))
+                y = int(round(top + (hy0 - by0) / per))
+                sk.over(strip[:, f * fw:(f + 1) * fw], small, x, y)
+                ys = np.clip(((np.arange(sh) + 0.5) * per).astype(int), 0, hy1 - hy0 - 1)
+                xs = np.clip(((np.arange(sw) + 0.5) * per).astype(int), 0, hx1 - hx0 - 1)
+                lv = np.where(sub, level[hy0:hy1, hx0:hx1], -1)[np.ix_(ys, xs)]
+                X0, Y0, X1, Y1 = max(0, x), max(0, y), min(fw, x + sw), min(fh, y + sh)
+                if X1 > X0 and Y1 > Y0:
+                    marked[Y0:Y1, f * fw + X0:f * fw + X1] = np.maximum(
+                        marked[Y0:Y1, f * fw + X0:f * fw + X1], lv[Y0 - y:Y1 - y, X0 - x:X1 - x])
+        strips.append(sk.unpremultiply(strip))
+        marks.append(marked)
+    if not strips:
+        return None
+    work = np.concatenate(strips, axis=1)
+    marked = np.concatenate(marks, axis=1)
+    out = pixelate(work, len(HAIR_GREYS), HAIR_GREYS, marked)
+    frames = out.shape[1] // FRAME[0]
+    return out, {"frames": frames, "hero": meta["hero"], "heads": meta["heads"]}
+
+
+# --------------------------------------------------------------------------- #
+# Finding the pictures, and registering what's cut
+# --------------------------------------------------------------------------- #
+
+def found(sources):
+    """{(kind, id): {sheet: path}} for every picture there is."""
+    out = {}
+    for kind, sheets in (("characters", ("moves", "fight")), ("heroes", ("moves", "fight")), ("npcs", ("stand",)),
+                         ("hero-hair", ("moves", "fight"))):
+        for path in sorted(glob.glob(os.path.join(sources, kind, "*.png"))):
+            name = os.path.basename(path)[:-4]
+            ident, _, sheet = name.rpartition(".")
+            if sheet not in sheets or not ident:
+                print("  %s isn't named as the brief says (<id>.%s.png); left out" % (sk.shown(path), "|".join(sheets)))
+                continue
+            out.setdefault((kind, ident), {})[sheet] = path
+    return out
+
+
+M_BEGIN = "#------------ People v2: written by tools/pixel/cut_character.py ------------#"
+M_END = "#---------------------------- end People v2 ----------------------------#"
+A_BEGIN = "<!-- people v2: written by tools/pixel/cut_character.py; don't edit between these two lines -->"
+A_END = "<!-- end people v2 -->"
+
+
+def register(out):
+    """Content.mgcb's and ASSETS.md's sections for everything in Content/People/v2 and its sources."""
+    pngs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, "*.png")))
+    manifest = os.path.join(out, MANIFEST)
+    lines = []
+    if pngs:
+        lines = [M_BEGIN, ""]
+        for name in pngs:
+            lines += [l.format("People/v2/" + name) for l in sk.TEXTURE_BLOCK] + [""]
+        if os.path.isfile(manifest):
+            lines += ["#begin People/v2/" + MANIFEST, "/copy:People/v2/" + MANIFEST, ""]
+        lines.append(M_END)
+    rewrite(MGCB, M_BEGIN, M_END, lines, None)
+
+    sources = sorted(p for p in glob.glob(os.path.join(SOURCES, "**", "*.*"), recursive=True) if os.path.isfile(p))
+    a = []
+    if pngs or sources:
+        a = [A_BEGIN, "## Character sprites (the new art direction)", "",
+             "Each character's own sprite, painted whole by ChatGPT in the style of their dialogue portrait "
+             "(docs/characters-for-ChatGPT.md), %s, made in ChatGPT with built-in image generation; cut by "
+             "tools/pixel/cut_character.py (keyed off magenta, scaled by the standing figure to the character's "
+             "height, stood on the feet line, made pixel art at one texel to an art pixel). Released for Legend "
+             "Quest by its owner." % sk.SUPPLIED, ""]
+        for name in pngs:
+            a.append("Content/People/v2/%s - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py "
+                     "from the pictures in tools/source/pixel/sprites-v2 named for it." % name)
+        if os.path.isfile(manifest):
+            a.append("Content/People/v2/%s - which sheets there are, their frames, heads and recolourable colours; "
+                     "written by tools/pixel/cut_character.py." % MANIFEST)
+        for path in sources:
+            a.append("%s - %s, made in ChatGPT with built-in image generation (or written by "
+                     "tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2."
+                     % (sk.relative(path), sk.SUPPLIED))
+        a.append(A_END)
+    rewrite(ASSETS, A_BEGIN, A_END, a, None)
+
+
+def load_manifest(out):
+    path = os.path.join(out, MANIFEST)
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Cut ChatGPT's character sprites into the game's people sheets.")
+    ap.add_argument("only", nargs="*", help="ids to cut (default: every one with pictures)")
+    ap.add_argument("--sources", default=SOURCES)
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--no-portraits", action="store_true", help="leave the portrait parts alone")
+    args = ap.parse_args(argv)
+    into_content = os.path.normcase(os.path.abspath(args.out)) == os.path.normcase(os.path.abspath(OUT))
+    table = heights()
+    pictures = found(args.sources)
+    manifest = load_manifest(args.out)
+    manifest.update({"frame": list(FRAME), "feet": list(FEET)})
+    sheets = manifest.setdefault("sheets", {})
+    hair = manifest.setdefault("hair", {})
+    os.makedirs(args.out, exist_ok=True)
+    failed = []
+
+    # Figures first (the hair needs its hero's template), then the hair.
+    order = sorted(pictures, key=lambda k: (k[0] == "hero-hair", k))
+    templated = set()
+    for (kind, ident), paths in [(k, v) for k, v in ((k, pictures[k]) for k in order)]:
+        if args.only and ident not in args.only:
+            continue
+        try:
+            if kind == "hero-hair":
+                style, _, base = ident.rpartition("-")
+                result = cut_hair(style, base, paths)
+                if result is None:
+                    continue
+                strip, info = result
+                sk.write_png(os.path.join(args.out, "hair-%s.png" % ident), strip)
+                hair[ident] = info
+                print("%-28s hair, %d frames" % (ident, info["frames"]))
+                continue
+            strip, frames, info, placements = cut_figure(ident, paths, kind, table)
+            sk.write_png(os.path.join(args.out, ident + ".png"), strip)
+            info["kind"] = kind[:-1] if kind != "npcs" else "npc"
+            sheets[ident] = info
+            print("%-28s %2d frames, %d art px tall" % (ident, frames, info["height"]))
+            if kind == "heroes":
+                base = ident.rsplit("-", 1)[-1]
+                meta = os.path.join(SOURCES, "hero-hair", "templates", "hero-head-%s.json" % base)
+                if base not in templated and not os.path.isfile(meta) and into_content:
+                    write_template(base, ident, paths, placements, info["heads"])
+                    templated.add(base)
+                    print("  wrote the %s hair template from %s" % (base, ident))
+        except (Problem, sk.SourceError) as e:
+            print("  " + str(e))
+            failed.append(ident)
+
+    portraits_failed = []
+    if not args.no_portraits:
+        import cut_portrait_parts
+        portraits_failed = cut_portrait_parts.run(os.path.join(args.sources, "portrait-parts"), args.out, manifest)
+
+    manifest["sheets"] = dict(sorted(sheets.items()))
+    manifest["hair"] = dict(sorted(hair.items()))
+    empty = not manifest["sheets"] and not manifest["hair"] and not manifest.get("portraits", {}).get("faces")
+    path = os.path.join(args.out, MANIFEST)
+    if empty:
+        if os.path.isfile(path):
+            os.remove(path)
+    else:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(manifest, f, indent=1)
+            f.write("\n")
+    if into_content:
+        register(args.out)
+    if failed or portraits_failed:
+        sys.exit("cut_character: failed: " + ", ".join(failed + portraits_failed))
+
+
+if __name__ == "__main__":
+    main()
