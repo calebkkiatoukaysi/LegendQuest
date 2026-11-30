@@ -392,10 +392,6 @@ public static class TutorialCatalog
     /// <summary>Every tip, in the order HOW TO PLAY lists them.</summary>
     public static IReadOnlyList<TutorialTip> All => Table;
 
-    /// <summary>Whether there's a tip called this.</summary>
-    /// <param name="id">Its id.</param>
-    public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
-
     /// <summary>One tip.</summary>
     /// <param name="id">Its id.</param>
     /// <exception cref="ArgumentException">There isn't one, which means a typo where it's called.</exception>

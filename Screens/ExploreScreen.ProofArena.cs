@@ -144,9 +144,6 @@ public partial class ExploreScreen
     /// <summary>Whether the bout's done: its panel shot taken (and, for a field, its room filled again).</summary>
     internal bool ArenaDone { get; private set; }
 
-    /// <summary>What the bout's fight was, by encounter id, for the run's notes.</summary>
-    internal string ArenaFight => _encounter?.Id;
-
     /// <summary>One frame of a bout: whatever comes before its fight, the fight's moments, and after.</summary>
     /// <param name="plan">The bout.</param>
     /// <returns>The shot to take this frame, as a path in the run's folder, or null.</returns>

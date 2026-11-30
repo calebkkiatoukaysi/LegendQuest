@@ -58,7 +58,7 @@ public sealed partial class Battle
     /// <param name="target">At whom, or null for the skill's own choice.</param>
     public string WhyNot(Fighter f, SkillDefinition skill, Fighter target = null) => Problem(f, skill, target);
 
-    /// <summary>A boss's phases, for its frame's pips: the one it's in, how many it has, and the name of the one it's in.</summary>
+    /// <summary>A boss's phases, for its frame's pips: the one it's in, its name, and where each begins.</summary>
     /// <param name="boss">The boss.</param>
     public PhaseView Phase(Fighter boss)
     {
@@ -66,7 +66,7 @@ public sealed partial class Battle
         string name = boss.Phase >= 2 && boss.Phase - 2 < phases.Count ? phases[boss.Phase - 2].Name : null;
         var shares = new List<double> { 1.0 };
         foreach (FoePhase phase in phases) shares.Add(phase.AtShare);
-        return new PhaseView(boss.Phase, phases.Count + 1, name, shares);
+        return new PhaseView(boss.Phase, name, shares);
     }
 
     /// <summary>Whether a foe gets the wide boss frame: it has phases, or it's the one foe of a boss fight.</summary>
@@ -113,7 +113,6 @@ public sealed record BarSlot(int Key, SkillDefinition Skill, bool Unlocked, int 
 
 /// <summary>A boss's phases as its frame shows them.</summary>
 /// <param name="Current">The phase it's in, from 1.</param>
-/// <param name="Count">How many it has.</param>
 /// <param name="Name">The name of the one it's in, or null for the first.</param>
 /// <param name="Shares">The share of its hit points each phase begins at, the first (1.0) included: where the pips go on its bar.</param>
-public sealed record PhaseView(int Current, int Count, string Name, IReadOnlyList<double> Shares);
+public sealed record PhaseView(int Current, string Name, IReadOnlyList<double> Shares);

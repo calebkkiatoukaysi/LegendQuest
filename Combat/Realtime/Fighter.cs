@@ -184,7 +184,7 @@ public sealed class Fighter
 
     /// <summary>What they're casting or winding up, for the cast bar and the telegraph, or null.</summary>
     public CastView Casting => Action is { } a && (a.CastUntilMs > 0 || a.TelegraphUntilMs > 0) && !a.InMotion
-        ? new CastView(a.Skill.Id, a.Skill.Name, a.Target?.Id, a.CastStartMs, a.CastUntilMs > 0 ? a.CastUntilMs : a.TelegraphUntilMs, a.Skill.Interruptible, a.Area, a.TelegraphUntilMs > 0)
+        ? new CastView(a.Skill.Id, a.Skill.Name, a.CastStartMs, a.CastUntilMs > 0 ? a.CastUntilMs : a.TelegraphUntilMs, a.Skill.Interruptible, a.TelegraphUntilMs > 0)
         : null;
 
     /// <summary>The clip they're playing for their current move, or null.</summary>
@@ -378,13 +378,11 @@ public sealed class Fighter
 /// <summary>What a fighter is casting or winding up, as the cast bar and the ground marker show it.</summary>
 /// <param name="SkillId">The skill.</param>
 /// <param name="Name">Its name, for the bar.</param>
-/// <param name="TargetId">At whom, or null.</param>
 /// <param name="StartMs">When it started.</param>
 /// <param name="ImpactMs">When the cast or the wind-up finishes and the move begins.</param>
 /// <param name="Interruptible">Whether it can be stopped.</param>
-/// <param name="Area">Its ground marker, or null.</param>
 /// <param name="Telegraph">Whether it's a foe's telegraph rather than a cast.</param>
-public sealed record CastView(string SkillId, string Name, string TargetId, int StartMs, int ImpactMs, bool Interruptible, BattleArea Area, bool Telegraph);
+public sealed record CastView(string SkillId, string Name, int StartMs, int ImpactMs, bool Interruptible, bool Telegraph);
 
 /// <summary>One line of a foe's threat table.</summary>
 public sealed class ThreatEntry
