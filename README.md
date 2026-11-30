@@ -900,7 +900,7 @@ every time):
 | Encounter | Kind | Lv | Won | Seconds | Who goes down most | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | `p-05-wraiths` | Tutorial | 1 | 100% | 29 | you, 10% | pass |
-| `a1-c1-01-gulls` | Story | 1 | 97% | 30 | you, 14% | pass |
+| `a1-c1-01-gulls` | Story | 1 | 99% | 29 | you, 6% | too easy (with Tomas sooner, so the other classes win 70 to 98%) |
 | `a1-c2-01-gloomfangs` | Story | 2 | 97% | 34 | you, 21% | pass |
 | `a1-c2-02-thornmother` | Boss | 2 | 87% (91% with the wardens) | 93 | the Soul-Bound, 54% | pass |
 | `a1-c2-02-guard-wave` | Story | 2 | 97% | 44 | the Soul-Bound, 18% | pass |
