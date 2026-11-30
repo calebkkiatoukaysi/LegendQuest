@@ -4,7 +4,7 @@ How classes work after this change: a mix of Baldur's Gate 3 and AdventureQuest 
 
 The class *names and kits here are LegendQuest's own*. The AQW wiki was the reference for how a class roster is shaped (base classes from a trainer, advanced ones from quests, people and merchants; ranks; a handful of skills and two passives). No AQW class, name or skill is copied.
 
-Combat rules the skills rely on (rows, Focus, actions) are in `11-combat.md`. Notation for the trainer scenes is as in `04-script-prologue-act1.md`.
+Combat rules the skills rely on (reach, areas, Focus, the bar) are in `11-combat.md`. Notation for the trainer scenes is as in `04-script-prologue-act1.md`.
 
 ---
 
@@ -57,9 +57,9 @@ Hit points come from level and Constitution, not class: 10 + Con at level 1, the
 | Modifier | Classes |
 | --- | --- |
 | +20% | Warden, Ironvein Bulwark, Watchblade |
-| +10% | Blademaster, Gilded Knight, Ashwalker, Deckhand, Crownsworn |
+| +10% | Swordhand, Gilded Knight, Ashwalker, Deckhand, Crownsworn, Wayfarer |
 | 0 | Everyone else |
-| −10% | Arcanist, Guild Battlemage, Glasswright, Hemomancer |
+| −10% | Guild Battlemage, Glasswright, Hemomancer |
 
 ### 1.5 Skill dice
 
@@ -67,7 +67,9 @@ A skill's dice go up with *level*, not rank: one more die at level 5, and anothe
 
 ### 1.6 What a skill line means
 
-Each class table lists: the rank it unlocks at; the kind (**A** action, **B** bonus action, **R** reaction, **P** passive); Focus cost; cooldown in turns (**CD**); the target (`11-combat.md` §2.3 has the target shapes); and the effect. "1/fight" means once per fight.
+Each class table lists: the rank it unlocks at; the kind (**A** action, **B** bonus action, **R** reaction, **P** passive); Focus cost; cooldown (**CD**); the target; and the effect. "1/fight" means once per fight.
+
+Combat is real time (`11-combat.md`). The tables below were written for turns, and `11-combat.md` §4.2 to §4.3 say how each column reads now: **A** is on the global cooldown and **B** off it, **R** is armed and fires on its trigger, a turn is 3 seconds, CD 1 to 4 are 3, 6, 9 and 12 seconds, 1/fight is a 45 s cooldown, and the row shapes become areas around the target. Each class also has its way of filling Focus (`11-combat.md` §4.1). The numbers the simulator settled on are in the section **Tuned numbers** at the end of this file, which wins where it differs from a table.
 
 ---
 
@@ -75,7 +77,7 @@ Each class table lists: the rank it unlocks at; the kind (**A** action, **B** bo
 
 These are the eight the game already has, under the same story names (the SRD name is still the code id). Master Imra Vell teaches all of them at the Proving Hall in Questeria (§4.1), so anyone can learn any of them from Act 1 on.
 
-### 2.1 Blademaster (`fighter`)
+### 2.1 Swordhand (`fighter`)
 
 Front-line damage. Any armour, any weapon, shields.
 
@@ -429,7 +431,17 @@ Commander and duellist. Medium armour, longswords, rapiers.
 
 #### Hourwarden (`hourwarden`) · Archmage Thessaly · the Sunspire ruins
 
-Time mage. No armour, staffs. Unlocked after the coronation (`a3-c5-06`), for Act 4: it's listed here so its trainer scene can be written with Act 3's ending, and so the systems are built for it. Its skills: Rewind (an ally's hit points go back to what they were at the start of the last round), Haste (an extra action next turn), Stop (a foe skips its next turn), Echo Strike (your last skill again, at half), and Ultimate, Bleed the Clock (every foe loses its next turn). Ranks and numbers are set with Act 4.
+Time mage. No armour, staffs. Unlocked after the coronation (`a3-c5-06`), for Act 4: it's listed here so its trainer scene can be written with Act 3's ending, and so the systems are built for it. Its skills: Rewind (an ally's hit points go back to what they were a few seconds ago), Haste (an ally acts faster), Stop (a foe stops), Echo Strike (your last skill again, at half), and Ultimate, Bleed the Clock (every foe stops). The kit below is provisional, so the real-time systems have it to build against; its ranks and numbers are settled with Act 4.
+
+| Rank | Skill | Kind | Focus | CD | Target | Effect |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Second Hand | A | — | — | 1 foe | 1d8⁺ force from the staff's head, the swing a beat behind itself |
+| 1 | Rewind | B | 25 | 3 | 1 ally | Their hit points go back to what they were 6 s ago, if that's more |
+| 2 | Haste | B | 25 | 3 | 1 ally | Haste +30% for 9 s |
+| 3 | Stop | A | 30 | 3 | 1 foe | Wis save or Frozen 3 s |
+| 4 | Echo Strike | P | | | | A skill you use has a one-in-five chance to happen again at half strength |
+| 5 | Bleed the Clock | A | 70 | 1/fight | all foes | Wis save or Frozen 4 s; those who save are Slowed 6 s |
+| 10 | Stolen Minute | P | | | | Your cooldowns run 10% faster |
 
 ---
 
@@ -682,3 +694,487 @@ A companion fights best in their own class, and some story fights expect it: in 
 - New tables: `ClassCatalog` gets the sixteen advanced classes and Hourwarden; `TrainerCatalog` (trainer id, classes, price, needs, need text, trial fight); `SkillCatalog` replaces `AbilityCatalog`'s per-class kits with the tables above. `ResourceCatalog`'s spell slots and per-rest resources go; Focus and cooldowns replace them (`11-combat.md` §3). Second Wind, Lay on Hands and the rest stay as skills.
 - New cast: `imra-vell` (Master Imra Vell, a Stoneborn woman in her sixties with a broken nose and a teacher's patience; generic pool body, unique head and a sleeveless practice jerkin), `ruck` (Odelle's bosun), `lodge-hawk` (a creature, `03-art-overhaul.md` §9 flier rig).
 - New map: `proving-hall`, an AQW-style room in the Lantern Market (`12-rooms.md` §6).
+
+## 8. Tuned numbers
+
+Every kit plays in real time as §2's and §3's tables read through `11-combat.md` §4.2 and §4.3 (A on
+the GCD, B off it, R armed for 4 s, 1/fight as a 45 s cooldown ready at the start, a turn as 3 s),
+then tuned by the simulator (README "Tuning"). The tuning read CD 1 to 4 as 3, 6, 9 and 12 s, a turn
+each, rather than the first pass's 6, 8, 12 and 16, so a full bar has a skill to press every two or three
+seconds; it kept heals at 6 s; and it moved a few skills' costs, cooldowns, dice and durations where a
+class came out weak or overbearing. §8.1 has every number as the engine has it. The tables in §2 and
+§3 were written for the turn-based screen, which is gone. Where a table says something only turns could
+say, the engine reads it so:
+
+| Skill | In real time |
+| --- | --- |
+| Riposte (B) | Armed like a reaction: for 4 s, the next melee attack that misses you is answered with a Strike |
+| Smoke Step | A 60 px dash away from the nearest foe; attacks on you have disadvantage for 6 s |
+| Poisoned Edge | Your next hit within 9 s Poisons: 1d4 poison every 3 s for 9 s |
+| Cunning | Move a quarter faster, and 5% haste (initiative and Shift are gone) |
+| Shadow Dance | Three blows, each on a random foe (they can repeat), each a step behind it with Sneak Attack |
+| Sneak Attack | +2d6⁺ (a die more at levels 5 and 9) when an ally hit the target in the last 3 s, or it's Marked, Prone or down, or you have advantage; once every 3 s |
+| Shield | For 4 s, the next attack on you meets +5 AC, which lasts 3 s |
+| Arcane Recovery | +10 Focus every 3 s |
+| Empowered | Once every 3 s, a spell's damage adds Int |
+| Divine Smite | Your next hit within 6 s does +2d8 radiant (+1d8 against undead and fiends) |
+| Raise Shield | +2 AC for 3 s, and every foe must attack you for 3 s |
+| Aura of Protection | Allies within 60 px add your Cha to saves |
+| Thorn Whip | Reach 42 px; a hit pulls the foe to your reach |
+| Entangle, Burning Hands | Every foe within 48 px of the target |
+| Moonbeam | A column 24 px wide from you through the target, 2d10 now and every 3 s for 9 s |
+| Thunderwave | Every foe within 60 px in front of you; a failed save knocks them 40 px back |
+| Wild Shape: Bear | 12 s; Claws 2d6⁺ as its auto, Maul (6 s cooldown) the foe and every foe within 36 px |
+| Hex | 30 s, concentration |
+| Inspiration | Lasts 15 s or until their next attack or save |
+| Rank 7's Focus | +5 Focus every 3 s |
+
+The advanced classes and the Hourwarden (`Combat/SkillCatalog.ActOne.cs` and `.ActTwo.cs`) are read
+the same way, with these where a table says something only turns, rows or a menu could say:
+
+| Skill | In real time |
+| --- | --- |
+| Cudgel Blow | "Already hit this round" is a foe one of your side hit in the last 3 s; the knockdown is the usual 1.5 s |
+| Hold the Line | Every foe within 60 px in front of you must attack you for 3 s |
+| Arrest | Restrained 6 s, a Str save every 3 s to end it; in a brawl or a nonlethal fight a foe at a quarter health or less leaves the fight |
+| Whistle for the Watch, Call the Order | A Watchman (`watchman`) or a knight of the Order (`gilded-order-knight`) runs in on your side for the rest of the fight, played by the party AI |
+| Shield Wall | Half damage for 6 s, not 3: a 45 s ultimate that lasted one swing did nothing |
+| Gaff | Reach 42 px |
+| Haul In | Hauls a foe up to 220 px away to your reach, and knocks it down |
+| Weather Eye | The party starts every fight with 10 more Focus (initiative is gone) |
+| High Tide | The party's next attacks in 9 s have advantage |
+| Knots Hold | Restrained you put on lasts 3 s longer |
+| Swing Across | Swings to a foe up to 220 px away and lands behind it for the blow; the swap with an ally is gone, since nobody stands in a row to swap with |
+| Broadside | Outdoors (`BattleRules.Outdoors`) every foe; indoors Grapeshot hits every foe within 60 px of you |
+| Captain's Share, Pick Pocket, Everyone's Pocket | The fight reports them (`Battle.GoldBonusPct`, `Battle.Stolen`, a percentage of each foe's loot) and the result panel pays them; Pick Pocket's "or a potion it carries" isn't modelled |
+| Hunter's Mark | 30 s, concentration |
+| Hawk Strike | Foes take no reactions in real time, so a hit stops whatever the foe is winding up instead |
+| Count the Ground | Nobody catches the party unready: everyone's first swing of a fight comes at once |
+| Force Bolt | A foe in melee with you is pushed 40 px back |
+| Counterspell | Armed 4 s: the next cast or wind-up a foe starts within 220 px fails, or the one under way when it's armed |
+| Chain Lightning | Jumps to 2 more foes, each the nearest to the last within 100 px |
+| Spire Lance | A 1 s cast, then a line 24 px wide from you through the target |
+| Ash Cloud | Con save as it lands, not at the end of the turn |
+| Doomward Born | Advantage on saves against necrotic (the Hollowing's saves are the story's) |
+| Shield Bash | A hit knocks the foe 40 px back |
+| Cover | Armed 4 s on one ally: the next attack on them comes at you |
+| Hold | For 3 s foes can't pick anyone of yours further from them than you |
+| Nobody Left Behind | The Downed get up on a quarter health; for 3 s every attack on an ally comes at you |
+| Read the Wound | +2 to hit it for 3 s from everyone; its frame shows its resistances and what it's winding up |
+| Warm Hands | Allies within 60 px of you, you included |
+| Twin Cuts | Two blows in one swing, Sneak Attack on one |
+| Rooftops | A 60 px dash clear; the next attack on you in 6 s misses |
+| Low Blow | Steps behind a foe up to 100 px away; "loses its bonus action" is Winded: 30% slower for 3 s |
+| Lane Rules | Advantage on a foe whose target is one of your allies |
+| Name on the Door | +1 to attacks and saves for each ally standing |
+| Throw Anything | Throws the bag's best thing for throwing (an Alchemist's Fire) at double dice and uses it up; with nothing, 2d6 bludgeoning. Potions aren't thrown |
+| Duchess Kicks | 2d6 bludgeoning and 40 px back |
+| Rummage | One of three draughts at random, drunk at once: 2d4 + 2 healing, 30 Focus, or 20% haste for 9 s. Nothing leaves the bag |
+| Haggle | Data for the shops (`PricePct`, −20) |
+| Lucky Stone | Each ally's next attack roll or save in 30 s is a natural 20 |
+| Vigil | +2 AC for 3 s (a shield's) |
+| Sunburst, Where the Dark Gathers, Gilded Dawn | "Vampires and undead" are the foes flagged undead |
+| The Old Enemy | Daylight is a fight outdoors and not dark (`BattleRules.Outdoors`, `Dark`); the screen sets them, and `eclipse-stage` with them |
+| Blood Shield, Given Freely | The hit points are paid when the skill starts; Given Freely never takes you below 1 |
+| Swarm | The 1 more lands 3 s later |
+| Thirty Summers | Your healing over time can't be cleansed, and ticks double on the Downed (and gets them up) |
+| They Know Me | Beasts won't pick you as a target until you've hurt them |
+| Prism Ray | The second ray is 1d4⁺ at another foe, at random |
+| Mirror Image | No time limit: three images, each attack on you an even chance to strike one, until all three are struck |
+| Refract | Armed 4 s: the next ranged attack or spell at you or an ally goes at a random foe |
+| Night-Flowers | +2 to your hits in a dark fight (`BattleRules.Dark`) |
+| Given in Love | Each ally's next hit in 15 s |
+| Choose It Yourself | Once a fight, the first control a foe puts on anyone of yours (Stunned, Frozen, Restrained, knocked down, Charmed, Frightened, Blinded) is shaken off at once |
+| Sanctuary | Each foe saves once against each Sanctuary; one that fails can't pick them as its target for the 6 s |
+| Vespers | You and every ally further from the foes than you |
+| Reveal | Every foe: its beneficial auras (images, wards) gone, dragged out of hiding where it stands, and Marked for 6 s |
+| Everyone Who Knocks | Once a fight, for the first of your side who'd be Downed |
+| Bees Guard the Honey | Allies under your Sanctuary heal 1d6 each time they're attacked |
+| Riposte Strike | +1 AC for 3 s |
+| Command | The ally's GCD ends now, and the next action skill they use starts no cooldown |
+| No Procedure | The party starts with 10 more Focus, and your first swing comes at once |
+| My Father's Sword | Every ally within reach of the foe gets a free Strike on it |
+| Somebody Allowed to Say No | Foes have no ultimates: once a fight, the first big move a foe winds up (a wind-up of 1 s or more) is stopped |
+| Second Hand | A bolt from the staff's head, at range |
+| Rewind | Hit points as they were 6 s ago, if that's more |
+| Echo Strike | 0.4 s after the skill, at half strength |
+
+The foes' side of the first pass (their real-time hit points and damage) is in EnemyCatalog and
+the README's "Tuning".
+
+### 8.1 The real-time numbers
+
+Printed from the catalog by `--simulate numbers` (README "The simulator"), so these tables are the
+engine's own: run it again after changing a row and paste its output here. For each class: its Focus
+model and what fills it (everyone also gets 1 Focus a second, and a fight starts on the difficulty's
+40, 60 or 30, Tempo on 80), and its auto's swing before haste with the weapon it starts with (light
+and finesse weapons 1.8 s, heavy and two-handed 2.4, crossbows 2.6, the rest 2.0). For each skill: its
+kind (A on the 1.5 s GCD, B off it with a 0.5 s lockout, R armed for 4 s), the rank it opens at, its
+Focus (and hit points), its cooldown before haste (GCD for an A with none of its own), its cast time or
+wind-up, when its blows land in its clip (from `clips.json`'s `hit` and `release` events; a blow that
+flies lands after its flight), its reach in world pixels (weapon, 30 melee, 42 reach, 100 short, 220
+long, the room or yourself), its area (§4.3's shapes), and what it does (its dice with ⁺ for those
+that rise at levels 5 and 9, "casting" for the casting ability's modifier, an aura's name with how
+long it lasts). Passives say what they do.
+
+| Focus model | Fills Focus (everyone also gets 1 a second) |
+| --- | --- |
+| Momentum | +8 a hit, +14 a crit |
+| Opportunist | +8 a hit, +16 a crit, +12 a dodge |
+| Bulwark | +4 a hit, +6 when you're hit, +10 a block |
+| Wellspring | +5 a second |
+| Devotion | +3 a second, +4 a heal you land |
+| Wild | +3 a second, +2 a tick of your damage or healing over time |
+| Pact | +2 a second, +2 a hit, +8 a hit on your cursed target |
+| Tempo | +6 a hit |
+| Blood | +4 a second |
+
+#### Swordhand (`fighter`)
+
+Momentum: +8 a hit, +14 a crit. The auto swings every 2 s with a longsword (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Strike | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon |
+| Cleave | A | 1 | 20 | 3 s |  | 0.28 s | 30 | Neighbours | weapon |
+| Second Wind | B | 2 | 20 | 16 s |  | 0.20 s | self |  | heal 1d10 + level |
+| Riposte | R | 3 | 20 | 9 s |  | 0.20 s | self |  | strike |
+| Action Surge | B, ultimate | 5 | 60 | 45 s |  | 0.48 s | self |  | reset on you |
+| Fighting Style | passive | 4 | | | | | | | +2 to hit with melee. |
+| Indomitable | passive | 10 | | | | | | | Once a fight, reroll a failed save. |
+
+#### Shadowstep (`rogue`)
+
+Opportunist: +8 a hit, +16 a crit, +12 a dodge. The auto swings every 1.8 s with a shortsword (one-hand), before haste. Threat ×0.6.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Strike | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon |
+| Backstab | A | 1 | 15 | 3 s |  | 0.25 s | 100 |  | teleport; weapon ×2 |
+| Smoke Step | B | 2 | 15 | 9 s |  | 0.18 s | self |  | dash 60 px; Smoke Step 6 s on you |
+| Poisoned Edge | B | 3 | 20 | 9 s |  | 0.25 s | self |  | rider on you |
+| Shadow Dance | A, ultimate | 5 | 60 | 45 s |  | 0.25, 0.52, 0.82 s (3 blows) | room | RandomFoes ×3 | teleport; weapon |
+| Cunning | passive | 4 | | | | | | | Move a quarter faster, and 5% haste. |
+| Evasion | passive | 10 | | | | | | | Area skills do half to you, and none on a made save. |
+
+#### Lightbearer (`cleric`)
+
+Devotion: +3 a second, +4 a heal you land. The auto swings every 2 s with a mace (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sacred Flame | auto | 1 |  |  |  | 0.27 s | 220 |  | 1d8⁺ radiant (Dex save) |
+| Cure Wounds | A | 1 | 30 | 6 s |  | 0.25 s | 100 |  | heal 1d8⁺ + casting |
+| Bless | B | 2 | 25 | 12 s |  | 0.30 s | 220 | Allies ×3 | Blessed 9 s |
+| Guiding Bolt | A | 3 | 30 | 6 s |  | 0.35 s | 220 |  | 4d6 radiant; Marked 6 s |
+| Dawnlight | A, ultimate | 5 | 60 | 45 s | cast 1 s | 0.68 s | room | AllFoes | 3d10 radiant (Con save, half); heal 2d6 |
+| Disciple of Life | passive | 4 | | | | | | | Your heals heal 3 more. |
+| Blessed Healer | passive | 10 | | | | | | | When you heal someone else, you heal 1d6. |
+
+#### Arcanist (`wizard`)
+
+Wellspring: +5 a second. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fire Bolt | auto | 1 |  |  |  | 0.27 s | 220 |  | 1d10⁺ fire |
+| Magic Missile | A | 1 | 20 | 3 s |  | 0.22, 0.50, 0.62 s (3 blows) | 220 | Spread ×3 | 1d4+2 force |
+| Burning Hands | A | 2 | 20 | 6 s |  | 0.28 s | 100 | Row | 3d6 fire (Dex save, half) |
+| Shield | R | 3 | 20 | 6 s |  | 0.20 s | self |  | Shield 3 s on you |
+| Fireball | A, ultimate | 5 | 70 | 45 s | cast 1.2 s | 0.75 s | room | AllFoes | 8d6 fire (Dex save, half) |
+| Arcane Recovery | passive | 4 | | | | | | | +10 Focus every 3 s. |
+| Empowered | passive | 10 | | | | | | | Once every 3 s, add Int to a spell's damage. |
+
+#### Warden (`paladin`)
+
+Bulwark: +4 a hit, +6 when you're hit, +10 a block. The auto swings every 2 s with a longsword (one-hand), before haste. Threat ×2.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Strike | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon |
+| Divine Smite | B | 1 | 25 | 3 s |  | 0.23 s | self |  | rider on you |
+| Lay on Hands | A | 2 | 20 | GCD |  | 0.28 s | 100 |  | heal from a pool of 5 × level; cleanse |
+| Raise Shield | B | 3 | 20 | 9 s |  | 0.20 s | self |  | Shield Raised 3 s on you; taunt |
+| Unbroken Oath | A, ultimate | 5 | 60 | 45 s |  | 0.57 s | room | AllAllies | shield 2d10 + level; Oathbound 9 s |
+| Aura of Protection | passive | 4 | | | | | | | Allies within 60 px add your Cha to saves. |
+| Radiant Strikes | passive | 10 | | | | | | | Melee hits do +1d8 radiant. |
+
+#### Wildcaller (`druid`)
+
+Wild: +3 a second, +2 a tick of your damage or healing over time. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Thorn Whip | auto | 1 |  |  |  | 0.27 s | 42 |  | 1d6⁺ piercing; pull |
+| Entangle | A | 1 | 30 | 9 s |  | 0.35 s | 220 | Row | Restrained 6 s |
+| Healing Word | B | 2 | 20 | 6 s |  | 0.18 s | 220 |  | heal 1d4⁺ + casting |
+| Moonbeam | A | 3 | 30 | 9 s |  | 0.32 s | 220 | Line | 2d10 radiant; Moonbeam 9 s (2d10 every 3 s) |
+| Wild Shape: Bear | A, ultimate | 5 | 60 | 45 s |  | 0.60 s | self |  | transform on you; shield 3 × level + 10 on you |
+| Natural Recovery | passive | 4 | | | | | | | After a fight, the party heals 10%. |
+| Nature's Ward | passive | 10 | | | | | | | Immune to Poisoned. |
+
+#### Hexblade (`warlock`)
+
+Pact: +2 a second, +2 a hit, +8 a hit on your cursed target. The auto swings every 1.8 s with a shortsword (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Eldritch Blast | auto | 1 |  |  |  | 0.27 s | 220 |  | 1d10 force |
+| Hex | B | 1 | 15 |  |  | 0.20 s | 220 |  | Hexed 30 s |
+| Hellish Rebuke | R | 2 | 20 | 6 s |  | 0.13 s | self |  | 2d10 fire (Dex save, half) |
+| Armour of Shadows | B | 3 | 20 | 12 s |  | 0.20 s | self |  | shield 1d8 + Cha + level on you |
+| Void Maw | A, ultimate | 5 | 60 | 45 s |  | 0.72 s | room | AllFoes | Void Maw 6 s (2d6 every 3 s) |
+| Agonising Blast | passive | 4 | | | | | | | Add Cha to your spells' damage. |
+| Devil's Sight | passive | 10 | | | | | | | Ignore Blinded and darkness. |
+
+#### Skald (`bard`)
+
+Tempo: +6 a hit, and starts every fight on 80. The auto swings every 1.8 s with a rapier (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Vicious Mockery | auto | 1 |  |  |  | 0.20 s | 220 |  | 1d4⁺ psychic (Wis save); Mocked 6 s |
+| Inspiration | B | 1 | 20 | 3 s |  | 0.27 s | 220 |  | Inspired 15 s |
+| Healing Word | B | 2 | 20 | 6 s |  | 0.18 s | 220 |  | heal 1d4⁺ + casting |
+| Thunderwave | A | 3 | 30 | 6 s |  | 0.28 s | self | Front | 2d8 thunder (Con save, half); knockback 40 px |
+| Battle Hymn | A, ultimate | 5 | 60 | 45 s |  | 0.48 s | room | AllAllies | Battle Hymn 9 s |
+| Song of Rest | passive | 4 | | | | | | | After a fight, everyone heals your level. |
+| Countercharm | passive | 10 | | | | | | | Allies have advantage on saves against Frightened and Charmed. |
+
+#### Watchblade (`watchblade`)
+
+Momentum: +8 a hit, +14 a crit. The auto swings every 2 s with a longsword (one-hand), before haste. Threat ×2.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cudgel Blow | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon; Knocked Down 1.5 s |
+| Hold the Line | B | 1 | 20 | 9 s |  | 0.20 s | self | Front | Hold the Line 3 s on you; taunt |
+| Arrest | A | 2 | 25 | 9 s |  | 0.15 s | 30 |  | Restrained 6 s; takeout |
+| Whistle for the Watch | B | 3 | 30 | 45 s |  | 0.40 s | self |  | summon on you |
+| Shield Wall | A, ultimate | 5 | 60 | 45 s |  | 0.37 s | room | AllAllies | Shield Wall 6 s |
+| Twenty Years on the Beat | passive | 4 | | | | | | | +2 to saves (and advantage on Insight in conversations). |
+| Keeper of the Peace | passive | 10 | | | | | | | Foes you've Restrained or knocked down take +1d6 from your side's hits. |
+
+#### Netcaster (`netcaster`)
+
+Wild: +3 a second, +2 a tick of your damage or healing over time. The auto swings every 2 s with a spear (polearm), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gaff | auto | 1 |  |  |  | 0.15 s | 42 |  | 1d6⁺ piercing |
+| Cast the Net | A | 1 | 25 | 9 s |  | 0.28 s | 220 | Row | Netted 6 s |
+| Mend | B | 2 | 20 | 6 s |  | 0.25 s | 220 |  | heal 1d6⁺ + casting; cleanse |
+| Haul In | A | 3 | 25 | 6 s |  | 0.23, 0.37 s | 220 |  | pull; Knocked Down 1.5 s |
+| High Tide | A, ultimate | 5 | 60 | 45 s |  | 0.58 s | room | AllFoes | 3d8 cold; Knocked Down 1.5 s; High Tide 9 s |
+| Weather Eye | passive | 4 | | | | | | | The party starts every fight with 10 more Focus. |
+| Knots Hold | passive | 10 | | | | | | | Restrained you put on lasts 3 s longer. |
+
+#### Deckhand (`deckhand`)
+
+Momentum: +8 a hit, +14 a crit. The auto swings every 1.8 s with a scimitar (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cutlass | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon |
+| Belaying Pin | B | 1 | 20 | 9 s |  | 0.20 s | 30 |  | Stunned 3 s |
+| Rum Ration | B | 2 | 20 | 9 s |  | 0.25 s | 100 |  | heal 2d4⁺; Rum Ration 15 s |
+| Swing Across | A | 3 | 30 | 6 s |  | 0.40 s | 220 |  | teleport; weapon |
+| Broadside | A, ultimate | 5 | 60 | 45 s |  | 0.63, 0.78, 0.93 s | room | AllFoes | 4d10 fire (Dex save, half); 3d8 piercing |
+| Sea Legs | passive | 4 | | | | | | | Can't be knocked down; +1 AC. |
+| Captain's Share | passive | 10 | | | | | | | +20% gold from fights. |
+
+#### Lodge Ranger (`lodge-ranger`)
+
+Opportunist: +8 a hit, +16 a crit, +12 a dodge. The auto swings every 2.4 s with a longbow (bow), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Shot | auto | 1 |  |  |  | 0.35 s | weapon |  | weapon |
+| Hunter's Mark | B | 1 | 10 |  |  | 0.20 s | 220 |  | Hunter's Mark 30 s |
+| Hawk Strike | B | 2 |  | 3 s |  | 0.27 s | 220 |  | 2d6⁺ piercing; interrupt |
+| Volley | A | 3 | 30 | 9 s |  | 0.30, 0.47, 0.63 s | 220 | Row | weapon (Dex save, half) |
+| Rain of Arrows | A, ultimate | 5 | 60 | 45 s |  | 0.70 s | room | AllFoes | 4d8 piercing (Dex save, half) |
+| Count the Ground | passive | 4 | | | | | | | Nobody catches the party unready: everyone's first swing of a fight comes at once. |
+| Old Growth | passive | 10 | | | | | | | +2 to hit Marked foes. |
+
+#### Guild Battlemage (`battlemage`)
+
+Wellspring: +5 a second. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Force Bolt | auto | 1 |  |  |  | 0.23 s | 220 |  | 2d6⁺ force; knockback 40 px |
+| Ward | B | 1 | 30 | 12 s |  | 0.25 s | 220 |  | shield 1d6 + casting + level |
+| Counterspell | R | 2 | 30 | 9 s |  | 0.13 s | self |  | interrupt |
+| Chain Lightning | A | 3 | 35 | 9 s |  | 0.28 s | 220 | Chain ×2 | 3d8 lightning |
+| Spire Lance | A, ultimate | 5 | 70 | 45 s | cast 1 s | 0.55 s | 220 | Line | 10d6 force |
+| Spire Training | passive | 4 | | | | | | | Damage can't break your concentration. |
+| Archmage's Patience | passive | 10 | | | | | | | Your first skill each fight costs no Focus. |
+
+#### Ashwalker (`ashwalker`)
+
+Momentum: +8 a hit, +14 a crit. The auto swings every 2.4 s with a greatsword (two-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ember Edge | auto | 1 |  |  |  | 0.23 s | weapon |  | weapon; 1d4 fire |
+| Ash Cloud | B | 1 | 25 | 9 s |  | 0.27 s | self | Front | Blinded 3 s |
+| Endure | B | 2 | 20 | 9 s |  | 0.20 s | self |  | Endure 3 s on you |
+| Burn the Fields | A | 3 | 30 | 9 s |  | 0.33 s | 100 | Row | 2d6 fire; Burning 9 s (1d6 every 3 s) |
+| Last Harvest | A, ultimate | 5 | 60 | 45 s |  | 0.28, 0.48, 0.77 s | 30 | Neighbours | weapon ×3; 3d6 fire |
+| Doomward Born | passive | 4 | | | | | | | Resistance to fire; advantage on saves against necrotic. |
+| Nothing Left to Lose | passive | 10 | | | | | | | Below half health, +2 to hit and +1d6 damage. |
+
+#### Ironvein Bulwark (`bulwark`)
+
+Bulwark: +4 a hit, +6 when you're hit, +10 a block. The auto swings every 2 s with a warhammer (one-hand), before haste. Threat ×2.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Shield Bash | auto | 1 |  |  |  | 0.18 s | 30 |  | 1d10⁺ + Str bludgeoning; knockback 40 px |
+| Cover | R | 1 | 15 | 3 s |  | 0.07 s | 220 |  |  |
+| Hold | B | 2 | 25 | 9 s |  | 0.20 s | self | AlliesBehind | Hold 3 s |
+| Stone Skin | B | 3 | 25 | 12 s |  | 0.20 s | self |  | Stone Skin 6 s on you |
+| Nobody Left Behind | A, ultimate | 5 | 60 | 45 s |  | 0.48 s | room | AllAllies | heal 25% of most HP; Covered 3 s |
+| Forty-One Names | passive | 4 | | | | | | | +1 AC for each ally who has gone Downed this fight, up to +3. |
+| Staying Behind | passive | 10 | | | | | | | Once a fight, drop to 1 hit point instead of 0. |
+
+#### Ember Mender (`ember-mender`)
+
+Devotion: +3 a second, +4 a heal you land. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cinder | auto | 1 |  |  |  | 0.23 s | 220 |  | 1d8⁺ fire |
+| Cauterise | A | 1 | 30 | 6 s |  | 0.28 s | 100 |  | heal 2d4⁺ + casting; cleanse |
+| Read the Wound | B | 2 | 15 | 6 s |  | 0.20 s | 220 |  | Read 3 s |
+| Warm Hands | B | 3 | 25 | 9 s |  | 0.25 s | self | AlliesNear | heal 1d8 + casting |
+| Rekindle | A, ultimate | 5 | 60 | 45 s |  | 0.65 s | room | AllAllies | heal 4d8; Rekindled 6 s |
+| Index of Remedies | passive | 4 | | | | | | | Potions you drink heal 50% more. |
+| Notes in the Margin | passive | 10 | | | | | | | Your heals on someone below a quarter of their hit points are doubled. |
+
+#### Lanerunner (`lanerunner`)
+
+Opportunist: +8 a hit, +16 a crit, +12 a dodge. The auto swings every 1.8 s with a dagger (dagger), before haste. Threat ×0.9.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Twin Cuts | auto | 1 |  |  |  | 0.12 s (2 blows) | weapon |  | weapon |
+| Pick Pocket | B | 1 | 15 |  |  | 0.15 s | 30 |  | gold |
+| Rooftops | B | 2 | 10 | 6 s |  | 0.35 s | self |  | dash 60 px; Rooftops 6 s on you |
+| Low Blow | A | 3 | 25 | 6 s |  | 0.25 s | 100 |  | teleport; weapon; Winded 3 s |
+| Everyone's Pocket | A, ultimate | 5 | 60 | 45 s |  | 0.43, 0.62 s (2 blows) | room |  | gold; teleport; weapon |
+| Lane Rules | passive | 4 | | | | | | | Advantage on attacks against a foe that's attacking one of your allies. |
+| Name on the Door | passive | 10 | | | | | | | +1 to every attack and save for each ally still standing. |
+
+#### Wayfarer (`wayfarer`)
+
+Tempo: +6 a hit, and starts every fight on 80. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Walking Stick | auto | 1 |  |  |  | 0.18 s | 30 |  | 1d8⁺ + casting bludgeoning |
+| Throw Anything | A | 1 | 15 | 3 s |  | 0.23 s | 100 |  | throw |
+| Duchess Kicks | B | 2 | 20 | 6 s |  | 0.57 s | 30 |  | 2d6 bludgeoning; knockback 40 px |
+| Rummage | B | 3 | 20 | 9 s |  | 0.52 s | self |  | oneof on you |
+| Lucky Stone | A, ultimate | 5 | 60 | 45 s |  | 0.38 s | room | AllAllies | Lucky Stone 30 s |
+| Haggle | passive | 4 | | | | | | | Shops are a fifth cheaper. |
+| Seen It All | passive | 10 | | | | | | | +2 to every save. |
+
+#### Gilded Knight (`gilded-knight`)
+
+Bulwark: +4 a hit, +6 when you're hit, +10 a block. The auto swings every 2 s with a longsword (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Morning Strike | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon; 1d4 radiant |
+| Sunburst | B | 1 | 20 | 6 s |  | 0.30 s | 220 |  | 2d8⁺ radiant; Blinded 3 s |
+| Vigil | B | 2 | 20 | 9 s |  | 0.20 s | 100 |  | Vigil 3 s |
+| Call the Order | B | 3 | 35 | 45 s |  | 0.33 s | self |  | summon on you |
+| Gilded Dawn | A, ultimate | 5 | 60 | 45 s |  | 0.55 s | room | AllFoes | 6d8 radiant (Con save, half); Sunscorched 6 s |
+| Where the Dark Gathers | passive | 4 | | | | | | | +2 to hit and +1d6 against undead and vampires. |
+| Sorry Somewhere Useful | passive | 10 | | | | | | | Your heals and shields on others are 25% stronger. |
+
+#### Hemomancer (`hemomancer`)
+
+Blood: +4 a second. The auto swings every 1.8 s with a dagger (dagger), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Blood Lash | auto | 1 |  |  |  | 0.27 s | 220 |  | 1d10⁺ necrotic; heal 1 |
+| Drain | A | 1 | 30 | 6 s |  | 0.27 s | 220 |  | 2d8⁺ necrotic |
+| Blood Shield | B | 2 | 20 + 5 HP | 12 s |  | 0.25 s | 220 |  | shield 2d6 + level |
+| Given Freely | B | 3 |  + 10 HP | 9 s |  | 0.32 s | 100 |  | heal 2d10 + casting |
+| Crimson Tide | A, ultimate | 5 | 60 | 45 s |  | 0.68 s | room | AllFoes | 4d10 necrotic (Con save, half) |
+| The Old Enemy | passive | 4 | | | | | | | In daylight, -2 to hit; at night or underground, +2. |
+| Forty Years of Manners | passive | 10 | | | | | | | Charmed and Frightened have no effect on you. |
+
+#### Hivekeeper (`hivekeeper`)
+
+Devotion: +3 a second, +4 a heal you land. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Swarm | auto | 1 |  |  |  | 0.23 s | 220 |  | 1d6⁺ piercing; Swarming 3 s (1 every 3 s) |
+| Honey Salve | A | 1 | 30 | 6 s |  | 0.25 s | 100 |  | heal 1d8⁺ + casting; Honey Salve 9 s (heal 2 every 3 s) |
+| Smoke Pot | B | 2 | 20 | 9 s |  | 0.25 s | 220 | Row | Smoked 3 s |
+| Angry Hive | A | 3 | 30 | 9 s |  | 0.27 s | 220 | Row | 2d6⁺ piercing; Poisoned 6 s |
+| The Whole Hive | A, ultimate | 5 | 60 | 45 s |  | 0.62 s | room | AllFoes | 3d8 piercing; heal 1d8⁺ + casting; Honey Salve 9 s (heal 2 every 3 s) |
+| Thirty Summers | passive | 4 | | | | | | | Your healing over time can't be cleansed, and ticks twice as much on the Downed (and gets them up). |
+| They Know Me | passive | 10 | | | | | | | Beasts and swarms won't pick you out unless you've hurt them. |
+
+#### Glasswright (`glasswright`)
+
+Wellspring: +5 a second. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Prism Ray | auto | 1 |  |  |  | 0.27, 0.58 s | 220 |  | 1d8⁺ radiant; 1d4⁺ radiant |
+| Mirror Image | B | 1 | 20 | 9 s |  | 0.28 s | self |  | Mirror Image, 3 uses on you |
+| Refract | R | 2 | 20 | 6 s |  | 0.12 s | self |  |  |
+| Glasshouse | A | 3 | 30 | 9 s |  | 0.32 s | 220 | Row | Blinded 3 s; 2d6 radiant |
+| Given in Love | A, ultimate | 5 | 60 | 45 s |  | 0.55 s | room | AllAllies | rider |
+| Night-Flowers | passive | 4 | | | | | | | Your hits do +2 in dark places. |
+| Choose It Yourself | passive | 10 | | | | | | | Immune to Charmed; once a fight, the first control a foe puts on an ally (a stun, a freeze, a hold, a knockdown...) is shaken off at once. |
+
+#### Lamplighter (`lamplighter`)
+
+Devotion: +3 a second, +4 a heal you land. The auto swings every 2 s with a mace (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Lantern Swing | auto | 1 |  |  |  | 0.18 s | 30 |  | 1d6⁺ + casting radiant |
+| Sanctuary | B | 1 | 20 | 9 s |  | 0.30 s | 220 |  | Sanctuary 6 s |
+| Vespers | A | 2 | 20 | 6 s |  | 0.37 s | self | AlliesBehind | heal 1d8⁺ + casting |
+| Reveal | B | 3 | 15 | 6 s |  | 0.20 s | room | AllFoes | dispel; Marked 6 s |
+| The Bell | A, ultimate | 5 | 60 | 45 s |  | 0.30 s | room | AllAllies | heal 3d8; cleanse |
+| Everyone Who Knocks | passive | 4 | | | | | | | The first time anyone of yours would be Downed each fight, they stay on 1 hit point instead. |
+| Bees Guard the Honey | passive | 10 | | | | | | | Allies under your Sanctuary heal 1d6 whenever they're attacked. |
+
+#### Crownsworn (`crownsworn`)
+
+Momentum: +8 a hit, +14 a crit. The auto swings every 1.8 s with a rapier (one-hand), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Riposte Strike | auto | 1 |  |  |  | 0.18 s | weapon |  | weapon; On Guard 3 s on you |
+| Command | B | 1 | 15 | 6 s |  | 0.20 s | 220 |  | reset |
+| Told Rudely | B | 2 | 15 | 9 s |  | 0.20 s | 220 |  | taunt; Marked 3 s |
+| Rally | A | 3 | 30 | 9 s |  | 0.33 s | room | AllAllies | heal 1d8⁺; heal 1 |
+| My Father's Sword | A, ultimate | 5 | 60 | 45 s |  | 0.30, 0.50, 0.70, 1.00 s | 30 |  | weapon ×4; 4d8 radiant; strike |
+| No Procedure | passive | 4 | | | | | | | The party starts every fight with 10 more Focus, and your first swing comes at once. |
+| Somebody Allowed to Say No | passive | 10 | | | | | | | Once a fight, the first big move a foe winds up (a wind-up of 1 s or more) is stopped before it lands. |
+
+#### Hourwarden (`hourwarden`)
+
+Wellspring: +5 a second. The auto swings every 2 s with a quarterstaff (staff), before haste.
+
+| Skill | Kind | Rank | Focus | Cooldown | Cast / wind-up | Blows land | Reach | Area | Does |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Second Hand | auto | 1 |  |  |  | 0.35 s | 220 |  | 1d10⁺ force |
+| Rewind | B | 1 | 25 | 9 s |  | 0.40 s | 220 |  | rewind |
+| Haste | B | 2 | 25 | 9 s |  | 0.20 s | 220 |  | Haste 9 s |
+| Stop | A | 3 | 30 | 9 s |  | 0.28 s | 220 |  | Stopped 3 s |
+| Bleed the Clock | A, ultimate | 5 | 70 | 45 s |  | 0.72 s | room | AllFoes | Stopped 4 s; Slowed 6 s |
+| Echo Strike | passive | 4 | | | | | | | A skill you use has a one-in-five chance to happen again at half strength, 0.4 s after. |
+| Stolen Minute | passive | 10 | | | | | | | Your cooldowns run 10% faster. |

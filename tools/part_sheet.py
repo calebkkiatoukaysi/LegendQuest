@@ -7,6 +7,7 @@ Part sheets: several parts in one ChatGPT picture instead of one picture each.
     python tools/part_sheet.py cut <png> <sheet-id> [--force]   # cut one that kept to the template exactly
     python tools/part_sheet.py unface <png> <sheet-id>     # a piercings sheet painted on extra-sheet-faces.png, its faces taken out
     python tools/part_sheet.py list                       # the sheets and their cells, from Story/13 §4.0, §4.9, §4.10, §5.0 and §6.0
+    python tools/part_sheet.py assets                     # just rewrite its section of ASSETS.md from what's on disk
 
 Seven kinds, each a 1536x1024 picture of cells with thin grey lines between them, on black:
 
@@ -83,8 +84,10 @@ each cell:
     weapons), and warns when the match
     is poor (ChatGPT moved or rescaled the figure: make that part on its own) or when the part runs
     off the cell (it's cut there).
-Then it rewrites its own section of ASSETS.md from what's on disk. tools/import_parts.py takes the
-parts from there into the game.
+Then it rewrites its own section of ASSETS.md from what's on disk (`assets` does only that): a part
+is credited to the sheet it was cut from only while that sheet is in tools/source/characters/sheets,
+and a weapon painted alone (tools/weapon_alone.py, which credits it) not at all. tools/import_parts.py
+takes the parts from there into the game.
 """
 import glob
 import os
@@ -493,6 +496,9 @@ def sheets_table():
     out = {}
     for m in re.finditer(r"^\| `((?:face|hair|armor|helm|cape|weapon|extra)-sheet-[a-z0-9-]+)` \| `(base-[a-z]+|both)` \| (P\d) \| ([^|]+) \|", text, re.M):
         out[m.group(1)] = (m.group(2), m.group(3), re.findall(r"`((?:face|hair|armor|helm|cape|weapon|offhand|beard|jewel|skin|ears|horns)-[a-z0-9.-]+)`", m.group(4)))
+    import import_parts as ip
+    for name, sheet in ip.pixel_runtime().get("sheets", {}).items():
+        out[name] = (sheet["base"], "P0", sheet["ids"])
     if not out:
         sys.exit("part_sheet: no sheets in Story/13-art-prompts.md §4.0, §4.9, §5.0 or §6.0")
     return out
@@ -559,6 +565,8 @@ def cut(png, sheet_id, force=False):
             if kind in ("cape", "weapon", "hair", "extra"):
                 out = only_changed(kind, out, b, tpl, x, y, ox, oy, s, near)
         notes = spills(kind, got, tpl, mine, x, y, dx, dy)
+        if any("runs off" in note for note in notes) and not force:
+            sys.exit("part_sheet: %s is clipped; repaint with a margin or use --force: %s" % (part, "; ".join(notes)))
         dest = os.path.join(folder, part + ".png")
         if os.path.exists(dest) and not force:
             report.append("  cell %d %s: kept the one already there (--force to replace it)" % (k + 1, part))
@@ -917,6 +925,8 @@ def fit_cut(png, sheet_id, force=False, check=None, record=None, write=True):
         own = [n for n in notes if "runs off" in n and (kind not in ("face", "helm") or "top" in n)]
         if own:
             redo.append("cell %d (%s) %s" % (k + 1, part, own[0]))
+            if write and not force:
+                sys.exit("part_sheet: %s is clipped; repaint with a margin or use --force: %s" % (part, own[0]))
         if not write:
             report.append("  cell %d %s: scale %.4f, at %+.1f, %+.1f, fit %.3f%s" % (k + 1, part, s, tx, ty, score,
                                                                                 ("; " + "; ".join(notes)) if notes else ""))
@@ -1479,6 +1489,12 @@ def drawn_from(base_name, kind):
             % ("man" if base_name == "base-male" else "woman"))
 
 
+def alone_cut(part):
+    """Whether a weapon's picture is tools/weapon_alone.py's (the item painted alone, in
+    weapons-alone/), not a weapon sheet's cell: that tool's section of ASSETS.md credits it."""
+    return any(os.path.exists(os.path.join(CHARS, "weapons-alone", part + end + ".png")) for end in ("", ".far"))
+
+
 def write_assets(table):
     lines = [A_BEGIN, "## Part sheets", "",
              "Several parts at a time: ChatGPT paints one face, hairstyle, outfit, helm, cape or weapon into each cell of a "
@@ -1524,6 +1540,8 @@ def write_assets(table):
         if not os.path.exists(os.path.join(SHEETS, sid + ".png")):
             continue
         for k, _, part in cells(kind, table[sid][0], table[sid][2]):
+            if kind == "weapon" and alone_cut(part):
+                continue  # painted alone and cut by tools/weapon_alone.py, which credits it
             if os.path.exists(os.path.join(CHARS, folder, part + ".png")):
                 lines += ["tools/source/characters/%s/%s.png - %s on its base's canvas, cut by tools/part_sheet.py from cell %d "
                           "of tools/source/characters/sheets/%s.png; %s" % (folder, part, part, k + 1, sid, credit(sid, part)), ""]
@@ -1558,9 +1576,12 @@ def write_assets(table):
 
 
 def main(argv):
-    if not argv or argv[0] not in ("templates", "cut", "fit", "list", "check", "unface"):
+    if not argv or argv[0] not in ("templates", "cut", "fit", "list", "check", "assets", "unface"):
         sys.exit(__doc__)
-    if argv[0] == "templates":
+    if argv[0] == "assets":
+        write_assets(sheets_table())
+        print("part_sheet: rewrote its section of ASSETS.md")
+    elif argv[0] == "templates":
         for kind in KINDS:
             if kind == "armor":
                 continue  # painted in pieces now: tools/body_parts.py armor

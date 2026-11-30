@@ -9351,6 +9351,51 @@
 /processorParam:Version=3.8.5.1
 /build:spectral-number.spritefont
 
+#begin Combat/skills.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Combat/skills.png
+
+#begin Combat/auras.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Combat/auras.png
+
+#begin Combat/icons.json
+/copy:Combat/icons.json
+
+#begin spectral-timer.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.1
+/build:spectral-timer.spritefont
+
+#begin spectral-small.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.1
+/build:spectral-small.spritefont
+
 #begin Music/steel.wav
 /importer:WavImporter
 /processor:SongProcessor
@@ -9364,6 +9409,27 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:Music/the-hunger.wav
+
+#begin Music/victory.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Music/victory.wav
+
+#begin Music/defeat.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Music/defeat.wav
+
+#begin Music/engage.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Music/engage.wav
 
 #begin Sfx/sword-hit.wav
 /importer:WavImporter
@@ -9498,6 +9564,1371 @@
 /processorParam:Version=3.8.5.1
 /build:Sfx/buy.wav
 
+#begin Sfx/Combat/swing-light-blade-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-light-blade-1.wav
+
+#begin Sfx/Combat/swing-light-blade-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-light-blade-2.wav
+
+#begin Sfx/Combat/swing-light-blade-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-light-blade-3.wav
+
+#begin Sfx/Combat/swing-heavy-blade-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-heavy-blade-1.wav
+
+#begin Sfx/Combat/swing-heavy-blade-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-heavy-blade-2.wav
+
+#begin Sfx/Combat/swing-heavy-blade-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-heavy-blade-3.wav
+
+#begin Sfx/Combat/swing-axe-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-axe-1.wav
+
+#begin Sfx/Combat/swing-axe-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-axe-2.wav
+
+#begin Sfx/Combat/swing-axe-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-axe-3.wav
+
+#begin Sfx/Combat/swing-blunt-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-blunt-1.wav
+
+#begin Sfx/Combat/swing-blunt-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-blunt-2.wav
+
+#begin Sfx/Combat/swing-blunt-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-blunt-3.wav
+
+#begin Sfx/Combat/swing-polearm-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-polearm-1.wav
+
+#begin Sfx/Combat/swing-polearm-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-polearm-2.wav
+
+#begin Sfx/Combat/swing-polearm-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-polearm-3.wav
+
+#begin Sfx/Combat/swing-bow-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bow-1.wav
+
+#begin Sfx/Combat/swing-bow-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bow-2.wav
+
+#begin Sfx/Combat/swing-bow-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bow-3.wav
+
+#begin Sfx/Combat/swing-crossbow-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-crossbow-1.wav
+
+#begin Sfx/Combat/swing-crossbow-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-crossbow-2.wav
+
+#begin Sfx/Combat/swing-crossbow-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-crossbow-3.wav
+
+#begin Sfx/Combat/swing-unarmed-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-unarmed-1.wav
+
+#begin Sfx/Combat/swing-unarmed-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-unarmed-2.wav
+
+#begin Sfx/Combat/swing-unarmed-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-unarmed-3.wav
+
+#begin Sfx/Combat/swing-claw-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-claw-1.wav
+
+#begin Sfx/Combat/swing-claw-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-claw-2.wav
+
+#begin Sfx/Combat/swing-claw-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-claw-3.wav
+
+#begin Sfx/Combat/swing-bite-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bite-1.wav
+
+#begin Sfx/Combat/swing-bite-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bite-2.wav
+
+#begin Sfx/Combat/swing-bite-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/swing-bite-3.wav
+
+#begin Sfx/Combat/hit-light-blade-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-light-blade-1.wav
+
+#begin Sfx/Combat/hit-light-blade-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-light-blade-2.wav
+
+#begin Sfx/Combat/hit-light-blade-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-light-blade-3.wav
+
+#begin Sfx/Combat/hit-heavy-blade-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-heavy-blade-1.wav
+
+#begin Sfx/Combat/hit-heavy-blade-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-heavy-blade-2.wav
+
+#begin Sfx/Combat/hit-heavy-blade-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-heavy-blade-3.wav
+
+#begin Sfx/Combat/hit-axe-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-axe-1.wav
+
+#begin Sfx/Combat/hit-axe-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-axe-2.wav
+
+#begin Sfx/Combat/hit-axe-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-axe-3.wav
+
+#begin Sfx/Combat/hit-blunt-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-blunt-1.wav
+
+#begin Sfx/Combat/hit-blunt-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-blunt-2.wav
+
+#begin Sfx/Combat/hit-blunt-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-blunt-3.wav
+
+#begin Sfx/Combat/hit-polearm-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-polearm-1.wav
+
+#begin Sfx/Combat/hit-polearm-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-polearm-2.wav
+
+#begin Sfx/Combat/hit-polearm-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-polearm-3.wav
+
+#begin Sfx/Combat/hit-bow-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bow-1.wav
+
+#begin Sfx/Combat/hit-bow-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bow-2.wav
+
+#begin Sfx/Combat/hit-bow-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bow-3.wav
+
+#begin Sfx/Combat/hit-crossbow-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-crossbow-1.wav
+
+#begin Sfx/Combat/hit-crossbow-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-crossbow-2.wav
+
+#begin Sfx/Combat/hit-crossbow-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-crossbow-3.wav
+
+#begin Sfx/Combat/hit-unarmed-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-unarmed-1.wav
+
+#begin Sfx/Combat/hit-unarmed-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-unarmed-2.wav
+
+#begin Sfx/Combat/hit-unarmed-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-unarmed-3.wav
+
+#begin Sfx/Combat/hit-claw-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-claw-1.wav
+
+#begin Sfx/Combat/hit-claw-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-claw-2.wav
+
+#begin Sfx/Combat/hit-claw-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-claw-3.wav
+
+#begin Sfx/Combat/hit-bite-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bite-1.wav
+
+#begin Sfx/Combat/hit-bite-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bite-2.wav
+
+#begin Sfx/Combat/hit-bite-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/hit-bite-3.wav
+
+#begin Sfx/Combat/crit-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/crit-1.wav
+
+#begin Sfx/Combat/crit-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/crit-2.wav
+
+#begin Sfx/Combat/crit-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/crit-3.wav
+
+#begin Sfx/Combat/block-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/block-1.wav
+
+#begin Sfx/Combat/block-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/block-2.wav
+
+#begin Sfx/Combat/block-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/block-3.wav
+
+#begin Sfx/Combat/dodge-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/dodge-1.wav
+
+#begin Sfx/Combat/dodge-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/dodge-2.wav
+
+#begin Sfx/Combat/dodge-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/dodge-3.wav
+
+#begin Sfx/Combat/miss-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/miss-1.wav
+
+#begin Sfx/Combat/miss-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/miss-2.wav
+
+#begin Sfx/Combat/miss-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/miss-3.wav
+
+#begin Sfx/Combat/cast-fire-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-fire-1.wav
+
+#begin Sfx/Combat/cast-fire-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-fire-2.wav
+
+#begin Sfx/Combat/cast-fire-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-fire-3.wav
+
+#begin Sfx/Combat/impact-fire-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-fire-1.wav
+
+#begin Sfx/Combat/impact-fire-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-fire-2.wav
+
+#begin Sfx/Combat/impact-fire-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-fire-3.wav
+
+#begin Sfx/Combat/cast-frost-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-frost-1.wav
+
+#begin Sfx/Combat/cast-frost-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-frost-2.wav
+
+#begin Sfx/Combat/cast-frost-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-frost-3.wav
+
+#begin Sfx/Combat/impact-frost-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-frost-1.wav
+
+#begin Sfx/Combat/impact-frost-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-frost-2.wav
+
+#begin Sfx/Combat/impact-frost-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-frost-3.wav
+
+#begin Sfx/Combat/cast-lightning-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-lightning-1.wav
+
+#begin Sfx/Combat/cast-lightning-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-lightning-2.wav
+
+#begin Sfx/Combat/cast-lightning-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-lightning-3.wav
+
+#begin Sfx/Combat/impact-lightning-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-lightning-1.wav
+
+#begin Sfx/Combat/impact-lightning-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-lightning-2.wav
+
+#begin Sfx/Combat/impact-lightning-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-lightning-3.wav
+
+#begin Sfx/Combat/cast-radiant-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-radiant-1.wav
+
+#begin Sfx/Combat/cast-radiant-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-radiant-2.wav
+
+#begin Sfx/Combat/cast-radiant-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-radiant-3.wav
+
+#begin Sfx/Combat/impact-radiant-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-radiant-1.wav
+
+#begin Sfx/Combat/impact-radiant-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-radiant-2.wav
+
+#begin Sfx/Combat/impact-radiant-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-radiant-3.wav
+
+#begin Sfx/Combat/cast-necrotic-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-necrotic-1.wav
+
+#begin Sfx/Combat/cast-necrotic-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-necrotic-2.wav
+
+#begin Sfx/Combat/cast-necrotic-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-necrotic-3.wav
+
+#begin Sfx/Combat/impact-necrotic-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-necrotic-1.wav
+
+#begin Sfx/Combat/impact-necrotic-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-necrotic-2.wav
+
+#begin Sfx/Combat/impact-necrotic-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-necrotic-3.wav
+
+#begin Sfx/Combat/cast-force-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-force-1.wav
+
+#begin Sfx/Combat/cast-force-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-force-2.wav
+
+#begin Sfx/Combat/cast-force-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-force-3.wav
+
+#begin Sfx/Combat/impact-force-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-force-1.wav
+
+#begin Sfx/Combat/impact-force-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-force-2.wav
+
+#begin Sfx/Combat/impact-force-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-force-3.wav
+
+#begin Sfx/Combat/cast-psychic-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-psychic-1.wav
+
+#begin Sfx/Combat/cast-psychic-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-psychic-2.wav
+
+#begin Sfx/Combat/cast-psychic-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-psychic-3.wav
+
+#begin Sfx/Combat/impact-psychic-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-psychic-1.wav
+
+#begin Sfx/Combat/impact-psychic-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-psychic-2.wav
+
+#begin Sfx/Combat/impact-psychic-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-psychic-3.wav
+
+#begin Sfx/Combat/cast-nature-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-nature-1.wav
+
+#begin Sfx/Combat/cast-nature-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-nature-2.wav
+
+#begin Sfx/Combat/cast-nature-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-nature-3.wav
+
+#begin Sfx/Combat/impact-nature-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-nature-1.wav
+
+#begin Sfx/Combat/impact-nature-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-nature-2.wav
+
+#begin Sfx/Combat/impact-nature-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-nature-3.wav
+
+#begin Sfx/Combat/cast-thunder-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-thunder-1.wav
+
+#begin Sfx/Combat/cast-thunder-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-thunder-2.wav
+
+#begin Sfx/Combat/cast-thunder-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-thunder-3.wav
+
+#begin Sfx/Combat/impact-thunder-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-thunder-1.wav
+
+#begin Sfx/Combat/impact-thunder-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-thunder-2.wav
+
+#begin Sfx/Combat/impact-thunder-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-thunder-3.wav
+
+#begin Sfx/Combat/cast-poison-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-poison-1.wav
+
+#begin Sfx/Combat/cast-poison-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-poison-2.wav
+
+#begin Sfx/Combat/cast-poison-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-poison-3.wav
+
+#begin Sfx/Combat/impact-poison-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-poison-1.wav
+
+#begin Sfx/Combat/impact-poison-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-poison-2.wav
+
+#begin Sfx/Combat/impact-poison-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-poison-3.wav
+
+#begin Sfx/Combat/cast-blood-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-blood-1.wav
+
+#begin Sfx/Combat/cast-blood-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-blood-2.wav
+
+#begin Sfx/Combat/cast-blood-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cast-blood-3.wav
+
+#begin Sfx/Combat/impact-blood-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-blood-1.wav
+
+#begin Sfx/Combat/impact-blood-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-blood-2.wav
+
+#begin Sfx/Combat/impact-blood-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/impact-blood-3.wav
+
+#begin Sfx/Combat/heal-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/heal-1.wav
+
+#begin Sfx/Combat/heal-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/heal-2.wav
+
+#begin Sfx/Combat/heal-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/heal-3.wav
+
+#begin Sfx/Combat/buff-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/buff-1.wav
+
+#begin Sfx/Combat/buff-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/buff-2.wav
+
+#begin Sfx/Combat/buff-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/buff-3.wav
+
+#begin Sfx/Combat/debuff-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/debuff-1.wav
+
+#begin Sfx/Combat/debuff-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/debuff-2.wav
+
+#begin Sfx/Combat/debuff-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/debuff-3.wav
+
+#begin Sfx/Combat/aura-tick-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/aura-tick-1.wav
+
+#begin Sfx/Combat/aura-tick-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/aura-tick-2.wav
+
+#begin Sfx/Combat/aura-tick-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/aura-tick-3.wav
+
+#begin Sfx/Combat/telegraph-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/telegraph-1.wav
+
+#begin Sfx/Combat/telegraph-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/telegraph-2.wav
+
+#begin Sfx/Combat/telegraph-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/telegraph-3.wav
+
+#begin Sfx/Combat/boss-phase-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/boss-phase-1.wav
+
+#begin Sfx/Combat/boss-phase-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/boss-phase-2.wav
+
+#begin Sfx/Combat/boss-phase-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/boss-phase-3.wav
+
+#begin Sfx/Combat/knockdown-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/knockdown-1.wav
+
+#begin Sfx/Combat/knockdown-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/knockdown-2.wav
+
+#begin Sfx/Combat/knockdown-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/knockdown-3.wav
+
+#begin Sfx/Combat/body-fall-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/body-fall-1.wav
+
+#begin Sfx/Combat/body-fall-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/body-fall-2.wav
+
+#begin Sfx/Combat/body-fall-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/body-fall-3.wav
+
+#begin Sfx/Combat/death-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/death-1.wav
+
+#begin Sfx/Combat/death-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/death-2.wav
+
+#begin Sfx/Combat/death-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/death-3.wav
+
+#begin Sfx/Combat/downed-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/downed-1.wav
+
+#begin Sfx/Combat/downed-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/downed-2.wav
+
+#begin Sfx/Combat/downed-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/downed-3.wav
+
+#begin Sfx/Combat/revive-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/revive-1.wav
+
+#begin Sfx/Combat/revive-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/revive-2.wav
+
+#begin Sfx/Combat/revive-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/revive-3.wav
+
+#begin Sfx/Combat/potion-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/potion-1.wav
+
+#begin Sfx/Combat/potion-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/potion-2.wav
+
+#begin Sfx/Combat/potion-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/potion-3.wav
+
+#begin Sfx/Combat/soul-link-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/soul-link-1.wav
+
+#begin Sfx/Combat/soul-link-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/soul-link-2.wav
+
+#begin Sfx/Combat/soul-link-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/soul-link-3.wav
+
+#begin Sfx/Combat/ui-press-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-press-1.wav
+
+#begin Sfx/Combat/ui-press-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-press-2.wav
+
+#begin Sfx/Combat/ui-press-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-press-3.wav
+
+#begin Sfx/Combat/ui-denied-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-denied-1.wav
+
+#begin Sfx/Combat/ui-denied-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-denied-2.wav
+
+#begin Sfx/Combat/ui-denied-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/ui-denied-3.wav
+
+#begin Sfx/Combat/cooldown-ready-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cooldown-ready-1.wav
+
+#begin Sfx/Combat/cooldown-ready-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cooldown-ready-2.wav
+
+#begin Sfx/Combat/cooldown-ready-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/cooldown-ready-3.wav
+
+#begin Sfx/Combat/level-up-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/level-up-1.wav
+
+#begin Sfx/Combat/level-up-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/level-up-2.wav
+
+#begin Sfx/Combat/level-up-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/level-up-3.wav
+
+#begin Sfx/Combat/victory-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/victory-1.wav
+
+#begin Sfx/Combat/victory-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/victory-2.wav
+
+#begin Sfx/Combat/victory-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/victory-3.wav
+
+#begin Sfx/Combat/defeat-1.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/defeat-1.wav
+
+#begin Sfx/Combat/defeat-2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/defeat-2.wav
+
+#begin Sfx/Combat/defeat-3.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Sfx/Combat/defeat-3.wav
+
 #begin keycaps.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -9581,19 +11012,6 @@
 /processorParam:Version=3.8.5.1
 /build:Rooms/bakery/inside/mid.png
 
-#begin Rooms/bakery/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/bakery/inside/fore.png
-
 #begin Rooms/bakery/inside/thumb.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -9610,31 +11028,8 @@
 #begin Rooms/bakery/inside/doors.txt
 /copy:Rooms/bakery/inside/doors.txt
 
-#begin Rooms/barrow/steps/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/steps/sky.png
-
-#begin Rooms/barrow/steps/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/steps/far.png
+#begin Rooms/bakery/inside/layers.txt
+/copy:Rooms/bakery/inside/layers.txt
 
 #begin Rooms/barrow/steps/mid.png
 /importer:TextureImporter
@@ -9648,19 +11043,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/barrow/steps/mid.png
-
-#begin Rooms/barrow/steps/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/steps/fore.png
 
 #begin Rooms/barrow/steps/thumb.png
 /importer:TextureImporter
@@ -9678,31 +11060,8 @@
 #begin Rooms/barrow/steps/doors.txt
 /copy:Rooms/barrow/steps/doors.txt
 
-#begin Rooms/barrow/hall/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/hall/sky.png
-
-#begin Rooms/barrow/hall/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/hall/far.png
+#begin Rooms/barrow/steps/layers.txt
+/copy:Rooms/barrow/steps/layers.txt
 
 #begin Rooms/barrow/hall/mid.png
 /importer:TextureImporter
@@ -9716,19 +11075,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/barrow/hall/mid.png
-
-#begin Rooms/barrow/hall/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/hall/fore.png
 
 #begin Rooms/barrow/hall/thumb.png
 /importer:TextureImporter
@@ -9746,31 +11092,8 @@
 #begin Rooms/barrow/hall/doors.txt
 /copy:Rooms/barrow/hall/doors.txt
 
-#begin Rooms/barrow/side-room/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/side-room/sky.png
-
-#begin Rooms/barrow/side-room/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/side-room/far.png
+#begin Rooms/barrow/hall/layers.txt
+/copy:Rooms/barrow/hall/layers.txt
 
 #begin Rooms/barrow/side-room/mid.png
 /importer:TextureImporter
@@ -9784,19 +11107,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/barrow/side-room/mid.png
-
-#begin Rooms/barrow/side-room/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/barrow/side-room/fore.png
 
 #begin Rooms/barrow/side-room/thumb.png
 /importer:TextureImporter
@@ -9814,6 +11124,9 @@
 #begin Rooms/barrow/side-room/doors.txt
 /copy:Rooms/barrow/side-room/doors.txt
 
+#begin Rooms/barrow/side-room/layers.txt
+/copy:Rooms/barrow/side-room/layers.txt
+
 #begin Rooms/chapel/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -9826,19 +11139,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/chapel/inside/mid.png
-
-#begin Rooms/chapel/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/chapel/inside/fore.png
 
 #begin Rooms/chapel/inside/thumb.png
 /importer:TextureImporter
@@ -9856,6 +11156,9 @@
 #begin Rooms/chapel/inside/doors.txt
 /copy:Rooms/chapel/inside/doors.txt
 
+#begin Rooms/chapel/inside/layers.txt
+/copy:Rooms/chapel/inside/layers.txt
+
 #begin Rooms/cottage-a/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -9868,19 +11171,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/cottage-a/inside/mid.png
-
-#begin Rooms/cottage-a/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/cottage-a/inside/fore.png
 
 #begin Rooms/cottage-a/inside/thumb.png
 /importer:TextureImporter
@@ -9898,6 +11188,9 @@
 #begin Rooms/cottage-a/inside/doors.txt
 /copy:Rooms/cottage-a/inside/doors.txt
 
+#begin Rooms/cottage-a/inside/layers.txt
+/copy:Rooms/cottage-a/inside/layers.txt
+
 #begin Rooms/cottage-b/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -9910,19 +11203,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/cottage-b/inside/mid.png
-
-#begin Rooms/cottage-b/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/cottage-b/inside/fore.png
 
 #begin Rooms/cottage-b/inside/thumb.png
 /importer:TextureImporter
@@ -9940,31 +11220,8 @@
 #begin Rooms/cottage-b/inside/doors.txt
 /copy:Rooms/cottage-b/inside/doors.txt
 
-#begin Rooms/docks/pier/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/pier/sky.png
-
-#begin Rooms/docks/pier/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/pier/far.png
+#begin Rooms/cottage-b/inside/layers.txt
+/copy:Rooms/cottage-b/inside/layers.txt
 
 #begin Rooms/docks/pier/mid.png
 /importer:TextureImporter
@@ -9978,19 +11235,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/docks/pier/mid.png
-
-#begin Rooms/docks/pier/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/pier/fore.png
 
 #begin Rooms/docks/pier/thumb.png
 /importer:TextureImporter
@@ -10008,31 +11252,8 @@
 #begin Rooms/docks/pier/doors.txt
 /copy:Rooms/docks/pier/doors.txt
 
-#begin Rooms/docks/harbourside/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/harbourside/sky.png
-
-#begin Rooms/docks/harbourside/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/harbourside/far.png
+#begin Rooms/docks/pier/layers.txt
+/copy:Rooms/docks/pier/layers.txt
 
 #begin Rooms/docks/harbourside/mid.png
 /importer:TextureImporter
@@ -10046,19 +11267,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/docks/harbourside/mid.png
-
-#begin Rooms/docks/harbourside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/harbourside/fore.png
 
 #begin Rooms/docks/harbourside/thumb.png
 /importer:TextureImporter
@@ -10076,31 +11284,8 @@
 #begin Rooms/docks/harbourside/doors.txt
 /copy:Rooms/docks/harbourside/doors.txt
 
-#begin Rooms/docks/fish-market/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/fish-market/sky.png
-
-#begin Rooms/docks/fish-market/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/fish-market/far.png
+#begin Rooms/docks/harbourside/layers.txt
+/copy:Rooms/docks/harbourside/layers.txt
 
 #begin Rooms/docks/fish-market/mid.png
 /importer:TextureImporter
@@ -10114,19 +11299,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/docks/fish-market/mid.png
-
-#begin Rooms/docks/fish-market/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/docks/fish-market/fore.png
 
 #begin Rooms/docks/fish-market/thumb.png
 /importer:TextureImporter
@@ -10144,6 +11316,9 @@
 #begin Rooms/docks/fish-market/doors.txt
 /copy:Rooms/docks/fish-market/doors.txt
 
+#begin Rooms/docks/fish-market/layers.txt
+/copy:Rooms/docks/fish-market/layers.txt
+
 #begin Rooms/forge/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -10156,19 +11331,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/forge/inside/mid.png
-
-#begin Rooms/forge/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/forge/inside/fore.png
 
 #begin Rooms/forge/inside/thumb.png
 /importer:TextureImporter
@@ -10186,6 +11348,9 @@
 #begin Rooms/forge/inside/doors.txt
 /copy:Rooms/forge/inside/doors.txt
 
+#begin Rooms/forge/inside/layers.txt
+/copy:Rooms/forge/inside/layers.txt
+
 #begin Rooms/gilded-flagon/taproom/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -10198,19 +11363,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/gilded-flagon/taproom/mid.png
-
-#begin Rooms/gilded-flagon/taproom/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/gilded-flagon/taproom/fore.png
 
 #begin Rooms/gilded-flagon/taproom/thumb.png
 /importer:TextureImporter
@@ -10228,31 +11380,8 @@
 #begin Rooms/gilded-flagon/taproom/doors.txt
 /copy:Rooms/gilded-flagon/taproom/doors.txt
 
-#begin Rooms/gulls-wager/deck/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/gulls-wager/deck/sky.png
-
-#begin Rooms/gulls-wager/deck/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/gulls-wager/deck/far.png
+#begin Rooms/gilded-flagon/taproom/layers.txt
+/copy:Rooms/gilded-flagon/taproom/layers.txt
 
 #begin Rooms/gulls-wager/deck/mid.png
 /importer:TextureImporter
@@ -10266,19 +11395,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/gulls-wager/deck/mid.png
-
-#begin Rooms/gulls-wager/deck/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/gulls-wager/deck/fore.png
 
 #begin Rooms/gulls-wager/deck/thumb.png
 /importer:TextureImporter
@@ -10296,31 +11412,8 @@
 #begin Rooms/gulls-wager/deck/doors.txt
 /copy:Rooms/gulls-wager/deck/doors.txt
 
-#begin Rooms/mirewood-quarry/lip/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/lip/sky.png
-
-#begin Rooms/mirewood-quarry/lip/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/lip/far.png
+#begin Rooms/gulls-wager/deck/layers.txt
+/copy:Rooms/gulls-wager/deck/layers.txt
 
 #begin Rooms/mirewood-quarry/lip/mid.png
 /importer:TextureImporter
@@ -10334,19 +11427,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/mirewood-quarry/lip/mid.png
-
-#begin Rooms/mirewood-quarry/lip/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/lip/fore.png
 
 #begin Rooms/mirewood-quarry/lip/thumb.png
 /importer:TextureImporter
@@ -10363,6 +11443,9 @@
 
 #begin Rooms/mirewood-quarry/lip/doors.txt
 /copy:Rooms/mirewood-quarry/lip/doors.txt
+
+#begin Rooms/mirewood-quarry/lip/layers.txt
+/copy:Rooms/mirewood-quarry/lip/layers.txt
 
 #begin Rooms/mirewood-quarry/cut/mid.png
 /importer:TextureImporter
@@ -10393,44 +11476,8 @@
 #begin Rooms/mirewood-quarry/cut/doors.txt
 /copy:Rooms/mirewood-quarry/cut/doors.txt
 
-#begin Rooms/mirewood-quarry/cut/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/cut/far.png
-
-#begin Rooms/mirewood-quarry/cut/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/cut/fore.png
-
-#begin Rooms/mirewood-quarry/cut/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/cut/sky.png
+#begin Rooms/mirewood-quarry/cut/layers.txt
+/copy:Rooms/mirewood-quarry/cut/layers.txt
 
 #begin Rooms/mirewood-quarry/floor/mid.png
 /importer:TextureImporter
@@ -10444,19 +11491,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/mirewood-quarry/floor/mid.png
-
-#begin Rooms/mirewood-quarry/floor/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/floor/fore.png
 
 #begin Rooms/mirewood-quarry/floor/thumb.png
 /importer:TextureImporter
@@ -10474,57 +11508,8 @@
 #begin Rooms/mirewood-quarry/floor/doors.txt
 /copy:Rooms/mirewood-quarry/floor/doors.txt
 
-#begin Rooms/mirewood-quarry/floor/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/floor/far.png
-
-#begin Rooms/mirewood-quarry/floor/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood-quarry/floor/sky.png
-
-#begin Rooms/mirewood/edge/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/edge/sky.png
-
-#begin Rooms/mirewood/edge/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/edge/far.png
+#begin Rooms/mirewood-quarry/floor/layers.txt
+/copy:Rooms/mirewood-quarry/floor/layers.txt
 
 #begin Rooms/mirewood/edge/mid.png
 /importer:TextureImporter
@@ -10538,19 +11523,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/mirewood/edge/mid.png
-
-#begin Rooms/mirewood/edge/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/edge/fore.png
 
 #begin Rooms/mirewood/edge/thumb.png
 /importer:TextureImporter
@@ -10568,31 +11540,8 @@
 #begin Rooms/mirewood/edge/doors.txt
 /copy:Rooms/mirewood/edge/doors.txt
 
-#begin Rooms/mirewood/deep/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/deep/sky.png
-
-#begin Rooms/mirewood/deep/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/deep/far.png
+#begin Rooms/mirewood/edge/layers.txt
+/copy:Rooms/mirewood/edge/layers.txt
 
 #begin Rooms/mirewood/deep/mid.png
 /importer:TextureImporter
@@ -10606,19 +11555,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/mirewood/deep/mid.png
-
-#begin Rooms/mirewood/deep/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/deep/fore.png
 
 #begin Rooms/mirewood/deep/thumb.png
 /importer:TextureImporter
@@ -10636,31 +11572,8 @@
 #begin Rooms/mirewood/deep/doors.txt
 /copy:Rooms/mirewood/deep/doors.txt
 
-#begin Rooms/mirewood/camp/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/camp/sky.png
-
-#begin Rooms/mirewood/camp/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/camp/far.png
+#begin Rooms/mirewood/deep/layers.txt
+/copy:Rooms/mirewood/deep/layers.txt
 
 #begin Rooms/mirewood/camp/mid.png
 /importer:TextureImporter
@@ -10674,19 +11587,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/mirewood/camp/mid.png
-
-#begin Rooms/mirewood/camp/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/mirewood/camp/fore.png
 
 #begin Rooms/mirewood/camp/thumb.png
 /importer:TextureImporter
@@ -10704,31 +11604,8 @@
 #begin Rooms/mirewood/camp/doors.txt
 /copy:Rooms/mirewood/camp/doors.txt
 
-#begin Rooms/old-crown-vault/entrance/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/entrance/sky.png
-
-#begin Rooms/old-crown-vault/entrance/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/entrance/far.png
+#begin Rooms/mirewood/camp/layers.txt
+/copy:Rooms/mirewood/camp/layers.txt
 
 #begin Rooms/old-crown-vault/entrance/mid.png
 /importer:TextureImporter
@@ -10742,19 +11619,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/old-crown-vault/entrance/mid.png
-
-#begin Rooms/old-crown-vault/entrance/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/entrance/fore.png
 
 #begin Rooms/old-crown-vault/entrance/thumb.png
 /importer:TextureImporter
@@ -10772,31 +11636,8 @@
 #begin Rooms/old-crown-vault/entrance/doors.txt
 /copy:Rooms/old-crown-vault/entrance/doors.txt
 
-#begin Rooms/old-crown-vault/halls/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/halls/sky.png
-
-#begin Rooms/old-crown-vault/halls/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/halls/far.png
+#begin Rooms/old-crown-vault/entrance/layers.txt
+/copy:Rooms/old-crown-vault/entrance/layers.txt
 
 #begin Rooms/old-crown-vault/halls/mid.png
 /importer:TextureImporter
@@ -10810,19 +11651,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/old-crown-vault/halls/mid.png
-
-#begin Rooms/old-crown-vault/halls/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/halls/fore.png
 
 #begin Rooms/old-crown-vault/halls/thumb.png
 /importer:TextureImporter
@@ -10840,31 +11668,8 @@
 #begin Rooms/old-crown-vault/halls/doors.txt
 /copy:Rooms/old-crown-vault/halls/doors.txt
 
-#begin Rooms/old-crown-vault/strongroom/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/strongroom/sky.png
-
-#begin Rooms/old-crown-vault/strongroom/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/strongroom/far.png
+#begin Rooms/old-crown-vault/halls/layers.txt
+/copy:Rooms/old-crown-vault/halls/layers.txt
 
 #begin Rooms/old-crown-vault/strongroom/mid.png
 /importer:TextureImporter
@@ -10878,19 +11683,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/old-crown-vault/strongroom/mid.png
-
-#begin Rooms/old-crown-vault/strongroom/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/strongroom/fore.png
 
 #begin Rooms/old-crown-vault/strongroom/thumb.png
 /importer:TextureImporter
@@ -10908,31 +11700,8 @@
 #begin Rooms/old-crown-vault/strongroom/doors.txt
 /copy:Rooms/old-crown-vault/strongroom/doors.txt
 
-#begin Rooms/old-crown-vault/treasury/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/treasury/sky.png
-
-#begin Rooms/old-crown-vault/treasury/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/treasury/far.png
+#begin Rooms/old-crown-vault/strongroom/layers.txt
+/copy:Rooms/old-crown-vault/strongroom/layers.txt
 
 #begin Rooms/old-crown-vault/treasury/mid.png
 /importer:TextureImporter
@@ -10946,19 +11715,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/old-crown-vault/treasury/mid.png
-
-#begin Rooms/old-crown-vault/treasury/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/old-crown-vault/treasury/fore.png
 
 #begin Rooms/old-crown-vault/treasury/thumb.png
 /importer:TextureImporter
@@ -10976,31 +11732,8 @@
 #begin Rooms/old-crown-vault/treasury/doors.txt
 /copy:Rooms/old-crown-vault/treasury/doors.txt
 
-#begin Rooms/questeria/gate-plaza/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/gate-plaza/sky.png
-
-#begin Rooms/questeria/gate-plaza/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/gate-plaza/far.png
+#begin Rooms/old-crown-vault/treasury/layers.txt
+/copy:Rooms/old-crown-vault/treasury/layers.txt
 
 #begin Rooms/questeria/gate-plaza/mid.png
 /importer:TextureImporter
@@ -11014,19 +11747,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/questeria/gate-plaza/mid.png
-
-#begin Rooms/questeria/gate-plaza/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/gate-plaza/fore.png
 
 #begin Rooms/questeria/gate-plaza/thumb.png
 /importer:TextureImporter
@@ -11044,31 +11764,8 @@
 #begin Rooms/questeria/gate-plaza/doors.txt
 /copy:Rooms/questeria/gate-plaza/doors.txt
 
-#begin Rooms/questeria/festival-square/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/festival-square/sky.png
-
-#begin Rooms/questeria/festival-square/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/festival-square/far.png
+#begin Rooms/questeria/gate-plaza/layers.txt
+/copy:Rooms/questeria/gate-plaza/layers.txt
 
 #begin Rooms/questeria/festival-square/mid.png
 /importer:TextureImporter
@@ -11082,19 +11779,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/questeria/festival-square/mid.png
-
-#begin Rooms/questeria/festival-square/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/festival-square/fore.png
 
 #begin Rooms/questeria/festival-square/thumb.png
 /importer:TextureImporter
@@ -11112,31 +11796,8 @@
 #begin Rooms/questeria/festival-square/doors.txt
 /copy:Rooms/questeria/festival-square/doors.txt
 
-#begin Rooms/questeria/sunspire-steps/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/sunspire-steps/sky.png
-
-#begin Rooms/questeria/sunspire-steps/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/sunspire-steps/far.png
+#begin Rooms/questeria/festival-square/layers.txt
+/copy:Rooms/questeria/festival-square/layers.txt
 
 #begin Rooms/questeria/sunspire-steps/mid.png
 /importer:TextureImporter
@@ -11150,19 +11811,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/questeria/sunspire-steps/mid.png
-
-#begin Rooms/questeria/sunspire-steps/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/sunspire-steps/fore.png
 
 #begin Rooms/questeria/sunspire-steps/thumb.png
 /importer:TextureImporter
@@ -11180,31 +11828,8 @@
 #begin Rooms/questeria/sunspire-steps/doors.txt
 /copy:Rooms/questeria/sunspire-steps/doors.txt
 
-#begin Rooms/questeria/lantern-market/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/lantern-market/sky.png
-
-#begin Rooms/questeria/lantern-market/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/lantern-market/far.png
+#begin Rooms/questeria/sunspire-steps/layers.txt
+/copy:Rooms/questeria/sunspire-steps/layers.txt
 
 #begin Rooms/questeria/lantern-market/mid.png
 /importer:TextureImporter
@@ -11218,19 +11843,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/questeria/lantern-market/mid.png
-
-#begin Rooms/questeria/lantern-market/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/lantern-market/fore.png
 
 #begin Rooms/questeria/lantern-market/thumb.png
 /importer:TextureImporter
@@ -11248,31 +11860,8 @@
 #begin Rooms/questeria/lantern-market/doors.txt
 /copy:Rooms/questeria/lantern-market/doors.txt
 
-#begin Rooms/questeria/thornbridge-gate/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/thornbridge-gate/sky.png
-
-#begin Rooms/questeria/thornbridge-gate/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/thornbridge-gate/far.png
+#begin Rooms/questeria/lantern-market/layers.txt
+/copy:Rooms/questeria/lantern-market/layers.txt
 
 #begin Rooms/questeria/thornbridge-gate/mid.png
 /importer:TextureImporter
@@ -11286,19 +11875,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/questeria/thornbridge-gate/mid.png
-
-#begin Rooms/questeria/thornbridge-gate/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/questeria/thornbridge-gate/fore.png
 
 #begin Rooms/questeria/thornbridge-gate/thumb.png
 /importer:TextureImporter
@@ -11316,31 +11892,8 @@
 #begin Rooms/questeria/thornbridge-gate/doors.txt
 /copy:Rooms/questeria/thornbridge-gate/doors.txt
 
-#begin Rooms/road/farmland/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/farmland/sky.png
-
-#begin Rooms/road/farmland/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/farmland/far.png
+#begin Rooms/questeria/thornbridge-gate/layers.txt
+/copy:Rooms/questeria/thornbridge-gate/layers.txt
 
 #begin Rooms/road/farmland/mid.png
 /importer:TextureImporter
@@ -11354,19 +11907,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/road/farmland/mid.png
-
-#begin Rooms/road/farmland/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/farmland/fore.png
 
 #begin Rooms/road/farmland/thumb.png
 /importer:TextureImporter
@@ -11384,31 +11924,8 @@
 #begin Rooms/road/farmland/doors.txt
 /copy:Rooms/road/farmland/doors.txt
 
-#begin Rooms/road/fork/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/fork/sky.png
-
-#begin Rooms/road/fork/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/fork/far.png
+#begin Rooms/road/farmland/layers.txt
+/copy:Rooms/road/farmland/layers.txt
 
 #begin Rooms/road/fork/mid.png
 /importer:TextureImporter
@@ -11422,19 +11939,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/road/fork/mid.png
-
-#begin Rooms/road/fork/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/road/fork/fore.png
 
 #begin Rooms/road/fork/thumb.png
 /importer:TextureImporter
@@ -11452,6 +11956,9 @@
 #begin Rooms/road/fork/doors.txt
 /copy:Rooms/road/fork/doors.txt
 
+#begin Rooms/road/fork/layers.txt
+/copy:Rooms/road/fork/layers.txt
+
 #begin Rooms/rusty-anvil/bar/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -11464,19 +11971,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/rusty-anvil/bar/mid.png
-
-#begin Rooms/rusty-anvil/bar/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/rusty-anvil/bar/fore.png
 
 #begin Rooms/rusty-anvil/bar/thumb.png
 /importer:TextureImporter
@@ -11494,6 +11988,9 @@
 #begin Rooms/rusty-anvil/bar/doors.txt
 /copy:Rooms/rusty-anvil/bar/doors.txt
 
+#begin Rooms/rusty-anvil/bar/layers.txt
+/copy:Rooms/rusty-anvil/bar/layers.txt
+
 #begin Rooms/shop/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -11506,19 +12003,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/shop/inside/mid.png
-
-#begin Rooms/shop/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/shop/inside/fore.png
 
 #begin Rooms/shop/inside/thumb.png
 /importer:TextureImporter
@@ -11536,6 +12020,9 @@
 #begin Rooms/shop/inside/doors.txt
 /copy:Rooms/shop/inside/doors.txt
 
+#begin Rooms/shop/inside/layers.txt
+/copy:Rooms/shop/inside/layers.txt
+
 #begin Rooms/sunspire-keep/great-hall/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -11548,19 +12035,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/sunspire-keep/great-hall/mid.png
-
-#begin Rooms/sunspire-keep/great-hall/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/sunspire-keep/great-hall/fore.png
 
 #begin Rooms/sunspire-keep/great-hall/thumb.png
 /importer:TextureImporter
@@ -11578,31 +12052,8 @@
 #begin Rooms/sunspire-keep/great-hall/doors.txt
 /copy:Rooms/sunspire-keep/great-hall/doors.txt
 
-#begin Rooms/thornbridge/camp-gate/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/camp-gate/sky.png
-
-#begin Rooms/thornbridge/camp-gate/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/camp-gate/far.png
+#begin Rooms/sunspire-keep/great-hall/layers.txt
+/copy:Rooms/sunspire-keep/great-hall/layers.txt
 
 #begin Rooms/thornbridge/camp-gate/mid.png
 /importer:TextureImporter
@@ -11616,19 +12067,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/thornbridge/camp-gate/mid.png
-
-#begin Rooms/thornbridge/camp-gate/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/camp-gate/fore.png
 
 #begin Rooms/thornbridge/camp-gate/thumb.png
 /importer:TextureImporter
@@ -11646,31 +12084,8 @@
 #begin Rooms/thornbridge/camp-gate/doors.txt
 /copy:Rooms/thornbridge/camp-gate/doors.txt
 
-#begin Rooms/thornbridge/tents/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/tents/sky.png
-
-#begin Rooms/thornbridge/tents/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/tents/far.png
+#begin Rooms/thornbridge/camp-gate/layers.txt
+/copy:Rooms/thornbridge/camp-gate/layers.txt
 
 #begin Rooms/thornbridge/tents/mid.png
 /importer:TextureImporter
@@ -11684,19 +12099,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/thornbridge/tents/mid.png
-
-#begin Rooms/thornbridge/tents/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/tents/fore.png
 
 #begin Rooms/thornbridge/tents/thumb.png
 /importer:TextureImporter
@@ -11714,31 +12116,8 @@
 #begin Rooms/thornbridge/tents/doors.txt
 /copy:Rooms/thornbridge/tents/doors.txt
 
-#begin Rooms/thornbridge/river-edge/sky.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/river-edge/sky.png
-
-#begin Rooms/thornbridge/river-edge/far.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/river-edge/far.png
+#begin Rooms/thornbridge/tents/layers.txt
+/copy:Rooms/thornbridge/tents/layers.txt
 
 #begin Rooms/thornbridge/river-edge/mid.png
 /importer:TextureImporter
@@ -11752,19 +12131,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/thornbridge/river-edge/mid.png
-
-#begin Rooms/thornbridge/river-edge/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/thornbridge/river-edge/fore.png
 
 #begin Rooms/thornbridge/river-edge/thumb.png
 /importer:TextureImporter
@@ -11782,6 +12148,9 @@
 #begin Rooms/thornbridge/river-edge/doors.txt
 /copy:Rooms/thornbridge/river-edge/doors.txt
 
+#begin Rooms/thornbridge/river-edge/layers.txt
+/copy:Rooms/thornbridge/river-edge/layers.txt
+
 #begin Rooms/warehouse/inside/mid.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -11794,19 +12163,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Rooms/warehouse/inside/mid.png
-
-#begin Rooms/warehouse/inside/fore.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=False
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Rooms/warehouse/inside/fore.png
 
 #begin Rooms/warehouse/inside/thumb.png
 /importer:TextureImporter
@@ -11823,6 +12179,9 @@
 
 #begin Rooms/warehouse/inside/doors.txt
 /copy:Rooms/warehouse/inside/doors.txt
+
+#begin Rooms/warehouse/inside/layers.txt
+/copy:Rooms/warehouse/inside/layers.txt
 
 #begin Rooms/Life/ash.png
 /importer:TextureImporter
@@ -12112,6 +12471,19 @@
 /processorParam:Version=3.8.5.1
 /build:Characters/Parts/base-0.png
 
+#begin Characters/Parts/cape-0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Characters/Parts/cape-0.png
+
 #begin Characters/Parts/face-0.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -12223,3 +12595,13 @@
 /copy:Characters/Parts/clips.json
 
 #---------------------------- end Characters/Parts ----------------------------#
+#begin target-ring.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:target-ring.png

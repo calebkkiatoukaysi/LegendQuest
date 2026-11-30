@@ -90,6 +90,27 @@ public enum ProofStage
     /// <summary>Back on the title after QUIT TO TITLE, and the slots with the autosave in them.</summary>
     TitleAgain,
 
+    /// <summary>The fighting moves filmed frame by frame in a room of their own (LegendQuestGame.ProofMoves): only when asked for by name, and then straight away, without the menus first.</summary>
+    Moves,
+
     /// <summary>Writing the audio log and quitting.</summary>
     Done,
+
+    /// <summary>Not part of the run: the real-time HUD drawn from made-up views over a room, in each of its states, and its icons, asked for on its own (--proof &lt;dir&gt; Hud).</summary>
+    Hud,
+
+    /// <summary>Not part of the run: story fights from the Red Gulls to the sappers and the fields, each a fresh game in its own room, fought by the party's AI (LegendQuestGame.ProofArena), asked for on its own (--proof &lt;dir&gt; Arena).</summary>
+    Arena,
+
+    /// <summary>Not part of the run: the Thornmother through her three phases, her Thorn Burst filmed, asked for on its own (--proof &lt;dir&gt; Boss).</summary>
+    Boss,
+
+    /// <summary>Not part of the run: seven classes in your place in the raid on Thornbridge, each pressing its skills, asked for on its own (--proof &lt;dir&gt; Classes).</summary>
+    Classes,
+
+    /// <summary>Every room through the runtime scene loader, at its ends and middle, with a figure for scale (--proof &lt;dir&gt; Rooms).</summary>
+    Rooms,
+
+    /// <summary>The current named cast's neutral faces, hair and fitted outfits, standing and walking.</summary>
+    Cast,
 }

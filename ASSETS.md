@@ -1,11 +1,13 @@
 # Assets
 
-Every file the game ships or reads, and where it came from. Nothing here was downloaded or recorded:
-the art is drawn by `tools/generate_ui.py`, `tools/generate_world.py` and
+Every file the game ships or reads, and where it came from. The art is drawn by `tools/generate_ui.py`, `tools/generate_world.py` and
 `tools/generate_paperdoll.py`, `tools/generate_harbour.py`, or cut by `tools/cut_supplied.py` from pictures I made (the title,
-Questeria and its people), the music and sound effects are synthesised by `tools/generate_audio.py`,
-the maps are written by hand, and the only outside work is the font, the MonoGame template files,
-and a few rules from the SRD 5.1 (credited at the end).
+Questeria and its people), the sound effects are synthesised by `tools/generate_audio.py`, the music is
+composed by `tools/score/compose.py`, and the maps are written by hand. The only outside work is the
+font, the MonoGame template files, a few rules from the SRD 5.1 (credited at the end), and the
+instrument recordings the music is played on and a few sound effects are layered with: two sample
+libraries by Versilian Studios, released under CC0 1.0, which `tools/score/fetch_samples.py` fetches to a
+cache outside the repo and which are never committed or shipped (see Music and Sound effects).
 `python tools/check_assets.py` fails if this list and the files on disk ever disagree.
 
 ## Sprites
@@ -1281,8 +1283,6 @@ tools/source/characters/armors/armor-kael/leg_near_low.png - armor-kael's leg ne
 
 tools/source/characters/armors/armor-kael/leg_near_up.png - armor-kael's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-kael/skirt.png - armor-kael's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
-
 tools/source/characters/armors/armor-kael/torso.png - armor-kael's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-leather.png - armor-leather as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-leather; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -1413,6 +1413,36 @@ tools/source/characters/armors/armor-lodge-ranger/skirt.png - armor-lodge-ranger
 
 tools/source/characters/armors/armor-lodge-ranger/torso.png - armor-lodge-ranger's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
+tools/source/characters/whole/armor-mage-robes.png - armor-mage-robes as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mage-robes; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_low.png - armor-mage-robes's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_far_up.png - armor-mage-robes's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_low.png - armor-mage-robes's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/arm_near_up.png - armor-mage-robes's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_far.png - armor-mage-robes's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/foot_near.png - armor-mage-robes's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_far.png - armor-mage-robes's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/hand_near.png - armor-mage-robes's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_low.png - armor-mage-robes's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_far_up.png - armor-mage-robes's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_low.png - armor-mage-robes's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/leg_near_up.png - armor-mage-robes's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/skirt.png - armor-mage-robes's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mage-robes/torso.png - armor-mage-robes's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
 tools/source/characters/whole/armor-mage-robes-f.png - armor-mage-robes-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mage-robes-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/sheets/armor-mage-robes-f.png - armor-mage-robes-f as ChatGPT painted it on its armor template (Story/13 §5), kept as it came; painted again whole since, and kept for the record; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -1508,6 +1538,36 @@ tools/source/characters/armors/armor-merchant/leg_near_up.png - armor-merchant's
 tools/source/characters/armors/armor-merchant/skirt.png - armor-merchant's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-merchant/torso.png - armor-merchant's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-mira.png - armor-mira as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-mira; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_low.png - armor-mira's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_far_up.png - armor-mira's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_low.png - armor-mira's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/arm_near_up.png - armor-mira's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_far.png - armor-mira's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/foot_near.png - armor-mira's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_far.png - armor-mira's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/hand_near.png - armor-mira's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_low.png - armor-mira's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_far_up.png - armor-mira's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_low.png - armor-mira's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/leg_near_up.png - armor-mira's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/skirt.png - armor-mira's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-mira/torso.png - armor-mira's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-noble.png - armor-noble as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-noble; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -1957,6 +2017,36 @@ tools/source/characters/armors/armor-sb-traveller/skirt.png - armor-sb-traveller
 
 tools/source/characters/armors/armor-sb-traveller/torso.png - armor-sb-traveller's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
+tools/source/characters/whole/armor-scale.png - armor-scale as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-scale; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_low.png - armor-scale's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_far_up.png - armor-scale's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_low.png - armor-scale's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/arm_near_up.png - armor-scale's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_far.png - armor-scale's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/foot_near.png - armor-scale's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_far.png - armor-scale's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/hand_near.png - armor-scale's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_low.png - armor-scale's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_far_up.png - armor-scale's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_low.png - armor-scale's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/leg_near_up.png - armor-scale's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/skirt.png - armor-scale's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-scale/torso.png - armor-scale's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
 tools/source/characters/whole/armor-scale-f.png - armor-scale-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-scale-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/sheets/armor-scale-f.png - armor-scale-f as ChatGPT painted it on its armor template (Story/13 §5), kept as it came; painted again whole since, and kept for the record; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -2209,8 +2299,6 @@ tools/source/characters/armors/armor-traveller/leg_near_low.png - armor-travelle
 
 tools/source/characters/armors/armor-traveller/leg_near_up.png - armor-traveller's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
-tools/source/characters/armors/armor-traveller/skirt.png - armor-traveller's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
-
 tools/source/characters/armors/armor-traveller/torso.png - armor-traveller's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-traveller-f.png - armor-traveller-f as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-traveller-f; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
@@ -2308,6 +2396,36 @@ tools/source/characters/armors/armor-urchin-f/leg_near_up.png - armor-urchin-f's
 tools/source/characters/armors/armor-urchin-f/skirt.png - armor-urchin-f's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
 tools/source/characters/armors/armor-urchin-f/torso.png - armor-urchin-f's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
+
+tools/source/characters/whole/armor-valencia.png - armor-valencia as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-valencia; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_low.png - armor-valencia's arm far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_far_up.png - armor-valencia's arm far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_low.png - armor-valencia's arm near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/arm_near_up.png - armor-valencia's arm near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_far.png - armor-valencia's foot far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/foot_near.png - armor-valencia's foot near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_far.png - armor-valencia's hand far piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/hand_near.png - armor-valencia's hand near piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_low.png - armor-valencia's leg far low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_far_up.png - armor-valencia's leg far up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_low.png - armor-valencia's leg near low piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/leg_near_up.png - armor-valencia's leg near up piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/skirt.png - armor-valencia's skirt piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+tools/source/characters/armors/armor-valencia/torso.png - armor-valencia's torso piece at rest on the canvas, cut by tools/dress_pose.py from the outfit painted whole on its dressing-pose template; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 tools/source/characters/whole/armor-villager-man.png - armor-villager-man as the painter painted it whole on its dressing-pose template (the armor brief of 2026-11-18), kept as it came; tools/dress_pose.py cuts it into the pieces in armors/armor-villager-man; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; cut by tools/import_parts.py
 
@@ -2449,43 +2567,45 @@ tools/vectorize.py - written by Caleb Kiatoukaysi for Legend Quest, redraws a pi
 
 Content/Characters/Parts/parts.json - the sockets and joints of each base, the skeleton, where every part (or each of its pieces) is on its page and which socket it hangs from, and every recipe from Story/13-art-prompts.md §7; written by tools/import_parts.py
 
-Content/Characters/Parts/armor-0.png - an atlas page of 23 parts (armor-brannock@torso, armor-construct-stone@torso, armor-corra@leg_near_low, armor-courier@torso, armor-crane-f@torso, armor-elder-woman@leg_near_low, armor-elder-woman@skirt, armor-hide@torso, armor-hollowed-footman@skirt, armor-hollowed-hexer@skirt, armor-hollowed-sapper@skirt, armor-kael@torso, armor-leon@skirt, armor-leon@torso, armor-mage-robes-f@skirt, armor-noble-gown@skirt, armor-padded-f@skirt, armor-pilgrim@skirt, armor-road@leg_near_low, armor-royal-guard@skirt, armor-studded@torso, armor-villager-woman@skirt, armor-watch@torso) and 23 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-0.png - an atlas page of 12 parts (armor-brannock@skirt, armor-corra@skirt, armor-elder-woman@leg_near_low, armor-hide-f@skirt, armor-hide@skirt, armor-hollowed-hexer@skirt, armor-leon@skirt, armor-mage-robes-f@skirt, armor-mage-robes@skirt, armor-mira@skirt, armor-scale@skirt, armor-valencia@skirt) and 12 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-1.png - an atlas page of 28 parts (armor-busker@torso, armor-chain-mail-f@skirt, armor-chain-mail@torso, armor-chain-shirt-f@skirt, armor-chain-shirt@torso, armor-elder-coat@skirt, armor-elder-coat@torso, armor-hollowed-chief@torso, armor-hollowed-footman@torso, armor-hollowed-hexer@torso, armor-hollowed-sapper@torso, armor-leather@torso, armor-lodge-ranger@skirt, armor-merchant@torso, armor-noble@torso, armor-padded@torso, armor-road@torso, armor-royal-guard@torso, armor-royal-livery@torso, armor-sailor@torso, armor-smith@torso, armor-tavern-m@leg_near_low, armor-tavern-m@torso, armor-temple@skirt, armor-traveller@torso, armor-urchin@torso, armor-villager-man@torso, armor-watch-captain@torso) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-1.png - an atlas page of 24 parts (armor-chain-shirt@torso, armor-construct-stone@torso, armor-courier@torso, armor-crane-f@torso, armor-elder-woman@skirt, armor-hollowed-chief@torso, armor-hollowed-footman@skirt, armor-hollowed-hexer@torso, armor-hollowed-sapper@skirt, armor-mage-robes@torso, armor-noble-gown@skirt, armor-padded-f@skirt, armor-padded@torso, armor-pilgrim@skirt, armor-road@leg_near_low, armor-royal-guard@skirt, armor-royal-guard@torso, armor-royal-livery@torso, armor-smith@torso, armor-studded@torso, armor-temple@skirt, armor-villager-woman@skirt, armor-watch-captain@torso, armor-watch@torso) and 24 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-2.png - an atlas page of 29 parts (armor-chain-mail-f@torso, armor-chain-shirt-f@torso, armor-chain-shirt@skirt, armor-elara@skirt, armor-fencer@skirt, armor-fencer@torso, armor-glassblower@skirt, armor-hide-f@skirt, armor-hide-f@torso, armor-kael@skirt, armor-leather-f@torso, armor-leather@skirt, armor-lodge-ranger@torso, armor-mage-robes-f@torso, armor-padded-f@torso, armor-pilgrim@torso, armor-plate-f@torso, armor-refugee-man-f@torso, armor-refugee-woman@skirt, armor-refugee-woman@torso, armor-sb-traveller@skirt, armor-scale-f@skirt, armor-scale-f@torso, armor-studded@skirt, armor-temple@torso, armor-traveller-f@skirt, armor-traveller-f@torso, armor-urchin-f@torso, armor-watch@skirt) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-2.png - an atlas page of 25 parts (armor-brannock@torso, armor-busker@torso, armor-chain-mail@torso, armor-chain-shirt-f@skirt, armor-elder-coat@skirt, armor-elder-coat@torso, armor-fencer@skirt, armor-hide@torso, armor-hollowed-footman@torso, armor-hollowed-sapper@torso, armor-kael@torso, armor-leather@torso, armor-leon@torso, armor-lodge-ranger@skirt, armor-merchant@torso, armor-noble@torso, armor-road@torso, armor-sailor@torso, armor-scale@torso, armor-tavern-m@leg_near_low, armor-tavern-m@torso, armor-traveller@torso, armor-urchin@torso, armor-villager-man@torso, armor-watch@skirt) and 25 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-3.png - an atlas page of 39 parts (armor-chain-mail@leg_near_low, armor-chain-mail@skirt, armor-child-cove-f@torso, armor-clerk-f@torso, armor-construct-stone@leg_near_low, armor-construct-stone@skirt, armor-corra@skirt, armor-corra@torso, armor-courier@leg_near_low, armor-crane-f@skirt, armor-elara@torso, armor-elder-coat@leg_near_low, armor-elder-woman@torso, armor-glassblower@torso, armor-hide@leg_near_low, armor-hide@skirt, armor-hollowed-chief@skirt, armor-hollowed-hexer@leg_near_low, armor-kael@leg_near_low, armor-leather-f@skirt, armor-leather@leg_near_low, armor-maid@skirt, armor-maid@torso, armor-noble-gown@torso, armor-padded@skirt, armor-refugee-child@torso, armor-refugee-man-f@skirt, armor-road@leg_far_low, armor-sb-traveller@torso, armor-sera@skirt, armor-sera@torso, armor-smith@leg_near_low, armor-studded@leg_near_low, armor-tavern-m@skirt, armor-trader@torso, armor-urchin-f@leg_near_low, armor-villager-woman@torso, armor-watch-captain@leg_near_low, armor-watch@leg_near_low) and 39 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-3.png - an atlas page of 31 parts (armor-chain-mail-f@torso, armor-chain-shirt-f@torso, armor-chain-shirt@skirt, armor-child-cove-f@torso, armor-clerk-f@torso, armor-corra@torso, armor-elara@skirt, armor-elara@torso, armor-elder-woman@torso, armor-fencer@torso, armor-glassblower@torso, armor-hide-f@torso, armor-lodge-ranger@torso, armor-mage-robes-f@torso, armor-maid@torso, armor-mira@torso, armor-noble-gown@torso, armor-padded-f@torso, armor-padded@skirt, armor-pilgrim@torso, armor-plate-f@torso, armor-refugee-child@torso, armor-refugee-man-f@torso, armor-refugee-woman@skirt, armor-refugee-woman@torso, armor-studded@skirt, armor-temple@torso, armor-trader@torso, armor-urchin-f@torso, armor-valencia@torso, armor-villager-woman@torso) and 30 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-4.png - an atlas page of 71 parts (armor-brannock@arm_near_up, armor-brannock@leg_near_low, armor-brannock@skirt, armor-busker@leg_near_low, armor-chain-mail@leg_near_up, armor-chain-shirt-f@leg_far_up, armor-chain-shirt-f@leg_near_up, armor-chain-shirt@leg_near_low, armor-chain-shirt@leg_near_up, armor-child-cove-f@leg_near_up, armor-construct-stone@arm_near_up, armor-corra@leg_far_up, armor-corra@leg_near_up, armor-courier@leg_near_up, armor-crane-f@leg_far_up, armor-crane-f@leg_near_up, armor-elara@leg_far_up, armor-elara@leg_near_up, armor-elder-coat@leg_near_up, armor-elder-woman@leg_near_up, armor-fencer@leg_near_up, armor-glassblower@leg_far_up, armor-glassblower@leg_near_up, armor-hide-f@leg_far_up, armor-hide-f@leg_near_up, armor-hide@leg_near_up, armor-hollowed-chief@arm_near_up, armor-hollowed-chief@leg_near_low, armor-kael@leg_near_up, armor-leather-f@leg_far_up, armor-leather@leg_near_up, armor-lodge-ranger@leg_near_up, armor-mage-robes-f@leg_far_up, armor-mage-robes-f@leg_near_up, armor-maid@leg_far_up, armor-maid@leg_near_up, armor-noble-gown@leg_far_up, armor-noble-gown@leg_near_up, armor-noble@leg_near_low, armor-noble@leg_near_up, armor-padded@leg_near_low, armor-plate-f@leg_far_up, armor-plate-f@leg_near_up, armor-refugee-child@leg_far_up, armor-refugee-child@leg_near_up, armor-refugee-woman@leg_far_up, armor-road@leg_near_up, armor-royal-guard@arm_near_up, armor-royal-livery@leg_near_low, armor-royal-livery@leg_near_up, armor-sb-traveller@leg_far_up, armor-sb-traveller@leg_near_up, armor-scale-f@leg_far_up, armor-sera@leg_far_up, armor-sera@leg_near_up, armor-studded@arm_near_up, armor-temple@leg_far_up, armor-trader@leg_far_up, armor-trader@leg_near_up, armor-traveller@leg_near_low, armor-traveller@leg_near_up, armor-urchin-f@leg_far_up, armor-urchin-f@leg_near_up, armor-urchin@leg_far_up, armor-urchin@leg_near_low, armor-urchin@leg_near_up, armor-villager-man@leg_near_low, armor-villager-woman@leg_far_up, armor-villager-woman@leg_near_up, armor-watch-captain@leg_near_up, armor-watch@leg_near_up) and 72 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-4.png - an atlas page of 52 parts (armor-brannock@leg_near_low, armor-chain-mail@leg_near_low, armor-chain-shirt-f@leg_near_up, armor-chain-shirt@leg_near_low, armor-construct-stone@arm_near_up, armor-construct-stone@leg_near_low, armor-construct-stone@skirt, armor-courier@leg_near_low, armor-crane-f@leg_near_up, armor-crane-f@skirt, armor-elara@leg_far_up, armor-elara@leg_near_up, armor-elder-coat@leg_near_low, armor-elder-woman@leg_near_up, armor-fencer@leg_near_up, armor-glassblower@skirt, armor-hollowed-chief@arm_near_up, armor-hollowed-chief@leg_near_low, armor-hollowed-chief@skirt, armor-hollowed-hexer@leg_near_low, armor-leather-f@torso, armor-leather@leg_near_low, armor-lodge-ranger@leg_near_up, armor-maid@leg_near_up, armor-maid@skirt, armor-mira@leg_near_up, armor-noble-gown@leg_near_up, armor-noble@leg_near_low, armor-plate-f@leg_near_up, armor-refugee-child@leg_near_up, armor-refugee-man-f@skirt, armor-road@leg_far_low, armor-royal-guard@arm_near_up, armor-sb-traveller@leg_near_up, armor-sb-traveller@torso, armor-scale-f@leg_near_up, armor-scale-f@torso, armor-sera@leg_near_up, armor-sera@torso, armor-smith@leg_near_low, armor-studded@arm_near_up, armor-studded@leg_near_low, armor-tavern-m@skirt, armor-trader@leg_far_up, armor-trader@leg_near_up, armor-traveller-f@torso, armor-urchin-f@leg_near_low, armor-urchin@leg_near_low, armor-villager-woman@leg_far_up, armor-villager-woman@leg_near_up, armor-watch-captain@leg_near_low, armor-watch@leg_near_low) and 53 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-5.png - an atlas page of 84 parts (armor-brannock@leg_far_low, armor-brannock@leg_far_up, armor-busker@arm_far_low, armor-busker@leg_far_up, armor-busker@leg_near_up, armor-chain-mail-f@leg_near_low, armor-chain-mail@arm_near_up, armor-chain-mail@leg_far_low, armor-chain-mail@leg_far_up, armor-chain-shirt-f@leg_near_low, armor-chain-shirt@arm_near_up, armor-child-cove-f@leg_far_up, armor-child-cove-f@leg_near_low, armor-clerk-f@leg_far_up, armor-clerk-f@leg_near_low, armor-clerk-f@leg_near_up, armor-construct-stone@leg_far_low, armor-courier@leg_far_up, armor-crane-f@leg_near_low, armor-elara@leg_near_low, armor-elder-coat@leg_far_low, armor-elder-coat@leg_far_up, armor-elder-woman@leg_far_up, armor-fencer@leg_near_low, armor-glassblower@leg_near_low, armor-hide-f@leg_near_low, armor-hide@arm_near_up, armor-hide@leg_far_low, armor-hollowed-footman@arm_near_up, armor-hollowed-footman@leg_far_low, armor-hollowed-footman@leg_near_low, armor-hollowed-hexer@arm_near_up, armor-hollowed-hexer@leg_far_low, armor-hollowed-sapper@arm_near_up, armor-hollowed-sapper@leg_near_low, armor-kael@leg_far_low, armor-kael@leg_far_up, armor-leather-f@leg_near_up, armor-leather@arm_near_up, armor-leather@leg_far_low, armor-leon@leg_near_low, armor-lodge-ranger@leg_near_low, armor-maid@leg_near_low, armor-merchant@leg_far_up, armor-merchant@leg_near_low, armor-merchant@leg_near_up, armor-noble-gown@leg_near_low, armor-noble@leg_far_up, armor-padded@arm_near_up, armor-pilgrim@leg_near_low, armor-plate-f@leg_near_low, armor-refugee-man-f@leg_near_low, armor-refugee-man-f@leg_near_up, armor-refugee-woman@leg_near_low, armor-refugee-woman@leg_near_up, armor-road@arm_near_up, armor-road@leg_far_up, armor-royal-guard@leg_far_low, armor-royal-guard@leg_near_low, armor-royal-livery@leg_far_up, armor-sailor@leg_near_low, armor-sailor@leg_near_up, armor-sb-traveller@leg_near_low, armor-scale-f@leg_near_low, armor-sera@leg_near_low, armor-smith@leg_far_low, armor-studded@leg_far_low, armor-tavern-m@leg_far_low, armor-tavern-m@leg_near_up, armor-temple@leg_near_low, armor-temple@leg_near_up, armor-traveller-f@leg_near_up, armor-traveller@arm_near_up, armor-traveller@leg_far_up, armor-villager-man@leg_far_up, armor-villager-man@leg_near_up, armor-villager-woman@leg_near_low, armor-watch-captain@arm_near_up, armor-watch-captain@leg_far_low, armor-watch-captain@leg_far_up, armor-watch-captain@skirt, armor-watch@arm_near_up, armor-watch@leg_far_low, armor-watch@leg_far_up) and 83 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-5.png - an atlas page of 74 parts (armor-brannock@leg_far_up, armor-brannock@leg_near_up, armor-busker@leg_near_low, armor-chain-mail-f@leg_near_low, armor-chain-mail@leg_near_up, armor-chain-shirt-f@leg_far_up, armor-chain-shirt@leg_near_up, armor-child-cove-f@leg_far_up, armor-child-cove-f@leg_near_up, armor-courier@leg_near_up, armor-crane-f@leg_far_up, armor-crane-f@leg_near_low, armor-elara@leg_near_low, armor-elder-coat@leg_far_up, armor-elder-coat@leg_near_up, armor-elder-woman@leg_far_up, armor-fencer@leg_near_low, armor-glassblower@leg_far_up, armor-glassblower@leg_near_low, armor-glassblower@leg_near_up, armor-hollowed-footman@arm_near_up, armor-hollowed-hexer@arm_near_up, armor-kael@leg_far_up, armor-kael@leg_near_low, armor-kael@leg_near_up, armor-leather-f@leg_far_up, armor-leather-f@leg_near_low, armor-leather-f@leg_near_up, armor-leather-f@skirt, armor-leather@leg_far_up, armor-leather@leg_near_up, armor-lodge-ranger@leg_near_low, armor-maid@leg_far_up, armor-merchant@leg_far_up, armor-merchant@leg_near_up, armor-noble-gown@leg_far_up, armor-noble-gown@leg_near_low, armor-noble@leg_far_up, armor-noble@leg_near_up, armor-padded@arm_near_up, armor-padded@leg_near_low, armor-pilgrim@leg_near_low, armor-plate-f@leg_far_up, armor-refugee-child@leg_far_up, armor-refugee-man-f@leg_near_low, armor-refugee-woman@leg_far_up, armor-refugee-woman@leg_near_low, armor-road@leg_near_up, armor-royal-livery@leg_near_low, armor-royal-livery@leg_near_up, armor-sailor@leg_near_low, armor-sb-traveller@leg_far_up, armor-scale-f@leg_near_low, armor-scale@leg_near_up, armor-sera@leg_far_up, armor-temple@leg_far_up, armor-temple@leg_near_low, armor-traveller-f@leg_far_up, armor-traveller@leg_far_up, armor-traveller@leg_near_low, armor-traveller@leg_near_up, armor-urchin-f@leg_far_up, armor-urchin-f@leg_near_up, armor-urchin@leg_far_up, armor-urchin@leg_near_up, armor-villager-man@leg_far_up, armor-villager-man@leg_near_low, armor-villager-man@leg_near_up, armor-villager-woman@leg_near_low, armor-watch-captain@leg_far_up, armor-watch-captain@leg_near_up, armor-watch@arm_near_up, armor-watch@leg_far_up, armor-watch@leg_near_up) and 74 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-6.png - an atlas page of 94 parts (armor-brannock@leg_near_up, armor-busker@leg_far_low, armor-chain-mail-f@leg_far_low, armor-chain-mail-f@leg_far_up, armor-chain-mail-f@leg_near_up, armor-chain-shirt-f@leg_far_low, armor-chain-shirt@leg_far_low, armor-chain-shirt@leg_far_up, armor-child-cove-f@leg_far_low, armor-child-cove-f@skirt, armor-clerk-f@leg_far_low, armor-construct-stone@leg_far_up, armor-construct-stone@leg_near_up, armor-corra@leg_far_low, armor-courier@leg_far_low, armor-crane-f@leg_far_low, armor-elara@leg_far_low, armor-elder-woman@leg_far_low, armor-fencer@leg_far_low, armor-fencer@leg_far_up, armor-glassblower@leg_far_low, armor-hide-f@leg_far_low, armor-hide@leg_far_up, armor-hollowed-chief@leg_far_low, armor-hollowed-chief@leg_far_up, armor-hollowed-chief@leg_near_up, armor-hollowed-footman@leg_far_up, armor-hollowed-footman@leg_near_up, armor-hollowed-hexer@leg_far_up, armor-hollowed-hexer@leg_near_up, armor-hollowed-sapper@leg_far_up, armor-hollowed-sapper@leg_near_up, armor-kael@arm_near_up, armor-leather-f@leg_far_low, armor-leather-f@leg_near_low, armor-leather@leg_far_up, armor-leon@arm_near_up, armor-leon@leg_far_low, armor-leon@leg_far_up, armor-leon@leg_near_up, armor-lodge-ranger@leg_far_low, armor-lodge-ranger@leg_far_up, armor-mage-robes-f@leg_near_low, armor-maid@leg_far_low, armor-merchant@leg_far_low, armor-noble-gown@leg_far_low, armor-noble@arm_near_up, armor-noble@leg_far_low, armor-padded-f@leg_far_up, armor-padded-f@leg_near_low, armor-padded-f@leg_near_up, armor-padded@leg_far_low, armor-padded@leg_far_up, armor-padded@leg_near_up, armor-pilgrim@leg_far_low, armor-pilgrim@leg_far_up, armor-pilgrim@leg_near_up, armor-plate-f@leg_far_low, armor-plate-f@skirt, armor-refugee-child@leg_near_low, armor-refugee-man-f@leg_far_low, armor-refugee-man-f@leg_far_up, armor-refugee-woman@leg_far_low, armor-royal-guard@leg_far_up, armor-royal-guard@leg_near_up, armor-royal-livery@leg_far_low, armor-sailor@leg_far_low, armor-sailor@leg_far_up, armor-sb-traveller@leg_far_low, armor-scale-f@leg_far_low, armor-scale-f@leg_near_up, armor-sera@leg_far_low, armor-smith@leg_far_up, armor-smith@leg_near_up, armor-smith@skirt, armor-studded@leg_far_up, armor-studded@leg_near_up, armor-tavern-m@arm_near_up, armor-tavern-m@leg_far_up, armor-temple@leg_far_low, armor-trader@leg_far_low, armor-trader@leg_near_low, armor-traveller-f@leg_far_low, armor-traveller-f@leg_far_up, armor-traveller-f@leg_near_low, armor-traveller@leg_far_low, armor-traveller@skirt, armor-urchin-f@leg_far_low, armor-urchin-f@skirt, armor-urchin@leg_far_low, armor-villager-man@arm_near_up, armor-villager-man@leg_far_low, armor-villager-woman@leg_far_low, armor-watch-captain@arm_far_up) and 94 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-6.png - an atlas page of 90 parts (armor-busker@arm_far_low, armor-busker@leg_far_up, armor-busker@leg_near_up, armor-chain-mail-f@leg_far_up, armor-chain-mail-f@leg_near_up, armor-chain-mail@leg_far_low, armor-chain-mail@leg_far_up, armor-chain-shirt-f@leg_near_low, armor-chain-shirt@arm_near_up, armor-chain-shirt@leg_far_low, armor-chain-shirt@leg_far_up, armor-child-cove-f@leg_near_low, armor-clerk-f@leg_far_low, armor-clerk-f@leg_far_up, armor-clerk-f@leg_near_low, armor-clerk-f@leg_near_up, armor-construct-stone@leg_far_low, armor-corra@leg_near_up, armor-courier@leg_far_low, armor-courier@leg_far_up, armor-crane-f@leg_far_low, armor-elara@leg_far_low, armor-elder-coat@leg_far_low, armor-elder-woman@leg_far_low, armor-fencer@leg_far_low, armor-glassblower@leg_far_low, armor-hide-f@leg_near_up, armor-hide@leg_near_low, armor-hollowed-chief@leg_far_low, armor-hollowed-footman@leg_far_low, armor-hollowed-footman@leg_near_low, armor-hollowed-hexer@leg_far_low, armor-hollowed-sapper@arm_near_up, armor-hollowed-sapper@leg_near_low, armor-leather-f@leg_far_low, armor-leather@leg_far_low, armor-leon@leg_far_up, armor-leon@leg_near_low, armor-lodge-ranger@leg_far_low, armor-mage-robes-f@leg_near_up, armor-mage-robes@leg_near_low, armor-maid@leg_far_low, armor-maid@leg_near_low, armor-merchant@leg_near_low, armor-noble-gown@leg_far_low, armor-noble@arm_near_up, armor-padded-f@leg_near_up, armor-pilgrim@leg_far_low, armor-pilgrim@leg_near_up, armor-plate-f@leg_near_low, armor-plate-f@skirt, armor-refugee-child@leg_near_low, armor-refugee-man-f@leg_far_low, armor-refugee-man-f@leg_near_up, armor-refugee-woman@leg_far_low, armor-refugee-woman@leg_near_up, armor-road@arm_near_up, armor-road@leg_far_up, armor-royal-guard@leg_far_low, armor-royal-guard@leg_near_low, armor-royal-guard@leg_near_up, armor-royal-livery@leg_far_low, armor-royal-livery@leg_far_up, armor-sailor@leg_far_up, armor-sailor@leg_near_up, armor-sb-traveller@leg_near_low, armor-scale-f@leg_far_low, armor-scale-f@leg_far_up, armor-scale@leg_far_up, armor-scale@leg_near_low, armor-sera@leg_near_low, armor-smith@leg_far_low, armor-smith@skirt, armor-studded@leg_far_low, armor-tavern-m@leg_far_low, armor-tavern-m@leg_near_up, armor-temple@leg_far_low, armor-temple@leg_near_up, armor-trader@leg_near_low, armor-traveller-f@leg_near_low, armor-traveller-f@leg_near_up, armor-traveller@leg_far_low, armor-urchin@leg_far_low, armor-valencia@leg_near_up, armor-villager-man@arm_near_up, armor-villager-woman@leg_far_low, armor-watch-captain@arm_near_up, armor-watch-captain@leg_far_low, armor-watch-captain@skirt, armor-watch@leg_far_low) and 90 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-7.png - an atlas page of 139 parts (armor-brannock@arm_far_up, armor-brannock@arm_near_low, armor-busker@arm_far_up, armor-busker@arm_near_up, armor-chain-mail-f@arm_far_up, armor-chain-mail-f@arm_near_up, armor-chain-mail@arm_far_up, armor-chain-mail@arm_near_low, armor-chain-mail@hand_near, armor-chain-shirt-f@arm_far_up, armor-chain-shirt-f@arm_near_up, armor-chain-shirt-f@hand_near, armor-chain-shirt@arm_far_up, armor-chain-shirt@hand_near, armor-child-cove-f@arm_far_up, armor-child-cove-f@arm_near_up, armor-clerk-f@arm_far_up, armor-clerk-f@arm_near_up, armor-construct-stone@arm_far_up, armor-construct-stone@arm_near_low, armor-corra@arm_far_up, armor-corra@arm_near_up, armor-courier@arm_far_low, armor-courier@arm_far_up, armor-courier@arm_near_low, armor-courier@arm_near_up, armor-crane-f@arm_far_up, armor-crane-f@arm_near_up, armor-elara@arm_far_up, armor-elara@arm_near_up, armor-elder-coat@arm_far_up, armor-elder-coat@arm_near_up, armor-elder-woman@arm_far_up, armor-elder-woman@arm_near_low, armor-elder-woman@arm_near_up, armor-fencer@arm_far_low, armor-fencer@arm_far_up, armor-fencer@arm_near_up, armor-glassblower@arm_far_up, armor-glassblower@arm_near_up, armor-hide-f@arm_far_up, armor-hide-f@arm_near_up, armor-hide@arm_far_low, armor-hide@arm_far_up, armor-hide@arm_near_low, armor-hide@hand_near, armor-hollowed-chief@arm_far_low, armor-hollowed-chief@arm_far_up, armor-hollowed-chief@arm_near_low, armor-hollowed-footman@arm_far_up, armor-hollowed-hexer@arm_far_low, armor-hollowed-hexer@arm_far_up, armor-hollowed-hexer@arm_near_low, armor-hollowed-sapper@arm_far_up, armor-hollowed-sapper@leg_far_low, armor-kael@arm_far_up, armor-kael@arm_near_low, armor-kael@hand_near, armor-leather-f@arm_far_low, armor-leather-f@arm_far_up, armor-leather-f@arm_near_up, armor-leather@arm_far_low, armor-leather@arm_far_up, armor-leather@arm_near_low, armor-leon@arm_far_up, armor-leon@arm_near_low, armor-lodge-ranger@arm_far_up, armor-lodge-ranger@arm_near_up, armor-mage-robes-f@arm_far_up, armor-mage-robes-f@arm_near_up, armor-mage-robes-f@leg_far_low, armor-maid@arm_far_up, armor-maid@arm_near_low, armor-maid@arm_near_up, armor-merchant@arm_far_up, armor-merchant@arm_near_up, armor-noble-gown@arm_far_low, armor-noble-gown@arm_far_up, armor-noble-gown@arm_near_up, armor-noble@arm_far_low, armor-noble@arm_far_up, armor-noble@skirt, armor-padded-f@arm_far_up, armor-padded-f@arm_near_low, armor-padded-f@arm_near_up, armor-padded-f@leg_far_low, armor-padded@arm_far_up, armor-pilgrim@arm_near_up, armor-plate-f@arm_far_up, armor-plate-f@arm_near_up, armor-refugee-child@arm_far_up, armor-refugee-child@arm_near_low, armor-refugee-child@arm_near_up, armor-refugee-child@leg_far_low, armor-refugee-child@skirt, armor-refugee-man-f@arm_far_up, armor-refugee-man-f@arm_near_up, armor-refugee-woman@arm_far_up, armor-refugee-woman@arm_near_up, armor-road@arm_far_up, armor-road@arm_near_low, armor-royal-guard@arm_far_up, armor-royal-livery@arm_far_up, armor-royal-livery@arm_near_up, armor-sailor@arm_far_up, armor-sailor@arm_near_up, armor-sailor@hand_near, armor-sb-traveller@arm_far_up, armor-sb-traveller@arm_near_up, armor-scale-f@arm_far_up, armor-scale-f@arm_near_up, armor-scale-f@hand_near, armor-sera@arm_far_up, armor-sera@arm_near_up, armor-sera@hand_near, armor-smith@arm_far_up, armor-smith@arm_near_up, armor-studded@arm_far_up, armor-studded@arm_near_low, armor-tavern-m@arm_far_up, armor-temple@arm_far_up, armor-temple@arm_near_up, armor-trader@arm_far_up, armor-trader@arm_near_up, armor-traveller-f@arm_far_up, armor-traveller-f@arm_near_up, armor-traveller@arm_far_up, armor-urchin-f@arm_far_up, armor-urchin-f@arm_near_up, armor-urchin@arm_far_up, armor-urchin@arm_near_up, armor-villager-man@arm_far_up, armor-villager-woman@arm_near_up, armor-watch-captain@arm_far_low, armor-watch-captain@arm_near_low, armor-watch@arm_far_low, armor-watch@arm_far_up, armor-watch@arm_near_low, armor-watch@hand_near) and 140 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-7.png - an atlas page of 137 parts (armor-brannock@arm_near_up, armor-brannock@leg_far_low, armor-busker@arm_far_up, armor-busker@arm_near_up, armor-busker@leg_far_low, armor-chain-mail-f@leg_far_low, armor-chain-mail@arm_far_up, armor-chain-mail@arm_near_up, armor-chain-shirt-f@arm_far_up, armor-chain-shirt-f@arm_near_up, armor-chain-shirt-f@leg_far_low, armor-chain-shirt@arm_far_up, armor-child-cove-f@arm_near_up, armor-child-cove-f@leg_far_low, armor-clerk-f@arm_near_up, armor-construct-stone@arm_far_up, armor-construct-stone@leg_far_up, armor-construct-stone@leg_near_up, armor-corra@leg_far_low, armor-corra@leg_far_up, armor-corra@leg_near_low, armor-courier@arm_near_up, armor-elara@arm_near_up, armor-elder-coat@arm_near_up, armor-elder-woman@arm_near_up, armor-fencer@arm_far_up, armor-fencer@arm_near_up, armor-fencer@leg_far_up, armor-hide-f@arm_near_up, armor-hide-f@leg_far_low, armor-hide-f@leg_far_up, armor-hide-f@leg_near_low, armor-hide@leg_far_low, armor-hide@leg_far_up, armor-hide@leg_near_up, armor-hollowed-chief@arm_far_up, armor-hollowed-chief@leg_far_up, armor-hollowed-chief@leg_near_up, armor-hollowed-footman@arm_far_up, armor-hollowed-footman@leg_far_up, armor-hollowed-footman@leg_near_up, armor-hollowed-hexer@arm_far_up, armor-hollowed-hexer@leg_far_up, armor-hollowed-hexer@leg_near_up, armor-hollowed-sapper@arm_far_up, armor-hollowed-sapper@leg_far_low, armor-hollowed-sapper@leg_far_up, armor-hollowed-sapper@leg_near_up, armor-kael@arm_far_up, armor-kael@arm_near_up, armor-kael@leg_far_low, armor-leather@arm_far_up, armor-leather@arm_near_up, armor-leather@skirt, armor-leon@arm_far_up, armor-leon@arm_near_up, armor-leon@leg_far_low, armor-leon@leg_near_up, armor-lodge-ranger@arm_far_up, armor-lodge-ranger@arm_near_up, armor-lodge-ranger@leg_far_up, armor-mage-robes-f@leg_far_low, armor-mage-robes-f@leg_far_up, armor-mage-robes-f@leg_near_low, armor-mage-robes@arm_near_up, armor-mage-robes@leg_far_low, armor-mage-robes@leg_far_up, armor-mage-robes@leg_near_up, armor-maid@arm_far_up, armor-maid@arm_near_low, armor-maid@arm_near_up, armor-merchant@arm_far_up, armor-merchant@arm_near_up, armor-merchant@leg_far_low, armor-mira@leg_far_low, armor-mira@leg_far_up, armor-mira@leg_near_low, armor-noble-gown@arm_far_low, armor-noble@arm_far_up, armor-noble@leg_far_low, armor-padded-f@arm_far_up, armor-padded-f@arm_near_up, armor-padded-f@leg_far_low, armor-padded-f@leg_far_up, armor-padded-f@leg_near_low, armor-padded@arm_far_up, armor-padded@leg_far_low, armor-padded@leg_far_up, armor-padded@leg_near_up, armor-pilgrim@arm_near_up, armor-pilgrim@leg_far_up, armor-plate-f@arm_far_up, armor-plate-f@arm_near_up, armor-plate-f@leg_far_low, armor-refugee-child@arm_near_low, armor-refugee-child@arm_near_up, armor-refugee-child@leg_far_low, armor-refugee-man-f@arm_near_up, armor-refugee-man-f@leg_far_up, armor-refugee-woman@arm_near_up, armor-royal-guard@arm_far_up, armor-royal-guard@leg_far_up, armor-royal-livery@arm_far_up, armor-royal-livery@arm_near_up, armor-sailor@arm_near_up, armor-sailor@leg_far_low, armor-sb-traveller@leg_far_low, armor-scale@arm_near_up, armor-scale@leg_far_low, armor-sera@leg_far_low, armor-smith@arm_far_up, armor-smith@arm_near_up, armor-smith@leg_far_up, armor-smith@leg_near_up, armor-studded@arm_far_up, armor-studded@leg_far_up, armor-studded@leg_near_up, armor-tavern-m@arm_far_up, armor-tavern-m@arm_near_up, armor-tavern-m@leg_far_up, armor-temple@arm_near_up, armor-trader@leg_far_low, armor-traveller-f@leg_far_low, armor-traveller@arm_far_up, armor-traveller@arm_near_up, armor-urchin-f@arm_near_up, armor-urchin-f@leg_far_low, armor-urchin@arm_far_up, armor-urchin@arm_near_up, armor-valencia@leg_far_low, armor-valencia@leg_far_up, armor-valencia@leg_near_low, armor-villager-man@arm_far_up, armor-villager-man@leg_far_low, armor-villager-woman@arm_near_up, armor-watch-captain@arm_far_up, armor-watch@arm_far_up) and 137 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-8.png - an atlas page of 208 parts (armor-brannock@arm_far_low, armor-brannock@foot_near, armor-busker@arm_near_low, armor-busker@foot_far, armor-busker@foot_near, armor-chain-mail-f@arm_far_low, armor-chain-mail-f@arm_near_low, armor-chain-mail-f@foot_near, armor-chain-mail@arm_far_low, armor-chain-mail@foot_far, armor-chain-mail@foot_near, armor-chain-shirt-f@arm_far_low, armor-chain-shirt-f@arm_near_low, armor-chain-shirt-f@foot_far, armor-chain-shirt-f@foot_near, armor-chain-shirt@arm_far_low, armor-chain-shirt@arm_near_low, armor-chain-shirt@foot_near, armor-child-cove-f@arm_far_low, armor-child-cove-f@arm_near_low, armor-child-cove-f@foot_near, armor-child-cove-f@hand_far, armor-clerk-f@arm_far_low, armor-clerk-f@arm_near_low, armor-clerk-f@foot_near, armor-construct-stone@arm_far_low, armor-construct-stone@foot_far, armor-construct-stone@foot_near, armor-construct-stone@hand_near, armor-corra@arm_far_low, armor-corra@arm_near_low, armor-corra@foot_far, armor-corra@foot_near, armor-courier@foot_near, armor-courier@hand_near, armor-courier@skirt, armor-crane-f@arm_far_low, armor-crane-f@arm_near_low, armor-crane-f@foot_far, armor-crane-f@foot_near, armor-elara@arm_far_low, armor-elara@arm_near_low, armor-elara@foot_near, armor-elara@hand_near, armor-elder-coat@arm_far_low, armor-elder-coat@arm_near_low, armor-elder-coat@foot_near, armor-elder-woman@arm_far_low, armor-elder-woman@foot_far, armor-elder-woman@foot_near, armor-fencer@arm_near_low, armor-fencer@foot_near, armor-fencer@hand_near, armor-glassblower@arm_far_low, armor-glassblower@arm_near_low, armor-glassblower@foot_far, armor-glassblower@foot_near, armor-hide-f@arm_far_low, armor-hide-f@arm_near_low, armor-hide-f@foot_near, armor-hide@foot_far, armor-hide@foot_near, armor-hollowed-chief@foot_far, armor-hollowed-chief@foot_near, armor-hollowed-footman@arm_far_low, armor-hollowed-footman@arm_near_low, armor-hollowed-footman@foot_far, armor-hollowed-footman@foot_near, armor-hollowed-footman@hand_near, armor-hollowed-hexer@foot_far, armor-hollowed-hexer@foot_near, armor-hollowed-sapper@arm_far_low, armor-hollowed-sapper@arm_near_low, armor-hollowed-sapper@foot_far, armor-hollowed-sapper@foot_near, armor-hollowed-sapper@hand_near, armor-kael@arm_far_low, armor-kael@foot_far, armor-kael@foot_near, armor-kael@hand_far, armor-leather-f@arm_near_low, armor-leather-f@foot_near, armor-leather@foot_near, armor-leather@hand_near, armor-leon@arm_far_low, armor-leon@foot_near, armor-leon@hand_near, armor-lodge-ranger@arm_far_low, armor-lodge-ranger@arm_near_low, armor-lodge-ranger@foot_near, armor-mage-robes-f@arm_far_low, armor-mage-robes-f@arm_near_low, armor-mage-robes-f@foot_far, armor-mage-robes-f@foot_near, armor-maid@arm_far_low, armor-maid@foot_near, armor-merchant@arm_far_low, armor-merchant@arm_near_low, armor-merchant@foot_near, armor-noble-gown@arm_near_low, armor-noble-gown@foot_far, armor-noble-gown@foot_near, armor-noble@arm_near_low, armor-noble@foot_far, armor-noble@foot_near, armor-padded-f@arm_far_low, armor-padded-f@foot_far, armor-padded-f@foot_near, armor-padded@arm_far_low, armor-padded@arm_near_low, armor-padded@foot_near, armor-pilgrim@arm_far_low, armor-pilgrim@arm_far_up, armor-pilgrim@arm_near_low, armor-pilgrim@foot_far, armor-pilgrim@foot_near, armor-pilgrim@hand_near, armor-plate-f@arm_far_low, armor-plate-f@arm_near_low, armor-plate-f@foot_near, armor-plate-f@hand_near, armor-refugee-child@arm_far_low, armor-refugee-child@foot_far, armor-refugee-child@foot_near, armor-refugee-man-f@arm_far_low, armor-refugee-man-f@arm_near_low, armor-refugee-man-f@foot_near, armor-refugee-woman@arm_far_low, armor-refugee-woman@arm_near_low, armor-refugee-woman@foot_near, armor-road@arm_far_low, armor-road@foot_far, armor-road@foot_near, armor-road@skirt, armor-royal-guard@arm_far_low, armor-royal-guard@arm_near_low, armor-royal-guard@foot_far, armor-royal-guard@foot_near, armor-royal-livery@arm_far_low, armor-royal-livery@arm_near_low, armor-royal-livery@foot_near, armor-royal-livery@skirt, armor-sailor@arm_far_low, armor-sailor@arm_near_low, armor-sailor@foot_far, armor-sailor@foot_near, armor-sb-traveller@arm_far_low, armor-sb-traveller@arm_near_low, armor-sb-traveller@foot_far, armor-sb-traveller@foot_near, armor-scale-f@arm_far_low, armor-scale-f@arm_near_low, armor-scale-f@foot_far, armor-scale-f@foot_near, armor-sera@arm_far_low, armor-sera@arm_near_low, armor-sera@foot_far, armor-sera@foot_near, armor-smith@arm_far_low, armor-smith@arm_near_low, armor-smith@foot_far, armor-smith@foot_near, armor-studded@arm_far_low, armor-studded@foot_far, armor-studded@foot_near, armor-tavern-m@arm_far_low, armor-tavern-m@arm_near_low, armor-tavern-m@foot_near, armor-temple@arm_far_low, armor-temple@arm_near_low, armor-temple@foot_far, armor-temple@foot_near, armor-trader@arm_far_low, armor-trader@arm_near_low, armor-trader@foot_near, armor-trader@skirt, armor-traveller-f@arm_far_low, armor-traveller-f@arm_near_low, armor-traveller-f@foot_near, armor-traveller@arm_far_low, armor-traveller@arm_near_low, armor-traveller@foot_near, armor-traveller@hand_near, armor-urchin-f@arm_far_low, armor-urchin-f@arm_near_low, armor-urchin-f@foot_far, armor-urchin-f@foot_near, armor-urchin-f@hand_near, armor-urchin@arm_far_low, armor-urchin@arm_near_low, armor-urchin@foot_near, armor-urchin@hand_near, armor-urchin@skirt, armor-villager-man@arm_far_low, armor-villager-man@arm_near_low, armor-villager-man@foot_far, armor-villager-man@foot_near, armor-villager-man@skirt, armor-villager-woman@arm_far_low, armor-villager-woman@arm_far_up, armor-villager-woman@arm_near_low, armor-villager-woman@foot_far, armor-villager-woman@foot_near, armor-watch-captain@foot_far, armor-watch-captain@foot_near, armor-watch-captain@hand_near, armor-watch@foot_far, armor-watch@foot_near) and 208 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-8.png - an atlas page of 186 parts (armor-brannock@arm_far_low, armor-brannock@arm_far_up, armor-brannock@arm_near_low, armor-brannock@foot_near, armor-busker@arm_near_low, armor-busker@foot_far, armor-busker@foot_near, armor-chain-mail-f@arm_far_low, armor-chain-mail-f@arm_far_up, armor-chain-mail-f@arm_near_low, armor-chain-mail-f@arm_near_up, armor-chain-mail-f@skirt, armor-chain-mail@arm_far_low, armor-chain-mail@arm_near_low, armor-chain-mail@skirt, armor-chain-shirt-f@arm_far_low, armor-chain-shirt-f@arm_near_low, armor-chain-shirt-f@hand_near, armor-chain-shirt@arm_far_low, armor-chain-shirt@arm_near_low, armor-chain-shirt@hand_near, armor-child-cove-f@arm_far_low, armor-child-cove-f@arm_far_up, armor-child-cove-f@arm_near_low, armor-clerk-f@arm_far_low, armor-clerk-f@arm_far_up, armor-clerk-f@arm_near_low, armor-construct-stone@arm_far_low, armor-construct-stone@arm_near_low, armor-corra@arm_far_low, armor-corra@arm_far_up, armor-courier@arm_far_low, armor-courier@arm_far_up, armor-courier@arm_near_low, armor-courier@skirt, armor-crane-f@arm_far_low, armor-crane-f@arm_far_up, armor-crane-f@arm_near_low, armor-crane-f@arm_near_up, armor-elara@arm_far_low, armor-elara@arm_far_up, armor-elara@arm_near_low, armor-elara@hand_near, armor-elder-coat@arm_far_low, armor-elder-coat@arm_far_up, armor-elder-coat@arm_near_low, armor-elder-woman@arm_far_low, armor-elder-woman@arm_far_up, armor-elder-woman@arm_near_low, armor-fencer@arm_far_low, armor-fencer@arm_near_low, armor-fencer@hand_near, armor-glassblower@arm_far_low, armor-glassblower@arm_far_up, armor-glassblower@arm_near_low, armor-glassblower@arm_near_up, armor-glassblower@foot_near, armor-hide-f@arm_far_low, armor-hide-f@arm_far_up, armor-hide@arm_far_low, armor-hide@arm_far_up, armor-hide@arm_near_up, armor-hollowed-chief@arm_far_low, armor-hollowed-chief@arm_near_low, armor-hollowed-footman@arm_far_low, armor-hollowed-footman@arm_near_low, armor-hollowed-footman@foot_near, armor-hollowed-hexer@arm_far_low, armor-hollowed-hexer@arm_near_low, armor-hollowed-sapper@arm_far_low, armor-hollowed-sapper@arm_near_low, armor-hollowed-sapper@hand_near, armor-kael@arm_far_low, armor-kael@arm_near_low, armor-leather-f@arm_far_low, armor-leather-f@arm_far_up, armor-leather-f@arm_near_low, armor-leather-f@arm_near_up, armor-leather-f@foot_near, armor-leather@arm_far_low, armor-leather@arm_near_low, armor-leon@arm_far_low, armor-leon@arm_near_low, armor-lodge-ranger@arm_far_low, armor-lodge-ranger@arm_near_low, armor-mage-robes-f@arm_far_up, armor-mage-robes-f@arm_near_up, armor-mage-robes@arm_far_low, armor-mage-robes@arm_far_up, armor-mage-robes@arm_near_low, armor-merchant@arm_far_low, armor-merchant@arm_near_low, armor-mira@arm_far_low, armor-mira@arm_far_up, armor-noble-gown@arm_far_up, armor-noble-gown@arm_near_low, armor-noble-gown@arm_near_up, armor-noble@arm_far_low, armor-noble@arm_near_low, armor-noble@skirt, armor-padded-f@arm_far_low, armor-padded-f@arm_near_low, armor-padded@arm_far_low, armor-padded@arm_near_low, armor-pilgrim@arm_far_up, armor-pilgrim@arm_near_low, armor-plate-f@arm_far_low, armor-plate-f@arm_near_low, armor-plate-f@hand_near, armor-refugee-child@arm_far_up, armor-refugee-man-f@arm_far_low, armor-refugee-man-f@arm_far_up, armor-refugee-man-f@arm_near_low, armor-refugee-woman@arm_far_low, armor-refugee-woman@arm_far_up, armor-refugee-woman@arm_near_low, armor-road@arm_far_low, armor-road@arm_far_up, armor-road@arm_near_low, armor-royal-guard@arm_far_low, armor-royal-guard@arm_near_low, armor-royal-livery@arm_far_low, armor-royal-livery@arm_near_low, armor-royal-livery@skirt, armor-sailor@arm_far_low, armor-sailor@arm_far_up, armor-sailor@arm_near_low, armor-sailor@foot_far, armor-sailor@hand_near, armor-sb-traveller@arm_far_low, armor-sb-traveller@arm_far_up, armor-sb-traveller@arm_near_low, armor-sb-traveller@arm_near_up, armor-sb-traveller@skirt, armor-scale-f@arm_far_up, armor-scale-f@arm_near_low, armor-scale-f@arm_near_up, armor-scale-f@skirt, armor-scale@arm_far_low, armor-scale@arm_far_up, armor-scale@arm_near_low, armor-sera@arm_far_low, armor-sera@arm_far_up, armor-sera@arm_near_low, armor-sera@arm_near_up, armor-smith@arm_far_low, armor-smith@arm_near_low, armor-studded@arm_far_low, armor-studded@arm_near_low, armor-tavern-m@arm_far_low, armor-tavern-m@arm_near_low, armor-temple@arm_far_low, armor-temple@arm_far_up, armor-temple@arm_near_low, armor-trader@arm_far_low, armor-trader@arm_far_up, armor-trader@arm_near_low, armor-trader@arm_near_up, armor-traveller-f@arm_far_low, armor-traveller-f@arm_far_up, armor-traveller-f@arm_near_low, armor-traveller-f@arm_near_up, armor-traveller@arm_far_low, armor-traveller@arm_near_low, armor-urchin-f@arm_far_low, armor-urchin-f@arm_far_up, armor-urchin-f@arm_near_low, armor-urchin-f@skirt, armor-urchin@arm_far_low, armor-urchin@arm_near_low, armor-urchin@hand_far, armor-urchin@skirt, armor-valencia@arm_far_low, armor-valencia@arm_far_up, armor-valencia@arm_near_low, armor-villager-man@arm_far_low, armor-villager-man@arm_near_low, armor-villager-woman@arm_far_low, armor-villager-woman@arm_far_up, armor-villager-woman@arm_near_low, armor-watch-captain@arm_far_low, armor-watch-captain@arm_near_low, armor-watch-captain@hand_near, armor-watch@arm_far_low, armor-watch@arm_near_low, armor-watch@hand_near) and 186 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/armor-9.png - an atlas page of 123 parts (armor-brannock@foot_far, armor-brannock@hand_far, armor-brannock@hand_near, armor-busker@hand_far, armor-busker@hand_near, armor-chain-mail-f@foot_far, armor-chain-mail-f@hand_far, armor-chain-mail-f@hand_near, armor-chain-mail@hand_far, armor-chain-shirt-f@hand_far, armor-chain-shirt@foot_far, armor-chain-shirt@hand_far, armor-child-cove-f@foot_far, armor-child-cove-f@hand_near, armor-clerk-f@foot_far, armor-clerk-f@hand_far, armor-clerk-f@hand_near, armor-construct-stone@hand_far, armor-corra@hand_far, armor-corra@hand_near, armor-courier@foot_far, armor-courier@hand_far, armor-crane-f@hand_far, armor-crane-f@hand_near, armor-elara@foot_far, armor-elara@hand_far, armor-elder-coat@foot_far, armor-elder-coat@hand_far, armor-elder-coat@hand_near, armor-elder-woman@hand_far, armor-elder-woman@hand_near, armor-fencer@foot_far, armor-fencer@hand_far, armor-glassblower@hand_far, armor-glassblower@hand_near, armor-hide-f@foot_far, armor-hide-f@hand_far, armor-hide-f@hand_near, armor-hide@hand_far, armor-hollowed-chief@hand_far, armor-hollowed-chief@hand_near, armor-hollowed-footman@hand_far, armor-hollowed-hexer@hand_far, armor-hollowed-hexer@hand_near, armor-hollowed-sapper@hand_far, armor-leather-f@foot_far, armor-leather-f@hand_far, armor-leather-f@hand_near, armor-leather@foot_far, armor-leather@hand_far, armor-leon@foot_far, armor-leon@hand_far, armor-lodge-ranger@foot_far, armor-lodge-ranger@hand_far, armor-lodge-ranger@hand_near, armor-mage-robes-f@hand_far, armor-mage-robes-f@hand_near, armor-maid@foot_far, armor-maid@hand_far, armor-maid@hand_near, armor-merchant@foot_far, armor-merchant@hand_far, armor-merchant@hand_near, armor-merchant@skirt, armor-noble-gown@hand_far, armor-noble-gown@hand_near, armor-noble@hand_far, armor-noble@hand_near, armor-padded-f@hand_far, armor-padded-f@hand_near, armor-padded@foot_far, armor-padded@hand_far, armor-padded@hand_near, armor-pilgrim@hand_far, armor-plate-f@foot_far, armor-plate-f@hand_far, armor-refugee-child@hand_far, armor-refugee-child@hand_near, armor-refugee-man-f@foot_far, armor-refugee-man-f@hand_far, armor-refugee-man-f@hand_near, armor-refugee-woman@foot_far, armor-refugee-woman@hand_far, armor-refugee-woman@hand_near, armor-road@hand_far, armor-road@hand_near, armor-royal-guard@hand_far, armor-royal-guard@hand_near, armor-royal-livery@foot_far, armor-royal-livery@hand_far, armor-royal-livery@hand_near, armor-sailor@hand_far, armor-sailor@skirt, armor-sb-traveller@hand_far, armor-sb-traveller@hand_near, armor-scale-f@hand_far, armor-sera@hand_far, armor-smith@hand_far, armor-smith@hand_near, armor-studded@hand_far, armor-studded@hand_near, armor-tavern-m@foot_far, armor-tavern-m@hand_far, armor-tavern-m@hand_near, armor-temple@hand_far, armor-temple@hand_near, armor-trader@foot_far, armor-trader@hand_far, armor-trader@hand_near, armor-traveller-f@foot_far, armor-traveller-f@hand_far, armor-traveller-f@hand_near, armor-traveller@foot_far, armor-traveller@hand_far, armor-urchin-f@hand_far, armor-urchin@foot_far, armor-urchin@hand_far, armor-villager-man@hand_far, armor-villager-man@hand_near, armor-villager-woman@hand_far, armor-villager-woman@hand_near, armor-watch-captain@hand_far, armor-watch@hand_far) and 123 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/armor-9.png - an atlas page of 261 parts (armor-brannock@foot_far, armor-brannock@hand_far, armor-brannock@hand_near, armor-busker@hand_far, armor-busker@hand_near, armor-chain-mail-f@foot_far, armor-chain-mail-f@foot_near, armor-chain-mail-f@hand_far, armor-chain-mail-f@hand_near, armor-chain-mail@foot_far, armor-chain-mail@foot_near, armor-chain-mail@hand_far, armor-chain-mail@hand_near, armor-chain-shirt-f@foot_far, armor-chain-shirt-f@foot_near, armor-chain-shirt-f@hand_far, armor-chain-shirt@foot_far, armor-chain-shirt@foot_near, armor-chain-shirt@hand_far, armor-child-cove-f@foot_far, armor-child-cove-f@foot_near, armor-child-cove-f@hand_far, armor-child-cove-f@hand_near, armor-child-cove-f@skirt, armor-clerk-f@foot_far, armor-clerk-f@foot_near, armor-clerk-f@hand_far, armor-clerk-f@hand_near, armor-construct-stone@foot_far, armor-construct-stone@foot_near, armor-construct-stone@hand_far, armor-construct-stone@hand_near, armor-corra@arm_near_low, armor-corra@arm_near_up, armor-corra@foot_far, armor-corra@foot_near, armor-corra@hand_far, armor-corra@hand_near, armor-courier@foot_far, armor-courier@foot_near, armor-courier@hand_far, armor-courier@hand_near, armor-crane-f@foot_far, armor-crane-f@foot_near, armor-crane-f@hand_far, armor-crane-f@hand_near, armor-elara@foot_far, armor-elara@foot_near, armor-elara@hand_far, armor-elder-coat@foot_far, armor-elder-coat@foot_near, armor-elder-coat@hand_far, armor-elder-coat@hand_near, armor-elder-woman@foot_far, armor-elder-woman@foot_near, armor-elder-woman@hand_far, armor-elder-woman@hand_near, armor-fencer@foot_far, armor-fencer@foot_near, armor-fencer@hand_far, armor-glassblower@foot_far, armor-glassblower@hand_far, armor-glassblower@hand_near, armor-hide-f@arm_near_low, armor-hide-f@foot_far, armor-hide-f@foot_near, armor-hide-f@hand_far, armor-hide-f@hand_near, armor-hide@arm_near_low, armor-hide@foot_far, armor-hide@foot_near, armor-hide@hand_far, armor-hide@hand_near, armor-hollowed-chief@foot_far, armor-hollowed-chief@foot_near, armor-hollowed-chief@hand_far, armor-hollowed-chief@hand_near, armor-hollowed-footman@foot_far, armor-hollowed-footman@hand_far, armor-hollowed-footman@hand_near, armor-hollowed-hexer@foot_far, armor-hollowed-hexer@foot_near, armor-hollowed-hexer@hand_far, armor-hollowed-hexer@hand_near, armor-hollowed-sapper@foot_far, armor-hollowed-sapper@foot_near, armor-hollowed-sapper@hand_far, armor-kael@foot_far, armor-kael@foot_near, armor-kael@hand_far, armor-kael@hand_near, armor-leather-f@foot_far, armor-leather-f@hand_far, armor-leather-f@hand_near, armor-leather@foot_far, armor-leather@foot_near, armor-leather@hand_far, armor-leather@hand_near, armor-leon@foot_far, armor-leon@foot_near, armor-leon@hand_far, armor-leon@hand_near, armor-lodge-ranger@foot_far, armor-lodge-ranger@foot_near, armor-lodge-ranger@hand_far, armor-lodge-ranger@hand_near, armor-mage-robes-f@arm_far_low, armor-mage-robes-f@arm_near_low, armor-mage-robes-f@foot_far, armor-mage-robes-f@foot_near, armor-mage-robes-f@hand_far, armor-mage-robes-f@hand_near, armor-mage-robes@foot_far, armor-mage-robes@foot_near, armor-mage-robes@hand_far, armor-mage-robes@hand_near, armor-maid@arm_far_low, armor-maid@foot_far, armor-maid@foot_near, armor-maid@hand_far, armor-maid@hand_near, armor-merchant@foot_far, armor-merchant@foot_near, armor-merchant@hand_far, armor-merchant@hand_near, armor-merchant@skirt, armor-mira@arm_near_low, armor-mira@arm_near_up, armor-mira@foot_far, armor-mira@foot_near, armor-mira@hand_far, armor-mira@hand_near, armor-noble-gown@foot_far, armor-noble-gown@foot_near, armor-noble-gown@hand_far, armor-noble-gown@hand_near, armor-noble@foot_far, armor-noble@foot_near, armor-noble@hand_far, armor-noble@hand_near, armor-padded-f@foot_far, armor-padded-f@foot_near, armor-padded-f@hand_far, armor-padded-f@hand_near, armor-padded@foot_far, armor-padded@foot_near, armor-padded@hand_far, armor-padded@hand_near, armor-pilgrim@arm_far_low, armor-pilgrim@foot_far, armor-pilgrim@foot_near, armor-pilgrim@hand_far, armor-pilgrim@hand_near, armor-plate-f@foot_far, armor-plate-f@foot_near, armor-plate-f@hand_far, armor-refugee-child@arm_far_low, armor-refugee-child@foot_far, armor-refugee-child@foot_near, armor-refugee-child@hand_far, armor-refugee-child@hand_near, armor-refugee-child@skirt, armor-refugee-man-f@foot_far, armor-refugee-man-f@foot_near, armor-refugee-man-f@hand_far, armor-refugee-man-f@hand_near, armor-refugee-woman@foot_far, armor-refugee-woman@foot_near, armor-refugee-woman@hand_far, armor-refugee-woman@hand_near, armor-road@foot_far, armor-road@foot_near, armor-road@hand_far, armor-road@hand_near, armor-road@skirt, armor-royal-guard@foot_far, armor-royal-guard@foot_near, armor-royal-guard@hand_far, armor-royal-guard@hand_near, armor-royal-livery@foot_far, armor-royal-livery@foot_near, armor-royal-livery@hand_far, armor-royal-livery@hand_near, armor-sailor@foot_near, armor-sailor@hand_far, armor-sailor@skirt, armor-sb-traveller@foot_far, armor-sb-traveller@foot_near, armor-sb-traveller@hand_far, armor-sb-traveller@hand_near, armor-scale-f@arm_far_low, armor-scale-f@foot_far, armor-scale-f@foot_near, armor-scale-f@hand_far, armor-scale-f@hand_near, armor-scale@foot_far, armor-scale@foot_near, armor-scale@hand_far, armor-scale@hand_near, armor-sera@foot_far, armor-sera@foot_near, armor-sera@hand_far, armor-sera@hand_near, armor-sera@skirt, armor-smith@foot_far, armor-smith@foot_near, armor-smith@hand_far, armor-smith@hand_near, armor-studded@foot_far, armor-studded@foot_near, armor-studded@hand_far, armor-studded@hand_near, armor-tavern-m@foot_far, armor-tavern-m@foot_near, armor-tavern-m@hand_far, armor-tavern-m@hand_near, armor-temple@foot_far, armor-temple@foot_near, armor-temple@hand_far, armor-temple@hand_near, armor-trader@foot_far, armor-trader@foot_near, armor-trader@hand_far, armor-trader@hand_near, armor-trader@skirt, armor-traveller-f@foot_far, armor-traveller-f@foot_near, armor-traveller-f@hand_far, armor-traveller-f@hand_near, armor-traveller-f@skirt, armor-traveller@foot_far, armor-traveller@foot_near, armor-traveller@hand_far, armor-traveller@hand_near, armor-urchin-f@foot_far, armor-urchin-f@foot_near, armor-urchin-f@hand_far, armor-urchin-f@hand_near, armor-urchin@foot_far, armor-urchin@foot_near, armor-urchin@hand_near, armor-valencia@arm_near_up, armor-valencia@foot_far, armor-valencia@foot_near, armor-valencia@hand_far, armor-valencia@hand_near, armor-villager-man@foot_far, armor-villager-man@foot_near, armor-villager-man@hand_far, armor-villager-man@hand_near, armor-villager-man@skirt, armor-villager-woman@foot_far, armor-villager-woman@foot_near, armor-villager-woman@hand_far, armor-villager-woman@hand_near, armor-watch-captain@foot_far, armor-watch-captain@foot_near, armor-watch-captain@hand_far, armor-watch@foot_far, armor-watch@foot_near, armor-watch@hand_far) and 261 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/base-0.png - an atlas page of 28 parts (base-female.body@arm_far_low, base-female.body@arm_far_up, base-female.body@arm_near_low, base-female.body@arm_near_up, base-female.body@foot_far, base-female.body@foot_near, base-female.body@hand_far, base-female.body@hand_near, base-female.body@leg_far_low, base-female.body@leg_far_up, base-female.body@leg_near_low, base-female.body@leg_near_up, base-female.body@torso, base-female.head, base-male.body@arm_far_low, base-male.body@arm_far_up, base-male.body@arm_near_low, base-male.body@arm_near_up, base-male.body@foot_far, base-male.body@foot_near, base-male.body@hand_far, base-male.body@hand_near, base-male.body@leg_far_low, base-male.body@leg_far_up, base-male.body@leg_near_low, base-male.body@leg_near_up, base-male.body@torso, base-male.head) and 28 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
-Content/Characters/Parts/face-0.png - an atlas page of 20 parts (face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10, face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10) and 20 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/cape-0.png - an atlas page of 1 part (cape-travelling) and 1 mask, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+
+Content/Characters/Parts/face-0.png - an atlas page of 27 parts (face-cast-brannock, face-cast-corra, face-cast-kael, face-cast-leon, face-cast-mira, face-cast-sera, face-cast-valencia, face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10, face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10) and 27 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/facial-0.png - an atlas page of 72 parts (beard-01, beard-02, beard-03, beard-04, beard-05, beard-06, beard-07, beard-08, beard-09, beard-10, beard-11, beard-12, jewel-01, jewel-01-f, jewel-02, jewel-02-f, jewel-03, jewel-03-f, jewel-04, jewel-04-f, jewel-05, jewel-05-f, jewel-06, jewel-06-f, jewel-07, jewel-07-f, jewel-08, jewel-08-f, jewel-09, jewel-09-f, jewel-10, jewel-10-f, jewel-11, jewel-11-f, jewel-12, jewel-12-f, jewel-13, jewel-13-f, jewel-14, jewel-14-f, jewel-15, jewel-15-f, jewel-16, jewel-16-f, jewel-17, jewel-17-f, jewel-18, jewel-18-f, jewel-19, jewel-19-f, jewel-20, jewel-20-f, jewel-21, jewel-21-f, jewel-22, jewel-22-f, jewel-23, jewel-23-f, jewel-24, jewel-24-f, skin-01, skin-01-f, skin-02, skin-02-f, skin-03, skin-03-f, skin-04, skin-04-f, skin-05, skin-05-f, skin-06, skin-06-f) and 72 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/helm-0.png - an atlas page of 95 parts (hair-01, hair-01-f, hair-02, hair-02-f, hair-03, hair-03-f, hair-04, hair-04-f, hair-05, hair-05-f, hair-06, hair-06-f, hair-07, hair-07-f, hair-08, hair-08-f, hair-09-f, hair-10, hair-10-f, hair-11, hair-11-f, hair-12, hair-12-f, hair-13, hair-13-f, hair-14, hair-14-f, hair-15, hair-15-f, hair-16, hair-16-f, hair-17, hair-17-f, hair-18, hair-18-f, hair-19, hair-19-f, hair-20, hair-20-f, hair-21, hair-21-f, hair-22, hair-22-f, hair-23, hair-23-f, hair-24, hair-24-f, hair-25, hair-25-f, hair-26, hair-26-f, hair-27, hair-27-f, hair-28, hair-28-f, hair-29, hair-29-f, hair-30, hair-30-f, hair-31, hair-31-f, hair-32, hair-32-f, hair-33, hair-33-f, hair-34, hair-34-f, hair-35, hair-35-f, hair-36, hair-36-f, hair-37, hair-37-f, hair-38, hair-38-f, hair-39, hair-39-f, hair-40, hair-40-f, hair-41, hair-41-f, hair-42, hair-42-f, hair-43, hair-43-f, hair-44, hair-44-f, hair-45, hair-45-f, hair-46, hair-46-f, hair-47, hair-47-f, hair-48, hair-48-f) and 95 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+Content/Characters/Parts/helm-0.png - an atlas page of 64 parts (hair-17, hair-17-f, hair-19, hair-19-f, hair-20-f, hair-21, hair-21-f, hair-22, hair-22-f, hair-23, hair-23-f, hair-24, hair-24-f, hair-25, hair-25-f, hair-26, hair-26-f, hair-27, hair-27-f, hair-28, hair-28-f, hair-29, hair-29-f, hair-30, hair-30-f, hair-31, hair-31-f, hair-32, hair-32-f, hair-33, hair-33-f, hair-34, hair-34-f, hair-35, hair-35-f, hair-38, hair-38-f, hair-41, hair-41-f, hair-42-f, hair-43, hair-43-f, hair-44, hair-44-f, hair-45, hair-45-f, hair-46, hair-46-f, hair-47, hair-47-f, hair-48, hair-48-f, hair-cast-brannock-f, hair-cast-corra, hair-cast-corra-f, hair-cast-kael, hair-cast-kael-f, hair-cast-leon-f, hair-cast-mira, hair-cast-mira-f, hair-cast-sera, hair-cast-sera-f, hair-cast-valencia, hair-cast-valencia-f) and 63 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/helm-1.png - an atlas page of 1 part (hair-09) and 1 mask, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
+Content/Characters/Parts/helm-1.png - an atlas page of 46 parts (hair-01, hair-01-f, hair-02, hair-02-f, hair-03, hair-03-f, hair-04, hair-04-f, hair-05, hair-05-f, hair-06, hair-06-f, hair-07, hair-07-f, hair-08, hair-08-f, hair-09, hair-09-f, hair-10, hair-10-f, hair-11, hair-11-f, hair-12, hair-12-f, hair-13, hair-13-f, hair-14, hair-14-f, hair-15, hair-15-f, hair-16, hair-16-f, hair-18, hair-18-f, hair-20, hair-36, hair-36-f, hair-37, hair-37-f, hair-39, hair-39-f, hair-40, hair-40-f, hair-42, hair-cast-brannock, hair-cast-leon) and 47 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT; cut by tools/import_parts.py
 
 Content/Characters/Parts/marks-0.png - an atlas page of 24 parts (ears-01, ears-01-f, ears-02, ears-02-f, ears-03, ears-03-f, ears-04, ears-04-f, ears-05, ears-05-f, ears-06, ears-06-f, horns-01, horns-01-f, horns-02, horns-02-f, horns-03, horns-03-f, horns-04, horns-04-f, horns-05, horns-05-f, horns-06, horns-06-f) and 24 masks, cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/offhand-0.png - an atlas page of 8 parts (offhand-dagger, offhand-ember-dagger, offhand-handaxe, offhand-scimitar, offhand-shortsword, offhand-steel-shield, offhand-warden-shield, offhand-wooden-shield), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+Content/Characters/Parts/offhand-0.png - an atlas page of 34 parts (offhand-brannock, offhand-chief-pick-lantern, offhand-corwin-kit, offhand-crate, offhand-dagger, offhand-ember-dagger, offhand-flower-basket, offhand-gilded-kit, offhand-hammer-tongs, offhand-handaxe, offhand-kael-knives, offhand-kael-rapier, offhand-ledger-pen, offhand-mace-shield, offhand-peel, offhand-protectorate-kit, offhand-quill-letter, offhand-raider-kit, offhand-relief-kit, offhand-sapper-pick, offhand-sb-blades, offhand-scimitar, offhand-sera-longbow, offhand-shortsword, offhand-silk-bolt, offhand-sketchbook, offhand-spear-lantern, offhand-steel-shield, offhand-tack-hammer, offhand-unmade-spear-shield, offhand-warden-kit, offhand-warden-shield, offhand-watch-kit, offhand-wooden-shield), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/weapon-0.png - an atlas page of 29 parts (weapon-broom, weapon-chief-pick-lantern, weapon-flat-cap-held, weapon-flower-basket, weapon-gaff, weapon-halberd, weapon-heron-cane, weapon-hexer-staff, weapon-loaf, weapon-longbow, weapon-mallet, weapon-netting-needle, weapon-pitchfork, weapon-quarterstaff, weapon-quill-letter, weapon-rag-doll, weapon-relief-kit, weapon-scrolls, weapon-shortbow, weapon-sketchbook, weapon-spade, weapon-spear, weapon-spear-lantern, weapon-sunsteel-blade, weapon-tankard, weapon-thornwood-bow, weapon-unmade-spear-shield, weapon-walking-stick, weapon-watch-kit), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+Content/Characters/Parts/weapon-0.png - an atlas page of 46 parts (weapon-basket, weapon-battleaxe, weapon-broom, weapon-chief-pick-lantern, weapon-crate, weapon-flat-cap-held, weapon-flower-basket, weapon-folded-shawl, weapon-gaff, weapon-halberd, weapon-heron-cane, weapon-hexer-staff, weapon-lantern, weapon-letter, weapon-letters, weapon-longbow, weapon-lute, weapon-map, weapon-mordain-glaive, weapon-netting-needle, weapon-night-flowers, weapon-peel, weapon-pike, weapon-pilgrim-staff, weapon-pitchfork, weapon-quarterstaff, weapon-quill-letter, weapon-rag-doll, weapon-relief-kit, weapon-scrolls, weapon-sera-longbow, weapon-shortbow, weapon-silk-bolt, weapon-smoker, weapon-spade, weapon-spear, weapon-spear-lantern, weapon-spindle, weapon-staff-ring, weapon-stew-pot, weapon-telescope, weapon-thornwood-bow, weapon-unmade-spear-shield, weapon-walking-stick, weapon-warden-kit, weapon-watch-kit), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
-Content/Characters/Parts/weapon-1.png - an atlas page of 64 parts (weapon-basket, weapon-battleaxe, weapon-brannock, weapon-climber-hook, weapon-coin, weapon-coin-purse, weapon-corwin-kit, weapon-corwin-sword, weapon-crate, weapon-cudgel, weapon-cultist-dagger, weapon-cutlass, weapon-dagger, weapon-ember-dagger, weapon-feather-duster, weapon-felling-axe, weapon-folded-shawl, weapon-gilded-kit, weapon-glass-lamp, weapon-greatsword, weapon-hammer-tongs, weapon-handaxe, weapon-hollowed-sword, weapon-kael-knives, weapon-kael-rapier, weapon-lantern, weapon-ledger-pen, weapon-letter, weapon-letters, weapon-light-crossbow, weapon-longsword, weapon-lute, weapon-mace, weapon-mace-shield, weapon-map, weapon-mordain-glaive, weapon-night-flowers, weapon-oil-lamp, weapon-peel, weapon-pike, weapon-pilgrim-staff, weapon-practice-sword, weapon-protectorate-kit, weapon-raider-kit, weapon-rapier, weapon-sapper-pick, weapon-sb-blades, weapon-scimitar, weapon-sera-longbow, weapon-shortsword, weapon-silk-bolt, weapon-smoker, weapon-spindle, weapon-staff-ring, weapon-stew-pot, weapon-tack-hammer, weapon-telescope, weapon-tin-cup, weapon-toy-sword, weapon-varkhul-greatsword, weapon-vesk-sword, weapon-vreya-blade, weapon-warden-kit, weapon-warhammer), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
+Content/Characters/Parts/weapon-1.png - an atlas page of 47 parts (weapon-brannock, weapon-climber-hook, weapon-coin, weapon-coin-purse, weapon-corwin-kit, weapon-corwin-sword, weapon-cudgel, weapon-cultist-dagger, weapon-cutlass, weapon-dagger, weapon-ember-dagger, weapon-feather-duster, weapon-felling-axe, weapon-gilded-kit, weapon-glass-lamp, weapon-greatsword, weapon-hammer-tongs, weapon-handaxe, weapon-hollowed-sword, weapon-kael-knives, weapon-kael-rapier, weapon-ledger-pen, weapon-light-crossbow, weapon-loaf, weapon-longsword, weapon-mace, weapon-mace-shield, weapon-mallet, weapon-oil-lamp, weapon-practice-sword, weapon-protectorate-kit, weapon-raider-kit, weapon-rapier, weapon-sapper-pick, weapon-sb-blades, weapon-scimitar, weapon-shortsword, weapon-sketchbook, weapon-sunsteel-blade, weapon-tack-hammer, weapon-tankard, weapon-tin-cup, weapon-toy-sword, weapon-varkhul-greatsword, weapon-vesk-sword, weapon-vreya-blade, weapon-warhammer), cut from tools/source/characters; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for the parts tools/source/characters/generated.json lists, made with Google's Gemini image model at his request; cut by tools/import_parts.py
 
 <!-- end character parts -->
 
@@ -2538,6 +2658,10 @@ tools/source/characters/sheets/extra-sheet-07.png - extra sheet extra-sheet-07 (
 
 tools/source/characters/sheets/extra-sheet-08.png - extra sheet extra-sheet-08 (jewel-19, jewel-20, jewel-21, jewel-22, jewel-23, jewel-24), painted on tools/source/characters/extra-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
+tools/source/characters/sheets/face-sheet-cast-f01.png - face sheet face-sheet-cast-f01 (face-cast-valencia, face-cast-sera, face-cast-mira, face-cast-corra), painted on tools/source/characters/face-sheet-female.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/face-sheet-cast-m01.png - face sheet face-sheet-cast-m01 (face-cast-leon, face-cast-kael, face-cast-brannock), painted on tools/source/characters/face-sheet-male.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
 tools/source/characters/sheets/face-sheet-f01.png - face sheet face-sheet-f01 (face-f01, face-f02, face-f03, face-f04, face-f05, face-f06, face-f07, face-f08, face-f09, face-f10), painted on tools/source/characters/face-sheet-female.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/sheets/face-sheet-m01.png - face sheet face-sheet-m01 (face-m01, face-m02, face-m03, face-m04, face-m05, face-m06, face-m07, face-m08, face-m09, face-m10), painted on tools/source/characters/face-sheet-male.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
@@ -2553,6 +2677,10 @@ tools/source/characters/sheets/hair-sheet-04.png - hair sheet hair-sheet-04 (hai
 tools/source/characters/sheets/hair-sheet-05.png - hair sheet hair-sheet-05 (hair-33, hair-34, hair-35, hair-36, hair-37, hair-38, hair-39, hair-40), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/sheets/hair-sheet-06.png - hair sheet hair-sheet-06 (hair-41, hair-42, hair-43, hair-44, hair-45, hair-46, hair-47, hair-48), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT, but for hair-47-f, hair-48-f, painted again with Google's Gemini image model by Claude at his request (2026-11-19)
+
+tools/source/characters/sheets/hair-sheet-cast-f01.png - hair sheet hair-sheet-cast-f01 (hair-cast-valencia, hair-cast-sera, hair-cast-mira, hair-cast-corra), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/sheets/hair-sheet-cast-m01.png - hair sheet hair-sheet-cast-m01 (hair-cast-leon, hair-cast-kael, hair-cast-brannock), painted on tools/source/characters/hair-sheet.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/extras/beard-01.png - beard-01 on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/extra-sheet-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
@@ -2745,6 +2873,20 @@ tools/source/characters/extras/jewel-22-f.png - jewel-22-f on its base's canvas,
 tools/source/characters/extras/jewel-23-f.png - jewel-23-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/extra-sheet-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
 tools/source/characters/extras/jewel-24-f.png - jewel-24-f on its base's canvas, cut by tools/part_sheet.py from cell 12 of tools/source/characters/sheets/extra-sheet-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
+
+tools/source/characters/faces/face-cast-valencia.png - face-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-sera.png - face-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-mira.png - face-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-corra.png - face-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/face-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-leon.png - face-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-kael.png - face-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/faces/face-cast-brannock.png - face-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/face-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
 tools/source/characters/faces/face-f01.png - face-f01 on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/face-sheet-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
 
@@ -2978,983 +3120,1071 @@ tools/source/characters/hairs/hair-47-f.png - hair-47-f on its base's canvas, cu
 
 tools/source/characters/hairs/hair-48-f.png - hair-48-f on its base's canvas, cut by tools/part_sheet.py from cell 16 of tools/source/characters/sheets/hair-sheet-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
+tools/source/characters/hairs/hair-cast-valencia.png - hair-cast-valencia on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera.png - hair-cast-sera on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira.png - hair-cast-mira on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra.png - hair-cast-corra on its base's canvas, cut by tools/part_sheet.py from cell 4 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-valencia-f.png - hair-cast-valencia-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-sera-f.png - hair-cast-sera-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-mira-f.png - hair-cast-mira-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-corra-f.png - hair-cast-corra-f on its base's canvas, cut by tools/part_sheet.py from cell 12 of tools/source/characters/sheets/hair-sheet-cast-f01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon.png - hair-cast-leon on its base's canvas, cut by tools/part_sheet.py from cell 1 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael.png - hair-cast-kael on its base's canvas, cut by tools/part_sheet.py from cell 2 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock.png - hair-cast-brannock on its base's canvas, cut by tools/part_sheet.py from cell 3 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-leon-f.png - hair-cast-leon-f on its base's canvas, cut by tools/part_sheet.py from cell 9 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-kael-f.png - hair-cast-kael-f on its base's canvas, cut by tools/part_sheet.py from cell 10 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
+tools/source/characters/hairs/hair-cast-brannock-f.png - hair-cast-brannock-f on its base's canvas, cut by tools/part_sheet.py from cell 11 of tools/source/characters/sheets/hair-sheet-cast-m01.png; supplied by Caleb Kiatoukaysi, made in ChatGPT
+
 <!-- end part sheets -->
 
-## Armors painted whole and weapons painted alone
+<!-- weapons painted alone: written by tools/weapon_alone.py; don't edit between these two lines -->
+## Weapons painted alone
 
-What `tools/dress_pose.py` and `tools/weapon_alone.py` make and read: the dressing-pose templates, the armors painted whole and their pieces, the weapons painted with no hand and the sheets they came on. Kept by hand; `tools/part_sheet.py` rewrites only its own section above.
+Weapons and held things painted on their own, upright, with nothing holding them, four to a sheet on a template, since 2026-11-18: `tools/weapon_alone.py` cuts each from its column, works out where its grip is and puts it in the figure's fist, drawn under the hand's own piece, for tools/import_parts.py to take as it does any item painted on the base.
 
-tools/dress_pose.py - written by Caleb Kiatoukaysi for Legend Quest, a trial of armors painted whole: stands the painted body in a dressing pose (arms out, legs apart) as a template to paint one outfit on, and cuts the painted figure into the skeleton's pieces by the body under it, a skirt kept whole on the torso and each piece carried on under the ones over it
+tools/weapon_alone.py - written by Caleb Kiatoukaysi for Legend Quest, makes the blank sheet an item is painted alone on, cuts a painted sheet into its items (keyed off the black, each one's grip worked out from its own shape by its kind) and puts each in the fist that holds it, turned and sized as its kind is held
 
-tools/source/characters/dress-pose-man.png - the painted man, less his head, stood in the dressing pose on black: the template an outfit is painted whole on; made by tools/dress_pose.py from the pieces in bodies/base-male
+tools/source/characters/weapon-alone-sheet.png - the blank sheet an item is painted alone on: 1536 x 1024, black, four columns parted by thin grey lines, with a pair of grey ticks in each where the middle of the item's grip goes; built by tools/weapon_alone.py
 
-tools/source/characters/dress-pose-man.json - where tools/dress_pose.py put the figure on dress-pose-man.png, and the pose; written by tools/dress_pose.py
+tools/source/characters/weapon-sheets/items.py - the list the sheets were painted from: each item's id, the base it's held on and, for each hand, its kind and the art brief's words for it (the prompt); written by Caleb Kiatoukaysi for Legend Quest
 
-tools/source/characters/dress-pose-woman.png - the painted woman, less her head, stood in the dressing pose on black: the template an outfit is painted whole on; made by tools/dress_pose.py from the pieces in bodies/base-female
+tools/source/characters/weapon-sheets/weapons-01.png - a sheet of items painted alone (weapon-dagger, weapon-shortsword, weapon-longsword, weapon-rapier), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/dress-pose-woman.json - where tools/dress_pose.py put the figure on dress-pose-woman.png, and the pose; written by tools/dress_pose.py
+tools/source/characters/weapon-sheets/weapons-01.json - what's in each column of weapons-01.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/weapon_alone.py - written by Caleb Kiatoukaysi for Legend Quest, weapons and held items painted on their own, with no hand: makes the blank four-column sheet to paint them on, finds each item's grip from its own shape and puts it in the figure's fist, under the hand's own piece
+tools/source/characters/weapon-sheets/weapons-02.png - a sheet of items painted alone (weapon-scimitar, weapon-handaxe, weapon-battleaxe, weapon-greatsword), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-alone-sheet.png - the blank sheet weapons are painted alone on: four columns on black with a pair of ticks at the grip's height; made by tools/weapon_alone.py
+tools/source/characters/weapon-sheets/weapons-02.json - what's in each column of weapons-02.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/generated.json - the ids of the parts made with another image model than ChatGPT (the sixty high-fantasy armors and the hundred and one weapons of 2026-11-19), so tools/import_parts.py credits them rightly; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-03.png - a sheet of items painted alone (weapon-warhammer, weapon-mace, weapon-quarterstaff, weapon-spear), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/items.py - what each weapon and held item is, which hand holds it and how, as the sheets were asked for; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-03.json - what's in each column of weapons-03.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-01.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-dagger, weapon-shortsword, weapon-longsword, weapon-rapier); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-04.png - a sheet of items painted alone (weapon-shortbow, weapon-longbow, weapon-light-crossbow, weapon-ember-dagger), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-01.json - which item is in each column of weapons-01.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-04.json - what's in each column of weapons-04.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-02.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-scimitar, weapon-handaxe, weapon-battleaxe, weapon-greatsword); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-05.png - a sheet of items painted alone (offhand-wooden-shield, offhand-steel-shield, offhand-warden-shield, offhand-dagger), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-02.json - which item is in each column of weapons-02.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-05.json - what's in each column of weapons-05.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-03.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-warhammer, weapon-mace, weapon-quarterstaff, weapon-spear); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-06.png - a sheet of items painted alone (offhand-shortsword, offhand-scimitar, offhand-handaxe, offhand-ember-dagger), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-03.json - which item is in each column of weapons-03.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-06.json - what's in each column of weapons-06.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-04.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-shortbow, weapon-longbow, weapon-light-crossbow, weapon-ember-dagger); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-07.png - a sheet of items painted alone (weapon-kael-knives, weapon-kael-knives (far hand), weapon-kael-rapier, weapon-kael-rapier (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-04.json - which item is in each column of weapons-04.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-07.json - what's in each column of weapons-07.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-05.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (offhand-wooden-shield, offhand-steel-shield, offhand-warden-shield, offhand-dagger); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-08.png - a sheet of items painted alone (weapon-brannock, weapon-brannock (far hand), weapon-cutlass, weapon-gaff), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-05.json - which item is in each column of weapons-05.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-08.json - what's in each column of weapons-08.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-06.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (offhand-shortsword, offhand-scimitar, offhand-handaxe, offhand-ember-dagger); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-09.png - a sheet of items painted alone (weapon-cudgel, weapon-watch-kit, weapon-watch-kit (far hand), weapon-halberd), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-06.json - which item is in each column of weapons-06.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-09.json - what's in each column of weapons-09.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-07.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-kael-knives, weapon-kael-knives, weapon-kael-rapier, weapon-kael-rapier); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-10.png - a sheet of items painted alone (weapon-telescope, weapon-tack-hammer, weapon-tack-hammer (far hand), weapon-walking-stick), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-07.json - which item is in each column of weapons-07.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-10.json - what's in each column of weapons-10.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-08.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-brannock, weapon-brannock, weapon-cutlass, weapon-gaff); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-11.png - a sheet of items painted alone (weapon-tin-cup, weapon-quill-letter, weapon-quill-letter (far hand), weapon-letter), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-08.json - which item is in each column of weapons-08.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-11.json - what's in each column of weapons-11.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-09.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-cudgel, weapon-watch-kit, weapon-watch-kit, weapon-halberd); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-12.png - a sheet of items painted alone (weapon-letters, weapon-stew-pot, weapon-silk-bolt (far hand), weapon-lute), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-09.json - which item is in each column of weapons-09.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-12.json - what's in each column of weapons-12.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-10.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-telescope, weapon-tack-hammer, weapon-tack-hammer, weapon-walking-stick); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-13.png - a sheet of items painted alone (weapon-hollowed-sword, weapon-hexer-staff, weapon-sapper-pick, weapon-sapper-pick (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-10.json - which item is in each column of weapons-10.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-13.json - what's in each column of weapons-13.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-11.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-tin-cup, weapon-quill-letter, weapon-quill-letter, weapon-letter); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-14.png - a sheet of items painted alone (weapon-chief-pick-lantern, weapon-chief-pick-lantern (far hand), weapon-toy-sword, weapon-pitchfork), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-11.json - which item is in each column of weapons-11.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-14.json - what's in each column of weapons-14.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-12.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-letters, weapon-stew-pot, weapon-silk-bolt, weapon-lute); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-15.png - a sheet of items painted alone (weapon-crate (far hand), weapon-hammer-tongs, weapon-hammer-tongs (far hand), weapon-thornwood-bow), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-12.json - which item is in each column of weapons-12.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-15.json - what's in each column of weapons-15.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-13.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-hollowed-sword, weapon-hexer-staff, weapon-sapper-pick, weapon-sapper-pick); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-16.png - a sheet of items painted alone (weapon-sunsteel-blade, weapon-mallet, weapon-spade, weapon-heron-cane), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-13.json - which item is in each column of weapons-13.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-16.json - what's in each column of weapons-16.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-14.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-chief-pick-lantern, weapon-chief-pick-lantern, weapon-toy-sword, weapon-pitchfork); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-17.png - a sheet of items painted alone (weapon-felling-axe, weapon-oil-lamp, weapon-varkhul-greatsword, weapon-cultist-dagger), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-14.json - which item is in each column of weapons-14.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-17.json - what's in each column of weapons-17.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-15.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-crate, weapon-hammer-tongs, weapon-hammer-tongs, weapon-thornwood-bow); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-18.png - a sheet of items painted alone (weapon-climber-hook, weapon-relief-kit, weapon-relief-kit (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-15.json - which item is in each column of weapons-15.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-18.json - what's in each column of weapons-18.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-16.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-sunsteel-blade, weapon-mallet, weapon-spade, weapon-heron-cane); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-19.png - a sheet of items painted alone (weapon-corwin-kit, weapon-corwin-kit (far hand), weapon-corwin-sword), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-16.json - which item is in each column of weapons-16.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-19.json - what's in each column of weapons-19.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-17.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-felling-axe, weapon-oil-lamp, weapon-varkhul-greatsword, weapon-cultist-dagger); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-20.png - a sheet of items painted alone (weapon-gilded-kit, weapon-gilded-kit (far hand), weapon-mace-shield, weapon-mace-shield (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-17.json - which item is in each column of weapons-17.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-20.json - what's in each column of weapons-20.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-18.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-climber-hook, weapon-relief-kit, weapon-relief-kit); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-21.png - a sheet of items painted alone (weapon-spear-lantern, weapon-spear-lantern (far hand), weapon-vesk-sword, weapon-mordain-glaive), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-18.json - which item is in each column of weapons-18.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-21.json - what's in each column of weapons-21.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-19.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-corwin-kit, weapon-corwin-kit, weapon-corwin-sword); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-22.png - a sheet of items painted alone (weapon-unmade-spear-shield, weapon-unmade-spear-shield (far hand), weapon-pike), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-19.json - which item is in each column of weapons-19.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-22.json - what's in each column of weapons-22.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-20.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-gilded-kit, weapon-gilded-kit, weapon-mace-shield, weapon-mace-shield); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-23.png - a sheet of items painted alone (weapon-warden-kit, weapon-warden-kit (far hand), weapon-protectorate-kit, weapon-protectorate-kit (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-20.json - which item is in each column of weapons-20.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-23.json - what's in each column of weapons-23.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-21.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-spear-lantern, weapon-spear-lantern, weapon-vesk-sword, weapon-mordain-glaive); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-24.png - a sheet of items painted alone (weapon-raider-kit, weapon-raider-kit (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-21.json - which item is in each column of weapons-21.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-24.json - what's in each column of weapons-24.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-22.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-unmade-spear-shield, weapon-unmade-spear-shield, weapon-pike); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-25.png - a sheet of items painted alone (weapon-sb-blades, weapon-sb-blades (far hand), weapon-sera-longbow, weapon-sera-longbow (far hand)), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-22.json - which item is in each column of weapons-22.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-25.json - what's in each column of weapons-25.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-23.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-warden-kit, weapon-warden-kit, weapon-protectorate-kit, weapon-protectorate-kit); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-26.png - a sheet of items painted alone (weapon-netting-needle, weapon-loaf, weapon-rag-doll, weapon-tankard), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-23.json - which item is in each column of weapons-23.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-26.json - what's in each column of weapons-26.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-24.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-raider-kit, weapon-raider-kit); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-27.png - a sheet of items painted alone (weapon-scrolls, weapon-broom, weapon-coin, weapon-practice-sword), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-24.json - which item is in each column of weapons-24.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-27.json - what's in each column of weapons-27.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-25.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-sb-blades, weapon-sb-blades, weapon-sera-longbow, weapon-sera-longbow); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-28.png - a sheet of items painted alone (weapon-flat-cap-held, weapon-basket, weapon-flower-basket (far hand), weapon-flower-basket), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-25.json - which item is in each column of weapons-25.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-28.json - what's in each column of weapons-28.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-26.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-netting-needle, weapon-loaf, weapon-rag-doll, weapon-tankard); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-29.png - a sheet of items painted alone (weapon-pilgrim-staff, weapon-peel, weapon-peel (far hand), weapon-spindle), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-26.json - which item is in each column of weapons-26.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-29.json - what's in each column of weapons-29.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-27.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-scrolls, weapon-broom, weapon-coin, weapon-practice-sword); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-30.png - a sheet of items painted alone (weapon-coin-purse, weapon-feather-duster, weapon-staff-ring), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-27.json - which item is in each column of weapons-27.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-30.json - what's in each column of weapons-30.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-28.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-flat-cap-held, weapon-basket, weapon-flower-basket, weapon-flower-basket); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-31.png - a sheet of items painted alone (weapon-ledger-pen (far hand), weapon-ledger-pen, weapon-folded-shawl), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-28.json - which item is in each column of weapons-28.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-31.json - what's in each column of weapons-31.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-29.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-pilgrim-staff, weapon-peel, weapon-peel, weapon-spindle); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-32.png - a sheet of items painted alone (weapon-sketchbook (far hand), weapon-sketchbook, weapon-lantern, weapon-smoker), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-29.json - which item is in each column of weapons-29.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-32.json - what's in each column of weapons-32.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-30.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-coin-purse, weapon-feather-duster, weapon-staff-ring); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapon-sheets/weapons-33.png - a sheet of items painted alone (weapon-night-flowers, weapon-vreya-blade, weapon-glass-lamp, weapon-map), one to a column, on tools/source/characters/weapon-alone-sheet.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-30.json - which item is in each column of weapons-30.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapon-sheets/weapons-33.json - what's in each column of weapons-33.png (the item's id, the hand that holds it and its kind, as tools/weapon_alone.py cut takes them) and the base they're held on; read when it's cut
 
-tools/source/characters/weapon-sheets/weapons-31.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-ledger-pen, weapon-ledger-pen, weapon-folded-shawl); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapons-alone/offhand-dagger.far.png - offhand-dagger (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-05.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-31.json - which item is in each column of weapons-31.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapons-alone/offhand-dagger.far.json - where the grip of offhand-dagger.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapon-sheets/weapons-32.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-sketchbook, weapon-sketchbook, weapon-lantern, weapon-smoker); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapons-alone/offhand-ember-dagger.far.png - offhand-ember-dagger (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-32.json - which item is in each column of weapons-32.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapons-alone/offhand-ember-dagger.far.json - where the grip of offhand-ember-dagger.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapon-sheets/weapons-33.png - a sheet of weapons and held items painted alone on weapon-alone-sheet.png (weapon-night-flowers, weapon-vreya-blade, weapon-glass-lamp, weapon-map); made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19); tools/weapon_alone.py puts each in the fist
+tools/source/characters/weapons-alone/offhand-handaxe.far.png - offhand-handaxe (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapon-sheets/weapons-33.json - which item is in each column of weapons-33.png, the hand that holds it and its kind; written by Claude for Legend Quest
+tools/source/characters/weapons-alone/offhand-handaxe.far.json - where the grip of offhand-handaxe.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-dagger.far.json - where the hand goes on offhand-dagger.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-scimitar.far.png - offhand-scimitar (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-dagger.far.png - offhand-dagger.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-scimitar.far.json - where the grip of offhand-scimitar.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-ember-dagger.far.json - where the hand goes on offhand-ember-dagger.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-shortsword.far.png - offhand-shortsword (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-06.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-ember-dagger.far.png - offhand-ember-dagger.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-shortsword.far.json - where the grip of offhand-shortsword.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-handaxe.far.json - where the hand goes on offhand-handaxe.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-steel-shield.far.png - offhand-steel-shield (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-05.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-handaxe.far.png - offhand-handaxe.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-steel-shield.far.json - where the grip of offhand-steel-shield.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-scimitar.far.json - where the hand goes on offhand-scimitar.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-warden-shield.far.png - offhand-warden-shield (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-05.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-scimitar.far.png - offhand-scimitar.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-warden-shield.far.json - where the grip of offhand-warden-shield.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-shortsword.far.json - where the hand goes on offhand-shortsword.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-wooden-shield.far.png - offhand-wooden-shield (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-05.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-shortsword.far.png - offhand-shortsword.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/offhand-wooden-shield.far.json - where the grip of offhand-wooden-shield.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-steel-shield.far.json - where the hand goes on offhand-steel-shield.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-basket.png - weapon-basket as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-28.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-steel-shield.far.png - offhand-steel-shield.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-basket.json - where the grip of weapon-basket.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-warden-shield.far.json - where the hand goes on offhand-warden-shield.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-battleaxe.png - weapon-battleaxe as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-02.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-warden-shield.far.png - offhand-warden-shield.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-battleaxe.json - where the grip of weapon-battleaxe.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/offhand-wooden-shield.far.json - where the hand goes on offhand-wooden-shield.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-brannock.far.png - weapon-brannock (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/offhand-wooden-shield.far.png - offhand-wooden-shield.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-brannock.far.json - where the grip of weapon-brannock.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-basket.json - where the hand goes on weapon-basket, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-brannock.png - weapon-brannock as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-basket.png - weapon-basket as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-brannock.json - where the grip of weapon-brannock.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-battleaxe.json - where the hand goes on weapon-battleaxe, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-broom.png - weapon-broom as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-27.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-battleaxe.png - weapon-battleaxe as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-broom.json - where the grip of weapon-broom.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-brannock.far.json - where the hand goes on weapon-brannock.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-chief-pick-lantern.far.png - weapon-chief-pick-lantern (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-14.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-brannock.far.png - weapon-brannock.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-chief-pick-lantern.far.json - where the grip of weapon-chief-pick-lantern.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-brannock.json - where the hand goes on weapon-brannock, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-chief-pick-lantern.png - weapon-chief-pick-lantern as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-14.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-brannock.png - weapon-brannock as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-chief-pick-lantern.json - where the grip of weapon-chief-pick-lantern.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-broom.json - where the hand goes on weapon-broom, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-climber-hook.png - weapon-climber-hook as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-18.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-broom.png - weapon-broom as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-climber-hook.json - where the grip of weapon-climber-hook.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-chief-pick-lantern.far.json - where the hand goes on weapon-chief-pick-lantern.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-coin-purse.png - weapon-coin-purse as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-30.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-chief-pick-lantern.far.png - weapon-chief-pick-lantern.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-coin-purse.json - where the grip of weapon-coin-purse.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-chief-pick-lantern.json - where the hand goes on weapon-chief-pick-lantern, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-coin.png - weapon-coin as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-27.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-chief-pick-lantern.png - weapon-chief-pick-lantern as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-coin.json - where the grip of weapon-coin.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-climber-hook.json - where the hand goes on weapon-climber-hook, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-kit.far.png - weapon-corwin-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-19.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-climber-hook.png - weapon-climber-hook as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-kit.far.json - where the grip of weapon-corwin-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-coin-purse.json - where the hand goes on weapon-coin-purse, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-kit.png - weapon-corwin-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-19.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-coin-purse.png - weapon-coin-purse as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-kit.json - where the grip of weapon-corwin-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-coin.json - where the hand goes on weapon-coin, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-sword.png - weapon-corwin-sword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-19.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-coin.png - weapon-coin as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-corwin-sword.json - where the grip of weapon-corwin-sword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-corwin-kit.far.json - where the hand goes on weapon-corwin-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-crate.far.png - weapon-crate (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-15.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-corwin-kit.far.png - weapon-corwin-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-crate.far.json - where the grip of weapon-crate.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-corwin-kit.json - where the hand goes on weapon-corwin-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cudgel.png - weapon-cudgel as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-09.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-corwin-kit.png - weapon-corwin-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cudgel.json - where the grip of weapon-cudgel.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-corwin-sword.json - where the hand goes on weapon-corwin-sword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cultist-dagger.png - weapon-cultist-dagger as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-17.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-corwin-sword.png - weapon-corwin-sword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cultist-dagger.json - where the grip of weapon-cultist-dagger.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-crate.far.json - where the hand goes on weapon-crate.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cutlass.png - weapon-cutlass as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-crate.far.png - weapon-crate.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-cutlass.json - where the grip of weapon-cutlass.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-cudgel.json - where the hand goes on weapon-cudgel, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-dagger.png - weapon-dagger as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-cudgel.png - weapon-cudgel as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-dagger.json - where the grip of weapon-dagger.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-cultist-dagger.json - where the hand goes on weapon-cultist-dagger, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ember-dagger.png - weapon-ember-dagger as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-04.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-cultist-dagger.png - weapon-cultist-dagger as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ember-dagger.json - where the grip of weapon-ember-dagger.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-cutlass.json - where the hand goes on weapon-cutlass, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-feather-duster.png - weapon-feather-duster as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-30.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-cutlass.png - weapon-cutlass as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-feather-duster.json - where the grip of weapon-feather-duster.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-dagger.json - where the hand goes on weapon-dagger, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-felling-axe.png - weapon-felling-axe as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-17.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-dagger.png - weapon-dagger as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-felling-axe.json - where the grip of weapon-felling-axe.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-ember-dagger.json - where the hand goes on weapon-ember-dagger, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flat-cap-held.png - weapon-flat-cap-held as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-28.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-ember-dagger.png - weapon-ember-dagger as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flat-cap-held.json - where the grip of weapon-flat-cap-held.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-feather-duster.json - where the hand goes on weapon-feather-duster, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flower-basket.far.png - weapon-flower-basket (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-28.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-feather-duster.png - weapon-feather-duster as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flower-basket.far.json - where the grip of weapon-flower-basket.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-felling-axe.json - where the hand goes on weapon-felling-axe, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flower-basket.png - weapon-flower-basket as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-28.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-felling-axe.png - weapon-felling-axe as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-flower-basket.json - where the grip of weapon-flower-basket.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-flat-cap-held.json - where the hand goes on weapon-flat-cap-held, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-folded-shawl.png - weapon-folded-shawl as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-31.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-flat-cap-held.png - weapon-flat-cap-held as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-folded-shawl.json - where the grip of weapon-folded-shawl.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-flower-basket.far.json - where the hand goes on weapon-flower-basket.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gaff.png - weapon-gaff as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-08.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-flower-basket.far.png - weapon-flower-basket.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gaff.json - where the grip of weapon-gaff.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-flower-basket.json - where the hand goes on weapon-flower-basket, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gilded-kit.far.png - weapon-gilded-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-20.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-flower-basket.png - weapon-flower-basket as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gilded-kit.far.json - where the grip of weapon-gilded-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-folded-shawl.json - where the hand goes on weapon-folded-shawl, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gilded-kit.png - weapon-gilded-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-20.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-folded-shawl.png - weapon-folded-shawl as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-gilded-kit.json - where the grip of weapon-gilded-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-gaff.json - where the hand goes on weapon-gaff, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-glass-lamp.png - weapon-glass-lamp as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-33.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-gaff.png - weapon-gaff as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-glass-lamp.json - where the grip of weapon-glass-lamp.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-gilded-kit.far.json - where the hand goes on weapon-gilded-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-greatsword.png - weapon-greatsword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-02.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-gilded-kit.far.png - weapon-gilded-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-greatsword.json - where the grip of weapon-greatsword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-gilded-kit.json - where the hand goes on weapon-gilded-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-halberd.png - weapon-halberd as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-09.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-gilded-kit.png - weapon-gilded-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-halberd.json - where the grip of weapon-halberd.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-glass-lamp.json - where the hand goes on weapon-glass-lamp, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hammer-tongs.far.png - weapon-hammer-tongs (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-15.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-glass-lamp.png - weapon-glass-lamp as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hammer-tongs.far.json - where the grip of weapon-hammer-tongs.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-greatsword.json - where the hand goes on weapon-greatsword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hammer-tongs.png - weapon-hammer-tongs as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-15.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-greatsword.png - weapon-greatsword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hammer-tongs.json - where the grip of weapon-hammer-tongs.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-halberd.json - where the hand goes on weapon-halberd, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-handaxe.png - weapon-handaxe as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-02.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-halberd.png - weapon-halberd as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-handaxe.json - where the grip of weapon-handaxe.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-hammer-tongs.far.json - where the hand goes on weapon-hammer-tongs.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-heron-cane.png - weapon-heron-cane as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-16.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-hammer-tongs.far.png - weapon-hammer-tongs.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-heron-cane.json - where the grip of weapon-heron-cane.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-hammer-tongs.json - where the hand goes on weapon-hammer-tongs, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hexer-staff.png - weapon-hexer-staff as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-13.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-hammer-tongs.png - weapon-hammer-tongs as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hexer-staff.json - where the grip of weapon-hexer-staff.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-handaxe.json - where the hand goes on weapon-handaxe, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hollowed-sword.png - weapon-hollowed-sword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-13.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-handaxe.png - weapon-handaxe as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-hollowed-sword.json - where the grip of weapon-hollowed-sword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-heron-cane.json - where the hand goes on weapon-heron-cane, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-knives.far.png - weapon-kael-knives (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-07.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-heron-cane.png - weapon-heron-cane as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-knives.far.json - where the grip of weapon-kael-knives.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-hexer-staff.json - where the hand goes on weapon-hexer-staff, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-knives.png - weapon-kael-knives as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-07.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-hexer-staff.png - weapon-hexer-staff as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-knives.json - where the grip of weapon-kael-knives.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-hollowed-sword.json - where the hand goes on weapon-hollowed-sword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-rapier.far.png - weapon-kael-rapier (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-07.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-hollowed-sword.png - weapon-hollowed-sword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-rapier.far.json - where the grip of weapon-kael-rapier.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-kael-knives.far.json - where the hand goes on weapon-kael-knives.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-rapier.png - weapon-kael-rapier as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-07.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-kael-knives.far.png - weapon-kael-knives.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-kael-rapier.json - where the grip of weapon-kael-rapier.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-kael-knives.json - where the hand goes on weapon-kael-knives, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-lantern.png - weapon-lantern as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-32.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-kael-knives.png - weapon-kael-knives as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-lantern.json - where the grip of weapon-lantern.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-kael-rapier.far.json - where the hand goes on weapon-kael-rapier.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ledger-pen.far.png - weapon-ledger-pen (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-31.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-kael-rapier.far.png - weapon-kael-rapier.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ledger-pen.far.json - where the grip of weapon-ledger-pen.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-kael-rapier.json - where the hand goes on weapon-kael-rapier, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ledger-pen.png - weapon-ledger-pen as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-31.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-kael-rapier.png - weapon-kael-rapier as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-ledger-pen.json - where the grip of weapon-ledger-pen.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-lantern.json - where the hand goes on weapon-lantern, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-letter.png - weapon-letter as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-11.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-lantern.png - weapon-lantern as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-letter.json - where the grip of weapon-letter.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-ledger-pen.far.json - where the hand goes on weapon-ledger-pen.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-letters.png - weapon-letters as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-12.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-ledger-pen.far.png - weapon-ledger-pen.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-letters.json - where the grip of weapon-letters.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-ledger-pen.json - where the hand goes on weapon-ledger-pen, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-light-crossbow.png - weapon-light-crossbow as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-04.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-ledger-pen.png - weapon-ledger-pen as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-light-crossbow.json - where the grip of weapon-light-crossbow.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-letter.json - where the hand goes on weapon-letter, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-loaf.png - weapon-loaf as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-26.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-letter.png - weapon-letter as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-loaf.json - where the grip of weapon-loaf.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-letters.json - where the hand goes on weapon-letters, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-longbow.png - weapon-longbow as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-04.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-letters.png - weapon-letters as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-longbow.json - where the grip of weapon-longbow.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-light-crossbow.json - where the hand goes on weapon-light-crossbow, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-longsword.png - weapon-longsword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-light-crossbow.png - weapon-light-crossbow as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-longsword.json - where the grip of weapon-longsword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-loaf.json - where the hand goes on weapon-loaf, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-lute.png - weapon-lute as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-12.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-loaf.png - weapon-loaf as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-lute.json - where the grip of weapon-lute.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-longbow.json - where the hand goes on weapon-longbow, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace-shield.far.png - weapon-mace-shield (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-20.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-longbow.png - weapon-longbow as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace-shield.far.json - where the grip of weapon-mace-shield.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-longsword.json - where the hand goes on weapon-longsword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace-shield.png - weapon-mace-shield as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-20.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-longsword.png - weapon-longsword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace-shield.json - where the grip of weapon-mace-shield.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-lute.json - where the hand goes on weapon-lute, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace.png - weapon-mace as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-03.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-lute.png - weapon-lute as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mace.json - where the grip of weapon-mace.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-mace-shield.far.json - where the hand goes on weapon-mace-shield.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mallet.png - weapon-mallet as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-16.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-mace-shield.far.png - weapon-mace-shield.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mallet.json - where the grip of weapon-mallet.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-mace-shield.json - where the hand goes on weapon-mace-shield, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-map.png - weapon-map as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-33.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-mace-shield.png - weapon-mace-shield as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-map.json - where the grip of weapon-map.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-mace.json - where the hand goes on weapon-mace, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mordain-glaive.png - weapon-mordain-glaive as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-21.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-mace.png - weapon-mace as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-mordain-glaive.json - where the grip of weapon-mordain-glaive.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-mallet.json - where the hand goes on weapon-mallet, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-netting-needle.png - weapon-netting-needle as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-26.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-mallet.png - weapon-mallet as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-netting-needle.json - where the grip of weapon-netting-needle.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-map.json - where the hand goes on weapon-map, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-night-flowers.png - weapon-night-flowers as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-33.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-map.png - weapon-map as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-night-flowers.json - where the grip of weapon-night-flowers.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-mordain-glaive.json - where the hand goes on weapon-mordain-glaive, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-oil-lamp.png - weapon-oil-lamp as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-17.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-mordain-glaive.png - weapon-mordain-glaive as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-oil-lamp.json - where the grip of weapon-oil-lamp.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-netting-needle.json - where the hand goes on weapon-netting-needle, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-peel.far.png - weapon-peel (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-29.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-netting-needle.png - weapon-netting-needle as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-peel.far.json - where the grip of weapon-peel.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-night-flowers.json - where the hand goes on weapon-night-flowers, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-peel.png - weapon-peel as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-29.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-night-flowers.png - weapon-night-flowers as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-peel.json - where the grip of weapon-peel.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-oil-lamp.json - where the hand goes on weapon-oil-lamp, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pike.png - weapon-pike as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-22.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-oil-lamp.png - weapon-oil-lamp as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pike.json - where the grip of weapon-pike.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-peel.far.json - where the hand goes on weapon-peel.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pilgrim-staff.png - weapon-pilgrim-staff as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-29.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-peel.far.png - weapon-peel.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pilgrim-staff.json - where the grip of weapon-pilgrim-staff.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-peel.json - where the hand goes on weapon-peel, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pitchfork.png - weapon-pitchfork as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-14.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-peel.png - weapon-peel as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-pitchfork.json - where the grip of weapon-pitchfork.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-pike.json - where the hand goes on weapon-pike, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-practice-sword.png - weapon-practice-sword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-27.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-pike.png - weapon-pike as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-practice-sword.json - where the grip of weapon-practice-sword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-pilgrim-staff.json - where the hand goes on weapon-pilgrim-staff, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-protectorate-kit.far.png - weapon-protectorate-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-23.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-pilgrim-staff.png - weapon-pilgrim-staff as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-protectorate-kit.far.json - where the grip of weapon-protectorate-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-pitchfork.json - where the hand goes on weapon-pitchfork, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-protectorate-kit.png - weapon-protectorate-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-23.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-pitchfork.png - weapon-pitchfork as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-protectorate-kit.json - where the grip of weapon-protectorate-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-practice-sword.json - where the hand goes on weapon-practice-sword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quarterstaff.png - weapon-quarterstaff as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-03.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-practice-sword.png - weapon-practice-sword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quarterstaff.json - where the grip of weapon-quarterstaff.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-protectorate-kit.far.json - where the hand goes on weapon-protectorate-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quill-letter.far.png - weapon-quill-letter (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-11.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-protectorate-kit.far.png - weapon-protectorate-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quill-letter.far.json - where the grip of weapon-quill-letter.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-protectorate-kit.json - where the hand goes on weapon-protectorate-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quill-letter.png - weapon-quill-letter as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-11.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-protectorate-kit.png - weapon-protectorate-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-quill-letter.json - where the grip of weapon-quill-letter.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-quarterstaff.json - where the hand goes on weapon-quarterstaff, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-rag-doll.png - weapon-rag-doll as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-26.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-quarterstaff.png - weapon-quarterstaff as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-rag-doll.json - where the grip of weapon-rag-doll.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-quill-letter.far.json - where the hand goes on weapon-quill-letter.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-raider-kit.far.png - weapon-raider-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-24.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-quill-letter.far.png - weapon-quill-letter.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-raider-kit.far.json - where the grip of weapon-raider-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-quill-letter.json - where the hand goes on weapon-quill-letter, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-raider-kit.png - weapon-raider-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-24.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-quill-letter.png - weapon-quill-letter as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-raider-kit.json - where the grip of weapon-raider-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-rag-doll.json - where the hand goes on weapon-rag-doll, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-rapier.png - weapon-rapier as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-rag-doll.png - weapon-rag-doll as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-rapier.json - where the grip of weapon-rapier.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-raider-kit.far.json - where the hand goes on weapon-raider-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-relief-kit.far.png - weapon-relief-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-18.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-raider-kit.far.png - weapon-raider-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-relief-kit.far.json - where the grip of weapon-relief-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-raider-kit.json - where the hand goes on weapon-raider-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-relief-kit.png - weapon-relief-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-18.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-raider-kit.png - weapon-raider-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-relief-kit.json - where the grip of weapon-relief-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-rapier.json - where the hand goes on weapon-rapier, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sapper-pick.far.png - weapon-sapper-pick (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-13.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-rapier.png - weapon-rapier as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sapper-pick.far.json - where the grip of weapon-sapper-pick.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-relief-kit.far.json - where the hand goes on weapon-relief-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sapper-pick.png - weapon-sapper-pick as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-13.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-relief-kit.far.png - weapon-relief-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sapper-pick.json - where the grip of weapon-sapper-pick.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-relief-kit.json - where the hand goes on weapon-relief-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sb-blades.far.png - weapon-sb-blades (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-25.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-relief-kit.png - weapon-relief-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sb-blades.far.json - where the grip of weapon-sb-blades.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sapper-pick.far.json - where the hand goes on weapon-sapper-pick.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sb-blades.png - weapon-sb-blades as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-25.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sapper-pick.far.png - weapon-sapper-pick.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sb-blades.json - where the grip of weapon-sb-blades.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sapper-pick.json - where the hand goes on weapon-sapper-pick, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-scimitar.png - weapon-scimitar as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-02.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sapper-pick.png - weapon-sapper-pick as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-scimitar.json - where the grip of weapon-scimitar.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sb-blades.far.json - where the hand goes on weapon-sb-blades.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-scrolls.png - weapon-scrolls as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-27.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sb-blades.far.png - weapon-sb-blades.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-scrolls.json - where the grip of weapon-scrolls.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sb-blades.json - where the hand goes on weapon-sb-blades, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sera-longbow.far.png - weapon-sera-longbow (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-25.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sb-blades.png - weapon-sb-blades as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sera-longbow.far.json - where the grip of weapon-sera-longbow.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-scimitar.json - where the hand goes on weapon-scimitar, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sera-longbow.png - weapon-sera-longbow as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-25.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-scimitar.png - weapon-scimitar as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sera-longbow.json - where the grip of weapon-sera-longbow.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-scrolls.json - where the hand goes on weapon-scrolls, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-shortbow.png - weapon-shortbow as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-04.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-scrolls.png - weapon-scrolls as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-shortbow.json - where the grip of weapon-shortbow.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sera-longbow.far.json - where the hand goes on weapon-sera-longbow.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-shortsword.png - weapon-shortsword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-01.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sera-longbow.far.png - weapon-sera-longbow.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-shortsword.json - where the grip of weapon-shortsword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sera-longbow.json - where the hand goes on weapon-sera-longbow, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-silk-bolt.far.png - weapon-silk-bolt (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-12.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sera-longbow.png - weapon-sera-longbow as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-silk-bolt.far.json - where the grip of weapon-silk-bolt.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-shortbow.json - where the hand goes on weapon-shortbow, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sketchbook.far.png - weapon-sketchbook (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-32.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-shortbow.png - weapon-shortbow as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sketchbook.far.json - where the grip of weapon-sketchbook.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-shortsword.json - where the hand goes on weapon-shortsword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sketchbook.png - weapon-sketchbook as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-32.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-shortsword.png - weapon-shortsword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sketchbook.json - where the grip of weapon-sketchbook.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-silk-bolt.far.json - where the hand goes on weapon-silk-bolt.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-smoker.png - weapon-smoker as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-32.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-silk-bolt.far.png - weapon-silk-bolt.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-smoker.json - where the grip of weapon-smoker.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sketchbook.far.json - where the hand goes on weapon-sketchbook.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spade.png - weapon-spade as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-16.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sketchbook.far.png - weapon-sketchbook.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spade.json - where the grip of weapon-spade.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sketchbook.json - where the hand goes on weapon-sketchbook, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear-lantern.far.png - weapon-spear-lantern (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-21.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sketchbook.png - weapon-sketchbook as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear-lantern.far.json - where the grip of weapon-spear-lantern.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-smoker.json - where the hand goes on weapon-smoker, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear-lantern.png - weapon-spear-lantern as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-21.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-smoker.png - weapon-smoker as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear-lantern.json - where the grip of weapon-spear-lantern.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-spade.json - where the hand goes on weapon-spade, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear.png - weapon-spear as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-03.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-spade.png - weapon-spade as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spear.json - where the grip of weapon-spear.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-spear-lantern.far.json - where the hand goes on weapon-spear-lantern.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spindle.png - weapon-spindle as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-29.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-spear-lantern.far.png - weapon-spear-lantern.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-spindle.json - where the grip of weapon-spindle.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-spear-lantern.json - where the hand goes on weapon-spear-lantern, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-staff-ring.png - weapon-staff-ring as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-30.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-spear-lantern.png - weapon-spear-lantern as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-staff-ring.json - where the grip of weapon-staff-ring.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-spear.json - where the hand goes on weapon-spear, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-stew-pot.png - weapon-stew-pot as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-12.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-spear.png - weapon-spear as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-stew-pot.json - where the grip of weapon-stew-pot.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-spindle.json - where the hand goes on weapon-spindle, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sunsteel-blade.png - weapon-sunsteel-blade as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-16.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-spindle.png - weapon-spindle as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-sunsteel-blade.json - where the grip of weapon-sunsteel-blade.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-staff-ring.json - where the hand goes on weapon-staff-ring, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tack-hammer.far.png - weapon-tack-hammer (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-10.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-staff-ring.png - weapon-staff-ring as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tack-hammer.far.json - where the grip of weapon-tack-hammer.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-stew-pot.json - where the hand goes on weapon-stew-pot, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tack-hammer.png - weapon-tack-hammer as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-10.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-stew-pot.png - weapon-stew-pot as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tack-hammer.json - where the grip of weapon-tack-hammer.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-sunsteel-blade.json - where the hand goes on weapon-sunsteel-blade, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tankard.png - weapon-tankard as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-26.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-sunsteel-blade.png - weapon-sunsteel-blade as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tankard.json - where the grip of weapon-tankard.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-tack-hammer.far.json - where the hand goes on weapon-tack-hammer.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-telescope.png - weapon-telescope as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-10.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-tack-hammer.far.png - weapon-tack-hammer.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-telescope.json - where the grip of weapon-telescope.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-tack-hammer.json - where the hand goes on weapon-tack-hammer, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-thornwood-bow.png - weapon-thornwood-bow as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-15.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-tack-hammer.png - weapon-tack-hammer as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-thornwood-bow.json - where the grip of weapon-thornwood-bow.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-tankard.json - where the hand goes on weapon-tankard, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tin-cup.png - weapon-tin-cup as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-11.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-tankard.png - weapon-tankard as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-tin-cup.json - where the grip of weapon-tin-cup.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-telescope.json - where the hand goes on weapon-telescope, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-toy-sword.png - weapon-toy-sword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-14.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-telescope.png - weapon-telescope as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-toy-sword.json - where the grip of weapon-toy-sword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-thornwood-bow.json - where the hand goes on weapon-thornwood-bow, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-unmade-spear-shield.far.png - weapon-unmade-spear-shield (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-22.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-thornwood-bow.png - weapon-thornwood-bow as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-unmade-spear-shield.far.json - where the grip of weapon-unmade-spear-shield.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-tin-cup.json - where the hand goes on weapon-tin-cup, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-unmade-spear-shield.png - weapon-unmade-spear-shield as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-22.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-tin-cup.png - weapon-tin-cup as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-unmade-spear-shield.json - where the grip of weapon-unmade-spear-shield.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-toy-sword.json - where the hand goes on weapon-toy-sword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-varkhul-greatsword.png - weapon-varkhul-greatsword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-17.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-toy-sword.png - weapon-toy-sword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-varkhul-greatsword.json - where the grip of weapon-varkhul-greatsword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-unmade-spear-shield.far.json - where the hand goes on weapon-unmade-spear-shield.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-vesk-sword.png - weapon-vesk-sword as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-21.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-unmade-spear-shield.far.png - weapon-unmade-spear-shield.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-vesk-sword.json - where the grip of weapon-vesk-sword.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-unmade-spear-shield.json - where the hand goes on weapon-unmade-spear-shield, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-vreya-blade.png - weapon-vreya-blade as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-33.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-unmade-spear-shield.png - weapon-unmade-spear-shield as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-vreya-blade.json - where the grip of weapon-vreya-blade.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-varkhul-greatsword.json - where the hand goes on weapon-varkhul-greatsword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-walking-stick.png - weapon-walking-stick as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 4 of tools/source/characters/weapon-sheets/weapons-10.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-varkhul-greatsword.png - weapon-varkhul-greatsword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-walking-stick.json - where the grip of weapon-walking-stick.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-vesk-sword.json - where the hand goes on weapon-vesk-sword, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warden-kit.far.png - weapon-warden-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-23.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-vesk-sword.png - weapon-vesk-sword as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warden-kit.far.json - where the grip of weapon-warden-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-vreya-blade.json - where the hand goes on weapon-vreya-blade, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warden-kit.png - weapon-warden-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-23.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-vreya-blade.png - weapon-vreya-blade as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warden-kit.json - where the grip of weapon-warden-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-walking-stick.json - where the hand goes on weapon-walking-stick, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warhammer.png - weapon-warhammer as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 1 of tools/source/characters/weapon-sheets/weapons-03.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-walking-stick.png - weapon-walking-stick as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-warhammer.json - where the grip of weapon-warhammer.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-warden-kit.far.json - where the hand goes on weapon-warden-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-watch-kit.far.png - weapon-watch-kit (what's in the far hand) as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 3 of tools/source/characters/weapon-sheets/weapons-09.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-warden-kit.far.png - weapon-warden-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-watch-kit.far.json - where the grip of weapon-watch-kit.far.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-warden-kit.json - where the hand goes on weapon-warden-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-watch-kit.png - weapon-watch-kit as it was painted, alone and upright, keyed off the black: cut by tools/weapon_alone.py from column 2 of tools/source/characters/weapon-sheets/weapons-09.png; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt
 
-tools/source/characters/weapons-alone/weapon-warden-kit.png - weapon-warden-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons-alone/weapon-watch-kit.json - where the grip of weapon-watch-kit.png is, the kind of thing it is and the hand that holds it; written by tools/weapon_alone.py
 
-tools/source/characters/weapons-alone/weapon-warhammer.json - where the hand goes on weapon-warhammer, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-dagger.png - offhand-dagger in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-05.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons-alone/weapon-warhammer.png - weapon-warhammer as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-ember-dagger.png - offhand-ember-dagger in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-06.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons-alone/weapon-watch-kit.far.json - where the hand goes on weapon-watch-kit.far, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-handaxe.png - offhand-handaxe in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-06.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons-alone/weapon-watch-kit.far.png - weapon-watch-kit.far as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-scimitar.png - offhand-scimitar in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-06.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons-alone/weapon-watch-kit.json - where the hand goes on weapon-watch-kit, the hand and the kind; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-shortsword.png - offhand-shortsword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-06.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons-alone/weapon-watch-kit.png - weapon-watch-kit as it was painted, alone and upright; cut by tools/weapon_alone.py from its sheet in weapon-sheets; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-steel-shield.png - offhand-steel-shield in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-05.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-dagger.png - the base with offhand-dagger in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-warden-shield.png - offhand-warden-shield in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-05.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-ember-dagger.png - the base with offhand-ember-dagger in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-wooden-shield.png - offhand-wooden-shield in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-05.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-handaxe.png - the base with offhand-handaxe in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-basket.png - weapon-basket in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-28.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-scimitar.png - the base with offhand-scimitar in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-battleaxe.png - weapon-battleaxe in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-02.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-shortsword.png - the base with offhand-shortsword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-brannock.png - weapon-brannock in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-08.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-steel-shield.png - the base with offhand-steel-shield in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-broom.png - weapon-broom in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-27.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-warden-shield.png - the base with offhand-warden-shield in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-chief-pick-lantern.png - weapon-chief-pick-lantern in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-14.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/offhand-wooden-shield.png - the base with offhand-wooden-shield in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-climber-hook.png - weapon-climber-hook in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-18.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-basket.png - the base with weapon-basket in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-coin.png - weapon-coin in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-27.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-battleaxe.png - the base with weapon-battleaxe in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-coin-purse.png - weapon-coin-purse in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-30.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-brannock.png - the base with weapon-brannock in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-corwin-kit.png - weapon-corwin-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-19.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-broom.png - the base with weapon-broom in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-corwin-sword.png - weapon-corwin-sword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-19.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-chief-pick-lantern.png - the base with weapon-chief-pick-lantern in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-crate.png - weapon-crate in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-15.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-climber-hook.png - the base with weapon-climber-hook in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-cudgel.png - weapon-cudgel in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-09.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-coin-purse.png - the base with weapon-coin-purse in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-cultist-dagger.png - weapon-cultist-dagger in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-17.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-coin.png - the base with weapon-coin in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-cutlass.png - weapon-cutlass in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-08.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-corwin-kit.png - the base with weapon-corwin-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-dagger.png - weapon-dagger in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-01.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-corwin-sword.png - the base with weapon-corwin-sword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-ember-dagger.png - weapon-ember-dagger in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-04.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-crate.png - the base with weapon-crate in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-feather-duster.png - weapon-feather-duster in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-30.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-cudgel.png - the base with weapon-cudgel in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-felling-axe.png - weapon-felling-axe in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-17.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-cultist-dagger.png - the base with weapon-cultist-dagger in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-flat-cap-held.png - weapon-flat-cap-held in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-28.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-cutlass.png - the base with weapon-cutlass in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-flower-basket.png - weapon-flower-basket in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-28.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-dagger.png - the base with weapon-dagger in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-folded-shawl.png - weapon-folded-shawl in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-31.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-ember-dagger.png - the base with weapon-ember-dagger in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-gaff.png - weapon-gaff in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-08.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-feather-duster.png - the base with weapon-feather-duster in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-gilded-kit.png - weapon-gilded-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-20.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-felling-axe.png - the base with weapon-felling-axe in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-glass-lamp.png - weapon-glass-lamp in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-33.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-flat-cap-held.png - the base with weapon-flat-cap-held in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-greatsword.png - weapon-greatsword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-02.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-flower-basket.png - the base with weapon-flower-basket in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-halberd.png - weapon-halberd in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-09.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-folded-shawl.png - the base with weapon-folded-shawl in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-hammer-tongs.png - weapon-hammer-tongs in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-15.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-gaff.png - the base with weapon-gaff in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-handaxe.png - weapon-handaxe in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-02.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-gilded-kit.png - the base with weapon-gilded-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-heron-cane.png - weapon-heron-cane in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-16.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-glass-lamp.png - the base with weapon-glass-lamp in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-hexer-staff.png - weapon-hexer-staff in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-13.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-greatsword.png - the base with weapon-greatsword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-hollowed-sword.png - weapon-hollowed-sword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-13.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-halberd.png - the base with weapon-halberd in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-kael-knives.png - weapon-kael-knives in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-07.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-hammer-tongs.png - the base with weapon-hammer-tongs in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-kael-rapier.png - weapon-kael-rapier in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-07.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-handaxe.png - the base with weapon-handaxe in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-lantern.png - weapon-lantern in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-32.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-heron-cane.png - the base with weapon-heron-cane in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-ledger-pen.png - weapon-ledger-pen in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-31.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-hexer-staff.png - the base with weapon-hexer-staff in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-letter.png - weapon-letter in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-11.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-hollowed-sword.png - the base with weapon-hollowed-sword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-letters.png - weapon-letters in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-12.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-kael-knives.png - the base with weapon-kael-knives in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-light-crossbow.png - weapon-light-crossbow in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-04.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-kael-rapier.png - the base with weapon-kael-rapier in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-loaf.png - weapon-loaf in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-26.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-lantern.png - the base with weapon-lantern in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-longbow.png - weapon-longbow in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-04.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-ledger-pen.png - the base with weapon-ledger-pen in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-longsword.png - weapon-longsword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-01.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-letter.png - the base with weapon-letter in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-lute.png - weapon-lute in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-12.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-letters.png - the base with weapon-letters in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-mace.png - weapon-mace in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-03.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-light-crossbow.png - the base with weapon-light-crossbow in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-mace-shield.png - weapon-mace-shield in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-20.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-loaf.png - the base with weapon-loaf in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-mallet.png - weapon-mallet in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-16.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-longbow.png - the base with weapon-longbow in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-map.png - weapon-map in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-33.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-longsword.png - the base with weapon-longsword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-mordain-glaive.png - weapon-mordain-glaive in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-21.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-lute.png - the base with weapon-lute in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-netting-needle.png - weapon-netting-needle in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-26.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-mace-shield.png - the base with weapon-mace-shield in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-night-flowers.png - weapon-night-flowers in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-33.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-mace.png - the base with weapon-mace in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-oil-lamp.png - weapon-oil-lamp in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-17.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-mallet.png - the base with weapon-mallet in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-peel.png - weapon-peel in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-29.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-map.png - the base with weapon-map in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-pike.png - weapon-pike in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-22.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-mordain-glaive.png - the base with weapon-mordain-glaive in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-pilgrim-staff.png - weapon-pilgrim-staff in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-29.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-netting-needle.png - the base with weapon-netting-needle in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-pitchfork.png - weapon-pitchfork in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-14.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-night-flowers.png - the base with weapon-night-flowers in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-practice-sword.png - weapon-practice-sword in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-27.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-oil-lamp.png - the base with weapon-oil-lamp in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-protectorate-kit.png - weapon-protectorate-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-23.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-peel.png - the base with weapon-peel in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-quarterstaff.png - weapon-quarterstaff in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-03.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-pike.png - the base with weapon-pike in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-quill-letter.png - weapon-quill-letter in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-11.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-pilgrim-staff.png - the base with weapon-pilgrim-staff in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-rag-doll.png - weapon-rag-doll in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-26.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-pitchfork.png - the base with weapon-pitchfork in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-raider-kit.png - weapon-raider-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-24.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-practice-sword.png - the base with weapon-practice-sword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-rapier.png - weapon-rapier in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-01.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-protectorate-kit.png - the base with weapon-protectorate-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-relief-kit.png - weapon-relief-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-18.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-quarterstaff.png - the base with weapon-quarterstaff in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-sapper-pick.png - weapon-sapper-pick in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-13.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-quill-letter.png - the base with weapon-quill-letter in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-sb-blades.png - weapon-sb-blades in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-25.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-rag-doll.png - the base with weapon-rag-doll in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-scimitar.png - weapon-scimitar in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-02.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-raider-kit.png - the base with weapon-raider-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-scrolls.png - weapon-scrolls in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-27.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-rapier.png - the base with weapon-rapier in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-sera-longbow.png - weapon-sera-longbow in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-25.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-relief-kit.png - the base with weapon-relief-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-shortbow.png - weapon-shortbow in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-04.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-sapper-pick.png - the base with weapon-sapper-pick in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-shortsword.png - weapon-shortsword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-01.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-sb-blades.png - the base with weapon-sb-blades in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-silk-bolt.png - weapon-silk-bolt in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-12.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-scimitar.png - the base with weapon-scimitar in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-sketchbook.png - weapon-sketchbook in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-32.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-scrolls.png - the base with weapon-scrolls in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-smoker.png - weapon-smoker in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-32.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-sera-longbow.png - the base with weapon-sera-longbow in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-spade.png - weapon-spade in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-16.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-shortbow.png - the base with weapon-shortbow in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-spear.png - weapon-spear in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-03.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-shortsword.png - the base with weapon-shortsword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-spear-lantern.png - weapon-spear-lantern in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-21.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-silk-bolt.png - the base with weapon-silk-bolt in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-spindle.png - weapon-spindle in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-29.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-sketchbook.png - the base with weapon-sketchbook in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-staff-ring.png - weapon-staff-ring in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-30.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-smoker.png - the base with weapon-smoker in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-stew-pot.png - weapon-stew-pot in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-12.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-spade.png - the base with weapon-spade in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-sunsteel-blade.png - weapon-sunsteel-blade in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-16.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-spear-lantern.png - the base with weapon-spear-lantern in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-tack-hammer.png - weapon-tack-hammer in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-10.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-spear.png - the base with weapon-spear in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-tankard.png - weapon-tankard in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-26.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-spindle.png - the base with weapon-spindle in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-telescope.png - weapon-telescope in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-10.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-staff-ring.png - the base with weapon-staff-ring in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-thornwood-bow.png - weapon-thornwood-bow in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-15.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-stew-pot.png - the base with weapon-stew-pot in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-tin-cup.png - weapon-tin-cup in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-11.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-sunsteel-blade.png - the base with weapon-sunsteel-blade in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-toy-sword.png - weapon-toy-sword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-14.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-tack-hammer.png - the base with weapon-tack-hammer in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-unmade-spear-shield.png - weapon-unmade-spear-shield in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-22.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-tankard.png - the base with weapon-tankard in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-varkhul-greatsword.png - weapon-varkhul-greatsword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-17.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-telescope.png - the base with weapon-telescope in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-vesk-sword.png - weapon-vesk-sword in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-21.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-thornwood-bow.png - the base with weapon-thornwood-bow in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-vreya-blade.png - weapon-vreya-blade in the fist of tools/source/characters/base-female.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-33.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-tin-cup.png - the base with weapon-tin-cup in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-walking-stick.png - weapon-walking-stick in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-10.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-toy-sword.png - the base with weapon-toy-sword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-warden-kit.png - weapon-warden-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-23.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-unmade-spear-shield.png - the base with weapon-unmade-spear-shield in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-warhammer.png - weapon-warhammer in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-03.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-varkhul-greatsword.png - the base with weapon-varkhul-greatsword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/weapon-watch-kit.png - weapon-watch-kit in the fist of tools/source/characters/base-male.png, drawn under the hand's own piece: cut by tools/weapon_alone.py from tools/source/characters/weapon-sheets/weapons-09.png; the item made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; the base supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/weapons/weapon-vesk-sword.png - the base with weapon-vesk-sword in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-brannock.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-brannock.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/weapons/weapon-vreya-blade.png - the base with weapon-vreya-blade in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-chief-pick-lantern.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-chief-pick-lantern.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/weapons/weapon-walking-stick.png - the base with weapon-walking-stick in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-corwin-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-corwin-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/weapons/weapon-warden-kit.png - the base with weapon-warden-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-crate.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-crate.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/weapons/weapon-warhammer.png - the base with weapon-warhammer in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-flower-basket.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-flower-basket.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/weapons/weapon-watch-kit.png - the base with weapon-watch-kit in its fist, under the hand's own piece; put there by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19)
+tools/source/characters/weapons/offhand-gilded-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-gilded-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-brannock.png - armor-brannock as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-hammer-tongs.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-hammer-tongs.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-busker.png - armor-busker as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-kael-knives.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-kael-knives.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-chain-mail-f.png - armor-chain-mail-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-kael-rapier.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-kael-rapier.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-chain-mail.png - armor-chain-mail as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-ledger-pen.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-ledger-pen.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-chain-shirt-f.png - armor-chain-shirt-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-mace-shield.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-mace-shield.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-chain-shirt.png - armor-chain-shirt as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-peel.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-peel.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-child-cove-f.png - armor-child-cove-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-protectorate-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-protectorate-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-clerk-f.png - armor-clerk-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-quill-letter.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-quill-letter.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-construct-stone.png - armor-construct-stone as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-raider-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-raider-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-corra.png - armor-corra as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-relief-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-relief-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-courier.png - armor-courier as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-sapper-pick.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-sapper-pick.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-crane-f.png - armor-crane-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-sb-blades.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-sb-blades.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-elara.png - armor-elara as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-sera-longbow.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-sera-longbow.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-elder-coat.png - armor-elder-coat as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-silk-bolt.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-silk-bolt.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-elder-woman.png - armor-elder-woman as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-sketchbook.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-sketchbook.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-fencer.png - armor-fencer as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-spear-lantern.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-spear-lantern.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-glassblower.png - armor-glassblower as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-tack-hammer.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-tack-hammer.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-hide-f.png - armor-hide-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-unmade-spear-shield.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-unmade-spear-shield.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-hide.png - armor-hide as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-warden-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-warden-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-hollowed-chief.png - armor-hollowed-chief as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/weapons/offhand-watch-kit.png - the separate far-hand item from tools/source/characters/weapons-alone/weapon-watch-kit.far.png, placed by tools/weapon_alone.py; made with Google's Gemini image model by Claude, at Caleb Kiatoukaysi's request (2026-11-19), from the art brief's prompt; released for Legend Quest by its owner
 
-tools/source/characters/whole-chatgpt/armor-hollowed-footman.png - armor-hollowed-footman as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+<!-- end weapons painted alone -->
 
-tools/source/characters/whole-chatgpt/armor-hollowed-hexer.png - armor-hollowed-hexer as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+<!-- dressing pose: written by tools/dress_pose.py; don't edit between these two lines -->
+## The dressing pose
 
-tools/source/characters/whole-chatgpt/armor-hollowed-sapper.png - armor-hollowed-sapper as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+An outfit painted once, whole, on the body stood in a dressing pose (since 2026-11-18), and cut into the skeleton's pieces by `tools/dress_pose.py`, by the body under it.
 
-tools/source/characters/whole-chatgpt/armor-kael.png - armor-kael as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/dress_pose.py - written by Caleb Kiatoukaysi for Legend Quest, stands the painted body in the dressing pose as the template an outfit is painted whole on, and cuts a painted outfit into the skeleton's pieces by the body under it (what hangs from the waist over the legs into the skirt's piece), each put back on its bone at rest
 
-tools/source/characters/whole-chatgpt/armor-leather-f.png - armor-leather-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/dress-pose-man.png - the man's painted body, less the head, stood in the dressing pose (the arms held out from the trunk, the legs a little apart) at the biggest size that fits 1024 x 1536, on black: the template an outfit is painted whole on; built by tools/dress_pose.py from the pieces in tools/source/characters/bodies/base-male, the body supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/whole-chatgpt/armor-leather.png - armor-leather as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/dress-pose-man.json - the pose and where the man is on dress-pose-man.png (its scale and place), which the cut reads back; written by tools/dress_pose.py
 
-tools/source/characters/whole-chatgpt/armor-leon.png - armor-leon as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/dress-pose-woman.png - the woman's painted body, less the head, stood in the dressing pose (the arms held out from the trunk, the legs a little apart) at the biggest size that fits 1024 x 1536, on black: the template an outfit is painted whole on; built by tools/dress_pose.py from the pieces in tools/source/characters/bodies/base-female, the body supplied by Caleb Kiatoukaysi, made in ChatGPT
 
-tools/source/characters/whole-chatgpt/armor-lodge-ranger.png - armor-lodge-ranger as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/dress-pose-woman.json - the pose and where the woman is on dress-pose-woman.png (its scale and place), which the cut reads back; written by tools/dress_pose.py
 
-tools/source/characters/whole-chatgpt/armor-mage-robes-f.png - armor-mage-robes-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-brannock.png - armor-brannock as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-maid.png - armor-maid as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-busker.png - armor-busker as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-merchant.png - armor-merchant as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-chain-mail-f.png - armor-chain-mail-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-noble-gown.png - armor-noble-gown as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-chain-mail.png - armor-chain-mail as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-noble.png - armor-noble as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-chain-shirt-f.png - armor-chain-shirt-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-padded-f.png - armor-padded-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-chain-shirt.png - armor-chain-shirt as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-padded.png - armor-padded as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-child-cove-f.png - armor-child-cove-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-pilgrim.png - armor-pilgrim as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-clerk-f.png - armor-clerk-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-plate-f.png - armor-plate-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-construct-stone.png - armor-construct-stone as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-refugee-child.png - armor-refugee-child as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-corra.png - armor-corra as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-refugee-man-f.png - armor-refugee-man-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-courier.png - armor-courier as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-refugee-woman.png - armor-refugee-woman as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-crane-f.png - armor-crane-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-road.png - armor-road as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-elara.png - armor-elara as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-royal-guard.png - armor-royal-guard as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-elder-coat.png - armor-elder-coat as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-royal-livery.png - armor-royal-livery as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-elder-woman.png - armor-elder-woman as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-sailor.png - armor-sailor as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-fencer.png - armor-fencer as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-sb-traveller.png - armor-sb-traveller as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-glassblower.png - armor-glassblower as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-scale-f.png - armor-scale-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hide-f.png - armor-hide-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-sera.png - armor-sera as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hide.png - armor-hide as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-smith.png - armor-smith as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hollowed-chief.png - armor-hollowed-chief as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-studded.png - armor-studded as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hollowed-footman.png - armor-hollowed-footman as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-tavern-m.png - armor-tavern-m as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hollowed-hexer.png - armor-hollowed-hexer as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-temple.png - armor-temple as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-hollowed-sapper.png - armor-hollowed-sapper as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-trader.png - armor-trader as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-kael.png - armor-kael as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-traveller-f.png - armor-traveller-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-leather-f.png - armor-leather-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-traveller.png - armor-traveller as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-leather.png - armor-leather as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-urchin-f.png - armor-urchin-f as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-leon.png - armor-leon as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-urchin.png - armor-urchin as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-lodge-ranger.png - armor-lodge-ranger as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-villager-man.png - armor-villager-man as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-mage-robes-f.png - armor-mage-robes-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-villager-woman.png - armor-villager-woman as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-maid.png - armor-maid as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-watch-captain.png - armor-watch-captain as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-merchant.png - armor-merchant as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
 
-tools/source/characters/whole-chatgpt/armor-watch.png - armor-watch as ChatGPT painted it whole on its dressing-pose template (2026-11-18), the plainer one the game had for a day, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT
+tools/source/characters/whole-chatgpt/armor-noble-gown.png - armor-noble-gown as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-noble.png - armor-noble as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-padded-f.png - armor-padded-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-padded.png - armor-padded as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-pilgrim.png - armor-pilgrim as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-plate-f.png - armor-plate-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-refugee-child.png - armor-refugee-child as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-refugee-man-f.png - armor-refugee-man-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-refugee-woman.png - armor-refugee-woman as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-road.png - armor-road as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-royal-guard.png - armor-royal-guard as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-royal-livery.png - armor-royal-livery as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-sailor.png - armor-sailor as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-sb-traveller.png - armor-sb-traveller as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-scale-f.png - armor-scale-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-sera.png - armor-sera as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-smith.png - armor-smith as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-studded.png - armor-studded as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-tavern-m.png - armor-tavern-m as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-temple.png - armor-temple as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-trader.png - armor-trader as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-traveller-f.png - armor-traveller-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-traveller.png - armor-traveller as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-urchin-f.png - armor-urchin-f as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-urchin.png - armor-urchin as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-villager-man.png - armor-villager-man as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-villager-woman.png - armor-villager-woman as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-watch-captain.png - armor-watch-captain as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+tools/source/characters/whole-chatgpt/armor-watch.png - armor-watch as ChatGPT painted it whole on its dressing-pose template, kept for the record; supplied by Caleb Kiatoukaysi, made in ChatGPT (2026-11-18)
+
+<!-- end dressing pose -->
 
 ## Tiles and props
 
@@ -4219,6 +4449,12 @@ Content/Combat/conditions.png - created by Caleb Kiatoukaysi for Legend Quest, a
 
 Content/Combat/hud.png - created by Caleb Kiatoukaysi for Legend Quest, the pieces of the fight's screen: the hotbar's slots, the initiative portraits, the action, bonus action, reaction and Shift pips, the Focus bar, death saves, the Soul-Link sigil in its five states, the target rings, the plates at the places in the rows and the chevron over one you can Shift to, a support's banner and its progress ring, and the arrow, fire bolt, frost ray, radiant mote, eldritch blast, magic missile and flask in flight, drawn procedurally by tools/generate_combat_art.py, released under public domain
 
+Content/Combat/skills.png - created by Caleb Kiatoukaysi for Legend Quest, the real-time fight's skill icons: one for every class skill in Story/10-classes.md (the passives with a gold rim), the bar's own (the potion, the elixir, the Soul-Link Strike, Help, the auto attacks), the telegraph warning and the foes' telegraphed moves, each a glyph on a tile the colour of its school, 24x24, indexed by id in Combat/icons.json, drawn procedurally by tools/generate_combat_art.py, released under public domain
+
+Content/Combat/auras.png - created by Caleb Kiatoukaysi for Legend Quest, the real-time fight's aura icons: every condition the combat design names (stunned, frozen, restrained, prone, blinded, poisoned, frightened, charmed, taunted, marked, slowed, burning, bleeding), concentration, hasted, shielded, blessed, inspired, hexed, warded, regenerating, a generic buff and debuff and the class kits' own, 24x24, indexed by id in Combat/icons.json, drawn procedurally by tools/generate_combat_art.py, released under public domain
+
+Content/Combat/icons.json - written by tools/generate_combat_art.py for Legend Quest, the index of Combat/skills.png and Combat/auras.png: each sheet's icon ids in cell order, and which skills are passives, read by Components/Realtime/HudIcons, released under public domain
+
 Content/keycaps.png - created by Caleb Kiatoukaysi for Legend Quest, the key cap the tutorial tips and HOW TO PLAY write keys on, and the mouse with its left button, right button and wheel lit, drawn procedurally by tools/generate_ui.py, released under public domain
 
 ## Old maps
@@ -4314,102 +4550,192 @@ Every room's painted layers, at art resolution, and where its doorways are paint
 are painted by hand, tools/rooms/generate_room_placeholders.py puts them together out of the props,
 tiles and title pictures above, stood up side on and given more detail.
 
-Content/Rooms/bakery/inside/mid.png, Content/Rooms/bakery/inside/fore.png, Content/Rooms/bakery/inside/thumb.png, Content/Rooms/bakery/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Bakery in The Bakery, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: The Rising Loaf (inside): warm yellow plaster, the ovens' wall of brick under one long hood (the two ovens are the game's props), shelves of loaves over the counter, the bakery's board with its loaf, sheaves of wheat, a sunny window, strings of onions. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/bakery/inside/mid.png, Content/Rooms/bakery/inside/doors.txt, Content/Rooms/bakery/inside/thumb.png, Content/Rooms/bakery/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Bakery in The Bakery (art/rooms/generated/bakery/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/barrow/steps/sky.png, Content/Rooms/barrow/steps/far.png, Content/Rooms/barrow/steps/mid.png, Content/Rooms/barrow/steps/fore.png, Content/Rooms/barrow/steps/thumb.png, Content/Rooms/barrow/steps/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Barrow Steps in The Barrow, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Barrow Steps: the way down into the barrow; the bright day outside through the portal at the west end, big lintelled stones carved with spirals along the passage, roots through the cracks over it, burial niches, and at the east end an arch on the dark going down to the hall. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/bakery/inside/bg-1.png - The Bakery in The Bakery, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/barrow/hall/sky.png, Content/Rooms/barrow/hall/far.png, Content/Rooms/barrow/hall/mid.png, Content/Rooms/barrow/hall/fore.png, Content/Rooms/barrow/hall/thumb.png, Content/Rooms/barrow/hall/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Barrow Hall in The Barrow, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Barrow Hall: a long hall of grey-violet stone, bays between square piers under round arches, burial niches with skulls and urns, carved roundels, roots hanging through the vault, cobwebs in the arches; the stone door to the side room on its door, the tomb door carved with the sun on its own, and bays open on the dark of the barrow going on beyond. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/barrow/steps/mid.png, Content/Rooms/barrow/steps/doors.txt, Content/Rooms/barrow/steps/thumb.png, Content/Rooms/barrow/steps/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Barrow Steps in The Barrow (art/rooms/generated/barrow/steps/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/barrow/side-room/sky.png, Content/Rooms/barrow/side-room/far.png, Content/Rooms/barrow/side-room/mid.png, Content/Rooms/barrow/side-room/fore.png, Content/Rooms/barrow/side-room/thumb.png, Content/Rooms/barrow/side-room/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Side Room in The Barrow, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The barrow's side room: a small burial chamber, its stone door back to the hall on the zone file's door, a sarcophagus with a knight's effigy on its dais under a carved roundel, walls of burial niches, and roots through the vault. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/barrow/steps/bg-1.png - The Barrow Steps in The Barrow, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/chapel/inside/mid.png, Content/Rooms/chapel/inside/fore.png, Content/Rooms/chapel/inside/thumb.png, Content/Rooms/chapel/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Chapel in The Chapel, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: The Chapel of the Dawn (inside): warm stone, wall shafts carrying pointed arches under the roof, a rose window of the dawn's colours over the altar's niche (the altar and its cloth are the game's props), tall lancets either side over the hangings, sconces lit. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/barrow/hall/mid.png, Content/Rooms/barrow/hall/doors.txt, Content/Rooms/barrow/hall/thumb.png, Content/Rooms/barrow/hall/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Barrow Hall in The Barrow (art/rooms/generated/barrow/hall/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/cottage-a/inside/mid.png, Content/Rooms/cottage-a/inside/fore.png, Content/Rooms/cottage-a/inside/thumb.png, Content/Rooms/cottage-a/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, A Cottage in A Cottage, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: A cottage (the one with the bed by the door): cream plaster over a wainscot, dark beams, two curtained windows on the day with flowers in their boxes, a shelf of crockery and a picture of the sea, herbs drying from a beam, a sconce. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/barrow/hall/bg-1.png, art/rooms/generated/barrow/hall/bg-2.png, art/rooms/generated/barrow/hall/bg-3.png - The Barrow Hall in The Barrow, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/cottage-b/inside/mid.png, Content/Rooms/cottage-b/inside/fore.png, Content/Rooms/cottage-b/inside/thumb.png, Content/Rooms/cottage-b/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, A Cottage in A Cottage, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: A cottage (the one with the hearth): blue-grey plaster, a brick chimney breast behind the hearth (the game's prop), a curtained window and a small one over the bed, a picture of hills, a shelf, onions and herbs hung from the beams. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/barrow/side-room/mid.png, Content/Rooms/barrow/side-room/doors.txt, Content/Rooms/barrow/side-room/thumb.png, Content/Rooms/barrow/side-room/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Side Room in The Barrow (art/rooms/generated/barrow/side-room/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/docks/pier/sky.png, Content/Rooms/docks/pier/far.png, Content/Rooms/docks/pier/mid.png, Content/Rooms/docks/pier/fore.png, Content/Rooms/docks/pier/thumb.png, Content/Rooms/docks/pier/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Pier in Saltwind Docks, painted procedurally by tools/rooms/paint_rooms_docks.py with tools/rooms/paint.py: The Pier: the long pier, boats moored, gulls on every post. Netty's teal fisherman's cottage at the west end under an oak, nets drying on its wall and lobster pots by its door; then the open harbour behind the quay's edge with a fishing boat and a dinghy tied up and gulls on the piles; the big warehouse with its hoist; and the harbour running out east to the mole and its beacon, the lighthouse on the headland beyond. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/barrow/side-room/bg-1.png - The Side Room in The Barrow, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/docks/harbourside/sky.png, Content/Rooms/docks/harbourside/far.png, Content/Rooms/docks/harbourside/mid.png, Content/Rooms/docks/harbourside/fore.png, Content/Rooms/docks/harbourside/thumb.png, Content/Rooms/docks/harbourside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Harbourside in Saltwind Docks, painted procedurally by tools/rooms/paint_rooms_docks.py with tools/rooms/paint.py: The Harbourside: Tomas's net rack, the customs house, the Wager's berth with a gangway. West to east: a stack of cargo by a lamp, the Rusty Anvil (a shabby brick and timber dive bar under a plum roof, one window boarded, its anvil sign out); Tomas's nets drying; the long berth, open water behind the quay's edge with a pile at each end, where the Wager (the game's prop) ties up; the customs house with its clock and flag; a fishmonger's stall and a blossom tree; the teal warehouse with its loft and hoist; and the harbour again at the east end with a boat moored. Across the water the mole and its beacon, ships at anchor, and the headland. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/chapel/inside/mid.png, Content/Rooms/chapel/inside/doors.txt, Content/Rooms/chapel/inside/thumb.png, Content/Rooms/chapel/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Chapel in The Chapel (art/rooms/generated/chapel/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/docks/fish-market/sky.png, Content/Rooms/docks/fish-market/far.png, Content/Rooms/docks/fish-market/mid.png, Content/Rooms/docks/fish-market/fore.png, Content/Rooms/docks/fish-market/thumb.png, Content/Rooms/docks/fish-market/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Fish Market in Saltwind Docks, painted procedurally by tools/rooms/paint_rooms_docks.py with tools/rooms/paint.py: The Fish Market: stalls, ice, a crane hoisting crates. West to east: the pink townhouse; the market on the quay, two fish stalls either side of a crane lifting crates out of a lighter; the Chandler's (the shop: an anchor on its sign); the ice store with blocks of ice at its hatch; a rack of fish drying; the Watch post; then the street climbs east toward the city, a blossom tree over the wall, lamps either side of the steps up, and Questeria on its hill across the far layer with the Sunspire. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/chapel/inside/bg-1.png - The Chapel in The Chapel, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/forge/inside/mid.png, Content/Rooms/forge/inside/fore.png, Content/Rooms/forge/inside/thumb.png, Content/Rooms/forge/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Smithy in The Smithy, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: Halden's forge (inside): grey stone gone sooty, a great brick hood over the hearth (the hearth and the anvil are the game's props) up through the roof with its glow, the bellows hung by it, boards of tools either side, horseshoes nailed in an arch, a shield on crossed swords for the trade, a window on the day. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/cottage-a/inside/mid.png, Content/Rooms/cottage-a/inside/doors.txt, Content/Rooms/cottage-a/inside/thumb.png, Content/Rooms/cottage-a/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of A Cottage in A Cottage (art/rooms/generated/cottage-a/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/gilded-flagon/taproom/mid.png, Content/Rooms/gilded-flagon/taproom/fore.png, Content/Rooms/gilded-flagon/taproom/thumb.png, Content/Rooms/gilded-flagon/taproom/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Taproom in The Gilded Flagon, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: The Gilded Flagon's taproom: warm yellow plaster over a panelled wainscot under dark beams. The bar end at the left: the inn's gilded board over it, two long shelves of bottles over the kegs, a garland of hops, a wheel chandelier; a curtained window at the far left. Then the stair up to the balcony, which runs east along the wall either side of the great stone chimney breast (the hearth is the game's prop, in front of it), the rooms' doors and a window behind its balustrade. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/cottage-a/inside/bg-1.png - A Cottage in A Cottage, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/gulls-wager/deck/sky.png, Content/Rooms/gulls-wager/deck/far.png, Content/Rooms/gulls-wager/deck/mid.png, Content/Rooms/gulls-wager/deck/fore.png, Content/Rooms/gulls-wager/deck/thumb.png, Content/Rooms/gulls-wager/deck/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Main Deck in The Gull's Wager, painted procedurally by tools/rooms/paint_rooms_docks.py with tools/rooms/paint.py: The Main Deck of the Gull's Wager, two days out at night. A moon and stars over a long dark swell with the moon's path on it; the far bulwark along the deck's back edge, navy and gold, its pin rails hung with coiled falls and a lamp lit at each of the zone's rail lights; the forecastle and the bowsprit at the left (the bow), the fore and mizzen masts with their sails furled and the shrouds and stays of all three (the mainmast is the game's prop), and the stern cabin at the right with its windows lit, the big stern lantern and the ensign. The room is dark: the wood is moonlit, and the game's dark and the lamps' pools do the rest. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/cottage-b/inside/mid.png, Content/Rooms/cottage-b/inside/doors.txt, Content/Rooms/cottage-b/inside/thumb.png, Content/Rooms/cottage-b/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of A Cottage in A Cottage (art/rooms/generated/cottage-b/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/mirewood-quarry/lip/sky.png, Content/Rooms/mirewood-quarry/lip/far.png, Content/Rooms/mirewood-quarry/lip/mid.png, Content/Rooms/mirewood-quarry/lip/fore.png, Content/Rooms/mirewood-quarry/lip/thumb.png, Content/Rooms/mirewood-quarry/lip/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Quarry's Lip in The Old Quarry: its sky at 4x, its far layer at 2x (the skyline, cooled and hazed), its mid layer at 3x (the buildings on their doors, or the wall, and the dressing), its foreground at 4x, its 200x113 thumbnail for the zone map, and doors.txt, where each door's doorway is painted, put together procedurally by tools/rooms/generate_room_placeholders.py from the game's own props, tiles and title pictures, released under public domain
+art/rooms/generated/cottage-b/inside/bg-1.png - A Cottage in A Cottage, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/mirewood-quarry/cut/sky.png, Content/Rooms/mirewood-quarry/cut/far.png, Content/Rooms/mirewood-quarry/cut/mid.png, Content/Rooms/mirewood-quarry/cut/fore.png, Content/Rooms/mirewood-quarry/cut/thumb.png, Content/Rooms/mirewood-quarry/cut/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Second Cut in The Old Quarry: its sky at 4x, its far layer at 2x (the skyline, cooled and hazed), its mid layer at 3x (the buildings on their doors, or the wall, and the dressing), its foreground at 4x, its 200x113 thumbnail for the zone map, and doors.txt, where each door's doorway is painted, put together procedurally by tools/rooms/generate_room_placeholders.py from the game's own props, tiles and title pictures, released under public domain
+Content/Rooms/docks/pier/mid.png, Content/Rooms/docks/pier/doors.txt, Content/Rooms/docks/pier/thumb.png, Content/Rooms/docks/pier/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Pier in Saltwind Docks (tools/source/pixel/runtime-rooms/docks/pier/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/mirewood-quarry/floor/sky.png, Content/Rooms/mirewood-quarry/floor/far.png, Content/Rooms/mirewood-quarry/floor/mid.png, Content/Rooms/mirewood-quarry/floor/fore.png, Content/Rooms/mirewood-quarry/floor/thumb.png, Content/Rooms/mirewood-quarry/floor/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Quarry Floor in The Old Quarry: its sky at 4x, its far layer at 2x (the skyline, cooled and hazed), its mid layer at 3x (the buildings on their doors, or the wall, and the dressing), its foreground at 4x, its 200x113 thumbnail for the zone map, and doors.txt, where each door's doorway is painted, put together procedurally by tools/rooms/generate_room_placeholders.py from the game's own props, tiles and title pictures, released under public domain
+tools/source/pixel/runtime-rooms/docks/pier/bg-1.png - The Pier in Saltwind Docks, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+art/rooms/generated/docks/pier/bg-1.png - The Pier in Saltwind Docks, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/docks/harbourside/mid.png, Content/Rooms/docks/harbourside/doors.txt, Content/Rooms/docks/harbourside/thumb.png, Content/Rooms/docks/harbourside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Harbourside in Saltwind Docks (art/rooms/generated/docks/harbourside/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/docks/harbourside/bg-1.png, art/rooms/generated/docks/harbourside/bg-2.png, art/rooms/generated/docks/harbourside/bg-3.png - The Harbourside in Saltwind Docks, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/docks/fish-market/mid.png, Content/Rooms/docks/fish-market/doors.txt, Content/Rooms/docks/fish-market/thumb.png, Content/Rooms/docks/fish-market/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Fish Market in Saltwind Docks (art/rooms/generated/docks/fish-market/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/docks/fish-market/bg-1.png, art/rooms/generated/docks/fish-market/bg-2.png, art/rooms/generated/docks/fish-market/bg-3.png - The Fish Market in Saltwind Docks, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/forge/inside/mid.png, Content/Rooms/forge/inside/doors.txt, Content/Rooms/forge/inside/thumb.png, Content/Rooms/forge/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Smithy in The Smithy (art/rooms/generated/forge/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/forge/inside/bg-1.png - The Smithy in The Smithy, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/gilded-flagon/taproom/mid.png, Content/Rooms/gilded-flagon/taproom/doors.txt, Content/Rooms/gilded-flagon/taproom/thumb.png, Content/Rooms/gilded-flagon/taproom/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Taproom in The Gilded Flagon (art/rooms/generated/gilded-flagon/taproom/): painted flat, one picture from the sky to the floor with nothing sliding, its 2 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/gilded-flagon/taproom/bg-1.png, art/rooms/generated/gilded-flagon/taproom/bg-2.png - The Taproom in The Gilded Flagon, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 2 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/gulls-wager/deck/mid.png, Content/Rooms/gulls-wager/deck/doors.txt, Content/Rooms/gulls-wager/deck/thumb.png, Content/Rooms/gulls-wager/deck/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Main Deck in The Gull's Wager (tools/source/pixel/runtime-rooms/gulls-wager/deck/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-1.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-2.png, tools/source/pixel/runtime-rooms/gulls-wager/deck/bg-3.png - The Main Deck in The Gull's Wager, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+art/rooms/generated/gulls-wager/deck/bg-1.png, art/rooms/generated/gulls-wager/deck/bg-2.png, art/rooms/generated/gulls-wager/deck/bg-3.png - The Main Deck in The Gull's Wager, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/mirewood-quarry/lip/mid.png, Content/Rooms/mirewood-quarry/lip/doors.txt, Content/Rooms/mirewood-quarry/lip/thumb.png, Content/Rooms/mirewood-quarry/lip/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Quarry's Lip in The Old Quarry (art/rooms/generated/mirewood-quarry/lip/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/mirewood-quarry/lip/bg-1.png, art/rooms/generated/mirewood-quarry/lip/bg-2.png, art/rooms/generated/mirewood-quarry/lip/bg-3.png - The Quarry's Lip in The Old Quarry, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/mirewood-quarry/cut/mid.png, Content/Rooms/mirewood-quarry/cut/doors.txt, Content/Rooms/mirewood-quarry/cut/thumb.png, Content/Rooms/mirewood-quarry/cut/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Second Cut in The Old Quarry (art/rooms/generated/mirewood-quarry/cut/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/mirewood-quarry/cut/bg-1.png - The Second Cut in The Old Quarry, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/mirewood-quarry/floor/mid.png, Content/Rooms/mirewood-quarry/floor/doors.txt, Content/Rooms/mirewood-quarry/floor/thumb.png, Content/Rooms/mirewood-quarry/floor/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Quarry Floor in The Old Quarry (art/rooms/generated/mirewood-quarry/floor/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/mirewood-quarry/floor/bg-1.png, art/rooms/generated/mirewood-quarry/floor/bg-2.png, art/rooms/generated/mirewood-quarry/floor/bg-3.png - The Quarry Floor in The Old Quarry, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
 
-Content/Rooms/mirewood/edge/sky.png, Content/Rooms/mirewood/edge/far.png, Content/Rooms/mirewood/edge/mid.png, Content/Rooms/mirewood/edge/fore.png, Content/Rooms/mirewood/edge/thumb.png, Content/Rooms/mirewood/edge/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Mirewood's Edge in The Mirewood, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: The Mirewood's edge: the road out of the meadows going in under the first trees at dusk; bright and green at the west end, a blossom tree and lush oaks, the wood growing older, mossier and stranger to the east, the leaves turning, until the last trees have black veins in their bark with a violet light in them and mist lies along the ground. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/mirewood/edge/mid.png, Content/Rooms/mirewood/edge/doors.txt, Content/Rooms/mirewood/edge/thumb.png, Content/Rooms/mirewood/edge/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Mirewood's Edge in The Mirewood (art/rooms/generated/mirewood/edge/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/mirewood/deep/sky.png, Content/Rooms/mirewood/deep/far.png, Content/Rooms/mirewood/deep/mid.png, Content/Rooms/mirewood/deep/fore.png, Content/Rooms/mirewood/deep/thumb.png, Content/Rooms/mirewood/deep/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Deep Wood in The Mirewood, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: The Deep Wood: old trees with roots like walls and moss up their trunks, black veins splitting their bark with a violet light in them, dead snags, the rangers' footbridge over a gully of tar, mist along the ground, and the old quarry's timbered mouth in an outcrop of grey rock on the zone file's door. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/mirewood/edge/bg-1.png, art/rooms/generated/mirewood/edge/bg-2.png, art/rooms/generated/mirewood/edge/bg-3.png - The Mirewood's Edge in The Mirewood, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/mirewood/camp/sky.png, Content/Rooms/mirewood/camp/far.png, Content/Rooms/mirewood/camp/mid.png, Content/Rooms/mirewood/camp/fore.png, Content/Rooms/mirewood/camp/thumb.png, Content/Rooms/mirewood/camp/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Rangers' Camp in The Mirewood, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: The Rangers' Camp: a clearing in the Mirewood at night by firelight, the moon over the trees, the rangers' tents, the stump table with its map, a rack of bows and spears, crates and firewood, and lanterns strung between the trunks; the fire itself is the floor's. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/mirewood/deep/mid.png, Content/Rooms/mirewood/deep/doors.txt, Content/Rooms/mirewood/deep/thumb.png, Content/Rooms/mirewood/deep/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Deep Wood in The Mirewood (art/rooms/generated/mirewood/deep/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/old-crown-vault/entrance/sky.png, Content/Rooms/old-crown-vault/entrance/far.png, Content/Rooms/old-crown-vault/entrance/mid.png, Content/Rooms/old-crown-vault/entrance/fore.png, Content/Rooms/old-crown-vault/entrance/thumb.png, Content/Rooms/old-crown-vault/entrance/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Antechamber in The Old Crown Vault, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Old Crown Vault's antechamber: cream stone dressed with gold under the Sunspire; at the west end the wall broken through where the sappers dug in, then the stair up to the terrace with daylight falling down it, banners of navy and gold, the Aurelian sun in the roundels, and the great vault doors to the long hall and to the treasury. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/mirewood/deep/bg-1.png, art/rooms/generated/mirewood/deep/bg-2.png, art/rooms/generated/mirewood/deep/bg-3.png - The Deep Wood in The Mirewood, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/old-crown-vault/halls/sky.png, Content/Rooms/old-crown-vault/halls/far.png, Content/Rooms/old-crown-vault/halls/mid.png, Content/Rooms/old-crown-vault/halls/fore.png, Content/Rooms/old-crown-vault/halls/thumb.png, Content/Rooms/old-crown-vault/halls/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Long Hall in The Old Crown Vault, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Old Crown Vault's long hall: an arcade of gilded bays going on and on, the traps' slots in the walls, relics on shelves, banners and roundels of the sun, the vault doors back to the antechamber, and the Crown Door, gold, with the Old Crown across its leaves. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/mirewood/camp/mid.png, Content/Rooms/mirewood/camp/doors.txt, Content/Rooms/mirewood/camp/thumb.png, Content/Rooms/mirewood/camp/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Rangers' Camp in The Mirewood (art/rooms/generated/mirewood/camp/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/old-crown-vault/strongroom/sky.png, Content/Rooms/old-crown-vault/strongroom/far.png, Content/Rooms/old-crown-vault/strongroom/mid.png, Content/Rooms/old-crown-vault/strongroom/fore.png, Content/Rooms/old-crown-vault/strongroom/thumb.png, Content/Rooms/old-crown-vault/strongroom/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Relic Gallery in The Old Crown Vault, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Relic Gallery: the vault's long gallery of relics, walls of shelves and alcoves full of crowns, goblets, orbs and old books, and in the middle a great apse with the Aurelian sun in gold over the Sunheart's pedestal (the pedestal and the cases are the floor's), the Crown Door back to the hall at the west end. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/mirewood/camp/bg-1.png - The Rangers' Camp in The Mirewood, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/old-crown-vault/treasury/sky.png, Content/Rooms/old-crown-vault/treasury/far.png, Content/Rooms/old-crown-vault/treasury/mid.png, Content/Rooms/old-crown-vault/treasury/fore.png, Content/Rooms/old-crown-vault/treasury/thumb.png, Content/Rooms/old-crown-vault/treasury/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Treasury in The Old Crown Vault, painted procedurally by tools/rooms/paint_rooms_under.py with tools/rooms/paint.py: The Old Crown's treasury: a gilded chamber whose alcoves are heaped with gold, chests spilling coins, crowns and goblets, shelves of plate, the treasury doors back to the antechamber on the zone file's door. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/old-crown-vault/entrance/mid.png, Content/Rooms/old-crown-vault/entrance/doors.txt, Content/Rooms/old-crown-vault/entrance/thumb.png, Content/Rooms/old-crown-vault/entrance/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Antechamber in The Old Crown Vault (art/rooms/generated/old-crown-vault/entrance/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/questeria/gate-plaza/sky.png, Content/Rooms/questeria/gate-plaza/far.png, Content/Rooms/questeria/gate-plaza/mid.png, Content/Rooms/questeria/gate-plaza/fore.png, Content/Rooms/questeria/gate-plaza/thumb.png, Content/Rooms/questeria/gate-plaza/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Gate Plaza in Questeria, painted procedurally by tools/rooms/paint_rooms_questeria.py with tools/rooms/paint.py: The gate plaza: the city gate at the west end with the harbour beyond it, the Watch's notice board under its tower, a turret house, the Chapel of the Dawn with its rose window and bell tower, the ivy house, the Chandler's with candles in its window, the rose house and the awning house, and the arch through to the festival square at the east end. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/old-crown-vault/entrance/bg-1.png, art/rooms/generated/old-crown-vault/entrance/bg-2.png, art/rooms/generated/old-crown-vault/entrance/bg-3.png - The Antechamber in The Old Crown Vault, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/questeria/festival-square/sky.png, Content/Rooms/questeria/festival-square/far.png, Content/Rooms/questeria/festival-square/mid.png, Content/Rooms/questeria/festival-square/fore.png, Content/Rooms/questeria/festival-square/thumb.png, Content/Rooms/questeria/festival-square/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Festival Square in Questeria, painted procedurally by tools/rooms/paint_rooms_questeria.py with tools/rooms/paint.py: The festival square, the square of the Purging Dawn: a colonnade on the west, the broad stair up to the Sunspire steps, the palace front with its balcony over the fountain and the sun banners hanging from it, the City Gate out to the road, the ivy house and a tall townhouse; bunting strung across, the Sunspire high behind. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/old-crown-vault/halls/mid.png, Content/Rooms/old-crown-vault/halls/doors.txt, Content/Rooms/old-crown-vault/halls/thumb.png, Content/Rooms/old-crown-vault/halls/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Long Hall in The Old Crown Vault (art/rooms/generated/old-crown-vault/halls/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/questeria/sunspire-steps/sky.png, Content/Rooms/questeria/sunspire-steps/far.png, Content/Rooms/questeria/sunspire-steps/mid.png, Content/Rooms/questeria/sunspire-steps/fore.png, Content/Rooms/questeria/sunspire-steps/thumb.png, Content/Rooms/questeria/sunspire-steps/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Sunspire Steps in Questeria, painted procedurally by tools/rooms/paint_rooms_questeria.py with tools/rooms/paint.py: The Sunspire steps: the terrace at the top of the stair, the keep's great door under its towers with the sun over it, a balustrade along the terrace with the way down to the square at its west end, the old iron gate to the Old Crown Vault low in the terrace wall, and the Sunspire itself filling the far layer. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/old-crown-vault/halls/bg-1.png, art/rooms/generated/old-crown-vault/halls/bg-2.png, art/rooms/generated/old-crown-vault/halls/bg-3.png - The Long Hall in The Old Crown Vault, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/questeria/lantern-market/sky.png, Content/Rooms/questeria/lantern-market/far.png, Content/Rooms/questeria/lantern-market/mid.png, Content/Rooms/questeria/lantern-market/fore.png, Content/Rooms/questeria/lantern-market/thumb.png, Content/Rooms/questeria/lantern-market/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Lantern Market in Questeria, painted procedurally by tools/rooms/paint_rooms_questeria.py with tools/rooms/paint.py: Questeria's Lantern Market: a street of cream stone and timber under blue and rose roofs, strings of paper lanterns between the eaves, the Gilded Flagon at the west end, the bakery and Halden's forge to the east, and in the middle an open square of stalls with the Sunspire beyond it. Late afternoon: the sun low in the west, the windows starting to glow. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/old-crown-vault/strongroom/mid.png, Content/Rooms/old-crown-vault/strongroom/doors.txt, Content/Rooms/old-crown-vault/strongroom/thumb.png, Content/Rooms/old-crown-vault/strongroom/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Relic Gallery in The Old Crown Vault (art/rooms/generated/old-crown-vault/strongroom/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/questeria/thornbridge-gate/sky.png, Content/Rooms/questeria/thornbridge-gate/far.png, Content/Rooms/questeria/thornbridge-gate/mid.png, Content/Rooms/questeria/thornbridge-gate/fore.png, Content/Rooms/questeria/thornbridge-gate/thumb.png, Content/Rooms/questeria/thornbridge-gate/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Thornbridge Gate in Questeria, painted procedurally by tools/rooms/paint_rooms_questeria.py with tools/rooms/paint.py: The Thornbridge gate: the last of the Lantern Market's houses, a turret house and a townhouse with a garden between, and the city's east gate, its arch open on the road down to Thornbridge and the refugees' tents by the river below. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/old-crown-vault/strongroom/bg-1.png, art/rooms/generated/old-crown-vault/strongroom/bg-2.png, art/rooms/generated/old-crown-vault/strongroom/bg-3.png - The Relic Gallery in The Old Crown Vault, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/road/farmland/sky.png, Content/Rooms/road/farmland/far.png, Content/Rooms/road/farmland/mid.png, Content/Rooms/road/farmland/fore.png, Content/Rooms/road/farmland/thumb.png, Content/Rooms/road/farmland/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Farmland in The Old Road, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: The Old Road's farmland: the road out of Questeria running east between hedgerows, the farmhouse with its washing line and blossom tree, gold wheat behind a rail fence, haystacks, the windmill on its rise, and at the east end the road turning back over a little stone bridge toward the fork. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/old-crown-vault/treasury/mid.png, Content/Rooms/old-crown-vault/treasury/doors.txt, Content/Rooms/old-crown-vault/treasury/thumb.png, Content/Rooms/old-crown-vault/treasury/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Treasury in The Old Crown Vault (art/rooms/generated/old-crown-vault/treasury/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/road/fork/sky.png, Content/Rooms/road/fork/far.png, Content/Rooms/road/fork/mid.png, Content/Rooms/road/fork/fore.png, Content/Rooms/road/fork/thumb.png, Content/Rooms/road/fork/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Fork in The Old Road, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: The fork in the Old Road: the meadow going on from the farmland, a stream at the west end with its anglers' blossom trees, the barrow's grassy mound with its portal of three great stones on the zone file's door, the great oak the young couple walk out to, and east of it the wood thickening, darker and older, toward the Mirewood. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/old-crown-vault/treasury/bg-1.png - The Treasury in The Old Crown Vault, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/rusty-anvil/bar/mid.png, Content/Rooms/rusty-anvil/bar/fore.png, Content/Rooms/rusty-anvil/bar/thumb.png, Content/Rooms/rusty-anvil/bar/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Bar in The Rusty Anvil, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: The Rusty Anvil (03b §1: a dim dockside bar, Brannock's corner table), kept as it was built: low and dark, tall wainscot of tarred boards under stained plaster, heavy low beams on posts, the bar at the left with a crooked board over it and a shelf of bottles, a grimy window on the night, sailors' junk on the walls (a wheel, an anchor, a prize fish, a net), notices pinned up, and one candle sconce lit. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/questeria/gate-plaza/mid.png, Content/Rooms/questeria/gate-plaza/doors.txt, Content/Rooms/questeria/gate-plaza/thumb.png, Content/Rooms/questeria/gate-plaza/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Gate Plaza in Questeria (art/rooms/generated/questeria/gate-plaza/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/shop/inside/mid.png, Content/Rooms/shop/inside/fore.png, Content/Rooms/shop/inside/thumb.png, Content/Rooms/shop/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Chandler's in The Chandler's, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: The Chandler's (inside): a ship's chandlery in blue plaster over dark boards, the shop's board with its anchor, shelves of jars, lanterns and tins behind where the counter stands, a model ship up on a bracket, hanks of rope on pegs, an anchor and a wheel on the walls, lanterns hung from the beams, and a window on the harbour. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/questeria/gate-plaza/bg-1.png, art/rooms/generated/questeria/gate-plaza/bg-2.png, art/rooms/generated/questeria/gate-plaza/bg-3.png - The Gate Plaza in Questeria, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/sunspire-keep/great-hall/mid.png, Content/Rooms/sunspire-keep/great-hall/fore.png, Content/Rooms/sunspire-keep/great-hall/thumb.png, Content/Rooms/sunspire-keep/great-hall/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Great Hall in Sunspire Keep, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: Sunspire Keep's great hall: a long hall of cream ashlar over a blue-grey dado, fluted pilasters where the marble pillars stand, round arches springing between them under the ceiling, tall windows of stained glass. The throne at the left stands before a cloth of estate with a great gold sun under the sun window; a gallery runs along the middle of the hall over the arch; the door out to the terrace is at the east end. Lit by its windows (the room isn't dark); gold chandeliers hang down the hall. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/questeria/festival-square/mid.png, Content/Rooms/questeria/festival-square/doors.txt, Content/Rooms/questeria/festival-square/thumb.png, Content/Rooms/questeria/festival-square/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Festival Square in Questeria (art/rooms/generated/questeria/festival-square/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/thornbridge/camp-gate/sky.png, Content/Rooms/thornbridge/camp-gate/far.png, Content/Rooms/thornbridge/camp-gate/mid.png, Content/Rooms/thornbridge/camp-gate/fore.png, Content/Rooms/thornbridge/camp-gate/thumb.png, Content/Rooms/thornbridge/camp-gate/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Camp Gate in Thornbridge, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: Thornbridge's camp gate: Questeria's east gate at the west end, its towers under blue cones and the sunlit city through the arch, the wall running off west; cypresses by the road, Hedda's post with its notice board, and the first of the refugees' tents. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/questeria/festival-square/bg-1.png, art/rooms/generated/questeria/festival-square/bg-2.png, art/rooms/generated/questeria/festival-square/bg-3.png - The Festival Square in Questeria, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/thornbridge/tents/sky.png, Content/Rooms/thornbridge/tents/far.png, Content/Rooms/thornbridge/tents/mid.png, Content/Rooms/thornbridge/tents/fore.png, Content/Rooms/thornbridge/tents/thumb.png, Content/Rooms/thornbridge/tents/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The Tents in Thornbridge, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: Thornbridge's tents: the refugees' camp in the meadow under the city wall, rows of patched tents in every colour, cooking fires with pots on tripods, washing lines, crates and bundles, the clinic's big bell tent on the zone file's healer station, and blossom at the east end toward the river. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/questeria/sunspire-steps/mid.png, Content/Rooms/questeria/sunspire-steps/doors.txt, Content/Rooms/questeria/sunspire-steps/thumb.png, Content/Rooms/questeria/sunspire-steps/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Sunspire Steps in Questeria (art/rooms/generated/questeria/sunspire-steps/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Rooms/thornbridge/river-edge/sky.png, Content/Rooms/thornbridge/river-edge/far.png, Content/Rooms/thornbridge/river-edge/mid.png, Content/Rooms/thornbridge/river-edge/fore.png, Content/Rooms/thornbridge/river-edge/thumb.png, Content/Rooms/thornbridge/river-edge/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, The River's Edge in Thornbridge, painted procedurally by tools/rooms/paint_rooms_wild.py with tools/rooms/paint.py: Thornbridge's river edge: the old bridge itself at the west end, three arches of mossy stone standing in the river, the river running across the back of the room under a far bank of meadow and trees, reeds along the near bank, blossom and an oak by the water. Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+art/rooms/generated/questeria/sunspire-steps/bg-1.png - The Sunspire Steps in Questeria, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
-Content/Rooms/warehouse/inside/mid.png, Content/Rooms/warehouse/inside/fore.png, Content/Rooms/warehouse/inside/thumb.png, Content/Rooms/warehouse/inside/doors.txt - created by Caleb Kiatoukaysi for Legend Quest, A Warehouse in A Warehouse, painted procedurally by tools/rooms/paint_rooms_interiors.py with tools/rooms/paint.py: A warehouse on the docks (inside): tall walls of boards between heavy posts under the roof's beams, a loft along the left with sacks and crates stored on it, a hoist's block and chain from the beam, high windows on the day, a lantern hung by the clerk's desk (the crates, barrels and the desk on the floor are the game's props). Its layers are one texel to a screen pixel (RoomScene draws each at the scale its height gives), with its 200x113 thumbnail for the zone map and doors.txt, where each door's doorway is painted, released under public domain
+Content/Rooms/questeria/lantern-market/mid.png, Content/Rooms/questeria/lantern-market/doors.txt, Content/Rooms/questeria/lantern-market/thumb.png, Content/Rooms/questeria/lantern-market/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Lantern Market in Questeria (art/rooms/generated/questeria/lantern-market/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/questeria/lantern-market/bg-1.png, art/rooms/generated/questeria/lantern-market/bg-2.png, art/rooms/generated/questeria/lantern-market/bg-3.png - The Lantern Market in Questeria, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/questeria/thornbridge-gate/mid.png, Content/Rooms/questeria/thornbridge-gate/doors.txt, Content/Rooms/questeria/thornbridge-gate/thumb.png, Content/Rooms/questeria/thornbridge-gate/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Thornbridge Gate in Questeria (art/rooms/generated/questeria/thornbridge-gate/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/questeria/thornbridge-gate/bg-1.png - The Thornbridge Gate in Questeria, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/road/farmland/mid.png, Content/Rooms/road/farmland/doors.txt, Content/Rooms/road/farmland/thumb.png, Content/Rooms/road/farmland/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Farmland in The Old Road (art/rooms/generated/road/farmland/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/road/farmland/bg-1.png, art/rooms/generated/road/farmland/bg-2.png, art/rooms/generated/road/farmland/bg-3.png - The Farmland in The Old Road, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/road/fork/mid.png, Content/Rooms/road/fork/doors.txt, Content/Rooms/road/fork/thumb.png, Content/Rooms/road/fork/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Fork in The Old Road (art/rooms/generated/road/fork/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/road/fork/bg-1.png, art/rooms/generated/road/fork/bg-2.png, art/rooms/generated/road/fork/bg-3.png - The Fork in The Old Road, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/rusty-anvil/bar/mid.png, Content/Rooms/rusty-anvil/bar/doors.txt, Content/Rooms/rusty-anvil/bar/thumb.png, Content/Rooms/rusty-anvil/bar/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Bar in The Rusty Anvil (art/rooms/generated/rusty-anvil/bar/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/rusty-anvil/bar/bg-1.png - The Bar in The Rusty Anvil, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/shop/inside/mid.png, Content/Rooms/shop/inside/doors.txt, Content/Rooms/shop/inside/thumb.png, Content/Rooms/shop/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Chandler's in The Chandler's (art/rooms/generated/shop/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/shop/inside/bg-1.png - The Chandler's in The Chandler's, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/sunspire-keep/great-hall/mid.png, Content/Rooms/sunspire-keep/great-hall/doors.txt, Content/Rooms/sunspire-keep/great-hall/thumb.png, Content/Rooms/sunspire-keep/great-hall/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Great Hall in Sunspire Keep (art/rooms/generated/sunspire-keep/great-hall/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/sunspire-keep/great-hall/bg-1.png, art/rooms/generated/sunspire-keep/great-hall/bg-2.png, art/rooms/generated/sunspire-keep/great-hall/bg-3.png - The Great Hall in Sunspire Keep, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/thornbridge/camp-gate/mid.png, Content/Rooms/thornbridge/camp-gate/doors.txt, Content/Rooms/thornbridge/camp-gate/thumb.png, Content/Rooms/thornbridge/camp-gate/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Camp Gate in Thornbridge (art/rooms/generated/thornbridge/camp-gate/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/thornbridge/camp-gate/bg-1.png - The Camp Gate in Thornbridge, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/thornbridge/tents/mid.png, Content/Rooms/thornbridge/tents/doors.txt, Content/Rooms/thornbridge/tents/thumb.png, Content/Rooms/thornbridge/tents/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The Tents in Thornbridge (art/rooms/generated/thornbridge/tents/): painted flat, one picture from the sky to the floor with nothing sliding, its 3 panels each cut to their 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/thornbridge/tents/bg-1.png, art/rooms/generated/thornbridge/tents/bg-2.png, art/rooms/generated/thornbridge/tents/bg-3.png - The Tents in Thornbridge, painted in ChatGPT over its guides from tools/rooms/make_room_template.py: the background, sky to floor, in 3 panels of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/thornbridge/river-edge/mid.png, Content/Rooms/thornbridge/river-edge/doors.txt, Content/Rooms/thornbridge/river-edge/thumb.png, Content/Rooms/thornbridge/river-edge/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of The River's Edge in Thornbridge (art/rooms/generated/thornbridge/river-edge/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/thornbridge/river-edge/bg-1.png - The River's Edge in Thornbridge, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
+
+Content/Rooms/warehouse/inside/mid.png, Content/Rooms/warehouse/inside/doors.txt, Content/Rooms/warehouse/inside/thumb.png, Content/Rooms/warehouse/inside/layers.txt - built by tools/rooms/cut_room.py from the owner's painting of A Warehouse in A Warehouse (art/rooms/generated/warehouse/inside/): painted flat, one picture from the sky to the floor with nothing sliding, its panel cut to its 16:9 band, resized to 1600x900 and joined with minimum-error seams and 12-pixel soft blends after floor/door-centre fitting (art/rooms/runtime-fit.json), as the mid layer at one texel to a screen pixel, keeping its painted floor over the gameplay tile strip; with its 200x113 thumbnail for the zone map and doors.txt, each doorway the door's box in the zone file; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
+
+art/rooms/generated/warehouse/inside/bg-1.png - A Warehouse in A Warehouse, painted in ChatGPT over its guide from tools/rooms/make_room_template.py: the background, sky to floor, in one panel of 1536x1024, supplied by Caleb Kiatoukaysi for Legend Quest; tools/rooms/cut_room.py cuts the room's layers from them; the original paintings are preserved, with reviewed fitting measurements in art/rooms/runtime-fit.json
 
 Content/Rooms/Life/clouds.png, Content/Rooms/Life/gull.png, Content/Rooms/Life/flag.png, Content/Rooms/Life/flag-pole.png, Content/Rooms/Life/flame.png, Content/Rooms/Life/candle.png, Content/Rooms/Life/smoke.png, Content/Rooms/Life/mote.png, Content/Rooms/Life/ash.png, Content/Rooms/Life/sparkle.png, Content/Rooms/Life/leaf.png - created by Caleb Kiatoukaysi for Legend Quest, the rooms' life loops in the illustrated style: six drifting clouds, a gull's two wingbeats, a pennant waving and its pole, a torch's and a candle's flames flickering, and the smoke, motes, ash, sparkles and petals the rooms' particles are drawn with, painted procedurally by tools/rooms/paint_life.py with tools/rooms/paint.py, released under public domain
 
 ## Music
 
-Content/Music/embers.wav - created by Caleb Kiatoukaysi for Legend Quest, "Embers", the title theme, composed and synthesised by tools/generate_audio.py, released under public domain
+The score is composed by tools/score/compose.py: every piece is written out note by note in tools/score/pieces, all of them on one theme, and played through tools/score's own sampler on instrument recordings from two sample libraries by Versilian Studios LLC, VSCO 2 Community Edition (https://github.com/sgossner/VSCO-2-CE, branch SFZ, commit 6dd651d55dde97fd4028699be9d4481f26917891) and the Versilian Community Sample Library (https://github.com/sgossner/VCSL, branch sfz, commit dfcf4a4918771eee884b96ad4493de82ef84daf6). Both are released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), checked on each repository's page and LICENSE file (VCSL's LICENSE is on its master branch; the README of the sfz branch used here says the same). VSCO 2 Community Edition's own Readme asks for credit to Versilian Studios / Sam Gossner and Ivy Audio / Simon Dalzell, with a link to its homepage (http://vis.versilstudios.net/vsco-community.html), and that the samples not be sold on their own: the credit is here, and nothing of theirs is sold or given out, only music rendered from them. tools/score/fetch_samples.py downloads only the instrument folders the score plays into a cache outside the repo; the recordings are never committed or shipped, only the music rendered from them. The choir, the wind, the sea and the dripping water are synthesised (tools/score/synth.py), and the hall is a synthetic impulse response (tools/score/mix.py), so nothing else is borrowed. Every line below is the same in that respect.
 
-Content/Music/hearthsmoke.wav - created by Caleb Kiatoukaysi for Legend Quest, "Hearthsmoke", for walking about on a lit map, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/embers.wav - created by Caleb Kiatoukaysi for Legend Quest, "Embers", the title theme (the theme stated in full, D major), composed by tools/score/compose.py (tools/score/pieces/title.py), played on strings, horns, trumpet, trombones, flute, harp, glockenspiel, timpani and suspended cymbal recorded in VSCO 2 CE and VCSL (CC0 1.0, not shipped) with a synthesised choir, released under public domain
 
-Content/Music/cold-stone.wav - created by Caleb Kiatoukaysi for Legend Quest, "Cold Stone", for walking about underground, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/hearthsmoke.wav - created by Caleb Kiatoukaysi for Legend Quest, "Hearthsmoke", for towns, lit maps and houses (the theme as a country dance, G Mixolydian in three), composed by tools/score/compose.py (tools/score/pieces/town.py), played on strumstick, alto recorder, frame drum, tambourine and folk harp recorded in VCSL and solo violin, clarinet, bassoon and strings recorded in VSCO 2 CE (CC0 1.0, not shipped), released under public domain
 
-Content/Music/salt-and-lanterns.wav - created by Caleb Kiatoukaysi for Legend Quest, "Salt and Lanterns", for the Gull's Wager at sea, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/meadowlark.wav - created by Caleb Kiatoukaysi for Legend Quest, "Meadowlark", for the road and the fields (the theme as a journey, A major with a Lydian lift), composed by tools/score/compose.py (tools/score/pieces/field.py), played on strings, horns, trumpet, flute, oboe, harp, glockenspiel and timpani recorded in VSCO 2 CE and snare drum and suspended cymbal recorded in VCSL (CC0 1.0, not shipped), released under public domain
 
-Content/Music/meadowlark.wav - created by Caleb Kiatoukaysi for Legend Quest, "Meadowlark", for the sunny green fields round Questeria, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/cold-stone.wav - created by Caleb Kiatoukaysi for Legend Quest, "Cold Stone", for walking about underground (the theme's head in pieces, C Phrygian), composed by tools/score/compose.py (tools/score/pieces/dungeon.py), played on low strings, horn, violas, harp, flute and timpani recorded in VSCO 2 CE and tubular bells, gong and bass drum recorded in VCSL (CC0 1.0, not shipped) with a synthesised choir, wind and dripping water, released under public domain
 
-Content/Music/sunspire.wav - created by Caleb Kiatoukaysi for Legend Quest, "Sunspire", for the royal keep, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/salt-and-lanterns.wav - created by Caleb Kiatoukaysi for Legend Quest, "Salt and Lanterns", for the Gull's Wager at sea (the theme as a shanty, E Dorian in 6/8), composed by tools/score/compose.py (tools/score/pieces/sea.py), played on folk harp, alto recorder, frame drum and hand chimes recorded in VCSL and clarinet, bassoon, horn and strings recorded in VSCO 2 CE (CC0 1.0, not shipped) with a synthesised sea, released under public domain
 
-Content/Music/steel.wav - created by Caleb Kiatoukaysi for Legend Quest, "Steel", for fights, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/sunspire.wav - created by Caleb Kiatoukaysi for Legend Quest, "Sunspire", for the royal keep (the theme as a brass chorale, B flat major), composed by tools/score/compose.py (tools/score/pieces/keep.py), played on trumpets, horns, trombones, tuba, organ, harp, strings and timpani recorded in VSCO 2 CE and tubular bells and suspended cymbal recorded in VCSL (CC0 1.0, not shipped) with a synthesised choir, released under public domain
 
-Content/Music/the-hunger.wav - created by Caleb Kiatoukaysi for Legend Quest, "The Hunger", for boss fights, composed and synthesised by tools/generate_audio.py, released under public domain
+Content/Music/steel.wav - created by Caleb Kiatoukaysi for Legend Quest, "Steel", for fights (the theme in D minor over a spiccato string drive, 150 BPM), composed by tools/score/compose.py (tools/score/pieces/battle.py), played on strings, horns, trumpets, trombones, tuba and timpani recorded in VSCO 2 CE and bass drum, snare, toms and cymbals recorded in VCSL (CC0 1.0, not shipped), released under public domain
+
+Content/Music/the-hunger.wav - created by Caleb Kiatoukaysi for Legend Quest, "The Hunger", for boss fights (the theme bent, D Phrygian with the tritone), composed by tools/score/compose.py (tools/score/pieces/boss.py), played on strings, horns, trumpets, trombones, tuba, organ and timpani recorded in VSCO 2 CE and bass drum, toms, gong, cymbals and tubular bells recorded in VCSL (CC0 1.0, not shipped) with a synthesised choir, released under public domain
+
+Content/Music/victory.wav - created by Caleb Kiatoukaysi for Legend Quest, the victory jingle, played once when a fight is won (the theme's head and the flat-six, flat-seven, one cadence to D major, about 6.5 s), composed by tools/score/compose.py (tools/score/pieces/jingles.py), played on brass, strings, harp, glockenspiel and timpani recorded in VSCO 2 CE and suspended cymbal recorded in VCSL (CC0 1.0, not shipped), released under public domain
+
+Content/Music/defeat.wav - created by Caleb Kiatoukaysi for Legend Quest, the defeat jingle, played once when a fight is lost (the theme's head falling, D minor, about 7.7 s), composed by tools/score/compose.py (tools/score/pieces/jingles.py), played on cello, basses, horns, harp and timpani recorded in VSCO 2 CE (CC0 1.0, not shipped) with a synthesised choir, released under public domain
+
+Content/Music/engage.wav - created by Caleb Kiatoukaysi for Legend Quest, the stinger as a fight starts (a string run and a brass hit in D minor, Steel's key and tempo, about 2.7 s), composed by tools/score/compose.py (tools/score/pieces/jingles.py), played on strings, brass and timpani recorded in VSCO 2 CE and bass drum, toms and cymbal recorded in VCSL (CC0 1.0, not shipped), released under public domain
+
+tools/score/compose.py, tools/score/fetch_samples.py, tools/score/sfz.py, tools/score/sampler.py, tools/score/mix.py, tools/score/synth.py, tools/score/score.py, tools/score/theory.py, tools/score/instruments.py, tools/score/check.py, tools/score/pieces/common.py, tools/score/pieces/title.py, tools/score/pieces/town.py, tools/score/pieces/field.py, tools/score/pieces/dungeon.py, tools/score/pieces/sea.py, tools/score/pieces/keep.py, tools/score/pieces/battle.py, tools/score/pieces/boss.py, tools/score/pieces/jingles.py - written by Caleb Kiatoukaysi for Legend Quest, the score and the tools that play it: fetch_samples.py fetches the two CC0 sample libraries into a cache outside the repo, sfz.py reads their instrument files, sampler.py plays a note on them (re-pitched by resampling, velocity layers, round robin, an envelope), synth.py is the choir and the scenery, mix.py the mixing desk (equalisers, a synthetic hall, loudness and a limiter, all worked round the loop so the songs join without a seam), score.py and theory.py are what the pieces are written in, instruments.py names the orchestra, the pieces are the music, compose.py renders them and check.py measures what it rendered (length, loudness, true peak and the loop seam). They need CPython 3.12 with numpy and scipy, and everything random in them is seeded, so a rerun from the same samples gives the same files, byte for byte
 
 ## Sound effects
+
+The real-time fight's sounds are under Content/Sfx/Combat, three takes of each. Five of them have a real recording layered under the synthesis, taken from the Versilian Community Sample Library (CC0 1.0), which is never shipped or committed; their lines below name every recording that went into them.
 
 Content/Sfx/menu-move.wav - created by Caleb Kiatoukaysi for Legend Quest, a sound effect, synthesised by tools/generate_audio.py, released under public domain
 
@@ -4499,6 +4825,136 @@ Content/Sfx/equip.wav - created by Caleb Kiatoukaysi for Legend Quest, a sound e
 
 Content/Sfx/buy.wav - created by Caleb Kiatoukaysi for Legend Quest, a sound effect, synthesised by tools/generate_audio.py, released under public domain
 
+Content/Sfx/Combat/swing-light-blade-1.wav, Content/Sfx/Combat/swing-light-blade-2.wav, Content/Sfx/Combat/swing-light-blade-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-light-blade" (a dagger or a short blade), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-heavy-blade-1.wav, Content/Sfx/Combat/swing-heavy-blade-2.wav, Content/Sfx/Combat/swing-heavy-blade-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-heavy-blade" (a long or great sword), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-axe-1.wav, Content/Sfx/Combat/swing-axe-2.wav, Content/Sfx/Combat/swing-axe-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-axe" (an axe), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-blunt-1.wav, Content/Sfx/Combat/swing-blunt-2.wav, Content/Sfx/Combat/swing-blunt-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-blunt" (a mace, a hammer or a staff), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-polearm-1.wav, Content/Sfx/Combat/swing-polearm-2.wav, Content/Sfx/Combat/swing-polearm-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-polearm" (a spear thrust), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-bow-1.wav, Content/Sfx/Combat/swing-bow-2.wav, Content/Sfx/Combat/swing-bow-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-bow" (a bow loosed), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-crossbow-1.wav, Content/Sfx/Combat/swing-crossbow-2.wav, Content/Sfx/Combat/swing-crossbow-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-crossbow" (a crossbow loosed), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-unarmed-1.wav, Content/Sfx/Combat/swing-unarmed-2.wav, Content/Sfx/Combat/swing-unarmed-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-unarmed" (a punch or a kick thrown), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-claw-1.wav, Content/Sfx/Combat/swing-claw-2.wav, Content/Sfx/Combat/swing-claw-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-claw" (claws raking the air), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/swing-bite-1.wav, Content/Sfx/Combat/swing-bite-2.wav, Content/Sfx/Combat/swing-bite-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "swing-bite" (a beast lunging to bite), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-light-blade-1.wav, Content/Sfx/Combat/hit-light-blade-2.wav, Content/Sfx/Combat/hit-light-blade-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-light-blade" (a light blade landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-heavy-blade-1.wav, Content/Sfx/Combat/hit-heavy-blade-2.wav, Content/Sfx/Combat/hit-heavy-blade-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-heavy-blade" (a long or great sword landing), synthesised by tools/generate_audio.py and layered with recordings from the Versilian Community Sample Library by Versilian Studios LLC (https://github.com/sgossner/VCSL, folder "Idiophones/Struck Idiophones/Anvil" at commit dfcf4a4918771eee884b96ad4493de82ef84daf6: take 1 Anvil_Hit1_v1_rr1_Mid.wav, take 2 Anvil_Hit2_v1_rr1_Mid.wav, take 3 Anvil_Hit3_v1_rr1_Mid.wav), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), which are not shipped; the sound itself is released under public domain
+
+Content/Sfx/Combat/hit-axe-1.wav, Content/Sfx/Combat/hit-axe-2.wav, Content/Sfx/Combat/hit-axe-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-axe" (an axe biting in), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-blunt-1.wav, Content/Sfx/Combat/hit-blunt-2.wav, Content/Sfx/Combat/hit-blunt-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-blunt" (a mace, a hammer or a staff coming down), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-polearm-1.wav, Content/Sfx/Combat/hit-polearm-2.wav, Content/Sfx/Combat/hit-polearm-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-polearm" (a spear going in), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-bow-1.wav, Content/Sfx/Combat/hit-bow-2.wav, Content/Sfx/Combat/hit-bow-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-bow" (an arrow striking home), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-crossbow-1.wav, Content/Sfx/Combat/hit-crossbow-2.wav, Content/Sfx/Combat/hit-crossbow-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-crossbow" (a crossbow bolt slamming in), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-unarmed-1.wav, Content/Sfx/Combat/hit-unarmed-2.wav, Content/Sfx/Combat/hit-unarmed-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-unarmed" (a fist or a boot landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-claw-1.wav, Content/Sfx/Combat/hit-claw-2.wav, Content/Sfx/Combat/hit-claw-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-claw" (claws tearing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/hit-bite-1.wav, Content/Sfx/Combat/hit-bite-2.wav, Content/Sfx/Combat/hit-bite-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "hit-bite" (jaws closing on something), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/crit-1.wav, Content/Sfx/Combat/crit-2.wav, Content/Sfx/Combat/crit-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "crit" (a critical hit, played over the blow), synthesised by tools/generate_audio.py and layered with recordings from the Versilian Community Sample Library by Versilian Studios LLC (https://github.com/sgossner/VCSL, folder "Idiophones/Struck Idiophones/Anvil" at commit dfcf4a4918771eee884b96ad4493de82ef84daf6: take 1 Anvil_Hit1_v3_rr1_Mid.wav, take 2 Anvil_Hit2_v3_rr1_Mid.wav, take 3 Anvil_Hit3_v3_rr1_Mid.wav), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), which are not shipped; the sound itself is released under public domain
+
+Content/Sfx/Combat/block-1.wav, Content/Sfx/Combat/block-2.wav, Content/Sfx/Combat/block-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "block" (a blow taken on a shield or a parrying blade), synthesised by tools/generate_audio.py and layered with recordings from the Versilian Community Sample Library by Versilian Studios LLC (https://github.com/sgossner/VCSL, folder "Idiophones/Struck Idiophones/Anvil" at commit dfcf4a4918771eee884b96ad4493de82ef84daf6: take 1 Anvil_Hit1_v2_rr1_Mid.wav, take 2 Anvil_Hit2_v2_rr1_Mid.wav, take 3 Anvil_Hit3_v2_rr1_Mid.wav), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), which are not shipped; the sound itself is released under public domain
+
+Content/Sfx/Combat/dodge-1.wav, Content/Sfx/Combat/dodge-2.wav, Content/Sfx/Combat/dodge-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "dodge" (stepping out of the way), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/miss-1.wav, Content/Sfx/Combat/miss-2.wav, Content/Sfx/Combat/miss-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "miss" (a blow that misses), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-fire-1.wav, Content/Sfx/Combat/cast-fire-2.wav, Content/Sfx/Combat/cast-fire-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-fire" (fire gathering in a hand), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-fire-1.wav, Content/Sfx/Combat/impact-fire-2.wav, Content/Sfx/Combat/impact-fire-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-fire" (fire landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-frost-1.wav, Content/Sfx/Combat/cast-frost-2.wav, Content/Sfx/Combat/cast-frost-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-frost" (cold gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-frost-1.wav, Content/Sfx/Combat/impact-frost-2.wav, Content/Sfx/Combat/impact-frost-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-frost" (ice shattering on its target), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-lightning-1.wav, Content/Sfx/Combat/cast-lightning-2.wav, Content/Sfx/Combat/cast-lightning-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-lightning" (lightning gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-lightning-1.wav, Content/Sfx/Combat/impact-lightning-2.wav, Content/Sfx/Combat/impact-lightning-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-lightning" (lightning striking), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-radiant-1.wav, Content/Sfx/Combat/cast-radiant-2.wav, Content/Sfx/Combat/cast-radiant-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-radiant" (holy light gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-radiant-1.wav, Content/Sfx/Combat/impact-radiant-2.wav, Content/Sfx/Combat/impact-radiant-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-radiant" (light landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-necrotic-1.wav, Content/Sfx/Combat/cast-necrotic-2.wav, Content/Sfx/Combat/cast-necrotic-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-necrotic" (death's power gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-necrotic-1.wav, Content/Sfx/Combat/impact-necrotic-2.wav, Content/Sfx/Combat/impact-necrotic-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-necrotic" (death's power landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-force-1.wav, Content/Sfx/Combat/cast-force-2.wav, Content/Sfx/Combat/cast-force-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-force" (raw force gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-force-1.wav, Content/Sfx/Combat/impact-force-2.wav, Content/Sfx/Combat/impact-force-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-force" (force landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-psychic-1.wav, Content/Sfx/Combat/cast-psychic-2.wav, Content/Sfx/Combat/cast-psychic-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-psychic" (a mind reaching out), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-psychic-1.wav, Content/Sfx/Combat/impact-psychic-2.wav, Content/Sfx/Combat/impact-psychic-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-psychic" (a mind struck), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-nature-1.wav, Content/Sfx/Combat/cast-nature-2.wav, Content/Sfx/Combat/cast-nature-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-nature" (the wild answering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-nature-1.wav, Content/Sfx/Combat/impact-nature-2.wav, Content/Sfx/Combat/impact-nature-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-nature" (thorns and roots lashing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-thunder-1.wav, Content/Sfx/Combat/cast-thunder-2.wav, Content/Sfx/Combat/cast-thunder-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-thunder" (thunder gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-thunder-1.wav, Content/Sfx/Combat/impact-thunder-2.wav, Content/Sfx/Combat/impact-thunder-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-thunder" (thunder breaking), synthesised by tools/generate_audio.py and layered with recordings from the Versilian Community Sample Library by Versilian Studios LLC (https://github.com/sgossner/VCSL, folder "Membranophones/Struck Membranophones/Bass Drum 2" at commit dfcf4a4918771eee884b96ad4493de82ef84daf6: take 1 bassdrum_hit_ff.wav, take 2 bassdrum_hit_f.wav, take 3 bassdrum_hit_mf1.wav), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), which are not shipped; the sound itself is released under public domain
+
+Content/Sfx/Combat/cast-poison-1.wav, Content/Sfx/Combat/cast-poison-2.wav, Content/Sfx/Combat/cast-poison-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-poison" (poison brewing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-poison-1.wav, Content/Sfx/Combat/impact-poison-2.wav, Content/Sfx/Combat/impact-poison-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-poison" (poison landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cast-blood-1.wav, Content/Sfx/Combat/cast-blood-2.wav, Content/Sfx/Combat/cast-blood-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cast-blood" (blood magic gathering), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/impact-blood-1.wav, Content/Sfx/Combat/impact-blood-2.wav, Content/Sfx/Combat/impact-blood-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "impact-blood" (blood magic landing), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/heal-1.wav, Content/Sfx/Combat/heal-2.wav, Content/Sfx/Combat/heal-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "heal" (someone healed), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/buff-1.wav, Content/Sfx/Combat/buff-2.wav, Content/Sfx/Combat/buff-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "buff" (a blessing or a stance taking hold), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/debuff-1.wav, Content/Sfx/Combat/debuff-2.wav, Content/Sfx/Combat/debuff-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "debuff" (a curse or a weakness taking hold), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/aura-tick-1.wav, Content/Sfx/Combat/aura-tick-2.wav, Content/Sfx/Combat/aura-tick-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "aura-tick" (an aura ticking over), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/telegraph-1.wav, Content/Sfx/Combat/telegraph-2.wav, Content/Sfx/Combat/telegraph-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "telegraph" (a foe winding up something big), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/boss-phase-1.wav, Content/Sfx/Combat/boss-phase-2.wav, Content/Sfx/Combat/boss-phase-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "boss-phase" (a boss changing as it's hurt), synthesised by tools/generate_audio.py and layered with recordings from the Versilian Community Sample Library by Versilian Studios LLC (https://github.com/sgossner/VCSL, folder "Idiophones/Struck Idiophones/Gong 1" at commit dfcf4a4918771eee884b96ad4493de82ef84daf6: take 1 gong_f.wav, take 2 gong_fff.wav, take 3 gong_2_f.wav), released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), which are not shipped; the sound itself is released under public domain
+
+Content/Sfx/Combat/knockdown-1.wav, Content/Sfx/Combat/knockdown-2.wav, Content/Sfx/Combat/knockdown-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "knockdown" (someone knocked off their feet), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/body-fall-1.wav, Content/Sfx/Combat/body-fall-2.wav, Content/Sfx/Combat/body-fall-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "body-fall" (a body going down), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/death-1.wav, Content/Sfx/Combat/death-2.wav, Content/Sfx/Combat/death-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "death" (something dying), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/downed-1.wav, Content/Sfx/Combat/downed-2.wav, Content/Sfx/Combat/downed-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "downed" (someone in the party going down), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/revive-1.wav, Content/Sfx/Combat/revive-2.wav, Content/Sfx/Combat/revive-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "revive" (someone brought back up), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/potion-1.wav, Content/Sfx/Combat/potion-2.wav, Content/Sfx/Combat/potion-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "potion" (a potion drunk), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/soul-link-1.wav, Content/Sfx/Combat/soul-link-2.wav, Content/Sfx/Combat/soul-link-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "soul-link" (the Soul-Link strike), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/ui-press-1.wav, Content/Sfx/Combat/ui-press-2.wav, Content/Sfx/Combat/ui-press-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "ui-press" (a skill pressed on the bar), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/ui-denied-1.wav, Content/Sfx/Combat/ui-denied-2.wav, Content/Sfx/Combat/ui-denied-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "ui-denied" (a skill that can't be used yet), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/cooldown-ready-1.wav, Content/Sfx/Combat/cooldown-ready-2.wav, Content/Sfx/Combat/cooldown-ready-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "cooldown-ready" (a skill ready again), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/level-up-1.wav, Content/Sfx/Combat/level-up-2.wav, Content/Sfx/Combat/level-up-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "level-up" (a level gained), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/victory-1.wav, Content/Sfx/Combat/victory-2.wav, Content/Sfx/Combat/victory-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "victory" (the last foe falling, before the victory jingle), synthesised by tools/generate_audio.py, released under public domain
+
+Content/Sfx/Combat/defeat-1.wav, Content/Sfx/Combat/defeat-2.wav, Content/Sfx/Combat/defeat-3.wav - created by Caleb Kiatoukaysi for Legend Quest, three takes of the combat sound "defeat" (the last of the party falling, before the defeat jingle), synthesised by tools/generate_audio.py, released under public domain
+
 ## Text
 
 Content/Spectral/Spectral-Light.ttf - Spectral font created by Production Type, released on Google Fonts (https://fonts.google.com/specimen/Spectral) under the SIL Open Font License
@@ -4513,7 +4969,11 @@ Content/spectral-ui.spritefont - written by Caleb Kiatoukaysi for Legend Quest, 
 
 Content/spectral-detail.spritefont - written by Caleb Kiatoukaysi for Legend Quest, from the MonoGame SpriteFont template; Spectral Light at 17pt, letterspaced
 
-Content/spectral-number.spritefont - written by Caleb Kiatoukaysi for Legend Quest, from the MonoGame SpriteFont template; Spectral Medium at 40pt, only the digits and the plus and minus signs, for the numbers that pop up over someone hit or healed
+Content/spectral-number.spritefont - written by Caleb Kiatoukaysi for Legend Quest, from the MonoGame SpriteFont template; Spectral Medium at 40pt, only the digits, the plus and minus signs and a timer's few marks (the point, the slash, the colon, the percent, and m, s and x), for the numbers that pop up over someone hit or healed and the real-time HUD's big timers
+
+Content/spectral-timer.spritefont - written by Caleb Kiatoukaysi for Legend Quest, from the MonoGame SpriteFont template; Spectral Medium at 18pt, for the real-time hotbar's cooldown timers ("12", "2.5")
+
+Content/spectral-small.spritefont - written by Caleb Kiatoukaysi for Legend Quest, from the MonoGame SpriteFont template; Spectral Medium at 12pt, letterspaced, for the real-time HUD's small words: aura timers ("12s"), stacks, Focus costs, keys, the numbers on the bars and the names over heads
 
 ## The scripts
 
@@ -4539,7 +4999,7 @@ tools/generate_meadow.py - written by Caleb Kiatoukaysi for Legend Quest, draws 
 
 tools/generate_items.py - written by Caleb Kiatoukaysi for Legend Quest, draws the item icons and the inventory's slots: every pixel is given a material and shaded from the top left at the end, with a dark outline round the lot, and it checks Items/ItemCatalog.cs's icons and rarities against its own list before it writes anything. It needs nothing but CPython, and there's nothing random in it, so a rerun gives the same files
 
-tools/generate_combat_art.py - written by Caleb Kiatoukaysi for Legend Quest, draws the ability and condition icons and the pieces of the fight's screen with generate_items.py's kit, and checks Combat/CombatIcons.cs and the AbilityId and ConditionId enums against its own tables before it writes anything. It needs nothing but CPython, and there's nothing random in it, so a rerun gives the same files
+tools/generate_combat_art.py - written by Caleb Kiatoukaysi for Legend Quest, draws the ability and condition icons and the pieces of the fight's screen with generate_items.py's kit, and checks Combat/CombatIcons.cs and the AbilityId and ConditionId enums against its own tables before it writes anything; and draws the real-time fight's skill and aura icons (Combat/skills.png, Combat/auras.png) with their index (Combat/icons.json), checking first that every skill in Story/10-classes.md has its icon. It needs nothing but CPython, and there's nothing random in it, so a rerun gives the same files
 
 tools/rooms/roomkit.py, tools/rooms/generate_room_placeholders.py - written by Caleb Kiatoukaysi for Legend Quest, the room placeholder tools: generate_room_placeholders.py paints every room's layers, its thumbnail and its doors.txt into Content/Rooms out of the game's own props, tiles and title pictures, and writes previews of them; roomkit.py is what every room tool shares. They need nothing but CPython, and every one is seeded, so a rerun gives the same files
 
@@ -4554,6 +5014,10 @@ tools/rig/style.py - written by Caleb Kiatoukaysi for Legend Quest, the owner's 
 tools/rig/theme.py - written by Caleb Kiatoukaysi for Legend Quest, the rig's colours, from the owner's art guide (tools/source/art-guide.png, "2D Art Style & Generation Guide"): muted, earthy, worked out in OKLab by the same formulas for every material. It needs nothing but CPython and numpy, and nothing in it is random, so a rerun gives the same files
 
 tools/rig/vector.py - written by Caleb Kiatoukaysi for Legend Quest, the rig's drawing library: anti-aliased vector shapes into numpy pictures, by 4x4 supersampling. Every part of every kit is drawn with it (03-art-overhaul.md §12, the art plan's §2.7). It needs nothing but CPython and numpy, and nothing in it is random, so a rerun gives the same files
+
+tools/rig/combat_clips.py - written by Caleb Kiatoukaysi for Legend Quest, the real-time fight's clips for tools/rig/clips.py: three auto-attack swings for each of the nine kinds of weapon, a clip for every class skill, the foes' wind-ups and special moves, blocks, dodges, hurts, knockdowns, deaths, victories and the breathing fight stance, each built from poses given as directions in the room, eased per key (anticipation, a fast strike, an overshoot), with the hit and release events the fight times its blows by
+
+tools/rig/clip_strip.py - written by Caleb Kiatoukaysi for Legend Quest, draws a clip's frames on a dressed figure into a contact sheet (its events, trail windows and an onion skin of the whole move marked) and, if asked, an animated GIF, to check a clip by; it needs CPython, numpy, scipy and Pillow
 
 ## The pictures the generators read
 
@@ -5217,3 +5681,1533 @@ Original artwork made with ChatGPT built-in image generation from the room brief
 - `art/rooms/tiles/keep/wall-base.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
 - `art/rooms/tiles/keep/window-high.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
 - `art/rooms/tiles/keep/window.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+
+tools/rig/check_parts.py - written by Caleb Kiatoukaysi for Legend Quest, audits atlas alpha, components, holes, edges and creature frames using Python, Pillow, numpy and scipy; released under public domain
+
+tools/rig/parts-allow-list.json - written by Caleb Kiatoukaysi for Legend Quest, exact per-part audit exceptions with reasons; released under public domain
+
+Hair repair note, 20 November 2026: tools/source/characters/hairs/hair-20.png, tools/source/characters/hairs/hair-39.png and tools/source/characters/hairs/hair-42.png were repainted with ChatGPT image generation for Caleb Kiatoukaysi, preserving the existing original Legend Quest designs and supplying clear top margins; prompts in Story/13. Released for Legend Quest by its owner.
+
+The sun shield in tools/source/characters/weapon-sheets/weapons-20.png was narrowed with ChatGPT image generation for Caleb Kiatoukaysi to fit its cell without cropping; original Legend Quest art, prompt in Story/13, released for Legend Quest by its owner.
+
+tools/source/characters/weapon-sheets/weapons-28.png - cell-cropping repair with ChatGPT image generation for Caleb Kiatoukaysi, preserving the four original Legend Quest items; prompt in Story/13, released for Legend Quest by its owner.
+
+Transparent mask repair, 20 November 2026: tools/source/characters/weapon-sheets/weapons-13.png, tools/source/characters/weapon-sheets/weapons-16.png and tools/source/characters/weapon-sheets/weapons-32.png were repaired with ChatGPT image generation for Caleb Kiatoukaysi, preserving their original Legend Quest designs, retaining dark material and replacing opaque backgrounds with supplied alpha; prompts in Story/13. Released for Legend Quest by its owner.
+
+Additional mask repair, 20 November 2026: weapon sheets 06, 15, 17, 19, 21, 23, 24, 31 and 33 in tools/source/characters/weapon-sheets were repaired with ChatGPT image generation for Caleb Kiatoukaysi; original Legend Quest designs retained, dark handles restored, opaque glow cards removed and clipped items fitted wholly within their columns. Prompts in Story/13. Released for Legend Quest by its owner.
+
+Final alpha repair, 20 November 2026: weapon sheets 01, 03, 04 and 12 in tools/source/characters/weapon-sheets were repaired with ChatGPT image generation for Caleb Kiatoukaysi, retaining original Legend Quest designs and dark material and removing opaque glow backgrounds; the pot's carrying loop is completed. Prompts in Story/13. Released for Legend Quest by its owner.
+
+tools/source/characters/capes/cape-travelling.png - painted with ChatGPT image generation for Caleb Kiatoukaysi from the existing travelling-cloak card and original base-male template, dark-green wool to the calf; prompt in Story/13. Original Legend Quest art, released for Legend Quest by its owner.
+tools/source/characters/weapon-sheets/weapons-26.png - original Legend Quest item designs, repaired
+with ChatGPT image generation for Caleb Kiatoukaysi on 20 November 2026 to remove enclosed white
+background from the netting needle and tankard; prompt in Story/13. Released for Legend Quest by its owner.
+Jewellery registration-line cleanup, 20 November 2026: jewel-16-f, jewel-17-f, jewel-18,
+jewel-18-f, jewel-21-f, jewel-23-f and jewel-24 (both bases), in tools/source/characters/extras,
+retain their original Legend Quest art with the isolated straight sheet marks removed by Caleb
+Kiatoukaysi using Python/Pillow. Original author and licence as in the generated part credits.
+Beard registration-remnant cleanup, 20 November 2026: beard-02 through beard-12 under
+tools/source/characters/extras retain their original Legend Quest shapes; detached fragments
+under 100 source pixels were removed by Caleb Kiatoukaysi using Python/Pillow. The stubble
+(beard-01), which intentionally consists of small separate marks, is retained unchanged.
+tools/rooms/fit_backgrounds.py - written by Caleb Kiatoukaysi for Legend Quest, fits reviewed
+background floor lines and usable-door centres to the zone layouts and finds minimum-error
+panel seams with narrow soft blends; released under public domain.
+
+art/rooms/runtime-fit.json - reviewed floor-line and door-centre measurements by Caleb Kiatoukaysi,
+with hashes binding them to the original ChatGPT room paintings; original Legend Quest fitting
+data, released for Legend Quest by its owner.
+Content/target-ring.png - original soft ellipse calculated analytically at 512x256 by
+tools/generate_target_ring.py, written by Caleb Kiatoukaysi for Legend Quest; public domain.
+
+tools/generate_target_ring.py - written by Caleb Kiatoukaysi for Legend Quest, generates the
+high-resolution, anti-aliased target ellipse for the real-time HUD; public domain.
+tools/source/characters/armors/armor-elder-woman/foot_near.png and tools/source/characters/armors/armor-villager-woman/foot_far.png - original Legend Quest boots repaired with ChatGPT image generation for Caleb Kiatoukaysi on 20 November 2026, removing stray coat-hem ribbons while retaining their rig positions; prompt in Story/13. Released for Legend Quest by its owner.
+
+## Pixel art pilot, batch 1 — 20 November 2026
+
+The following source paintings were supplied by Caleb Kiatoukaysi, made in ChatGPT with the built-in image generation tool, from the original Legend Quest designs and the batch cards. Original exports and selected repair versions are preserved under art/pixel-batch-1; source and export fingerprints are in docs/pixel-art-batch-1/generation.json. They are source candidates for the documented conversion pass, not imported runtime art. Released for Legend Quest by its owner.
+
+
+(generation archive retained locally) - supplied room guide, copied unchanged from the owner’s checkout; built by tools/rooms/make_room_template.py for the first deck panel.
+
+## Front-facing portrait series — 20 November 2026
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-traveller-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-sb-traveller.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+tools/source/pixel/sprites/armors/armor-sera.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-mira.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-kael.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-brannock.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-corra.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-leon.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-leather.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-hide.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-chain-mail.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-mage-robes.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-leather-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-hide-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-chain-mail-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/armors/armor-scale-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+tools/source/pixel/sprites/armors/armor-mage-robes-f.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/armors/armor-valencia.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+
+tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png - pixel sprite source supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation. Untouched generations, prompts and reference fingerprints retained in art/pixel-sprites and docs/pixel-sprites. Conversion tool: pending; no runtime import. Released for Legend Quest by its owner.
+`tools/source/characters/pixel-runtime.json` — named cast recipes and source mappings, written for Legend Quest by Caleb Kiatoukaysi.
+
+tools/source/characters/pixel-runtime.json - named cast part recipes and source sheet mapping, written for Legend Quest by Caleb Kiatoukaysi.
+tools/pixel/cut_gold_braid.py - deterministic alpha-layer conversion of the owner-supplied Sera hair, written for Legend Quest; public domain.

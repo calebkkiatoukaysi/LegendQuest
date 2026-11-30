@@ -14,7 +14,7 @@ namespace LegendQuest.Screens;
 /// </summary>
 /// <remarks>
 /// A popup, so the fight stays drawn behind its veil. The pause menu's form, with the game over
-/// sting. RETRY THE FIGHT loads whichever slot was written last, which is the autosave from just
+/// sting outside a fight; a fight's end has played the defeat jingle under it. RETRY THE FIGHT loads whichever slot was written last, which is the autosave from just
 /// before the fight unless you've saved since, and a save made as a fight starts is that fight again,
 /// fresh, with the same allies; it's dead if no slot has a game in it. RETRY ON STORY does the same
 /// with the fight marked to be fought on Story (RetryState). WIN THIS FIGHT, which Story offers once
@@ -44,6 +44,9 @@ public class GameOverScreen : MenuScreen
 
     /// <summary>The fight that was lost, by its encounter id, or null outside one.</summary>
     private readonly string _fight;
+
+    /// <summary>The fight that was lost, for the proof run.</summary>
+    internal string ProofFight => _fight;
 
     private SpriteFont _font;
     private SpriteFont _detailFont;
@@ -88,7 +91,7 @@ public class GameOverScreen : MenuScreen
         MenuEntries.Add(title);
     }
 
-    /// <summary>Loads the form, lays it out, deadens LOAD LAST SAVE if there's nothing to load, and plays the sting.</summary>
+    /// <summary>Loads the form, lays it out, deadens LOAD LAST SAVE if there's nothing to load, and plays the sting, unless it's a fight's: the fight's end has already played the defeat jingle.</summary>
     public override void Activate()
     {
         base.Activate();
@@ -101,7 +104,7 @@ public class GameOverScreen : MenuScreen
         if (!_load.Plate.Enabled) SelectedEntry = MenuEntries.Count - 1;
 
         LayOut();
-        Audio.Play(Sfx.GameOver);
+        if (_fight is null) Audio.Play(Sfx.GameOver);
     }
 
     /// <summary>Escape does nothing here: there's nowhere to go back to.</summary>
@@ -131,6 +134,19 @@ public class GameOverScreen : MenuScreen
 
     /// <summary>For the proof run, since it can't press keys: RETRY THE FIGHT (or LOAD LAST SAVE).</summary>
     internal void ProofLoadLastSave() => LoadLastSave();
+
+    /// <summary>For the proof run: RETRY ON STORY, if the screen offers it; otherwise RETRY THE FIGHT.</summary>
+    /// <returns>True if it was retried on Story.</returns>
+    internal bool ProofRetryOnStory()
+    {
+        if (_story is null)
+        {
+            LoadLastSave();
+            return false;
+        }
+        RetryOnStory();
+        return true;
+    }
 
     /// <summary>Loads whichever slot was written last, onto its map. If it's gone since the screen came up, LOAD LAST SAVE just goes dead.</summary>
     private void LoadLastSave()

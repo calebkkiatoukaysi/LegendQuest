@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/game-art-animation",
+  "remote_base": "2a6f3d07",
+  "cast_faces": 7,
+  "hair_designs": 7,
+  "hair_variants": 14,
+  "pixel_outfits": 20,
+  "new_pixel_rooms": [
+    "docks/pier",
+    "gulls-wager/deck"
+  ],
+  "parts": 429,
+  "atlas_pages": 20,
+  "recipes": 156,
+  "class_ready_clips": 72,
+  "checks": {
+    "runtime_import": "pass",
+    "asset_manifest": "pass",
+    "atlas_audit": "pass_with_exact_reviewed_exceptions",
+    "animation_audit": "pass",
+    "code_build": "pass_0_warnings_0_errors",
+    "game_validate": "pass",
+    "combat_selftest": "pass",
+    "cast_proof": "pass_visual_review",
+    "classes_proof": "pass_7_scenes",
+    "docks_story_proof": "failed_after_6_lost_fights",
+    "full_release_content_copy": "stalled_on_OneDrive_reused_successful_Debug_content"
+  },
+  "publication_matches": {
+    "content_files": 1164,
+    "csharp_files": 403
+  },
+  "handoff": "docs/art-animation-integration-handoff.md"
+}

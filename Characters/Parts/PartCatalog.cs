@@ -155,7 +155,18 @@ public static partial class PartCatalog
     }
 
     /// <summary>A library hair's or an extra's name as its card has it ("THE BUZZ" is "BUZZ"), or null.</summary>
-    public static string NameOf(string id) => id is not null && _file is not null && _file.Parts.TryGetValue(id, out PartsFile.PartEntry part) ? part.Name : null;
+    public static string NameOf(string id) => id is not null && _file is not null && _file.Parts.TryGetValue(id, out PartsFile.PartEntry part)
+        ? part.Name ?? (id switch
+        {
+            "hair-cast-valencia" or "hair-cast-valencia-f" => "Long midnight waves",
+            "hair-cast-sera" or "hair-cast-sera-f" => "Shoulder braid",
+            "hair-cast-mira" or "hair-cast-mira-f" => "Tousled high bun",
+            "hair-cast-corra" or "hair-cast-corra-f" => "Silver-streaked bun",
+            "hair-cast-leon" or "hair-cast-leon-f" => "Swept-back waves",
+            "hair-cast-kael" or "hair-cast-kael-f" => "Rogue's fringe",
+            "hair-cast-brannock" or "hair-cast-brannock-f" => "Thick cropped curls",
+            _ => null,
+        }) : null;
 
     /// <summary>Someone's extras: their recipe's, with each kind they've picked (CharacterLook.Extras) in its place, or none of it.</summary>
     private static IReadOnlyList<string> Chosen(CharacterLook look, IReadOnlyList<string> recipe)
@@ -167,8 +178,10 @@ public static partial class PartCatalog
         return extras;
     }
 
-    /// <summary>Whether a part is the man's copy of one of the hair library's: hair- and two digits.</summary>
-    public static bool IsLibrary(string id) => id is { Length: 7 } && id.StartsWith("hair-", StringComparison.Ordinal) && char.IsDigit(id[5]) && char.IsDigit(id[6]);
+    /// <summary>The primary copy of a shared hairstyle, including the new cast styles; OnBase selects its partner.</summary>
+    public static bool IsLibrary(string id) =>
+        id is { Length: 7 } && id.StartsWith("hair-", StringComparison.Ordinal) && char.IsDigit(id[5]) && char.IsDigit(id[6])
+        || id is not null && id.StartsWith("hair-cast-", StringComparison.Ordinal) && !id.EndsWith("-f", StringComparison.Ordinal);
 
     /// <summary>
     /// The copy of a part made for a base: the part itself if it's on that base, else its pair on it
@@ -230,7 +243,7 @@ public static partial class PartCatalog
             {
                 (Color[] page, int stride) = pages[pageName];
                 Color[] mask = maskRect is null ? null : Cut(page, stride, maskRect);
-                return new PartImage(key, slot, entry.Base, rect[2], rect[3], Cut(page, stride, rect), mask, new Vector2(pivot[0], pivot[1]), ratio, tones, bone);
+                return new PartImage(key, slot, entry.Base, rect[2], rect[3], Cut(page, stride, rect), mask, new Vector2(pivot[0], pivot[1]), ratio, tones, bone, entry.Kind);
             }
             if (entry.Pieces is null)
             {
@@ -311,13 +324,17 @@ public static partial class PartCatalog
         if (member?.Look?.Portrait is not string face || Pick(member.Id, face) is not (string name, PartsFile.RecipeEntry recipe)) return null;
         string onBase = FaceBase(face);
         Outfit outfit = Outfit.Of(name, recipe, face);
+        string weapon = Wears(member, name, EquipmentSlot.MainHand, onBase, null);
+        // A bow's arrow or a kit's second tool is cosmetic when no off-hand item
+        // occupies that slot. It belongs only with its own original main-hand part.
+        string paired = weapon == recipe.Weapon ? recipe.Offhand : null;
         return outfit with
         {
             Armor = Wears(member, name, EquipmentSlot.Body, onBase, outfit.Armor),
             Cape = member.Look.HideCape ? null : Wears(member, name, EquipmentSlot.Cloak, onBase, outfit.Cape),
             Helm = HeadOf(member, name, recipe, face, onBase),
-            Weapon = Wears(member, name, EquipmentSlot.MainHand, onBase, null),
-            Offhand = Wears(member, name, EquipmentSlot.OffHand, onBase, null),
+            Weapon = weapon,
+            Offhand = Wears(member, name, EquipmentSlot.OffHand, onBase, paired),
             Tints = Tints.Of(member.Look).Over(outfit.Tints),
             Extras = Chosen(member.Look, outfit.Extras),
             Morph = new Morph(outfit.Morph.Height * member.Look.PaintedMorph.Height, outfit.Morph.Width * member.Look.PaintedMorph.Width),
@@ -726,7 +743,7 @@ public static partial class PartCatalog
                 if (extra is null || f.Parts.TryGetValue(extra, out PartsFile.PartEntry entry) && entry.Slot != Sockets.Name(PartSlot.Facial) && entry.Slot != Sockets.Name(PartSlot.Marks))
                     throw new InvalidOperationException($"{what} wears {extra ?? "nothing"} as an extra, but that isn't a facial part or a mark. Fix it in Story/13-art-prompts.md §7.");
             }
-            foreach ((string part, PartSlot slot) in new[] { (r.Face, PartSlot.Face), (r.Armor, PartSlot.Armor), (r.Cape, PartSlot.Cape), (r.Helm, PartSlot.Helm), (r.Weapon, PartSlot.Weapon) })
+            foreach ((string part, PartSlot slot) in new[] { (r.Face, PartSlot.Face), (r.Armor, PartSlot.Armor), (r.Cape, PartSlot.Cape), (r.Helm, PartSlot.Helm), (r.Weapon, PartSlot.Weapon), (r.Offhand, PartSlot.Offhand) })
             {
                 if (part is not null && f.Parts.TryGetValue(part, out PartsFile.PartEntry entry) && entry.Slot != Sockets.Name(slot))
                     throw new InvalidOperationException($"{what} wears {part} as its {Sockets.Name(slot)}, but that's a {entry.Slot}. Fix it in Story/13-art-prompts.md §7.");

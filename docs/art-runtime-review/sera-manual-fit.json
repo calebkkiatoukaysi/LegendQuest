@@ -1,0 +1,16 @@
+{
+  "hair-cast-sera": {
+    "method": "manual template anchor, same scale/placement as neighboring cells; automatic chest fit rejected because the braid occludes it",
+    "scale": 0.49,
+    "tx": -163.0,
+    "ty": 6.0,
+    "kept_pixels": 38163
+  },
+  "hair-cast-sera-f": {
+    "method": "manual template anchor, same scale/placement as neighboring cells; automatic chest fit rejected because the braid occludes it",
+    "scale": 0.49,
+    "tx": -163.0,
+    "ty": 6.0,
+    "kept_pixels": 54890
+  }
+}

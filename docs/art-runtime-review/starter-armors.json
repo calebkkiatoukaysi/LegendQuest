@@ -1,0 +1,42 @@
+{
+  "armor-chain-mail": {
+    "base": "base-male",
+    "source_sha256": "4346c1174d19fd10c716683ffe8f8ef22959850e66d461a63931ec146b57ca3e"
+  },
+  "armor-chain-mail-f": {
+    "base": "base-female",
+    "source_sha256": "123ac1ec8afe7f0f2670598864d4e31b7fd1931c3d2c20de0ec6830b0c9659b0"
+  },
+  "armor-leather": {
+    "base": "base-male",
+    "source_sha256": "3a4b4be672e936a5d583604bd27dbe3a22cbd2739fbafb8d67b0fcb55be8a775"
+  },
+  "armor-leather-f": {
+    "base": "base-female",
+    "source_sha256": "dc9c69ffa46da80edd87f5b5297978a976967ef079a9249b589f35ad38c00404"
+  },
+  "armor-scale": {
+    "base": "base-male",
+    "source_sha256": "2a0b88c41537d3e23405ce446b3f3ea28b1a062fbfa35b933b9de1f23751f8ee"
+  },
+  "armor-scale-f": {
+    "base": "base-female",
+    "source_sha256": "885fe512d9511c85a72fa103299cee42f3fab38b395e7626a81a0031cf78bcf3"
+  },
+  "armor-mage-robes": {
+    "base": "base-male",
+    "source_sha256": "bb09c9779273e414531dec27baa4771c9863670b73164f8589684c92a6b8ae32"
+  },
+  "armor-mage-robes-f": {
+    "base": "base-female",
+    "source_sha256": "a3646d1baf0b04daf93b4edf42c5ae2d849021fa1e2179573e6d5b65e90025a2"
+  },
+  "armor-hide": {
+    "base": "base-male",
+    "source_sha256": "7f1e7d5fa6471b233e3d01f29fa8a3dad5ce12843dad86400146f318900665c3"
+  },
+  "armor-hide-f": {
+    "base": "base-female",
+    "source_sha256": "cbba95f3339de606741f1f2e8451311cd9e785519f0dd911fad4f18d735fe569"
+  }
+}

@@ -2,9 +2,9 @@
 
 A MonoGame project for CIS 580 - Foundations of Game Programming, Kansas State University.
 
-Legend Quest is a top-down, turn-based fantasy RPG. You make a character, gather a party of up to
-four, walk the maps in real time, talk your way through conversations where the risky options
-roll a d20 on screen, and fight turn by turn when talking doesn't work. What each character wears
+Legend Quest is a side-on fantasy RPG. You make a character, gather a party of up to four, walk the
+maps in real time, talk your way through conversations where the risky options roll a d20 on screen,
+and fight in real time, where you stand, when talking doesn't work. What each character wears
 shows on them as they walk. The rules underneath will be 5e's, from the SRD 5.1.
 
 This is the skeleton: every system working end to end on a little content, built so maps,
@@ -82,7 +82,14 @@ One switch exists for working on the game, and it isn't the game:
 ```
 dotnet run -- --proof shots       # play through the screens, save a picture of each to shots/, and quit
 dotnet run -- --proof shots Docks # the same, but stop after that part of the run (a ProofStage)
+dotnet run -- --proof shots Hud   # only the real-time HUD, drawn from made-up views, and its icons (see The real-time HUD)
+dotnet run -- --proof shots Arena   # story fights from the gulls to the sappers, and the fields, each a fresh game (Combat, On screen)
+dotnet run -- --proof shots Boss    # the Thornmother through her three phases, her Thorn Burst filmed frame by frame
+dotnet run -- --proof shots Classes # seven classes in your place, each pressing its skills, three ultimates filmed
 ```
+
+Set `LQ_ARENA_ONLY` to part of a bout's shot path (`field/`, `sappers`) to run only those bouts of
+Arena, Boss or Classes.
 
 The story has four checks of its own, run before every commit with `dotnet build` and
 `python tools/check_assets.py` (`Story/01-build-plan.md` §0):
@@ -132,10 +139,10 @@ fade (`ExploreScreen.Proof.cs`, `ExploreScreen.ProofBeats.cs` and `ExploreScreen
 The beats find people, triggers, doors, ways out, things and spawns by their ids in the zone file,
 and change room first, through the same fade a player gets, when one's in another room of the zone.
 Every fight on the way is fought, from the sea-wraiths to the sappers: whenever one's on, it has the
-run to itself (`ExploreScreen.ProofFights.cs`), EnemyMind plays the party's turns as well as the
-foes' at three times the speed, and there's a shot of each fight's opening and its end. The
-tutorial's first turn is played by hand, for the movement preview past the budget, the target's
-tooltip, the attack and the log. The zones' dice are seeded under the run, so it fights the same way
+run to itself (`ExploreScreen.ProofFights.cs`): the party's AI drives the leader as well as everyone
+else, in real time on the run's lockstep clock, and there's a shot of each fight in the thick of it
+and of its end (Combat, On screen). The tutorial at sea starts with the pretend mouse clicking a
+wraith, for the target picked and later the log. The zones' dice are seeded under the run, so it fights the same way
 each time, and a part's clock stops while a fight's on. A fight the party loses goes to game over
 like anyone's, and the run loads the save from just before it and fights it again on the next seed,
 five times at most before it says one's too hard. In the Flagon it opens the bag, the character
@@ -159,7 +166,7 @@ lever's pulled. A second switch, `--simulate`, fights an encounter headless (see
 | Menus and forms | **Arrows** or **WASD** to move, **Enter** or **Space** to pick, **Esc** to go back. The mouse works too |
 | Options | **Left** and **right** change the selected row |
 | Save slots | **Left** and **right** move between a slot and its ERASE |
-| Walking a room | **A** and **D** or **left** and **right** to walk along it, **W** and **S** or **up** and **down** to walk deeper or nearer on the floor, **E**, **Space** or **Enter** to use or talk to what you're next to or go through the door you're at, **M** for the zone map, **Esc** to pause. Walk off either end, or into a stair, to go on. Everyone faces left or right |
+| Walking a room | **A** and **D** or **left** and **right** to walk along it, **W** and **S** or **up** and **down** to walk deeper or nearer on the floor, **E**, **Space** or **Enter** to use or talk to what you're next to or go through the door you're at, **M** for the zone map, **R** to rest (everyone kneels and gets 5% of their hit points back a second until they're full or you move; walking about gives 1% every 2 s anyway), **Esc** to pause. Walk off either end, or into a stair, to go on. Everyone faces left or right |
 | Walking a room, the mouse | **Left click** the floor to walk there (the path shows while you point), someone, something or a door to walk up to it and talk, use it or go through, or a way out's chevrons to walk into it. Above the floor there's only the painting. Pointing at anything says what it is |
 | The party | **Tab** for the next in line, **F1** to **F4** for one in particular, or click their card or them |
 | Talking to the party | **E** (with nobody and nothing else in reach) or a **click** on one of them talks to them, when they've something to say: the cursor's a speech bubble, the tooltip ends TALK, and a gold "!" floats over anyone with something new |
@@ -172,15 +179,19 @@ lever's pulled. A second switch, `--simulate`, fights an encounter headless (see
 | The zone map | **M** in a room shows the zone's rooms laid out the way they join, with their badges and "!"s. The **arrows** or the mouse pick a room, and **Enter** or a click jumps to it if you've been there, but not in a fight or a scene. **Tab** switches to the world, which is where it opens from a waypoint, to pick somewhere to travel to. **M** or **Esc** closes it |
 | A tip | **Enter** or a **click** on its card puts it away. It never stops you walking, and goes by itself once there's been time to read it twice |
 | How to play | **Esc**, then HOW TO PLAY. **Left** and **right** (or **Q** and **E**) turn the page, a **click** on a tab jumps to it, and **Esc** goes back |
-| In a fight | **Click** a tile to walk there, a foe to attack it (walking into reach first if it's in range of a walk), or a friend who's down to help them up. **1** to **0**, then **-** and **=**, or a **click** picks a hotbar slot: one used on yourself happens at once, anything else waits for a target. **Tab** goes through the targets and **Enter** uses it on the one picked out. **Right click** or **Esc** puts it back. **WASD** or the **arrows** step a tile, **Space**, **End** or END TURN ends the turn, **L** shows and hides the log (the **wheel** scrolls it with the mouse on it), and **Esc** with nothing picked pauses. Pointing at anything says what it is and what a click would do |
+| In a fight | **Click** a foe to target it (your auto attack comes on and you walk into its reach), a friend to target them (and help them up if they're down), or the floor to walk there; **WASD** or the **arrows** walk too. **1** to **6** or a **click** use the bar: **1** the auto attack on and off, **2** to **5** your skills on your target (walking into reach first), **6** a healing potion; **7** or the sigil is the Soul-Link Strike. **Tab** picks the next foe, nearest first (a run of presses keeps the order it started with), **T** your target's target, **Esc** clears your target (and with none, pauses), **L** or a click on its tab shows and hides the log (the **wheel** scrolls it), and **Alt** shows everyone's numbers. Pointing at anything says what it is |
 | The end of a fight | **Enter**, **Space** or a **click** on the panel goes on to what happens next |
+| A foe in a room | A red name is a foe you can fight (a field, Combat, On screen): **click** it and the fight starts, with it your target. Some come at you when you come near |
+| Debug builds only | **F9** puts whoever you're controlling in the next class (all twenty-five), dressed in its kit; **F10** gives them the next rank in it. For trying a class's skills, in a scratch game |
 | The inventory | **I** for the bag, **C** for the character sheet, or **Esc** and then INVENTORY. **Q** and **E** (or **F1** to **F4**, or a **click** on a face) pick who you're looking at, **Tab** turns between the bag and the sheet, and **I**, **C** or **Esc** closes it. On a pad, the shoulders pick who, Y turns the page, A uses and B closes |
 | In the inventory | The **arrows** move round the slots, the bag and the key items. **Enter** or a **click** puts on what's in the bag (whatever was there goes back in it), drinks a potion, or takes off what's in a slot; on an empty slot it finds something in the bag for it. The **mouse wheel** scrolls the bag. On the sheet, **up** and **down** pick an ability to read |
 | A shop | Talk to the keeper. **Enter** or a **click** buys one or sells one, and with **Shift** held it sells the whole stack. **Tab** crosses the counter, **Q** and **E** pick who the cards measure against, **Esc** leaves |
 
-A gamepad works anywhere the keyboard does: the d-pad or left stick, A to use, B to back out, Y for
-the zone map, the right shoulder for the next in the party, the left shoulder held for what Alt
-shows, X to put a tip away, and Start.
+A gamepad works anywhere the keyboard does outside a fight: the d-pad or left stick, A to use, B to
+back out, Y for the zone map, the right shoulder for the next in the party, the left shoulder held
+for what Alt shows, X to put a tip away, and Start. In a fight a pad can walk and turn through the
+foes, but the bar (1 to 7), assist (T), the log (L) and resting (R) are the keyboard's and the
+mouse's for now.
 
 ## Screens
 
@@ -237,8 +248,9 @@ as the proof shots. What's in so far:
   and P-05 are the voyage: the deck of the Gull's Wager at night, two days out, where you can walk
   about and hear the crew before you go to the rail at the bow (the red "!"), then the Soul-Bound
   talking about the new king, the bell from the crow's nest, and the sea-wraiths up over the port
-  rail: the first fight, and a guided one, where a wraith at a time teaches you to move, attack, use
-  an ability, fill and spend the Soul-Link, and end your turn. Then Questeria at dawn.
+  rail: the first fight, and a guided one, where the wraiths teach you a step at a time to pick a
+  foe, let the auto attack swing, press your first skill, read the cooldowns and Focus, drink the
+  potion, and fill and spend the Soul-Link. Then Questeria at dawn.
 - **Act 1, Chapter 1: Saltwind Welcome.** The ship comes into Saltwind Docks and Act 1's card comes
   up. Across the boardwalk, under a red "!", the Red Gulls are shaking old Tomas down for a dock tax
   that doesn't exist, and it starts when you walk up to them. You can wade in,
@@ -398,6 +410,17 @@ by the rooms alone.
 
 ## Rooms
 
+The detailed room paintings are fitted and imported from `art/rooms/generated` using
+`art/rooms/runtime-fit.json`: all 74 background panels become the flat runtime layers
+for 37 rooms. Their painted floors cover the existing gameplay tile strips. Each room’s
+`layers.txt` explicitly selects the flat layout and foreground presence, so stale compiled
+parallax layers cannot reappear after an incremental build. Door centres
+and floor lines fit the unchanged zone geometry; minimum-error seams avoid broad ghosted
+joins. Optional foreground and tile source collections still await their own fitting pass.
+Run `dotnet bin/Debug/net9.0/LegendQuest.dll --proof <folder> Rooms` to capture every room
+at its ends and middle through the actual scene loader, with a figure for scale.
+
+
 Since the third milestone the world is side on, the way AdventureQuest Worlds lays out its maps: a
 place is a zone, a chain of painted rooms you walk along, left and right and a little way in depth
 along the floor. The arrows at the ends take you to the next room, and the doors in the painting
@@ -491,15 +514,16 @@ already, anyone else who joins waits at camp, which is the Gilded Flagon.
 | --- | --- |
 | `PartyMember` | Someone in the party, as the save keeps them: name, pronouns, class, level, experience, ability scores, hit points, what they're wearing (item ids by slot, changed with `Equip`, `Unequip` and `PutOn`), what they've spent since they last rested, look, and where they're standing. The most hit points they can have includes anything worn that adds to it |
 | `Origins` | Everyone who can be in the party and how they start: class, scores (5e's standard array, 15 14 13 12 10 8, where their class recommends), look and kit. A companion the story arms sets out in their own (Sera's shortbow, Kael's twin daggers, Brannock's round shield); everyone else in their class's. You and the Soul-Bound start from theirs and the creation screen does the rest |
-| `ClassCatalog` | The eight classes: the SRD's names in the code and the story's on screen (a Fighter is a Blademaster, a Rogue a Shadowstep, a Cleric a Lightbearer, a Wizard an Arcanist, a Paladin a Warden, a Druid a Wildcaller, a Warlock a Hexblade and a Bard a Skald), each with its role, its hit die, where its scores go, the armour, shields and weapons it's trained with (every class has the simple weapons), the ability it casts with, its speed, and its starting kit: its weapon, shield and armour, and a travelling cloak and boots. A kit it couldn't wear stops the game at startup |
+| `ClassCatalog` | The 25 classes, each with its kit (`SkillCatalog`): the eight base ones have the SRD's names in the code and the story's on screen (a Fighter is a Swordhand, a Rogue a Shadowstep, a Cleric a Lightbearer, a Wizard an Arcanist, a Paladin a Warden, a Druid a Wildcaller, a Warlock a Hexblade and a Bard a Skald), each with its role, its hit die, where its scores go, the armour, shields and weapons it's trained with (every class has the simple weapons), the ability it casts with, its speed, and its starting kit: its weapon, shield and armour, and a travelling cloak and boots. A kit it couldn't wear stops the game at startup |
 | `AbilityCheck` | A check: a d20 plus a modifier against a DC, with or without advantage, and a natural 20 or 1 deciding it whatever the total |
 | `AbilityScores` | The six scores, and 5e's modifier: half of (score minus 10), rounded down |
 | `DiceExpression` | Dice written 5e's way (`2d6+3`, `1d8`, `3`), parsed once and rolled into a `RollResult` with every die and every modifier by where it came from; a critical rolls the dice twice and the bonus once. `Dice` rolls one die |
 | `AttackMath` | The d20 with advantage or disadvantage, whether a roll hits (a natural 20 always, a natural 1 never), the exact chance it will for the tooltip, and how several advantages and disadvantages cancel |
 | `ArmourClass` | AC from what's worn: the armour's base, Dexterity up to its cap (all for light, +2 for medium, none for heavy), and every worn bonus, a shield's +2 among them. 10 plus Dexterity in nothing |
 
-Hit points at level 1 are 5e's: the whole hit die plus the Constitution modifier. Everyone stays
-level 1 in the skeleton.
+Hit points follow 10-classes.md §1.4: 10 plus the Constitution modifier at level 1, and 7 plus it
+for every level after, with the class's HpModifier on top (+10% for the Swordhand, -10% for the
+Arcanist), and whatever anything worn adds. Everyone levels up as Difficulty and levels says.
 
 - **Following.** The others walk your trail: wherever your feet have been, a point every few
   pixels, and each aims for the spot their own distance back along it, 22 art pixels apart, so they
@@ -625,8 +649,10 @@ that costs a longsword its two-handed die says so, and the card can't disagree w
 The character sheet (**Tab**, or **C**) has their level, class and experience, their people and
 what their class is for, the six scores with their modifiers and the save under each (gold for
 their class's own), their proficiency bonus, how they attack with each hand and with spells, and
-their class's abilities out of `AbilityCatalog`, each with what it costs and what's left of
-anything it spends. Picking one reads out what it does under the list.
+their class's kit out of `SkillCatalog`, each with its icon from the fight's hotbar and what it
+costs in a fight, and the ones their rank hasn't opened yet dimmed with the rank that does. Over the
+kit go their rank in the class, its class points, and how many more the next rank wants. Picking one
+reads out what it does under the list.
 
 Shops open from their keepers' conversations, once the talking's done (`DialogueEffect.Shop`): the
 Trader at the blue stall in the Lantern Market, the smith at Halden's Forge (inside, or by its
@@ -655,80 +681,104 @@ says I and C.
 
 ## Combat
 
-Fights are turn-based 5e from the SRD 5.1, in side-view rows inside the room you're in, the way
-`Story/11-combat.md` lays them out. `Combat/` is the rules and draws nothing: `CombatEngine` takes the
-encounter, who's in it (`CombatantSetup`s), a `Random` and the `FightRules` (the difficulty, the
-story's flags, and where the kits come from), and every command (`Begin`, `Shift`, `Use`, `EndTurn`,
-`RunAiTurn`, `Apply`, `Concede`) hands back the `CombatEvent`s it caused, in order, each with its
-whole log line ("SERA casts PRODUCE FLAME at GLOOMFANG WOLF: 14 + 4 = 18 vs AC 11 - HIT. 1d8 = 6
-fire."), for the screen to play out at its own pace, the way The Black Box's table did. Nothing in
-it waits on time.
+Fights are in real time, the way `Story/11-combat.md` lays it out: you trade blows where you
+stand, your auto attack swings on its own timer, and four class skills and a potion sit on the bar.
+`Combat/Realtime/` is the engine (below), and the fight screen plays it in the room you're in (On
+screen). There is one combat system: the turn-based engine and its screen are gone.
 
-- **Rows.** Each side has a front row and a back row, in lanes: the party's front is slots 1 to 3
-  and its back 4 to 6, the foes' 1 to 4 and 5 to 8, so a lane's back slot is behind its front one. A
-  big foe (the Thornmother) takes two slots side by side. `Formation` is who stands where, and
-  `FightRoster` lines the party up: anyone whose auto attack is melee in front, everyone else at the
-  back, guests in the row they'd rather, and whoever the fight sits out left out of it.
-- **Reach.** Melee needs you in your side's front row and reaches only theirs; a reach weapon
-  reaches either row from your front and their front from your back; ranged attacks, spells and
-  "any row" skills (Backstab) reach anyone. A side's front is its back row once nobody's standing in
-  front, and a Downed party member keeps their slot but screens nobody. Shapes say who else a pick
-  catches: a foe and those beside it (Blasting Charge), a row (Entangle, Thorn Burst), a column, a
-  side, or random picks.
-- **Turns.** Initiative is d20 + Dexterity. A turn has a Shift, an action, a bonus action, and a
-  reaction to use before your next turn. A **Shift** is free, once a turn: swap with an ally next to
-  you, or step into an empty slot in the other row. Restrained, Prone and Slowed stop it, and
-  standing up from Prone spends it. Leaving the front row while a foe in theirs has melee and its
-  reaction gives the one that'd hurt most a swing first, unless you're Disengaged.
-- **Focus.** It replaces spell slots and per-rest uses. The party's side starts a fight on the
-  difficulty's (40 on Balanced), foes on 40; everyone gains 15 at the start of their own turn and 10
-  for each auto attack, up to 100, and it's gone when the fight ends. Skills cost Focus, some have a
-  cooldown counted in your own turns, and ultimates are once a fight. A stat block pays no Focus: a
-  foe's Focus skill is once a fight for it instead. A foe with `FocusDrain` takes Focus off whoever
-  it hits.
-- **Kits.** Until `10-classes.md`'s skills come in, everyone fights from the interim kits
-  (`AbilityCatalog.Interim`, through `IKitSource`): the class's auto attack, a skill or two, and the
-  shared actions (Dodge, Help, Drink Potion, which can be handed to an ally next to you, Alchemist's
-  Fire, Drink Elixir for 30 Focus, and the Soul-Link Strike).
+### The real-time engine
 
-| Class | Auto | Skills (Focus / cooldown) |
-| --- | --- | --- |
-| Fighter | Attack | Second Wind (bonus) 20/4; Defence |
-| Rogue | Attack, with Sneak Attack | Backstab 20/0, any row; Cunning Step (bonus) 20/2: a free Shift nobody gets a swing at, and Dodging |
-| Cleric | Sacred Flame | Cure Wounds 25/1; Healing Word (bonus) 20/1 |
-| Wizard | Fire Bolt | Magic Missile 25/1, three darts; Ray of Frost 15/0, Slowed |
-| Paladin | Attack | Lay on Hands 20, from a pool of 5 a level a fight; Protection |
-| Druid | Produce Flame | Entangle 30/3, a row Restrained 2 turns; Healing Word (bonus) 20/1 |
-| Warlock | Eldritch Blast | Hex (bonus) 20 |
-| Bard | Vicious Mockery | Bardic Inspiration (bonus) 20/1; Healing Word (bonus) 20/1 |
+`Combat/Realtime/Battle` is the fight, and draws nothing. It takes the encounter, who's in it
+(`CombatantSetup`s, which `BattleRoster` builds from the party, the guests and the starting foes), a
+`BattleRules` (the difficulty, the story's flags, the leader the player drives, the bag) and a seed,
+and an optional `BattleArena` (the room's floor band, where each side starts, where waves walk in;
+`BattleArena.Default` is a 400-pixel room like the game's). Everyone has a position in world pixels
+on the floor; there are no rows. Time is whole milliseconds, moved on by `Step()` one 20 ms tick at a
+time, and every roll comes from the fight's own `Pcg32`, never `System.Random`, so the game (which
+calls `Step` from `Update` with an accumulator) and the simulator play the same fight from the same
+seed and the same commands. `Command(BattleCommand)` queues an order (Target, MoveTo, Use a skill on
+someone, Potion, SoulLink, AutoAttack on or off, Help, Stop, Concede) for the next tick; `Step()`
+hands back that tick's `BattleEvent`s: a clip starting (with when its blows land), a telegraph and
+its ground marker, a cast, a projectile, hits, misses, dodges, blocks, damage, healing, auras,
+movement, downs, death saves, joins, supports acting, phases, barks, the Soul-Link, and the fight
+won or lost. Damage lands on the tick of its clip's `hit` (or arrives after its `release` and
+flight), and its events carry that tick, so the number shows on the frame the blow lands.
 
-- **Attacks.** Advantage from Help, and on a Restrained, Marked, Stunned, Blinded or Prone target
-  (Prone gives ranged disadvantage instead), Pack Tactics (another of the pack standing in its front row, and you in
-  yours), and a Downed target hit in melee, which is a critical too; disadvantage from Dodge,
-  Poisoned, Frightened, Blinded, being mocked, armour you aren't trained for, and a Warden's raised
-  shield over someone next to them. Sneak Attack rides on advantage, on a target an ally hit this
-  round, and on a Marked or Prone one. Burning, Bleeding and Poisoned hurt at the start of a turn;
-  Frozen and Stunned lose it; Taunted and Charmed narrow who can be picked.
-- **Going down.** A party member at 0 is Downed and rolls death saves on their turn; a hit on them is
-  a failure (two for a critical), a 20 gets them up on 1 HP, and healing or Help gets them up any
-  time. Foes at 0 die. A fight to yield (Kael's duel) or a brawl (the Red Gulls) knocks people out
-  instead; the duel ends when Kael gives up. Nobody in the party dies for good: whoever's fallen gets
-  up on 1 HP once it's won.
-- **The Soul-Link.** When you and the Soul-Bound both hit the same foe between your turns it
-  charges; at two charges either of you can spend it on the Soul-Link Strike, both weapons and 1d8
-  radiant on a sure hit, if you can both reach the foe with your autos. While `soul-bond-broken` is
-  set it's off.
-- **Allies.** A **guest** (`EncounterGuest`) stands in a slot on your side and EnemyMind plays them;
-  at 0 they fall back out of the fight, unhurt for the story (Mira at Thornbridge, Kael against the
-  sappers). A **support** (`EncounterSupport`) stands behind the rows where nobody can hit it, and at
-  the end of each round from its `FromRound` it does one sure thing (Odelle's crew's boat-hooks,
-  Tomas's net, Sera's arrows from the trees, the Lodge's wardens, the Watch's crossbows); a script
-  can stand it down (`support-off`). Either can wait on a story flag (`When`): the wardens only come
-  if Tamsin was told the Lodge sent you.
-- **Waves and endings.** An encounter can bring more foes on a later round (sooner if everyone
-  before them is beaten), each to its slot or the nearest free one, end after so many rounds
-  (`EndsAfterRounds`: hold the den for five while Sera draws the rot out, her ring filling as it
-  goes), and sit party members out (`SitsOut`).
+- **Timers.** The auto attack swings every 2.0 s (light and finesse weapons 1.8, heavy and two-handed
+  2.4, crossbows 2.6; foes 2.5, quick beasts 2.0, big ones 3.0), and only lands if you're in reach
+  when it comes round. An action skill puts every action skill on a 1.5 s GCD; a bonus skill is off
+  it, with a 0.5 s lockout of its own; a reaction is armed for 4 s and fires on its trigger
+  (Riposte, Shield, Hellish Rebuke). Each skill has its own cooldown in seconds: the class tables' CD
+  1 to 4 are 3, 6, 9 and 12 s, a turn each, but a heal comes round no faster than every 6 s and a few
+  skills are tuned off the rule ("Tuning" below; `10-classes.md` §8 has every one). Haste (3% a point of
+  Dexterity, or the casting ability, plus what you carry, to 50%) shortens swings, cooldowns, casts
+  and the GCD, to 1.0 s at the least. A cast roots you, and moving, a Stun, a knockdown or failing
+  the Con save a hit forces stops it.
+- **The sheet underneath.** Every attack is still d20 + to-hit against AC with advantage and
+  disadvantage; a miss that would have hit without the target's Dexterity is a dodge, one that would
+  have hit without their shield a block. Crit chance is 5% (the 20) plus 2% a point of the attack's
+  ability, to 40%, and doubles the dice. Saves, DCs, resistance, vulnerability and temporary hit
+  points (a shield aura hits come off first) are 5e's; ⁺ dice go up at levels 5 and 9.
+- **Auras.** Every condition, buff, debuff, and damage or healing over time is an aura with a
+  duration, stacks, a source and, if it ticks, a tick every 3 s; the same aura from the same source
+  refreshes; cleansing takes the named conditions off; concentration breaks on a failed Con save,
+  which being hurt forces at most once a turn (3 s), as often as a round at the table would.
+- **Focus.** 0 to 100, 1 a second for everyone and each class's model on top (`FocusModels`:
+  Momentum, Opportunist, Bulwark, Wellspring, Devotion, Wild, Pact, Tempo, Blood); a fight starts on
+  the difficulty's (Story 60, Balanced 40, Tactician 30; Tempo 80).
+- **Kits.** `SkillCatalog` has every class's seven skills by id (`<class code>-<kebab name>`) as data
+  (`SkillDefinition`: kind, Focus, cooldown, cast or telegraph, reach, target, §4.3's area shape, and
+  `Effect`s in order); the eight base classes' are in `SkillCatalog.Base.cs`, the sixteen advanced
+  classes' and the Hourwarden's in `SkillCatalog.ActOne.cs` and `SkillCatalog.ActTwo.cs` (gathered,
+  with what they share, in `SkillCatalog.Advanced.cs`), the foes' moves in `SkillCatalog.Foes.cs`,
+  and the guide at the top of `SkillCatalog.cs` says how to add a class. Every class has its own kit
+  now. The
+  advanced kits brought their own kinds of effect: summons that fight on your side for the rest of
+  the fight (the Watchman, a knight of the Order), Broadside's guns outdoors and Grapeshot indoors
+  (`BattleRules.Outdoors`), gold taken as data for the result panel (`Battle.Stolen`,
+  `Battle.GoldBonusPct`), decoys (Mirror Image, Rooftops), redirected attacks (Cover, Refract,
+  Nobody Left Behind), Sanctuary's save to pick a target, Reveal's dispel, Rewind's hit points from a
+  few seconds back (`Fighter.HpHistory`), Stop's Frozen, a random draught (Rummage), a thrown flask
+  from the bag (Throw Anything), a free Strike from every ally, Echo Strike's repeat, and passives
+  that keep someone up, stop a foe's big wind-up or shake off a foe's control. `10-classes.md` §8
+  says how each table line reads in real time. A class's rank (1 to 10, from its
+  class points, kept per person per class in the save) opens its slots: skill 2 at 2, skill 3 at 3,
+  the passives at 4 and 10, the ultimate at 5 (`ClassRanks`).
+- **Clips.** Each move plays a clip (`auto-<kind>-n` for a weapon auto, `skill-<id>` for a class
+  skill, `foe-<enemy>-<move>` for a rigged foe's move), and `MotionTimings` reads when its blows land
+  from `Content/Characters/Parts/clips.json`'s `hit` and `release` events, with fallbacks (an auto
+  0.30 s, a melee skill 0.45 s, a cast 0.40 s, an ultimate 0.70 s) where a clip's missing;
+  `--validate` warns about each missing one.
+- **Foes.** Each stat block has an auto attack (a Multiattack is a combo on the one swing) and its
+  telegraphed moves (Trip, Hook Pull, Thorn Burst, Uprooting Charge, Blasting Charge, Ashen Bolt's
+  cast, Hex, Feint, Smoke Bomb, Cunning Disengage, Overhead Chop), each with a cooldown and a wind-up
+  everyone can see, an area's ground marker filling until it lands. A threat table picks its target
+  (damage a point, healing half a point shared out, double for the defenders' classes, 60% for the
+  Shadowstep and 85% for the Lanerunner, a taunt on top; it switches at 110%, 130% for a ranged foe).
+  In real time a foe's blow lands surer and lighter than on its sheet (`HitShift`, `DamageScale`, and
+  more hit points, `HpScale`: "Tuning" below). A boss changes at shares of its health
+  (`FoePhase`): the Thornmother calls whelps and brings in Thorn Burst at two thirds, then enrages
+  with the Uprooting Charge at a third; Kael brings out his smoke at 60%.
+- **The party.** You drive the leader; everyone else, guests and summons too, is the party AI
+  (`Battle.Brains`): every 0.3 s a free fighter scores every skill on every target worth thinking
+  about, healers heal first, defenders taunt what's hitting someone else, everyone assists the
+  leader's target, ranged fighters step away from melee, a hurt fighter backs off behind someone
+  sturdier, and anyone steps out of a ground marker. A defence is worth more the more foes are on
+  whoever it guards (and half again under half health), so Smoke Step or a Shield goes up when it's
+  needed and not before. Like a player, it saves its Focus for its
+  ultimate while that's off cooldown and would be worth pressing (it still heals, guards and taunts
+  in the meantime), and it picks pockets when there's a pocket left to pick. Down at 0 is Downed, with death saves every 3 s;
+  healing or Help (a 2 s channel beside them) gets them up. The Soul-Link charges when you and the
+  Soul-Bound hit the same foe within 3 s.
+- **The encounter.** Supports act every few seconds from their start (`EncounterSupport.FromSeconds`,
+  `EverySeconds`), waves walk in from the room's edge at their second (`EncounterWave.AtSeconds`) or
+  sooner if the field's clear, guests join at theirs, and a fight you only have to last ends at
+  `EndsAfterSeconds`. The old rounds are kept beside them in the data.
+- **For the HUD.** `Battle.Bar(fighter)` (the seven slots with cooldowns, the GCD, costs, reach and
+  why not), `WhyNot`, `InReach`, `Threat(foe)`, `Phase(boss)`, `Supports`, `SurviveShare`,
+  `SoulLinkCharge`; every `Fighter` has its position, facing, hit points, temporary hit points,
+  Focus, auras, cast, swing, target, weapon kind and current clip. `ApplyToParty()` writes the
+  party's hit points back when it's over.
 
 ### Difficulty and levels
 
@@ -748,112 +798,257 @@ fight (§6.3: level 1 in the Prologue and A1-C1, 2 in A1-C2 and A1-C3, 3 in A1-C
 gives about a third of a level at that level, less above it and more below, and `Leveling` brings
 the hit points with each.
 
-### The AI
-
-`EnemyMind` plays whoever's turn it is, foe or guest, or the party under `--simulate`. For staying
-put and for every slot a Shift could take them to (tried on with `Formation.Try` and put back), it
-scores every ability they could use on everyone it could be pointed at, and Shifting alone, does the
-best, and goes again until nothing's worth doing. A score is in points of damage, every weight a
-named constant: an attack is its hit chance times its damage, plus the chance it drops the target,
-how hurt and how dangerous they are, and what it puts on them; healing a point is worth a little
-more; getting someone up is worth the most, and less each time they've gone down already, so
-nobody spends every turn hauling up a friend who's knocked straight back down; a skill with a price
-(Focus, a cooldown, once a fight) costs a little, so autos come first unless the skill buys more.
-
-A Shift costs what its opportunity attack would do (the damage, and the chance it drops them), or
-just the bonus action if Cunning Step can slip away first, and earns whatever it does for where
-the side stands: an archer or caster behind a front row is worth 4, and the side is charged twice
-for what the foes' melee could do to it in a round, each foe at the one of them it'd pick by its own
-sums, with the cost of getting them back up if it dropped them. So the rogue steps back behind your
-shield and Backstabs from there, a hurt friend stops standing in front, and the foes' fragile stay
-behind theirs. Something on themselves (a potion, Second Wind) is done before a dangerous Shift,
-not after. `Predict` gives the would-be pick without acting, for the intent icon over a foe. It has
-no randomness of its own, so a seed replays a fight exactly.
-
-| File | What it is |
-| --- | --- |
-| `CombatEngine` | The rules, in partials: turns, waves and endings; the rows, reach, Shift and pulls; allies and orders; abilities and their prices; attacks; health; and the odds for the tooltip |
-| `Formation`, `Slot`, `FightRoster` | Who stands where, one place to stand, and how a fight lines up |
-| `Combatant`, `TurnBudget`, `ActiveCondition` | Someone in a fight (their Focus and cooldowns too), what's left of their turn, and what's on them |
-| `AbilityCatalog`, `IKitSource`, `CombatStats` | What everyone can do and the interim kits, where kits come from, and a party member's numbers from what they wear |
-| `EnemyCatalog`, `EncounterCatalog` | The foes' stat blocks, and every fight by the story's id with its slots, waves, guests and supports |
-| `FightRules`, `DifficultyRules`, `Rules/LevelTable`, `Characters/Leveling` | What a fight's played by, what each difficulty changes, and the levels |
-| `EnemyMind`, `CombatSimulator`, `StallWatch` | The AI, `--simulate`, and why a simulated fight never finished |
-| `ShownFight`, `TurnPlan` | The fight as far as the screen's shown it, and what a click on your turn would do |
-| `World/Rooms/FightStage` | Where each slot stands in the room |
-| `Screens/ExploreScreen.Combat*` | The fight in the room: starting and ending it, playing it out, its cues, your turn, the cards, drawing it, its tips, and the proof run's hooks |
-| `Components/CombatHotbar`, `BudgetBar`, `InitiativeBar`, `UnitFrame`, `SoulLinkSigil`, `SupportBanner` | The bar and END TURN, what's left of the turn, the turn order, the frame of whoever's turn it is, the Soul-Link's meter, and a support's banner |
-| `Components/CombatLog`, `CombatCard`, `TurnBanner`, `DamagePopups`, `CombatResult` | The log, the card by whatever's pointed at, the banner when a turn starts, the numbers that pop, and the panel at the end |
-| `Components/CombatEffects`, `ScreenShake`, `CombatStyle`, `CombatArt` | What's thrown about (sparks, motes, what flies), the shake, the colours and sounds of each kind of damage, and the fight's sheets |
-
 ### The simulator
 
 ```
 dotnet run -- --simulate a1-c1-01-gulls 2000      # fight it 2000 times headless, AI on both sides
 dotnet run -- --simulate all 200                  # every encounter, 200 times each, on Balanced
 dotnet run -- --simulate all 200 story            # the same on Story (or tactician)
+dotnet run -- --simulate classes 200              # every class in your place in every fight
+dotnet run -- --simulate classes:rogue,wizard 200 # only those classes
+dotnet run -- --simulate numbers                  # every class's real-time numbers, as Markdown
+dotnet run -- --simulate selftest                 # the engine's own checks
+dotnet run -- --simulate trace:a1-c3-02-raid 3    # run 3 of a fight, its whole log
+dotnet run -- --simulate trace:a1-c4-02-sappers@hourwarden   # the same with a class in your place
+dotnet run -- --simulate a1-c1-01-gulls@rogue 400 # one fight with a class in your place, a line a member
+dotnet run -- --simulate skill:glasswright-refract # the self-test's scripted fight for one skill, its whole log
 ```
 
-`--simulate` opens no window. Each run lines up the party the story would have there (you as a
-Blademaster, the Soul-Bound as a Shadowstep, and the companions who'd be with you) at
-`LevelTable.Expected`, fresh, in the interim kits, with the two potions a party sets out with,
-through `FightRoster` as the game does, with the fight's guests and supports and the foes in their
-slots, on the difficulty asked for. An ally who only comes on a story flag is fought both ways: the
-verdict is on the fight without them, the harder one, and the fight with them is printed beside it.
-Every fight starts again from the seed, so it prints the same whether it's fought alone or with the
-rest, and two runs print the same thing. A fight still going after 30 rounds is unfinished, and
-`StallWatch` says why from its last five: a revive treadmill, a stand-off, one side unable to hurt
-the other, or just a slow fight.
+`--simulate` opens no window and drives the real-time engine (`Combat/Realtime/BattleSimulator`).
+Each run lines up the party the story would have there (you as a Swordhand, the Soul-Bound as a
+Shadowstep, and the companions who'd be with you) at `LevelTable.Expected` and the class rank the
+story would have them at (`ClassRanks.ExpectedRank`), fresh, with two healing potions, through
+`BattleRoster` as the game does, with the fight's guests, supports and waves, on the difficulty asked
+for, and plays it on the fixed 20 ms step with the AI driving everyone, you included, with the human
+handicap (`BattleRules.HumanHandicap`: every party decision 0.4 s late, and its second-best choice
+15% of the time, drawn from the fight's own dice). Run r of a fight is seeded from the base seed, the
+fight's id and r (`Pcg32.Mix`), so it prints the same whether it's fought alone or with the rest, and
+`trace:` replays any one run line by line. An ally who only comes on a story flag is fought both
+ways: the verdict is on the fight without them. A fight still going at 600 s is unfinished.
 
-Each fight prints its own tables (how it went, and each member's hit points left, how often they
-went down or a guest fell back, and died), then the report, one line a fight: FIGHT, KIND, LV,
-ALLIES, WON, TARGET, ROUNDS, MOST DOWNED (the one of the party who went down in the most runs), CAP,
-UNFINISHED and VERDICT. It exits 1 if anything fails. The targets are §6.2's, constants in
-`CombatSimulator`:
+Each fight prints how it went (win rate, mean seconds to win, unfinished, who went down most), a line
+a member (how often they went down, damage and healing a second, the share of the fight a foe was on
+them, the share of the standing foes' time they held one under control, hit points left) and a line
+of pace; then the report, one line a fight, with its verdict against §9.2's targets, and exits 1 if
+anything fails:
 
-| Kind | Won, on Balanced | Most downed may be |
-| --- | --- | --- |
-| The tutorial | 99%+ | 40% |
-| Random fights | 97%+ | 40% |
-| Story fights | 92 to 97% | 40% |
-| Mini-bosses (the Thornmother, Kael's duel) | 88 to 94% | 70% |
-| Bosses | 82 to 90% | 70% |
-| The Sovereign | 78 to 88% | 70% |
+| Kind | Won, on Balanced | Length | Most downed may be |
+| --- | --- | --- | --- |
+| The tutorial | 99%+ | 20 to 50 s | 40% |
+| Random fights | 97%+ | 15 to 45 s | 40% |
+| Story fights | 92 to 97% | 25 to 75 s | 40% |
+| Mini-bosses | 88 to 94% | 45 to 120 s | 70% |
+| Bosses | 82 to 90% | 75 to 180 s | 70% |
+| The Sovereign | 78 to 88% | 120 to 240 s | 70% |
 
-On Story every fight has to be won 99% of the time or more; Tactician's verdicts are for
-information, about 15 points under Balanced's. Nothing may be unfinished. These are the numbers
-after the retune, `--simulate all 200` with its seed, on Balanced (8 of 8 pass; on Story every fight
-is 99.5% or more):
+On Story every fight has to be won 99% of the time; Tactician's verdicts are information. Under the
+report comes the pace (`BattleSimulator.Pace`, information, never a failure), for how a fight feels
+against 11-combat.md's AQW-style rhythm: your auto's heartbeat (about every 2 s); how often your bar
+lets you press a skill (each skill but the auto and the ultimate as often as its cooldown or the GCD
+allows, or as the Focus you actually earn pays for, whichever is slower; 1.5 to 3 s is the aim) and
+how often you did; the share of your time a skill was ready, and your mean Focus and how often it sat
+full (full means cooldowns, not Focus, hold you back); how long an ordinary foe lasts from its first
+wound and how long the whole party's fire takes to drop one (its hit points over the party's damage
+a second: 8 to 15 s is the aim); and a boss's life from its first wound, its seconds in each phase,
+and the share of its falls in which every phase lasted 8 s or more.
 
-| Encounter | Kind | Lv | Allies | Won | Rounds | Who goes down most |
+`classes` puts each class in your place (with its starting kit and recommended scores) in every
+fight, a quarter of the runs each, and reports its win rate, length, damage and healing a second,
+threat held, control held, how often its bar lets you press a skill and how often it did, its mean
+Focus, and in how many fights it led everyone on its side at damage, healing by its skills (potions
+are nobody's role), threat or control. The verdict asks that it's within 5 points of the median class
+either way and leads its party at something in at least half the fights. Then come each class's win
+rate fight by fight, and every skill the AI used in your place and any skill open at the ranks reached
+that it never used. `classes:watchblade,rogue` runs only those classes (the median is then of those
+alone), which is how the tuning ran it in eight processes at once. `numbers` prints every class's
+real-time numbers from the catalog as Markdown (`10-classes.md` §8.1 is its output).
+
+`selftest` checks that every fight replays exactly from its seed (the same seed gives the same hash
+of every event's every field, another seed a different one), that every skill of every class with a
+kit, its form's too, fires in a scripted fight at level 5 and rank 10 and does what its kind says
+(damage, healing, an aura, an armed reaction, a transform...; a skill that was used but whose effect
+the dice kept from landing, a rider on a hit missed three times running, gets two more fights on
+fresh seeds), that the advanced kits' own kinds of effect do the right thing in fights set up for
+them (`SelfTests.Mechanics`: Broadside outdoors and in, both summons fighting, Arrest's taking out,
+Pick Pocket once a foe, Captain's Share, Throw Anything using up the flask, Lucky Stone's natural
+20, Cover, Hold, Counterspell, Mirror Image's three images, Refract, Sanctuary, Reveal, Rewind,
+Bleed the Clock and Echo Strike), that every foe's move fires and lands, and that no fight stalls on
+any difficulty. `skill:` prints the scripted fight the every-skill check uses for one skill.
+
+The tuned pass, `--simulate all 200` on Balanced (5 of 8 pass; on Story all 8 pass, every one won
+every time):
+
+| Encounter | Kind | Lv | Won | Seconds | Who goes down most | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| `p-05-wraiths` | Tutorial | 1 | Odelle's crew | 100% | 4.1 | nobody |
-| `a1-c1-01-gulls` | Story | 1 | Tomas | 97.0% | 5.5 | the Soul-Bound, 20% |
-| `a1-c2-01-gloomfangs` | Story | 2 | Sera in the trees | 97.0% | 5.2 | the Soul-Bound, 12.5% |
-| `a1-c2-02-thornmother` | MiniBoss | 2 | (the wardens, if told) | 91.0% (99.5% with them) | 11.0 | the Soul-Bound, 52% |
-| `a1-c2-02-guard-wave` | Story | 2 | Sera at the crystal | 93.0% | 5.0 | the Soul-Bound, 30% |
-| `a1-c3-02-raid` | Story | 2 | Mira; the Watch | 96.0% | 10.1 | the Soul-Bound, 32.5% |
-| `a1-c4-02-kael` | MiniBoss | 3 | none | 89.0% | 9.1 | you, 66% |
-| `a1-c4-02-sappers` | Story | 3 | Kael | 93.5% | 9.5 | Mira, 37% |
+| `p-05-wraiths` | Tutorial | 1 | 100% | 29 | you, 10% | pass |
+| `a1-c1-01-gulls` | Story | 1 | 97% | 30 | you, 14% | pass |
+| `a1-c2-01-gloomfangs` | Story | 2 | 97% | 34 | you, 21% | pass |
+| `a1-c2-02-thornmother` | Boss | 2 | 87% (91% with the wardens) | 93 | the Soul-Bound, 54% | pass |
+| `a1-c2-02-guard-wave` | Story | 2 | 97% | 44 | the Soul-Bound, 18% | pass |
+| `a1-c3-02-raid` | Story | 2 | 100% | 59 | Sera, 23% | too easy |
+| `a1-c4-02-kael` | MiniBoss | 3 | 100% | 48 | you, 42% | too easy |
+| `a1-c4-02-sappers` | Story | 3 | 98% | 58 | you, 37% | too easy |
+
+The raid, Kael and the sappers are still over their bands: each is won all but every time while whoever
+takes the blows already goes down about as often as §9.2 allows, so more damage or hit points only
+downs more people (the tuning tried both). They want something other than numbers: a support that
+comes later, a wave more, or a foe that goes for the back line. Its pace, the same run:
+
+| Encounter | Your auto | A skill to press | Pressed | Focus | A foe under the party's fire | The boss |
+| --- | --- | --- | --- | --- | --- | --- |
+| `p-05-wraiths` | 2.1 s | 3.0 s (rank 1) | 3.7 s | 69 | 9.6 s | |
+| `a1-c1-01-gulls` | 2.1 s | 2.8 s | 3.1 s | 51 | 7.1 s | |
+| `a1-c2-01-gloomfangs` | 2.1 s | 2.9 s | 3.1 s | 49 | 8.8 s | |
+| `a1-c2-02-thornmother` | 2.3 s | 4.1 s | 4.0 s | 26 | (whelps) | 91 s: 26 + 30 + 35, every phase seen |
+| `a1-c2-02-guard-wave` | 2.1 s | 2.6 s | 2.5 s | 32 | 9.4 s | |
+| `a1-c3-02-raid` | 2.2 s | 2.6 s | 2.7 s | 53 | 8.4 s | |
+| `a1-c4-02-kael` | 2.3 s | 3.7 s | 3.5 s | 22 |  | 47 s: 26 + 21 (he yields) |
+| `a1-c4-02-sappers` | 2.4 s | 3.0 s | 3.0 s | 28 | 14.5 s | |
+
+Against a single big foe the Swordhand's Focus runs low (Cleave catches only one), so the bar's
+4 s there is Focus, not cooldowns: what to spend it on is the player's choice.
+
+`--simulate classes 200` (50 runs a fight, each class in your place at the story's levels, ranks 1
+to 5). The median class wins 89% of the Act 1 fights; the Swordhand, the story's own pick, 96%:
+
+| Class | Won | Dmg/s | Heal/s | Threat | Control | A skill every | Leads its party (of 8 fights) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Swordhand | 96% | 4.6 | 0.4 | 81% | 0% | 3.2 s | healing 3, threat 8 |
+| Shadowstep | 81% | 5.9 | 0.1 | 60% | 0% | 2.8 s | damage 5, threat 2 |
+| Lightbearer | 94% | 1.9 | 0.6 | 54% | 0% | 6.3 s | healing 4, threat 1 |
+| Arcanist | 82% | 5.3 | 0.2 | 76% | 0% | 2.6 s | damage 1, threat 7 |
+| Warden | 86% | 3.6 | 0.3 | 83% | 0% | 3.7 s | healing 3, threat 8 |
+| Wildcaller | 96% | 2.7 | 0.5 | 64% | 8% | 5.6 s | healing 4, threat 2, control 7 |
+| Hexblade | 84% | 5.0 | 0.1 | 74% | 1% | 3.7 s | threat 6, control 1 |
+| Skald | 89% | 1.8 | 0.6 | 56% | 0% | 4.9 s | healing 4 |
+| Watchblade | 88% | 2.3 | 0.2 | 82% | 16% | 8.3 s | threat 8, control 8 |
+| Netcaster | 97% | 2.0 | 0.6 | 53% | 19% | 5.4 s | healing 4, control 8 |
+| Deckhand | 95% | 2.9 | 0.5 | 58% | 5% | 4.9 s | healing 3, threat 2, control 8 |
+| Lodge Ranger | 80% | 5.4 | 0.2 | 74% | 0% | 2.6 s | damage 4, threat 5 |
+| Guild Battlemage | 98% | 3.7 | 0.0 | 67% | 0% | 6.5 s | threat 5 |
+| Ashwalker | 92% | 5.0 | 0.1 | 76% | 9% | 4.7 s | damage 2, threat 7, control 8 |
+| Ironvein Bulwark | 84% | 2.4 | 0.1 | 79% | 0% | 4.6 s | threat 7 |
+| Ember Mender | 98% | 2.2 | 0.8 | 58% | 0% | 4.9 s | healing 7, threat 1 |
+| Lanerunner | 84% | 5.4 | 0.1 | 76% | 0% | 4.0 s | damage 3, threat 6 |
+| Wayfarer | 84% | 4.6 | 0.2 | 68% | 0% | 2.9 s | healing 1, threat 3 (nothing in half) |
+| Gilded Knight | 88% | 4.6 | 0.1 | 67% | 3% | 4.4 s | damage 1, threat 3, control 4 |
+| Hemomancer | 96% | 3.2 | 1.1 | 72% | 0% | 4.3 s | healing 8, threat 3 |
+| Hivekeeper | 94% | 2.3 | 0.8 | 60% | 0% | 5.6 s | healing 6, threat 2 |
+| Glasswright | 86% | 3.7 | 0.1 | 78% | 7% | 5.3 s | threat 8, control 5 |
+| Lamplighter | 94% | 2.1 | 0.7 | 54% | 0% | 4.4 s | healing 5 |
+| Crownsworn | 86% | 2.9 | 0.5 | 80% | 0% | 4.6 s | healing 2, threat 6 |
+| Hourwarden | 93% | 2.6 | 0.0 | 46% | 5% | 5.7 s | healing 4, threat 1, control 5 |
+
+Eleven classes are within 5 points of the median; the rest are 6 to 9 points off, so §9.2's "within 5
+points" isn't met yet. Almost all of the gap comes from the fights you and the Soul-Bound fight
+alone at rank 2 (the gulls, the gloomfangs and the guard wave) and from the Thornmother: there the
+Swordhand's plate, Cleave across the pack and Second Wind carry the duo, while a light class without
+an area skill or a way to keep a foe off yet wins 26 to 80% of them (the Shadowstep 16% against the
+Thornmother). The Skald and the Lamplighter win the tutorial only 76% and 80% of the time. Every
+class wins the four-member fights. The fix is the light classes' rank 1 and 2 kits for those fights,
+not the fights' numbers, and it's still to do. The AI used every skill open at rank 5 except the
+Skald's Inspiration.
+
+The turn-based engine and its simulator are gone; `--simulate` is the real-time one.
 
 ### Tuning
 
-How to tune one that's off, in this order (§7): the supports' dice and the round they start, since
-an ally is the gentlest way to change a fight without changing it; Focus (a foe's `FocusDrain`, then
-the kits' costs and cooldowns); foe hit points, which change how long a fight lasts without
-changing what each turn feels like; foe to-hit, which changes how often anyone goes down; damage,
-since one more point a hit is a lot at these levels; and waves and `EndsAfterRounds` last, since
-they change the shape of the fight. A boss gets its AC and hit points moved, not its attacks.
-`EnemyMind`'s weights are how everyone behaves, not how hard a fight is, so they move only when
-someone's doing something silly. Tune on 600 runs or more, since 200 is about three points either
-way, and confirm on 200.
+How to tune one that's off, in this order (§9.2): the supports (their dice, their start and how
+often); foe hit points, for how long a fight lasts; foe to-hit, for how often anyone goes down;
+telegraph lengths, for how fair the big hits are; damage; and waves and time limits last. Tune on 600
+runs or more, since 200 is about three points either way, and confirm on 200. The tuning ran with the
+anim stream's `clips.json` copied into the build's output, so blows landed when the real clips say.
 
-The rows retune started from every story fight won 100% of the time and the Soul-Bound, the AC 13
-Shadowstep, going down in up to 99% of the Thornmother's. Three things were silly first, and are
-`EnemyMind`'s: nobody ever left the front row, so whoever had the least armour took every swing;
-a hurt rogue stepped back past a foe and then drank its potion, so the swing dropped it first; and
-the wraiths dodged rather than hit, since every foe in front counted as one beside you. With those
-fixed, the numbers that moved:
+In real time a party lands several blows for every one it landed in a turn, and a foe swings two or
+three times a round, while the party's hit points stay what the sheet says. So every stat block has
+three real-time levers, read by nothing turn-based:
+- `EnemyDefinition.HpScale`: its hit points as a multiple of its hit dice's average (4.5 by default).
+- `DamageScale`: the share of what its blows roll that they do (0.23 by default).
+- `HitShift`: what it adds to its attack rolls (+10 by default).
+
+A surer, lighter blow is the point of the last two. Against a stream of swings, armour decides almost
+everything: at +4 a wolf hits AC 13 1.7 times as often as the Swordhand's AC 19, but at +14 only 1.2
+times as often. So a fight a plate-wearer finds fair is no longer a rout for someone in leather. Blows
+that light mostly do 1 (the least a hit does), so at these levels hit points and to-hit are the levers
+that move a fight; the damage scale only starts to matter above about a third.
+
+| Foe | Hit points × | Damage × | To-hit + |
+| --- | --- | --- | --- |
+| Sea-wraith | 9 | 0.23 | 10 |
+| Red Gull thug | 7.5 | 0.24 | 8 |
+| Bosun Grell | 8 | 0.25 | 8 |
+| Gloomfang wolf | 7 | 0.25 | 10 |
+| Gloomfang whelp | 3 | 0.18 | 10 |
+| The Thornmother | 10.5 | 0.22 | 10 |
+| Hollowed footman | 7 | 0.36 | 1 |
+| Hollowed hexer | 7 | 0.48 | -2 |
+| Hollowed sapper | 9 | 0.8 | 3 |
+| Sapper chief | 9 | 0.8 | 2 |
+| Kael | 9 | 0.45 | 8 |
+
+This second pass started from engine-core's first:
+- 2 of 8 fights were in band on Balanced; the rest were won 98 to 100% of the time.
+- The Soul-Bound went down in half the fights.
+- You pressed a skill every 4 to 8 s, though one was ready only 10 to 70% of the time.
+- A foe lasted 14 to 27 s from its first wound to its fall.
+- The classes spread from 68 to 100%, and the damage classes dealt less a second than the front line.
+
+What moved, and why:
+
+- **The conversion.** The tables' CD 1 to 4 are now 3, 6, 9 and 12 s, a turn each (`SkillCatalog.Cd1`
+  to `Cd4`), not 6, 8, 12 and 16. AQW's fillers come round every 2 to 6 s and its big skills every 10
+  to 20, and at the old numbers a full bar offered a press only every 4 to 6 s.
+  - Heals stayed at 6 s (Cure Wounds, both Healing Words, Mend, Cauterise, Honey Salve) and Second
+    Wind at 16; otherwise the healers in your place won everything.
+  - The Swordhand's Cleave became a 3 s filler (CD 1), so the story's own class has a skill to
+    press every 2.5 to 3 s from rank 1.
+- **Concentration** is saved against at most once a turn. Hit two or three times as often as at the
+  table, Hex, Hunter's Mark and Moonbeam lasted seconds, and the AI paid for them again and again.
+- **The party AI** values a defence by how many foes are on whoever it guards, and half again under
+  half health. Smoke Step had been worth less than its price, so it was never used; Action Surge's
+  worth went up to 14 for the same reason.
+- **Threat.** The Shadowstep makes 60% and the Lanerunner 85%. At the front with Sneak Attack, the
+  Soul-Bound took every boss's attention and went down in 76 to 90% of the Thornmother's and Kael's
+  fights; now the Swordhand holds them.
+- **Focus.** Opportunist pays +8 a hit (from +5), and Pact +2 a second and +8 a cursed hit (from +1
+  and +6). The Shadowstep, Lodge Ranger, Lanerunner and Hexblade sat at 16 to 25 Focus with skills
+  ready and nothing to pay for them.
+- **The glass cannons** hit harder, so they kill before they're worn down:
+  - Shadowstep: Sneak Attack 2d6⁺ (from 1d6⁺, as 5e has it by third level); Backstab strikes with
+    its weapon dice twice for 15 Focus; Smoke Step's disadvantage lasts 6 s for 15 Focus.
+  - Arcanist: Magic Missile's darts 1d4 + 2 for 20 Focus, Burning Hands 20; its hit points are no
+    longer 10% under.
+  - Hexblade: Hex adds 1d8 for 15 Focus; Hellish Rebuke costs 20.
+  - Lodge Ranger: Hunter's Mark adds 2d4 for 10 Focus; Hawk Strike is free, every 3 s, 2d6⁺.
+  - Wayfarer: the empty-handed throw is 2d10; Duchess Kicks costs 20 Focus every 6 s; +10% hit points.
+  - Others: Second Hand 1d10⁺, Shield Bash 1d10⁺, Mirror Image 20 Focus every 9 s; Rooftops costs 10,
+    Command 15, Sunburst 20, Vespers 20.
+- **The sturdy and the self-healing** came down a little:
+  - Guild Battlemage: Ward is 1d6 + Int + level for 30 Focus every 12 s; Force Bolt is 2d6⁺ instead,
+    so it leads at damage rather than at not dying.
+  - Hemomancer: Blood Lash heals 1, Drain costs 30 Focus, Blood Shield is 2d6 + level every 12 s.
+  - Cauterise is 2d4⁺ for 30 Focus; Honey Salve and Cure Wounds cost 30.
+- **The fights.** The table above, from 4.5 to 10.5 times their hit dice and blows at about a quarter
+  of what they roll.
+  - The Thornmother is a Boss now, as 11-combat.md §6.1 calls her ("the first"). Her class points
+    were already a boss's, and she lasts 85 to 95 s through all three phases.
+  - The sappers' Blasting Charge fills for 2 s (from 1.5), so the back row can step out of it.
+
+What's left: the raid, the sappers and Kael are won every time.
+- With four or five of you, two healers and Help, a wipe is rare however hard the foes hit.
+- Pushing harder only puts whoever heals on the floor: healing's threat (§5.1) draws the melee foes to
+  Sera and Mira.
+- Kael's duel is nonlethal, so he'd have to down all four at once.
+
+Either a taunt in the early party or a lighter healing threat would change that; both are design
+decisions. The class spread comes from the duo fights (above).
+
+The turn-based retune, for the turn-based engine before it was replaced (kept here for its reasons, which the real-time numbers inherited), started from every story fight won 100% of the time
+and the Soul-Bound, the AC 13 Shadowstep, going down in up to 99% of the Thornmother's. Three things
+were silly first, and are `EnemyMind`'s: nobody ever left the front row, so whoever had the least
+armour took every swing; a hurt rogue stepped back past a foe and then drank its potion, so the swing
+dropped it first; and the wraiths dodged rather than hit, since every foe in front counted as one
+beside you. With those fixed, the numbers that moved:
 
 - **Supports:** Tomas's net and Sera's arrows from the trees from round 3, not 2, and the Watch from
   round 4, not 3.
@@ -879,77 +1074,206 @@ the crystal. The sappers are diggers, a point worse with a pick than a soldier w
 
 ### On screen
 
-A fight happens in the room you're in, side-on, in rows. A conversation that ends with
-`DialogueEffect.Fight` starts it when it's over, the way a shop or a journey waits for the talking
-to end, and the game's autosaved first, so a lost fight can be fought again. `World/Rooms/FightStage`
-lays the slots out across the room's fight range: your side's front and back rows on the left, the
-foes' on the right, front rows facing each other across the middle. The party walks to its slots
-and the foes standing about walk to theirs; foes who turn up fade in at theirs; guests take free
-slots on your side, and supports (Odelle's crew, Tomas, the Watch on the wall, Sera at the
-treeline) stand behind the rows with a banner saying what they'll do at the end of each round.
-Anyone else in the room steps back to the far edge to watch, or leaves by the nearest edge if the
-fight's to the death, and comes back after. The battle's song comes in, the fight's name goes
-across the screen, and the initiative dice fill the turn order in along the top a portrait at a
-time, with the supports' line at the end of it.
+A fight happens in real time in the room you're in, side-on, where everyone stands
+(`Story/11-combat.md` §2). A conversation that ends with `DialogueEffect.Fight` starts it when it's
+over, the way a shop or a journey waits for the talking to end, and the game's autosaved first, so a
+lost fight can be fought again. Nobody walks to a slot: `ExploreScreen.Combat` hands `BattleRoster`'s
+setups to the engine with each fighter's feet where they're standing (the party, the room's people who
+turn, the guests who are here), and `World/Rooms/BattleFloor` builds the `BattleArena` from the room's
+floor band across its fight range: the widest rectangle of floor that stays on the band all the way
+along, the encounter's places for foes who turn up (ahead of the party, round the foes who are
+there), the far end of the range on the foes' side for waves to walk in from, and the back edge
+behind the party for the supports. `--validate` checks every room a fight is fought in has floor
+enough for one. The Battle is made with the difficulty, the story's flags, you as the leader (whoever
+of the party's first if you're sitting it out), the bag, the room's dark (or the eclipse's) and sky,
+and a seed (the proof run's own). While it's on, the room's ways out, doors, triggers, scenes and
+banter wait; anyone standing about who isn't in it steps back to the far edge to watch a fight to
+yield, or leaves by the nearest edge for one to the death, and comes back after. The battle's music
+comes in with its stinger (`AudioManager.BeginBattle`) and the fight's name goes across the screen.
 
-The engine works each command out whole, and `ExploreScreen.CombatPlayback` shows what it caused a
-beat at a time, the way The Black Box's table read its round a line at a time. `ShownFight` keeps
-up with what's been shown, so the bars, the turn order and the death saves never get ahead of the
-picture. `ExploreScreen.CombatCues` is what each beat looks and sounds like:
+**The loop** (`ExploreScreen.CombatLoop`). The screen keeps the fight's shown time and steps the
+engine in its 20 ms ticks until it's a tick ahead, so every figure is drawn between its last two ticks
+and every `BattleEvent` is played when the shown time reaches the tick it happened on. Under the proof
+run the shown time moves exactly a sixtieth of a second for each drawn frame (lockstep), so its
+captured frames are evenly spaced. Every fighter's walker is put where the engine has them each frame,
+turned the way it has them facing, walking while they move, in the ready stance (`InFight`) with the
+engine's weapon kind; a crowd standing almost on one spot is drawn eased a few pixels apart across the
+room so it doesn't heap up (only the drawing moves). The camera follows you. A blocking tip, the pause
+menu and the panel at the end hold the fight.
 
-- **A Shift** is a walk to the new slot, swapping with whoever's there.
-- **An attack** winds up, then lunges, or lets fly (an arrow, a fire bolt, a frost ray, an eldritch
-  blast, a flask lobbed in an arc, each turned to where it's going and trailing its colour). Its
-  log line goes in as it lands, with the sparks in the damage's colour, the damage's sound, the
-  target flashing red, recoiling and hurt, and a small shake (a bigger one, gold sparks and
-  CRITICAL! for a critical). Then the number pops in the big Spectral digits as the bar drains. A
-  miss is a sidestep and MISS.
-- **A spell** lifts the caster's hands in a cloud of its colour; a save shows radiant light falling,
-  a burst, or the vines, and SAVED or FAILED over whoever made it. Healing rises in warm motes with
-  its number.
-- **Going down** is the downed pose and DOWN!, then the death saves over them and on their portrait:
-  three sockets for successes, three for failures. Help or healing gets them up. A foe who dies fades
-  off the map in grey motes; one of yours who runs out of death saves has fallen, faint on the
-  ground, for the rest of the fight.
-- **The Soul-Link** flickers violet as it charges, gold motes rise off the two of you, and full it
-  glows and says READY; the strike is the two of you winding up and lunging together in a fall of
-  gold. The Soul-Bound's lines come up over their head the way banter does.
-- **A turn** starts with its banner (YOUR TURN, or whose it is) and the camera going to them. A
-  foe's turn waits a moment so its banner can be read, then EnemyMind plays it, at the same pace.
+**The cues** (`ExploreScreen.CombatCues`) are played on whoever they happen to, all at once, never in
+a queue:
 
-On your turn the bar along the bottom is whoever's turn it is: their portrait, health and Focus,
-six buttons on 1 to 6 (the auto attack, three skills, the ultimate and a potion, each with its Focus
-cost and any cooldown), a small strip on 7 to 0 for Dodge, Help, a throw and an elixir, the
-Soul-Link sigil (click it to strike when it's charged), and END TURN. Over it are the action's
-circle, the bonus action's triangle, the reaction and the Shift pip, each pale for what the thing
-you're pointing at would spend. Plates glow under every slot; picking or pointing at a skill lights
-the plates it can reach, so the row a melee swing can't get past shows plainly, and tints whoever
-its shape would catch. Chevrons mark where you can Shift, and pointing at one rings any foe that'd
-get a swing at you for leaving the front. Pointing at someone shows the card: their health and
-armour, what's on them, and what a click would do, with the engine's own odds ("72% TO HIT",
-"4 TO 11 SLASHING", "DC 13 DEX SAVE  ·  58% THEY FAIL"). Anything that can't be done says why, in
-the engine's words ("Needs 25 Focus.", "Ready in 2 turns."). Over each foe is its health, and once
-you've seen it do something, what it means to do next. Everything on the screen has a card. L
-shows the log; the tips come up on the right.
+- **A move** (`ActionStarted`) plays its clip on the mover (`WalkerSprite.PlayMove`), the swing's
+  whoosh timed to peak on its blow (`CombatSounds.SwingLeadMs`), or for a spell the school's cast
+  sound and a glow in the hand until it leaves. The engine times every blow to its clip's impact, so
+  the hit lands on that frame. A hit-stop holds a figure's clip for a few frames while the engine goes
+  on; afterwards the clip plays a little faster until it's back in step, so a combo's next blow still
+  lands on its frame.
+- **A telegraph** holds the foe's wind-up with a glint and the warning sound, and puts the move's
+  ground marker (`CombatEffects.Mark`: a ring, a line or a cone the size of its area) on the floor,
+  filling until the blow and resolving on it; an interrupted one goes. A cast with a cast time plays
+  the caster's channel and its glow.
+- **What flies** (`ProjectileLaunched`): an arrow or bolt, a school's bolt, or a beam of lightning,
+  from the hand to the target, timed to arrive on the engine's tick.
+- **A blow landing** (`Damaged`): the hit-stop on both, the white flash, the squash and the knock
+  (`WalkerSprite.TakeHit`), sparks where the weapon meets the body or the school's burst, the weapon's
+  or the school's sound with the critical's over it, the number (white, gold and bigger for a
+  critical, red on the party, small and tinted for a tick), the flinch unless they're mid-move, and a
+  shake only for a heavy skill, a critical, a kill, a big blow on you or a boss's slam, never an auto
+  attack. A miss, a dodge or a block is MISS, DODGE (a sidestep) or BLOCK (a clash and the block clip)
+  with its sound; a save is RESIST. Healing is the green number, a glow and a green wash. An aura going
+  on is a small glow on the figure; the HUD shows the aura itself.
+- **Life and death.** Knocked down and up, Downed (the collapse, staying on the floor), death saves,
+  back up, and a foe's death: its die clip, a held beat, then a fade in motes. One of the party fallen
+  for the rest of the fight stays on the floor, faint. A guest who falls back or a foe who yields
+  fades out.
+- **The rest.** Someone joining fades in where the engine has them; a support swings or shoots from
+  behind the party (its banner lit, its ring filling to its next turn, its arrow carrying the blow); a
+  boss's phase puts its name across the screen with a flash, a burst, the boss sound and a slam; a
+  bark is a line in a lane of its own under the frames at the top of the screen rather than over
+  whoever said it, so it never sits on a nameplate, the numbers or a frame (it waits while a
+  banner's up). The lane doesn't add the speaker's name: the engine's lines name who they're about,
+  but for a boss's phase line ("Thorns split her hide..."), which comes with that boss's phase banner
+  and sits just under its frame. The Soul-Link charging is gold round the two of you; the win is
+  everyone's victory pose.
+- **Keeping it legible.** Each number and word over the room holds a box of its own on the screen,
+  as big as it's drawn (the pop and a critical's bounce in it, with 8 px clear either side), and is
+  drawn inside it (`DamagePopups.Draw`), so none is drawn over another. None is placed on a frame of
+  the HUD (or its auras), a nameplate (the target's chevron and its hit points included), a
+  support's banner, a bark, the log or the banner while it's up. A new one takes the nearest free
+  place to the top of its fighter's nameplate (or your head): up first (at most 96 px past where it
+  would rise to), then aside (at most 96 px), never below where it starts, and not nearer someone
+  else's nameplate than its own while there's anywhere else; further (240 px up, 192 aside) only
+  when there's no room near at all, as when the phase banner is across the fight. Once up, one keeps
+  its place, rises and follows its fighter if they move: the older ones are placed first each frame,
+  so a new one never pushes one you're reading, and a pop only grows into room nobody holds. If one
+  of those things comes over it (a banner coming up, a telegraph appearing over a nameplate, another
+  fighter's nameplate sweeping across), it's nudged clear a few pixels a frame. With no room near,
+  one that's only just come up (under 0.35 s) is moved at once, or if it's a number with nowhere at
+  all, added into a running total of the same kind over the same fighter, which pops again with the
+  sum; one that's been up longer, or a word with nowhere, fades out where it is in a quarter of a
+  second, under whatever came over it, since moved far it would read as a second hit. A new one with
+  no room waits until there is some. A callout (a skill's name, INTERRUPTED, TAUNTED, DOWN!) is
+  smaller than it was and waits while a banner's across the middle (the fight's name, a boss's
+  phase); anything that's waited 2.5 s is dropped. The supports' banners go faint while that
+  banner's up, so they don't show through it.
 
-When the last foe's beaten the panel comes up with the experience, the gold and what the fallen
-carried (each foe's `LootTable` and the encounter's, rolled into the gold and the bag), the
-encounter's `Victory` flag is set, everyone who's down or fallen gets up on 1 HP, and its `Then`
-conversation plays. Nobody in the party dies for good. Lose a fight with a `Lost` conversation and
-that plays instead, everyone back on 1 HP; lose any other and it's `GameOverScreen`. A foe who died
-stays off the map for the rest of the visit, and its presence flag keeps it off after that. There's
-no saving mid-fight, and no inventory: what's worn can't change in the middle of one.
+**The HUD** (`ExploreScreen.CombatHudView`, drawn by `Components/Realtime/CombatHud`, below) is built
+from the engine every frame: your frame (the leader), the party's rows, your target's frame with its
+cast bar and auras, the boss's wide frame while one's in the fight, the hotbar from `Battle.Bar(you)`
+with its cooldown and GCD sweeps, reach, cost and why not, your cast and swing over it, the Soul-Link
+sigil on 7, and a nameplate over everyone else with a foe's telegraph filling over its head and the
+ring under your target. The card for whoever the mouse is on in the room is the screen's own
+(`ExploreScreen.CombatCards`); the HUD draws its own for a slot, the sigil or an aura.
 
-The first fight, the wraiths at sea, is marked `Tutorial`: the combat tips come a lesson at a time
-on your turns (the rows and who can reach whom, Shift, attacking, Focus and the skills, the bonus
-action once the action's spent, allies, ending the turn, the Soul-Link the first time it charges),
-and with tips on, whatever each is about pulses gold until you've done it: the plates, the foes,
-the button, END TURN. In any other fight the same tips come once, the first time their moment does.
+**Input** (`ExploreScreen.CombatInput`, §2.3 and §7.1). Everything you do is a `BattleCommand` for
+the leader, so the engine owns where you are. A click on a foe targets it, which turns the auto attack
+on and walks you into its reach; a click on one of your side targets them (and helps them up if
+they're Downed); a click on the floor walks you there; WASD and the arrows walk you while they're
+held. 1 to 6 or a click on a slot use the bar (1 the auto attack on and off, 2 to 5 a skill on your
+target or its own choice, walking into reach first if it's out of reach, 6 the bag's best healing
+potion), 7 or the sigil the Soul-Link Strike; Tab the next foe, nearest first; T your target's
+target; Escape clears your target, and with none it's the pause menu; L the log; Alt everyone's
+numbers. The HUD is hit-tested before the room. Something that can't be done says why over the bar.
 
-The proof run has `ProofAutoplay(on, speed)` to have EnemyMind play the party too (the panel at the
-end goes by itself), `ProofAimAtFighter(id)` and `ProofAimAtSlot(slot)` to point,
-`ProofPressAbility(id)` to pick a slot, `ProofClick()` to click, `ProofShowLog(shown)` and
-`ProofContinue()`, and `ProofInFight`, `ProofYourTurn` and `ProofFightOver` to wait on.
+**The end.** When the engine's won or lost and everything's been shown, the panel comes up after a
+moment: the experience, the class points (`ClassRanks.AwardFight`) and any rank or level gained, the
+gold (with what was lifted mid-fight and the party's share) and the loot into the bag;
+`Battle.ApplyToParty` writes the hit points back, the jingle plays (`AudioManager.EndBattle`), and
+dismissing it sets the fight's `Victory` flag, gets anyone down up on 1, heals what the difficulty
+says after a story fight, and plays the `Then` (or `Lost`) conversation. A loss with no `Lost` script
+is the game-over screen with its retries; WIN THIS FIGHT hands the fight to the party.
+
+**The options** (`OptionsScreen`, §7.3): the screen's shake (full, reduced, off), hit flashes and
+damage numbers, taken as the fight starts and again every frame, so changing them from the pause
+menu mid-fight works at once.
+
+**The lessons** (`ExploreScreen.CombatTutorial`, §7.2) come one at a time, each once a game, at its
+moment: what a fight is (holding everything while it's up), then picking a foe while you've none,
+the auto attack once you've one, your first skill once your first swing lands, the cooldowns and the
+global cooldown just after the skill goes off, Focus and your class's way of filling it a moment
+later (or as soon as a skill's too dear), the potion the first time you're hurt (or a while after),
+a foe's first telegraph, the Soul-Link when it first fills, a friend down, the allies, walking and
+the win. The tutorial fight at sea is where they nearly all come; any other fight gives the ones
+not yet seen the first time their moment comes. Each lesson's card holds the fight
+(`TutorialTip.HoldsFight`) and puts a gold pulse round what it's about (the foe, slot 1 and the swing
+bar, slot 2, the skills' sweeps, the Focus bar, the potion, the foe winding up, the sigil), but the
+keys and the mouse still work: doing what it says (clicking the foe, pressing 2, drinking) puts it
+away and the fight goes on, and so does GOT IT. The Focus lesson's body has a slot, `{focus}`, that
+the fight fills with the leader's model ("Yours fills as your blows land, and more on a critical.").
+
+**The fields** (`Combat/EncounterCatalog.Field`, `ExploreScreen.Field`, §2.1) are foes who keep a
+wild room once the story's past them: three gloomfangs in the Mirewood's deep wood once the scene with
+the pack at its edge is over (`a1-c2-01`), two Hollowed footmen at Thornbridge's river once Chapter 3's
+done (`a1-c3`; not straight after the raid, while Mira's still talking there), and the Old
+Crown Vault's four constructs, each a fight of its own, asleep until they're woken. Their names are
+red. Clicking one starts its fight where everyone stands, with it as your target, so your auto
+attack walks you in; the wolves and the Hollowed come at you by themselves when you come within
+120 world pixels (not in the first two seconds in the room or after a fight, so a room that's just
+filled doesn't pull you straight back in). Each is a `Random` encounter worth a random fight's
+experience and 15 class points, with its foes' own loot. A field that's beaten is back a minute of
+play later, or at once if you leave the room and come back. Its foes are the room's npcs: the vault's
+constructs are in the zone file already, and the others the table puts down (`FieldGround`), since
+the zone files are written by `tools/rooms`; `--validate` checks every field against its room and its
+floor. Losing one is the game-over screen with its retries, as any fight without a `Lost` script.
+
+**The proof run** plays every story fight in real time: the party's AI drives the leader too
+(`Battle.LeaderAutoplay`), at 1x on the lockstep clock. It takes `fight-<id>.png` at the first busy
+moment from a few seconds in (several people mid-move and numbers in the air) and `fight-<id>-won.png`
+on the panel, and for the Red Gulls and the Thornmother films three seconds of every second frame into
+`rt/`. The tutorial at sea puts its first three lessons up even though the run's tips are quiet,
+takes each card's shot (`lesson-target.png`, `lesson-attack.png`, `lesson-ability.png`) and does what
+it says, as a player would: the pretend mouse clicks the nearest wraith (`combat-target.png` is the
+target picked), GOT IT, and 2 for the first skill; then the AI plays on, and the log's shown later
+(`combat-log.png`). A fight the run loses is retried like a player would: from the autosave, and
+after two losses, on Story.
+
+**The fight stages** (`LegendQuestGame.ProofArena`, `ExploreScreen.ProofArena`) are run on their own:
+`--proof <dir> Arena`, `Boss` or `Classes`. Each bout is a fresh game the way the story has it at
+that fight: you (a Swordhand, Caleb), the Soul-Bound (Wren) and the companions who've joined by
+then, at `LevelTable`'s level and the class rank the story's fights before it give, in the room the
+fight's fought in, with the story's flags up to it, and the save made as the fight starts, so the
+room starts it as it loads. The party's AI fights for everyone. Each bout saves, once each, the
+fight's start, the thick of it, the bar's cooldowns just after your first skill, a telegraph's
+marker part filled, each boss phase's banner, a friend downed and being helped up, the Soul-Link
+Strike, and the panel. **Arena** fights the Red Gulls (filming their melee from Grell's first Hook Pull, every second frame,
+into `seq/`, to see how a crowd stands round its targets), the gloomfangs, the raid (filming the
+Hexer's first Hex), Kael's duel (filming his Smoke Bomb and Cunning Disengage) and the sappers, then
+the fields: the Mirewood's pack coming at the party on the path, the room cleared, the party resting
+(`field/wolves-resting.png`: the run takes them to half first, and writes their hit points before and
+after), and the pack back, on its own spots,
+a minute later; and, after a look at your character sheet (`field/construct-sheet.png`: the kit's icons,
+the rank locks, the class points), a vault construct pointed at (its red name, the hand) and clicked. **Boss** fights
+the Thornmother through all three phases with the Lodge's wardens on the lip, and films her first
+Thorn Burst every second frame into `seq/`. **Classes** puts seven classes in your place (Swordhand,
+Arcanist, Lightbearer, Warden, Hemomancer, Lodge Ranger, Hexblade) at rank 5 in the raid on Thornbridge (the
+longest of Act 1's fights), presses each of their four skills as soon as it can go, through the same
+code keys 2 to 5 use, with a shot of each, and
+films the Swordhand, Arcanist and Warden ultimates into `seq/`. It also films Riposte, Second Wind, Raise
+Shield, Unbroken Oath, Hex and Armour of Shadows for 1.5 s from the moment each starts (`ArenaPlan.FilmSkills`). When somebody stood level with
+or in front of the leader, drawn over the move, the next go with nobody there is filmed too (`-clear`). A foe move with no
+telegraph is filmed the same way from when a foe starts it (`ArenaPlan.FilmFoeSkills`). A bout that's lost is fought again on the next
+seed, three times at most, and one that runs past three minutes is given up on, each with a line on
+the error stream.
+Set `LQ_MOVE_ONLY=repaired-` when running Moves to isolate the repaired Oath, Riposte, Hex
+and Smoke Bomb takes through the runtime composer.
+
+| File | What it is |
+| --- | --- |
+| `Screens/ExploreScreen.Combat` | Starting a fight in place and ending it: the roster, the arena, the Battle, the bystanders, the panel and the rewards |
+| `Screens/ExploreScreen.CombatLoop` | The fight's clock, stepping the engine, placing everyone, keeping clips in step |
+| `Screens/ExploreScreen.CombatCues` | What each event looks and sounds like, on whoever it happens to |
+| `Screens/ExploreScreen.CombatHudView`, `CombatDraw`, `CombatCards` | The HUD's views from the engine, drawing the fight, the card for someone in the room |
+| `Screens/ExploreScreen.CombatInput` | The mouse and the keys as BattleCommands |
+| `Screens/ExploreScreen.CombatAllies`, `CombatTutorial`, `CombatProof`, `ProofFights` | The supports, the lessons and their gold pulse, and the proof run's fights |
+| `Screens/ExploreScreen.Field`, `Combat/EncounterCatalog.Field` | The fields: their foes put down, red names, a click or coming near to fight, and the room filling again |
+| `Screens/ExploreScreen.ProofArena`, `LegendQuestGame.ProofArena` | The Arena, Boss and Classes proof stages |
+| `Screens/ExploreScreen.Debug` | F9 and F10 in debug builds: the next class, the next rank |
+| `World/Rooms/BattleFloor` | The arena from a room's floor band, and its check |
+| `Combat/FightRoster`, `Slot`, `CombatStats` | A fight's starting foes and their ids, a foe's place when it isn't in the room, and a party member's numbers from what they wear |
+| `Components/CombatLog`, `CombatCard`, `TurnBanner`, `CombatResult`, `SupportBanner` | The log, the card, the banner for the fight's name and a boss's phase, the panel at the end, and a support's banner with its ring |
+| `Components/CombatEffects`, `DamagePopups`, `ScreenShake`, `CombatStyle`, `CombatArt` | What's thrown about, the numbers, the shake, the colours of each kind of damage, and the fight's sheets |
 
 ## Conversations
 
@@ -1067,7 +1391,7 @@ they did before there were tips.
 
 | File | What it is |
 | --- | --- |
-| `TutorialTip` | One tip: its id, its title, its words, the keys it teaches, where its card goes (`TipAnchor`), what it's about (`TipTopic`), and whether it holds everything until it's read (only the first fight's does) |
+| `TutorialTip` | One tip: its id, its title, its words, the keys it teaches, where its card goes (`TipAnchor`), what it's about (`TipTopic`), whether it holds everything until it's read (only the first fight's does), whether it holds a fight while the keys still work (the fight's lessons, `HoldsFight`, which never go by themselves), and what a slot in its words says when the game has nothing more particular (`Fill`; HOW TO PLAY shows that) |
 | `TutorialCatalog` | Every tip, checked when the game starts like the other tables: no two with one id, a title that fits on its card, no more than 120 letters of words and six keys, and every id the game calls by name in the table. A wall of text stops the game before it can turn up mid-play |
 | `Tutorials` | The tips for one game: which have been seen (kept in the save, in `SaveData.Tips`, so it's once a game and a new game on another slot teaches it all again), the one that's up and the ones waiting. A tip counts as seen the moment it comes up, so quitting with one on screen doesn't bring it back. It draws nothing; `Show` puts one in line, `Complete` says you've done what it teaches |
 | `TutorialPanel` | The card: cut from the forms' panel at the party cards' size, the title in gold, the words in bone, the keys on ivory caps (`KeyCaps`), and ENTER · GOT IT in the corner. A gold edge flares as it comes in and settles, so the eye goes to it once. It rises into place, or drops for the ones along the top |
@@ -1086,7 +1410,8 @@ they did before there were tips.
 | Something to say | The first time one of the party has a gold "!" over them, or something to say with you beside them |
 | Waiting at the Flagon | The first time anyone's waiting at camp |
 | Every control | Once you've had five tips: Esc, then HOW TO PLAY |
-| The fight's and the bag's | Written, and waiting for the screens they're about: `combat-start` to `combat-victory`, `inventory-open`, `inventory-equip`, `inventory-potion` and `loot` |
+| The fight's lessons | `combat-start`, `combat-target`, `combat-attack`, `combat-ability`, `combat-cooldown`, `combat-focus`, `combat-potion`, `combat-telegraph`, `combat-soul-link`, `combat-downed`, `combat-allies`, `combat-move` and `combat-victory`, at the moments Combat, On screen gives |
+| The bag's | `inventory-open`, `inventory-equip`, `inventory-potion` and `loot` |
 
 The conversation's tips (going on, answering, the dice) and the wheel are only in HOW TO PLAY: a
 conversation has the whole screen, and there's no single moment to say the wheel zooms. The map
@@ -1094,7 +1419,8 @@ screen notices the moments in `ExploreScreen.Tutorial.cs`, since nearly all of t
 already knows every frame (who's nearest, who's marked, what you're to do next), and the few that
 are something you do (talking, using something, opening the map) tell it from where they happen.
 The proof run keeps the tips quiet (`Tutorials.Quiet`), so its shots are the same as they were and
-nothing waits on a press it can't make; `ProofTip` puts one up for a shot of its card.
+nothing waits on a press it can't make; `ProofTip` puts one up for a shot of its card, and the
+tutorial fight puts its first three lessons up the same way.
 
 ## The walker
 
@@ -1181,6 +1507,148 @@ towards you or away. `ExploreScreen` dresses each party member in what their `Eq
 (`Paperdoll.GearOf` reads each item's `Layer`), and `Paperdoll` checks every layer is there for
 every build when it loads, and that every item's `Layer` is one it has.
 
+### Fighting moves and impacts
+
+The real-time fight drives a figure by moves rather than poses. `WalkerSprite.PlayMove(name,
+restart, speed, hold)` plays any clip by name (`auto-two-hand-2`, `skill-wizard-fire-bolt`, `hurt`,
+`knockdown`, `die`), starts it again if it's the one playing, and returns the clip, whose events
+(`Clip.Events`, `FirstEvent("hit")`) say when its blows land. As playback crosses each event the
+figure fires `ClipEvent` (once each time round a loop), so the screen lands the number, the flash
+and the sound on the frame the clip does. A clip that's played out goes back to `ready` in a fight
+(`InFight`) or `idle` out of one, unless it holds (a death, a knockdown until its get-up). A missing
+clip falls back to the nearest one there is, so a fight never stands still for want of one.
+`WeaponKind` is the kind of weapon the engine says they swing. The old `Play(pose)` still works.
+
+`ClipTrack` eases each key as it says (`smooth`, `in`, `out`, `back`, `hold`, `linear`), with the
+same maths as `tools/rig/clips.py` to the fourth decimal place, and `Skeleton.Solve` carries a
+bone's stretch to its children's joints the way `skeleton.world()` does.
+
+`Characters/Motion` stages each blow on the figures themselves, with the numbers in `Feel` (the
+feel spec): a hit-stop that freezes the attacker and the target alone for 3 to 14 frames
+(`Feel.HitStopFrames`), the target shaking a pixel or two and tapering off, the attacker creeping on,
+the world going on round them; a white flash in the figure's own shape, 2 frames (4 on a critical),
+then an element's tint for a spell (`Silhouettes` makes a white copy of each piece once); a squash
+that springs back, and a knock away from the blow (`TakeHit` does all of these at once). Through a
+clip's `trail` windows the weapon smears longer along its blade and leaves a fading ribbon from its
+base to its tip, sampled four times a frame from the clip so a fast swing stays a smooth arc
+(`WeaponTrail`, drawn additively by `RibbonBatch`). The skirt and a cape swing after the body on
+damped springs (`Spring`), held still through a hit-stop. Hair is painted into the head piece, so
+it moves with the head. A creature drawn from a sheet (a sea wraith, a Gloomfang, the Thornmother)
+plays the same names as procedural motion on its frames (`CreatureMotion`): a wind-up that crouches
+and pulses red, a lunge that stretches toward its target, a squash when it's hit, and a death that
+flashes, is knocked back, tips over, holds and fades into motes.
+
+`Components/CombatEffects` draws what flies about: sparks along the swing and the arc of the blow
+(a crescent for a blade, a ring for a blunt blow, a streak for a thrust), a burst for each school
+(fire, frost, lightning, radiant, necrotic, force, psychic, nature, thunder, poison, blood), bolts
+with ribbons, beams, a charge in the hand, dust when a body lands, death motes, and ground markers
+(a ring, a line and a cone that fill over their time and flash when they resolve). Its shapes are
+made when it loads (`Particles/EffectTextures`), so there's no art for them. `ScreenShake` adds
+trauma by cause (`ShakeCause`: none for an auto attack, 0.25 for a heavy skill, 0.4 for a kill, 0.2
+more for a critical), kicks the picture a few pixels the way a heavy blow went, and has a strength
+(full, reduced, off). `DamagePopups` colours its numbers by what they are: white dealt, gold and
+bigger with a bounce for a critical, red taken, green with a "+" for healing, grey words for MISS,
+DODGE and BLOCK, smaller tinted ticks, and at most six over anyone, the rest merged into a running
+total; it gives each a place of its own and keeps it there (what to keep off and where each
+fighter's nameplate is come from the screen), and holds the callouts while `Holding`. `Settings`
+has `ScreenShake`, `HitFlashes` and `DamageNumbers`, all on to start with.
+
+`--proof <dir> Moves` films all of it in a room of its own, a sixtieth of a second for each frame
+drawn whatever the real clock does, into `<dir>/moves/<take>-NNN.png` (every second frame): each
+weapon kind's auto attacks, some skills, a critical, a block, a dodge, a knockdown and get-up, a
+death, each creature's wind-up, attack and death, each ground marker, every school's bolt and the
+numbers. It also writes `moves/samples.tsv`, the clips sampled every frame, to check the easing
+against the Python's.
+
+Held items retain their standalone alpha, grip and hold transform. Near and far
+columns become independent weapon and offhand parts, and recipes carry an Offhand column.
+Complete transparent cloaks retain their supplied alpha; legacy cloaks painted on the
+mannequin use the background-difference cut. Armour islands are reassigned along the
+painted figure. A hand's main component is the one at its wrist, so a larger detached
+blade or bow cannot replace the fist. A clipped sheet cell fails unless `--force` is given.
+
+`tools/rig/check_parts.py --json <file>` records raw measurements and findings. Its exact
+allow-list gives a visual reason and an RGBA fingerprint for each reviewed texture;
+changed pixels invalidate the exception. Dark outlines, ear pairs, freckles and painted
+coat gaps need review rather than being treated automatically as damaged art.
+
+### The fight's clips
+
+Clips may declare `behind: [[start, end, [bone, ...]]]` in seconds. During each
+half-open window those bones and their attached items draw immediately before the head,
+in their original order; this takes priority over `front`. The near weapon also draws
+before the head at rest, so a tall staff cannot cover the face while its wrist is low.
+A forward cloak sweep uses `layer: {"cape": "before-head"}`; `clip_strip.py --cape <id>`
+honours the same field. These fields change draw order, keeping lengths and hit, release
+and recover event times intact.
+
+
+`tools/rig/combat_clips.py` makes the fight's clips, and `tools/rig/clips.py` adds them to
+everything else it writes into `clips.json`. There are three auto attacks for each of the nine kinds
+of weapon (`auto-<kind>-1` to `-3`: for a sword, a chop over the top, a rising backhand and a
+lunge), and a `skill-<id>` for every class skill that isn't passive or a weapon auto. There are also
+`telegraph-<kind>` (a held coil that loops), the rigged foes' moves (`foe-<enemy>-<move>`) and the
+reactions: `block`, `dodge`, `hurt`, `hurt-big`, `knockdown` and `getup`, `downed`, `die`, `revive`,
+`victory-<kind>`, `ready` (with `ready-<kind>` for each weapon's guard), `cast`, `channel`,
+`drink-potion` and `soul-link-strike`.
+
+Each skill clip comes from an archetype with its own numbers. The archetypes are a heavy blow, a
+combo, a leap and slam, a spin, a dash, one- and two-handed casts, a throw, a war cry, a shield
+bash or slam, a reach to an ally, a transformation and so on.
+
+Where an archetype would make two skills look alike, the skill has a move of its own that says what
+it does. Raise Shield raps the sword on the shield and lifts it high. Hold the Line stamps down
+into a wide stance behind the shield, and Vigil kneels with the sword planted. Rally sweeps the
+blade up from low and pumps it, while Call the Order is a knight's salute. Rum Ration is a swig and
+a toss, Honey Salve a dip in the pot and a smear, and Angry Hive the smoker shaken overhead. Haste
+winds the free arm round in a big circle like a clock's key. Read the Wound hunches over with the
+head down and the hand at the chin. Cauterise presses down low and snatches the hand up to the
+shoulder, and Warm Hands flings the arms wide, one forward and one back. Ward is traced from low to
+high and set up over the ally, and the Hexer's Hex is thrust out and wrenched back to the chest. The
+casts that shared a style have their own: Stop is raised high and flat, Eldritch Blast is drawn back
+by the ear and driven out, Cinder comes from the lips, Moonbeam is pulled down from the sky, and
+Sanctuary, Vespers and Sunburst set the lantern low, lift it to the bowed head and sweep the blade up
+from the hip. A hand is always drawn as a fist, so a move says what it does with the arm and the
+body, never with the fingers. These moves keep the archetype's frames up to their `hit` or
+`release`, and its length, so the fight's timing doesn't change.
+
+A pose gives each hand's turn between -180 and 180 degrees, so `seq()` takes each hand the shortest
+way round over the whole clip (`unwound()`). A spear or a lantern doesn't spin a full turn between
+two keys that are only a few degrees apart. A swing that is meant to go the long way round is listed
+in `OVER_THE_TOP` and keeps its keys as they are: the dagger's third, which brings the blade forward
+over the head and down (the third auto, Backstab and the last blow of Shadow Dance).
+
+Each blow eases out into its coil and holds there a moment. It strikes in two or three frames at 60
+a second (ease `in`), overshoots on a `back` ease and settles. The hips and torso lead the shoulder,
+and the head comes late. On the contact frames the weapon hand is stretched into a smear, inside a
+`trail` window, and the skirt swings after the hips on a spring.
+
+Events: `hit` (one for each blow of a multi-hit), `release` (with the hand), `recover`, `land`,
+`telegraph`, `step` and `fx`, whose ids are only for show:
+
+- a charge's `glow-hand`, `glow-hands`, `glow-body` and `glow-weapon` start as the wind-up does;
+- `glint` marks the start of a hold;
+- the others are `burst-self`, `burst-ground`, `dust`, `smoke`, `spark`, `ring`, `coin` and `echo`.
+
+`python tools/rig/clips.py --check` fails on any of these:
+
+- a foot through the floor;
+- a joint bent backward;
+- a clip the fight needs that is missing;
+- a blow with no `hit` or `release`;
+- two skill or foe clips that look alike (`likeness()`). Each clip is sampled at 41 points through
+  its length, the hands and the scales left out. How far apart two poses are is the widest gap of
+  any channel. The two clips' samples are lined up by time warping, so two clips that go through the
+  same poses in the same order are as far apart as their poses are, however differently they're
+  timed: the same archetype and style with other timing counts as the same move. A pair whose
+  matched gaps average under 5 degrees fails, and so does a pair whose body tracks are the same
+  keys. When two foes share one ability, one clip serves both through an alias:
+  `foe-sapper-chief-blasting-charge` is `foe-hollowed-sapper-blasting-charge`.
+
+`tools/rig/clip_strip.py` draws a clip's frames at 30 a second on a dressed figure, holding what
+that kind or class fights with. Each event is marked under its frame, and an onion skin of the
+whole move closes the band. With `--gif` it also writes the clip as an animated GIF.
+
 ## Saving
 
 Five slots, one JSON file each, under `%LOCALAPPDATA%\LegendQuest\Saves`: three numbered ones
@@ -1240,27 +1708,44 @@ since turning the music down shouldn't depend on which game is loaded.
 
 ## Music and sound
 
-None of it was recorded or downloaded. `tools/generate_audio.py` builds every song and sound from
-sines, wavetables, noise and a few filters, in CPython (3.12 or newer) and nothing else. The
-oscillators, filters, reverb and song mixer are The Black Box's.
+The sound effects are built by `tools/generate_audio.py` from sines, wavetables, noise and a few
+filters, in CPython (3.12 or newer); the oscillators, filters, reverb and song mixer are The Black
+Box's. Five of the real-time fight's sounds also have a recording layered under the synthesis, from
+the Versilian Community Sample Library below (ASSETS.md names each one). The music is composed in `tools/score/` and played on recordings of real
+instruments, from two sample libraries by Versilian Studios released under CC0 1.0 (VSCO 2 Community
+Edition and the Versilian Community Sample Library). `tools/score/fetch_samples.py` fetches only the
+instrument folders the score plays, pinned to one commit of each, into a cache outside the repo
+(`%LOCALAPPDATA%/LegendQuest-samples`, or `LQ_SAMPLES`); the recordings are never committed or
+shipped, and `compose.py` stops and says how to fetch them if they're missing. The rest is
+`tools/score`'s own, in numpy: a reader for the libraries' SFZ files, a sampler (re-pitching by
+resampling, velocity layers, round robin, an envelope, each part's timing and dynamics humanised
+from a seed), a synthesised choir for the voices the libraries don't have, a mixer with a synthetic
+hall, and mastering to a loudness with a limiter that never lets a peak past -1 dBFS. Every piece is
+written note by note on one theme, LegendQuest's: up a fifth, a step down and back, lifting to the
+sixth, and home through the flat seventh and the flat sixth.
 
 ```
-python tools/generate_audio.py                 # everything (about five minutes)
-python tools/generate_audio.py music           # the songs
 python tools/generate_audio.py sfx             # every sound effect
-python tools/generate_audio.py embers pause    # just these
+python tools/generate_audio.py pause           # just these
+python tools/score/fetch_samples.py            # once: the sample libraries (about 1.6 GB to download, 4 GB on disk)
+python tools/score/compose.py                  # every song and jingle (about five minutes)
+python tools/score/compose.py steel engage     # just these
+python tools/score/check.py                    # their length, loudness, true peak and loop seams
 ```
 
 | Song | Where | What it is |
 | --- | --- | --- |
-| *Embers* | Title, options, save slots | 56 BPM in A minor, 12 bars. A lute picking slow broken chords over a bowed drone (Am, F, Dm, Em, then F, G and an E major that pulls back round to the A), a melody on the lute an octave up for the second half, a quiet choir, a frame drum on the downbeats, wind, and a fire crackling close by |
-| *Hearthsmoke* | Lit maps | 66 BPM in D Dorian, 16 bars. Folk rather than dread: the lute rolls through the chords in eighths, a wooden flute plays a tune over the second half, and the frame drum keeps a slow walk. The major IV is what makes it Dorian, and keeps it from sounding as sad as the title |
-| *Cold Stone* | Underground | 48 BPM in C Phrygian, 10 bars. Hardly a tune: a low drone on C and G, a choir that leans on the flat second, a few low lute notes far apart, one deep boom, cold air, and water dripping somewhere in a long reverb |
-| *Meadowlark* | The Old Road and the fields round Questeria | 136 BPM in G major, in three, 48 bars. The only waltz: the lute goes low-strum-strum under a flute tune that leaps up a sixth and skips back down like a lark going up, the middle climbs to the high E over held strings, and the last time round chimes ring an octave over the tune with a tambourine. A frame drum on the downbeats, small birds either side and a breeze |
-| *Sunspire* | Sunspire Keep | 72 BPM in D major leaning Mixolydian, 18 bars. Far-off bells and two horns calling while the timpani roll in, then a trumpet plays a stately tune in dotted steps over held horn chords with a harp running up every chord; the second time the violins take it to the high D over a choir, chimes and a field drum walking it like a procession. Ends C to A, back round to D |
-| *Salt and Lanterns* | The Gull's Wager | 60 BPM in E minor with every beat in three, so it rocks like a hull, 16 bars. The lute picks low, high, middle in each beat, a flute tune that keeps lifting to the G comes in at bar 5, a frame drum knocks like the hull on a swell, and the sea rolls in and out under it all, four long waves to a loop |
-| *Steel* | Fights | 136 BPM in D minor, 32 bars. The low strings drive eighths on the bass in octaves the whole way, leaning on a 3+3+2 with the timpani, and the horns play Steel's call in octaves: D, the A a fifth up, the D an octave up. The trumpet takes it an octave higher with a choir and a field drum, the middle turns to E flat against the D with the violins climbing over stabbing horns and the lute picking sixteenths, and the trumpet and the horns throw the call out once more before the field drum rolls it round. A cymbal crashes in every section |
-| *The Hunger* | Boss fights | 96 BPM in A Phrygian, 24 bars. Steel turned inside out: the black crystal's hum throbbing under it all, the strings grinding sixteenths that catch on the semitone above, a great bell and the war drum pounding. The low brass play Steel's call bent (the fifth a tritone, and it falls onto the semitone above home instead of home), the trumpet tries Steel's theme as it was and its last note is dragged flat under them, then the choir, the violins shrieking a semitone apart, the trumpet bending the call too and the crystal's glass ringing it high |
+| *Embers* | Title, options, save slots | The theme stated in full: 80 BPM in D major, 32 bars. The harp spreads D, B flat and C over a held D while a flute calls the theme's head from far off; the horns play the theme over the strings, then the violins take it an octave up with a choir, the trumpet joining for the flat-six, flat-seven, one cadence. A bridge calls the head in B flat, G minor and E flat and climbs to the dominant over the timpani, everyone plays the theme's second half with a cymbal, and it falls quiet over the D again |
+| *Hearthsmoke* | Towns, lit maps and houses | The theme as a country dance: 116 BPM in G Mixolydian (the F natural makes it old and homely), in three, 48 bars. A strumstick strums oom-pah-pah over plucked cellos and a frame drum; an alto recorder plays the theme, the folk harp and the violins join it, a solo violin and then a clarinet play a second tune in E minor, and everyone plays the theme with a tambourine |
+| *Meadowlark* | The Old Road and the fields | The theme as a journey: 108 BPM in A major with a Lydian lift (B major in place of D), 40 bars. The violas run eighths and the basses walk in pizzicato under a light snare march; two horns play the theme, the flute has a tune of its own over the oboe, then flute and violins take the theme an octave up, the cellos and horns turn the head over, and everyone plays the theme's second half |
+| *Cold Stone* | Underground | Hardly a tune: 60 BPM in C Phrygian, 24 bars. The basses and cellos hold C under a low choir moving between C minor and the flat second; cold air, water dripping far off in a long hall. The theme's head turns up in pieces: a far horn, a low harp and the violas, the bells over tremolo cellos, a low flute coming down to C |
+| *Salt and Lanterns* | The Gull's Wager | The theme as a shanty: E Dorian in 6/8, a dotted quarter at 56, 40 bars. The folk harp rocks through each chord, the basses pluck the big beats and a frame drum knocks like the hull, with the sea rolling in and out under it, ten waves a loop. The clarinet plays the theme, the recorder takes it an octave up over clarinet and bassoon chords like a squeezebox, the cellos sing a second tune in G, and violins and recorder end it together |
+| *Sunspire* | Sunspire Keep | The theme as a royal chorale: 76 BPM in B flat major with the old modal chords (A flat and G flat), 28 bars. A fanfare of trumpets and horns over a timpani roll, then a trumpet plays the theme over the brass in chorale with the organ and the harp; the violins take it, darker, with a choir; and everyone plays it with the full organ and a cymbal |
+| *Steel* | Fights | The theme in D minor, driven: 150 BPM, 64 bars. Spiccato cellos and basses hammer eighths on each root, leaping the octave in a 3+3+2 that the bass drum and the timpani lean on. The horns play the theme, the trumpets take it an octave up over violins in sixteenths and a snare, the violins sing it long in G minor over trombone stabs, a build calls the head a step higher every two bars over tremolo strings and a snare roll, everyone plays it with cymbals, the low brass throw the head down and the violins answer in runs, and the horns play it once more under a high violin line |
+| *The Hunger* | Boss fights | The theme bent: 132 BPM in D Phrygian with the tritone (A flat where the fifth should be), 56 bars, in Steel's D so the stinger serves both. The strings grind eighths on D that catch on the E flat above, the bass drum and toms pound in half time, the timpani answer D with A flat. The low brass play the theme bent in octaves, the trumpets join over a gong, the organ and choir move through chords a third apart that shouldn't follow each other, the bass falls a semitone at a time from D to A while bells toll D and A flat, everyone plays it, and a trumpet tries the theme as it should be, in D major, and is answered bent |
+| *Victory* (`Music/victory`, once) | A fight won | About 6.5 s at 112 BPM: the brass throw the theme's head out in D major, then climb B flat, C, D (the flat six and seven home, Steel's minor turned major) to a held chord with the timpani rolling, a cymbal, a harp sweep and the glockenspiel |
+| *Defeat* (`Music/defeat`, once) | A fight lost | About 7.7 s at 72 BPM in D minor: a solo cello sings the theme's head falling instead of rising over low horns and a choir, the harmony sinking D minor, B flat, G minor to a bare D |
+| *Engage* (`Music/engage`, once) | A fight starting | About 2.7 s, in Steel's key and tempo: the strings rip up an octave and a half over a timpani roll and a tom ruff, and on the next downbeat (1.6 s in) the brass hit D minor with the timpani, the bass drum and a cymbal |
 
 Each song is an exact number of bars long and wraps its own echoes round to the start, so it loops
 under `MediaPlayer.IsRepeating` without a seam. A map's file says which song plays on it. The sound
@@ -1293,6 +1778,119 @@ shop counter.
 `SoundEffect.Play` calls as the audio tutorial, in one game service any screen can reach, with a
 master, a music and a sound volume. Each screen asks for its song as it comes on, and the manager
 fades the old one out and the new one in.
+
+### The real-time fight's sound
+
+The real-time fight (`Story/11-combat.md` §8) has its own sounds, 65 of them, each built three times
+from three seeds, in `Content/Sfx/Combat/<key>-<take>.wav`: `python tools/generate_audio.py combat`
+builds them all (under a minute), `combat/hit-axe` one of them. A blow is three layers, the click of
+contact (over in 5 ms), a body between 80 and 200 Hz, and the tail of what it's made of; a critical
+hit is a separate layer played over the blow, louder and longer, with a sub dropping under it. Five
+of them have a real recording layered under the synthesis: an anvil in `hit-heavy-blade`, `block` and
+`crit`, a gong in `boss-phase` and a bass drum in `impact-thunder`, from the CC0 Versilian Community
+Sample Library that `tools/score/fetch_samples.py` keeps outside the repo (each line in `ASSETS.md`
+names the recordings). Without that cache those five are left as they are and the rest still build.
+
+The fight drives the music and the sounds through four calls on `AudioManager`:
+
+| Call | What it does |
+| --- | --- |
+| `BeginBattle(Track battle)` | The fight's starting. Plays the engage stinger (`Music/engage`), fades the map's song out in 0.4 s and brings the fight's song (`encounter.Music`: `Battle` or `Boss`) in under the stinger, dipped until the stinger's done. Remembers which map song was on and how far it had got. A second call before `EndBattle` (a retry) keeps the first one's map song |
+| `EndBattle(bool won)` | The fight's over. The fight's song goes in 0.3 s, the victory or defeat jingle (`Music/victory`, `Music/defeat`) plays once, and when it ends the map's song fades back in from where it was. Without the jingle files it plays the old `Victory` or `GameOver` sound instead. A `PlaySong` for that map's song while the jingle plays doesn't cut it off |
+| `PlayCombat(string key, float pan = 0, float volume = 1)` | One combat sound. Turns through the key's three takes, nudges the pitch at random (up to 0.08 of an octave for swings and hits, 0.05 for the rest, 0.02 for the bar's clicks, none for the sounds tuned to the battle song), and pans it (-1 left to 1 right, from where it happened on screen). It drops the sound if the same key has played twice in the last 40 ms, or ten combat sounds have, and the big ones dip the music for 0.2 s so they land. Returns whether it played |
+| `Duck(float level, float hold)` | Dips the music to `level` (0.65 is about 4 dB down) for `hold` seconds, for anything else that has to land |
+
+`Audio/CombatSounds` has the keys and the helpers to pick one: `FamilyOfWeapon(item.Base ?? item.Id)`
+and `FamilyOfKind(weaponKind)` give a weapon family, `SchoolOf(damageType)` a spell school (cold is
+frost, acid is poison, and the three weapon damage types have none), and `Swing`, `Hit`, `Cast` and
+`Impact` make the key. `SwingLeadMs(family)` is how long before the blow lands to start the swing, so
+its whoosh peaks on the impact. When the proof run has the game silent, every call is written to
+`audio.log` (`battle begin Boss`, `combat hit-axe take 2 pitch +0.03 pan -0.40`, `jingle Victory`,
+`song Exploring from 41.2 s`).
+
+| Key | When it plays |
+| --- | --- |
+| `swing-<family>` | A weapon swung: `SwingLeadMs` before the `hit` event of an auto or a weapon skill (at once if the clip's `hit` comes sooner). For `bow` and `crossbow` it's the shot itself, played on the `release` event |
+| `hit-<family>` | That weapon's blow landing, on the `hit` event, when the roll hits (every hit of a multi-hit skill; the voice limit thins them) |
+| | Families: `light-blade` (dagger, shortsword, rapier, scimitar), `heavy-blade` (longsword, greatsword), `axe` (handaxe, battleaxe), `blunt` (mace, warhammer, quarterstaff), `polearm` (spear), `bow`, `crossbow`, `unarmed`, and for creatures `claw` and `bite` |
+| `crit` | Over the hit or impact sound, on the same frame, when the hit is a critical one |
+| `block` | Instead of the hit, when a blow is blocked (the shield's share of AC turned it) |
+| `dodge` | Instead of the hit, when a blow is dodged |
+| `miss` | Instead of the hit, when a blow simply misses |
+| `cast-<school>` | A spell's wind-up: at the start of its clip or cast bar |
+| `impact-<school>` | The spell landing on its target, on the `hit` event (a projectile's arrival); also a damage-over-time's first bite |
+| | Schools: `fire`, `frost`, `lightning`, `radiant`, `necrotic`, `force`, `psychic`, `nature`, `thunder`, `poison`, `blood` |
+| `heal` | Someone healed by a skill (not a tick) |
+| `buff` | A beneficial aura put on someone (a blessing, a stance, haste) |
+| `debuff` | A harmful aura put on someone (a curse, slowed, marked, poisoned) |
+| `aura-tick` | An aura ticking every 3 s (a burn, a bleed, a mending). Very quiet, meant for the leader and their target only |
+| `telegraph` | A foe starting a telegraphed wind-up, with its warning marker |
+| `boss-phase` | A boss changing phase |
+| `knockdown` | Someone knocked down, on the clip's `land` event |
+| `body-fall` | A body hitting the floor on a death clip's `land` event, after `death` |
+| `death` | A foe or an ally dying |
+| `downed` | A party member going down (down, not dead) |
+| `revive` | A downed party member brought back up |
+| `potion` | A potion drunk |
+| `soul-link` | The Soul-Link strike |
+| `ui-press` | A skill pressed on the bar and accepted |
+| `ui-denied` | A skill pressed that can't be used yet (cooldown, Focus, reach) |
+| `cooldown-ready` | The leader's skill coming off cooldown (not the global cooldown) |
+| `level-up` | A level gained, on the fight's result panel |
+| `victory` | The last foe falling, just before `EndBattle(true)` |
+| `defeat` | The last of the party falling, just before `EndBattle(false)` |
+
+## The real-time HUD
+
+The real-time fight's HUD is in `Components/Realtime/`, and it draws nothing but plain view records
+(`Views.cs`): `FighterHudView` for someone in the fight, `AuraView`, `CastView`, `SlotView` for a
+hotbar slot, `SoulLinkView` for the sigil on 7, `BossView`, `NameplateView`, and `HudView` for the
+lot. The fight screen builds a `HudView` from the battle each frame, so the HUD never sees the
+engine; every time in them is in seconds and every share is 0 to 1. `CombatHud` lays the pieces out
+and draws them together: `Update` once a frame, `DrawRing` in a point sampled batch before the
+figures (the target's ring is on the floor), `DrawArt` in a point sampled batch after them, and
+`DrawWords` in a linear sampled batch last. `At(mouse, view)` says what the mouse is on (a slot, the
+sigil, an aura, a party row) for clicks, and the card for it is drawn by `DrawWords`.
+
+- **`PlayerFrame`** (top left): the face, the name and class, health with temporary hit points as a
+  pale shield on its end and a lag that drains after a hit, Focus (lit paler for what the slot under
+  the mouse would spend), and the aura row under it.
+- **`PartyFrames`**: a row each under your auras, with their auras beside it; a downed one greys,
+  says DOWN, and shows its death saves.
+- **`TargetFrame`** (top centre): the same for your target, with its armour class and its cast bar
+  (grey with a lock when it can't be stopped). With a boss up it drops under the boss's frame, and
+  while your target is the boss itself it isn't drawn at all, since the boss's frame already shows
+  its health, cast and auras; an add you target keeps its own.
+- **`BossFrame`**: wide, across the top, with the boss's title, a tick on the bar and a pip for each
+  phase, its cast bar under it and its auras.
+- **`Hotbar`**: slots 1 to 6 and the Soul-Link sigil on 7, each clickable. A cooldown is a dark veil
+  sweeping round clockwise with a pale hand on its edge and the seconds left; the global cooldown is
+  a lighter one over every slot on it. Out of reach is tinted red, too little Focus is grey with the
+  cost in red, a press flashes, a slot coming off its cooldown catches a glint, and an armed
+  reaction glows gold. Your cast bar and the auto attack's swing sit over it.
+- **`AuraRow`**: each aura's icon in a green (good) or red (bad) edge, its stacks, its time left, the
+  share gone veiled, and a pulse in its last three seconds.
+- **`Nameplates`** and **`TargetMarker`**: a name and a thin health bar over each head, a foe's
+  telegraph as its move's icon and a warning bar that fills until it lands, and the ring under the
+  target's feet with a chevron over its head.
+
+Its icons are `Content/Combat/skills.png` and `Content/Combat/auras.png`, 24x24, drawn by
+`tools/generate_combat_art.py`: one for every skill in `Story/10-classes.md` (a passive's with a gold
+rim), the bar's own, the foes' telegraphed moves, and every condition and aura the combat design
+names. Each is a glyph on a tile in its school's colour. `Content/Combat/icons.json` lists each
+sheet's ids in cell order, and `HudIcons` finds an icon by id, not by any enum's order, so adding one
+never moves the rest; an id with no icon falls back on the plain buff or debuff. Timers are written
+in `spectral-timer` (the cooldowns' seconds) and `spectral-small` (everything small); both carry the
+point, so "2.5" and "12s" can be drawn, and `spectral-number` has the point, the slash, the colon,
+the percent and m, s and x besides its digits.
+
+`--proof <dir> Hud` opens `HudPreviewScreen` over the farmland with a party and foes standing in it
+and saves `hud-fight.png` (cooldowns mid-sweep, an armed reaction, too little Focus, a foe winding
+up and casting), `hud-card.png` (a slot's card), `hud-reach.png` (out of reach, the global cooldown,
+a press, your cast, an aura's card), `hud-boss.png` (a boss in its second phase casting what can't
+be stopped, someone down with their death saves, the sigil lit, a glint), `hud-icons-1.png` and on
+(every icon at twice its size with its id), and `hud-checks.txt`, the sums a picture can't show:
+the hit-testing, the timers' wording, the fonts' marks and the sweep's frames.
 
 ## What is on screen
 
@@ -1348,7 +1946,7 @@ python tools/generate_vault.py        # the Old Crown Vault's tileset, its doors
 python tools/generate_creatures.py    # the creatures' sheets: gloomfangs, the Thornmother, the Hollowed and the vault's constructs
 python tools/generate_paintings.py    # the story's paintings and what moves over them, out of the title's pictures
 python tools/generate_items.py        # the item icons and the inventory's slots
-python tools/generate_combat_art.py   # the fight's ability and condition icons, and the pieces of its screen
+python tools/generate_combat_art.py   # the fight's ability and condition icons, the pieces of its screen, and the real-time HUD's skill and aura icons
 python tools/cut_supplied.py          # the title, Questeria's and the harbour's props, the houses, the furniture and the townsfolk, out of tools/source/
 python tools/cut_supplied.py buildings  # just the houses (or name props to cut just those)
 python tools/generate_paperdoll.py    # the paperdoll sheets and the gear for all three builds, character-palettes.png and gear-palettes.png, off the youth (after cut_supplied.py's people)
@@ -1357,7 +1955,17 @@ python tools/rooms/generate_room_placeholders.py --preview <folder>   # and what
 python tools/rooms/make_room_template.py   # the 1536x1024 guide each panel of each room is painted over, in shots/art/room-templates/
 python tools/rooms/cut_room.py             # my paintings of the rooms, in tools/source/rooms/, cut into them (Rooms above)
 python tools/rooms/cut_tiles.py            # my floor textures, in tools/source/tiles/, cut into the tilesets
+python tools/rig/clips.py                  # every clip the figures play, into Content/Characters/Parts/clips.json (the fight's from tools/rig/combat_clips.py)
+python tools/rig/clips.py --check          # fails if a foot goes through the floor, a joint bends backward, a clip the fight needs is missing, or two skills' clips look alike
+python tools/rig/clip_strip.py <out.png> <clip> ... [--gif <out.gif>]   # a clip's frames on a dressed figure, a contact sheet to check it by
 ```
+
+A clip's keys can each say how they ease to the next (`[t, v, "back"]`: `smooth`, `in`, `out`, `back`,
+which overshoots and settles, `hold` and `linear`), so a blow can ease into its coil, snap through
+the contact in two or three frames and overshoot after it; the maths is in `clips.eased()` and
+the game's `ClipTrack` matches it. A fighting clip also carries its `blend` in, the `trail`
+windows its weapon smears over, and events: `hit` on the frame each blow lands, `release` when
+something leaves the hand, `recover` when the next action may cut it, `telegraph`, `land` and `fx`.
 
 They need nothing but CPython. The PNG writer is in `tools/pixels.py` (copied from The Black Box's
 `generate_assets.py`), and every drawing is seeded, so running a script again produces the same
@@ -1368,6 +1976,8 @@ props, cut from my trees sheet and some of them recoloured deeper, so the wood's
 hang over the road the way the city's trees do.
 
 ## Supplied art
+
+The detailed pixel-art source pilot is documented in [pixel art batch 1](docs/pixel-art-batch-1/README.md): 29 paintings, preserved originals, exact-size exports, review sheets and explicit conversion/registration findings. The current painted runtime remains available while that pilot is converted and reviewed.
 
 After the fourth milestone the look changed to a brighter, more mystical fantasy, from pictures I
 made with ChatGPT: the title, the capital, Questeria, and the people in it. They're in
@@ -1417,8 +2027,9 @@ In the order they're being built:
    on the dice, clocks, approval~~; the journal is still to come.
 8. ~~Combat, and `--simulate`.~~
 9. Resting, full saving, and the polish. ~~A long rest~~ (the night at sea, the camp in the
-   Mirewood, and a room at the Gilded Flagon, all back to full); short rests and the camp screen
-   are still to come.
+   Mirewood, and a room at the Gilded Flagon, all back to full), and ~~hit points coming back
+   between fights~~ (1% every 2 s as you go about, 5% a second resting on R); the camp screen is
+   still to come.
 
 The story goes in alongside them, in its own order:
 
@@ -1453,9 +2064,9 @@ the textbook); for now they're copied as text and read at startup, which is enou
 - `Story/` is the story's tables (`Meters`, `KeyItems`, `Paintings`, `Tints`, `Cast`, the quest board's `Postings`, and `Banters`) and the plan the rest of the game is built from: the build plan, the writing guide, the scripts, the specs for rooms, combat, classes and art, and the generated registry (`Story/README.md` says what each is), with their two tools in `Story/tools/`.
 - `Tutorial/` is the tutorial's tips, which draw nothing: `TutorialTip`, every one of them in `TutorialCatalog`, and `Tutorials` for which a game has seen and which are waiting. `TutorialPanel` and `KeyCaps` in `Components/` show them.
 - `Rules/` is the 5e parts that draw nothing: `AbilityScores`, `AbilityCheck`, `Dice`, `DiceExpression` and `RollResult`, `AttackMath`, `ArmourClass`, and the classes in `ClassCatalog`.
-- `Combat/` is the fights, which draw nothing: `CombatEngine` and its partials, `Combatant`, `TurnBudget`, `ActiveCondition`, `CombatEvent`, the rows it all happens in (`Formation`, `Slot`, `FightRoster`), the rules a fight's played by (`FightRules`, `DifficultyRules`, `IKitSource`), the catalogs (`AbilityCatalog`, `EnemyCatalog`, `EncounterCatalog`, with the encounters' `EncounterGuest`s and `EncounterSupport`s), `EnemyMind` for the AI, and `CombatSimulator` and `StallWatch` for `--simulate`.
+- `Combat/` is the fights, which draw nothing: the real-time engine in `Combat/Realtime/` (`Battle` and its partials, `Fighter`, `BattleEvent`, `BattleCommand`, `BattleArena`, `BattleRoster`, `BattleRules`, the brains, and `BattleSimulator` for `--simulate`), the kits (`SkillCatalog`), the catalogs (`EnemyCatalog`, `EncounterCatalog`, with the encounters' `EncounterGuest`s, `EncounterSupport`s and `EncounterWave`s), a fight's starting foes (`FightRoster`, `Slot`), the difficulty (`DifficultyRules`), class ranks (`ClassRanks`) and a party member's numbers (`CombatStats`).
 - `Items/` is everything that can be carried, worn or sold: `ItemDefinition` and `ItemCatalog`, the bag (`Inventory` over the save's `ItemStack`s), the shops (`ShopDefinition`, `ShopCatalog`) and what foes drop (`LootTable`, `LootResult`, `LootTableCatalog`). The inventory's and the shops' rules are here too, drawing nothing: `Wardrobe`, `Trade`, `GearComparison`, `ItemReadout` and `BagOrder`.
-- `Components/` is every screen element, the torches, the toasts, the tooltip, the party's cards, the cursor, the paintings, the quest board, the chapters' card, the tutorial's card and key caps, the 3D d20 (`DieModel`) and the panel it's thrown on (`DiceTable`), and the inventory's icons, grids, item cards, faces, tiles and character sheet, each with `LoadContent`, `Update` and `Draw` the way the tutorials do it.
+- `Components/` is every screen element, the torches, the toasts, the tooltip, the party's cards, the cursor, the paintings, the quest board, the chapters' card, the tutorial's card and key caps, the 3D d20 (`DieModel`) and the panel it's thrown on (`DiceTable`), and the inventory's icons, grids, item cards, faces, tiles and character sheet, each with `LoadContent`, `Update` and `Draw` the way the tutorials do it. `Components/Realtime/` is the real-time fight's HUD (see [The real-time HUD](#the-real-time-hud)).
 - `Collisions/` is the collision tutorial's rectangle and helper.
 - `Particles/` is the particle engine, and the title's petals and motes built on it.
 - `Audio/` is the `AudioManager`. `Save/` is the save file, the slots, and the settings.
@@ -1465,10 +2076,13 @@ the textbook); for now they're copied as text and read at startup, which is enou
 
 ## Assets
 
-Every picture, song and sound in the game is original: drawn or synthesised by the scripts in
-`tools/`, or cut by one of them from pictures I made. The only outside work is the Spectral font, the MonoGame template files, and a few of
-5e's rules from the SRD 5.1, which is credited in there word for word as its licence asks. See
+Every picture, song and sound in the game is made for it: drawn or synthesised by the scripts in
+`tools/`, or cut by one of them from pictures I made. The only outside work is the Spectral font, the
+MonoGame template files, a few of 5e's rules from the SRD 5.1 (credited in there word for word as its
+licence asks), and the instrument recordings the music is played on and a few combat sounds are
+layered with: two sample libraries by Versilian Studios (VSCO 2 Community Edition and VCSL),
+released under CC0 1.0, which `tools/score/fetch_samples.py` fetches to a cache outside the repo and
+which are never committed or shipped. See
 [ASSETS.md](ASSETS.md) for every file.
 
 ## Author's Note
-
