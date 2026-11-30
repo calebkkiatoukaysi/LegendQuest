@@ -284,12 +284,11 @@ public partial class ExploreScreen
         walker.Release();
     }
 
-    /// <summary>A figure who's turned up fading in where it stands, in a cloud of motes.</summary>
+    /// <summary>A figure who's turned up fading in where it stands, the way its kind arrives (Arrival).</summary>
     private void ArriveIn(WalkerSprite walker)
     {
         walker.Opacity = 0f;
         FadeTo(walker, 1f, ArriveSeconds);
-        _effects.Motes(walker.Position - new Vector2(0f, walker.Size.Y / 2f), new Point((int)walker.Size.X, (int)walker.Size.Y), CombatStyle.Blessing, false);
         Arrival(walker);
     }
 

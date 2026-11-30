@@ -229,6 +229,7 @@ public partial class ExploreScreen
             _effects.Dust(feet);
             return;
         }
+        _effects.Motes(feet - new Vector2(0f, walker.Size.Y / 2f), new Point((int)walker.Size.X, (int)walker.Size.Y), CombatStyle.Blessing, false);
         _effects.Pillar(feet, walker.Size.Y, Palette.Gold);
     }
 }
