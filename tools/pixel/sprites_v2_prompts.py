@@ -211,6 +211,30 @@ FOES_NO_PORTRAIT = {
 }
 
 #: Everyone who only stands about (and is moved now and then by a scene): AdventureQuest-style NPCs.
+#: People the side quests brought in who have no dialogue portrait yet: a portrait (13 expressions on the
+#: grid template) and a sprite each. (id, name, base, look, kind, extra for a fighter)
+NEW_PEOPLE = [
+    ("hob", "Hob of Fernhollow", "male",
+     "a charcoal-burner turned highwayman, human, about 40, wiry and worn out; soot-smudged tan skin, a patchy "
+     "short black beard, tired dark eyes, black hair under a soot-stained hood pushed back; a patched "
+     "charcoal-grey smock with a rope belt", "characters",
+     dict(build="wiry", body="the soot-stained hood and patched charcoal-grey smock, a rope belt, patched "
+          "trousers, rag-wrapped boots", held="a felling axe in both hands",
+          special="a heavy two-handed overhead chop with the axe")),
+    ("carter", "The Carter", "male",
+     "a carter from the festival square, human, about 50, round and cheerful; ruddy fair skin, a grey walrus "
+     "moustache, a flat cap, a mustard waistcoat over a shirt with rolled sleeves, a coiled whip at the belt",
+     "npcs", None),
+    ("harbour-brat", "The Harbour Girl", "female",
+     "a harbour girl of about ten, quick and barefoot; tan freckled skin, a mess of sun-bleached brown hair "
+     "tied with string, a patched oversized sailor's shirt and rolled trousers, a grey gull feather behind "
+     "one ear; she's a child, small and slight", "npcs", None),
+    ("tally-clerk", "The Tally Clerk", "male",
+     "a warehouse tally-clerk, human, about 35, thin and fussy; pale skin, small spectacles, slicked dark "
+     "hair, a pencil behind the ear, sleeve garters, a brown waistcoat, ink-stained fingers, a ledger board "
+     "under one arm", "npcs", None),
+]
+
 NPCS = [
     "odelle", "tomas", "fennick", "netty", "maud", "pip", "osric", "wren", "lark", "ilsa", "tamsin",
     "oswin", "hesper", "mags", "hedda", "refugee-child", "refugee-1", "refugee-2", "refugee-3",
@@ -656,6 +680,42 @@ walks them somewhere. Priority 2, in the order a player meets them.
         w(card(c["name"], f"`{portrait_of(cid)}` (their dialogue portrait)", f"{SOURCES}/npcs/{cid}.stand.png",
                prompt(who, STYLE, STAND, MAGENTA, AVOID)))
 
+    # ---- 8.1 New people
+    w("""### 8.1 Priority 1: the side quests' new people (portrait first, then the sprite)
+
+These four speak in the side quests and have no dialogue portrait yet. Paint the portrait first (all
+thirteen expressions on the grid template, in the style of the cast's portraits), then the sprite, attaching
+the new portrait the way every other card attaches theirs.
+""")
+    expr = ", ".join(f"{i + 1}. {e}" for i, e in enumerate(EXPRESSIONS))
+    for pid, name, base, look, kind, extra in NEW_PEOPLE:
+        ref = "tomas" if base == "male" else "odelle"
+        body = prompt(
+            f"DIALOGUE PORTRAIT: {name}, {look}. Paint this person's front-facing dialogue portrait on each of "
+            f"the thirteen busts, head and shoulders, exactly where and as big as the template's busts, the same "
+            f"person in every cell, with hair, clothes and colours as described. The thirteen expressions in "
+            f"reading order: {expr}. The last three cells stay empty green.",
+            STYLE.replace("Slightly stylised proportions: the head is about one fifth of the figure's whole "
+                          "height, so the face reads when small. ", "").replace(
+                "The same face, hair, colours and clothes as the portrait, in every pose.",
+                "Match the attached portrait's style, not its person.").replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+            GREEN + " 1024 x 1024.", AVOID)
+        w(card(f"{name}: portrait", f"`{TEMPLATES}/portrait-grid-{base}.png` and `{portrait_of(ref)}` "
+               "(style only)", f"{SOURCES}/portraits/{pid}.png", body))
+        made = f"`{SOURCES}/portraits/{pid}.png` (their new portrait: the face, hair and colours to match)"
+        who = f"CHARACTER: {name}, {look}."
+        if kind == "characters":
+            who += f"\nBuild: {extra['build']}. The whole figure: {extra['body']}. Holds: {extra['held']}."
+            w(card(f"{name}: moves", made, f"{SOURCES}/characters/{pid}.moves.png",
+                   prompt(who, STYLE, MOVES, MAGENTA, AVOID)))
+            w(card(f"{name}: fight", made + ", and the moves picture", f"{SOURCES}/characters/{pid}.fight.png",
+                   prompt(who + f"\nSPECIAL (cell 4): {extra['special']}.", STYLE, FIGHT, MAGENTA, AVOID)))
+        else:
+            w(card(f"{name}: standing", made, f"{SOURCES}/npcs/{pid}.stand.png",
+                   prompt(who + "\nThe whole figure, head to feet, as described.", STYLE, STAND, MAGENTA,
+                          AVOID)))
+
     # ---- 9. Fix-ups
     w("""## 9. Fix-up prompts
 
@@ -699,6 +759,7 @@ Tick a file when it's saved. Claude converts in this order too.
 | 1 | 20 | hairstyles on the hero (after Claude's templates) |
 | 1 | 9 | beards, hats, ears and horns; the class outfits at the shoulders (4) |
 | 2 | 32 | the advanced classes' heroes |
+| 1 | 9 | the side quests' new people: four portraits, Hob's two sprite pictures, three standing |
 | 2 | 33 | standing townsfolk |
 | 3 | 4 | Valencia and Corra |
 """)
@@ -715,6 +776,8 @@ def priority(save):
         return 0 if any(name.startswith(f"hero-{c[0]}-") for c in CLASSES) else 2
     if "/portrait-parts/" in save:
         return 0 if name.startswith(("face-", "hair-")) else 1
+    if "/portraits/" in save or name.split(".")[0] in [p[0] for p in NEW_PEOPLE]:
+        return 1
     if "/hero-hair/" in save:
         return 1
     return 2
@@ -739,9 +802,10 @@ after job, without waiting to be asked. The owner (Caleb Kiatoukaysi) has approv
 
 1. Open `progress.json`. Take the first job in `jobs.json` whose status there is `todo` (or missing),
    lowest `priority` first, in file order within a priority. Skip jobs whose status is `blocked`.
-2. Attach every file in the job's `attach` list (from `attach/`). If `attach_output` is set, also attach
-   that picture from `output/` (the moves picture a fight picture must match). If it isn't made yet,
-   do that job first.
+2. Attach every file in the job's `attach` list: most are in `attach/`; one under `output/` is a picture
+   an earlier job makes (a new person's portrait). If `attach_output` is set, also attach that picture
+   from `output/` (the moves picture a fight picture must match). If anything under `output/` isn't made
+   yet, do that job first.
 3. Generate ONE picture with the job's `prompt`, word for word. Don't add to it or shorten it.
 4. Check what came back against **The checks** below. If it fails, ask again with the matching fix-up
    prompt from BRIEF.md §9 (attach the failed picture), up to 3 tries in all.
@@ -800,7 +864,8 @@ def write_bundle(folder, text):
             continue
         seen.add(jid)
         job = dict(id=jid, priority=priority(j["save"]), title=j["title"],
-                   attach=[f"attach/{a}" for a in j["attach"]],
+                   # A picture this brief makes (a new person's portrait) is attached from output/, once made.
+                   attach=[f"output/{a}" if a.startswith(SOURCES) else f"attach/{a}" for a in j["attach"]],
                    attach_output=(f"output/{j['save'].replace('.fight.png', '.moves.png')}"
                                   if j["needs_moves"] else None),
                    save=j["save"], prompt=j["prompt"])
@@ -811,6 +876,8 @@ def write_bundle(folder, text):
     missing = []
     for j in jobs:
         for a in j["attach"]:
+            if a.startswith("output/"):
+                continue
             src = os.path.join(ROOT, a[len("attach/"):])
             dst = os.path.join(folder, a)
             if os.path.exists(src):

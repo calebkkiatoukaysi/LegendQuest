@@ -4489,6 +4489,200 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
+### 8.1 Priority 1: the side quests' new people (portrait first, then the sprite)
+
+These four speak in the side quests and have no dialogue portrait yet. Paint the portrait first (all
+thirteen expressions on the grid template, in the style of the cast's portraits), then the sprite, attaching
+the new portrait the way every other card attaches theirs.
+
+#### Hob of Fernhollow: portrait
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hob.png`
+
+```text
+DIALOGUE PORTRAIT: Hob of Fernhollow, a charcoal-burner turned highwayman, human, about 40, wiry and worn out; soot-smudged tan skin, a patchy short black beard, tired dark eyes, black hair under a soot-stained hood pushed back; a patched charcoal-grey smock with a rope belt. Paint this person's front-facing dialogue portrait on each of the thirteen busts, head and shoulders, exactly where and as big as the template's busts, the same person in every cell, with hair, clothes and colours as described. The thirteen expressions in reading order: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. The last three cells stay empty green.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hob of Fernhollow: moves
+
+- **Attach:** `tools/source/pixel/sprites-v2/portraits/hob.png` (their new portrait: the face, hair and colours to match)
+- **Save as:** `tools/source/pixel/sprites-v2/characters/hob.moves.png`
+
+```text
+CHARACTER: Hob of Fernhollow, a charcoal-burner turned highwayman, human, about 40, wiry and worn out; soot-smudged tan skin, a patchy short black beard, tired dark eyes, black hair under a soot-stained hood pushed back; a patched charcoal-grey smock with a rope belt.
+Build: wiry. The whole figure: the soot-stained hood and patched charcoal-grey smock, a rope belt, patched trousers, rag-wrapped boots. Holds: a felling axe in both hands.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the portrait, in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hob of Fernhollow: fight
+
+- **Attach:** `tools/source/pixel/sprites-v2/portraits/hob.png` (their new portrait: the face, hair and colours to match), and the moves picture
+- **Save as:** `tools/source/pixel/sprites-v2/characters/hob.fight.png`
+
+```text
+CHARACTER: Hob of Fernhollow, a charcoal-burner turned highwayman, human, about 40, wiry and worn out; soot-smudged tan skin, a patchy short black beard, tired dark eyes, black hair under a soot-stained hood pushed back; a patched charcoal-grey smock with a rope belt.
+Build: wiry. The whole figure: the soot-stained hood and patched charcoal-grey smock, a rope belt, patched trousers, rag-wrapped boots. Holds: a felling axe in both hands.
+SPECIAL (cell 4): a heavy two-handed overhead chop with the axe.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the portrait, in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. In reading order:
+1. READY: combat stance, knees bent, weight forward, weapon up in guard.
+2. WIND-UP: coiled back, the weapon drawn back over the shoulder (an archer draws an arrow from the quiver; a caster gathers both hands at the hip).
+3. STRIKE: lunging forward, front foot planted, the weapon swung right through in front of the body (an archer looses, the bow arm straight; a caster thrusts both palms forward).
+4. SPECIAL: the character's big move, described on the card.
+5. BLOCK: braced, the shield or weapon held across the body, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted.
+7. DOWN: lying flat on the back on the floor line, eyes closed, weapon on the ground beside them (this figure is long and low; keep it inside its cell).
+8. VICTORY: standing tall, the weapon or a fist raised high, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Carter: portrait
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/carter.png`
+
+```text
+DIALOGUE PORTRAIT: The Carter, a carter from the festival square, human, about 50, round and cheerful; ruddy fair skin, a grey walrus moustache, a flat cap, a mustard waistcoat over a shirt with rolled sleeves, a coiled whip at the belt. Paint this person's front-facing dialogue portrait on each of the thirteen busts, head and shoulders, exactly where and as big as the template's busts, the same person in every cell, with hair, clothes and colours as described. The thirteen expressions in reading order: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. The last three cells stay empty green.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Carter: standing
+
+- **Attach:** `tools/source/pixel/sprites-v2/portraits/carter.png` (their new portrait: the face, hair and colours to match)
+- **Save as:** `tools/source/pixel/sprites-v2/npcs/carter.stand.png`
+
+```text
+CHARACTER: The Carter, a carter from the festival square, human, about 50, round and cheerful; ruddy fair skin, a grey walrus moustache, a flat cap, a mustard waistcoat over a shirt with rolled sleeves, a coiled whip at the belt.
+The whole figure, head to feet, as described.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the portrait, in every pose.
+
+SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
+1. STAND: relaxed and natural, in character, holding what they hold.
+2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
+3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
+4. STEP: one walking step, the near foot forward, for when a scene moves them.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Harbour Girl: portrait
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/odelle/front-facing/portrait-odelle.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/harbour-brat.png`
+
+```text
+DIALOGUE PORTRAIT: The Harbour Girl, a harbour girl of about ten, quick and barefoot; tan freckled skin, a mess of sun-bleached brown hair tied with string, a patched oversized sailor's shirt and rolled trousers, a grey gull feather behind one ear; she's a child, small and slight. Paint this person's front-facing dialogue portrait on each of the thirteen busts, head and shoulders, exactly where and as big as the template's busts, the same person in every cell, with hair, clothes and colours as described. The thirteen expressions in reading order: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. The last three cells stay empty green.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Harbour Girl: standing
+
+- **Attach:** `tools/source/pixel/sprites-v2/portraits/harbour-brat.png` (their new portrait: the face, hair and colours to match)
+- **Save as:** `tools/source/pixel/sprites-v2/npcs/harbour-brat.stand.png`
+
+```text
+CHARACTER: The Harbour Girl, a harbour girl of about ten, quick and barefoot; tan freckled skin, a mess of sun-bleached brown hair tied with string, a patched oversized sailor's shirt and rolled trousers, a grey gull feather behind one ear; she's a child, small and slight.
+The whole figure, head to feet, as described.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the portrait, in every pose.
+
+SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
+1. STAND: relaxed and natural, in character, holding what they hold.
+2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
+3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
+4. STEP: one walking step, the near foot forward, for when a scene moves them.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Tally Clerk: portrait
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/tomas/front-facing/portrait-tomas.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/tally-clerk.png`
+
+```text
+DIALOGUE PORTRAIT: The Tally Clerk, a warehouse tally-clerk, human, about 35, thin and fussy; pale skin, small spectacles, slicked dark hair, a pencil behind the ear, sleeve garters, a brown waistcoat, ink-stained fingers, a ledger board under one arm. Paint this person's front-facing dialogue portrait on each of the thirteen busts, head and shoulders, exactly where and as big as the template's busts, the same person in every cell, with hair, clothes and colours as described. The thirteen expressions in reading order: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. The last three cells stay empty green.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### The Tally Clerk: standing
+
+- **Attach:** `tools/source/pixel/sprites-v2/portraits/tally-clerk.png` (their new portrait: the face, hair and colours to match)
+- **Save as:** `tools/source/pixel/sprites-v2/npcs/tally-clerk.stand.png`
+
+```text
+CHARACTER: The Tally Clerk, a warehouse tally-clerk, human, about 35, thin and fussy; pale skin, small spectacles, slicked dark hair, a pencil behind the ear, sleeve garters, a brown waistcoat, ink-stained fingers, a ledger board under one arm.
+The whole figure, head to feet, as described.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait: crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes as the portrait, in every pose.
+
+SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
+1. STAND: relaxed and natural, in character, holding what they hold.
+2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
+3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
+4. STEP: one walking step, the near foot forward, for when a scene moves them.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
 ## 9. Fix-up prompts
 
 Paste one of these in the same chat, with the picture that came back attached.
@@ -4531,5 +4725,6 @@ Tick a file when it's saved. Claude converts in this order too.
 | 1 | 20 | hairstyles on the hero (after Claude's templates) |
 | 1 | 9 | beards, hats, ears and horns; the class outfits at the shoulders (4) |
 | 2 | 32 | the advanced classes' heroes |
+| 1 | 9 | the side quests' new people: four portraits, Hob's two sprite pictures, three standing |
 | 2 | 33 | standing townsfolk |
 | 3 | 4 | Valencia and Corra |
