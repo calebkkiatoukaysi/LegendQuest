@@ -622,6 +622,12 @@ public class DialogueScreen : GameScreen
         if (_portraits.Draw(spriteBatch, voice ?? node.Speaker, node.Expression, face, _shown < Length(), tint * alpha)) return;
 
         (_, Texture2D sheet, ImportedFigure art) = _speaker(node.Speaker);
+        // The player and the Soul-Bound: their portrait put together from the new portrait parts, if theirs are there.
+        if (PeopleArt.MemberOf(art) is PartyMember member && PlayerPortraits.For(member) is (Texture2D composed, string[] rows))
+        {
+            _portraits.Draw(spriteBatch, node.Speaker, composed, rows, node.Expression, face, _shown < Length(), tint * alpha);
+            return;
+        }
         if (art is not null) _portraits.Draw(spriteBatch, node.Speaker, art.PixelPortrait(PortraitKit.Grid), face, _shown < Length(), tint * alpha);
         else if (sheet is not null) spriteBatch.Draw(sheet, face, Bust, tint * alpha);
     }

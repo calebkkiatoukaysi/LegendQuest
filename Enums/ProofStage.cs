@@ -125,4 +125,7 @@ public enum ProofStage
 
     /// <summary>Not part of the run: the Act 1 trainers' screens, a class learned and switched to on the Classes page, and the Watchblade's trial fought (--proof &lt;dir&gt; Trainers).</summary>
     Trainers,
+
+    /// <summary>Not part of the run: the characters' own sprites (PeopleArt) as the game picks their frames, the heroes recoloured with their hair and heights, a standing townsperson, and the player's composed portraits (LegendQuestGame.ProofPeople), asked for on its own (--proof &lt;dir&gt; People).</summary>
+    People,
 }

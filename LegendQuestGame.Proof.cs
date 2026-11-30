@@ -140,6 +140,7 @@ public partial class LegendQuestGame
         if (ProofLast == ProofStage.Moves) _proofStage = ProofStage.Moves;
         if (ProofLast == ProofStage.Rooms) _proofStage = ProofStage.Rooms;
         if (ProofLast == ProofStage.Sprites) _proofStage = ProofStage.Sprites;
+        if (ProofLast == ProofStage.People) _proofStage = ProofStage.People;
         if (ProofLast == ProofStage.Cast) _proofStage = ProofStage.Cast;
         if (ProofLast == ProofStage.Quests) _proofStage = ProofStage.Quests;
     }
@@ -291,6 +292,10 @@ public partial class LegendQuestGame
 
             case ProofStage.Sprites:
                 _proofPending = ProofSprites();
+                break;
+
+            case ProofStage.People:
+                _proofPending = ProofPeople();
                 break;
 
             case ProofStage.Cast:

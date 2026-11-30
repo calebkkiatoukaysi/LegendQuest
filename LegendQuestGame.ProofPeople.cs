@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using LegendQuest.Characters;
+using LegendQuest.Components;
+using LegendQuest.StateManagement;
+
+namespace LegendQuest;
+
+/// <summary>
+/// The proof run's People part (--proof dir People): the new art direction's sprites (PeopleArt) as the
+/// game draws them, so a converted sheet can be checked by eye. Each sheet is a grid of real walkers,
+/// each stepped through a clip to a time, labelled with the clip, so it shows which frame the game
+/// picks for what: a named character (Sera) standing, walking, jogging, talking, ready, winding up,
+/// striking, casting, blocking, hurt, down and winning, and facing left; the heroes (both bases, a
+/// Stoneborn and a Hearthling, recoloured, with hair); a standing townsperson (Tomas); and the
+/// player's portraits put together from their parts, every expression, with the HUD's bust.
+/// Whoever has no sheet is drawn as before, so on a checkout without ChatGPT's sheets this shows the
+/// figures from parts.
+/// </summary>
+public partial class LegendQuestGame
+{
+    private PeopleProof _peopleProof;
+
+    private string ProofPeople()
+    {
+        if (_peopleProof is null)
+        {
+            foreach (GameScreen screen in _screenManager.GetScreens()) _screenManager.RemoveScreen(screen);
+            _peopleProof = new PeopleProof();
+            _screenManager.AddScreen(_peopleProof);
+            return null;
+        }
+        string shot = _peopleProof.Step();
+        if (_peopleProof.Done) _proofStage = ProofStage.Done;
+        return shot is null ? null : Path.Combine("people", shot);
+    }
+
+    private sealed class PeopleProof : GameScreen
+    {
+        private const int Settle = 3, Zoom = 4;
+        private static readonly Color Paper = new(132, 150, 128);
+
+        private sealed record Cell(Func<WalkerSprite> Make, string Clip, float Time, bool Left, string Label, Vector2 Feet)
+        {
+            public WalkerSprite Walker;
+        }
+
+        private readonly List<(string Name, List<Cell> Cells, List<PartyMember> Portraits)> _sheets = new();
+        private ContentManager _content;
+        private SpriteFont _font;
+        private Texture2D _pixel;
+        private int _sheet = -1, _frame;
+
+        public bool Done { get; private set; }
+
+        public override void Activate()
+        {
+            _content = new ContentManager(ScreenManager.Game.Services, "Content");
+            _font = _content.Load<SpriteFont>("spectral-ui");
+            _pixel = new Texture2D(ScreenManager.GraphicsDevice, 1, 1);
+            _pixel.SetData(new[] { Color.White });
+            Plan();
+        }
+
+        public override void Unload()
+        {
+            _pixel?.Dispose();
+            _content?.Unload();
+        }
+
+        private static PartyMember Hero(string id, ClassId cls, Ancestry ancestry, string face, string hair, int skin, int hairTint, int eyes, string beard = null)
+        {
+            PartyMember member = Origins.Create(id);
+            member.Class = cls;
+            member.Look.Ancestry = ancestry;
+            member.Look.Portrait = face;
+            member.Look.HairPart = hair;
+            member.Look.SkinTint = skin;
+            member.Look.HairTint = hairTint;
+            member.Look.EyeTint = eyes;
+            if (beard is not null) member.Look.Extras = new Dictionary<string, string> { ["beard"] = beard };
+            return member;
+        }
+
+        private static readonly (string Clip, float Time, string Label)[] Fight =
+        {
+            (null, 0.4f, "idle"), (null, 2.1f, "idle later"), ("walk", 0.05f, "walk 0"), ("walk", 0.3f, "walk 1"), ("walk", 0.6f, "walk 2"),
+            ("walk", 0.85f, "walk 3"), ("jog", 0.02f, "jog step"), ("jog", 0.2f, "jog pass"), ("talk", 0.4f, "talk"), ("ready-one-hand", 0.3f, "ready"),
+            ("auto-one-hand-1", 0.1f, "auto before hit"), ("auto-one-hand-1", 0.3f, "auto after hit"), ("skill-wizard-fire-bolt", 0.4f, "cast skill"),
+            ("block", 0.2f, "block"), ("hurt", 0.15f, "hurt"), ("die", 1.1f, "die"), ("victory-one-hand", 0.6f, "victory"), (null, 0.4f, "facing left"),
+        };
+
+        private void Plan()
+        {
+            float column = ScreenWidth / 9f / Zoom, row = ScreenHeight / 2f / Zoom;
+            List<Cell> Grid(Func<WalkerSprite> make)
+            {
+                var cells = new List<Cell>();
+                for (int i = 0; i < Fight.Length; i++)
+                    cells.Add(new Cell(make, Fight[i].Clip, Fight[i].Time, Fight[i].Label == "facing left", Fight[i].Label,
+                        new Vector2((i % 9 + 0.5f) * column, (i / 9 + 1) * row - 12f)));
+                return cells;
+            }
+
+            _sheets.Add(("sera", Grid(() => new WalkerSprite { Art = ImportedArt.Get("sera"), WeaponKind = "bow" }), null));
+
+            PartyMember man = Hero(Origins.You, ClassId.Fighter, Ancestry.Human, "face-m03", "hair-03", 3, 2, 3, "beard-08");
+            PartyMember woman = Hero(Origins.SoulBound, ClassId.Fighter, Ancestry.Sylvan, "face-f03", "hair-27", 8, 11, 8);
+            PartyMember stone = Hero(Origins.You, ClassId.Fighter, Ancestry.Stoneborn, "face-m05", "hair-01", 11, 5, 4);
+            PartyMember hearth = Hero(Origins.SoulBound, ClassId.Fighter, Ancestry.Hearthling, "face-f04", "hair-22", 5, 7, 2);
+            _sheets.Add(("hero-male", Grid(() => new WalkerSprite { Art = ImportedArt.For(man), WeaponKind = "one-hand" }), null));
+            _sheets.Add(("hero-female", Grid(() => new WalkerSprite { Art = ImportedArt.For(woman), WeaponKind = "one-hand" }), null));
+
+            // The four heroes side by side, standing and striking, for their heights and colours.
+            var line = new List<Cell>();
+            PartyMember[] heroes = { man, woman, stone, hearth };
+            string[] names = { "human man", "sylvan woman", "stoneborn", "hearthling" };
+            for (int i = 0; i < heroes.Length; i++)
+            {
+                PartyMember who = heroes[i];
+                line.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who) }, null, 0.4f, false, names[i], new Vector2((i * 2 + 0.6f) * column, row - 12f)));
+                line.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who) }, "auto-one-hand-1", 0.3f, false, "strike", new Vector2((i * 2 + 1.4f) * column, row - 12f)));
+                line.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who) }, "die", 1.1f, false, "down", new Vector2((i * 2 + 0.8f) * column, row * 2 - 12f)));
+            }
+            _sheets.Add(("heroes", line, new List<PartyMember>(heroes)));
+
+            // A townsperson: standing, a blink, talking, walking.
+            var town = new List<Cell>();
+            (string Clip, float Time, string Label)[] standing = { (null, 1f, "stand"), (null, 0.05f, "blink?"), ("talk", 0.4f, "talk"), ("walk", 0.1f, "step"), ("walk", 0.4f, "step 2"), (null, 0.5f, "facing left") };
+            for (int i = 0; i < standing.Length; i++)
+                town.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.Get("tomas") }, standing[i].Clip, standing[i].Time, standing[i].Label == "facing left", standing[i].Label,
+                    new Vector2((i + 0.5f) * column, row - 12f)));
+            _sheets.Add(("tomas", town, null));
+        }
+
+        public string Step()
+        {
+            if (Done) return null;
+            if (_sheet < 0 || _frame > Settle)
+            {
+                _sheet++;
+                _frame = 0;
+                if (_sheet >= _sheets.Count)
+                {
+                    Done = true;
+                    return null;
+                }
+                foreach (Cell cell in _sheets[_sheet].Cells) Pose(cell);
+            }
+            _frame++;
+            return _frame == Settle ? _sheets[_sheet].Name + ".png" : null;
+        }
+
+        private void Pose(Cell cell)
+        {
+            WalkerSprite walker = cell.Make();
+            walker.Facing = Direction.Right;
+            walker.Position = cell.Feet;
+            walker.LoadContent(_content);
+            cell.Walker = walker;
+            if (cell.Left) walker.Facing = Direction.Left;
+            bool walking = cell.Clip is "walk" or "jog";
+            if (cell.Clip is string clip)
+            {
+                walker.InFight = !walking && clip != "talk";
+                // A townsperson steps while they're walking; anyone else plays the clip.
+                if (walking && walker.People is { Standing: true }) walker.IsWalking = true;
+                else if (walker.PlayMove(clip, hold: true) is null) walker.PlayMove("auto-one-hand-1", hold: true);
+            }
+            for (int i = 0; i < (int)MathF.Round(cell.Time * 60f) + 1; i++) walker.Update(1f / 60f);
+            if (cell.Left) walker.Update(1f);
+        }
+
+        public override void Draw(GameTime gameTime)
+        {
+            if (_sheet < 0 || _sheet >= _sheets.Count) return;
+            (string name, List<Cell> cells, List<PartyMember> portraits) = _sheets[_sheet];
+            SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+            spriteBatch.Draw(_pixel, new Rectangle(0, 0, ScreenWidth, ScreenHeight), Paper);
+            spriteBatch.End();
+
+            spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Matrix.CreateScale(Zoom, Zoom, 1f));
+            foreach (Cell cell in cells) cell.Walker?.Draw(spriteBatch, 0.5f, 1f / Zoom, Color.White);
+            spriteBatch.End();
+
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+            if (portraits is not null)
+            {
+                // Each hero's portrait in every expression it has, and the HUD's bust of it.
+                for (int p = 0; p < portraits.Count; p++)
+                {
+                    PartyMember who = portraits[p];
+                    int y = ScreenHeight / 2 + 40 + p * 100, x = 820;
+                    if (PlayerPortraits.For(who) is (Texture2D sheet, string[] rows))
+                        for (int r = 0; r < rows.Length; r++)
+                            spriteBatch.Draw(sheet, new Rectangle(x + (r % 13) * 58, y, 56, 56), new Rectangle(0, r * 96, 96, 96), Color.White);
+                    else Text.Draw(spriteBatch, _font, "NO COMPOSED PORTRAIT", x, y, Palette.Bone, Palette.Shadow);
+                    if (ImportedArt.For(who) is ImportedFigure art)
+                    {
+                        spriteBatch.Draw(art.Portrait(new Point(64, 64)), new Rectangle(x - 80, y - 4, 64, 64), Color.White);
+                    }
+                }
+            }
+            spriteBatch.End();
+
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+            foreach (Cell cell in cells)
+                Text.Draw(spriteBatch, _font, cell.Label.ToUpperInvariant(), cell.Feet.X * Zoom, cell.Feet.Y * Zoom + 4f, Palette.Bone, Palette.Shadow, centred: true, width: 160f);
+            Text.Draw(spriteBatch, _font, "PEOPLE: " + name.ToUpperInvariant(), 12f, 8f, Palette.Bone, Palette.Shadow);
+            spriteBatch.End();
+        }
+    }
+}

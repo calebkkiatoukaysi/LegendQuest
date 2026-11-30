@@ -2072,6 +2072,28 @@ python tools/rig/clips.py --check          # fails if a foot goes through the fl
 python tools/rig/clip_strip.py <out.png> <clip> ... [--gif <out.gif>]   # a clip's frames on a dressed figure, a contact sheet to check it by
 ```
 
+### The characters' own sprites (docs/characters-for-ChatGPT.md)
+
+When ChatGPT's character pictures arrive (saved under `tools/source/pixel/sprites-v2/`, or in the
+bundle's `output/` folder), one command brings them in, then a build:
+
+```
+python tools/pixel/cut_character.py --from C:/Users/Owner/Downloads/LegendQuest-character-art   # copies the bundle's pictures in, then cuts everything
+python tools/pixel/cut_character.py            # cuts whatever's already in tools/source/pixel/sprites-v2/
+python tools/pixel/cut_character.py sera hob   # just these
+dotnet build
+dotnet run --no-build -- --proof shots/people People   # contact sheets of the frames the game picks, the heroes and the composed portraits
+```
+
+It writes `Content/People/v2/` (each character's frames, the heroes, their hairstyles, the player's
+portrait layers and `people.json`), converts a new person's dialogue portrait (`portraits/<id>.png`)
+into `Content/Portraits/` with `tools/pixel/portrait_kit.py`, and rewrites its sections of
+`Content/Content.mgcb` and `ASSETS.md`. The first hero cut for a base also writes the hair templates
+ChatGPT paints the hero hairstyles on (`sprites-v2/hero-hair/templates/`); cut again once the hair
+comes back. Whoever has no sheet yet is drawn as before. `tools/pixel/people_standins.py` makes test
+pictures in the same formats (coloured mannequins) for checking the pipeline, and `--clean` takes them
+and everything cut from them away again; never commit them.
+
 A clip's keys can each say how they ease to the next (`[t, v, "back"]`: `smooth`, `in`, `out`, `back`,
 which overshoots and settles, `hold` and `linear`), so a blow can ease into its coil, snap through
 the contact in two or three frames and overshoot after it; the maths is in `clips.eased()` and
