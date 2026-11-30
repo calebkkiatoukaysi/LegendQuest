@@ -247,7 +247,14 @@ public static class PeopleArt
         if (art is null || Sheets.Count == 0 || !Tags.TryGetValue(art, out Tag tag)) return null;
         if (tag.Member is PartyMember member)
         {
-            if (IsHero(member)) return HeroId(member) is string hero ? Hero(hero, member) : null;
+            if (IsHero(member))
+            {
+                string seen = Signature(member);
+                if (LastHero.TryGetValue(member, out Remembered last) && last.Seen == seen) return last.Sheet;
+                PeopleSheet sheet = HeroId(member) is string hero ? Hero(hero, member) : null;
+                LastHero.AddOrUpdate(member, new Remembered(seen, sheet));
+                return sheet;
+            }
             return Resolve(member.Id) is string own ? Plain(own) : null;
         }
         return Resolve(tag.Id) is string id ? Plain(id) : null;
@@ -259,6 +266,19 @@ public static class PeopleArt
         foreach (string id in Hairs.Keys)
             if (id.EndsWith("-" + onBase, StringComparison.Ordinal)) return id;
         return null;
+    }
+
+    private sealed record Remembered(string Seen, PeopleSheet Sheet);
+
+    private static readonly ConditionalWeakTable<PartyMember, Remembered> LastHero = new();
+
+    /// <summary>Everything a hero's sheet and portrait are made from, as one string: their class, their look and what's on their head.</summary>
+    internal static string Signature(PartyMember member)
+    {
+        CharacterLook l = member.Look ?? new CharacterLook();
+        string extras = l.Extras is null ? "" : string.Join(",", l.Extras);
+        member.Equipment.TryGetValue(EquipmentSlot.Head, out string head);
+        return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras, head, member.Pronouns);
     }
 
     /// <summary>A sheet as it was cut, loaded the first time.</summary>

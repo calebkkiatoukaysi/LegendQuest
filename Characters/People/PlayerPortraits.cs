@@ -42,7 +42,22 @@ public static class PlayerPortraits
     /// <param name="member">Who: only the player and the Soul-Bound have one.</param>
     public static (Texture2D Sheet, string[] Rows)? For(PartyMember member)
     {
-        if (!PeopleArt.IsHero(member) || PeopleArt.Portraits is not JsonElement parts || PeopleArt.Device is null) return null;
+        if (!PeopleArt.IsHero(member) || PeopleArt.Portraits is null || PeopleArt.Device is null) return null;
+        // What the portrait depends on, so it's only worked out again when one of them changes.
+        string seen = PeopleArt.Signature(member);
+        if (Last.TryGetValue(member, out Remembered last) && last.Seen == seen) return last.Result;
+        var result = Compose(member);
+        Last.AddOrUpdate(member, new Remembered(seen, result));
+        return result;
+    }
+
+    private sealed record Remembered(string Seen, (Texture2D Sheet, string[] Rows)? Result);
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PartyMember, Remembered> Last = new();
+
+    private static (Texture2D Sheet, string[] Rows)? Compose(PartyMember member)
+    {
+        if (PeopleArt.Portraits is not JsonElement parts) return null;
         CharacterLook look = member.Look ?? new CharacterLook();
         string onBase = PeopleArt.BaseOf(member);
         string face = FaceOf(look, onBase);
