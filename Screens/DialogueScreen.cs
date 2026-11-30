@@ -292,7 +292,7 @@ public class DialogueScreen : GameScreen
         var screen = new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight);
         if (_lastPainting is not null && _paintingAlpha > 0f)
         {
-            spriteBatch.Draw(ScreenManager.BlankTexture, screen, Color.Black * (alpha * _paintingAlpha));
+            spriteBatch.Draw(ScreenManager.BlankTexture, screen, Palette.Plum * (alpha * _paintingAlpha));
             _paintings.Draw(spriteBatch, _lastPainting, alpha * _paintingAlpha);
         }
         spriteBatch.Draw(ScreenManager.BlankTexture, screen, (card && _painting is null ? CardVeil : Veil) * alpha);

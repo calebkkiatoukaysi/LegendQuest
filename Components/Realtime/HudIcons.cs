@@ -154,7 +154,7 @@ public class HudIcons
     {
         Rectangle frame = SweepFrame(remaining);
         if (frame.IsEmpty) return;
-        spriteBatch.Draw(Sweep, well, frame, Color.Black * veil);
+        spriteBatch.Draw(Sweep, well, frame, Palette.Plum * veil);
         if (hand <= 0f || remaining >= 1f) return;
 
         // The hand: from the middle out to the square's edge, along the veil's leading edge.
