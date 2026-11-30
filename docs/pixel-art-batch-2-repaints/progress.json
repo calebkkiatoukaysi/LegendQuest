@@ -3,7 +3,7 @@
     {
       "number": 1,
       "path": "tools/source/pixel/repaints/sheets/body-man.png",
-      "original": "art/pixel-batch-2-repaints/revisions/001-revision-1.png",
+      "original": "tools/source/pixel/repaints/sheets/body-man.png",
       "source": "tools/source/characters/sheets/body-man.png",
       "source_sha256": "e94740b87963d23f87dcdfb15ae1be4bae28113dfab35b372a9c90b07c18cb48",
       "original_sha256": "ab3ec0963604346e70762e820ebcbeb151fe916ff3caa2b191a548eded9575de",
@@ -43,7 +43,7 @@
     {
       "number": 2,
       "path": "tools/source/pixel/repaints/sheets/body-woman.png",
-      "original": "art/pixel-batch-2-repaints/revisions/002-revision-1.png",
+      "original": "tools/source/pixel/repaints/sheets/body-woman.png",
       "source": "tools/source/characters/sheets/body-woman.png",
       "source_sha256": "98182a394e6ed5aee167e0066911013ee2afd642a34ce80758d27236fa3e526e",
       "original_sha256": "f53daa3886ae54a3b18fdea7a953e5fd1ba988bbb5ee097a25be7724e1bc09e7",
@@ -83,7 +83,7 @@
     {
       "number": 47,
       "path": "tools/source/pixel/repaints/whole/armor-sb-traveller.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sb-traveller.png",
+      "original": "tools/source/pixel/repaints/whole/armor-sb-traveller.png",
       "source": "tools/source/characters/whole/armor-sb-traveller.png",
       "source_sha256": "290340695bd5e1b00ecad5466a1cbe22d9b531c458858d152dcbb9bf10d68fd5",
       "original_sha256": "86c6121d4957d399e5d5ca9ab37eb1508b812b647d2b12af367cbaf6d23f5a43",
@@ -102,7 +102,7 @@
     {
       "number": 49,
       "path": "tools/source/pixel/repaints/whole/armor-sera.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sera.png",
+      "original": "tools/source/pixel/repaints/whole/armor-sera.png",
       "source": "tools/source/characters/whole/armor-sera.png",
       "source_sha256": "5f900c36934e80095af8d69f0e1e64933b700af478b5cefb7fcc8c50e1919832",
       "original_sha256": "a7f27b6950010023620191f0d14d0b258e0360dc97eaec9895ca98a0adb7e781",
@@ -121,7 +121,7 @@
     {
       "number": 26,
       "path": "tools/source/pixel/repaints/whole/armor-kael.png",
-      "original": "art/pixel-batch-2-repaints/revisions/026-revision-1.png",
+      "original": "tools/source/pixel/repaints/whole/armor-kael.png",
       "source": "tools/source/characters/whole/armor-kael.png",
       "source_sha256": "3566f1664e6030a3ef06fe606f9a38537efc47d6af3f9967260b07de7ba34e15",
       "original_sha256": "9f82158ea3d3b31f2541d6ea57c4ea8f7ee468e0fa694a90d766823656f5460d",
@@ -161,7 +161,7 @@
     {
       "number": 3,
       "path": "tools/source/pixel/repaints/whole/armor-brannock.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-brannock.png",
+      "original": "tools/source/pixel/repaints/whole/armor-brannock.png",
       "source": "tools/source/characters/whole/armor-brannock.png",
       "source_sha256": "ea1963b2dd72ae3e7e49738a980cc248953f45fffdd7e8679e1aa3730e076e09",
       "original_sha256": "e8e50ea3987a5504ae47c792010e13a7c6dbffe74ba05bb55a5ae49267b81d09",
@@ -180,7 +180,7 @@
     {
       "number": 15,
       "path": "tools/source/pixel/repaints/whole/armor-elara.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-elara.png",
+      "original": "tools/source/pixel/repaints/whole/armor-elara.png",
       "source": "tools/source/characters/whole/armor-elara.png",
       "source_sha256": "d0b564f88c2cc82893961c9f86b11f499fa556db7d6f708e6f2519b6e1420044",
       "original_sha256": "94fc3faf77249a32fa53bcb011f8f0453033c9c5d02cf6efe14e30131f606cba",
@@ -199,7 +199,7 @@
     {
       "number": 12,
       "path": "tools/source/pixel/repaints/whole/armor-corra.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-corra.png",
+      "original": "tools/source/pixel/repaints/whole/armor-corra.png",
       "source": "tools/source/characters/whole/armor-corra.png",
       "source_sha256": "878dcc7961edf5eb57f7f81b87458aa5ad96799e2b7bd147d34c90fa2ef7ba16",
       "original_sha256": "1cb36a1d571d2d9cd74fb6a4370dc6ee6ea85bdec81941236a7755e02bb2aee8",
@@ -218,7 +218,7 @@
     {
       "number": 46,
       "path": "tools/source/pixel/repaints/whole/armor-sailor.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-sailor.png",
+      "original": "tools/source/pixel/repaints/whole/armor-sailor.png",
       "source": "tools/source/characters/whole/armor-sailor.png",
       "source_sha256": "f47855ced13a16140199bbb2db5ff60538927d0a3266a5afe8a9a7bae6f25081",
       "original_sha256": "78247c8e147535a5caa805b0961801860c75654471acddb3be2480308a41c1b6",
@@ -237,7 +237,7 @@
     {
       "number": 4,
       "path": "tools/source/pixel/repaints/whole/armor-busker.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-busker.png",
+      "original": "tools/source/pixel/repaints/whole/armor-busker.png",
       "source": "tools/source/characters/whole/armor-busker.png",
       "source_sha256": "f29340afadc342e08d59bdb012ca5f635e25e4e8e941ff960fc4651f570ee1c5",
       "original_sha256": "6b79e69f37ab5c14a1416e9bc550c208c39885b7492fdd16dd7f3c7a800c8fca",
@@ -256,7 +256,7 @@
     {
       "number": 5,
       "path": "tools/source/pixel/repaints/whole/armor-chain-mail-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-mail-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-chain-mail-f.png",
       "source": "tools/source/characters/whole/armor-chain-mail-f.png",
       "source_sha256": "8d88bc9377e8f57b71aa2240d9303c8bb5732c3a686e7e6db31a6438df4738b6",
       "original_sha256": "da36654b796c185779fc10156e10c0cba89c64863b5211c4a6b148039c886a06",
@@ -275,7 +275,7 @@
     {
       "number": 6,
       "path": "tools/source/pixel/repaints/whole/armor-chain-mail.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-mail.png",
+      "original": "tools/source/pixel/repaints/whole/armor-chain-mail.png",
       "source": "tools/source/characters/whole/armor-chain-mail.png",
       "source_sha256": "eab4d95d8d45244c979a1a1761356a469609e8b402f63a706247dfc097fb51b0",
       "original_sha256": "4bdc00d670bfcba481bcef66524eff5376499e1f99e629ea9fcbc3e9296eb2e2",
@@ -294,7 +294,7 @@
     {
       "number": 7,
       "path": "tools/source/pixel/repaints/whole/armor-chain-shirt-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-shirt-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-chain-shirt-f.png",
       "source": "tools/source/characters/whole/armor-chain-shirt-f.png",
       "source_sha256": "295155d44f3391acf10ea48bbb9d658eb41c88e631bd6247cc2c20c6dc9ad39c",
       "original_sha256": "bc0fae77176f93e916f3d632ae206baf6d50809099d00c4ac90c4b752af9f07e",
@@ -313,7 +313,7 @@
     {
       "number": 8,
       "path": "tools/source/pixel/repaints/whole/armor-chain-shirt.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-chain-shirt.png",
+      "original": "tools/source/pixel/repaints/whole/armor-chain-shirt.png",
       "source": "tools/source/characters/whole/armor-chain-shirt.png",
       "source_sha256": "4c37de1f830795f17799eec8e953489cb9b2e2bb2033058f3f28b18d471276ba",
       "original_sha256": "02cffe7ad1641aa055dfdf6a39a1b74f2d52faf444479251a61a6356c056e72f",
@@ -332,7 +332,7 @@
     {
       "number": 9,
       "path": "tools/source/pixel/repaints/whole/armor-child-cove-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-child-cove-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-child-cove-f.png",
       "source": "tools/source/characters/whole/armor-child-cove-f.png",
       "source_sha256": "8c1905e7cd51f1a6947bfd5ff7ad0fac9cf7b98f344fed9196a94a402d5ee345",
       "original_sha256": "b9cd918aa48abed65b72435faca04cb4d2b4b7f0ee332b77677a738020973191",
@@ -351,7 +351,7 @@
     {
       "number": 10,
       "path": "tools/source/pixel/repaints/whole/armor-clerk-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-clerk-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-clerk-f.png",
       "source": "tools/source/characters/whole/armor-clerk-f.png",
       "source_sha256": "c2ff5034a9009ed8720c6e6f3eeabd8a21c6490b74ab4c13457ff522bb5af47e",
       "original_sha256": "eba32a09871b0ed41a8960f3344d67653d2d08839853d8437de9528ace151891",
@@ -370,7 +370,7 @@
     {
       "number": 11,
       "path": "tools/source/pixel/repaints/whole/armor-construct-stone.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-construct-stone.png",
+      "original": "tools/source/pixel/repaints/whole/armor-construct-stone.png",
       "source": "tools/source/characters/whole/armor-construct-stone.png",
       "source_sha256": "93f9a1810a438ac4fc7fa7fc26cd769b4bb173a256979d03b275bf868ff31f07",
       "original_sha256": "ac19ae8fd4e39b1951126644d17ff0610e20e70d6ba92abd5abf1f0e2bb8231d",
@@ -389,7 +389,7 @@
     {
       "number": 13,
       "path": "tools/source/pixel/repaints/whole/armor-courier.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-courier.png",
+      "original": "tools/source/pixel/repaints/whole/armor-courier.png",
       "source": "tools/source/characters/whole/armor-courier.png",
       "source_sha256": "d66f3a7c950fb129b671cf56263329ffc64e23caaf705f8946fceefd814da935",
       "original_sha256": "445d6738de2d5e2944d5e5803530949665d0964d36a9bf9fc9066718bb4dbe8a",
@@ -408,7 +408,7 @@
     {
       "number": 14,
       "path": "tools/source/pixel/repaints/whole/armor-crane-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-crane-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-crane-f.png",
       "source": "tools/source/characters/whole/armor-crane-f.png",
       "source_sha256": "0d57e46adc5f637dcd4aaf5bdbb5813ec72be1a7be62dd8f1568d85605cc0fed",
       "original_sha256": "1727be3f6774936b39bb8fef3d6cabf505d8a4c00def27790ff61289fe9a8de0",
@@ -427,7 +427,7 @@
     {
       "number": 16,
       "path": "tools/source/pixel/repaints/whole/armor-elder-coat.png",
-      "original": "art/pixel-batch-2-repaints/revisions/016-revision-1.png",
+      "original": "tools/source/pixel/repaints/whole/armor-elder-coat.png",
       "source": "tools/source/characters/whole/armor-elder-coat.png",
       "source_sha256": "bb18bd5be6a9cd158219de8cfe380d9666a80f5a38ed994b35b5eabe992ddf04",
       "original_sha256": "11a3833068567769c9b61ab4af04b77c28b3ee33f55d0c21fc10d2f62b06e22f",
@@ -467,7 +467,7 @@
     {
       "number": 17,
       "path": "tools/source/pixel/repaints/whole/armor-elder-woman.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-elder-woman.png",
+      "original": "tools/source/pixel/repaints/whole/armor-elder-woman.png",
       "source": "tools/source/characters/whole/armor-elder-woman.png",
       "source_sha256": "c210e7367d376a4c484732f32581cad24697b60e24090624079568076cd15eeb",
       "original_sha256": "cc391e52181a55ce6dfcba8064f3668bf1663959286321472dde60318110f20a",
@@ -486,7 +486,7 @@
     {
       "number": 18,
       "path": "tools/source/pixel/repaints/whole/armor-fencer.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-fencer.png",
+      "original": "tools/source/pixel/repaints/whole/armor-fencer.png",
       "source": "tools/source/characters/whole/armor-fencer.png",
       "source_sha256": "b100ae4eb628504ef4e84f4507b3cad7d9900b29104e6d5ed3092c0d06635e4a",
       "original_sha256": "63209930278297d1cf75b952a60303f3cdb4b213b5d9b1895cf64312b2420be6",
@@ -505,7 +505,7 @@
     {
       "number": 19,
       "path": "tools/source/pixel/repaints/whole/armor-glassblower.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-glassblower.png",
+      "original": "tools/source/pixel/repaints/whole/armor-glassblower.png",
       "source": "tools/source/characters/whole/armor-glassblower.png",
       "source_sha256": "634936d0c25f0f425e3e0dca3e5260f65452967327f024146cfccb04907278e5",
       "original_sha256": "a6932a5f259c5da26d607b2366b8d8e9b91440cc299cce00f269abb394807fa5",
@@ -524,7 +524,7 @@
     {
       "number": 20,
       "path": "tools/source/pixel/repaints/whole/armor-hide-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hide-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hide-f.png",
       "source": "tools/source/characters/whole/armor-hide-f.png",
       "source_sha256": "da3643fd7df32b2f59d2aacdae910fe2ce78b912089a9d03992a2c64359a15ad",
       "original_sha256": "ed80b37055eca6653f1c884c73d30537b6929722c353a981f5ee4843576ad561",
@@ -543,7 +543,7 @@
     {
       "number": 21,
       "path": "tools/source/pixel/repaints/whole/armor-hide.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hide.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hide.png",
       "source": "tools/source/characters/whole/armor-hide.png",
       "source_sha256": "f8f9d388ebf412214196bff9bc2d6dc3130653a578c3fa02cec787bff3ccc2ff",
       "original_sha256": "c52b6e78495b90890bc83c24d2a5403b80179fffecb35aad81224b6600722aab",
@@ -562,7 +562,7 @@
     {
       "number": 22,
       "path": "tools/source/pixel/repaints/whole/armor-hollowed-chief.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-chief.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hollowed-chief.png",
       "source": "tools/source/characters/whole/armor-hollowed-chief.png",
       "source_sha256": "2465f1bc7fb6dc4d891b6a9dc0f6d5ce2d34615787339cfb3b5db9a1d8db21e7",
       "original_sha256": "fe2bb799bd0367b39f9921296d7611a681ea009ee238a465ec5125de77f50375",
@@ -581,7 +581,7 @@
     {
       "number": 23,
       "path": "tools/source/pixel/repaints/whole/armor-hollowed-footman.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-footman.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hollowed-footman.png",
       "source": "tools/source/characters/whole/armor-hollowed-footman.png",
       "source_sha256": "15ea92bc4fc80170fb64272487019c6d7f43b9e1709f92cf6ccb60a15951e22c",
       "original_sha256": "cb93cfbf02ea6370a71291901ae3767863e2f9ac9f792f4132a33957f848994a",
@@ -600,7 +600,7 @@
     {
       "number": 24,
       "path": "tools/source/pixel/repaints/whole/armor-hollowed-hexer.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-hexer.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hollowed-hexer.png",
       "source": "tools/source/characters/whole/armor-hollowed-hexer.png",
       "source_sha256": "b77568941af7325fe73461b602def87702863ab9dd9038c59cd7910e8adbb4d7",
       "original_sha256": "cdc2211327b0392ebc0e8a52bb1cbae6ff183214397a8bb9c2415071d879afa6",
@@ -619,7 +619,7 @@
     {
       "number": 25,
       "path": "tools/source/pixel/repaints/whole/armor-hollowed-sapper.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-hollowed-sapper.png",
+      "original": "tools/source/pixel/repaints/whole/armor-hollowed-sapper.png",
       "source": "tools/source/characters/whole/armor-hollowed-sapper.png",
       "source_sha256": "19a7745bcc68edaaad5b3b0e778018e89f36d01a6c919d90effd7900ba78b02d",
       "original_sha256": "75fb2815ec2a782beab547ec8bd0b2e506d46524de5ba9b8d96d405b99ed708d",
@@ -638,7 +638,7 @@
     {
       "number": 27,
       "path": "tools/source/pixel/repaints/whole/armor-leather-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-leather-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-leather-f.png",
       "source": "tools/source/characters/whole/armor-leather-f.png",
       "source_sha256": "f173c606541daf409250c0164abfb63cc97aecf77b69360dbce88d832b0222fd",
       "original_sha256": "eb416791dc11f5780f621e7e658148caa29e29d9bc29aa024cb2bd3fd5ce9613",
@@ -657,7 +657,7 @@
     {
       "number": 28,
       "path": "tools/source/pixel/repaints/whole/armor-leather.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-leather.png",
+      "original": "tools/source/pixel/repaints/whole/armor-leather.png",
       "source": "tools/source/characters/whole/armor-leather.png",
       "source_sha256": "546f67a55534de086159b66f5ce58257a0042aaedc8a789103abfaa16f4e8d07",
       "original_sha256": "6e36c997a5e2c0c94db3944b4dd1791606c015b67b36c92cc66a569a8e9bfa11",
@@ -676,7 +676,7 @@
     {
       "number": 29,
       "path": "tools/source/pixel/repaints/whole/armor-leon.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-leon.png",
+      "original": "tools/source/pixel/repaints/whole/armor-leon.png",
       "source": "tools/source/characters/whole/armor-leon.png",
       "source_sha256": "105e85dce2251e809f689c9f0d0cee075a06c119c249189d61a4dffe433baf7f",
       "original_sha256": "ff6d36859cf8465ee7e6dec9f2ee2cd71053cfff6fbd83d84ddcfbf13089d4da",
@@ -695,7 +695,7 @@
     {
       "number": 30,
       "path": "tools/source/pixel/repaints/whole/armor-lodge-ranger.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-lodge-ranger.png",
+      "original": "tools/source/pixel/repaints/whole/armor-lodge-ranger.png",
       "source": "tools/source/characters/whole/armor-lodge-ranger.png",
       "source_sha256": "73ecbcdc93a740a7551046559536acd0fdd7d17365cdd018443b14359ae8f5ca",
       "original_sha256": "31e5ef93fcc687442811db8ee20f79cc3e6dc9aa760363332065c2de06fad9ad",
@@ -714,7 +714,7 @@
     {
       "number": 31,
       "path": "tools/source/pixel/repaints/whole/armor-mage-robes-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-mage-robes-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-mage-robes-f.png",
       "source": "tools/source/characters/whole/armor-mage-robes-f.png",
       "source_sha256": "b224c3a317c6752c1744627d71d36cdc1aa7aba623291cbe67eb81d25f2e512a",
       "original_sha256": "2afc5a8ed43dcc92e04fb95c808585872b01f316aeb6f4ae32cb9884d877aa59",
@@ -733,7 +733,7 @@
     {
       "number": 32,
       "path": "tools/source/pixel/repaints/whole/armor-maid.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-maid.png",
+      "original": "tools/source/pixel/repaints/whole/armor-maid.png",
       "source": "tools/source/characters/whole/armor-maid.png",
       "source_sha256": "c7ac4be3ea063148957e2fda0f3dd338dfcd004d181d89210cfc95b4c2d23ff7",
       "original_sha256": "8d7548793e7802c1d0f62bc26bcb923b58650bbf2fb7dc6ee8eda96dedb9e358",
@@ -752,7 +752,7 @@
     {
       "number": 33,
       "path": "tools/source/pixel/repaints/whole/armor-merchant.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-merchant.png",
+      "original": "tools/source/pixel/repaints/whole/armor-merchant.png",
       "source": "tools/source/characters/whole/armor-merchant.png",
       "source_sha256": "0bfe3d6587f9d15851d07b7f1c2d181ae8880cd882847b605f0c1952aec85976",
       "original_sha256": "16b84c6bfab39b4d3efd94bff114176ca87f77d3409d2114ebc6dfae49b2d42f",
@@ -771,7 +771,7 @@
     {
       "number": 34,
       "path": "tools/source/pixel/repaints/whole/armor-noble-gown.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-noble-gown.png",
+      "original": "tools/source/pixel/repaints/whole/armor-noble-gown.png",
       "source": "tools/source/characters/whole/armor-noble-gown.png",
       "source_sha256": "e2748fe192c39ae7deae0b08127d647634b6ed8ca189e806196ebaa130395561",
       "original_sha256": "bf7420f967fc2874b59a8122f95ce1cc31f915915da020bc609066be47d4ddbf",
@@ -790,7 +790,7 @@
     {
       "number": 35,
       "path": "tools/source/pixel/repaints/whole/armor-noble.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-noble.png",
+      "original": "tools/source/pixel/repaints/whole/armor-noble.png",
       "source": "tools/source/characters/whole/armor-noble.png",
       "source_sha256": "51d2f20c0c5185e7e70369977792683a6adebad5f25378d4d03a79c2cbdd501e",
       "original_sha256": "1ff119847a16c658318ebc52766bb797f60cacf001201a21614f0b30a217184c",
@@ -809,7 +809,7 @@
     {
       "number": 36,
       "path": "tools/source/pixel/repaints/whole/armor-padded-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-padded-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-padded-f.png",
       "source": "tools/source/characters/whole/armor-padded-f.png",
       "source_sha256": "7d9ae5fa40c17e94962401a6a6ccd285650a08497516d534721fe520eacef853",
       "original_sha256": "204bdede614533f2e8cab52e3baa99de484a22de60d7b16fe525ca387ede3792",
@@ -828,7 +828,7 @@
     {
       "number": 37,
       "path": "tools/source/pixel/repaints/whole/armor-padded.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-padded.png",
+      "original": "tools/source/pixel/repaints/whole/armor-padded.png",
       "source": "tools/source/characters/whole/armor-padded.png",
       "source_sha256": "822edcd6d6ca238f5c9a48ddaa4dd840b7c1101bb340ffbed1ddeae4235e3bd9",
       "original_sha256": "64507081afb97d5c04923a54d41191392159f87bb34a06a4644674562ca369fb",
@@ -847,7 +847,7 @@
     {
       "number": 38,
       "path": "tools/source/pixel/repaints/whole/armor-pilgrim.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-pilgrim.png",
+      "original": "tools/source/pixel/repaints/whole/armor-pilgrim.png",
       "source": "tools/source/characters/whole/armor-pilgrim.png",
       "source_sha256": "01f5365450d839860922376f232b4fb2d45e1b17b280be2c69c9a7f978896ca7",
       "original_sha256": "3b9433765a2a0bda57d9c630529cac4388b8600cb9df30223db7f5ba0faf0459",
@@ -866,7 +866,7 @@
     {
       "number": 39,
       "path": "tools/source/pixel/repaints/whole/armor-plate-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-plate-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-plate-f.png",
       "source": "tools/source/characters/whole/armor-plate-f.png",
       "source_sha256": "7fca43d317c72ac6eaaf1049ef3e51b5424414e76bfb561f4683e5da49063303",
       "original_sha256": "9386801b5667290c2a5e9f97017aba5114a7cb6724d24dea1c8596038f457d84",
@@ -885,7 +885,7 @@
     {
       "number": 40,
       "path": "tools/source/pixel/repaints/whole/armor-refugee-child.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-child.png",
+      "original": "tools/source/pixel/repaints/whole/armor-refugee-child.png",
       "source": "tools/source/characters/whole/armor-refugee-child.png",
       "source_sha256": "aca2ab0dc3cef65a0967c691705c9a8650b647778acd8f26626412014071cbc1",
       "original_sha256": "1b500eac4f27d336d9809fd167710b8f7dd1c628a8d7ef7eea912a56cbed2714",
@@ -904,7 +904,7 @@
     {
       "number": 41,
       "path": "tools/source/pixel/repaints/whole/armor-refugee-man-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-man-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-refugee-man-f.png",
       "source": "tools/source/characters/whole/armor-refugee-man-f.png",
       "source_sha256": "e0238356bb9b5f993814b98e9a760053846139365d56ebf68cd966b788cc604d",
       "original_sha256": "84710792975e5606f22687faa08af691e9ed546edaf8edb8dd4b033324ab0a84",
@@ -923,7 +923,7 @@
     {
       "number": 42,
       "path": "tools/source/pixel/repaints/whole/armor-refugee-woman.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-refugee-woman.png",
+      "original": "tools/source/pixel/repaints/whole/armor-refugee-woman.png",
       "source": "tools/source/characters/whole/armor-refugee-woman.png",
       "source_sha256": "68b8c9dbba5191590fc6f3221c8d1544287e7b369f454b9414cf468708e311c5",
       "original_sha256": "758b5c1e58e3f172153882d8b8c4a641cfd3fb908bd2114401cbf6d54412c17d",
@@ -942,7 +942,7 @@
     {
       "number": 43,
       "path": "tools/source/pixel/repaints/whole/armor-road.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-road.png",
+      "original": "tools/source/pixel/repaints/whole/armor-road.png",
       "source": "tools/source/characters/whole/armor-road.png",
       "source_sha256": "5cb734d4162411c5fab77107d5ebd53ae38dc7642af383c1cad9ede38098ae85",
       "original_sha256": "ce4a802b9ebdda4e9473c7ba23af3d6929c8d4231c2fa8726c8ff9349c9931bd",
@@ -961,7 +961,7 @@
     {
       "number": 44,
       "path": "tools/source/pixel/repaints/whole/armor-royal-guard.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-royal-guard.png",
+      "original": "tools/source/pixel/repaints/whole/armor-royal-guard.png",
       "source": "tools/source/characters/whole/armor-royal-guard.png",
       "source_sha256": "adc8e45000b5984c5e79eacaa6e21156ad5d08922cc1e4041263e0e3207e48f5",
       "original_sha256": "0d2dd9f95087be2c237ebcb40970abcc9ef41c6e85279765332c947c12df76d4",
@@ -980,7 +980,7 @@
     {
       "number": 45,
       "path": "tools/source/pixel/repaints/whole/armor-royal-livery.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-royal-livery.png",
+      "original": "tools/source/pixel/repaints/whole/armor-royal-livery.png",
       "source": "tools/source/characters/whole/armor-royal-livery.png",
       "source_sha256": "12e7632d6e478aea522b972f2675c5785b7449f7277c5898cab0fca1878f073b",
       "original_sha256": "b697abe10b533833de61c92630950e8d91e49873fdc014289710b598f9e62d07",
@@ -999,7 +999,7 @@
     {
       "number": 48,
       "path": "tools/source/pixel/repaints/whole/armor-scale-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-scale-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-scale-f.png",
       "source": "tools/source/characters/whole/armor-scale-f.png",
       "source_sha256": "b60176d666a01de02c69161f1a7127c6b1aa9e126d9f26fac62153a47cb9ba92",
       "original_sha256": "7410c55b0579681c8b430718e349e742732e89f34349534b2c09b9f7141456ab",
@@ -1018,7 +1018,7 @@
     {
       "number": 50,
       "path": "tools/source/pixel/repaints/whole/armor-smith.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-smith.png",
+      "original": "tools/source/pixel/repaints/whole/armor-smith.png",
       "source": "tools/source/characters/whole/armor-smith.png",
       "source_sha256": "ce55fc0b39081c925c3a699624f83af9053f445b83ea3779e485a2989b00ffe2",
       "original_sha256": "4c03290748793956ca18e898def0321a3c606ba918f35de0e60fb7ee842ec312",
@@ -1037,7 +1037,7 @@
     {
       "number": 51,
       "path": "tools/source/pixel/repaints/whole/armor-studded.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-studded.png",
+      "original": "tools/source/pixel/repaints/whole/armor-studded.png",
       "source": "tools/source/characters/whole/armor-studded.png",
       "source_sha256": "a9b084a699b69100984da1c6e04ef455c4f8226b5b046765fe303f91279a4b11",
       "original_sha256": "daf0e61f1a2883f3e1f357047e2d93f7e0c8848a04ccfe702da83f6e959aded5",
@@ -1056,7 +1056,7 @@
     {
       "number": 52,
       "path": "tools/source/pixel/repaints/whole/armor-tavern-m.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-tavern-m.png",
+      "original": "tools/source/pixel/repaints/whole/armor-tavern-m.png",
       "source": "tools/source/characters/whole/armor-tavern-m.png",
       "source_sha256": "7418accff84616db5b69434beacbd84f0c681a02bc1aa253610b404d62137885",
       "original_sha256": "3ce649f998a3e0a18a6c88c45b40686627dbc583f2f3ed76240a2d6edc534eac",
@@ -1075,7 +1075,7 @@
     {
       "number": 53,
       "path": "tools/source/pixel/repaints/whole/armor-temple.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-temple.png",
+      "original": "tools/source/pixel/repaints/whole/armor-temple.png",
       "source": "tools/source/characters/whole/armor-temple.png",
       "source_sha256": "9a9f4939a4a46f9330ff946c942f7236002d5547f3d703e539cf94fe07dde208",
       "original_sha256": "b497efa0f6a9a20c9bffca68298bbfa514d831223a2c8c18555df0f6d78ceb4a",
@@ -1094,7 +1094,7 @@
     {
       "number": 54,
       "path": "tools/source/pixel/repaints/whole/armor-trader.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-trader.png",
+      "original": "tools/source/pixel/repaints/whole/armor-trader.png",
       "source": "tools/source/characters/whole/armor-trader.png",
       "source_sha256": "f124a5ac35f63626c42cc6f4ab20476d7575e3194f518ac0b462646cb258bc11",
       "original_sha256": "2b48c758f490008db65dae6a8bcb7ce72c89b85fc1b3a48beb575ae2ce2deade",
@@ -1113,7 +1113,7 @@
     {
       "number": 55,
       "path": "tools/source/pixel/repaints/whole/armor-traveller-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-traveller-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-traveller-f.png",
       "source": "tools/source/characters/whole/armor-traveller-f.png",
       "source_sha256": "ff581b87b5d1749591837d7931ddf1246cf7603f0e75864e06432a59b7b02c8a",
       "original_sha256": "720de33148f380389deb4c12d56cae253666c209c0c6fb981bc080a46b6ed74a",
@@ -1132,7 +1132,7 @@
     {
       "number": 56,
       "path": "tools/source/pixel/repaints/whole/armor-traveller.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-traveller.png",
+      "original": "tools/source/pixel/repaints/whole/armor-traveller.png",
       "source": "tools/source/characters/whole/armor-traveller.png",
       "source_sha256": "a47c9608fb9cd2f95c8bd28b52d40cdd5cd6b0a472b3a06aa866414da82daaa6",
       "original_sha256": "1b1fec72d81995c27bc1c192d6f9c8c2264b38e892629b845baa37991bb96fd9",
@@ -1151,7 +1151,7 @@
     {
       "number": 57,
       "path": "tools/source/pixel/repaints/whole/armor-urchin-f.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-urchin-f.png",
+      "original": "tools/source/pixel/repaints/whole/armor-urchin-f.png",
       "source": "tools/source/characters/whole/armor-urchin-f.png",
       "source_sha256": "134307d90e5da0be64f2565076e8e2c5b8b001fe0ad943de85192eb4c0342b17",
       "original_sha256": "9ae849c179f90586e9084acec9e7a38f2a4989cd66440a290753e260e29c8d11",
@@ -1170,7 +1170,7 @@
     {
       "number": 58,
       "path": "tools/source/pixel/repaints/whole/armor-urchin.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-urchin.png",
+      "original": "tools/source/pixel/repaints/whole/armor-urchin.png",
       "source": "tools/source/characters/whole/armor-urchin.png",
       "source_sha256": "6e4c019832aba8fb692c8189ee88b998d22082d93d7eaec28fdeebf136b1f5c0",
       "original_sha256": "29d1747f0312269a88f438a68107e582c5f3e0c880deb31507899a8e018b92a6",
@@ -1189,7 +1189,7 @@
     {
       "number": 59,
       "path": "tools/source/pixel/repaints/whole/armor-villager-man.png",
-      "original": "art/pixel-batch-2-repaints/originals/whole/armor-villager-man.png",
+      "original": "tools/source/pixel/repaints/whole/armor-villager-man.png",
       "source": "tools/source/characters/whole/armor-villager-man.png",
       "source_sha256": "9a4170852a24ea2ef3f0ce327e2b4babb71b4db041d9ba945de689b87d833716",
       "original_sha256": "d528cb15c30340d328664a38ec2bcd4cbbc5a42c2a725289cb794a82a8e2e9be",

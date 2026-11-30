@@ -4,7 +4,7 @@
       "id": "body-man",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/bodies/body-man.png",
-      "original": "art/pixel-sprites/revisions/body-man-r3.png",
+      "original": "tools/source/pixel/sprites/bodies/body-man.png",
       "prompt": "docs/pixel-sprites/revisions/body-man-r3.txt",
       "references": [
         {
@@ -230,7 +230,7 @@
       "id": "body-woman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/bodies/body-woman.png",
-      "original": "art/pixel-sprites/revisions/body-woman-r3.png",
+      "original": "tools/source/pixel/sprites/bodies/body-woman.png",
       "prompt": "docs/pixel-sprites/revisions/body-woman-r3.txt",
       "references": [
         {
@@ -456,7 +456,7 @@
       "id": "face-sheet-m01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
-      "original": "art/pixel-sprites/revisions/face-sheet-m01-r2.png",
+      "original": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
       "prompt": "docs/pixel-sprites/revisions/face-sheet-m01-r2.txt",
       "references": [
         {
@@ -578,7 +578,7 @@
       "id": "face-sheet-f01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/face-sheet-f01.png",
-      "original": "art/pixel-sprites/revisions/face-sheet-f01-r2.png",
+      "original": "tools/source/pixel/sprites/faces/face-sheet-f01.png",
       "prompt": "docs/pixel-sprites/revisions/face-sheet-f01-r2.txt",
       "references": [
         {
@@ -700,7 +700,7 @@
       "id": "face-m01.expr-a",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/face-m01.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m01.expr-a-r2.png",
+      "original": "tools/source/pixel/sprites/faces/face-m01.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m01.expr-a-r2.txt",
       "references": [
         {
@@ -708,7 +708,7 @@
           "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-sheet-m01-r2.png",
+          "path": "tools/source/pixel/sprites/faces/face-sheet-m01.png",
           "sha256": "f359df0fb20a0903d240f18944e60c0d88f85e130c37f1388a7b151a0f0e0cd1"
         },
         {
@@ -834,7 +834,7 @@
       "id": "face-m01.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m01.expr-b.png",
-      "original": "art/pixel-sprites/revisions/face-m01.expr-b-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m01.expr-b.png",
       "prompt": "docs/pixel-sprites/revisions/face-m01.expr-b-r1.txt",
       "references": [
         {
@@ -903,7 +903,7 @@
       "id": "face-m02.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m02.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m02.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m02.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m02.expr-a-r1.txt",
       "references": [
         {
@@ -968,7 +968,7 @@
       "id": "face-m02.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m02.expr-b.png",
-      "original": "art/pixel-sprites/revisions/face-m02.expr-b-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m02.expr-b.png",
       "prompt": "docs/pixel-sprites/revisions/face-m02.expr-b-r1.txt",
       "references": [
         {
@@ -984,7 +984,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-m02.expr-a-r1.png",
+          "path": "tools/source/pixel/sprites/faces/face-m02.expr-a.png",
           "sha256": "2f28b0f22eadac54f02bb1db607255425ff01c3a5d02775901eb000b4a2fc3d9"
         }
       ],
@@ -1037,7 +1037,7 @@
       "id": "face-m03.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m03.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m03.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m03.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m03.expr-a-r1.txt",
       "references": [
         {
@@ -1102,7 +1102,7 @@
       "id": "face-m03.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m03.expr-b.png",
-      "original": "art/pixel-sprites/revisions/face-m03.expr-b-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m03.expr-b.png",
       "prompt": "docs/pixel-sprites/revisions/face-m03.expr-b-r1.txt",
       "references": [
         {
@@ -1118,7 +1118,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-m03.expr-a-r1.png",
+          "path": "tools/source/pixel/sprites/faces/face-m03.expr-a.png",
           "sha256": "0bbe3eb060a18f3826553d1090fa19a03d93d5a20e78a7105b874c81d4943932"
         }
       ],
@@ -1171,7 +1171,7 @@
       "id": "face-m04.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m04.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m04.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m04.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m04.expr-a-r1.txt",
       "references": [
         {
@@ -1236,7 +1236,7 @@
       "id": "face-m04.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m04.expr-b.png",
-      "original": "art/pixel-sprites/revisions/face-m04.expr-b-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m04.expr-b.png",
       "prompt": "docs/pixel-sprites/revisions/face-m04.expr-b-r1.txt",
       "references": [
         {
@@ -1252,7 +1252,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-m04.expr-a-r1.png",
+          "path": "tools/source/pixel/sprites/faces/face-m04.expr-a.png",
           "sha256": "4f9ac8b1c244d79ceb926e872b9e2d1081f73e8d1151dc79feaaa0dd5f7bac6b"
         }
       ],
@@ -1309,7 +1309,7 @@
       "id": "face-m05.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m05.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-m05.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-m05.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m05.expr-a.png.txt",
       "references": [
         {
@@ -1341,7 +1341,7 @@
       "id": "face-m05.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m05.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m05.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m05.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m05.expr-b.png.txt",
       "references": [
         {
@@ -1357,7 +1357,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-m05.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-m05.expr-a.png",
           "sha256": "2ffbd51dc15834a93118995e6509fa12b03e2a00cfa5595c2238fdd52718eab4"
         }
       ],
@@ -1377,7 +1377,7 @@
       "id": "face-m06.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m06.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-m06.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-m06.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m06.expr-a.png.txt",
       "references": [
         {
@@ -1409,7 +1409,7 @@
       "id": "face-m06.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m06.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m06.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m06.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m06.expr-b.png.txt",
       "references": [
         {
@@ -1425,7 +1425,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-m06.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-m06.expr-a.png",
           "sha256": "019d080e5d6b301df9601d6b5532cebc87e10d0c3f544d9398bac0566d58ecd3"
         }
       ],
@@ -1445,7 +1445,7 @@
       "id": "face-m07.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m07.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-m07.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-m07.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m07.expr-a.png.txt",
       "references": [
         {
@@ -1477,7 +1477,7 @@
       "id": "face-m07.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m07.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m07.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m07.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m07.expr-b.png.txt",
       "references": [
         {
@@ -1493,7 +1493,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-m07.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-m07.expr-a.png",
           "sha256": "08843527b0cd759703cbac721ece264e5a5e7e8a5c00aa2815893a178c017b81"
         }
       ],
@@ -1513,7 +1513,7 @@
       "id": "face-m08.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m08.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-m08.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-m08.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m08.expr-a.png.txt",
       "references": [
         {
@@ -1545,7 +1545,7 @@
       "id": "face-m08.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m08.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m08.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m08.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m08.expr-b.png.txt",
       "references": [
         {
@@ -1561,7 +1561,7 @@
           "sha256": "af76edb5bfe9846a424dee4cf602ec1ef712e86c6c256a9765c8e8a5094c250e"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-m08.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-m08.expr-a.png",
           "sha256": "065861a6d3f40da7e80e80007c7e09159be39c4e78236bc5f3c947786f3cb72b"
         }
       ],
@@ -1581,7 +1581,7 @@
       "id": "face-m09.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m09.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m09.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m09.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m09.expr-a-r1.txt",
       "references": [
         {
@@ -1639,7 +1639,7 @@
       "id": "face-m09.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m09.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m09.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m09.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m09.expr-b.png.txt",
       "references": [
         {
@@ -1675,7 +1675,7 @@
       "id": "face-m10.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m10.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-m10.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-m10.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-m10.expr-a-r1.txt",
       "references": [
         {
@@ -1733,7 +1733,7 @@
       "id": "face-m10.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-m10.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-m10.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-m10.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-m10.expr-b.png.txt",
       "references": [
         {
@@ -1769,7 +1769,7 @@
       "id": "face-f01.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f01.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f01.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f01.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f01.expr-a.png.txt",
       "references": [
         {
@@ -1801,7 +1801,7 @@
       "id": "face-f01.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f01.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f01.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f01.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f01.expr-b.png.txt",
       "references": [
         {
@@ -1817,7 +1817,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f01.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f01.expr-a.png",
           "sha256": "d79f04a43f850ffaf5d87780f12a5ed683044fc11be0a11a851578ac900fa4b9"
         }
       ],
@@ -1837,7 +1837,7 @@
       "id": "face-f02.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f02.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f02.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f02.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f02.expr-a.png.txt",
       "references": [
         {
@@ -1869,7 +1869,7 @@
       "id": "face-f02.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f02.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f02.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f02.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f02.expr-b.png.txt",
       "references": [
         {
@@ -1885,7 +1885,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f02.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f02.expr-a.png",
           "sha256": "145ab0b1cece93a95b86f35a02a1089a138b7f7c47f0a144341088d0fc4fbbc2"
         }
       ],
@@ -1905,7 +1905,7 @@
       "id": "face-f03.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f03.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f03.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f03.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f03.expr-a.png.txt",
       "references": [
         {
@@ -1937,7 +1937,7 @@
       "id": "face-f03.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f03.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f03.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f03.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f03.expr-b.png.txt",
       "references": [
         {
@@ -1953,7 +1953,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f03.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f03.expr-a.png",
           "sha256": "631331a8d3c974a8abab8b91e171d0f67f20084560c18b445a03d9ae30aa3ab8"
         }
       ],
@@ -1973,7 +1973,7 @@
       "id": "face-f04.expr-a",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/face-f04.expr-a.png",
-      "original": "art/pixel-sprites/revisions/face-f04.expr-a-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-f04.expr-a.png",
       "prompt": "docs/pixel-sprites/revisions/face-f04.expr-a-r1.txt",
       "references": [
         {
@@ -1985,7 +1985,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-sheet-f01-r2.png",
+          "path": "tools/source/pixel/sprites/faces/face-sheet-f01.png",
           "sha256": "51619a16bd6f121d68d16d2f566b7545bb5d7c806d55700249be6cf3815644ce"
         },
         {
@@ -2047,7 +2047,7 @@
       "id": "face-f04.expr-b",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/face-f04.expr-b.png",
-      "original": "art/pixel-sprites/revisions/face-f04.expr-b-r1.png",
+      "original": "tools/source/pixel/sprites/faces/face-f04.expr-b.png",
       "prompt": "docs/pixel-sprites/revisions/face-f04.expr-b-r1.txt",
       "references": [
         {
@@ -2055,7 +2055,7 @@
           "sha256": "3aa9d7de3752c2b9804eab0423b89467cca87340706e90554f317e1d3f161020"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-sheet-f01-r2.png",
+          "path": "tools/source/pixel/sprites/faces/face-sheet-f01.png",
           "sha256": "51619a16bd6f121d68d16d2f566b7545bb5d7c806d55700249be6cf3815644ce"
         },
         {
@@ -2067,7 +2067,7 @@
           "sha256": "18a2d0fa924c074354b74908bf82bfdc416cd0d0a48656f24069914ce699bc97"
         },
         {
-          "path": "art/pixel-sprites/revisions/face-f04.expr-a-r1.png",
+          "path": "tools/source/pixel/sprites/faces/face-f04.expr-a.png",
           "sha256": "7bef133b266c3397db912287a5f2a962f3dcb8174f4f06dd9542a5ff2cfd6ac7"
         }
       ],
@@ -2125,7 +2125,7 @@
       "id": "face-f05.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f05.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f05.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f05.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f05.expr-a.png.txt",
       "references": [
         {
@@ -2157,7 +2157,7 @@
       "id": "face-f05.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f05.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f05.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f05.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f05.expr-b.png.txt",
       "references": [
         {
@@ -2173,7 +2173,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f05.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f05.expr-a.png",
           "sha256": "7f82d41cdc53096d2f7427a5c2a143b2ad8f9e09decd6313d8b76a36bc4c28ff"
         }
       ],
@@ -2193,7 +2193,7 @@
       "id": "face-f06.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f06.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f06.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f06.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f06.expr-a.png.txt",
       "references": [
         {
@@ -2225,7 +2225,7 @@
       "id": "face-f06.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f06.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f06.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f06.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f06.expr-b.png.txt",
       "references": [
         {
@@ -2241,7 +2241,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f06.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f06.expr-a.png",
           "sha256": "31f83b5c5d5d3a810ef7ef521c7aa3e3853d6b6551c0808949fe76663c6d3c97"
         }
       ],
@@ -2261,7 +2261,7 @@
       "id": "face-f07.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f07.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f07.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f07.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f07.expr-a.png.txt",
       "references": [
         {
@@ -2293,7 +2293,7 @@
       "id": "face-f07.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f07.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f07.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f07.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f07.expr-b.png.txt",
       "references": [
         {
@@ -2309,7 +2309,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f07.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f07.expr-a.png",
           "sha256": "a3660b1bcb9bfebaa7e8ea5da7154afab343834cbb641745e6fd3c0f79635122"
         }
       ],
@@ -2329,7 +2329,7 @@
       "id": "face-f08.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f08.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f08.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f08.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f08.expr-a.png.txt",
       "references": [
         {
@@ -2361,7 +2361,7 @@
       "id": "face-f08.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f08.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f08.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f08.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f08.expr-b.png.txt",
       "references": [
         {
@@ -2377,7 +2377,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f08.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f08.expr-a.png",
           "sha256": "eded19b9b7c38677f666bcf76197cdf3ea0f39252dc24c0a12d475fea47ef538"
         }
       ],
@@ -2397,7 +2397,7 @@
       "id": "face-f09.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f09.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f09.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f09.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f09.expr-a.png.txt",
       "references": [
         {
@@ -2429,7 +2429,7 @@
       "id": "face-f09.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f09.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f09.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f09.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f09.expr-b.png.txt",
       "references": [
         {
@@ -2445,7 +2445,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f09.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f09.expr-a.png",
           "sha256": "4fc75d3d48159903c33fd36f65829fb0c3c2e5351d65335929767129cdd795e9"
         }
       ],
@@ -2465,7 +2465,7 @@
       "id": "face-f10.expr-a",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f10.expr-a.png",
-      "original": "art/pixel-sprites/originals/faces/face-f10.expr-a.png",
+      "original": "tools/source/pixel/sprites/faces/face-f10.expr-a.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f10.expr-a.png.txt",
       "references": [
         {
@@ -2497,7 +2497,7 @@
       "id": "face-f10.expr-b",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/faces/face-f10.expr-b.png",
-      "original": "art/pixel-sprites/originals/faces/face-f10.expr-b.png",
+      "original": "tools/source/pixel/sprites/faces/face-f10.expr-b.png",
       "prompt": "docs/pixel-sprites/prompts/faces/face-f10.expr-b.png.txt",
       "references": [
         {
@@ -2513,7 +2513,7 @@
           "sha256": "7ff9a80fdee534c0d437ae9cab60ff91c961ae1844644ddf934ab76d0fa80a36"
         },
         {
-          "path": "art/pixel-sprites/originals/faces/face-f10.expr-a.png",
+          "path": "tools/source/pixel/sprites/faces/face-f10.expr-a.png",
           "sha256": "b2b7d00b19e8d85f8c5b3d1c3686fcb3c1a84aa00d3e23e8c96b8a10fb9755f8"
         }
       ],
@@ -9163,7 +9163,7 @@
       "id": "hair-sheet-01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/hair/hair-sheet-01.png",
-      "original": "art/pixel-sprites/originals/hair/hair-sheet-01.png",
+      "original": "tools/source/pixel/sprites/hair/hair-sheet-01.png",
       "prompt": "docs/pixel-sprites/prompts/hair/hair-sheet-01.png.txt",
       "references": [
         {
@@ -9191,7 +9191,7 @@
       "id": "hair-sheet-02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/hair/hair-sheet-02.png",
-      "original": "art/pixel-sprites/originals/hair/hair-sheet-02.png",
+      "original": "tools/source/pixel/sprites/hair/hair-sheet-02.png",
       "prompt": "docs/pixel-sprites/prompts/hair/hair-sheet-02.png.txt",
       "references": [
         {
@@ -9219,7 +9219,7 @@
       "id": "armor-traveller",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-traveller.png",
-      "original": "art/pixel-sprites/originals/armors/armor-traveller.png",
+      "original": "tools/source/pixel/sprites/armors/armor-traveller.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-traveller.png.txt",
       "references": [
         {
@@ -9247,7 +9247,7 @@
       "id": "armor-traveller-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-traveller-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-traveller-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-traveller-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-traveller-f.png.txt",
       "references": [
         {
@@ -9259,7 +9259,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-traveller.png",
+          "path": "tools/source/pixel/sprites/armors/armor-traveller.png",
           "sha256": "5398eb5374121a0327383e0badbc5c1a6255700c09a36d768e80a4bf774f0ab6"
         }
       ],
@@ -9279,7 +9279,7 @@
       "id": "armor-sb-traveller",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
-      "original": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+      "original": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
       "prompt": "docs/pixel-sprites/revisions/armor-sb-traveller-r1.txt",
       "references": [
         {
@@ -9333,7 +9333,7 @@
       "id": "armor-child-cove",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-child-cove.png",
-      "original": "art/pixel-sprites/originals/armors/armor-child-cove.png",
+      "original": "tools/source/pixel/sprites/armors/armor-child-cove.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-child-cove.png.txt",
       "references": [
         {
@@ -9361,7 +9361,7 @@
       "id": "armor-child-cove-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-child-cove-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-child-cove-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-child-cove-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-child-cove-f.png.txt",
       "references": [
         {
@@ -9373,7 +9373,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-child-cove.png",
+          "path": "tools/source/pixel/sprites/armors/armor-child-cove.png",
           "sha256": "35718a0bcfa85d0e170f4243ea50c4b10482aef28fd3f7b7edf286af2feb7342"
         }
       ],
@@ -9393,7 +9393,7 @@
       "id": "armor-sera",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-sera.png",
-      "original": "art/pixel-sprites/originals/armors/armor-sera.png",
+      "original": "tools/source/pixel/sprites/armors/armor-sera.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-sera.png.txt",
       "references": [
         {
@@ -9421,7 +9421,7 @@
       "id": "armor-mira",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-mira.png",
-      "original": "art/pixel-sprites/originals/armors/armor-mira.png",
+      "original": "tools/source/pixel/sprites/armors/armor-mira.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-mira.png.txt",
       "references": [
         {
@@ -9449,7 +9449,7 @@
       "id": "armor-kael",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-kael.png",
-      "original": "art/pixel-sprites/revisions/armor-kael-r1.png",
+      "original": "tools/source/pixel/sprites/armors/armor-kael.png",
       "prompt": "docs/pixel-sprites/revisions/armor-kael-r1.txt",
       "references": [
         {
@@ -9503,7 +9503,7 @@
       "id": "armor-brannock",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-brannock.png",
-      "original": "art/pixel-sprites/originals/armors/armor-brannock.png",
+      "original": "tools/source/pixel/sprites/armors/armor-brannock.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-brannock.png.txt",
       "references": [
         {
@@ -9531,7 +9531,7 @@
       "id": "armor-corra",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-corra.png",
-      "original": "art/pixel-sprites/originals/armors/armor-corra.png",
+      "original": "tools/source/pixel/sprites/armors/armor-corra.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-corra.png.txt",
       "references": [
         {
@@ -9559,7 +9559,7 @@
       "id": "armor-sailor",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-sailor.png",
-      "original": "art/pixel-sprites/originals/armors/armor-sailor.png",
+      "original": "tools/source/pixel/sprites/armors/armor-sailor.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-sailor.png.txt",
       "references": [
         {
@@ -9587,7 +9587,7 @@
       "id": "armor-odelle",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-odelle.png",
-      "original": "art/pixel-sprites/originals/armors/armor-odelle.png",
+      "original": "tools/source/pixel/sprites/armors/armor-odelle.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-odelle.png.txt",
       "references": [
         {
@@ -9615,7 +9615,7 @@
       "id": "armor-fisher",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-fisher.png",
-      "original": "art/pixel-sprites/originals/armors/armor-fisher.png",
+      "original": "tools/source/pixel/sprites/armors/armor-fisher.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-fisher.png.txt",
       "references": [
         {
@@ -9643,7 +9643,7 @@
       "id": "armor-red-gull",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-red-gull.png",
-      "original": "art/pixel-sprites/originals/armors/armor-red-gull.png",
+      "original": "tools/source/pixel/sprites/armors/armor-red-gull.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-red-gull.png.txt",
       "references": [
         {
@@ -9671,7 +9671,7 @@
       "id": "armor-grell",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-grell.png",
-      "original": "art/pixel-sprites/originals/armors/armor-grell.png",
+      "original": "tools/source/pixel/sprites/armors/armor-grell.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-grell.png.txt",
       "references": [
         {
@@ -9699,7 +9699,7 @@
       "id": "armor-watch",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-watch.png",
-      "original": "art/pixel-sprites/originals/armors/armor-watch.png",
+      "original": "tools/source/pixel/sprites/armors/armor-watch.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-watch.png.txt",
       "references": [
         {
@@ -9727,7 +9727,7 @@
       "id": "armor-watch-captain",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-watch-captain.png",
-      "original": "art/pixel-sprites/originals/armors/armor-watch-captain.png",
+      "original": "tools/source/pixel/sprites/armors/armor-watch-captain.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-watch-captain.png.txt",
       "references": [
         {
@@ -9755,7 +9755,7 @@
       "id": "armor-clerk",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-clerk.png",
-      "original": "art/pixel-sprites/originals/armors/armor-clerk.png",
+      "original": "tools/source/pixel/sprites/armors/armor-clerk.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-clerk.png.txt",
       "references": [
         {
@@ -9783,7 +9783,7 @@
       "id": "armor-refugee-woman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-refugee-woman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-refugee-woman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-refugee-woman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-refugee-woman.png.txt",
       "references": [
         {
@@ -9811,7 +9811,7 @@
       "id": "armor-refugee-man",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-refugee-man.png",
-      "original": "art/pixel-sprites/originals/armors/armor-refugee-man.png",
+      "original": "tools/source/pixel/sprites/armors/armor-refugee-man.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-refugee-man.png.txt",
       "references": [
         {
@@ -9839,7 +9839,7 @@
       "id": "armor-refugee-child",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-refugee-child.png",
-      "original": "art/pixel-sprites/originals/armors/armor-refugee-child.png",
+      "original": "tools/source/pixel/sprites/armors/armor-refugee-child.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-refugee-child.png.txt",
       "references": [
         {
@@ -9867,7 +9867,7 @@
       "id": "armor-glassblower",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-glassblower.png",
-      "original": "art/pixel-sprites/originals/armors/armor-glassblower.png",
+      "original": "tools/source/pixel/sprites/armors/armor-glassblower.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-glassblower.png.txt",
       "references": [
         {
@@ -9895,7 +9895,7 @@
       "id": "armor-elara",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elara.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elara.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elara.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elara.png.txt",
       "references": [
         {
@@ -9923,7 +9923,7 @@
       "id": "armor-elara-disguise",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elara-disguise.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elara-disguise.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elara-disguise.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elara-disguise.png.txt",
       "references": [
         {
@@ -9951,7 +9951,7 @@
       "id": "armor-leon",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-leon.png",
-      "original": "art/pixel-sprites/originals/armors/armor-leon.png",
+      "original": "tools/source/pixel/sprites/armors/armor-leon.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-leon.png.txt",
       "references": [
         {
@@ -9979,7 +9979,7 @@
       "id": "armor-crane",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-crane.png",
-      "original": "art/pixel-sprites/originals/armors/armor-crane.png",
+      "original": "tools/source/pixel/sprites/armors/armor-crane.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-crane.png.txt",
       "references": [
         {
@@ -10007,7 +10007,7 @@
       "id": "armor-royal-livery",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-royal-livery.png",
-      "original": "art/pixel-sprites/originals/armors/armor-royal-livery.png",
+      "original": "tools/source/pixel/sprites/armors/armor-royal-livery.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-royal-livery.png.txt",
       "references": [
         {
@@ -10035,7 +10035,7 @@
       "id": "armor-royal-guard",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-royal-guard.png",
-      "original": "art/pixel-sprites/originals/armors/armor-royal-guard.png",
+      "original": "tools/source/pixel/sprites/armors/armor-royal-guard.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-royal-guard.png.txt",
       "references": [
         {
@@ -10063,7 +10063,7 @@
       "id": "armor-tavern",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-tavern.png",
-      "original": "art/pixel-sprites/originals/armors/armor-tavern.png",
+      "original": "tools/source/pixel/sprites/armors/armor-tavern.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-tavern.png.txt",
       "references": [
         {
@@ -10091,7 +10091,7 @@
       "id": "armor-tavern-m",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-tavern-m.png",
-      "original": "art/pixel-sprites/originals/armors/armor-tavern-m.png",
+      "original": "tools/source/pixel/sprites/armors/armor-tavern-m.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-tavern-m.png.txt",
       "references": [
         {
@@ -10119,7 +10119,7 @@
       "id": "armor-villager-woman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-villager-woman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-villager-woman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-villager-woman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-villager-woman.png.txt",
       "references": [
         {
@@ -10147,7 +10147,7 @@
       "id": "armor-villager-man",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-villager-man.png",
-      "original": "art/pixel-sprites/originals/armors/armor-villager-man.png",
+      "original": "tools/source/pixel/sprites/armors/armor-villager-man.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-villager-man.png.txt",
       "references": [
         {
@@ -10175,7 +10175,7 @@
       "id": "armor-elder-woman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elder-woman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elder-woman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elder-woman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elder-woman.png.txt",
       "references": [
         {
@@ -10203,7 +10203,7 @@
       "id": "armor-merchant",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-merchant.png",
-      "original": "art/pixel-sprites/originals/armors/armor-merchant.png",
+      "original": "tools/source/pixel/sprites/armors/armor-merchant.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-merchant.png.txt",
       "references": [
         {
@@ -10231,7 +10231,7 @@
       "id": "armor-busker",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-busker.png",
-      "original": "art/pixel-sprites/originals/armors/armor-busker.png",
+      "original": "tools/source/pixel/sprites/armors/armor-busker.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-busker.png.txt",
       "references": [
         {
@@ -10259,7 +10259,7 @@
       "id": "armor-temple",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-temple.png",
-      "original": "art/pixel-sprites/originals/armors/armor-temple.png",
+      "original": "tools/source/pixel/sprites/armors/armor-temple.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-temple.png.txt",
       "references": [
         {
@@ -10287,7 +10287,7 @@
       "id": "armor-urchin",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-urchin.png",
-      "original": "art/pixel-sprites/originals/armors/armor-urchin.png",
+      "original": "tools/source/pixel/sprites/armors/armor-urchin.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-urchin.png.txt",
       "references": [
         {
@@ -10315,7 +10315,7 @@
       "id": "armor-urchin-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-urchin-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-urchin-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-urchin-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-urchin-f.png.txt",
       "references": [
         {
@@ -10327,7 +10327,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-urchin.png",
+          "path": "tools/source/pixel/sprites/armors/armor-urchin.png",
           "sha256": "518cda67544896cf57ea4f93c8a90bdedeb715615827960183b07e86686e5eb6"
         }
       ],
@@ -10347,7 +10347,7 @@
       "id": "armor-fencer",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-fencer.png",
-      "original": "art/pixel-sprites/originals/armors/armor-fencer.png",
+      "original": "tools/source/pixel/sprites/armors/armor-fencer.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-fencer.png.txt",
       "references": [
         {
@@ -10375,7 +10375,7 @@
       "id": "armor-lodge-ranger",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-lodge-ranger.png",
-      "original": "art/pixel-sprites/originals/armors/armor-lodge-ranger.png",
+      "original": "tools/source/pixel/sprites/armors/armor-lodge-ranger.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-lodge-ranger.png.txt",
       "references": [
         {
@@ -10403,7 +10403,7 @@
       "id": "armor-noble",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-noble.png",
-      "original": "art/pixel-sprites/originals/armors/armor-noble.png",
+      "original": "tools/source/pixel/sprites/armors/armor-noble.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-noble.png.txt",
       "references": [
         {
@@ -10431,7 +10431,7 @@
       "id": "armor-noble-gown",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-noble-gown.png",
-      "original": "art/pixel-sprites/originals/armors/armor-noble-gown.png",
+      "original": "tools/source/pixel/sprites/armors/armor-noble-gown.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-noble-gown.png.txt",
       "references": [
         {
@@ -10459,7 +10459,7 @@
       "id": "armor-elder-coat",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elder-coat.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elder-coat.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elder-coat.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elder-coat.png.txt",
       "references": [
         {
@@ -10487,7 +10487,7 @@
       "id": "armor-trader",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-trader.png",
-      "original": "art/pixel-sprites/originals/armors/armor-trader.png",
+      "original": "tools/source/pixel/sprites/armors/armor-trader.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-trader.png.txt",
       "references": [
         {
@@ -10515,7 +10515,7 @@
       "id": "armor-baker",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-baker.png",
-      "original": "art/pixel-sprites/originals/armors/armor-baker.png",
+      "original": "tools/source/pixel/sprites/armors/armor-baker.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-baker.png.txt",
       "references": [
         {
@@ -10543,7 +10543,7 @@
       "id": "armor-smith",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-smith.png",
-      "original": "art/pixel-sprites/originals/armors/armor-smith.png",
+      "original": "tools/source/pixel/sprites/armors/armor-smith.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-smith.png.txt",
       "references": [
         {
@@ -10571,7 +10571,7 @@
       "id": "armor-road",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-road.png",
-      "original": "art/pixel-sprites/originals/armors/armor-road.png",
+      "original": "tools/source/pixel/sprites/armors/armor-road.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-road.png.txt",
       "references": [
         {
@@ -10599,7 +10599,7 @@
       "id": "armor-courier",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-courier.png",
-      "original": "art/pixel-sprites/originals/armors/armor-courier.png",
+      "original": "tools/source/pixel/sprites/armors/armor-courier.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-courier.png.txt",
       "references": [
         {
@@ -10627,7 +10627,7 @@
       "id": "armor-pilgrim",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-pilgrim.png",
-      "original": "art/pixel-sprites/originals/armors/armor-pilgrim.png",
+      "original": "tools/source/pixel/sprites/armors/armor-pilgrim.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-pilgrim.png.txt",
       "references": [
         {
@@ -10655,7 +10655,7 @@
       "id": "armor-porter",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-porter.png",
-      "original": "art/pixel-sprites/originals/armors/armor-porter.png",
+      "original": "tools/source/pixel/sprites/armors/armor-porter.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-porter.png.txt",
       "references": [
         {
@@ -10683,7 +10683,7 @@
       "id": "armor-maid",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-maid.png",
-      "original": "art/pixel-sprites/originals/armors/armor-maid.png",
+      "original": "tools/source/pixel/sprites/armors/armor-maid.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-maid.png.txt",
       "references": [
         {
@@ -10711,7 +10711,7 @@
       "id": "armor-hollowed-footman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-footman.png.txt",
       "references": [
         {
@@ -10739,7 +10739,7 @@
       "id": "armor-hollowed-hexer",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hollowed-hexer.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hollowed-hexer.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hollowed-hexer.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-hexer.png.txt",
       "references": [
         {
@@ -10767,7 +10767,7 @@
       "id": "armor-hollowed-sapper",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hollowed-sapper.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hollowed-sapper.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hollowed-sapper.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-sapper.png.txt",
       "references": [
         {
@@ -10795,7 +10795,7 @@
       "id": "armor-hollowed-chief",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hollowed-chief.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hollowed-chief.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hollowed-chief.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-chief.png.txt",
       "references": [
         {
@@ -10823,7 +10823,7 @@
       "id": "armor-construct-stone",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-construct-stone.png",
-      "original": "art/pixel-sprites/originals/armors/armor-construct-stone.png",
+      "original": "tools/source/pixel/sprites/armors/armor-construct-stone.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-construct-stone.png.txt",
       "references": [
         {
@@ -10851,7 +10851,7 @@
       "id": "armor-padded",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-padded.png",
-      "original": "art/pixel-sprites/originals/armors/armor-padded.png",
+      "original": "tools/source/pixel/sprites/armors/armor-padded.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-padded.png.txt",
       "references": [
         {
@@ -10879,7 +10879,7 @@
       "id": "armor-leather",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-leather.png",
-      "original": "art/pixel-sprites/originals/armors/armor-leather.png",
+      "original": "tools/source/pixel/sprites/armors/armor-leather.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-leather.png.txt",
       "references": [
         {
@@ -10907,7 +10907,7 @@
       "id": "armor-studded",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-studded.png",
-      "original": "art/pixel-sprites/originals/armors/armor-studded.png",
+      "original": "tools/source/pixel/sprites/armors/armor-studded.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-studded.png.txt",
       "references": [
         {
@@ -10935,7 +10935,7 @@
       "id": "armor-hide",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hide.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hide.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hide.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hide.png.txt",
       "references": [
         {
@@ -10963,7 +10963,7 @@
       "id": "armor-chain-shirt",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-chain-shirt.png",
-      "original": "art/pixel-sprites/originals/armors/armor-chain-shirt.png",
+      "original": "tools/source/pixel/sprites/armors/armor-chain-shirt.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-shirt.png.txt",
       "references": [
         {
@@ -10991,7 +10991,7 @@
       "id": "armor-chain-mail",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-chain-mail.png",
-      "original": "art/pixel-sprites/originals/armors/armor-chain-mail.png",
+      "original": "tools/source/pixel/sprites/armors/armor-chain-mail.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-mail.png.txt",
       "references": [
         {
@@ -11019,7 +11019,7 @@
       "id": "armor-scale",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-scale.png",
-      "original": "art/pixel-sprites/originals/armors/armor-scale.png",
+      "original": "tools/source/pixel/sprites/armors/armor-scale.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-scale.png.txt",
       "references": [
         {
@@ -11047,7 +11047,7 @@
       "id": "armor-plate",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-plate.png",
-      "original": "art/pixel-sprites/originals/armors/armor-plate.png",
+      "original": "tools/source/pixel/sprites/armors/armor-plate.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-plate.png.txt",
       "references": [
         {
@@ -11075,7 +11075,7 @@
       "id": "armor-mage-robes",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-mage-robes.png",
-      "original": "art/pixel-sprites/originals/armors/armor-mage-robes.png",
+      "original": "tools/source/pixel/sprites/armors/armor-mage-robes.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-mage-robes.png.txt",
       "references": [
         {
@@ -11103,7 +11103,7 @@
       "id": "armor-padded-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-padded-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-padded-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-padded-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-padded-f.png.txt",
       "references": [
         {
@@ -11115,7 +11115,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-padded.png",
+          "path": "tools/source/pixel/sprites/armors/armor-padded.png",
           "sha256": "1d23039d1ca4e6e18fae4c8112bc21433a674461e9de9fdb41ff877b8e94839c"
         }
       ],
@@ -11135,7 +11135,7 @@
       "id": "armor-leather-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-leather-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-leather-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-leather-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-leather-f.png.txt",
       "references": [
         {
@@ -11147,7 +11147,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-leather.png",
+          "path": "tools/source/pixel/sprites/armors/armor-leather.png",
           "sha256": "3a4b4be672e936a5d583604bd27dbe3a22cbd2739fbafb8d67b0fcb55be8a775"
         }
       ],
@@ -11167,7 +11167,7 @@
       "id": "armor-studded-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-studded-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-studded-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-studded-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-studded-f.png.txt",
       "references": [
         {
@@ -11179,7 +11179,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-studded.png",
+          "path": "tools/source/pixel/sprites/armors/armor-studded.png",
           "sha256": "036408151d39268277d7db5d7414d582390df09df837b058bccf2fa1fdbd8659"
         }
       ],
@@ -11199,7 +11199,7 @@
       "id": "armor-hide-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hide-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hide-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hide-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hide-f.png.txt",
       "references": [
         {
@@ -11211,7 +11211,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hide.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hide.png",
           "sha256": "7f1e7d5fa6471b233e3d01f29fa8a3dad5ce12843dad86400146f318900665c3"
         }
       ],
@@ -11231,7 +11231,7 @@
       "id": "armor-chain-shirt-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-chain-shirt-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-chain-shirt-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-chain-shirt-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-shirt-f.png.txt",
       "references": [
         {
@@ -11243,7 +11243,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-chain-shirt.png",
+          "path": "tools/source/pixel/sprites/armors/armor-chain-shirt.png",
           "sha256": "05a6e6cd0433ad170fa866718228440866ecc6b045604ac3fd6b1fdb7c933983"
         }
       ],
@@ -11263,7 +11263,7 @@
       "id": "armor-chain-mail-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-chain-mail-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-chain-mail-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-chain-mail-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-chain-mail-f.png.txt",
       "references": [
         {
@@ -11275,7 +11275,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-chain-mail.png",
+          "path": "tools/source/pixel/sprites/armors/armor-chain-mail.png",
           "sha256": "4346c1174d19fd10c716683ffe8f8ef22959850e66d461a63931ec146b57ca3e"
         }
       ],
@@ -11295,7 +11295,7 @@
       "id": "armor-scale-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-scale-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-scale-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-scale-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-scale-f.png.txt",
       "references": [
         {
@@ -11307,7 +11307,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-scale.png",
+          "path": "tools/source/pixel/sprites/armors/armor-scale.png",
           "sha256": "2a0b88c41537d3e23405ce446b3f3ea28b1a062fbfa35b933b9de1f23751f8ee"
         }
       ],
@@ -11327,7 +11327,7 @@
       "id": "armor-plate-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-plate-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-plate-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-plate-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-plate-f.png.txt",
       "references": [
         {
@@ -11339,7 +11339,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-plate.png",
+          "path": "tools/source/pixel/sprites/armors/armor-plate.png",
           "sha256": "da80ec789b14bb86e524e5cce5e5475c2e84f36d15ed0c92f9585e64ef882d35"
         }
       ],
@@ -11359,7 +11359,7 @@
       "id": "armor-mage-robes-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-mage-robes-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-mage-robes-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-mage-robes-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-mage-robes-f.png.txt",
       "references": [
         {
@@ -11371,7 +11371,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-mage-robes.png",
+          "path": "tools/source/pixel/sprites/armors/armor-mage-robes.png",
           "sha256": "bb09c9779273e414531dec27baa4771c9863670b73164f8589684c92a6b8ae32"
         }
       ],
@@ -11391,7 +11391,7 @@
       "id": "armor-champion",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-champion.png",
-      "original": "art/pixel-sprites/originals/armors/armor-champion.png",
+      "original": "tools/source/pixel/sprites/armors/armor-champion.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-champion.png.txt",
       "references": [
         {
@@ -11419,7 +11419,7 @@
       "id": "armor-champion-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-champion-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-champion-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-champion-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-champion-f.png.txt",
       "references": [
         {
@@ -11431,7 +11431,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-champion.png",
+          "path": "tools/source/pixel/sprites/armors/armor-champion.png",
           "sha256": "1333b7a136751492ca778128adb0a5afa396ad5ac8403d5db667cb0293565980"
         }
       ],
@@ -11451,7 +11451,7 @@
       "id": "armor-mira-apprentice",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-mira-apprentice.png",
-      "original": "art/pixel-sprites/originals/armors/armor-mira-apprentice.png",
+      "original": "tools/source/pixel/sprites/armors/armor-mira-apprentice.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-mira-apprentice.png.txt",
       "references": [
         {
@@ -11479,7 +11479,7 @@
       "id": "armor-clerk-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-clerk-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-clerk-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-clerk-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-clerk-f.png.txt",
       "references": [
         {
@@ -11491,7 +11491,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-clerk.png",
+          "path": "tools/source/pixel/sprites/armors/armor-clerk.png",
           "sha256": "a162a09f7689c48bfb021bdd98ed648ed1078cabf4c8c6eb64deb26a48514355"
         }
       ],
@@ -11511,7 +11511,7 @@
       "id": "armor-refugee-man-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-refugee-man-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-refugee-man-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-refugee-man-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-refugee-man-f.png.txt",
       "references": [
         {
@@ -11523,7 +11523,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-refugee-man.png",
+          "path": "tools/source/pixel/sprites/armors/armor-refugee-man.png",
           "sha256": "1edc4cedb22936b4f2798dee9cd6b1a0816ff52bb9bc677f241a9ffdd79b4ef3"
         }
       ],
@@ -11543,7 +11543,7 @@
       "id": "armor-crane-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-crane-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-crane-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-crane-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-crane-f.png.txt",
       "references": [
         {
@@ -11555,7 +11555,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-crane.png",
+          "path": "tools/source/pixel/sprites/armors/armor-crane.png",
           "sha256": "fd3e6ed7481a8c90d7b8ce6a50f3cee6bae4db5b40aaa73040e2a2b5d01dca35"
         }
       ],
@@ -11575,7 +11575,7 @@
       "id": "armor-caravan",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-caravan.png",
-      "original": "art/pixel-sprites/originals/armors/armor-caravan.png",
+      "original": "tools/source/pixel/sprites/armors/armor-caravan.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-caravan.png.txt",
       "references": [
         {
@@ -11603,7 +11603,7 @@
       "id": "armor-aldric",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-aldric.png",
-      "original": "art/pixel-sprites/originals/armors/armor-aldric.png",
+      "original": "tools/source/pixel/sprites/armors/armor-aldric.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-aldric.png.txt",
       "references": [
         {
@@ -11631,7 +11631,7 @@
       "id": "armor-recruit",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-recruit.png",
-      "original": "art/pixel-sprites/originals/armors/armor-recruit.png",
+      "original": "tools/source/pixel/sprites/armors/armor-recruit.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-recruit.png.txt",
       "references": [
         {
@@ -11659,7 +11659,7 @@
       "id": "armor-thessaly",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-thessaly.png",
-      "original": "art/pixel-sprites/originals/armors/armor-thessaly.png",
+      "original": "tools/source/pixel/sprites/armors/armor-thessaly.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-thessaly.png.txt",
       "references": [
         {
@@ -11687,7 +11687,7 @@
       "id": "armor-brenna",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-brenna.png",
-      "original": "art/pixel-sprites/originals/armors/armor-brenna.png",
+      "original": "tools/source/pixel/sprites/armors/armor-brenna.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-brenna.png.txt",
       "references": [
         {
@@ -11715,7 +11715,7 @@
       "id": "armor-gannet",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-gannet.png",
-      "original": "art/pixel-sprites/originals/armors/armor-gannet.png",
+      "original": "tools/source/pixel/sprites/armors/armor-gannet.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-gannet.png.txt",
       "references": [
         {
@@ -11743,7 +11743,7 @@
       "id": "armor-cider-presser",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-cider-presser.png",
-      "original": "art/pixel-sprites/originals/armors/armor-cider-presser.png",
+      "original": "tools/source/pixel/sprites/armors/armor-cider-presser.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-cider-presser.png.txt",
       "references": [
         {
@@ -11771,7 +11771,7 @@
       "id": "armor-levy",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-levy.png",
-      "original": "art/pixel-sprites/originals/armors/armor-levy.png",
+      "original": "tools/source/pixel/sprites/armors/armor-levy.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-levy.png.txt",
       "references": [
         {
@@ -11799,7 +11799,7 @@
       "id": "armor-harrow",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-harrow.png",
-      "original": "art/pixel-sprites/originals/armors/armor-harrow.png",
+      "original": "tools/source/pixel/sprites/armors/armor-harrow.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-harrow.png.txt",
       "references": [
         {
@@ -11827,7 +11827,7 @@
       "id": "armor-woodcutter",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-woodcutter.png",
-      "original": "art/pixel-sprites/originals/armors/armor-woodcutter.png",
+      "original": "tools/source/pixel/sprites/armors/armor-woodcutter.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-woodcutter.png.txt",
       "references": [
         {
@@ -11855,7 +11855,7 @@
       "id": "armor-maleficio",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-maleficio.png",
-      "original": "art/pixel-sprites/originals/armors/armor-maleficio.png",
+      "original": "tools/source/pixel/sprites/armors/armor-maleficio.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-maleficio.png.txt",
       "references": [
         {
@@ -11883,7 +11883,7 @@
       "id": "armor-scholar",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-scholar.png",
-      "original": "art/pixel-sprites/originals/armors/armor-scholar.png",
+      "original": "tools/source/pixel/sprites/armors/armor-scholar.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-scholar.png.txt",
       "references": [
         {
@@ -11911,7 +11911,7 @@
       "id": "armor-old-pattern",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-old-pattern.png",
-      "original": "art/pixel-sprites/originals/armors/armor-old-pattern.png",
+      "original": "tools/source/pixel/sprites/armors/armor-old-pattern.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-old-pattern.png.txt",
       "references": [
         {
@@ -11939,7 +11939,7 @@
       "id": "armor-pedlar",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-pedlar.png",
-      "original": "art/pixel-sprites/originals/armors/armor-pedlar.png",
+      "original": "tools/source/pixel/sprites/armors/armor-pedlar.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-pedlar.png.txt",
       "references": [
         {
@@ -11967,7 +11967,7 @@
       "id": "armor-varkhul",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-varkhul.png",
-      "original": "art/pixel-sprites/originals/armors/armor-varkhul.png",
+      "original": "tools/source/pixel/sprites/armors/armor-varkhul.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-varkhul.png.txt",
       "references": [
         {
@@ -11995,7 +11995,7 @@
       "id": "armor-hollowed-climber",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-hollowed-climber.png",
-      "original": "art/pixel-sprites/originals/armors/armor-hollowed-climber.png",
+      "original": "tools/source/pixel/sprites/armors/armor-hollowed-climber.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-hollowed-climber.png.txt",
       "references": [
         {
@@ -12023,7 +12023,7 @@
       "id": "armor-cultist",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-cultist.png",
-      "original": "art/pixel-sprites/originals/armors/armor-cultist.png",
+      "original": "tools/source/pixel/sprites/armors/armor-cultist.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-cultist.png.txt",
       "references": [
         {
@@ -12051,7 +12051,7 @@
       "id": "armor-bandit",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-bandit.png",
-      "original": "art/pixel-sprites/originals/armors/armor-bandit.png",
+      "original": "tools/source/pixel/sprites/armors/armor-bandit.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-bandit.png.txt",
       "references": [
         {
@@ -12079,7 +12079,7 @@
       "id": "armor-maleficio-ascendant",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-maleficio-ascendant.png",
-      "original": "art/pixel-sprites/originals/armors/armor-maleficio-ascendant.png",
+      "original": "tools/source/pixel/sprites/armors/armor-maleficio-ascendant.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-maleficio-ascendant.png.txt",
       "references": [
         {
@@ -12091,7 +12091,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-maleficio.png",
+          "path": "tools/source/pixel/sprites/armors/armor-maleficio.png",
           "sha256": "0046c04912a0ab3952f2ca4bbb2b590d21ac68704b741baa33c7506c35209d51"
         }
       ],
@@ -12111,7 +12111,7 @@
       "id": "armor-varkhul-split",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-varkhul-split.png",
-      "original": "art/pixel-sprites/originals/armors/armor-varkhul-split.png",
+      "original": "tools/source/pixel/sprites/armors/armor-varkhul-split.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-varkhul-split.png.txt",
       "references": [
         {
@@ -12123,7 +12123,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-varkhul.png",
+          "path": "tools/source/pixel/sprites/armors/armor-varkhul.png",
           "sha256": "16db35f0d81820d87457461528ce38c38bfe9eff34f255d8e72385e9df920f0b"
         }
       ],
@@ -12143,7 +12143,7 @@
       "id": "armor-lord-protector",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-lord-protector.png",
-      "original": "art/pixel-sprites/originals/armors/armor-lord-protector.png",
+      "original": "tools/source/pixel/sprites/armors/armor-lord-protector.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-lord-protector.png.txt",
       "references": [
         {
@@ -12171,7 +12171,7 @@
       "id": "armor-sovereign",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-sovereign.png",
-      "original": "art/pixel-sprites/originals/armors/armor-sovereign.png",
+      "original": "tools/source/pixel/sprites/armors/armor-sovereign.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-sovereign.png.txt",
       "references": [
         {
@@ -12199,7 +12199,7 @@
       "id": "armor-kael-shadow",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-kael-shadow.png",
-      "original": "art/pixel-sprites/originals/armors/armor-kael-shadow.png",
+      "original": "tools/source/pixel/sprites/armors/armor-kael-shadow.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-kael-shadow.png.txt",
       "references": [
         {
@@ -12227,7 +12227,7 @@
       "id": "armor-valencia",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-valencia.png",
-      "original": "art/pixel-sprites/originals/armors/armor-valencia.png",
+      "original": "tools/source/pixel/sprites/armors/armor-valencia.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-valencia.png.txt",
       "references": [
         {
@@ -12255,7 +12255,7 @@
       "id": "armor-abbey-habit",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-abbey-habit.png",
-      "original": "art/pixel-sprites/originals/armors/armor-abbey-habit.png",
+      "original": "tools/source/pixel/sprites/armors/armor-abbey-habit.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-abbey-habit.png.txt",
       "references": [
         {
@@ -12283,7 +12283,7 @@
       "id": "armor-anselle",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-anselle.png",
-      "original": "art/pixel-sprites/originals/armors/armor-anselle.png",
+      "original": "tools/source/pixel/sprites/armors/armor-anselle.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-anselle.png.txt",
       "references": [
         {
@@ -12311,7 +12311,7 @@
       "id": "armor-beekeeper",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-beekeeper.png",
-      "original": "art/pixel-sprites/originals/armors/armor-beekeeper.png",
+      "original": "tools/source/pixel/sprites/armors/armor-beekeeper.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-beekeeper.png.txt",
       "references": [
         {
@@ -12339,7 +12339,7 @@
       "id": "armor-corwin",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-corwin.png",
-      "original": "art/pixel-sprites/originals/armors/armor-corwin.png",
+      "original": "tools/source/pixel/sprites/armors/armor-corwin.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-corwin.png.txt",
       "references": [
         {
@@ -12367,7 +12367,7 @@
       "id": "armor-severin",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-severin.png",
-      "original": "art/pixel-sprites/originals/armors/armor-severin.png",
+      "original": "tools/source/pixel/sprites/armors/armor-severin.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-severin.png.txt",
       "references": [
         {
@@ -12395,7 +12395,7 @@
       "id": "armor-isadora",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-isadora.png",
-      "original": "art/pixel-sprites/originals/armors/armor-isadora.png",
+      "original": "tools/source/pixel/sprites/armors/armor-isadora.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-isadora.png.txt",
       "references": [
         {
@@ -12423,7 +12423,7 @@
       "id": "armor-child-dress",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-child-dress.png",
-      "original": "art/pixel-sprites/originals/armors/armor-child-dress.png",
+      "original": "tools/source/pixel/sprites/armors/armor-child-dress.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-child-dress.png.txt",
       "references": [
         {
@@ -12451,7 +12451,7 @@
       "id": "armor-morvaine-man",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-morvaine-man.png",
-      "original": "art/pixel-sprites/originals/armors/armor-morvaine-man.png",
+      "original": "tools/source/pixel/sprites/armors/armor-morvaine-man.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-morvaine-man.png.txt",
       "references": [
         {
@@ -12479,7 +12479,7 @@
       "id": "armor-morvaine-woman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-morvaine-woman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-morvaine-woman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-morvaine-woman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-morvaine-woman.png.txt",
       "references": [
         {
@@ -12507,7 +12507,7 @@
       "id": "armor-shift",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-shift.png",
-      "original": "art/pixel-sprites/originals/armors/armor-shift.png",
+      "original": "tools/source/pixel/sprites/armors/armor-shift.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-shift.png.txt",
       "references": [
         {
@@ -12535,7 +12535,7 @@
       "id": "armor-morvaine-livery",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-morvaine-livery.png",
-      "original": "art/pixel-sprites/originals/armors/armor-morvaine-livery.png",
+      "original": "tools/source/pixel/sprites/armors/armor-morvaine-livery.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-morvaine-livery.png.txt",
       "references": [
         {
@@ -12563,7 +12563,7 @@
       "id": "armor-abbey-lay",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-abbey-lay.png",
-      "original": "art/pixel-sprites/originals/armors/armor-abbey-lay.png",
+      "original": "tools/source/pixel/sprites/armors/armor-abbey-lay.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-abbey-lay.png.txt",
       "references": [
         {
@@ -12591,7 +12591,7 @@
       "id": "armor-prisoner",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-prisoner.png",
-      "original": "art/pixel-sprites/originals/armors/armor-prisoner.png",
+      "original": "tools/source/pixel/sprites/armors/armor-prisoner.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-prisoner.png.txt",
       "references": [
         {
@@ -12619,7 +12619,7 @@
       "id": "armor-davin",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-davin.png",
-      "original": "art/pixel-sprites/originals/armors/armor-davin.png",
+      "original": "tools/source/pixel/sprites/armors/armor-davin.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-davin.png.txt",
       "references": [
         {
@@ -12647,7 +12647,7 @@
       "id": "armor-vorlaith",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-vorlaith.png",
-      "original": "art/pixel-sprites/originals/armors/armor-vorlaith.png",
+      "original": "tools/source/pixel/sprites/armors/armor-vorlaith.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-vorlaith.png.txt",
       "references": [
         {
@@ -12675,7 +12675,7 @@
       "id": "armor-guild-apprentice",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-guild-apprentice.png",
-      "original": "art/pixel-sprites/originals/armors/armor-guild-apprentice.png",
+      "original": "tools/source/pixel/sprites/armors/armor-guild-apprentice.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-guild-apprentice.png.txt",
       "references": [
         {
@@ -12703,7 +12703,7 @@
       "id": "armor-elara-field",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elara-field.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elara-field.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elara-field.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elara-field.png.txt",
       "references": [
         {
@@ -12715,7 +12715,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-elara.png",
+          "path": "tools/source/pixel/sprites/armors/armor-elara.png",
           "sha256": "b5122f26bd33e46476fc543bb1b72d6c83a865e08aca603e9522767c92575faf"
         }
       ],
@@ -12735,7 +12735,7 @@
       "id": "armor-elara-queen",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-elara-queen.png",
-      "original": "art/pixel-sprites/originals/armors/armor-elara-queen.png",
+      "original": "tools/source/pixel/sprites/armors/armor-elara-queen.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-elara-queen.png.txt",
       "references": [
         {
@@ -12747,7 +12747,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-elara.png",
+          "path": "tools/source/pixel/sprites/armors/armor-elara.png",
           "sha256": "b5122f26bd33e46476fc543bb1b72d6c83a865e08aca603e9522767c92575faf"
         }
       ],
@@ -12767,7 +12767,7 @@
       "id": "armor-leon-furs",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-leon-furs.png",
-      "original": "art/pixel-sprites/originals/armors/armor-leon-furs.png",
+      "original": "tools/source/pixel/sprites/armors/armor-leon-furs.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-leon-furs.png.txt",
       "references": [
         {
@@ -12779,7 +12779,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-leon.png",
+          "path": "tools/source/pixel/sprites/armors/armor-leon.png",
           "sha256": "b296053466f58d742fa266e45c55b18dc6abd6ae75f26fc3cac3b62808b2edaf"
         }
       ],
@@ -12799,7 +12799,7 @@
       "id": "armor-brenna-protectorate",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-brenna-protectorate.png",
-      "original": "art/pixel-sprites/originals/armors/armor-brenna-protectorate.png",
+      "original": "tools/source/pixel/sprites/armors/armor-brenna-protectorate.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-brenna-protectorate.png.txt",
       "references": [
         {
@@ -12811,7 +12811,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-brenna.png",
+          "path": "tools/source/pixel/sprites/armors/armor-brenna.png",
           "sha256": "b7432f6676345e1f033da88538671c07697d72ced19185b1752caccbf21a6c94"
         }
       ],
@@ -12831,7 +12831,7 @@
       "id": "armor-thrall",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-thrall.png",
-      "original": "art/pixel-sprites/originals/armors/armor-thrall.png",
+      "original": "tools/source/pixel/sprites/armors/armor-thrall.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall.png.txt",
       "references": [
         {
@@ -12859,7 +12859,7 @@
       "id": "armor-thrall-knight",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
-      "original": "art/pixel-sprites/originals/armors/armor-thrall-knight.png",
+      "original": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall-knight.png.txt",
       "references": [
         {
@@ -12887,7 +12887,7 @@
       "id": "armor-thrall-knight-f",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-thrall-knight-f.png",
-      "original": "art/pixel-sprites/originals/armors/armor-thrall-knight-f.png",
+      "original": "tools/source/pixel/sprites/armors/armor-thrall-knight-f.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-thrall-knight-f.png.txt",
       "references": [
         {
@@ -12899,7 +12899,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-thrall-knight.png",
+          "path": "tools/source/pixel/sprites/armors/armor-thrall-knight.png",
           "sha256": "7f2af8d40c6e93a14e2f9cfefb1a07c376e150b43a225fa04860e69fc79f6135"
         }
       ],
@@ -12919,7 +12919,7 @@
       "id": "armor-gilded-knight",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-gilded-knight.png",
-      "original": "art/pixel-sprites/originals/armors/armor-gilded-knight.png",
+      "original": "tools/source/pixel/sprites/armors/armor-gilded-knight.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-gilded-knight.png.txt",
       "references": [
         {
@@ -12947,7 +12947,7 @@
       "id": "armor-drowned",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-drowned.png",
-      "original": "art/pixel-sprites/originals/armors/armor-drowned.png",
+      "original": "tools/source/pixel/sprites/armors/armor-drowned.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-drowned.png.txt",
       "references": [
         {
@@ -12975,7 +12975,7 @@
       "id": "armor-blood-wight",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-blood-wight.png",
-      "original": "art/pixel-sprites/originals/armors/armor-blood-wight.png",
+      "original": "tools/source/pixel/sprites/armors/armor-blood-wight.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-blood-wight.png.txt",
       "references": [
         {
@@ -13003,7 +13003,7 @@
       "id": "armor-sun-scorched",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-sun-scorched.png",
-      "original": "art/pixel-sprites/originals/armors/armor-sun-scorched.png",
+      "original": "tools/source/pixel/sprites/armors/armor-sun-scorched.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-sun-scorched.png.txt",
       "references": [
         {
@@ -13031,7 +13031,7 @@
       "id": "armor-thornling",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-thornling.png",
-      "original": "art/pixel-sprites/originals/armors/armor-thornling.png",
+      "original": "tools/source/pixel/sprites/armors/armor-thornling.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-thornling.png.txt",
       "references": [
         {
@@ -13059,7 +13059,7 @@
       "id": "armor-construct-priest",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-construct-priest.png",
-      "original": "art/pixel-sprites/originals/armors/armor-construct-priest.png",
+      "original": "tools/source/pixel/sprites/armors/armor-construct-priest.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-construct-priest.png.txt",
       "references": [
         {
@@ -13087,7 +13087,7 @@
       "id": "armor-smuggler",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-smuggler.png",
-      "original": "art/pixel-sprites/originals/armors/armor-smuggler.png",
+      "original": "tools/source/pixel/sprites/armors/armor-smuggler.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-smuggler.png.txt",
       "references": [
         {
@@ -13115,7 +13115,7 @@
       "id": "armor-protectorate",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-protectorate.png",
-      "original": "art/pixel-sprites/originals/armors/armor-protectorate.png",
+      "original": "tools/source/pixel/sprites/armors/armor-protectorate.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-protectorate.png.txt",
       "references": [
         {
@@ -13143,7 +13143,7 @@
       "id": "armor-protectorate-warden",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-protectorate-warden.png",
-      "original": "art/pixel-sprites/originals/armors/armor-protectorate-warden.png",
+      "original": "tools/source/pixel/sprites/armors/armor-protectorate-warden.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-protectorate-warden.png.txt",
       "references": [
         {
@@ -13171,7 +13171,7 @@
       "id": "armor-construct-crown",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-construct-crown.png",
-      "original": "art/pixel-sprites/originals/armors/armor-construct-crown.png",
+      "original": "tools/source/pixel/sprites/armors/armor-construct-crown.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-construct-crown.png.txt",
       "references": [
         {
@@ -13199,7 +13199,7 @@
       "id": "armor-unmade-bronze",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-unmade-bronze.png",
-      "original": "art/pixel-sprites/originals/armors/armor-unmade-bronze.png",
+      "original": "tools/source/pixel/sprites/armors/armor-unmade-bronze.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-unmade-bronze.png.txt",
       "references": [
         {
@@ -13227,7 +13227,7 @@
       "id": "armor-pikeman",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-pikeman.png",
-      "original": "art/pixel-sprites/originals/armors/armor-pikeman.png",
+      "original": "tools/source/pixel/sprites/armors/armor-pikeman.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-pikeman.png.txt",
       "references": [
         {
@@ -13255,7 +13255,7 @@
       "id": "armor-ashfall-raider",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-ashfall-raider.png",
-      "original": "art/pixel-sprites/originals/armors/armor-ashfall-raider.png",
+      "original": "tools/source/pixel/sprites/armors/armor-ashfall-raider.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-ashfall-raider.png.txt",
       "references": [
         {
@@ -13283,7 +13283,7 @@
       "id": "armor-crown-hollowed",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/armors/armor-crown-hollowed.png",
-      "original": "art/pixel-sprites/originals/armors/armor-crown-hollowed.png",
+      "original": "tools/source/pixel/sprites/armors/armor-crown-hollowed.png",
       "prompt": "docs/pixel-sprites/prompts/armors/armor-crown-hollowed.png.txt",
       "references": [
         {
@@ -13295,7 +13295,7 @@
           "sha256": "11a98eb35b6757fa61f3c2e242f3bd363093861b4c08c5136f4e9c07d4b335a0"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
           "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
         }
       ],
@@ -13315,11 +13315,11 @@
       "id": "creature-sea-wraith.look",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-sea-wraith.look.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-sea-wraith.look.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-sea-wraith.look.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-sea-wraith.look.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
           "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
         }
       ],
@@ -13339,11 +13339,11 @@
       "id": "creature-sea-wraith.frames",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-sea-wraith.frames.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-sea-wraith.frames.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-sea-wraith.frames.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-sea-wraith.frames.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/creatures/creature-sea-wraith.look.png",
+          "path": "tools/source/pixel/sprites/creatures/creature-sea-wraith.look.png",
           "sha256": "67ecef1f612709c7b6766b9e070c0a11f942d049d379ebdee5c8b1d43bf09fd5"
         }
       ],
@@ -13363,11 +13363,11 @@
       "id": "creature-gloomfang.look",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-gloomfang.look.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-gloomfang.look.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-gloomfang.look.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-gloomfang.look.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
           "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
         }
       ],
@@ -13387,11 +13387,11 @@
       "id": "creature-gloomfang.frames",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-gloomfang.frames.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-gloomfang.frames.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-gloomfang.frames.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-gloomfang.frames.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/creatures/creature-gloomfang.look.png",
+          "path": "tools/source/pixel/sprites/creatures/creature-gloomfang.look.png",
           "sha256": "493c94cb98e226c3702a1f0e0691696c4c0e8dd40f8110fad8ddc1bd49410783"
         }
       ],
@@ -13411,7 +13411,7 @@
       "id": "creature-vault-construct.look",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
-      "original": "art/pixel-sprites/revisions/creature-vault-construct.look-r1.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
       "prompt": "docs/pixel-sprites/revisions/creature-vault-construct.look-r1.txt",
       "references": [
         {
@@ -13439,7 +13439,7 @@
           "prompt": "docs/pixel-sprites/prompts/creatures/creature-vault-construct.look.png.txt",
           "references": [
             {
-              "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+              "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
               "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
             }
           ],
@@ -13461,11 +13461,11 @@
       "id": "creature-vault-construct.frames",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.frames.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-vault-construct.frames.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-vault-construct.frames.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-vault-construct.frames.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/revisions/creature-vault-construct.look-r1.png",
+          "path": "tools/source/pixel/sprites/creatures/creature-vault-construct.look.png",
           "sha256": "89c1e2db91353e4a0e4f6969a42ff501776619a2ba1ff9722b102612bd6ee7ef"
         }
       ],
@@ -13485,11 +13485,11 @@
       "id": "creature-thornmother.look",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.look.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
           "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
         }
       ],
@@ -13509,11 +13509,11 @@
       "id": "creature-thornmother.frames",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-thornmother.frames.png",
-      "original": "art/pixel-sprites/originals/creatures/creature-thornmother.frames.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-thornmother.frames.png",
       "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.frames.png.txt",
       "references": [
         {
-          "path": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+          "path": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
           "sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046"
         }
       ],
@@ -13533,7 +13533,7 @@
       "id": "enemy-head-sheet-01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/foes/enemy-head-sheet-01.png",
-      "original": "art/pixel-sprites/revisions/enemy-head-sheet-01-r1.png",
+      "original": "tools/source/pixel/sprites/foes/enemy-head-sheet-01.png",
       "prompt": "docs/pixel-sprites/revisions/enemy-head-sheet-01-r1.txt",
       "references": [
         {
@@ -13565,7 +13565,7 @@
               "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
             },
             {
-              "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+              "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
               "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
             }
           ],
@@ -13587,7 +13587,7 @@
       "id": "enemy-head-sheet-02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/foes/enemy-head-sheet-02.png",
-      "original": "art/pixel-sprites/originals/foes/enemy-head-sheet-02.png",
+      "original": "tools/source/pixel/sprites/foes/enemy-head-sheet-02.png",
       "prompt": "docs/pixel-sprites/prompts/foes/enemy-head-sheet-02.png.txt",
       "references": [
         {
@@ -13595,7 +13595,7 @@
           "sha256": "be7436c4c11c9abe7cdb203bde4392dceea7c6b84f162de478ca409d020769ec"
         },
         {
-          "path": "art/pixel-sprites/originals/armors/armor-hollowed-footman.png",
+          "path": "tools/source/pixel/sprites/armors/armor-hollowed-footman.png",
           "sha256": "0123dc1e23a049e1c107b1313c67d02d68c154e221ce427ac175f7393fa36970"
         }
       ],
@@ -13615,7 +13615,7 @@
       "id": "enemy-helm-sheet-m01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m01.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m01.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m01.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m01.png.txt",
       "references": [
         {
@@ -13639,7 +13639,7 @@
       "id": "enemy-helm-sheet-f01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f01.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f01.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f01.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f01.png.txt",
       "references": [
         {
@@ -13663,7 +13663,7 @@
       "id": "enemy-helm-sheet-m02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m02.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m02.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m02.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m02.png.txt",
       "references": [
         {
@@ -13687,7 +13687,7 @@
       "id": "enemy-helm-sheet-f02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f02.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f02.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f02.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f02.png.txt",
       "references": [
         {
@@ -13711,7 +13711,7 @@
       "id": "enemy-helm-sheet-m03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m03.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m03.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m03.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m03.png.txt",
       "references": [
         {
@@ -13735,7 +13735,7 @@
       "id": "enemy-helm-sheet-f03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f03.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f03.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f03.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f03.png.txt",
       "references": [
         {
@@ -13759,7 +13759,7 @@
       "id": "enemy-helm-sheet-m04",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m04.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m04.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m04.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m04.png.txt",
       "references": [
         {
@@ -13783,7 +13783,7 @@
       "id": "enemy-helm-sheet-f04",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f04.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f04.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f04.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f04.png.txt",
       "references": [
         {
@@ -13807,7 +13807,7 @@
       "id": "enemy-helm-sheet-m05",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m05.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-m05.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-m05.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-m05.png.txt",
       "references": [
         {
@@ -13831,7 +13831,7 @@
       "id": "enemy-helm-sheet-f05",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f05.png",
-      "original": "art/pixel-sprites/originals/helms/enemy-helm-sheet-f05.png",
+      "original": "tools/source/pixel/sprites/helms/enemy-helm-sheet-f05.png",
       "prompt": "docs/pixel-sprites/prompts/helms/enemy-helm-sheet-f05.png.txt",
       "references": [
         {
@@ -13855,7 +13855,7 @@
       "id": "enemy-cape-sheet-m01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m01.png",
-      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-m01.png",
+      "original": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m01.png",
       "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-m01.png.txt",
       "references": [
         {
@@ -13879,7 +13879,7 @@
       "id": "enemy-cape-sheet-f01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f01.png",
-      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-f01.png",
+      "original": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f01.png",
       "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-f01.png.txt",
       "references": [
         {
@@ -13903,7 +13903,7 @@
       "id": "enemy-cape-sheet-m02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m02.png",
-      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-m02.png",
+      "original": "tools/source/pixel/sprites/capes/enemy-cape-sheet-m02.png",
       "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-m02.png.txt",
       "references": [
         {
@@ -13927,7 +13927,7 @@
       "id": "enemy-cape-sheet-f02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f02.png",
-      "original": "art/pixel-sprites/originals/capes/enemy-cape-sheet-f02.png",
+      "original": "tools/source/pixel/sprites/capes/enemy-cape-sheet-f02.png",
       "prompt": "docs/pixel-sprites/prompts/capes/enemy-cape-sheet-f02.png.txt",
       "references": [
         {
@@ -13951,7 +13951,7 @@
       "id": "enemy-weapon-sheet-m01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m01.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m01.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m01.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m01.png.txt",
       "references": [
         {
@@ -13975,7 +13975,7 @@
       "id": "enemy-weapon-sheet-f01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f01.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f01.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f01.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f01.png.txt",
       "references": [
         {
@@ -13999,7 +13999,7 @@
       "id": "enemy-weapon-sheet-m02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m02.png",
-      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-m02-r1.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m02.png",
       "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-m02-r1.txt",
       "references": [
         {
@@ -14049,7 +14049,7 @@
       "id": "enemy-weapon-sheet-f02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f02.png",
-      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-f02-r1.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f02.png",
       "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-f02-r1.txt",
       "references": [
         {
@@ -14099,7 +14099,7 @@
       "id": "enemy-weapon-sheet-m03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m03.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m03.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m03.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m03.png.txt",
       "references": [
         {
@@ -14123,7 +14123,7 @@
       "id": "enemy-weapon-sheet-f03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f03.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f03.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f03.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f03.png.txt",
       "references": [
         {
@@ -14147,7 +14147,7 @@
       "id": "enemy-weapon-sheet-m04",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m04.png",
-      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-m04-r1.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m04.png",
       "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-m04-r1.txt",
       "references": [
         {
@@ -14197,7 +14197,7 @@
       "id": "enemy-weapon-sheet-f04",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f04.png",
-      "original": "art/pixel-sprites/revisions/enemy-weapon-sheet-f04-r1.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f04.png",
       "prompt": "docs/pixel-sprites/revisions/enemy-weapon-sheet-f04-r1.txt",
       "references": [
         {
@@ -14247,7 +14247,7 @@
       "id": "enemy-weapon-sheet-m05",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m05.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m05.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m05.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m05.png.txt",
       "references": [
         {
@@ -14271,7 +14271,7 @@
       "id": "enemy-weapon-sheet-f05",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f05.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f05.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f05.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f05.png.txt",
       "references": [
         {
@@ -14295,7 +14295,7 @@
       "id": "enemy-weapon-sheet-m06",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m06.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m06.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m06.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m06.png.txt",
       "references": [
         {
@@ -14319,7 +14319,7 @@
       "id": "enemy-weapon-sheet-f06",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f06.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f06.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f06.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f06.png.txt",
       "references": [
         {
@@ -14343,7 +14343,7 @@
       "id": "enemy-weapon-sheet-m07",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m07.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-m07.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-m07.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-m07.png.txt",
       "references": [
         {
@@ -14367,7 +14367,7 @@
       "id": "enemy-weapon-sheet-f07",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f07.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-weapon-sheet-f07.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-weapon-sheet-f07.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-weapon-sheet-f07.png.txt",
       "references": [
         {
@@ -14391,7 +14391,7 @@
       "id": "enemy-offhand-sheet-m01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m01.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m01.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m01.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m01.png.txt",
       "references": [
         {
@@ -14415,7 +14415,7 @@
       "id": "enemy-offhand-sheet-f01",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f01.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f01.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f01.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f01.png.txt",
       "references": [
         {
@@ -14439,7 +14439,7 @@
       "id": "enemy-offhand-sheet-m02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m02.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m02.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m02.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m02.png.txt",
       "references": [
         {
@@ -14463,7 +14463,7 @@
       "id": "enemy-offhand-sheet-f02",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f02.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f02.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f02.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f02.png.txt",
       "references": [
         {
@@ -14487,7 +14487,7 @@
       "id": "enemy-offhand-sheet-m03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m03.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-m03.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-m03.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-m03.png.txt",
       "references": [
         {
@@ -14511,7 +14511,7 @@
       "id": "enemy-offhand-sheet-f03",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f03.png",
-      "original": "art/pixel-sprites/originals/weapons/enemy-offhand-sheet-f03.png",
+      "original": "tools/source/pixel/sprites/weapons/enemy-offhand-sheet-f03.png",
       "prompt": "docs/pixel-sprites/prompts/weapons/enemy-offhand-sheet-f03.png.txt",
       "references": [
         {
@@ -14535,7 +14535,7 @@
       "id": "creature-thornmother.fx",
       "brief_revision": 2,
       "path": "tools/source/pixel/sprites/creatures/creature-thornmother.fx.png",
-      "original": "art/pixel-sprites/revisions/creature-thornmother.fx-r1.png",
+      "original": "tools/source/pixel/sprites/creatures/creature-thornmother.fx.png",
       "prompt": "docs/pixel-sprites/revisions/creature-thornmother.fx-r1.txt",
       "references": [
         {
@@ -14563,7 +14563,7 @@
           "prompt": "docs/pixel-sprites/prompts/creatures/creature-thornmother.fx.png.txt",
           "references": [
             {
-              "path": "art/pixel-sprites/originals/creatures/creature-thornmother.look.png",
+              "path": "tools/source/pixel/sprites/creatures/creature-thornmother.look.png",
               "sha256": "8091556dfd8e293a6f5dbb52af052b901630bd9d330af8b8f48a819538f50046"
             }
           ],
@@ -14585,7 +14585,7 @@
       "id": "cast-faces-neutral-f01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png",
-      "original": "art/pixel-sprites/revisions/cast-faces-neutral-f01-r1.png",
+      "original": "tools/source/pixel/sprites/faces/cast-faces-neutral-f01.png",
       "prompt": "docs/pixel-sprites/revisions/cast-faces-neutral-f01-r1.txt",
       "references": [
         {
@@ -14655,7 +14655,7 @@
       "id": "cast-hair-neutral-f01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png",
-      "original": "art/pixel-sprites/revisions/cast-hair-neutral-f01-r2.png",
+      "original": "tools/source/pixel/sprites/hair/cast-hair-neutral-f01.png",
       "prompt": "docs/pixel-sprites/revisions/cast-hair-neutral-f01-r2.txt",
       "references": [
         {
@@ -14791,7 +14791,7 @@
       "id": "cast-faces-neutral-m01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png",
-      "original": "art/pixel-sprites/revisions/cast-faces-neutral-m01-r1.png",
+      "original": "tools/source/pixel/sprites/faces/cast-faces-neutral-m01.png",
       "prompt": "docs/pixel-sprites/revisions/cast-faces-neutral-m01-r1.txt",
       "references": [
         {
@@ -14839,7 +14839,7 @@
               "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
             },
             {
-              "path": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+              "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
               "sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e"
             }
           ],
@@ -14861,7 +14861,7 @@
       "id": "cast-hair-neutral-m01",
       "brief_revision": 3,
       "path": "tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png",
-      "original": "art/pixel-sprites/originals/hair/cast-hair-neutral-m01.png",
+      "original": "tools/source/pixel/sprites/hair/cast-hair-neutral-m01.png",
       "prompt": "docs/pixel-sprites/prompts/hair/cast-hair-neutral-m01.png.txt",
       "references": [
         {
@@ -14881,7 +14881,7 @@
           "sha256": "4383aa390f5490da13b0bbbe1c036587c233e2e0a53e34cd21228a8b63747955"
         },
         {
-          "path": "art/pixel-sprites/revisions/armor-sb-traveller-r1.png",
+          "path": "tools/source/pixel/sprites/armors/armor-sb-traveller.png",
           "sha256": "fbc09eb81cc2ec5f418ad81d26be15f237a8ceba10848229ddd9cbdbdb82234e"
         }
       ],
