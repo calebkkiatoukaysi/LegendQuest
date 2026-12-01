@@ -176,6 +176,8 @@ public partial class LegendQuestGame : Game
         _canvas.Begin(GraphicsDevice);
         GraphicsDevice.Clear(VoidColor);
         PixelFrames.Tick();
+        // Hero sheets replaced last frame are safe to free now.
+        PeopleArt.NextFrame();
 
         base.Draw(gameTime);
         _cursor.Draw(gameTime, _screenManager.SpriteBatch, _screenManager.Input.MousePosition);

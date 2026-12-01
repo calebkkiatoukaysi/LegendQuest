@@ -19,7 +19,19 @@ public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vec
 {
     /// <summary>Whether it's a townsperson's four standing frames.</summary>
     public bool Standing => Frames == 4;
+
+    /// <summary>A hero built on a look: the fight set it used (fight-one, fight-two or fight-bow). Null on a class sheet.</summary>
+    public string Set { get; init; }
+
+    /// <summary>A hero built on a look: each frame's grip after shortening, or null where nothing's in hand.</summary>
+    public GripPoint?[] Grips { get; init; }
 }
+
+/// <summary>Where a hand grips in a frame (texels) and the angle toward the weapon's tip (degrees, 0 is right, clockwise).</summary>
+public readonly record struct GripPoint(Point At, float Degrees);
+
+/// <summary>Where the off-hand item goes in a frame (texels), and whether it's in front of the body.</summary>
+public readonly record struct OffHandPoint(Point At, bool Front);
 
 /// <summary>
 /// Character sprites (docs/characters-for-ChatGPT.md): each character painted whole by ChatGPT in
@@ -34,11 +46,13 @@ public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vec
 /// out with who it belongs to (an id or a party member).
 /// </para>
 /// <para>
-/// The player and the Soul-Bound use their class's hero sheet (hero-&lt;class&gt;-&lt;base&gt;),
-/// painted bald in four fixed skin tones with blue eyes. It's recolored to their chosen skin and
-/// eyes, their hairstyle's grey layer is tinted and placed on each frame's head, and Stoneborn or
+/// The player and the Soul-Bound are drawn from their armour's look (look-&lt;armour&gt;-&lt;base&gt;)
+/// with their weapon, shield and helmet laid on (HeroGear). Until a look is painted they use their
+/// class's hero sheet (hero-&lt;class&gt;-&lt;base&gt;) with only the helmet. Both are painted bald
+/// in four fixed skin tones with blue eyes. The sheet is recolored to their chosen skin and eyes,
+/// their hairstyle's grey layer is tinted and placed on each frame's head, and Stoneborn or
 /// Hearthling heroes are made shorter by removing rows below the head (never by scaling). Each
-/// look's sheet is made once and cached.
+/// look's sheet is made once and cached, and the one it replaces is freed.
 /// </para>
 /// </remarks>
 public static class PeopleArt
@@ -76,7 +90,7 @@ public static class PeopleArt
         public PartyMember Member;
     }
 
-    private sealed class SheetInfo
+    internal sealed class SheetInfo
     {
         public string Id;
         public int Frames;
@@ -85,12 +99,37 @@ public static class PeopleArt
         public Color[] Eyes;
         public string Hero;
         public int Height;
+
+        // Looks only: the sets that were cut, and the grip and off-hand points of all 32 frames.
+        public HashSet<string> Sets = new(StringComparer.Ordinal);
+        public GripPoint?[] Grips;
+        public OffHandPoint?[] OffHand;
+
+        // Helmets only: whether it hides the hair.
+        public bool CoversHair;
+    }
+
+    /// <summary>A weapon's 16 turned cells, or a shield's one picture, and where the hand holds each.</summary>
+    internal sealed class GearInfo
+    {
+        public Point Cell;
+        public Point[] Grips;
     }
 
     private static readonly ConditionalWeakTable<ImportedFigure, Tag> Tags = new();
     private static readonly Dictionary<string, SheetInfo> Sheets = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, SheetInfo> Hairs = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, PeopleSheet> Made = new(StringComparer.Ordinal);
+    internal static readonly Dictionary<string, SheetInfo> Looks = new(StringComparer.Ordinal);
+    internal static readonly Dictionary<string, SheetInfo> Helms = new(StringComparer.Ordinal);
+    internal static readonly Dictionary<string, GearInfo> Weapons = new(StringComparer.Ordinal);
+    internal static readonly Dictionary<string, GearInfo> Shields = new(StringComparer.Ordinal);
+
+    /// <summary>Sheets the self-tests paint in memory, by texture name. Looked at before Content.</summary>
+    internal static readonly Dictionary<string, (Color[] Pixels, int Width)> InMemory = new(StringComparer.Ordinal);
+
+    /// <summary>Hero sheets nobody wears any more. Their textures are disposed at the start of the next frame.</summary>
+    private static readonly List<PeopleSheet> Retiring = new();
     private static ContentManager _content;
     private static GraphicsDevice _device;
     private static Point _frame = new(144, 144);
@@ -114,12 +153,27 @@ public static class PeopleArt
     /// <returns>False if there's no such file (then there are no sheets).</returns>
     public static bool ReadManifest(string path)
     {
+        if (!File.Exists(path))
+        {
+            ReadJson("{}");
+            return false;
+        }
+        ReadJson(File.ReadAllText(path));
+        return true;
+    }
+
+    /// <summary>Reads the sheet list from people.json's text, replacing what was read before.</summary>
+    internal static void ReadJson(string json)
+    {
         Sheets.Clear();
         Hairs.Clear();
         Made.Clear();
+        Looks.Clear();
+        Helms.Clear();
+        Weapons.Clear();
+        Shields.Clear();
         Portraits = null;
-        if (!File.Exists(path)) return false;
-        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(path));
+        using JsonDocument doc = JsonDocument.Parse(json);
         JsonElement root = doc.RootElement;
         if (root.TryGetProperty("frame", out JsonElement frame)) _frame = new Point(frame[0].GetInt32(), frame[1].GetInt32());
         if (root.TryGetProperty("feet", out JsonElement feet)) _feet = new Vector2(feet[0].GetSingle(), feet[1].GetSingle());
@@ -128,8 +182,23 @@ public static class PeopleArt
         if (root.TryGetProperty("hair", out JsonElement hairs))
             foreach (JsonProperty hair in hairs.EnumerateObject()) Hairs[hair.Name] = Info(hair.Name, hair.Value);
         if (root.TryGetProperty("portraits", out JsonElement portraits)) Portraits = portraits.Clone();
-        return true;
+        if (root.TryGetProperty("looks", out JsonElement looks))
+            foreach (JsonProperty look in looks.EnumerateObject()) Looks[look.Name] = Info(look.Name, look.Value);
+        if (root.TryGetProperty("helms", out JsonElement helms))
+            foreach (JsonProperty helm in helms.EnumerateObject()) Helms[helm.Name] = Info(helm.Name, helm.Value);
+        if (root.TryGetProperty("weapons", out JsonElement weapons))
+            foreach (JsonProperty weapon in weapons.EnumerateObject())
+            {
+                var grips = new List<Point>();
+                foreach (JsonElement g in weapon.Value.GetProperty("grips").EnumerateArray()) grips.Add(Pair(g));
+                Weapons[weapon.Name] = new GearInfo { Cell = Pair(weapon.Value.GetProperty("cell")), Grips = grips.ToArray() };
+            }
+        if (root.TryGetProperty("shields", out JsonElement shields))
+            foreach (JsonProperty shield in shields.EnumerateObject())
+                Shields[shield.Name] = new GearInfo { Cell = Pair(shield.Value.GetProperty("cell")), Grips = new[] { Pair(shield.Value.GetProperty("grip")) } };
     }
+
+    private static Point Pair(JsonElement e) => new(e[0].GetInt32(), e[1].GetInt32());
 
     /// <summary>
     /// The id a room NPC's figure is asked for: their creature, their cast member, or their own id if
@@ -152,6 +221,23 @@ public static class PeopleArt
         if (e.TryGetProperty("eyes", out JsonElement eyes)) info.Eyes = Colours(eyes);
         if (e.TryGetProperty("hero", out JsonElement hero)) info.Hero = hero.GetString();
         if (e.TryGetProperty("height", out JsonElement height)) info.Height = height.GetInt32();
+        if (e.TryGetProperty("sheets", out JsonElement sets))
+            foreach (JsonElement set in sets.EnumerateArray()) info.Sets.Add(set.GetString());
+        if (e.TryGetProperty("grips", out JsonElement grips))
+        {
+            info.Grips = new GripPoint?[grips.GetArrayLength()];
+            int i = 0;
+            foreach (JsonElement g in grips.EnumerateArray())
+                info.Grips[i++] = g.ValueKind == JsonValueKind.Null ? null : new GripPoint(Pair(g), g[2].GetSingle());
+        }
+        if (e.TryGetProperty("offhand", out JsonElement offHand))
+        {
+            info.OffHand = new OffHandPoint?[offHand.GetArrayLength()];
+            int i = 0;
+            foreach (JsonElement o in offHand.EnumerateArray())
+                info.OffHand[i++] = o.ValueKind == JsonValueKind.Null ? null : new OffHandPoint(Pair(o), o[2].GetInt32() == 1);
+        }
+        if (e.TryGetProperty("covers_hair", out JsonElement covers)) info.CoversHair = covers.GetBoolean();
         return info;
     }
 
@@ -262,14 +348,7 @@ public static class PeopleArt
         if (art is null || Sheets.Count == 0 || !Tags.TryGetValue(art, out Tag tag)) return null;
         if (tag.Member is PartyMember member)
         {
-            if (IsHero(member))
-            {
-                string seen = Signature(member);
-                if (LastHero.TryGetValue(member, out Remembered last) && last.Seen == seen) return last.Sheet;
-                PeopleSheet sheet = HeroId(member) is string hero ? Hero(hero, member) : null;
-                LastHero.AddOrUpdate(member, new Remembered(seen, sheet));
-                return sheet;
-            }
+            if (IsHero(member)) return HeroSheet(member);
             return Resolve(member.Id) is string own ? Plain(own) : null;
         }
         return Resolve(tag.Id) is string id ? Plain(id) : null;
@@ -287,13 +366,58 @@ public static class PeopleArt
 
     private static readonly ConditionalWeakTable<PartyMember, Remembered> LastHero = new();
 
-    /// <summary>Everything a hero's sheet and portrait depend on, as one string: class, look and headwear.</summary>
+    /// <summary>A hero's sheet, rebuilt only when something it depends on changes. The sheet it replaces is retired.</summary>
+    internal static PeopleSheet HeroSheet(PartyMember member)
+    {
+        string seen = Signature(member);
+        LastHero.TryGetValue(member, out Remembered last);
+        if (last is not null && last.Seen == seen) return last.Sheet;
+        PeopleSheet sheet = Hero(member);
+        LastHero.AddOrUpdate(member, new Remembered(seen, sheet));
+        if (last?.Sheet is PeopleSheet old && !ReferenceEquals(old, sheet)) Retire(old);
+        return sheet;
+    }
+
+    /// <summary>Drops a hero sheet from the cache unless another hero still wears it. Its texture goes next frame, since a SpriteBatch may still hold it.</summary>
+    private static void Retire(PeopleSheet old)
+    {
+        foreach (KeyValuePair<PartyMember, Remembered> other in LastHero)
+            if (ReferenceEquals(other.Value.Sheet, old)) return;
+        foreach (KeyValuePair<string, PeopleSheet> made in Made)
+            if (ReferenceEquals(made.Value, old))
+            {
+                Made.Remove(made.Key);
+                break;
+            }
+        Retiring.Add(old);
+    }
+
+    /// <summary>Disposes the hero sheets retired since the last frame. Called at the start of each Draw.</summary>
+    public static void NextFrame()
+    {
+        foreach (PeopleSheet old in Retiring) old.Texture?.Dispose();
+        Retiring.Clear();
+    }
+
+    /// <summary>Whether a hero sheet is waiting to be disposed (for the self-tests).</summary>
+    internal static bool IsRetiring(PeopleSheet sheet) => Retiring.Exists(s => ReferenceEquals(s, sheet));
+
+    /// <summary>Whether a hero sheet is still in the cache (for the self-tests).</summary>
+    internal static bool IsCached(PeopleSheet sheet)
+    {
+        foreach (PeopleSheet made in Made.Values)
+            if (ReferenceEquals(made, sheet)) return true;
+        return false;
+    }
+
+    /// <summary>Everything a hero's sheet and portrait depend on, as one string: class, look, headwear and gear.</summary>
     internal static string Signature(PartyMember member)
     {
         CharacterLook l = member.Look ?? new CharacterLook();
         string extras = l.Extras is null ? "" : string.Join(",", l.Extras);
-        member.Equipment.TryGetValue(EquipmentSlot.Head, out string head);
-        return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras, head, member.Pronouns);
+        string Layer(EquipmentSlot slot) => member.WornIn(slot)?.Layer ?? "-";
+        return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras,
+            Layer(EquipmentSlot.Head), Layer(EquipmentSlot.Body), Layer(EquipmentSlot.MainHand), Layer(EquipmentSlot.OffHand), member.Pronouns);
     }
 
     /// <summary>A sheet as cut, loaded the first time.</summary>
@@ -313,59 +437,156 @@ public static class PeopleArt
         return sheet;
     }
 
-    /// <summary>A hero sheet made for a party member's look: their skin, eyes, hair and ancestry height.</summary>
-    private static PeopleSheet Hero(string id, PartyMember member)
+    /// <summary>What a hero's sheet is made from: their gear, colours, hair and height, and the cache key for all of it.</summary>
+    internal sealed record HeroRecipe(HeroGear Gear, Color? Skin, Color? Eyes, string HairId, Color HairColour, float Share, string Key);
+
+    /// <summary>A hero sheet's pixels, before it becomes a texture.</summary>
+    internal sealed record Composed(Color[] Pixels, int Width, int Height, int Frames, GripPoint?[] Grips);
+
+    /// <summary>A hero's recipe, or null if there's nothing to draw them with (then their parts figure is drawn).</summary>
+    internal static HeroRecipe Recipe(PartyMember member)
     {
+        if (HeroGear.For(member) is not HeroGear gear) return null;
         CharacterLook look = member.Look ?? new CharacterLook();
         Color? skin = Swatches.Pick(Swatches.Skin, look.SkinTint);
         Color? eyes = Swatches.Pick(Swatches.Eyes, look.EyeTint);
         // With a finished portrait, the hair matches it: its style and its color.
         Color hairColour = PlayerPortraits.HeroHairColour(member) ?? Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
-        string style = PlayerPortraits.HeroHairStyle(member) ?? HairStyleOf(look);
+        string style = gear.Hair ? PlayerPortraits.HeroHairStyle(member) ?? HairStyleOf(look) : null;
         string hairId = style is null ? null : $"{style}-{BaseOf(member)}";
         if (hairId is not null && !Hairs.ContainsKey(hairId)) hairId = AnyHair(BaseOf(member));
         float share = look.Ancestry switch { Ancestry.Stoneborn => StoneShare, Ancestry.Hearthling => HearthShare, _ => 1f };
-        string key = string.Join("|", id, Swatches.Hex(skin), Swatches.Hex(eyes), hairId ?? "-", Swatches.Hex(hairColour), share);
-        if (Made.TryGetValue(key, out PeopleSheet made)) return made;
+        string key = string.Join("|", gear.Sheet, gear.Set ?? "-", gear.Weapon ?? "-", gear.OffHand ?? "-", gear.Helm ?? "-",
+            Swatches.Hex(skin), Swatches.Hex(eyes), hairId ?? "-", Swatches.Hex(hairColour), share);
+        return new HeroRecipe(gear, skin, eyes, hairId, hairColour, share, key);
+    }
 
-        PeopleSheet plain = Plain(id);
-        if (plain is null) return null;
-        SheetInfo info = Sheets[id];
-        int w = plain.Texture.Width, h = plain.Texture.Height;
-        var pixels = new Color[w * h];
-        plain.Texture.GetData(pixels);
-        Recolour(pixels, info.Skin, skin, info.Eyes, eyes);
-
-        if (hairId is not null && Plain("hair-" + hairId) is PeopleSheet hairSheet && hairSheet.Texture.Width == w)
+    /// <summary>A hero sheet made for a party member: their look and gear, skin, eyes, hair and ancestry height.</summary>
+    private static PeopleSheet Hero(PartyMember member)
+    {
+        if (Recipe(member) is not HeroRecipe recipe) return null;
+        if (Made.TryGetValue(recipe.Key, out PeopleSheet made)) return made;
+        if (Compose(recipe) is not Composed built) return null;
+        // The headless self-tests have no graphics device. They check the pixels through Compose.
+        Texture2D texture = null;
+        if (_device is not null)
         {
-            SheetInfo hairInfo = Hairs[hairId];
-            var hair = new Color[w * h];
-            hairSheet.Texture.GetData(hair);
-            for (int f = 0; f < info.Frames && f < hairInfo.Frames; f++)
+            texture = new Texture2D(_device, built.Width, built.Height);
+            texture.SetData(built.Pixels);
+        }
+        made = new PeopleSheet(texture, built.Frames, _frame, _feet) { Set = recipe.Gear.Set, Grips = built.Grips };
+        Made[recipe.Key] = made;
+        return made;
+    }
+
+    /// <summary>Builds a hero sheet's pixels from a recipe, or null if its sheet isn't there.</summary>
+    internal static Composed Compose(HeroRecipe recipe)
+    {
+        HeroGear gear = recipe.Gear;
+        if (Pixels(gear.Sheet) is not (Color[] strip, int stripWidth)) return null;
+        SheetInfo info = gear.Look is null ? Sheets[gear.Sheet] : Looks[gear.Look];
+        int h = strip.Length / stripWidth, w, frames;
+        Color[] pixels;
+        int[] from;
+        if (gear.Look is null)
+        {
+            // The class sheet as it is.
+            frames = info.Frames;
+            w = stripWidth;
+            pixels = (Color[])strip.Clone();
+            from = new int[frames];
+            for (int f = 0; f < frames; f++) from[f] = f;
+        }
+        else
+        {
+            // A look: its 8 walking frames, then the 8 frames of the grip's fight set.
+            frames = 16;
+            w = frames * _frame.X;
+            pixels = new Color[w * h];
+            int set = 8 * (1 + Array.IndexOf(HeroGear.Sets, gear.Set));
+            from = new int[frames];
+            for (int f = 0; f < frames; f++)
             {
-                // Line up the hair's head (from the template hero) with this hero's head in the frame, by the top middle.
-                Point by = Point.Zero;
-                if (info.Heads is not null && hairInfo.Heads is not null && f < info.Heads.Length && f < hairInfo.Heads.Length)
-                {
-                    Rectangle to = info.Heads[f], from = hairInfo.Heads[f];
-                    by = new Point(to.Center.X - from.Center.X, to.Top - from.Top);
-                }
-                Lay(pixels, hair, w, _frame, f, by, hairColour);
+                from[f] = f < 8 ? f : set + f - 8;
+                for (int y = 0; y < h; y++) Array.Copy(strip, y * stripWidth + from[f] * _frame.X, pixels, y * w + f * _frame.X, _frame.X);
+            }
+        }
+        Rectangle[] heads = Pick(info.Heads, from);
+        GripPoint?[] grips = Pick(info.Grips, from);
+        OffHandPoint?[] offHand = Pick(info.OffHand, from);
+
+        Recolour(pixels, info.Skin, recipe.Skin, info.Eyes, recipe.Eyes);
+        if (recipe.HairId is not null && Pixels("hair-" + recipe.HairId) is (Color[] hair, int hairWidth) && hairWidth == w)
+            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour);
+        if (gear.Helm is not null && Pixels(gear.Helm) is (Color[] helm, int helmWidth) && helmWidth == w)
+            LayHead(pixels, w, frames, heads, helm, Helms[gear.Helm["helm-".Length..]], null);
+
+        if (recipe.Share < 1f)
+        {
+            int rows = (int)MathF.Round((info.Height > 0 ? info.Height : 98) * (1f - recipe.Share));
+            for (int f = 0; f < frames; f++)
+            {
+                Dropped dropped = Shorten(pixels, w, _frame, f, rows, heads is not null && f < heads.Length ? heads[f] : Rectangle.Empty, (int)_feet.Y);
+                // Grip and off-hand points move with the rows taken out, so the gear still lands in the hand.
+                if (grips?[f] is GripPoint g) grips[f] = g with { At = dropped.Move(g.At) };
+                if (offHand?[f] is OffHandPoint o) offHand[f] = o with { At = dropped.Move(o.At) };
             }
         }
 
-        if (share < 1f)
+        // Gear goes on after shortening, so weapons and shields never lose rows. The class sheet gets none.
+        if (gear.Look is not null)
         {
-            int rows = (int)MathF.Round((info.Height > 0 ? info.Height : 98) * (1f - share));
-            for (int f = 0; f < info.Frames; f++)
-                Shorten(pixels, w, _frame, f, rows, info.Heads is not null && f < info.Heads.Length ? info.Heads[f] : Rectangle.Empty, (int)_feet.Y);
+            HeroGear.Picture weapon = Picture(gear.Weapon), off = Picture(gear.OffHand);
+            for (int f = 0; f < frames; f++)
+            {
+                // The bow is painted into its own fight frames.
+                bool held = gear.Set != "fight-bow" || f < 8;
+                HeroGear.Lay(pixels, w, _frame, f, grips?[f], offHand?[f], held ? weapon : null, off);
+            }
         }
+        return new Composed(pixels, w, h, frames, grips);
+    }
 
-        var texture = new Texture2D(_device, w, h);
-        texture.SetData(pixels);
-        made = plain with { Texture = texture };
-        Made[key] = made;
-        return made;
+    /// <summary>The per-frame values of the frames a hero sheet was made from, or null.</summary>
+    private static T[] Pick<T>(T[] all, int[] from)
+    {
+        if (all is null) return null;
+        var picked = new T[from.Length];
+        for (int f = 0; f < from.Length; f++) picked[f] = from[f] < all.Length ? all[from[f]] : default;
+        return picked;
+    }
+
+    /// <summary>A weapon's or shield's picture and grip points, or null if it isn't painted.</summary>
+    private static HeroGear.Picture Picture(string id)
+    {
+        if (id is null) return null;
+        GearInfo info = id.StartsWith("shield-", StringComparison.Ordinal) ? Shields.GetValueOrDefault(id["shield-".Length..]) : Weapons.GetValueOrDefault(id["weapon-".Length..]);
+        return info is not null && Pixels(id) is (Color[] pixels, int width) ? new HeroGear.Picture(pixels, width, info) : null;
+    }
+
+    /// <summary>A sheet's pixels and width: painted in memory by the self-tests, or loaded from Content. Null if it's missing.</summary>
+    private static (Color[] Pixels, int Width)? Pixels(string id)
+    {
+        if (InMemory.TryGetValue(id, out (Color[] Pixels, int Width) painted)) return painted;
+        if (Plain(id) is not PeopleSheet sheet) return null;
+        var pixels = new Color[sheet.Texture.Width * sheet.Texture.Height];
+        sheet.Texture.GetData(pixels);
+        return (pixels, sheet.Texture.Width);
+    }
+
+    /// <summary>Lays a head layer (hair, tinted, or a helmet as painted) on each frame, lined up with the frame's head by the top middle.</summary>
+    private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint)
+    {
+        for (int f = 0; f < frames && f < layerInfo.Frames; f++)
+        {
+            Point by = Point.Zero;
+            if (heads is not null && layerInfo.Heads is not null && f < heads.Length && f < layerInfo.Heads.Length)
+            {
+                Rectangle to = heads[f], from = layerInfo.Heads[f];
+                by = new Point(to.Center.X - from.Center.X, to.Top - from.Top);
+            }
+            Lay(pixels, layer, width, _frame, f, by, tint);
+        }
     }
 
     /// <summary>
@@ -416,8 +637,8 @@ public static class PeopleArt
         return new Color(Vector3.Clamp(colour.ToVector3() * k, Vector3.Zero, Vector3.One));
     }
 
-    /// <summary>Draws one frame of a grey layer, tinted and offset, over a sheet frame.</summary>
-    private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color colour)
+    /// <summary>Draws one frame of a layer, offset, over a sheet frame. A grey layer is tinted with the colour; without one it's copied as painted.</summary>
+    private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color? colour)
     {
         int x0 = f * frame.X;
         for (int y = 0; y < frame.Y; y++)
@@ -427,7 +648,7 @@ public static class PeopleArt
                 if (g.A < 255) continue;
                 int tx = x + by.X, ty = y + by.Y;
                 if (tx < 0 || ty < 0 || tx >= frame.X || ty >= frame.Y) continue;
-                into[ty * width + x0 + tx] = Tint(g, colour);
+                into[ty * width + x0 + tx] = colour is Color c ? Tint(g, c) : g;
             }
     }
 
@@ -435,9 +656,9 @@ public static class PeopleArt
     /// Makes a frame shorter by removing evenly spaced rows between the bottom of the head and the
     /// feet, so the head keeps its size and the feet stay on their line (like a pixel artist would, and
     /// like the SEAMS in tools/pixel/kit/head.py). A lying-down figure loses columns along its length
-    /// instead, away from the head.
+    /// instead, away from the head. Returns what it took out, so points in the frame can move with it.
     /// </summary>
-    private static void Shorten(Color[] pixels, int width, Point frame, int f, int count, Rectangle head, int feet)
+    internal static Dropped Shorten(Color[] pixels, int width, Point frame, int f, int count, Rectangle head, int feet)
     {
         int x0 = f * frame.X;
         int top = frame.Y, bottom = -1, left = frame.X, right = -1;
@@ -450,8 +671,9 @@ public static class PeopleArt
                     left = Math.Min(left, x);
                     right = Math.Max(right, x);
                 }
-        if (bottom < 0) return;
+        if (bottom < 0) return default;
         var cut = new Color[frame.X * frame.Y];
+        Dropped dropped;
         bool lying = bottom - top < frame.Y / 3 && right - left > bottom - top;
         if (!lying)
         {
@@ -459,6 +681,7 @@ public static class PeopleArt
             count = Math.Min(count, Math.Max(0, (to - from) / 2));
             var drop = new HashSet<int>();
             for (int k = 0; k < count; k++) drop.Add(from + (int)((k + 0.5f) * (to - from) / count));
+            dropped = new Dropped(drop, null, false);
             int write = frame.Y - 1;
             for (int y = frame.Y - 1; y >= 0; y--)
             {
@@ -475,6 +698,7 @@ public static class PeopleArt
             count = Math.Min(count / 2, Math.Max(0, (to - from) / 2));
             var drop = new HashSet<int>();
             for (int k = 0; k < count; k++) drop.Add(from + (int)((k + 0.5f) * (to - from) / Math.Max(1, count)));
+            dropped = new Dropped(null, drop, headLeft);
             int write = headLeft ? 0 : frame.X - 1, step = headLeft ? 1 : -1;
             for (int x = headLeft ? 0 : frame.X - 1; x >= 0 && x < frame.X; x += step)
             {
@@ -485,6 +709,28 @@ public static class PeopleArt
         }
         for (int y = 0; y < frame.Y; y++)
             Array.Copy(cut, y * frame.X, pixels, y * width + x0, frame.X);
+        return dropped;
+    }
+
+    /// <summary>The rows (or, lying down, columns) Shorten took out of a frame.</summary>
+    internal readonly record struct Dropped(HashSet<int> Rows, HashSet<int> Columns, bool TowardLeft)
+    {
+        /// <summary>Where a point in the frame ends up. Rows close up toward the feet, columns toward the head.</summary>
+        public Point Move(Point p)
+        {
+            int by = 0;
+            if (Rows is not null)
+            {
+                foreach (int row in Rows) if (row > p.Y) by++;
+                return new Point(p.X, p.Y + by);
+            }
+            if (Columns is not null)
+            {
+                foreach (int column in Columns) if (TowardLeft ? column < p.X : column > p.X) by++;
+                return new Point(TowardLeft ? p.X - by : p.X + by, p.Y);
+            }
+            return p;
+        }
     }
 
     /// <summary>Loads a sheet texture through the sheets' content manager, or null if it's missing.</summary>
