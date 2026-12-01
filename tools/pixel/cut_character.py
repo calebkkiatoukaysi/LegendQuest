@@ -294,12 +294,12 @@ def pixelate(rgba, colours, fixed=(), marked=None):
 
 
 def frame_heads(strip, frames):
-    """Each frame's head box (x, y, w, h in the frame), its biggest patch of the exact skin tones."""
+    """Each frame's head box (x, y, w, h in the frame): its biggest skin patch near the top."""
     fw = FRAME[0]
     heads = []
-    skin = np.zeros(strip.shape[:2], bool)
-    for s in SKIN:
-        skin |= (strip[..., 0] == s[0]) & (strip[..., 1] == s[1]) & (strip[..., 2] == s[2]) & (strip[..., 3] > 0)
+    # Any skin-colored pixel, not only the four exact tones: ChatGPT doesn't always hit them.
+    red, green, blue = (strip[..., i].astype(int) for i in range(3))
+    skin = (strip[..., 3] > 0) & (red > 165) & (green > 95) & (red > green) & (green > blue) & (red - blue > 45)
     for f in range(frames):
         b = head_box(skin[:, f * fw:(f + 1) * fw])
         heads.append([b[0], b[1], b[2] - b[0], b[3] - b[1]] if b else [fw // 2 - 8, 8, 16, 18])
@@ -444,6 +444,50 @@ def write_template(base, hero, paths, placements, heads):
     return written
 
 
+def hair_mask(rgb, template):
+    """Where the hair is in a hair picture: in each cell, everything joined to the painted face that
+    isn't skin or background. Above the chin that's all hair; below it, only what differs from the
+    template or sticks out of it (long hair over the back). ChatGPT repaints the whole figure and its
+    greys come out close to the body's, so a plain difference from the template misses most of it."""
+    magenta = np.sqrt(((rgb - np.array(T_KEY)) ** 2).sum(axis=2)) < 90
+    outside = np.sqrt(((template - np.array(T_KEY)) ** 2).sum(axis=2)) < 30
+    differs = np.abs(rgb - template).sum(axis=2) > 45
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    skin = (r > 140) & (r - b > 45) & (g > b)
+    # The body is one flat grey (the template's, as ChatGPT repainted it): its commonest colour.
+    colours, counts = np.unique(rgb[~magenta].reshape(-1, 3), axis=0, return_counts=True)
+    body = np.abs(rgb - colours[counts.argmax()]).sum(axis=2) < 30
+    h, w = magenta.shape
+    hair = np.zeros((h, w), bool)
+    for row in range(2):
+        for col in range(4):
+            y0, y1, x0, x1 = row * h // 2, (row + 1) * h // 2, col * w // 4, (col + 1) * w // 4
+            cell_skin = skin[y0:y1, x0:x1]
+            labels, n = ndi.label(cell_skin, structure=np.ones((3, 3), bool))
+            if n == 0:
+                continue
+            sizes = ndi.sum(np.ones(cell_skin.shape), labels, np.arange(1, n + 1))
+            tops = [np.nonzero((labels == i + 1).any(axis=1))[0].min() for i in range(n)]
+            # The face: the highest of the big skin patches (a hand can be big too, but it's lower).
+            big = [i for i in range(n) if sizes[i] >= max(150, sizes.max() * 0.3)]
+            if not big:
+                continue
+            face = labels == min(big, key=lambda i: tops[i]) + 1
+            fy = np.nonzero(face.any(axis=1))[0]
+            chin = fy.max()
+            band = np.zeros(cell_skin.shape, bool)
+            band[:chin + 1] = True
+            cand = ~magenta[y0:y1, x0:x1] & ~cell_skin & ~body[y0:y1, x0:x1] & (band | outside[y0:y1, x0:x1] | differs[y0:y1, x0:x1])
+            cand = ndi.binary_opening(cand, structure=np.ones((2, 2), bool))
+            near = ndi.binary_dilation(face, structure=np.ones((3, 3), bool), iterations=4)
+            parts, m = ndi.label(cand, structure=np.ones((3, 3), bool))
+            if m == 0:
+                continue
+            keep = np.unique(parts[near & (parts > 0)])
+            hair[y0:y1, x0:x1] = np.isin(parts, keep[keep > 0])
+    return hair
+
+
 def cut_hair(style, base, paths):
     """A hairstyle's strip of frames (greys only) placed as the template's hero's, or None."""
     folder = os.path.join(SOURCES, "hero-hair", "templates")
@@ -467,12 +511,7 @@ def cut_hair(style, base, paths):
                 raise Problem("%s isn't 1536x1024." % sk.shown(paths[sheet]))
             template = sk.read_png(template_path)[..., :3].astype(int)
             rgb = picture[..., :3].astype(int)
-            magenta = np.sqrt(((rgb - np.array(T_KEY)) ** 2).sum(axis=2)) < 90
-            differs = np.abs(rgb - template).sum(axis=2) > 60
-            neutral = (np.abs(rgb[..., 0] - rgb[..., 1]) < 28) & (np.abs(rgb[..., 1] - rgb[..., 2]) < 34)
-            peachy = np.sqrt(((rgb - np.array(T_HEAD)) ** 2).sum(axis=2)) < 40
-            hair = ~magenta & differs & neutral & ~peachy
-            hair = ndi.binary_opening(hair, structure=np.ones((3, 3), bool))
+            hair = hair_mask(rgb, template)
             light = rgb.mean(axis=2)
             levels = np.array([np.mean(g) for g in HAIR_GREYS])
             level = np.abs(light[..., None] - levels[None, None, :]).argmin(axis=-1)
