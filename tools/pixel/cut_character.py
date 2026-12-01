@@ -13,12 +13,20 @@ The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's 
 - characters/<id>.moves.png and <id>.fight.png: 1536 x 1024, flat magenta, 4 x 2 cells of 384 x 512,
   one figure each facing right, feet 40 px above the cell's bottom, about 400 px tall. Moves: stand,
   breathe, walk A to D, run, talk. Fight: ready, wind-up, strike, special, block, hurt, down, victory.
-- npcs/<id>.stand.png: 4 x 1 cells of 384 x 1024: stand, breathe (a blink), talk, step.
+- npcs/<id>.stand.png: 4 x 1 cells of 384 x 1024: stand, breathe (a blink), talk, step. A townsperson
+  who walks about has npcs/<id>.moves.png instead, the 4 x 2 moves sheet (8 frames).
 - heroes/hero-<class>-<base>.moves.png and .fight.png: the player's and the Soul-Bound's class
   sprites, bald, the skin in the four fixed tones and blue irises, which stay exact so the game can
   recolour them (and the hair goes on top, below).
 - hero-hair/<style>-<base>.moves.png and .fight.png: a hairstyle painted in greys on the hair template
   this tool writes (hero-hair/templates/hero-head-<base>.<sheet>.png) once a base's first hero is cut.
+- looks/look-<look>-<base>.<moves|fight-one|fight-two|fight-bow>.png: an armour look (gear_table.py), bald
+  like a hero, holding a cyan rod in the weapon hand and wearing a green badge on the off forearm. Cut
+  to look-<look>-<base>.png, 24 frames (walking, then the fight and bow fight sets), with
+  each frame's grip point and angle and off-hand point (docs/plans/gear-contract.md).
+- weapons/weapons-<n>.png: four weapons or shields, 2 x 2, cut by tools/pixel/cut_weapon.py.
+- helmets/helm-<kind>-<base>.moves.png and .fight.png: a helmet painted on the hair template, cut in
+  full colour and placed like the hair.
 - portrait-parts/*.png: the player's portrait layers (tools/pixel/cut_portrait_parts.py, run from here).
 - portraits/<id>.png: a new person's dialogue portrait, thirteen expressions on the 4 x 4 grid template;
   converted by tools/pixel/portrait_kit.py (run from here) into Content/Portraits/<id>.png like the cast's.
@@ -52,6 +60,7 @@ Written by Caleb Kiatoukaysi for Legend Quest.
 import argparse
 import glob
 import json
+import math
 import os
 import sys
 
@@ -68,6 +77,7 @@ import sourcekit as sk  # noqa: E402
 from cut_creature import key_out  # noqa: E402
 from cut_pixel_room import ART, DARK_LUMA, DARK_WEIGHT, SOLID, tidy  # noqa: E402
 from import_character import rewrite  # noqa: E402
+import gear_table as gt  # noqa: E402
 
 ROOT = sk.ROOT
 SOURCES = os.path.join(ROOT, "tools", "source", "pixel", "sprites-v2")
@@ -106,6 +116,15 @@ HAIR_GREYS = [(230, 230, 230), (190, 190, 194), (150, 150, 158), (110, 110, 120)
 T_BODY = (128, 132, 150)
 T_HEAD = (240, 200, 168)
 T_KEY = (255, 0, 255)
+
+#: Fewer marker pixels than this in a figure is a speck, not a rod or a badge.
+MARKER_SPECK = 20
+#: How far round a marker is painted out too, for its blended edge (picture pixels).
+MARKER_EDGE = 2
+#: Colours per helmet.
+HELM_COLOURS = 12
+#: The kinds cut from gear pictures, and their people.json sections.
+GEAR_SECTIONS = ("looks", "weapons", "shields", "helms")
 
 
 class Problem(Exception):
@@ -341,13 +360,39 @@ def fight_scale(moves, fight):
     return min(1.05, (by_height + by_area) / 2)
 
 
+def hero_marks(picture, keyed, masks):
+    """Which fixed colour each pixel of a hero picture is (the skin tones' numbers, the iris after
+    them), -1 elsewhere."""
+    rgb = picture[..., :3]
+    alpha = keyed[..., 3] > 0
+    skin = skin_marks(rgb, alpha)
+    m = skin.copy()
+    # The iris: blue inside each figure's head.
+    for fm in masks:
+        hb = head_box((skin >= 0) & fm)
+        if hb is None:
+            continue
+        hx0, hy0, hx1, hy1 = hb
+        pad = max(4, (hx1 - hx0) // 6)
+        region = np.zeros(alpha.shape, bool)
+        region[max(0, hy0 - pad):hy1 + pad, max(0, hx0 - pad):hx1 + pad] = True
+        r, g, b = (rgb[..., i].astype(int) for i in range(3))
+        blue = (b > r + 40) & (b > g + 12) & region & fm & (skin < 0)
+        m[blue] = len(SKIN)
+    return m
+
+
 def cut_figure(ident, paths, kind, table):
     """A character's strip of frames facing right: (rgba, frames, info for people.json, placements)."""
     tall = height_of(ident, table)
     hero = kind == "heroes"
     sheets = []
     if kind == "npcs":
-        sheets.append(("stand", paths["stand"], 4, 1))
+        # A walking townsperson has the moves sheet; a standing one the standing sheet.
+        if "moves" in paths:
+            sheets.append(("moves", paths["moves"], 4, 2))
+        else:
+            sheets.append(("stand", paths["stand"], 4, 1))
     else:
         for sheet in ("moves", "fight"):
             if sheet in paths:
@@ -362,24 +407,7 @@ def cut_figure(ident, paths, kind, table):
         sheet_per = per
         if name == "fight" and ref_name == "moves":
             sheet_per = per * fight_scale(ref_masks, masks)
-        m = None
-        if hero:
-            rgb = picture[..., :3]
-            alpha = keyed[..., 3] > 0
-            skin = skin_marks(rgb, alpha)
-            m = skin.copy()
-            # The iris: blue inside each figure's head.
-            for fm in masks:
-                hb = head_box((skin >= 0) & fm)
-                if hb is None:
-                    continue
-                hx0, hy0, hx1, hy1 = hb
-                pad = max(4, (hx1 - hx0) // 6)
-                region = np.zeros(alpha.shape, bool)
-                region[max(0, hy0 - pad):hy1 + pad, max(0, hx0 - pad):hx1 + pad] = True
-                r, g, b = (rgb[..., i].astype(int) for i in range(3))
-                blue = (b > r + 40) & (b > g + 12) & region & fm & (skin < 0)
-                m[blue] = len(SKIN)
+        m = hero_marks(picture, keyed, masks) if hero else None
         work, marked, place_list = place(keyed, masks, sheet_per, cols, rows, m)
         strips.append(work)
         marks.append(marked)
@@ -397,6 +425,130 @@ def cut_figure(ident, paths, kind, table):
         info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
         info["eyes"] = ["%02x%02x%02x" % IRIS]
     return strip, frames, info, placements
+
+
+# --------------------------------------------------------------------------- #
+# Armour looks: the hero's poses in one armour, with the grip marked
+# --------------------------------------------------------------------------- #
+
+def marker(rgb, colour):
+    """Where a marker colour is painted, within the shared tolerance."""
+    return np.sqrt(((rgb.astype(np.float64) - np.array(colour, np.float64)) ** 2).sum(axis=2)) < gt.MARKER_TOLERANCE
+
+
+def paint_out(arrays, where, source=None):
+    """Each pixel in where takes the value of the nearest source pixel (anything outside where, so a rod
+    held out in the air goes clear), in every array, the way clean_iris does it."""
+    source = ~where if source is None else source
+    _, (iy, ix) = ndi.distance_transform_edt(~source, return_indices=True)
+    for a in arrays:
+        a[where] = a[iy[where], ix[where]]
+
+
+def rod_of(rod, centre, middle=False):
+    """A rod's grip (x, y at picture size) and angle in degrees: the end nearest the figure's middle, and
+    the way the rod's main axis points from there. middle: the grip is the rod's centre instead (the
+    bow's short grip stretch, held in the middle)."""
+    ys, xs = np.nonzero(rod)
+    pts = np.stack([xs + 0.5, ys + 0.5], axis=1)
+    mid = pts.mean(axis=0)
+    axis = np.linalg.svd(pts - mid, full_matrices=False)[2][0]
+    t = (pts - mid) @ axis
+    a, b = mid + axis * t.min(), mid + axis * t.max()
+    if np.hypot(*(a - centre)) > np.hypot(*(b - centre)):
+        a, b = b, a
+    deg = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 360
+    return (mid if middle else a), deg
+
+
+def find_markers(keyed, masks, bow):
+    """Each figure's rod (grip point and angle) and badge centre at picture size, or None; and where the
+    markers are, to paint out."""
+    rgb, solid = keyed[..., :3], keyed[..., 3] > 0
+    rods = marker(rgb, gt.ROD) & solid
+    badges = marker(rgb, gt.BADGE) & solid
+    grips, offs = [], []
+    for m in masks:
+        r, g = rods & m, badges & m
+        if r.sum() >= MARKER_SPECK:
+            cy, cx = ndi.center_of_mass(m)
+            grips.append(rod_of(r, np.array([cx, cy]), bow))
+        else:
+            grips.append(None)
+        if g.sum() >= MARKER_SPECK:
+            ys, xs = np.nonzero(g)
+            offs.append((xs.mean() + 0.5, ys.mean() + 0.5))
+        else:
+            offs.append(None)
+    return grips, offs, ndi.binary_dilation(rods | badges, iterations=MARKER_EDGE)
+
+
+def to_frame(point, placement):
+    """A picture point in frame texels, placed the way cut_hair places the hair."""
+    bx0, by0, per, left, top = placement
+    return (int(math.floor((left + (point[0] - bx0) / per) / WORK)),
+            int(math.floor((top + (point[1] - by0) / per) / WORK)))
+
+
+def cut_look(ident, paths):
+    """An armour look's 24-frame strip (walking, then the fight and bow fight sets; a set
+    that isn't painted is left empty) and its people.json entry: the hero's heads, skin and eyes, and
+    each frame's grip and off-hand point."""
+    read = {}
+    for sheet in gt.LOOK_SHEETS:
+        if sheet not in paths:
+            continue
+        picture, keyed, masks = read_sheet(paths[sheet], 4, 2)
+        marks = hero_marks(picture, keyed, masks)
+        # Find the cyan rod in the hand and the green badge, then paint both out.
+        grips, offs, where = find_markers(keyed, masks, sheet == "fight-bow")
+        paint_out([keyed, marks], where)
+        masks = [m & (keyed[..., 3] > 0) for m in masks]
+        missing = [f + 1 for f, g in enumerate(grips) if g is None and f not in gt.EMPTY_HANDED[sheet]]
+        if len(missing) > 2:
+            raise Problem("%s: %d frames that hold something have no cyan rod (cells %s); the %s sheet needs the rod "
+                          "in the weapon hand." % (sk.shown(paths[sheet]), len(missing), ", ".join(map(str, missing)), sheet))
+        read[sheet] = (keyed, masks, marks, grips, offs)
+    # One scale for the look: the standing figure, or the first fight set's ready.
+    ref = next(iter(read))
+    x0, y0, x1, y1 = box(read[ref][1][0])
+    per = (y1 - y0) / (STANDARD * WORK) * (1.0 if ref == "moves" else 0.95)
+    fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
+    strips, marks_all, grips_out, offhand = [], [], [], []
+    for sheet in gt.LOOK_SHEETS:
+        if sheet not in read:
+            strips.append(np.zeros((fh, fw * 8, 4), np.uint8))
+            marks_all.append(np.full((fh, fw * 8), -1, np.int32))
+            grips_out += [None] * 8
+            offhand += [None] * 8
+            continue
+        keyed, masks, marks, grips, offs = read[sheet]
+        sheet_per = per
+        if sheet != "moves" and ref == "moves":
+            sheet_per = per * fight_scale(read["moves"][1], masks)
+        work, marked, placements = place(keyed, masks, sheet_per, 4, 2, marks)
+        strips.append(work)
+        marks_all.append(marked)
+        for f in range(8):
+            if grips[f] is None:
+                grips_out.append(None)
+            else:
+                point, deg = grips[f]
+                grips_out.append(list(to_frame(point, placements[f])) + [int(round(deg)) % 360])
+            if offs[f] is None:
+                offhand.append(None)
+            else:
+                offhand.append(list(to_frame(offs[f], placements[f])) + [1 if f in gt.OFFHAND_FRONT[sheet] else 0])
+    work = np.concatenate(strips, axis=1)
+    marked = np.concatenate(marks_all, axis=1)
+    strip = pixelate(work, COLOURS, SKIN + [IRIS], marked)
+    frames = strip.shape[1] // FRAME[0]
+    heads = frame_heads(strip, frames)
+    strip = clean_iris(strip, heads, None)
+    info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
+            "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
+            "grips": grips_out, "offhand": offhand}
+    return strip, info
 
 
 # --------------------------------------------------------------------------- #
@@ -551,22 +703,123 @@ def cut_hair(style, base, paths):
     return out, {"frames": frames, "hero": meta["hero"], "heads": meta["heads"]}
 
 
+def helmet_mask(rgb, template, heads):
+    """Where the helmet is in a helmet picture: in each cell, what differs from the template or sticks
+    out of it, isn't skin, and is joined to that cell's head (heads: x0, y0, x1, y1 in the picture).
+    Unlike hair_mask it keeps greys near the template's body grey (steel). The head comes from the
+    template's head boxes, not the painted face: a helmet can hide the face, and the male template's
+    peach patch isn't on the head."""
+    magenta = np.sqrt(((rgb - np.array(T_KEY)) ** 2).sum(axis=2)) < 90
+    outside = np.sqrt(((template - np.array(T_KEY)) ** 2).sum(axis=2)) < 30
+    differs = np.abs(rgb - template).sum(axis=2) > 45
+    skin = (skin_marks(rgb, ~magenta) >= 0) | (np.sqrt(((rgb - np.array(T_HEAD)) ** 2).sum(axis=2)) < 40)
+    h, w = magenta.shape
+    helm = np.zeros((h, w), bool)
+    for f, (hx0, hy0, hx1, hy1) in enumerate(heads):
+        y0, y1, x0, x1 = (f // 4) * h // 2, (f // 4 + 1) * h // 2, (f % 4) * w // 4, (f % 4 + 1) * w // 4
+        head = np.zeros((y1 - y0, x1 - x0), bool)
+        head[max(0, hy0 - y0):max(0, hy1 - y0), max(0, hx0 - x0):max(0, hx1 - x0)] = True
+        cand = ~magenta[y0:y1, x0:x1] & ~skin[y0:y1, x0:x1] & (differs[y0:y1, x0:x1] | outside[y0:y1, x0:x1])
+        cand = ndi.binary_opening(cand, structure=np.ones((2, 2), bool))
+        parts, m = ndi.label(cand, structure=np.ones((3, 3), bool))
+        if m == 0:
+            continue
+        keep = np.unique(parts[head & (parts > 0)])
+        helm[y0:y1, x0:x1] = np.isin(parts, keep[keep > 0])
+    return helm
+
+
+def cut_helmet(ident, paths):
+    """A helmet's strip of frames in full colour, placed as the template's hero's like the hair."""
+    kind, _, base = ident[len("helm-"):].rpartition("-")
+    folder = os.path.join(SOURCES, "hero-hair", "templates")
+    meta_path = os.path.join(folder, "hero-head-%s.json" % base)
+    if not os.path.isfile(meta_path):
+        raise Problem("helmets/%s: there's no template for %s yet (cut a %s hero first)." % (ident, base, base))
+    with open(meta_path, encoding="utf-8") as f:
+        meta = json.load(f)
+    fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
+    strips = []
+    first = 0
+    for sheet in ("moves", "fight"):
+        if sheet not in meta["placements"]:
+            continue
+        n = len(meta["placements"][sheet])
+        strip = np.zeros((fh, fw * n, 4), np.float64)
+        # The template's head boxes, from frame texels back to the picture.
+        heads = []
+        for (bx0, by0, per, left, top), (x, y, hw, hh) in zip(meta["placements"][sheet], meta["heads"][first:first + n]):
+            sx, sy = bx0 + (x * WORK - left) * per, by0 + (y * WORK - top) * per
+            heads.append((int(sx), int(sy), int(math.ceil(sx + hw * WORK * per)), int(math.ceil(sy + hh * WORK * per))))
+        first += n
+        if sheet in paths:
+            picture = sk.read_png(paths[sheet])
+            if picture.shape[:2] != (1024, 1536):
+                raise Problem("%s isn't 1536x1024." % sk.shown(paths[sheet]))
+            template = sk.read_png(os.path.join(folder, "hero-head-%s.%s.png" % (base, sheet)))[..., :3].astype(int)
+            helm = helmet_mask(picture[..., :3].astype(int), template, heads)
+            h, w = helm.shape
+            for f, (bx0, by0, per, left, top) in enumerate(meta["placements"][sheet]):
+                cx0, cy0 = int((f % 4) * w / 4), int((f // 4) * h / 2)
+                cell = np.zeros(helm.shape, bool)
+                cell[cy0:cy0 + h // 2, cx0:cx0 + w // 4] = True
+                mine = helm & cell
+                if not mine.any():
+                    continue
+                hx0, hy0, hx1, hy1 = box(mine)
+                one = picture[hy0:hy1, hx0:hx1].astype(np.float64).copy()
+                one[..., 3] = 255
+                one[~mine[hy0:hy1, hx0:hx1]] = 0
+                sw, sh = max(1, int(round((hx1 - hx0) / per))), max(1, int(round((hy1 - hy0) / per)))
+                small = sk.resize(sk.premultiply(one), sw, sh)
+                x = int(round(left + (hx0 - bx0) / per))
+                y = int(round(top + (hy0 - by0) / per))
+                sk.over(strip[:, f * fw:(f + 1) * fw], small, x, y)
+        strips.append(sk.unpremultiply(strip))
+    if not strips:
+        return None
+    out = pixelate(np.concatenate(strips, axis=1), HELM_COLOURS)
+    frames = out.shape[1] // FRAME[0]
+    return out, {"frames": frames, "hero": meta["hero"], "heads": meta["heads"], "covers_hair": gt.HELMS[kind]}
+
+
 # --------------------------------------------------------------------------- #
 # Finding the pictures, and registering what's cut
 # --------------------------------------------------------------------------- #
 
+def known_gear(kind, ident):
+    """Whether a look or helmet picture is named for one gear_table.py lists (look-<look>-<base>,
+    helm-<kind>-<base>); anything else is."""
+    prefix, names = {"looks": ("look-", gt.LOOKS), "helmets": ("helm-", gt.HELMS)}.get(kind, (None, None))
+    if prefix is None:
+        return True
+    name, _, base = ident[len(prefix):].rpartition("-")
+    return ident.startswith(prefix) and name in names and base in gt.BASES
+
+
 def found(sources):
     """{(kind, id): {sheet: path}} for every picture there is."""
     out = {}
-    for kind, sheets in (("characters", ("moves", "fight")), ("heroes", ("moves", "fight")), ("npcs", ("stand",)),
-                         ("hero-hair", ("moves", "fight"))):
+    for kind, sheets in (("characters", ("moves", "fight")), ("heroes", ("moves", "fight")), ("npcs", ("stand", "moves")),
+                         ("hero-hair", ("moves", "fight")), ("looks", gt.LOOK_SHEETS), ("helmets", ("moves", "fight"))):
         for path in sorted(glob.glob(os.path.join(sources, kind, "*.png"))):
             name = os.path.basename(path)[:-4]
             ident, _, sheet = name.rpartition(".")
             if sheet not in sheets or not ident:
                 print("  %s isn't named as the brief says (<id>.%s.png); left out" % (sk.shown(path), "|".join(sheets)))
                 continue
+            if not known_gear(kind, ident):
+                print("  %s isn't named for a look or helmet in gear_table.py; left out" % sk.shown(path))
+                continue
             out.setdefault((kind, ident), {})[sheet] = path
+    # Weapon pictures are numbered, in gear_table.WEAPON_PICTURES order.
+    numbered = ["weapons-%d" % (n + 1) for n in range(len(gt.WEAPON_PICTURES))]
+    for path in sorted(glob.glob(os.path.join(sources, "weapons", "*.png"))):
+        name = os.path.basename(path)[:-4]
+        if name not in numbered:
+            print("  %s isn't named as the brief says (weapons-<n>.png); left out" % sk.shown(path))
+            continue
+        out[("weapons", name)] = {"picture": path}
     return out
 
 
@@ -671,11 +924,12 @@ def main(argv=None):
     manifest.update({"frame": list(FRAME), "feet": list(FEET)})
     sheets = manifest.setdefault("sheets", {})
     hair = manifest.setdefault("hair", {})
+    gear = {name: manifest.setdefault(name, {}) for name in GEAR_SECTIONS}
     os.makedirs(args.out, exist_ok=True)
     failed = []
 
-    # Figures first (the hair needs its hero's template), then the hair.
-    order = sorted(pictures, key=lambda k: (k[0] == "hero-hair", k))
+    # Figures first (the hair and helmets need their hero's template), then the hair and helmets.
+    order = sorted(pictures, key=lambda k: (k[0] in ("hero-hair", "helmets"), k))
     templated = set()
     for (kind, ident), paths in [(k, v) for k, v in ((k, pictures[k]) for k in order)]:
         if args.only and ident not in args.only:
@@ -690,6 +944,33 @@ def main(argv=None):
                 sk.write_png(os.path.join(args.out, "hair-%s.png" % ident), strip)
                 hair[ident] = info
                 print("%-28s hair, %d frames" % (ident, info["frames"]))
+                continue
+            if kind == "helmets":
+                result = cut_helmet(ident, paths)
+                if result is None:
+                    continue
+                strip, info = result
+                sk.write_png(os.path.join(args.out, ident + ".png"), strip)
+                gear["helms"][ident[len("helm-"):]] = info
+                print("%-28s helmet, %d frames" % (ident, info["frames"]))
+                continue
+            if kind == "looks":
+                strip, info = cut_look(ident, paths)
+                sk.write_png(os.path.join(args.out, ident + ".png"), strip)
+                gear["looks"][ident[len("look-"):]] = info
+                print("%-28s look, %d frames (%s), grips %d/%d, off hand %d/%d"
+                      % (ident, info["frames"], ", ".join(info["sheets"]), sum(g is not None for g in info["grips"]),
+                         info["frames"], sum(o is not None for o in info["offhand"]), info["frames"]))
+                continue
+            if kind == "weapons":
+                import cut_weapon
+                results, problems = cut_weapon.cut_picture(paths["picture"], int(ident.split("-")[1]))
+                for what, shape, strip, info in results:
+                    sk.write_png(os.path.join(args.out, "%s-%s.png" % (what, shape)), strip)
+                    gear[what + "s"][shape] = info
+                    print("%-28s %s, %dx%d" % (shape, what, info["cell"][0], info["cell"][1]))
+                if problems:
+                    raise Problem("; ".join(problems))
                 continue
             strip, frames, info, placements = cut_figure(ident, paths, kind, table)
             sk.write_png(os.path.join(args.out, ident + ".png"), strip)
@@ -720,7 +1001,13 @@ def main(argv=None):
 
     manifest["sheets"] = dict(sorted(sheets.items()))
     manifest["hair"] = dict(sorted(hair.items()))
-    empty = not manifest["sheets"] and not manifest["hair"] and not manifest.get("portraits", {}).get("faces")
+    for name, section in gear.items():
+        if section:
+            manifest[name] = dict(sorted(section.items()))
+        else:
+            manifest.pop(name, None)
+    empty = (not manifest["sheets"] and not manifest["hair"] and not manifest.get("portraits", {}).get("faces")
+             and not any(gear.values()))
     path = os.path.join(args.out, MANIFEST)
     if empty:
         if os.path.isfile(path):
