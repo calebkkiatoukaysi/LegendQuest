@@ -1,5 +1,9 @@
 # Finish the queue, then push the artwork
 
+Latest owner scope, 2026-12-01: exactly one returned picture per requested hero portrait/hair job, exact job prompt and listed attachments, no retries or image edits. All 32 requested jobs are now attempted/saved. Current queue: 206 needs-review, zero pending or blocked. Publish only codex/character-art-v2; never push master. The older three-attempt and blocked-template instructions below are historical.
+
+Final verification and unresolved portrait-parts--hair-braid-female square-redo inspection are recorded in HERO-HAIR-CHECKPOINT.md. The selected landscape sheet is preserved. The local publisher now checks existing publication changes from the merge base with current master, because master advanced independently; only the publication branch receives a push. Text checks allow Git's CRLF/LF normalization; PNG checks remain byte exact.
+
 Owner authorization, 30 November 2026: "continue then push when finished". This is the fresh push request required by the original brief. It applies to the current sequential character-art queue. Preserve the other owner override: Valencia uses empty-handed magic, with no carried or dropped weapons.
 
 ## Continue generating
@@ -28,4 +32,4 @@ After publishing, verify the remote SHA, report the branch and commit, and clear
 
 A disposable local Git fixture verified exact image bytes, clean art-only public history, owner identity, repeated-run idempotence, refusal of an unfinished queue, and preservation of the original checkout. No live repository publication was performed by that test. Test log: tmp/character-art-publication-selftest.log.
 
-Local publisher SHA-256: 64322e2f392eacce8606585888134caace06cb64989f6049ec41a40ae92218f3
+The local operational helper is excluded from publication; the two narrowly scoped verification updates above were inspected for this final continuation.

@@ -5222,6 +5222,18 @@ Original artwork made with ChatGPT built-in image generation from the room brief
 
 Whole-character source artwork; not runtime-converted.
 
+tools/source/pixel/sprites-v2/portraits/hero-male-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-male-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-male-3.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-male-4.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-male-5.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-male-6.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-3.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-4.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-5.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hero-female-6.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/characters/sera.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/characters/sera.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/characters/mira.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
@@ -5306,6 +5318,26 @@ tools/source/pixel/sprites-v2/characters/sapper-chief.moves.png - supplied by Ca
 tools/source/pixel/sprites-v2/characters/sapper-chief.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/characters/gilded-order-knight.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/characters/gilded-order-knight.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tousled-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tousled-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tousled-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tousled-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/cropped-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/cropped-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/cropped-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/cropped-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/long-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/long-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/long-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/long-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tail-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tail-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tail-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/tail-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/braid-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/braid-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/braid-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/hero-hair/braid-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/beards-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/hats-male-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/hats-male-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.

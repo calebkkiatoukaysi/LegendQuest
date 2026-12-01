@@ -173,7 +173,42 @@
     "2026-11-30: characters--valencia.moves saved unchanged after 3 tries, needs-review. 171 jobs processed; next characters--valencia.fight. Priority 0 drafting complete, none technically accepted; next milestone 180. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
     "2026-11-30: characters--valencia.fight saved unchanged after 3 tries, needs-review. 172 jobs processed; next characters--corra.moves. Priority 0 drafting complete, none technically accepted; next milestone 180. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
     "2026-11-30: characters--corra.moves saved unchanged after 3 tries, needs-review. 173 jobs processed; next characters--corra.fight. Priority 0 drafting complete, none technically accepted; next milestone 180 is beyond the 174 eligible jobs. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
-    "2026-11-30: characters--corra.fight saved unchanged after 3 tries, needs-review. 174 jobs processed; next none; eligible source drafting complete (174 of 194; 20 blocked). Priority 0 drafting complete, none technically accepted; next milestone 180 is beyond the 174 eligible jobs. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md."
+    "2026-11-30: characters--corra.fight saved unchanged after 3 tries, needs-review. 174 jobs processed; next none; eligible source drafting complete (174 of 194; 20 blocked). Priority 0 drafting complete, none technically accepted; next milestone 180 is beyond the 174 eligible jobs. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
+    "2026-11-30: Claude converted the 174 source sheets into the game and wrote the hero hair templates; the 20 hero-hair jobs are unblocked (todo). Also redo portrait-parts--hair-braid-female: it came back 1536x1024, and portrait parts must be square.",
+    "2026-11-30: the owner added 12 finished hero portraits (hero-male-1..6, hero-female-1..6), priority 0, to replace the layered player portrait. Do them first, then the 20 hero-hair jobs.",
+    "2026-11-30: portraits--hero-male-1 saved untouched after one returned picture, needs-review. 175/206 jobs attempted; next portraits--hero-male-2. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-male-2 saved untouched after one returned picture, needs-review. 176/206 jobs attempted; next portraits--hero-male-3. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-male-3 saved untouched after one returned picture, needs-review. 177/206 jobs attempted; next portraits--hero-male-4. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-male-4 saved untouched after one returned picture, needs-review. 178/206 jobs attempted; next portraits--hero-male-5. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-male-5 saved untouched after one returned picture, needs-review. 179/206 jobs attempted; next portraits--hero-male-6. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-male-6 saved untouched after one returned picture, needs-review. 180/206 jobs attempted; next portraits--hero-female-1. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-1 saved untouched after one returned picture, needs-review. 181/206 jobs attempted; next portraits--hero-female-2. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-2 saved untouched after one returned picture, needs-review. 182/206 jobs attempted; next portraits--hero-female-3. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-3 saved untouched after one returned picture, needs-review. 183/206 jobs attempted; next portraits--hero-female-4. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-4 saved untouched after one returned picture, needs-review. 184/206 jobs attempted; next portraits--hero-female-5. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-5 saved untouched after one returned picture, needs-review. 185/206 jobs attempted; next portraits--hero-female-6. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: portraits--hero-female-6 saved untouched after one returned picture, needs-review. 186/206 jobs attempted; next hero-hair--tousled-male.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--tousled-male.moves saved untouched after one returned picture, needs-review. 187/206 jobs attempted; next hero-hair--tousled-male.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--tousled-male.fight saved untouched after one returned picture, needs-review. 188/206 jobs attempted; next hero-hair--tousled-female.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--tousled-female.moves saved untouched after one returned picture, needs-review. 189/206 jobs attempted; next hero-hair--tousled-female.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--tousled-female.fight saved untouched after one returned picture, needs-review. 190/206 jobs attempted; next hero-hair--cropped-male.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--cropped-male.moves saved untouched after one returned picture, needs-review. 191/206 jobs attempted; next hero-hair--cropped-male.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--cropped-male.fight saved untouched after one returned picture, needs-review. 192/206 jobs attempted; next hero-hair--cropped-female.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--cropped-female.moves saved untouched after one returned picture, needs-review. 193/206 jobs attempted; next hero-hair--cropped-female.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--cropped-female.fight saved untouched after one returned picture, needs-review. 194/206 jobs attempted; next hero-hair--long-male.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-11-30: hero-hair--long-male.moves saved untouched after one returned picture, needs-review. 195/206 jobs attempted; next hero-hair--long-male.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--long-male.fight saved untouched after one returned picture, needs-review. 196/206 jobs attempted; next hero-hair--long-female.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--long-female.moves saved untouched after one returned picture, needs-review. 197/206 jobs attempted; next hero-hair--long-female.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--long-female.fight saved untouched after one returned picture, needs-review. 198/206 jobs attempted; next hero-hair--tail-male.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--tail-male.moves saved untouched after one returned picture, needs-review. 199/206 jobs attempted; next hero-hair--tail-male.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--tail-male.fight saved untouched after one returned picture, needs-review. 200/206 jobs attempted; next hero-hair--tail-female.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--tail-female.moves saved untouched after one returned picture, needs-review. 201/206 jobs attempted; next hero-hair--tail-female.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--tail-female.fight saved untouched after one returned picture, needs-review. 202/206 jobs attempted; next hero-hair--braid-male.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--braid-male.moves saved untouched after one returned picture, needs-review. 203/206 jobs attempted; next hero-hair--braid-male.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--braid-male.fight saved untouched after one returned picture, needs-review. 204/206 jobs attempted; next hero-hair--braid-female.moves. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--braid-female.moves saved untouched after one returned picture, needs-review. 205/206 jobs attempted; next hero-hair--braid-female.fight. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: hero-hair--braid-female.fight saved untouched after one returned picture, needs-review. 206/206 jobs attempted; next none. Owner scope: 12 hero portraits then 20 hero-hair jobs; publish only to codex/character-art-v2 after requested queue complete, never master.",
+    "2026-12-01: Requested 12 hero portraits and 20 hero-hair jobs all attempted/saved. Final eight hair sheets each received one exact-prompt built-in generation with its sole listed inspected template, no retries or edits. Verified all 206 selected SHA256s in bundle/repository, equal progress mirrors and all 198 prior records unchanged. Inspected portrait-parts--hair-braid-female square-redo log: selected sheet remains 1536x1024, SHA256 7dac46375619d8008dac3798c62be9d78758bb9fa9e484cadcde9ad3c0fc8db4. Preserved selected bytes and record; unresolved square-redo flagged for owner review, no extra generation under current one-picture scope. Queue: 206 needs-review, 0 todo, 0 blocked, 0 done. Source drafting complete; technical acceptance/runtime conversion outstanding. Publish only codex/character-art-v2; never master."
   ],
   "jobs": {
     "characters--sera.moves": {
@@ -1682,64 +1717,344 @@
       ]
     },
     "hero-hair--tousled-male.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight tousled hair placements present. Faces newly painted where source heads were grey; grey bodies and magenta visibly textured/repainted; hair has purple/brown cast and softened edges. Template preservation fails. Dominant RGB: (251, 3, 251); pure-black pixels: 0; unique RGB colors: 79433. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tousled-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "1b5b4562d02c5316c67841bd56b458387efd2596c784710b27d8794e33931bcc",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-1ab4f9e9-94ed-4b27-b8ca-e45319db6e1c.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-1ab4f9e9-94ed-4b27-b8ca-e45319db6e1c.png"
     },
     "hero-hair--tousled-male.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight hair placements including down pose. Added peach faces over grey source heads; original peach facial details replaced. Bodies and background visibly textured/repainted; hair repeats similar frontal orientation across action poses and has tinted shading. Template preservation fails. Dominant RGB: (250, 3, 251); pure-black pixels: 6; unique RGB colors: 71400. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tousled-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "93ded0caaee195b4861969a0d055683e2abb5be5702776abb7ff3c2f0d85fea9",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-23f90681-7de8-400a-baf6-f93481d7e4c1.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-23f90681-7de8-400a-baf6-f93481d7e4c1.png"
     },
     "hero-hair--tousled-female.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight tousled hair placements present. Faces and ears redrawn with frontal hair orientation on several poses; peach and grey facial boundaries differ. Bodies and magenta visibly textured/repainted; hair shaded mauve rather than strictly neutral grey. Template preservation fails. Dominant RGB: (252, 3, 250); pure-black pixels: 0; unique RGB colors: 74308. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tousled-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "c645a9de442cbed923bf92ca3bbd7e0397beaf4a6077a817499dc66c8c9cd403",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-4809cb9b-d56f-43de-95f4-db2bbe8b398c.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-4809cb9b-d56f-43de-95f4-db2bbe8b398c.png"
     },
     "hero-hair--tousled-female.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight tousled placements including down pose. Peach faces redrawn and grey facial areas removed; grey bodies and magenta visibly textured/repainted. Hair has mauve tint, softened edges and pose-to-pose shape differences. Template preservation fails. Dominant RGB: (250, 3, 251); pure-black pixels: 2; unique RGB colors: 71015. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tousled-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "bb27bf2ad5676a792befb033f535c28a66639d350d3aebda1ebf6cc4eb44ea5f",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-ea5d4d13-9d52-4f0c-a161-1f7df112aa6c.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-ea5d4d13-9d52-4f0c-a161-1f7df112aa6c.png"
     },
     "hero-hair--cropped-male.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight cropped hair placements present. Added peach faces where source heads were grey; grey body and magenta colors visibly repainted/textured. Hair changes shape between rounded crop and swept fringe, with tinted shadows and softened edges. Template preservation fails. Dominant RGB: (250, 3, 251); pure-black pixels: 25; unique RGB colors: 59140. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/cropped-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "cc1f414f86a6689bc828bda6552e8c66ea379c76d4bde00c159a2c736acb0491",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-32a1e12a-a5eb-4dec-933b-4b4ea8a64cc6.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-32a1e12a-a5eb-4dec-933b-4b4ea8a64cc6.png"
     },
     "hero-hair--cropped-male.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight short hair placements including down pose. Peach faces and ears newly painted over source grey heads; existing peach facial details replaced. Bodies and magenta visibly textured/repainted. Hair has swept tall top, tinted shadows and softened edges; differs from cropped moves sheet. Template preservation fails. Dominant RGB: (251, 4, 250); pure-black pixels: 0; unique RGB colors: 58842. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/cropped-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "eb071a4ba46529b5d5dcecf7ff1785f796d5fa8e11d29280c90c927b286d0b31",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-ed4e7852-a7d2-4185-a8b6-2f69b6b56973.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23027-b05f-70f0-8a43-68477bde0413\\exec-ed4e7852-a7d2-4185-a8b6-2f69b6b56973.png"
     },
     "hero-hair--cropped-female.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight cropped hair placements at 1536x1024; purple-tinted greys, softened textured hair and edges. Grey bodies, peach faces and magenta background repainted/textured instead of preserved; face boundaries shifted. Dominant RGB: (252, 5, 251); pure-black pixels: 0; unique RGB colors: 59764. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/cropped-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "65bd919b167eb52810ed817a3c8ae32ab4b8ce95e75075128a26d11481e7ab61",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-406c5db5-7d4e-4a61-ad4c-613d8d7d0981.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-406c5db5-7d4e-4a61-ad4c-613d8d7d0981.png"
     },
     "hero-hair--cropped-female.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight hair placements at 1536x1024. Grey bodies and magenta textured/repainted, peach faces redrawn with altered outlines; soft edges and shaded hair. Cropped hairstyle differs from moves; down head changes orientation. Dominant RGB: (250, 3, 251); pure-black pixels: 1; unique RGB colors: 56251. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/cropped-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "0163e76829ede4045b3d8947ed07a89fc14adfd55c0485fe74da2f9be9e4ed6f",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-e2796a1b-f685-4b18-a777-e70567db233e.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-e2796a1b-f685-4b18-a777-e70567db233e.png"
     },
     "hero-hair--long-male.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Eight long hair placements at 1536x1024. Peach faces invented over grey template heads; most heads front-facing rather than matching poses. Grey bodies and magenta repainted/textured, tinted grey hair and soft edges. Dominant RGB: (251, 3, 250); pure-black pixels: 1; unique RGB colors: 85174. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/long-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "6563631a909b969b69fda9f959d7dfa8ac3a21c6dd8da807d19df569758c166e",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-af8cba57-15cc-414d-b215-c4ea8bee1c00.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-af8cba57-15cc-414d-b215-c4ea8bee1c00.png"
     },
     "hero-hair--long-male.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight long hair placements at 1536x1024. Invented peach faces on grey heads, mostly front-facing. Bodies and background repainted/textured, purple-tinted grey hair, soft outlines. Down-pose hair lies across torso; template not preserved. Dominant RGB: (252, 3, 250); pure-black pixels: 0; unique RGB colors: 82343. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/long-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "b31de27159b25a5ed9ecf795e445f87eb892e4facd205e0dc289a5be59e65ad2",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-d2c81b06-eebc-4c31-9af5-8bea38e96232.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-d2c81b06-eebc-4c31-9af5-8bea38e96232.png"
     },
     "hero-hair--long-female.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight long hair placements at 1536x1024. Faces redrawn and mostly front-facing; grey bodies and magenta repainted/textured. Lavender/plum-tinted hair, soft edges and side-swept rather than clear middle part. Dominant RGB: (251, 3, 250); pure-black pixels: 1; unique RGB colors: 83082. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/long-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "e0bd0a44be5a55369d25b14e4f0c8f2d424eb25663795163c9429d06bc469b9a",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-45dfc13d-d19b-403a-a843-04e4dffc4882.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-45dfc13d-d19b-403a-a843-04e4dffc4882.png"
     },
     "hero-hair--long-female.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight long hair placements at 1536x1024. Peach faces redrawn and orientations changed; grey bodies and magenta repainted/textured. Hair has lavender/plum tint, soft edges, rounded ribbon-like shading; differs from moves, down hair lies over torso. Dominant RGB: (250, 3, 251); pure-black pixels: 3; unique RGB colors: 84027. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/long-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "818fc044d22a8dfaef6e51a9573efc1a55dd79c755efd2b03a3d5509a08c1d7a",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-8f3936a6-92ac-4d52-a94c-8373fee19d91.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a2302e-20b8-73a0-9eb5-f35624bffe18\\exec-8f3936a6-92ac-4d52-a94c-8373fee19d91.png"
     },
     "hero-hair--tail-male.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight ponytail placements at requested size. Invented peach faces on grey template heads; repainted grey bodies and magenta with texture, tinted greys and softened edges; head silhouettes and orientation changed. Dominant RGB: (251, 3, 250); pure-black pixels: 0; unique RGB colors: 85575. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tail-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "2f7bdd06a86c354f2b3e36205cab11a4b6072d89414b12343a10f4ece3bdc90b",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-0710bc5d-1ecc-4318-8997-b98cbb2df835.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-0710bc5d-1ecc-4318-8997-b98cbb2df835.png"
     },
     "hero-hair--tail-male.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight ponytails including down pose at requested size. Invented peach faces on grey heads, repainted grey bodies and textured magenta, tinted hair and softened edges. Hair scale and fringe differ from moves. Dominant RGB: (250, 3, 250); pure-black pixels: 31; unique RGB colors: 95450. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tail-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "fc58f31bc86e4e0b0bcc74a6d258c96015c1a3d6fd965d1d7cd4eb1e7df01305",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-18d2b4bb-912b-4fd7-829b-d4ed930ef917.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-18d2b4bb-912b-4fd7-829b-d4ed930ef917.png"
     },
     "hero-hair--tail-female.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight ponytails at requested size. Repainted peach face boundaries and grey bodies, textured magenta background, tinted hair greys and soft edges. Head shape and orientation changed rather than preserving template. Dominant RGB: (251, 3, 251); pure-black pixels: 9; unique RGB colors: 89427. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tail-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "d2e1aa1ca69ab4234af6dbaee42400ca4be718c2da7d58f5fcda2b15d6c60991",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-e69ca7df-3fb9-4a3b-9a00-56547fbb5072.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-e69ca7df-3fb9-4a3b-9a00-56547fbb5072.png"
     },
     "hero-hair--tail-female.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight ponytails including down pose at requested size. Repainted peach faces and grey silhouettes, textured magenta, purple-tinted grey hair and soft edges. Ponytail height and swept fringe differ from moves. Dominant RGB: (251, 3, 251); pure-black pixels: 12; unique RGB colors: 88363. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/tail-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "74ca9d18934fb8757aac8760dc03c3a82587d78329380d2532eeb68f3d00b507",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-b6f3520d-59f5-4f03-8955-7506c84a1709.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-b6f3520d-59f5-4f03-8955-7506c84a1709.png"
     },
     "hero-hair--braid-male.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight braids with neat fringe at requested size. Invented peach faces on grey heads; changed head orientation and silhouettes. Repainted bodies and textured magenta, purple-tinted greys and softened edges. Dominant RGB: (251, 2, 250); pure-black pixels: 0; unique RGB colors: 78274. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/braid-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "66736d1062235832c42e3b6b4777dd1903bdbdc483dbe900374523ada1c0fb79",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-f29abbec-37fc-4d0a-a905-9cbb3ed7d744.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-f29abbec-37fc-4d0a-a905-9cbb3ed7d744.png"
     },
     "hero-hair--braid-male.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight braids including down pose at requested size. Invented peach faces on grey heads; body and background repainted with texture, grey hair purple-tinted and edges soft. Braid length and fringe differ from moves; head orientation altered. Dominant RGB: (251, 3, 250); pure-black pixels: 0; unique RGB colors: 90823. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/braid-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "c259aac28ad3b4560b22015857222dba99dfcc77bab85f37fb5b40bb92bf6d7e",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-26641613-7bec-4f5c-8686-c577a7d54195.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-26641613-7bec-4f5c-8686-c577a7d54195.png"
     },
     "hero-hair--braid-female.moves": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight long braids at requested size. Repainted peach faces, changed head outlines and orientation; grey silhouettes and magenta textured/recolored; tinted grey hair and soft painted edges. Dominant RGB: (250, 3, 251); pure-black pixels: 2; unique RGB colors: 81712. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/braid-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "5438cc04dc16923589ecacdb1f23da6e83ad2112bd24ac3c60f9d507435df637",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-7f8944bc-6726-48f0-b6a2-22e41ee00363.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-7f8944bc-6726-48f0-b6a2-22e41ee00363.png"
     },
     "hero-hair--braid-female.fight": {
-      "status": "blocked"
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-12-01",
+      "note": "Eight braids including down pose at requested size. Repainted peach face outlines and grey bodies; textured/recolored magenta, tinted hair and soft edges. Braid length/shape differs from moves, with added brown ties. Dominant RGB: (251, 3, 251); pure-black pixels: 41; unique RGB colors: 79704. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/hero-hair/braid-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "2b6aa52883dee3ab2e6a211f0b04b135a7398370d790ac2c2979c58a0ecb1aff",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-c18c5ffe-e6a2-47ba-88a0-c2b14e1a7f1a.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23034-01a9-7b50-a5b9-64cb8d9bc204\\exec-c18c5ffe-e6a2-47ba-88a0-c2b14e1a7f1a.png"
     },
     "portrait-parts--beards-male": {
       "status": "needs-review",
@@ -3384,6 +3699,210 @@
         "exec-1af07fd8-4aac-4eac-9231-a071b455868c.png",
         "exec-c872c3d2-5860-4a58-83a7-4ab241439dbb.png"
       ]
+    },
+    "portraits--hero-male-1": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions in correct reading order and three empty cells; tousled hair, blue eyes and cream shirt/brown jerkin retained. Needs review: output size and head scale/placement differ from template; busts fill cells to their edges, hair highlights look warm taupe rather than neutral grey, skin uses extra shades and background/edges show fine variation. Dominant RGB: (3, 249, 2); pure-black pixels: 8; unique RGB colors: 192552. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "eabdb7fe8b37f7563da0e572e229c56357019f60b8e91bbc60e2e5a6b217b053",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-490c0ccb-b7a3-48c6-baf1-1c8115acc610.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-490c0ccb-b7a3-48c6-baf1-1c8115acc610.png"
+    },
+    "portraits--hero-male-2": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions and three empty cells; firm jaw and brows, short hair, blue eyes and consistent cream/brown clothes. Needs review: wrong output dimensions, hair has a tousled top and warm highlights rather than neat neutral-grey crop; head scale and placement differ from template, skin exceeds four tones, fine edges and green variation. Dominant RGB: (4, 249, 4); pure-black pixels: 5; unique RGB colors: 182268. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "535db028b6ac0f88d355cd006cbbc690d0c0b2e9b07c92efe48c861fd6dec2d6",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-b0abd5d1-2556-465b-8fa9-1b191c6a7b0b.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-b0abd5d1-2556-465b-8fa9-1b191c6a7b0b.png"
+    },
+    "portraits--hero-male-3": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions and three empty cells; gentle face, centre-parted long hair, blue eyes and consistent cream/brown clothes. Needs review: wrong output dimensions and template head scale/placement, long hair has swept wavy ends instead of straight fall, warm hair highlights, extra skin shades, fine softened edges and green variation; cold expression only subtly differs from neutral. Dominant RGB: (3, 249, 3); pure-black pixels: 3; unique RGB colors: 191049. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-3.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "2d15cbcba71caf0b5cf60c027879e96279fd31efc41983ddc42f6692e8d42639",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-da355309-7587-49e2-a6e5-2c1a374472f8.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-da355309-7587-49e2-a6e5-2c1a374472f8.png"
+    },
+    "portraits--hero-male-4": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions and three empty cells; freckles, visible ponytail, blue eyes and consistent cream/brown clothes. Needs review: wrong output dimensions, head scale/position differs from template, substantial swept fringe rather than a few loose strands, hair highlights look warm taupe, skin exceeds four tones, fine detail and green variation. Dominant RGB: (3, 249, 2); pure-black pixels: 43; unique RGB colors: 219895. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-4.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "e294be9d070e57a174d09b94753a6efce9084af4fe6e020578b1d0be4210823e",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-7e56a7b8-f8ff-463c-912d-cbeacf1ad036.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-7e56a7b8-f8ff-463c-912d-cbeacf1ad036.png"
+    },
+    "portraits--hero-male-5": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions and three empty cells; pale brow/cheek scar, one shoulder braid, blue eyes and cream/brown clothes retained. Needs review: wrong dimensions and template head scale/placement; painterly fine shading and smooth braid highlights rather than flat pixel clusters, warm hair highlights, extra skin shades and green variation; fringe is tousled rather than neat. Dominant RGB: (2, 249, 2); pure-black pixels: 0; unique RGB colors: 205925. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-5.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5db99165d5cde979fb2f1832626a2f148f8ccf8d439661c819f716b561321359",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-cf720318-7596-42a6-9a81-213051a198d5.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-cf720318-7596-42a6-9a81-213051a198d5.png"
+    },
+    "portraits--hero-male-6": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "Thirteen expressions and three empty cells; tousled hair, blue eyes and consistent cream/brown clothes. Needs review: wrong dimensions and head scale/position differs from template; long lashes and elegant arched brows are understated, skin is darker and exceeds four prescribed tones, warm hair highlights, fine softened edges and green variation. Dominant RGB: (3, 250, 2); pure-black pixels: 29; unique RGB colors: 204994. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-male-6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "54b34e0070e83ffa9b0d051da85e6c2855a0fd30a4d2ec6291bf44fb80aafe60",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-6394af66-1ffa-4563-aeba-8fb5a949d87e.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23019-c011-74c0-80b6-ab8e3d73e4f3\\exec-6394af66-1ffa-4563-aeba-8fb5a949d87e.png"
+    },
+    "portraits--hero-female-1": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells present; long grey hair and blue eyes visible. Returned 1254x1254 instead of 1024x1024; heads taller/larger than template placements, extra jerkin straps and buckles, warm-tinted grey hair, excess skin shades and softened edge pixels need review. Dominant RGB: (3, 249, 2); pure-black pixels: 6; unique RGB colors: 198930. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fa5cb5858656fe0fbb6fabc84270010f727b3beb8c698cf03ec42fb3e653663f",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-72c2202b-9631-46bd-88b6-12eafa0b015f.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-72c2202b-9631-46bd-88b6-12eafa0b015f.png"
+    },
+    "portraits--hero-female-2": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells present with grey braid and blue eyes. Returned 1254x1254 instead of 1024x1024; pointed elf ears violate plain human ears, fringe is swept rather than neat; template head placement/scale, extra diagonal strap, warm grey tint, background and skin palette and soft edges need review. Dominant RGB: (3, 250, 2); pure-black pixels: 9; unique RGB colors: 228417. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "a95709ab3b88bdbbdc8f832093de7fb1259d304994183252219dd2f6034afc6c",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-56208a82-1774-43c9-853f-67b68160a1c7.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-56208a82-1774-43c9-853f-67b68160a1c7.png"
+    },
+    "portraits--hero-female-3": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells visible; ponytail, lashes, human ears and blue eyes present. Returned 1254x1254 instead of 1024x1024; head centers and sizes depart from template, extra jerkin straps/studs, warm grey tint, excess skin shades, non-flat green and softened pixels require review. Dominant RGB: (3, 250, 3); pure-black pixels: 5; unique RGB colors: 229601. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-3.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "10e8a1ce1362a06396cfa645508135dca2edc262e0b8bf31c3fc03155fffda1a",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-f48d6750-e8b0-4741-a9b5-0eec0affbec1.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-f48d6750-e8b0-4741-a9b5-0eec0affbec1.png"
+    },
+    "portraits--hero-female-4": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells visible; freckles, tousled grey hair and blue eyes present. Returned 1254x1254 instead of 1024x1024; head placement/scale departs from template, skin and grey palette drift, textured non-flat green and softened outline pixels, added jerkin buckles/straps need review. Dominant RGB: (3, 249, 2); pure-black pixels: 0; unique RGB colors: 202738. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-4.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "edce31e9c665ec31555cf2ad9fb716855debec65f14f19f8ea8225c235a9d6d3",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-9ad07d2f-aedf-4000-8015-74f0cef71ce0.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-9ad07d2f-aedf-4000-8015-74f0cef71ce0.png"
+    },
+    "portraits--hero-female-5": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells present; cropped grey hair, heavy brows and human ears visible. Returned 1254x1254 instead of 1024x1024; template placement and head scale mismatch, some eyes read dark rather than clear medium blue, added straps/buckles, excess skin and grey shades, textured green and softened edges require review. Dominant RGB: (3, 249, 2); pure-black pixels: 5; unique RGB colors: 194024. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-5.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "70dc418c12872695b7c583d1a46a362eb771a60c1a4b472c35f27043dad0d067",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-0b08ad39-adaa-40f4-adab-92620a290869.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-0b08ad39-adaa-40f4-adab-92620a290869.png"
+    },
+    "portraits--hero-female-6": {
+      "status": "needs-review",
+      "tries": 1,
+      "date": "2026-11-30",
+      "note": "13 expressions and three empty cells visible; long grey hair, blue eyes and scar through brow/cheek present. Returned 1254x1254 instead of 1024x1024; template head placement/scale mismatch, skin palette drift, non-flat green and softened outline pixels, extra jerkin buckles and raised shirt collar need review. Dominant RGB: (3, 250, 2); pure-black pixels: 6; unique RGB colors: 192967. One exact-prompt built-in generation with every attachment; no crop, resize, palette change or retouch. No technical acceptance or runtime integration.",
+      "save": "tools/source/pixel/sprites-v2/portraits/hero-female-6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "710ec13a219415d7be009cf33f81f6d4acb8f2187a9cca1a171276136d5d0688",
+      "selected_attempt": 1,
+      "attempts": [
+        "exec-ab992d39-6855-45ac-8899-1c3e0078bedd.png"
+      ],
+      "selected_source": "C:\\Users\\Owner\\.codex\\generated_images\\01a23020-c266-7e32-9fc0-aa1520f9b507\\exec-ab992d39-6855-45ac-8899-1c3e0078bedd.png"
     }
   }
 }

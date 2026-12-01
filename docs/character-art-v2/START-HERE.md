@@ -1,5 +1,14 @@
 # START HERE: Legend Quest character art (for ChatGPT, working on its own)
 
+## Newest owner instruction: hero portraits first, then hero hair (2026-11-30, evening)
+
+The owner added 12 new priority-0 jobs at the top of `jobs.json`: `portraits--hero-male-1` to `-6` and
+`portraits--hero-female-1` to `-6`. Each is one finished dialogue portrait (13 expressions on the grid
+template) for the player and the Soul-Bound to pick from. Do these first, in order. Then do the 20
+`hero-hair--*` jobs, which are now `todo` (their templates are in `output/.../hero-hair/templates/`).
+The checks and the rest of this file still apply. Read `HERO-PORTRAITS.md` for the list. Push only to
+`codex/character-art-v2`, never to `master`.
+
 ## Latest owner instruction: continue, then push when finished (2026-11-30)
 
 The owner explicitly said "continue then push when finished" in the original art chat. This satisfies the earlier "do not push unless the owner asks" condition. Continue the sequential queue. Once no eligible todo/in-progress jobs remain, commit selected source images and checkpoints under the owner identity and publish the clean art-only branch `codex/character-art-v2`. Keep blocked jobs blocked and needs-review jobs labeled needs-review. Read `PUBLISH-WHEN-FINISHED.md` before the final handoff. If a usage limit interrupts the queue, checkpoint it and do not claim completion. Carry this latest authorization into each continuation chat.
