@@ -13,7 +13,9 @@ sprites_v2_templates.py):
 - hair-<style>-<base>.png: one hairstyle in greys on the peach layer template;
 - beards-male.png, hats-<base>-<n>.png, people-<base>-<n>.png: four small layers on the 2 x 2 peach
   template, in the brief's order (sprites_v2_prompts.py's BEARDS, HATS, PEOPLE);
-- outfits-<base>-<n>.png: four classes' collars and shoulders on the 2 x 2 grey template.
+- outfits-<base>-<n>.png: four classes' collars and shoulders on the 2 x 2 grey template;
+- armour-hero-<base>-<n>-<k>.png: four looks of armour painted on that hero portrait, 2 x 2 (square, or
+  1536 x 1024 which is cropped to the middle square), looks in gear_table.portrait_armour_pictures()'s order.
 
 Each picture (or each cell, blown back up to the template's size) is converted the way
 tools/pixel/portrait_kit.py converts the cast's portraits, so they match: keyed off the green,
@@ -40,11 +42,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import portrait_kit as pk  # noqa: E402
 import sprites_v2_prompts as brief  # noqa: E402
+import gear_table  # noqa: E402
 
 ROOT = pk.ROOT
 TEMPLATES = os.path.join(ROOT, "tools", "source", "pixel", "templates", "front-facing")
 SOURCES = os.path.join(ROOT, "tools", "source", "pixel", "sprites-v2", "portrait-parts")
 OUT = os.path.join(ROOT, "Content", "People", "v2")
+PORTRAITS = os.path.join(ROOT, "Content", "Portraits")
 
 SKIN = [(0xF2, 0xC2, 0x9B), (0xD9, 0x9A, 0x6C), (0xB0, 0x6E, 0x4B), (0x7A, 0x45, 0x35)]
 IRIS = (0x3C, 0x78, 0xD2)
@@ -59,6 +63,17 @@ DIFFERS = 60
 GRID_ORDER = brief.EXPRESSIONS
 GAME_ORDER = pk.EXPRESSIONS
 
+#: Each hero portrait's chin row (96 grid), measured from its neutral face by measure_chin: the
+#: narrowest row of skin between the jaw and the shoulders. Armour only keeps the rows from here down.
+CHIN_ROW = {
+    "hero-male-1": 59, "hero-male-2": 58, "hero-male-3": 63, "hero-male-4": 62, "hero-male-5": 59,
+    "hero-male-6": 61, "hero-female-1": 63, "hero-female-2": 59, "hero-female-3": 64, "hero-female-4": 63,
+    "hero-female-5": 57, "hero-female-6": 63,
+}
+#: How far (grid pixels) armour is moved to line up with the face, and the box of the head it's compared on.
+SEARCH = 8
+HEAD_TOP, HEAD_LEFT, HEAD_RIGHT = 10, 16, 80
+
 
 def load(path):
     picture = Image.open(path).convert("RGB")
@@ -69,6 +84,66 @@ def load(path):
     if a.shape[:2] != (1024, 1024):
         raise ValueError("%s is %dx%d, not 1024x1024" % (os.path.relpath(path, ROOT), a.shape[1], a.shape[0]))
     return a
+
+
+def load_armour(path):
+    """A portrait armour picture as 1024 x 1024: a square is scaled, a wider one is cropped to its middle
+    square first (ChatGPT has sent these as 1536 x 1024)."""
+    picture = Image.open(path).convert("RGB")
+    if picture.width > picture.height:
+        left = (picture.width - picture.height) // 2
+        picture = picture.crop((left, 0, left + picture.height, picture.height))
+    if picture.width != picture.height:
+        raise ValueError("%s is %dx%d, not square or wider" % (os.path.relpath(path, ROOT), picture.width, picture.height))
+    return np.asarray(picture.resize((1024, 1024), Image.LANCZOS))
+
+
+def neutral_face(path):
+    """The first row of a portrait's sheet: its neutral face, 96 x 96."""
+    return np.asarray(Image.open(path).convert("RGBA"))[:pk.GRID]
+
+
+def measure_chin(neutral):
+    """The narrowest row of skin colour in rows 52-79 (the neck, under the jaw)."""
+    rgb = neutral[..., :3].astype(np.float64)
+    near = np.stack([np.sqrt(((rgb - np.array(s)) ** 2).sum(axis=2)) for s in SKIN], axis=-1).min(axis=-1) < 40
+    width = (near & (neutral[..., 3] > 0))[:, 18:78].sum(axis=1).astype(np.float64)
+    smooth = np.convolve(width, np.ones(3) / 3, "same")
+    return 52 + int(np.argmin(smooth[52:80]))
+
+
+def shrink_cell(cell):
+    """One armour cell (green background) as a 96 x 96 layer with the skin tones snapped."""
+    cell, fixed = snap_skin(cell, iris=False)
+    return pk.shrink(cell, palette([cell], [fixed], SKIN, 24))
+
+
+def flat(a):
+    """A 96 x 96 layer over mid grey, to compare."""
+    alpha = a[..., 3:] / 255.0
+    return a[..., :3] * alpha + 128 * (1 - alpha)
+
+
+def moved(a, dy, dx):
+    """The layer moved by (dy, dx), clear where nothing comes in."""
+    out = np.zeros_like(a)
+    h, w = a.shape[:2]
+    out[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = a[max(-dy, 0):h + min(-dy, 0), max(-dx, 0):w + min(-dx, 0)]
+    return out
+
+
+def best_offset(layer, neutral, chin):
+    """The (dy, dx) to move the layer by so its head matches the neutral face best, over the head above
+    the chin row, within SEARCH pixels."""
+    want = flat(neutral.astype(np.float64))[HEAD_TOP:chin, HEAD_LEFT:HEAD_RIGHT]
+    mine = layer.astype(np.float64)
+    best = None
+    for dy in range(-SEARCH, SEARCH + 1):
+        for dx in range(-SEARCH, SEARCH + 1):
+            score = np.abs(flat(moved(mine, dy, dx))[HEAD_TOP:chin, HEAD_LEFT:HEAD_RIGHT] - want).mean()
+            if best is None or score < best[0]:
+                best = (score, dy, dx)
+    return best[1], best[2]
 
 
 def cells(a, n):
@@ -142,12 +217,14 @@ def save(out, name, sheet):
     Image.fromarray(sheet, "RGBA").save(os.path.join(out, name), optimize=True)
 
 
-def run(sources=SOURCES, out=OUT, manifest=None):
+def run(sources=SOURCES, out=OUT, manifest=None, portraits_dir=PORTRAITS):
     """Converts every part there's a picture of into `out`, and records them in manifest["portraits"].
     Returns the pictures that failed."""
     failed = []
     portraits = {"grid": pk.GRID, "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
                  "faces": {}, "layers": []}
+    armour_pictures = {"armour-%s-%d" % (p, n): (p, looks) for p, n, looks in gear_table.portrait_armour_pictures()}
+    armour = []
     for stale in glob.glob(os.path.join(out, "portrait-*.png")):
         os.remove(stale)
     if not os.path.isdir(sources):
@@ -166,6 +243,20 @@ def run(sources=SOURCES, out=OUT, manifest=None):
     for path in sorted(glob.glob(os.path.join(sources, "*.png"))):
         stem = os.path.basename(path)[:-4]
         try:
+            if stem in armour_pictures:
+                portrait, looks = armour_pictures[stem]
+                neutral = neutral_face(os.path.join(portraits_dir, portrait + ".png"))
+                chin = CHIN_ROW[portrait]
+                for look, cell in zip(looks, cells(load_armour(path), 2)):
+                    layer = shrink_cell(cell)
+                    dy, dx = best_offset(layer, neutral, chin)
+                    layer = moved(layer, dy, dx)
+                    layer[:chin] = 0
+                    if not (layer[..., 3] > 0).any():
+                        continue
+                    save(out, "portrait-armour-%s-%s.png" % (look, portrait), layer)
+                    armour.append("armour-%s-%s" % (look, portrait))
+                continue
             a = load(path)
             if stem.startswith("face-"):
                 _, face, base = stem.split("-", 2)
@@ -219,9 +310,11 @@ def run(sources=SOURCES, out=OUT, manifest=None):
             print("  " + str(e))
             failed.append(stem)
     portraits["layers"].sort()
-    print("portrait parts: %d faces, %d layers" % (len(portraits["faces"]), len(portraits["layers"])))
+    if armour:
+        portraits["armour"] = sorted(armour)
+    print("portrait parts: %d faces, %d layers, %d armour" % (len(portraits["faces"]), len(portraits["layers"]), len(armour)))
     if manifest is not None:
-        if portraits["faces"] or portraits["layers"]:
+        if portraits["faces"] or portraits["layers"] or armour:
             manifest["portraits"] = portraits
         else:
             manifest.pop("portraits", None)
