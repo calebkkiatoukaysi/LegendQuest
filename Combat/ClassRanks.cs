@@ -57,6 +57,13 @@ public static class ClassRanks
 
     /// <summary>The rank a CP total makes.</summary>
     /// <param name="points">The class points.</param>
+    /// <summary>Whether every skill, the ultimate and both passives are open from rank 1 (the owner's call of 2026-11-30); rank still brings its to-hit, focus, DC and power.</summary>
+    public const bool AllAbilitiesOpen = true;
+
+    /// <summary>The rank an ability that the rules open at this rank opens at: 1 while AllAbilitiesOpen.</summary>
+    /// <param name="rank">The rank the rules give it (Skill2Rank, UltimateRank...).</param>
+    public static int Opens(int rank) => AllAbilitiesOpen ? 1 : rank;
+
     public static int RankOf(int points)
     {
         int rank = 1;

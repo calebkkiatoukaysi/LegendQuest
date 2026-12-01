@@ -111,7 +111,7 @@ public sealed partial class Battle
 
         bool foe = side == Side.Foes;
         int rolls = foe ? DifficultyRules.FoeRolls(Rules.Difficulty) + enemy.RealtimeHitShift : 0;
-        f.MaxHp = Math.Max(1, (int)Math.Round(enemy.HitDice.Average * enemy.RealtimeHpScale * (foe ? DifficultyRules.FoeHp(Rules.Difficulty) : 1f), MidpointRounding.AwayFromZero));
+        f.MaxHp = Math.Max(1, (int)Math.Round(enemy.HitDice.Average * enemy.RealtimeHpScale * (foe ? DifficultyRules.FoeHpScale * DifficultyRules.FoeHp(Rules.Difficulty) : 1f), MidpointRounding.AwayFromZero));
         f.Hp = f.MaxHp;
         f.BaseAc = enemy.ArmourClass;
         f.DexAc = Math.Clamp(enemy.Scores.Modifier(Ability.Dexterity), 0, Math.Max(0, enemy.ArmourClass - 10));
@@ -169,11 +169,11 @@ public sealed partial class Battle
         f.Auto = kit.Auto;
         f.BarSkills.Add(kit.Auto);
         f.BarSkills.Add(kit.Skill1);
-        if (f.Rank >= ClassRanks.Skill2Rank) f.BarSkills.Add(kit.Skill2);
-        if (f.Rank >= ClassRanks.Skill3Rank) f.BarSkills.Add(kit.Skill3);
-        if (f.Rank >= ClassRanks.UltimateRank) f.BarSkills.Add(kit.Ultimate);
-        if (f.Rank >= ClassRanks.PassiveRank) f.PassiveSkills.Add(kit.Passive1);
-        if (f.Rank >= ClassRanks.LastPassiveRank) f.PassiveSkills.Add(kit.Passive2);
+        if (f.Rank >= ClassRanks.Opens(ClassRanks.Skill2Rank)) f.BarSkills.Add(kit.Skill2);
+        if (f.Rank >= ClassRanks.Opens(ClassRanks.Skill3Rank)) f.BarSkills.Add(kit.Skill3);
+        if (f.Rank >= ClassRanks.Opens(ClassRanks.UltimateRank)) f.BarSkills.Add(kit.Ultimate);
+        if (f.Rank >= ClassRanks.Opens(ClassRanks.PassiveRank)) f.PassiveSkills.Add(kit.Passive1);
+        if (f.Rank >= ClassRanks.Opens(ClassRanks.LastPassiveRank)) f.PassiveSkills.Add(kit.Passive2);
     }
 
     /// <summary>How much of someone's AC their Dexterity gives: all of it with no armour or light armour, up to the armour's MaxDex otherwise, never below 0.</summary>

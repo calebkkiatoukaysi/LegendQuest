@@ -87,7 +87,7 @@ public class PartyMember
             int constitution = Scores.Modifier(Ability.Constitution);
             int levels = Math.Clamp(Level, 1, LevelTable.MaxLevel) - 1;
             int fromLevel = FirstLevelHp + constitution + levels * (LevelHp + constitution);
-            int most = Math.Max(1, (int)Math.Round(fromLevel * (100 + ClassCatalog.Get(Class).HpModifier) / 100.0, MidpointRounding.AwayFromZero));
+            int most = Math.Max(1, (int)Math.Round(fromLevel * (100 + ClassCatalog.Get(Class).HpModifier) / 100.0 * Combat.DifficultyRules.PartyHpScale, MidpointRounding.AwayFromZero));
             foreach (ItemDefinition item in Worn) most += item.MaxHpBonus;
             return most;
         }

@@ -19,6 +19,15 @@ public static class DifficultyRules
 
     /// <summary>What a foe's hit points are multiplied by.</summary>
     /// <param name="difficulty">The difficulty.</param>
+    /// <summary>
+    /// The party's hit points against the rules' (10-classes.md §1.4), on every difficulty: the
+    /// owner's rebalance of 2026-11-30, so a fight forgives more.
+    /// </summary>
+    public const float PartyHpScale = 1.5f;
+
+    /// <summary>Every foe's hit points against its hit dice, on every difficulty, before FoeHp: the same rebalance, so fights are shorter.</summary>
+    public const float FoeHpScale = 0.75f;
+
     public static float FoeHp(Difficulty difficulty) => difficulty switch
     {
         Difficulty.Story => 0.65f,

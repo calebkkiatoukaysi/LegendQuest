@@ -256,7 +256,8 @@ public class CharacterSheet
     /// <summary>The rank that opens each of a kit's skills, in ClassKit.All's order: the auto attack and the first skill, the second and third, the ultimate, and the two passives.</summary>
     private static readonly int[] OpensAt =
     {
-        1, 1, ClassRanks.Skill2Rank, ClassRanks.Skill3Rank, ClassRanks.UltimateRank, ClassRanks.PassiveRank, ClassRanks.LastPassiveRank,
+        1, 1, ClassRanks.Opens(ClassRanks.Skill2Rank), ClassRanks.Opens(ClassRanks.Skill3Rank), ClassRanks.Opens(ClassRanks.UltimateRank),
+        ClassRanks.Opens(ClassRanks.PassiveRank), ClassRanks.Opens(ClassRanks.LastPassiveRank),
     };
 
     /// <summary>Their class's kit (SkillCatalog), a row each with its icon and what it costs in a fight, the ones their rank hasn't opened yet dimmed with the rank that does, and the room under them for the picked one's description. The heading has their rank in the class and its class points, and how many more the next rank wants.</summary>

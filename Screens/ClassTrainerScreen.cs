@@ -66,7 +66,8 @@ public class ClassTrainerScreen : GameScreen
     /// <summary>The rank each of a kit's seven opens at, in ClassKit.All's order.</summary>
     private static readonly int[] OpensAt =
     {
-        1, 1, ClassRanks.Skill2Rank, ClassRanks.Skill3Rank, ClassRanks.UltimateRank, ClassRanks.PassiveRank, ClassRanks.LastPassiveRank,
+        1, 1, ClassRanks.Opens(ClassRanks.Skill2Rank), ClassRanks.Opens(ClassRanks.Skill3Rank), ClassRanks.Opens(ClassRanks.UltimateRank),
+        ClassRanks.Opens(ClassRanks.PassiveRank), ClassRanks.Opens(ClassRanks.LastPassiveRank),
     };
 
     /// <summary>The kit's seven in the order their ranks open them: the auto and skill 1, skills 2 and 3, the first passive, the ultimate, the last passive.</summary>

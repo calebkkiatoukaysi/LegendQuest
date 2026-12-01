@@ -24,7 +24,7 @@ public sealed partial class Battle
         else
         {
             ClassKit kit = SkillCatalog.Kit(f.ClassId.Value);
-            int[] ranks = { 1, 1, ClassRanks.Skill2Rank, ClassRanks.Skill3Rank, ClassRanks.UltimateRank };
+            int[] ranks = { 1, 1, ClassRanks.Opens(ClassRanks.Skill2Rank), ClassRanks.Opens(ClassRanks.Skill3Rank), ClassRanks.Opens(ClassRanks.UltimateRank) };
             IReadOnlyList<SkillDefinition> bar = kit.Bar;
             for (int i = 0; i < bar.Count; i++) slots.Add(Slot(f, i + 1, bar[i], ranks[i], target));
         }
