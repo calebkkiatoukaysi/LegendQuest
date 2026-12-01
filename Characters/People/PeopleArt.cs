@@ -481,6 +481,19 @@ public static class PeopleArt
         }
     }
 
+    /// <summary>Loads a dialogue portrait sheet from Content/Portraits, or null if it's missing.</summary>
+    internal static Texture2D LoadPortrait(string id)
+    {
+        try
+        {
+            return _content?.Load<Texture2D>("Portraits/" + id);
+        }
+        catch (ContentLoadException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>Graphics device for the sheets.</summary>
     internal static GraphicsDevice Device => _device;
 }

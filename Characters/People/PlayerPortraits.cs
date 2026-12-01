@@ -35,6 +35,39 @@ public static class PlayerPortraits
     /// <summary>Hats in the brief, matched by a word in the head item's name.</summary>
     private static readonly string[] Hats = { "bandana", "tricorn", "helm", "crown", "hood", "circlet" };
 
+    /// <summary>Finished hero portraits per base (hero-male-1 to 6, hero-female-1 to 6).</summary>
+    public const int HeroPortraitsPerBase = 6;
+
+    /// <summary>The faces the creation screen offers: the first six men's and women's, one per hero portrait.</summary>
+    public static IReadOnlyList<string> HeroFaces
+    {
+        get
+        {
+            var faces = new List<string>();
+            foreach (string prefix in new[] { "face-m", "face-f" })
+            {
+                int taken = 0;
+                foreach (string face in PartCatalog.PlayerFaces)
+                    if (face.StartsWith(prefix, StringComparison.Ordinal) && taken++ < HeroPortraitsPerBase) faces.Add(face);
+            }
+            return faces;
+        }
+    }
+
+    /// <summary>The finished hero portrait a face picks: its place among its base's faces, wrapped to six.</summary>
+    public static string HeroPortraitOf(string portrait, string onBase)
+    {
+        string prefix = onBase == "female" ? "face-f" : "face-m";
+        int index = 0, seen = 0;
+        foreach (string face in PartCatalog.PlayerFaces)
+        {
+            if (!face.StartsWith(prefix, StringComparison.Ordinal)) continue;
+            if (face == portrait) index = seen;
+            seen++;
+        }
+        return $"hero-{onBase}-{index % HeroPortraitsPerBase + 1}";
+    }
+
     private static readonly Dictionary<string, (Texture2D Sheet, string[] Rows)> Made = new(StringComparer.Ordinal);
     private static readonly Dictionary<(Texture2D, Point), Texture2D> Busts = new();
 
@@ -83,17 +116,33 @@ public static class PlayerPortraits
         string beard = BeardOf(look);
         string people = PeopleOf(look, onBase);
         string outfit = $"outfit-{PeopleArt.ClassCode(member.Class)}-{onBase}";
+
+        // A finished hero portrait has its own face, hair and clothes, so those layers and the beard
+        // are skipped. Its hair stays as painted: ChatGPT's greys aren't clean enough to recolor.
+        string hero = HeroPortraitOf(look.Portrait, onBase);
+        Texture2D finished = PeopleArt.LoadPortrait(hero);
+        string[] finishedRows = Components.PortraitKit.RowsOf(hero);
+        bool whole = finished is not null && finishedRows is not null;
+        if (whole)
+        {
+            face = hero;
+            hairLayer = null;
+            outfit = null;
+            beard = null;
+        }
         string key = string.Join("|", face, onBase, Swatches.Hex(skin), Swatches.Hex(eyes), Swatches.Hex(hair), hairLayer, beard, people, outfit, hat);
         if (Made.TryGetValue(key, out var made)) return made.Sheet is null ? null : made;
 
-        Texture2D faceSheet = PeopleArt.Load($"portrait-face-{face}-{onBase}");
+        Texture2D faceSheet = whole ? finished : PeopleArt.Load($"portrait-face-{face}-{onBase}");
         if (faceSheet is null)
         {
             Made[key] = (null, null);
             return null;
         }
         var rows = new List<string>();
-        foreach (JsonElement r in rowList.EnumerateArray()) rows.Add(r.GetString());
+        if (whole) rows.AddRange(finishedRows);
+        else
+            foreach (JsonElement r in rowList.EnumerateArray()) rows.Add(r.GetString());
         int grid = faceSheet.Width;
         var pixels = new Color[faceSheet.Width * faceSheet.Height];
         faceSheet.GetData(pixels);

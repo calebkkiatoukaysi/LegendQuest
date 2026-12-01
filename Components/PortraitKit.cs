@@ -61,6 +61,13 @@ public sealed class PortraitKit
 
     /// <summary>Whether there's a pixel portrait for an id.</summary>
     /// <param name="id">Speaker or variant id.</param>
+    /// <summary>A portrait sheet's expressions in row order, or null if it isn't listed.</summary>
+    public static string[] RowsOf(string id)
+    {
+        if (_rows is null) (_rows, _aliases) = ReadManifest("Content");
+        return id is not null && _rows.TryGetValue(id, out string[] rows) ? rows : null;
+    }
+
     public static bool Has(string id) => id is not null && _rows is not null && _rows.ContainsKey(Resolve(id));
 
     /// <summary>The portrait id a speaker uses: their own, or an alias from portraits.json (refugee-mother uses Hedda's).</summary>

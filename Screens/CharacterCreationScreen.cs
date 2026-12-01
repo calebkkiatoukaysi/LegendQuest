@@ -302,12 +302,12 @@ public class CharacterCreationScreen : MenuScreen
         Func<bool> painted = () => Painted, drawn = () => !Painted;
         if (PartCatalog.PlayerFaces.Count > 0)
         {
-            MenuEntry portrait = Adjustable(1, "PORTRAIT", () => PortraitIndex(), v => _member.Look.Portrait = v == 0 ? null : PartCatalog.PlayerFaces[v - 1], PortraitNames());
+            MenuEntry portrait = Adjustable(1, "PORTRAIT", () => PortraitIndex(), v => _member.Look.Portrait = PlayerPortraits.HeroFaces[v], PortraitNames());
             portrait.Adjusted += _ => ShowPage(_page, keep: portrait);
             IReadOnlyList<string> portraits = PortraitNames();
             _details[portrait] = new Detail(portraits.Count, PortraitIndex, v =>
             {
-                _member.Look.Portrait = v == 0 ? null : PartCatalog.PlayerFaces[v - 1];
+                _member.Look.Portrait = PlayerPortraits.HeroFaces[v];
                 Refresh();
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
@@ -854,14 +854,19 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Whether their painted face is a male one (beards are men only).</summary>
     private bool OnMan => _member.Look.Portrait is string face && face.StartsWith("face-m", StringComparison.Ordinal);
 
+    /// <summary>Draws a hero portrait's neutral face in the PORTRAIT grid.</summary>
     private void DrawFace(SpriteBatch spriteBatch, Rectangle box, int index, float alpha)
     {
-        if (index == 0)
+        string face = PlayerPortraits.HeroFaces[index];
+        string hero = PlayerPortraits.HeroPortraitOf(face, face.StartsWith("face-f", StringComparison.Ordinal) ? "female" : "male");
+        if (PeopleArt.LoadPortrait(hero) is not Texture2D sheet)
         {
-            if (_sheet is not null) spriteBatch.Draw(_sheet, box, Bust, Color.White * alpha);
+            DrawThumbnail(spriteBatch, PartCatalog.OutfitForFace(_member.Id, face), box, alpha);
             return;
         }
-        DrawThumbnail(spriteBatch, PartCatalog.OutfitForFace(_member.Id, PartCatalog.PlayerFaces[index - 1]), box, alpha);
+        // The head and shoulders of the first (neutral) cell.
+        int grid = sheet.Width;
+        spriteBatch.Draw(sheet, box, new Rectangle(grid / 6, grid / 24, grid * 2 / 3, grid * 2 / 3), Color.White * alpha);
     }
 
     /// <summary>Draws an outfit's grid thumbnail once it's built; until then a soft pulsing box.</summary>
@@ -1205,7 +1210,7 @@ public class CharacterCreationScreen : MenuScreen
     private void Randomise()
     {
         CharacterLook look = LookOptions.Random(_random);
-        IReadOnlyList<string> faces = PartCatalog.PlayerFaces;
+        IReadOnlyList<string> faces = PlayerPortraits.HeroFaces;
         if (faces.Count > 0) look.Portrait = faces[_random.Next(faces.Count)];
         int Maybe(int count) => _random.Next(2) == 0 ? 0 : _random.Next(1, count + 1);
         IReadOnlyList<string> hairs = PartCatalog.PlayerHairs;
@@ -1231,18 +1236,22 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>Their painted face's index on the PORTRAIT row: 0 for the paperdoll's, then each of PartCatalog.PlayerFaces.</summary>
+    /// <summary>Which of the 12 hero portraits they have (the one PlayerPortraits draws for their face).</summary>
     private int PortraitIndex()
     {
-        int index = _member.Look.Portrait is string face ? IndexOf(PartCatalog.PlayerFaces, face) : -1;
-        return index + 1;
+        string onBase = PeopleArt.BaseOf(_member);
+        string hero = PlayerPortraits.HeroPortraitOf(_member.Look.Portrait, onBase);
+        int n = int.Parse(hero[(hero.LastIndexOf('-') + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+        return (onBase == "female" ? PlayerPortraits.HeroPortraitsPerBase : 0) + n - 1;
     }
 
-    /// <summary>PORTRAIT row names: the paperdoll's face, then each painted one by number.</summary>
+    /// <summary>PORTRAIT row names: MAN 1 to 6, then WOMAN 1 to 6.</summary>
     private static IReadOnlyList<string> PortraitNames()
     {
-        var names = new List<string> { "DRAWN" };
-        foreach (string face in PartCatalog.PlayerFaces)
-            names.Add((face[5] == 'm' ? "MAN " : "WOMAN ") + int.Parse(face[6..], System.Globalization.CultureInfo.InvariantCulture));
+        var names = new List<string>();
+        int men = 0, women = 0;
+        foreach (string face in PlayerPortraits.HeroFaces)
+            names.Add(face[5] == 'm' ? "MAN " + ++men : "WOMAN " + ++women);
         return names;
     }
 
