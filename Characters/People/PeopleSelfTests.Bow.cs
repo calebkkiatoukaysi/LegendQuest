@@ -65,4 +65,20 @@ public static partial class PeopleSelfTests
         // The shield is still on it.
         return Array.IndexOf(built.Bare, Shield) >= 0 ? null : "the sheet without the weapon lost the shield";
     }
+
+    private static string GearReportNotes()
+    {
+        // With no gear art, nothing fails and everything is listed as missing.
+        PeopleArt.ReadJson("{\"frame\":[32,32],\"feet\":[16,30]}");
+        var (notes, problems) = GearReport.Check();
+        if (problems.Count > 0) return "with no gear art it fails: " + string.Join("; ", problems);
+        if (!notes.Exists(n => n.StartsWith("10 of 10 male looks", StringComparison.Ordinal))) return "the missing looks aren't listed: " + string.Join("; ", notes);
+
+        // A look with a fight sheet and no grips at all fails, naming the look.
+        string nulls = string.Join(",", System.Linq.Enumerable.Repeat("null", 24));
+        PeopleArt.ReadJson("{\"frame\":[32,32],\"feet\":[16,30],\"looks\":{\"chain-male\":{\"frames\":24,\"sheets\":[\"moves\",\"fight\"],\"height\":26,\"grips\":[" + nulls + "],\"offhand\":[" + nulls + "]}}}");
+        (_, problems) = GearReport.Check();
+        return problems.Exists(p => p.Contains("chain-male", StringComparison.Ordinal) && p.Contains("fight", StringComparison.Ordinal))
+            ? null : "a fight sheet with no grips doesn't fail: " + string.Join("; ", problems);
+    }
 }

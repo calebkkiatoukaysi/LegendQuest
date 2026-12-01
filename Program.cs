@@ -45,6 +45,15 @@ if (args.Length > 0 && args[0] == "--validate")
         Console.Error.WriteLine(fault.Message);
         Environment.Exit(1);
     }
+    // Gear art that isn't painted yet is a note. Broken gear data fails.
+    LegendQuest.Characters.PeopleArt.ReadManifest(System.IO.Path.Combine(AppContext.BaseDirectory, "Content", LegendQuest.Characters.PeopleArt.Folder, "people.json"));
+    var (gearNotes, gearProblems) = LegendQuest.Characters.GearReport.Check();
+    foreach (string note in gearNotes) Console.WriteLine("validate: note: " + note);
+    if (gearProblems.Count > 0)
+    {
+        foreach (string problem in gearProblems) Console.Error.WriteLine(problem);
+        Environment.Exit(1);
+    }
     foreach (string clip in MotionTimings.Missing(SkillCatalog.Clips()))
         Console.WriteLine($"validate: warning: clips.json has no clip {clip}; the engine times it by its fallback.");
     Console.WriteLine("validate: every zone, conversation, shop, loot table, imported picture and character part checks out.");

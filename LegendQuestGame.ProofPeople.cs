@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Characters;
 using LegendQuest.Components;
+using LegendQuest.Items;
 using LegendQuest.StateManagement;
 
 namespace LegendQuest;
@@ -124,6 +125,55 @@ public partial class LegendQuestGame
                 line.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who) }, "die", 1.1f, false, "down", new Vector2((i * 2 + 0.8f) * column, row * 2 - 12f)));
             }
             _sheets.Add(("heroes", line, new List<PartyMember>(heroes)));
+
+            // Gear: each painted look (or leather when none is) with a sword and shield, a greatsword
+            // and a bow, then a helmet, a Stoneborn and a Hearthling, through the fight frames.
+            var gear = new List<Cell>();
+            var looks = new List<string>(PeopleArt.Looks.Keys);
+            looks.Sort(StringComparer.Ordinal);
+            if (looks.Count == 0) looks.Add("leather-male");
+            (string Main, string Off, string Head, Ancestry Ancestry, string Kind, string Label)[] kits =
+            {
+                ("longsword", "wooden-shield", null, Ancestry.Human, "one-hand", "sword+shield"),
+                ("greatsword", null, null, Ancestry.Human, "two-hand", "greatsword"),
+                ("longbow", null, null, Ancestry.Human, "bow", "bow"),
+                ("longsword", "wooden-shield", "iron-helm", Ancestry.Human, "one-hand", "iron helm"),
+                ("greatsword", null, null, Ancestry.Stoneborn, "two-hand", "stoneborn"),
+                ("spear", null, "leather-cap", Ancestry.Hearthling, "polearm", "hearthling"),
+            };
+            (string Clip, float Time, string Label)[] moves =
+            {
+                (null, 0.4f, "ready"), ("auto-one-hand-1", 0.1f, "wind-up"), ("auto-one-hand-1", 0.3f, "strike"), ("block", 0.2f, "block"),
+            };
+            (string Clip, float Time, string Label)[] shots =
+            {
+                ("auto-bow-1", 0.1f, "draw"), ("auto-bow-1", 0.3f, "full draw"), ("auto-bow-1", 0.4f, "loose"), ("skill-lodge-ranger-volley", 0.25f, "volley"),
+            };
+            float gearColumn = ScreenWidth / 12f / Zoom, gearRow = ScreenHeight / 3f / Zoom;
+            int slot = 0;
+            foreach (string look in looks.GetRange(0, Math.Min(looks.Count, 2)))
+            {
+                string onBase = look.EndsWith("-female", StringComparison.Ordinal) ? "female" : "male";
+                string armour = Array.Find(new[] { "padded-armour", "leather-armour", "studded-leather", "hide-armour", "chain-shirt", "scale-mail", "chain-mail", "plate-armour", "mage-robes" },
+                    id => HeroGear.LookOf(ItemCatalog.Get(id)) + "-" + onBase == look) ?? "leather-armour";
+                foreach (var kit in kits)
+                {
+                    PartyMember who = Hero(onBase == "female" ? Origins.SoulBound : Origins.You, ClassId.Fighter, kit.Ancestry, onBase == "female" ? "face-f03" : "face-m03", "hair-03", 3, 2, 3);
+                    who.Equip(armour, EquipmentSlot.Body);
+                    who.Equip(kit.Main, EquipmentSlot.MainHand);
+                    if (kit.Off is not null) who.Equip(kit.Off, EquipmentSlot.OffHand);
+                    if (kit.Head is not null) who.Equip(kit.Head, EquipmentSlot.Head);
+                    foreach (var move in kit.Kind == "bow" ? shots : moves)
+                    {
+                        string label = slot % 4 == 0 ? $"{look} {kit.Label}" : move.Label;
+                        string clip = move.Clip is "auto-one-hand-1" && kit.Kind != "one-hand" ? $"auto-{kit.Kind}-1" : move.Clip;
+                        gear.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who), WeaponKind = kit.Kind }, clip, move.Time, false, label,
+                            new Vector2((slot % 12 + 0.5f) * gearColumn, (slot / 12 + 1) * gearRow - 12f)));
+                        slot++;
+                    }
+                }
+            }
+            _sheets.Add(("gear", gear, null));
 
             // A townsperson: standing, blinking, talking, walking.
             var town = new List<Cell>();
