@@ -8,11 +8,11 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The title, with NEW GAME, CONTINUE, LOAD, OPTIONS and EXIT along the bottom. This is the sample's MainMenuScreen.
+/// The title screen, with NEW GAME, CONTINUE, LOAD, OPTIONS and EXIT along the bottom. This is the sample's MainMenuScreen.
 /// </summary>
 /// <remarks>
-/// CONTINUE picks up whichever slot was written last, and is dead when there isn't one. Escape on
-/// the title closes the game, same as The Black Box.
+/// CONTINUE loads the most recently written slot, and is disabled if there isn't one. Escape on the
+/// title closes the game, same as The Black Box.
 /// </remarks>
 public class TitleScreen : MenuScreen
 {
@@ -27,22 +27,22 @@ public class TitleScreen : MenuScreen
     private const float TitleY = 48f;
     private const float HintY = 858f;
 
-    /// <summary>Where the row of buttons sits (on the terrace, in front of the balustrade) and the gap between them.</summary>
+    /// <summary>Y position of the button row (on the terrace, in front of the balustrade) and the gap between buttons.</summary>
     private const float ButtonRowY = 806f;
     private const float ButtonGap = 30f;
 
-    /// <summary>How long the title takes to fade in and out.</summary>
+    /// <summary>Title fade in/out time.</summary>
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.5);
 
-    // The title's the warm gold of the lamps on the terrace, with a tight shadow the blue of the night
-    // over the castle, on a soft dark of its own so the spire and the clouds behind don't eat it. The
-    // serif is light, and a wider shadow ghosts around the strokes.
+    // Title text is the warm gold of the terrace lamps, with a tight night-blue shadow and its own
+    // soft dark backing so the spire and clouds don't swallow it. The serif is thin, so a wider
+    // shadow ghosts around the strokes.
     private static readonly Color TitleColor = new(255, 238, 196);
     private static readonly Color TitleShadow = new(26, 22, 64);
     private static readonly Color TitleBacking = new Color(14, 12, 40) * 0.55f;
     private static readonly Vector2 TitleSpread = new(80f, 4f);
 
-    /// <summary>The hint along the bottom, and the soft dark it sits on so it reads on the pale terrace: how dark, and how far it reaches past the line.</summary>
+    /// <summary>The bottom hint and its soft dark backing so it reads on the pale terrace: color, darkness, and how far the backing extends.</summary>
     private static readonly Color HintColor = new(236, 224, 214);
     private static readonly Color HintBacking = new Color(44, 30, 82) * 0.6f;
     private static readonly Vector2 HintSpread = new(30f, 8f);
@@ -59,7 +59,7 @@ public class TitleScreen : MenuScreen
         TransitionOnTime = FadeTime;
         TransitionOffTime = FadeTime;
 
-        // Torchlight is the way in, ember is the way out, and bone is for the ones that don't commit you to anything.
+        // Torchlight color goes into the game, ember leaves it, and bone is for the ones that don't commit you to anything.
         var newGame = new MenuEntry(NewGameLabel, Palette.Torch);
         _continue = new MenuEntry(ContinueLabel, Palette.Torch);
         var load = new MenuEntry(LoadLabel, Palette.Bone);
@@ -79,7 +79,7 @@ public class TitleScreen : MenuScreen
         MenuEntries.Add(exit);
     }
 
-    /// <summary>Loads the fonts and entries, centres the row, and lights CONTINUE if there's anything to continue.</summary>
+    /// <summary>Loads fonts and entries, centers the row, and enables CONTINUE if there's a save.</summary>
     public override void Activate()
     {
         base.Activate();
@@ -91,15 +91,14 @@ public class TitleScreen : MenuScreen
         LayOutRow(new Vector2(LegendQuestGame.ScreenWidth / 2f, ButtonRowY), ButtonGap);
         RefreshContinue();
 
-        // If there's a game to carry on, that's the likeliest thing to want.
+        // If there's a game to continue, that's the most likely choice.
         if (_continue.Plate.Enabled) SelectedEntry = MenuEntries.IndexOf(_continue);
     }
 
     /// <summary>Escape on the title closes the game.</summary>
     protected override void OnCancel() => ScreenManager.Game.Exit();
 
-    /// <summary>Draws the title over the sky and the hint on the terrace, then the row of buttons.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the title over the sky, the hint on the terrace, then the button row.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -122,8 +121,8 @@ public class TitleScreen : MenuScreen
     }
 
     /// <summary>Opens the save slots over the title.</summary>
-    /// <remarks>A slot picked for a new game comes back with no game in it yet; the creation screen makes one.</remarks>
-    /// <param name="purpose">Whether a new game is going in a slot or one is coming out.</param>
+    /// <remarks>A slot picked for a new game comes back empty; the creation screen fills it.</remarks>
+    /// <param name="purpose">New game or load.</param>
     private void OpenSlots(SlotPurpose purpose)
     {
         var slots = new SaveSlotScreen(purpose);
@@ -139,8 +138,8 @@ public class TitleScreen : MenuScreen
         ScreenManager.AddScreen(slots);
     }
 
-    /// <summary>CONTINUE: loads whichever slot was written last.</summary>
-    /// <remarks>Read again here rather than remembered, in case the file changed since the title came up. If it's gone, CONTINUE just goes dead.</remarks>
+    /// <summary>CONTINUE: loads the most recently written slot.</summary>
+    /// <remarks>Read again here instead of cached, in case the file changed since the title opened. If it's gone, CONTINUE just gets disabled.</remarks>
     private void Continue()
     {
         SaveSlot latest = SaveSystem.Latest();
@@ -153,11 +152,11 @@ public class TitleScreen : MenuScreen
         Begin(latest.Data);
     }
 
-    /// <summary>Goes to the map the game is on, with its name on the black in between.</summary>
-    /// <param name="game">The game, new or loaded.</param>
+    /// <summary>Goes to the game's map, with its name shown on the black in between.</summary>
+    /// <param name="game">The new or loaded game.</param>
     private void Begin(SaveData game) =>
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(game.ZoneId).Name.ToUpperInvariant(), new ExploreScreen(game));
 
-    /// <summary>Lights CONTINUE if any slot has a game in it, and kills it if none do.</summary>
+    /// <summary>Enables CONTINUE if any slot has a game, disables it if none do.</summary>
     private void RefreshContinue() => _continue.Plate.Enabled = SaveSystem.Latest() is not null;
 }

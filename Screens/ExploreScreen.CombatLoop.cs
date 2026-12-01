@@ -9,91 +9,87 @@ using LegendQuest.Components;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The fight's clock: the engine stepped in its fixed 20 ms ticks, everything that happens shown on
-/// the frame it happens, and everyone placed where the engine has them, walking, turning and moving
-/// as they go.
+/// The fight loop: steps the engine in fixed 20 ms ticks, plays events on the frame they happen, and
+/// moves every sprite to where the engine has them, walking and turning as they go.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The room keeps running round the fight (Story/11-combat.md §2): the camera follows you, you walk
-/// with the keys or the mouse, the torches flicker and the toasts come and go; only the ways out,
-/// the doors, the triggers and the scenes wait until it's over. The engine owns where everyone is.
-/// The screen keeps its own clock, the fight's time as shown, and steps the engine until it's a tick
-/// ahead of it, so every figure is drawn between the last two ticks (interpolated) and every event
-/// is played when the shown clock reaches its tick. A blow's damage is stamped with the tick its
-/// clip's impact falls on, so its number, its flash and its sparks come on the frame the weapon
-/// lands. Under the proof run the clock moves exactly a sixtieth of a second for each drawn frame
-/// (lockstep), whatever the real clock does, so a captured run of frames is evenly spaced.
+/// The room keeps running during a fight (Story/11-combat.md §2): the camera follows you, you move
+/// with keys or mouse, torches flicker and toasts come and go. Only exits, doors, triggers and scenes
+/// wait until it's over. The engine owns positions. The screen keeps its own "shown" clock and steps
+/// the engine until it's one tick ahead, so sprites are interpolated between the last two ticks and
+/// events play when the shown clock reaches their tick. Damage is stamped with the tick of the clip's
+/// impact, so the number, flash and sparks show on the frame the weapon lands. In the proof run the
+/// clock advances exactly 1/60 s per drawn frame (lockstep), so captured frames are evenly spaced.
 /// </para>
 /// <para>
-/// Each figure plays its clips on its own (ExploreScreen.CombatCues), so any number of people swing
-/// at once. A hit-stop holds a figure's clip for a few frames while the engine goes on; once it's
-/// over, the clip plays a little faster until it's caught up with the engine's moment, so the next
-/// blow of a combo still lands on its frame. A tip that holds everything holds the fight too, so does a lesson, and so
-/// does the pause menu (the screen isn't updated under it) and the panel at the end.
+/// Each sprite plays its own clips (ExploreScreen.CombatCues), so any number can swing at once. Hit-stop
+/// freezes a sprite's clip for a few frames while the engine continues; after that the clip plays a bit
+/// faster until it catches up, so the next combo hit still lands on time. Blocking tips, lessons, the
+/// pause menu and the end panel all pause the fight.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How long after the fight's won or lost the panel comes up, so the last blow and the victory poses are seen.</summary>
+    /// <summary>Delay after a win or loss before the end panel shows, so the last hit and victory poses are seen.</summary>
     private const float EndHoldSeconds = 1.6f;
 
-    /// <summary>How long the panel at the end waits before going by itself when the proof run's playing, in the fight's time: only if the run hasn't put it away after its shot (ExploreScreen.ProofFights), so the two never race.</summary>
+    /// <summary>How long the end panel waits before closing itself in the proof run, in fight time. Only kicks in if the run hasn't closed it after its screenshot (ExploreScreen.ProofFights), so they never race.</summary>
     private const float AutoContinueSeconds = 30f;
 
-    /// <summary>A sixtieth of a second: the proof run's lockstep frame.</summary>
+    /// <summary>1/60 s: the proof run's lockstep frame.</summary>
     private const float ProofFrameSeconds = 1f / 60f;
 
-    /// <summary>How far behind the engine's moment a clip can fall before it's hurried, in seconds, and how much faster it plays for each second it's behind; and the fastest it plays.</summary>
+    /// <summary>How far a clip can lag the engine before it's sped up (in seconds), how much faster per second behind, and the max speed.</summary>
     private const float ClipSlack = 0.02f;
     private const float CatchUpRate = 6f;
     private const float FastestCatchUp = 2.5f;
 
-    /// <summary>How far someone has to move in a tick, in world pixels, to be walking.</summary>
+    /// <summary>Movement per tick that counts as walking, in world pixels.</summary>
     private const float WalkingStep = 0.05f;
 
-    /// <summary>Two standing fighters closer than this across and down the floor, in world pixels, are drawn eased apart across it (Spread), by at most SpreadMost each, at SpreadRate a second.</summary>
+    /// <summary>Standing fighters closer than this across and along the floor (world pixels) are drawn eased apart (Spread), by up to SpreadMost each, at SpreadRate per second.</summary>
     private const float SpreadWidth = 20f, SpreadDepth = 12f, SpreadMost = 9f, SpreadRate = 4f;
 
-    /// <summary>How far each fighter's figure is drawn off where the engine has them, across the room, so a crowd doesn't heap up.</summary>
+    /// <summary>Horizontal draw offset per fighter, so crowds don't pile up.</summary>
     private readonly Dictionary<string, float> _spread = new();
 
-    /// <summary>What the engine's done that hasn't been shown yet, in order.</summary>
+    /// <summary>Engine events not shown yet, in order.</summary>
     private readonly Queue<BattleEvent> _waiting = new();
 
-    /// <summary>Where each fighter stood at the tick before the engine's last, to draw them between the two.</summary>
+    /// <summary>Each fighter's position one tick before the engine's last, for interpolating.</summary>
     private readonly Dictionary<string, System.Numerics.Vector2> _before = new();
 
-    /// <summary>Things the cues have set for a moment of the fight's shown time: a swing's whoosh just before its blow, a marker resolving, a death's fade.</summary>
+    /// <summary>Actions the cues scheduled for a shown fight time: a swing's whoosh just before the hit, a marker resolving, a death fade.</summary>
     private readonly List<(float AtMs, Action Do)> _timed = new();
 
-    /// <summary>The clip each fighter's walker was started on for its move, and when in the fight, to keep it in step with the engine.</summary>
+    /// <summary>The clip each fighter's move started on, and when, to keep it in sync with the engine.</summary>
     private readonly Dictionary<string, (Clip Clip, int StartMs)> _moves = new();
 
-    /// <summary>Each figure sliding from one point to another: out of the fight's way, or back.</summary>
+    /// <summary>Sprites sliding between two points: out of the fight's way, or back.</summary>
     private readonly Dictionary<WalkerSprite, (Vector2 From, Vector2 To, float Clock, float Seconds)> _glides = new();
 
-    /// <summary>Each figure fading in or out: the opacity it's going to and how much it changes a second.</summary>
+    /// <summary>Sprites fading in or out: target opacity and change per second.</summary>
     private readonly Dictionary<WalkerSprite, (float To, float Rate)> _fades = new();
 
-    /// <summary>What's being said over people's heads mid-fight: who, what, how long it's been up and how long it stays.</summary>
+    /// <summary>Barks over heads mid-fight: speaker, text, time shown and duration.</summary>
     private readonly List<(WalkerSprite Walker, string Text, float Clock, float Length)> _barks = new();
 
-    /// <summary>The fight's time as shown, in milliseconds: the engine is always a tick ahead of it.</summary>
+    /// <summary>Shown fight time in ms. The engine is always one tick ahead.</summary>
     private float _shownMs;
 
-    /// <summary>How long the fight's been over, for the panel's moment.</summary>
+    /// <summary>Time since the fight ended, for when the panel shows.</summary>
     private float _endClock;
 
-    /// <summary>Whether the proof run's having the party's AI drive the leader, and how much faster than real time the fight runs for it.</summary>
+    /// <summary>Whether the proof run has the party AI driving the leader, and the fight speed multiplier.</summary>
     private bool _proofAutoplay;
     private float _combatSpeed = 1f;
 
-    /// <summary>The proof run's frame count, set by the run once for each drawn frame (LegendQuestGame.Proof), and the last one the fight moved on for.</summary>
+    /// <summary>The proof run's frame count, set once per drawn frame (LegendQuestGame.Proof), and the last one the fight advanced for.</summary>
     internal static int ProofFrame { get; set; }
     private int _proofFrameSeen = -1;
 
-    /// <summary>How long the panel at the end has been up while the proof run's playing.</summary>
+    /// <summary>How long the end panel has been up during the proof run.</summary>
     private float _autoContinue;
 
     /// <summary>Starts the clock for a new fight.</summary>
@@ -113,7 +109,7 @@ public partial class ExploreScreen
         foreach (Fighter fighter in _battle.Fighters) _before[fighter.Id] = fighter.Position;
     }
 
-    /// <summary>Lets go of the clock's pieces once the fight's packed away.</summary>
+    /// <summary>Clears the loop's state once the fight is packed away.</summary>
     private void EndLoop()
     {
         _waiting.Clear();
@@ -125,10 +121,10 @@ public partial class ExploreScreen
         _combatSpeed = 1f;
     }
 
-    /// <summary>Slides a figure to a point, walking.</summary>
-    /// <param name="walker">Who.</param>
-    /// <param name="to">Where, in world pixels.</param>
-    /// <param name="seconds">How long it takes.</param>
+    /// <summary>Slides a sprite to a point, walking.</summary>
+    /// <param name="walker">The sprite.</param>
+    /// <param name="to">Target, in world pixels.</param>
+    /// <param name="seconds">Duration.</param>
     private void Glide(WalkerSprite walker, Vector2 to, float seconds)
     {
         _glides[walker] = (walker.Position, to, 0f, MathF.Max(seconds, float.Epsilon));
@@ -136,13 +132,13 @@ public partial class ExploreScreen
         walker.Face(to);
     }
 
-    /// <summary>Fades a figure in or out.</summary>
-    /// <param name="walker">Who.</param>
-    /// <param name="opacity">What to fade to, 0 to 1.</param>
-    /// <param name="seconds">How long it takes from the other end.</param>
+    /// <summary>Fades a sprite in or out.</summary>
+    /// <param name="walker">The sprite.</param>
+    /// <param name="opacity">Target opacity, 0 to 1.</param>
+    /// <param name="seconds">Duration of a full fade.</param>
     private void FadeTo(WalkerSprite walker, float opacity, float seconds) => _fades[walker] = (opacity, 1f / MathF.Max(seconds, float.Epsilon));
 
-    /// <summary>How long this frame is for the fight: the real frame at the fight's speed, or under the proof run a sixtieth of a second for each frame drawn since the last update and nothing for an update with no frame drawn.</summary>
+    /// <summary>This frame's fight time: real frame time at fight speed, or in the proof run 1/60 s per frame drawn since the last update (0 if none was drawn).</summary>
     private float FightSeconds(GameTime gameTime)
     {
         if (ProofSeed is null) return (float)gameTime.ElapsedGameTime.TotalSeconds * _combatSpeed;
@@ -152,10 +148,10 @@ public partial class ExploreScreen
         return frames * ProofFrameSeconds * _combatSpeed;
     }
 
-    /// <summary>Runs the fight a frame on, if there is one: the engine, what it did, everyone's figures, what's thrown about, the screen's pieces and the camera on you.</summary>
-    /// <remarks>Replaces the room's own running while a fight's on, so nobody strolls off, no trigger goes off and no scene plays mid-fight. The torches, the toasts and the room's life still run.</remarks>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <returns>True if a fight's on, so the room's own running should stop here.</returns>
+    /// <summary>Updates the fight if there is one: the engine, its events, sprites, particles, screen parts and camera.</summary>
+    /// <remarks>Replaces the room's update during a fight, so nobody wanders, no trigger fires and no scene plays. Torches, toasts and ambient life still run.</remarks>
+    /// <param name="gameTime">Frame time.</param>
+    /// <returns>True if a fight is on, so the room's update should stop here.</returns>
     private bool UpdateCombat(GameTime gameTime)
     {
         if (!InCombat) return false;
@@ -205,8 +201,8 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Moves the fight's shown clock on, steps the engine until it's a tick ahead, and plays everything that's happened up to the shown moment.</summary>
-    /// <param name="seconds">How long the frame was, at the fight's speed.</param>
+    /// <summary>Advances the shown clock, steps the engine until it's a tick ahead, and plays everything up to the shown time.</summary>
+    /// <param name="seconds">Frame length at fight speed.</param>
     private void StepFight(float seconds)
     {
         _shownMs += seconds * 1000f;
@@ -230,27 +226,25 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Does something when the fight's shown clock reaches a moment (at once if it's already there).</summary>
-    /// <param name="atMs">When, in the fight's time.</param>
-    /// <param name="what">What.</param>
+    /// <summary>Runs an action when the shown fight clock reaches a time (right away if it already has).</summary>
+    /// <param name="atMs">Fight time in ms.</param>
+    /// <param name="what">The action.</param>
     private void AtShown(float atMs, Action what)
     {
         if (atMs <= _shownMs) what();
         else _timed.Add((atMs, what));
     }
 
-    /// <summary>How far between the engine's last two ticks the shown clock is, 0 to 1.</summary>
+    /// <summary>How far the shown clock is between the engine's last two ticks, 0 to 1.</summary>
     private float Between => _battle.Outcome != FightOutcome.Ongoing ? 1f : MathHelper.Clamp((_shownMs - (_battle.NowMs - Battle.TickMs)) / Battle.TickMs, 0f, 1f);
 
     /// <summary>
-    /// Puts every fighter's figure where the engine has them, between its last two ticks, turned the
-    /// way the engine has them facing and walking while they move; and keeps each one's move in step
-    /// with the engine's moment once a hit-stop's let go of it.
+    /// Moves every fighter's sprite to its interpolated engine position, facing the engine's direction and
+    /// walking while moving. Keeps each move in sync with the engine once hit-stop releases it.
     /// </summary>
     /// <remarks>
-    /// A crowd round one foe can stand a few pixels apart in the engine, which reads as one heap of
-    /// figures. Those standing almost on one spot are drawn eased apart across the room by a few
-    /// pixels (Spread); only the drawing moves, never where the engine has them.
+    /// Fighters crowding one foe can be a few pixels apart in the engine, which looks like one pile.
+    /// Those nearly on the same spot are drawn spread apart a few pixels (Spread); only the drawing moves.
     /// </remarks>
     private void PlaceFighters()
     {
@@ -271,11 +265,10 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// Eases each standing fighter's drawn offset across the room toward one that keeps them clear of
-    /// anyone standing almost on their spot: half the overlap each way, the earlier joiner to the left
-    /// when they're on the very same spot, at most SpreadMost either way.
+    /// Eases each standing fighter's draw offset toward one that clears anyone nearly on their spot: half
+    /// the overlap each way, the earlier one to the left if on the exact same spot, at most SpreadMost.
     /// </summary>
-    /// <param name="seconds">How long the frame was, at the fight's speed.</param>
+    /// <param name="seconds">Frame length at fight speed.</param>
     private void Spread(float seconds)
     {
         IReadOnlyList<Fighter> all = _battle.Fighters;
@@ -305,7 +298,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Plays a figure's move a little faster while it's behind the moment the engine's at, once nothing's holding it.</summary>
+    /// <summary>Plays a sprite's move a bit faster while it lags behind the engine, once nothing is freezing it.</summary>
     private void KeepInStep(string id, WalkerSprite walker)
     {
         if (!_moves.TryGetValue(id, out (Clip Clip, int StartMs) move) || walker.Move != move.Clip)
@@ -319,8 +312,8 @@ public partial class ExploreScreen
         walker.MoveSpeed = behind > ClipSlack ? MathF.Min(FastestCatchUp, 1f + behind * CatchUpRate) : 1f;
     }
 
-    /// <summary>Runs the slides, the fades and the clocks on what's being said.</summary>
-    /// <param name="seconds">How long the frame was, at the fight's speed.</param>
+    /// <summary>Updates slides, fades and bark timers.</summary>
+    /// <param name="seconds">Frame length at fight speed.</param>
     private void UpdateMotion(float seconds)
     {
         foreach (WalkerSprite walker in new List<WalkerSprite>(_glides.Keys))

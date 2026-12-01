@@ -3,28 +3,27 @@ using System;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The fight's own dice: a PCG32 generator (O'Neill's permuted congruential generator, the 64-bit
-/// state, 32-bit output XSH RR variant), seeded once, so a fight plays the same from the same seed on
-/// any machine and any version of .NET.
+/// The fight's own dice: a PCG32 generator (O'Neill's permuted congruential generator, 64-bit state,
+/// 32-bit output, XSH RR variant). Seeded once, so a fight plays the same from the same seed on any
+/// machine and .NET version.
 /// </summary>
 /// <remarks>
-/// It is a Random so the rules' Dice, DiceExpression and AttackMath can roll with it as they are, but
-/// every method a Random has is overridden here and none of them reach the base class's generator:
-/// System.Random's own sequence isn't promised to stay the same between .NET versions, and this one
-/// is. Ranges are drawn by rejection, so no face of a die comes up more often than another.
+/// It extends Random so Dice, DiceExpression and AttackMath can use it unchanged, but every Random
+/// method is overridden and none reach the base generator. System.Random's sequence isn't
+/// guaranteed to stay the same across .NET versions; this one is. Ranges use rejection sampling so
+/// every die face is equally likely.
 /// </remarks>
 public sealed class Pcg32 : Random
 {
-    /// <summary>The multiplier of the congruential step, PCG's default.</summary>
+    /// <summary>Multiplier for the congruential step (PCG's default).</summary>
     private const ulong Multiplier = 6364136223846793005UL;
 
-    /// <summary>The stream increment: any odd number; this is PCG's default stream.</summary>
+    /// <summary>Stream increment. Any odd number works; this is PCG's default stream.</summary>
     private const ulong Increment = 1442695040888963407UL;
 
     private ulong _state;
 
-    /// <summary>Seeds it, the way the reference implementation does: step, add the seed, step.</summary>
-    /// <param name="seed">The seed.</param>
+    /// <summary>Seeds it like the reference implementation: step, add the seed, step.</summary>
     public Pcg32(ulong seed)
     {
         _state = 0;
@@ -47,8 +46,8 @@ public sealed class Pcg32 : Random
         return (xorShifted >> rotate) | (xorShifted << (-rotate & 31));
     }
 
-    /// <summary>A number from 0 to bound - 1, every one equally likely.</summary>
-    /// <param name="bound">One more than the highest it can be; at least 1.</param>
+    /// <summary>A number from 0 to bound - 1, all equally likely.</summary>
+    /// <param name="bound">One more than the max. At least 1.</param>
     public uint Below(uint bound)
     {
         if (bound <= 1) return 0;
@@ -60,7 +59,7 @@ public sealed class Pcg32 : Random
         }
     }
 
-    /// <summary>Whether something with this chance in a hundred happens.</summary>
+    /// <summary>True with the given percent chance.</summary>
     /// <param name="percent">The chance, 0 to 100.</param>
     public bool Percent(double percent) => percent > 0 && (percent >= 100 || NextDouble() * 100.0 < percent);
 
@@ -120,9 +119,7 @@ public sealed class Pcg32 : Random
     /// <inheritdoc/>
     protected override double Sample() => NextDouble();
 
-    /// <summary>A seed for one run of something, mixed from a base seed and a few numbers (the run, a fight's hash), so neighbouring runs aren't neighbouring seeds.</summary>
-    /// <param name="seed">The base seed.</param>
-    /// <param name="parts">What to mix in.</param>
+    /// <summary>A seed for one run, mixed from a base seed and a few numbers (the run, a fight's hash), so nearby runs don't get nearby seeds.</summary>
     public static ulong Mix(ulong seed, params ulong[] parts)
     {
         ulong mixed = seed;
@@ -134,8 +131,7 @@ public sealed class Pcg32 : Random
         return mixed;
     }
 
-    /// <summary>A stable hash of text (FNV-1a, 64 bits), for seeding by a fight's id: string.GetHashCode changes from run to run.</summary>
-    /// <param name="text">The text.</param>
+    /// <summary>A stable 64-bit FNV-1a hash of text, for seeding by fight id. string.GetHashCode changes between runs.</summary>
     public static ulong Hash(string text)
     {
         ulong hash = 14695981039346656037UL;
@@ -147,7 +143,7 @@ public sealed class Pcg32 : Random
         return hash;
     }
 
-    /// <summary>SplitMix64's finaliser, which spreads the bits of a number about.</summary>
+    /// <summary>SplitMix64's finalizer, which mixes up a number's bits.</summary>
     private static ulong SplitMix(ulong x)
     {
         x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9UL;

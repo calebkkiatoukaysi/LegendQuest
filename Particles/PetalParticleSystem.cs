@@ -5,44 +5,43 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Particles;
 
 /// <summary>
-/// Blossom petals coming off the trees behind the title: they fall slowly, swing from side to side
-/// as they go, and fade out near the bottom.
+/// Blossom petals falling off the trees behind the title screen. They fall slowly, swing side to
+/// side, and fade out near the bottom.
 /// </summary>
 /// <remarks>
-/// On the tutorial's engine like the embers were, falling instead of rising. The petal is pixel art
-/// cut off one of my pictures, so it's point-sampled and drawn at the same 4x as the scene, and it
-/// doesn't turn, since a turned pixel-art petal goes jagged. The swing is the sideways speed
-/// following a sine, a bit different for every petal: its lifetime is as good as a random number,
-/// so that picks how fast it swings, where in the swing it starts, and its tint.
+/// Uses the tutorial's particle engine like the embers, but falling. The petal is pixel art cut
+/// from one of my pictures, so it's point-sampled at the scene's 4x and never rotated (rotated
+/// pixel art looks jagged). The swing is a sine on the sideways speed. The lifetime works as a
+/// random number to pick each petal's swing speed, starting phase and tint.
 /// </remarks>
 public class PetalParticleSystem : ParticleSystem
 {
-    /// <summary>How many petals one fall lets go, at least and at most (exclusive).</summary>
+    /// <summary>Petals per fall, min and max (exclusive).</summary>
     private const int FewestPerFall = 1;
     private const int MostPerFall = 3;
 
-    /// <summary>How fast they fall, in screen pixels a second, and how far and how often they swing.</summary>
+    /// <summary>Fall speed in screen pixels per second, and swing size and frequency.</summary>
     private const float FallMin = 26f;
     private const float FallMax = 52f;
     private const float SwingSpeed = 22f;
     private const float SwingRateMin = 0.6f;
     private const float SwingRateMax = 1.3f;
 
-    /// <summary>How long one lasts. Long enough to reach the terrace from the top of a tree.</summary>
+    /// <summary>Lifetime. Long enough to fall from a treetop to the terrace.</summary>
     private const float LifeMin = 9f;
     private const float LifeMax = 15f;
 
-    /// <summary>How big a petal's drawn: the same 4x as the scene, so its pixels are the same size.</summary>
+    /// <summary>Draw scale. Same 4x as the scene so the pixels match.</summary>
     private const float Scale = 4f;
 
-    /// <summary>How far through its life a petal starts to fade.</summary>
+    /// <summary>Fraction of its life when a petal starts fading.</summary>
     private const float FadeFrom = 0.75f;
 
-    /// <summary>The tints a petal can have. White leaves it its own pink; the others shade it a little.</summary>
+    /// <summary>Possible petal tints. White keeps its own pink; the others darken it a little.</summary>
     private static readonly Color[] Tints = { Color.White, new(236, 220, 236), new(214, 196, 220) };
 
     /// <summary>Makes room for a set number of petals.</summary>
-    /// <param name="maxPetals">How many can be in the air at once.</param>
+    /// <param name="maxPetals">Max petals in the air at once.</param>
     public PetalParticleSystem(int maxPetals) : base(maxPetals) { }
 
     /// <inheritdoc/>
@@ -74,7 +73,7 @@ public class PetalParticleSystem : ParticleSystem
         particle.Color = age > FadeFrom ? tint * (1f - (age - FadeFrom) / (1f - FadeFrom)) : tint;
     }
 
-    /// <summary>Lets a petal or two go from somewhere in a tree.</summary>
-    /// <param name="tree">The part of the screen the tree's blossom is in.</param>
+    /// <summary>Releases a petal or two from a tree.</summary>
+    /// <param name="tree">The screen area of the tree's blossom.</param>
     public void Fall(Rectangle tree) => AddParticles(tree);
 }

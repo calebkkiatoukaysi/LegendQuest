@@ -16,52 +16,51 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The story in a room: conversations, the scenes that play by themselves, what you're to do next in
-/// the corner of the screen, the townsfolk strolling about, and landing at the harbour.
+/// Story handling in a room: conversations, auto-playing scenes, the objective in the corner,
+/// wandering townsfolk, and arriving at the harbour.
 /// </summary>
 /// <remarks>
-/// Once the Prologue's over you land on the harbourside's quay with the Soul-Bound, the ship already
-/// tied up behind you, and Act 1's card comes up. Then the harbour's own scene takes over (the Red
-/// Gulls). The ship's crew stand on her deck. The scenes are data, in the zone files. Escape skips
-/// the card.
+/// After the Prologue you land on the harbour quay with the Soul-Bound, the ship already docked behind
+/// you, and Act 1's title card shows. Then the harbour's own scene (the Red Gulls) takes over. The
+/// ship's crew stand on its deck. Scenes are data in the zone files. Escape skips the card.
 /// </remarks>
 public partial class ExploreScreen
 {
     private const string FirstChapter = "Chapter 1  ·  Saltwind Welcome";
     private const string ControlsLine = "WASD or click to walk  ·  E to talk  ·  ALT to show all  ·  M for the zone map";
 
-    /// <summary>The flag landing at the harbour sets once Act 1's card is done.</summary>
+    /// <summary>Flag set once Act 1's card is done after landing.</summary>
     public const string Arrived = "arrived";
 
-    /// <summary>The harbour, and the props that are the ship and her near rail there.</summary>
+    /// <summary>The harbour zone, and the props for the ship and its near rail.</summary>
     private const string HarbourZone = "docks";
     private const string ShipProp = "ship";
     private const string RailProp = "gangplank";
 
-    /// <summary>Where what you're to do next goes, under the zone's name.</summary>
+    /// <summary>Y position of the objective text, under the zone name.</summary>
     private const float ObjectiveY = 50f;
 
-    /// <summary>The ship's picture tied up, and her near rail's with the plank down on the pier, as tools/generate_harbour.py has them.</summary>
+    /// <summary>Frames for the docked ship and its near rail with the plank down, as tools/generate_harbour.py makes them.</summary>
     private const int ShipMoored = 0;
     private const int PlankDown = 0;
 
-    /// <summary>The black bars across the top and bottom while Act 1's card is up, how fast they come and go, and how long the card is up.</summary>
+    /// <summary>Letterbox bar height while Act 1's card is up, how fast they slide, and how long the card shows.</summary>
     private const int BarHeight = 70;
     private const float BarSeconds = 0.8f;
     private const float CardSeconds = 4.2f;
 
-    /// <summary>How far up her side from her foot the ship's crew stand on her deck.</summary>
+    /// <summary>How far up the ship's side from its base the crew stand.</summary>
     private const float CrewOnDeck = -44f;
 
-    /// <summary>Where the Soul-Bound ends up from you on the quay: a little ahead and a little deeper, so you're both looking along it at the trouble.</summary>
+    /// <summary>The Soul-Bound's offset from you on the quay: a bit ahead and deeper, so you both look down the quay at the trouble.</summary>
     private static readonly Vector2 SoulBoundAshore = new(20f, -12f);
 
     private readonly InputAction _skip = new(new[] { Buttons.Start, Buttons.Back }, new[] { Keys.Escape }, true);
 
-    /// <summary>Chapter 1's card, which the arrival ends on.</summary>
+    /// <summary>Chapter 1's card, shown at the end of the arrival.</summary>
     private readonly ChapterCard _chapterCard = new();
 
-    /// <summary>Whether Act 1's card is up after landing, or None when it isn't.</summary>
+    /// <summary>Whether Act 1's card is up after landing.</summary>
     private enum Arriving { None, Card }
 
     private Arriving _arriving;
@@ -71,8 +70,8 @@ public partial class ExploreScreen
     private PropSprite _gangplank;
     private bool _talking;
 
-    /// <summary>Stands everyone aboard a prop on its deck, wherever it's got to: in this room, that's the ship's crew. Called whenever the room's put together.</summary>
-    /// <remarks>The zone file stands them at the back of the floor in front of her; the deck is CrewOnDeck up her side from her foot.</remarks>
+    /// <summary>Moves anyone aboard a prop up onto its deck (in this room, the ship's crew). Called whenever the room is built.</summary>
+    /// <remarks>The zone file puts them at the back of the floor in front of the ship; the deck is CrewOnDeck up from its base.</remarks>
     private void Board()
     {
         _ship = null;
@@ -85,8 +84,8 @@ public partial class ExploreScreen
         if (_ship is not null) MoveShip(_ship.Offset);
     }
 
-    /// <summary>Lands you on the harbourside's quay and puts Act 1's card up, if this is the harbour, the Prologue's over, and you've not landed yet.</summary>
-    /// <remarks>The ship stays as the zone has her: tied up, with her plank down on the quay.</remarks>
+    /// <summary>Puts you on the quay and shows Act 1's card, if this is the harbour, the Prologue is done, and you haven't landed yet.</summary>
+    /// <remarks>The ship stays as the zone has it: docked, with the plank down.</remarks>
     private void BeginArrival()
     {
         if (_zone.Id != HarbourZone || !_game.Flags.Contains(Prologue.Done) || _game.Flags.Contains(Arrived)) return;
@@ -99,8 +98,8 @@ public partial class ExploreScreen
         _camera.SnapTo((_walkers[0].Position + _walkers[1].Position) / 2f);
     }
 
-    /// <summary>Esc skips Act 1's card. Nothing else does anything while it's up.</summary>
-    /// <returns>True if it's up, so nothing else should look at the input.</returns>
+    /// <summary>Esc skips Act 1's card. Nothing else works while it's up.</summary>
+    /// <returns>True if it's up, so nothing else should handle input.</returns>
     private bool HandleArrivalInput(InputState input)
     {
         if (_arriving == Arriving.None) return false;
@@ -109,8 +108,8 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Runs Act 1's card a frame on.</summary>
-    /// <returns>True if it's up, so the party and the camera are its to move.</returns>
+    /// <summary>Updates Act 1's card.</summary>
+    /// <returns>True if it's up, so it controls the party and camera.</returns>
     private bool UpdateArrival(GameTime gameTime)
     {
         if (_arriving == Arriving.None)
@@ -127,7 +126,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Moves the ship off where she ties up, her near rail with her, and her crew on her deck.</summary>
+    /// <summary>Moves the ship from its docked spot, along with its near rail and crew.</summary>
     private void MoveShip(Vector2 offset)
     {
         _ship.Offset = offset;
@@ -139,11 +138,11 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Where you end up on the quay: the room's start, or where you are if it hasn't one.</summary>
+    /// <summary>Your spot on the quay: the room's start spawn, or where you are if it has none.</summary>
     private Vector2 YouAshore() =>
         _room.Spawns.TryGetValue(ZoneLoader.StartSpawn, out MapSpawn start) ? start.Feet : _walkers[0].Position;
 
-    /// <summary>Stands you and the Soul-Bound on the quay, both looking along it at the trouble.</summary>
+    /// <summary>Places you and the Soul-Bound on the quay, both facing down it toward the trouble.</summary>
     private void PlaceAshore()
     {
         Vector2 you = YouAshore();
@@ -154,8 +153,8 @@ public partial class ExploreScreen
         _walkers[1].Facing = Direction.Right;
     }
 
-    /// <summary>Ends Act 1's card, whether it played out or got skipped: the ship tied up with her plank down, you both on the quay looking along it at the trouble, and the harbour's scene next.</summary>
-    /// <remarks>The controls go up as a toast only with the tutorial's tips off. With them on, the tips teach the same things one at a time.</remarks>
+    /// <summary>Ends Act 1's card, whether it finished or was skipped: ship docked with plank down, you both on the quay, and the harbour scene next.</summary>
+    /// <remarks>The controls toast only shows with tutorial tips off. With tips on, they teach the same things one at a time.</remarks>
     private void EndArrival()
     {
         if (_ship is not null)
@@ -175,7 +174,7 @@ public partial class ExploreScreen
         if (!Autosave()) _toast.Show(AutosaveFailedLine);
     }
 
-    /// <summary>Writes the autosave with everyone where they're stood, in the room they're in.</summary>
+    /// <summary>Writes the autosave with everyone's current positions and room.</summary>
     private bool Autosave()
     {
         Leader.IsWalking = false;
@@ -188,7 +187,7 @@ public partial class ExploreScreen
         return SaveSystem.Write(SaveSystem.AutoSlot, _game);
     }
 
-    /// <summary>Plays the first of the room's scenes that can play and hasn't, if nothing else is going on.</summary>
+    /// <summary>Plays the first room scene that can play and hasn't yet, if nothing else is happening.</summary>
     /// <returns>True if one started.</returns>
     private bool PlayScenes()
     {
@@ -206,8 +205,8 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>Starts a conversation over the room, with the room as the stage its cues play on. When it's over, whatever's to happen next does, and if it (or a travel-actor cue) sends the party somewhere, it goes.</summary>
-    /// <param name="script">What gets said.</param>
+    /// <summary>Starts a conversation over the room, with the room as the stage for its cues. When it ends, the follow-up runs, and if it (or a travel-actor cue) sends the party somewhere, it goes.</summary>
+    /// <param name="script">The conversation.</param>
     /// <param name="then">What happens after, or null.</param>
     private void Converse(DialogueScript script, Action then)
     {
@@ -215,7 +214,7 @@ public partial class ExploreScreen
 
         Halt();
         _talking = true;
-        _toast.Clear(); // the room's last line would sit over the conversation's first
+        _toast.Clear(); // otherwise the room's last line covers the conversation's first
         var talk = new DialogueScreen(script, _game, Speaker, _random, this);
         talk.Happened += OnDialogue;
         talk.Finished += travel =>
@@ -235,7 +234,7 @@ public partial class ExploreScreen
         ScreenManager.AddScreen(talk);
     }
 
-    /// <summary>Catches the room up with something a conversation did: people coming and going with the flags, and someone joining the party, going to wait at camp, or swapping places with someone waiting.</summary>
+    /// <summary>Updates the room for something a conversation did: NPCs appearing or leaving with the flags, and someone joining, going to camp, or swapping with a camper.</summary>
     private void OnDialogue(DialogueEvent happened)
     {
         switch (happened.Kind)
@@ -262,14 +261,12 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Who a speaker id in a conversation is: their name, the sheet their face comes off, and the imported picture whose head is their face instead, if they've one.</summary>
+    /// <summary>Looks up a conversation speaker id: their name, their portrait sheet, and their imported sprite (whose head is used instead) if they have one.</summary>
     /// <remarks>
-    /// The party first, then whoever's in the room (whoever's waiting at camp too), then the story's
-    /// cast wherever they are. A creature off a sheet has no face to give: its sheet isn't a person's,
-    /// so the portrait's crop would come off the wrong part of it, and its frame is left empty. One
-    /// drawn as an imported picture has, since the picture knows where its head is. A voice is
-    /// whoever it's the voice of, found the same way, with no name: it's heard, not said by anyone
-    /// there.
+    /// Checks the party first, then room NPCs (including campers), then the story cast. Sheet creatures
+    /// get no portrait because the crop would come from the wrong part of a non-human sheet; imported
+    /// sprites do, since they know where the head is. A "voice" is looked up the same way but has no
+    /// name, since it's heard, not spoken by anyone present.
     /// </remarks>
     private (string Name, Texture2D Sheet, ImportedFigure Art) Speaker(string id)
     {
@@ -295,7 +292,7 @@ public partial class ExploreScreen
         return (id, null, null);
     }
 
-    /// <summary>Walks every townsperson who's strolling somewhere a step nearer it. They stop and rest if they get there, or if anything's in the way.</summary>
+    /// <summary>Moves each wandering townsperson a step toward their goal. They stop when they arrive or something's in the way.</summary>
     private void MoveTownsfolk(GameTime gameTime)
     {
         float step = Npc.StrollSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -323,7 +320,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Whether a townsperson's feet (or a creature's) would leave the floor or bump into anything at a point: a prop, someone else, or the party.</summary>
+    /// <summary>Whether a townsperson's (or creature's) feet at a point would leave the floor or hit something: a prop, another NPC, or the party.</summary>
     private bool Crowded(Npc mover, Vector2 at)
     {
         if (!_room.OnFloor(at)) return true;
@@ -339,7 +336,7 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>The black bars, the skip hint and the act's card while the ship comes in.</summary>
+    /// <summary>Draws the letterbox bars, the skip hint and the act card during the arrival.</summary>
     private void DrawArrival(SpriteBatch spriteBatch, float alpha)
     {
         if (_bars <= 0f) return;
@@ -357,7 +354,7 @@ public partial class ExploreScreen
         _chapterCard.Draw(spriteBatch, FirstChapter, _game.Meter(Meters.Act), shown);
     }
 
-    /// <summary>What you're to do next, under the zone's name, on its smudge.</summary>
+    /// <summary>Draws the objective under the zone name, on its smudge.</summary>
     private void DrawObjective(SpriteBatch spriteBatch, float alpha)
     {
         if (string.IsNullOrEmpty(_game.Objective) || _arriving != Arriving.None) return;

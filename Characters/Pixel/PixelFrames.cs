@@ -5,14 +5,14 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LegendQuest.Characters;
 
-/// <summary>One sprite frame of a pixel figure, kept: its texture, where the picture and its white inside (for the hit flash) are on it, and where the feet are on the picture.</summary>
+/// <summary>A cached sprite frame of a pixel figure: its texture, where the picture and its white silhouette (for the hit flash) are on it, and the feet position.</summary>
 public sealed class PixelFrame
 {
-    /// <summary>Makes a frame of a texture.</summary>
+    /// <summary>Creates a frame on a texture.</summary>
     /// <param name="texture">The texture.</param>
     /// <param name="source">Where the picture is on it.</param>
-    /// <param name="flash">Where the figure's inside, in white, is on it.</param>
-    /// <param name="feet">Where the feet are, in art pixels from the picture's top left.</param>
+    /// <param name="flash">Where the white silhouette is on it.</param>
+    /// <param name="feet">Feet position, in art pixels from the picture's top left.</param>
     public PixelFrame(Texture2D texture, Rectangle source, Rectangle flash, Vector2 feet)
     {
         Texture = texture;
@@ -27,68 +27,67 @@ public sealed class PixelFrame
     /// <summary>Where the picture is on the texture.</summary>
     public Rectangle Source { get; }
 
-    /// <summary>Where the figure's inside, in white, is on the texture.</summary>
+    /// <summary>Where the white silhouette is on the texture.</summary>
     public Rectangle Flash { get; }
 
-    /// <summary>Where the feet are on the picture, in art pixels from Source's top left.</summary>
+    /// <summary>Feet position on the picture, in art pixels from Source's top left.</summary>
     public Vector2 Feet { get; }
 
-    /// <summary>The last drawn frame of the game it was drawn in (PixelFrames.Now), so one still showing isn't let go.</summary>
+    /// <summary>The last game frame it was drawn in (PixelFrames.Now), so a frame still on screen isn't freed.</summary>
     public long Used { get; set; }
 }
 
 /// <summary>
-/// The pixel figures' sprite frames, kept as they're drawn: a figure's pose at a step of a clip is
-/// the same picture every time the clip comes round (a breath, a stride, a swing), and the same for
-/// everyone who shares the figure, so it's posed once (PixelPoser) and drawn from here after.
+/// Cache of pixel figure frames. A figure's pose at a given step of a clip looks the same every
+/// time the clip comes around, and for everyone sharing the figure, so it's posed once
+/// (PixelPoser) and reused.
 /// </summary>
 /// <remarks>
-/// A frame is kept by the figure, the clip, the step into it, and how far the skirt and the cape
-/// have swung (in steps of SwingStep degrees). Only a pose with nothing passing in it is kept: one
-/// that's still blending from the clip before, squashed by a hit or smearing a blade is drawn on
-/// the walker's own texture and not kept. A step that's the same picture as the one before it
-/// (most of a breath) is kept as that frame again, not a new one. When more than Most are kept, the ones not drawn for
-/// longest go, never one drawn in the last few frames.
+/// Frames are keyed by figure, clip, step, and skirt and cape swing (in SwingStep degree steps).
+/// Only steady poses are cached. Poses still blending from the last clip, squashed by a hit, or
+/// with a blade smear are drawn on the walker's own texture instead. A step that looks the same as
+/// the one before (most of a breath) reuses that frame. Past Most frames, the least recently used
+/// are dropped, but never one drawn in the last few frames.
 /// </remarks>
 public static class PixelFrames
 {
-    /// <summary>How many degrees of swing make a different frame.</summary>
+    /// <summary>Degrees of swing that make a different frame.</summary>
     public const float SwingStep = 3f;
 
-    /// <summary>The step that stands for a clip's last pose, held.</summary>
+    /// <summary>The step used for a clip's held last pose.</summary>
     public const int Held = int.MaxValue;
 
-    /// <summary>How many frames are kept before the oldest go, and how many drawn frames of the game a frame has to have gone unused to go.</summary>
+    /// <summary>Max cached frames, and how many game frames a frame must go unused before it can be dropped.</summary>
     private const int Most = 1500, Idle = 30;
 
-    /// <summary>What a frame is kept by.</summary>
+    /// <summary>Cache key for a frame.</summary>
     /// <param name="Rig">The figure.</param>
     /// <param name="Clip">The clip, or null for the rest pose.</param>
-    /// <param name="Step">The step into the clip, ArtSettings.PoseRate to a second; Held for its last pose.</param>
-    /// <param name="Skirt">The skirt's swing, in SwingSteps.</param>
-    /// <param name="Cape">The cape's swing, in SwingSteps.</param>
+    /// <param name="Step">Step into the clip at ArtSettings.PoseRate per second. Held for the last pose.</param>
+    /// <param name="Skirt">Skirt swing, in SwingSteps.</param>
+    /// <param name="Cape">Cape swing, in SwingSteps.</param>
     public readonly record struct Key(PixelRig Rig, Clip Clip, int Step, int Skirt, int Cape);
 
     private static readonly Dictionary<Key, PixelFrame> Kept = new();
 
-    /// <summary>The drawn frame of the game this is, counted by Tick.</summary>
+    /// <summary>The current game frame number, counted by Tick.</summary>
     public static long Now { get; private set; }
 
-    /// <summary>Counts a drawn frame of the game. Once a frame, from the game's Draw.</summary>
+    /// <summary>Counts a game frame. Called once per frame from the game's Draw.</summary>
     public static void Tick() => Now++;
 
-    /// <summary>The frame kept for a key, if there is one.</summary>
+    /// <summary>Gets the cached frame for a key, if there is one.</summary>
     public static bool TryGet(Key key, out PixelFrame frame)
     {
         if (!Kept.TryGetValue(key, out frame)) return false;
-        // One picture can be kept for several steps, and went with the first of them to go.
+        // One picture can be shared by several steps and may have been freed with the first of them.
         if (!frame.Texture.IsDisposed) return true;
         Kept.Remove(key);
         frame = null;
         return false;
     }
 
-    /// <summary>Keeps a frame, letting the ones unused for longest go if there are too many.</summary>
+    /// <summary>Caches a frame, dropping the least recently used ones if there are too many.</summary>
     public static void Add(Key key, PixelFrame frame)
     {
         if (Kept.Count >= Most) Trim();
@@ -96,14 +95,14 @@ public static class PixelFrames
         Kept[key] = frame;
     }
 
-    /// <summary>Lets every frame go: when the figures are made again.</summary>
+    /// <summary>Drops every frame. Used when the figures are rebuilt.</summary>
     public static void Clear()
     {
         foreach (PixelFrame frame in Kept.Values) frame.Texture.Dispose();
         Kept.Clear();
     }
 
-    /// <summary>Lets go the quarter of the frames unused for longest, leaving any drawn in the last Idle frames of the game.</summary>
+    /// <summary>Drops the least recently used quarter of the frames, keeping any drawn in the last Idle game frames.</summary>
     private static void Trim()
     {
         var old = new List<(long Used, Key Key)>();

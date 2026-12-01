@@ -11,39 +11,36 @@ using LegendQuest.Story;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The characters' pictures made in ChatGPT and cut by tools/import_character.py: every
-/// Content/Characters/Art/(id).png there is, with its .json, ready to draw in place of the
-/// paperdoll or the sheet for whoever has that id.
+/// Character art made in ChatGPT and cut by tools/import_character.py: every
+/// Content/Characters/Art/(id).png with its .json, drawn instead of the paperdoll or sheet for
+/// that id.
 /// </summary>
 /// <remarks>
 /// <para>
-/// LoadAll reads and checks every .json the build put beside the game, as the game starts and with
-/// the rest of the data, so --validate checks them too: its id has to be someone's in the game's
-/// tables (an origin, a companion with an approval meter, one of the Cast, an enemy, a creature or a
-/// townsfolk sheet) or a variant of one (id.variant), its numbers have to make sense, and its
-/// picture has to have been built. LoadContent then makes every one of them ready to draw
-/// (ImportedFigure), and Get hands them out. Whoever hasn't a picture keeps the look they had, so
-/// the game works whatever's been imported so far.
+/// LoadAll reads and checks every .json at startup, so --validate checks them too. The id must
+/// belong to someone in the game's tables (origin, companion, Cast, enemy, creature or townsfolk
+/// sheet) or be a variant (id.variant), the numbers must make sense, and the picture must exist.
+/// LoadContent builds an ImportedFigure for each and Get returns them. Characters without art keep
+/// their old look.
 /// </para>
 /// <para>
-/// Some ids have no picture of their own and draw with someone else's: SharedPictures. They're the
-/// entries Story/13-art-prompts.md says have no separate prompt, the foes who are one of the Cast in
-/// a fight. tools/import_character.py reads the table to refuse them and to say who else a picture
-/// draws, so each pair stays on a line of its own.
+/// Some ids reuse someone else's picture (SharedPictures): foes who are one of the Cast in a fight,
+/// listed in Story/13-art-prompts.md. tools/import_character.py reads this table too, so keep one
+/// pair per line.
 /// </para>
 /// </remarks>
 public static class ImportedArt
 {
-    /// <summary>Where the pictures and their .json are, under Content.</summary>
+    /// <summary>Folder of the pictures and their .json, under Content.</summary>
     public const string Folder = "Characters/Art";
 
-    /// <summary>How tall a standard adult is in the files, from the top of the head to the feet, in their pixels. tools/import_character.py cuts every picture to this, times its build's or its size's share.</summary>
+    /// <summary>Height of a standard adult in the files, head to feet, in file pixels. tools/import_character.py scales to this.</summary>
     public const int FileHeight = 512;
 
-    /// <summary>How tall a standard adult stands in a room, in canvas pixels (03-art-overhaul.md §2.4).</summary>
+    /// <summary>Height of a standard adult in a room, in canvas pixels (03-art-overhaul.md §2.4).</summary>
     public const int RoomHeight = 196;
 
-    /// <summary>The ids drawn with someone else's picture, and whose: the enemies Story/13-art-prompts.md §3.7.1 gives the same picture as one of the Cast.</summary>
+    /// <summary>Ids drawn with another id's picture (Story/13-art-prompts.md §3.7.1).</summary>
     private static readonly Dictionary<string, string> SharedPictures = new()
     {
         ["red-gull-thug"] = "red-gull",
@@ -52,12 +49,12 @@ public static class ImportedArt
 
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
 
-    /// <summary>Every picture there is, by id, as LoadAll read them, and each made ready to draw by LoadContent.</summary>
+    /// <summary>Every picture by id, read by LoadAll and prepared by LoadContent.</summary>
     private static readonly SortedDictionary<string, ImportedArtInfo> Infos = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, ImportedFigure> Figures = new();
 
-    /// <summary>Reads and checks every imported picture's .json in the built game, and the shared pictures against the game's data.</summary>
-    /// <remarks>Throws on the first fault, with the file, so a bad import stops the game as it starts rather than the first time someone's drawn.</remarks>
+    /// <summary>Reads and checks every imported .json, and checks the shared pictures against game data.</summary>
+    /// <remarks>Throws on the first bad file so a bad import fails at startup.</remarks>
     public static void LoadAll()
     {
         foreach ((string id, string picture) in SharedPictures)
@@ -99,10 +96,8 @@ public static class ImportedArt
         }
     }
 
-    /// <summary>Makes every picture LoadAll found ready to draw, each read through a content manager of its own that lets the file's picture go once it's been shrunk.</summary>
-    /// <remarks>Throws if a picture isn't the size its .json says: one was cut again and the other wasn't.</remarks>
-    /// <param name="services">The game's services, for the content manager.</param>
-    /// <param name="device">The device to make the figures' textures on.</param>
+    /// <summary>Builds a figure for every picture LoadAll found. Each uses its own content manager so the full-size file can be unloaded after shrinking.</summary>
+    /// <remarks>Throws if a picture's size doesn't match its .json.</remarks>
     public static void LoadContent(IServiceProvider services, GraphicsDevice device)
     {
         Figures.Clear();
@@ -119,8 +114,11 @@ public static class ImportedArt
         }
     }
 
-    /// <summary>The picture someone's drawn as: their own, or for an id in SharedPictures the one it shares; failing that, the one their recipe puts together from the parts made so far (PartCatalog); or null if there's none and they keep the look they have.</summary>
-    /// <param name="id">Who: an origin, cast, enemy, creature or townsfolk sheet id, or the name of one of the Cast's looks. Null is nobody.</param>
+    /// <summary>
+    /// The figure for an id: its own picture, a shared one, one built from parts (PartCatalog), or
+    /// null if none exists and the old look is kept.
+    /// </summary>
+    /// <param name="id">An origin, cast, enemy, creature or townsfolk id, or a Cast look name. Null returns null.</param>
     public static ImportedFigure Get(string id)
     {
         if (id is null) return null;
@@ -129,11 +127,10 @@ public static class ImportedArt
         return PeopleArt.Tagged(PartCatalog.Figure(id) ?? PartCatalog.CrowdFigure(id), id);
     }
 
-    /// <summary>A party member's picture: put together with the painted face they picked on the creation screen if they picked one, or else whatever Get gives for them.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>A party member's figure, using the painted face picked at creation if there is one, otherwise Get.</summary>
     public static ImportedFigure For(PartyMember member) => PeopleArt.Tagged(PartCatalog.Dress(member) ?? Get(member.Id), member);
 
-    /// <summary>Whether an id is someone's in the game's tables.</summary>
+    /// <summary>Whether an id exists in the game's tables.</summary>
     private static bool Knows(string id) =>
         Origins.Exists(id) || Meters.IsCompanion(id) || Cast.Get(id) is not null || EnemyCatalog.Exists(id) || Creatures.Get(id) is not null || Townsfolk.Contains(id);
 }

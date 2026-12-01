@@ -16,18 +16,18 @@ namespace LegendQuest;
 
 /// <summary>
 /// Legend Quest. Sets up the window and the two things every screen shares (the screen manager and
-/// the sound), then opens the title.
+/// audio), then opens the title.
 /// </summary>
 /// <remarks>
-/// Kept to setup only, the same as The Black Box ended up. Every screen is its own GameScreen on a
-/// ScreenManager like the game state management tutorial.
+/// Kept to setup only, like The Black Box ended up. Every screen is a GameScreen on a ScreenManager,
+/// like the game state management tutorial.
 /// </remarks>
 public partial class LegendQuestGame : Game
 {
     internal const int ScreenWidth = 1600;
     internal const int ScreenHeight = 900;
 
-    /// <summary>What's behind everything. Not quite black, so the darkest stone still reads as stone.</summary>
+    /// <summary>The background color. Not quite black, so the darkest stone still looks like stone.</summary>
     private static readonly Color VoidColor = new(8, 7, 9);
 
     private readonly GraphicsDeviceManager _graphics;
@@ -36,7 +36,7 @@ public partial class LegendQuestGame : Game
     private readonly CursorSprite _cursor = new();
     private readonly ScreenCanvas _canvas;
 
-    /// <summary>Sets up the window and adds the sound and the screen manager as components and services.</summary>
+    /// <summary>Sets up the window and adds audio and the screen manager as components and services.</summary>
     public LegendQuestGame()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -47,11 +47,11 @@ public partial class LegendQuestGame : Game
         Content.RootDirectory = "Content";
         Window.Title = "Legend Quest";
 
-        // The game draws its own cursor, so it can change shape.
+        // The game draws its own cursor so it can change shape.
         IsMouseVisible = false;
 
-        // The sound and the screens are components so they keep running no matter what screen is up,
-        // and services so any screen can get to them (like the achievement service in the services tutorial).
+        // Audio and screens are components so they keep running whatever screen is up, and services so any
+        // screen can get them (like the achievement service in the services tutorial).
         _audio = new AudioManager(this, SettingsStore.Load());
         ArtSettings.Apply(_audio.Settings.Look);
         Components.Add(_audio);
@@ -61,35 +61,33 @@ public partial class LegendQuestGame : Game
         Components.Add(_screenManager);
         Services.AddService(_screenManager);
 
-        // The cursor isn't a component, since it has to be drawn after the screens and nothing else
-        // about it needs a component. It's a service so the screens can change its shape.
+        // The cursor isn't a component since it has to draw after the screens and doesn't need anything
+        // else a component gives. It's a service so screens can change its shape.
         Services.AddService(_cursor);
 
-        // The options switch full screen on and off through the canvas, and the mouse gets mapped
-        // from the window onto it.
+        // Options toggles full screen through the canvas, and the mouse is mapped from the window to it.
         Services.AddService(_canvas);
         _screenManager.Input.MouseMap = _canvas.ToCanvas;
     }
 
-    /// <summary>Sizes the window for the screen it's on, now the switches are in.</summary>
-    /// <remarks>Not in the constructor, since ProofDirectory is set after it. The proof run gets a window whatever the settings say.</remarks>
+    /// <summary>Sizes the window for the current screen, now that the command line switches are read.</summary>
+    /// <remarks>Not in the constructor since ProofDirectory is set after it. The proof run always uses a window.</remarks>
     protected override void Initialize()
     {
         _canvas.SetUp(ProofDirectory is null && _audio.Settings.FullScreen);
         base.Initialize();
     }
 
-    /// <summary>Reads every map and every zone, and checks every table that's read from them: the conversations, the shops and the loot, and the imported characters' pictures.</summary>
+    /// <summary>Reads every map and zone and checks every table loaded from them: conversations, shops, loot, and the imported character pictures.</summary>
     /// <remarks>
-    /// Throws on the first fault, with what and where. The game does it as it starts, and --validate
-    /// does it alone, with no window, so the data can be checked in a second instead of a proof run.
-    /// Nothing else reads the shops or the loot tables until a shop opens or a fight's won, so a bad
-    /// row in one would otherwise only show up then; reading them checks them now. The zones are read
-    /// before the conversations, which check their travels against them, and the rest of the zones'
-    /// checks (talks, barks, every fight's foes together) wait for the conversations. Then who's drawn
-    /// for each fight's supports, which is often someone standing in a zone, and that every room a
-    /// fight's fought in has floor enough for one (BattleFloor). Last, every imported picture's
-    /// .json, which has to be for someone the tables know, and the character parts' parts.json.
+    /// Throws on the first problem, saying what and where. The game runs this at startup, and
+    /// --validate runs it alone with no window, so data can be checked in a second instead of a proof
+    /// run. Shops and loot tables aren't otherwise read until a shop opens or a fight is won, so a bad
+    /// row would only show up then. Order: zones first (conversations check their travel against
+    /// them), then conversations, then the rest of the zone checks (talks, barks, each fight's foes),
+    /// then each fight's support figures and that every fight room has enough floor (BattleFloor).
+    /// Last, every imported picture's .json (must match someone in the tables) and the character
+    /// parts' parts.json.
     /// </remarks>
     public static void LoadAndCheckData()
     {
@@ -105,11 +103,11 @@ public partial class LegendQuestGame : Game
         PartCatalog.LoadAll();
     }
 
-    /// <summary>Reads every map, makes the imported characters' pictures ready, loads all the sounds, then opens the gate and the title.</summary>
+    /// <summary>Reads every map, prepares the imported character pictures, loads all sounds, then opens the gate and the title.</summary>
     /// <remarks>
-    /// The first screens get added here instead of the constructor because the gate starts the title
-    /// music when it opens. The maps are read first, because reading a save checks its map exists,
-    /// and because a broken map file should stop the game here, not when somebody walks onto it.
+    /// The first screens are added here instead of the constructor because the gate starts the title
+    /// music when it opens. Maps are read first because loading a save checks its map exists, and a
+    /// broken map file should stop the game here, not when someone walks onto it.
     /// </remarks>
     protected override void LoadContent()
     {
@@ -125,7 +123,7 @@ public partial class LegendQuestGame : Game
         PeopleArt.LoadContent(Services, GraphicsDevice);
         PartCatalog.LoadContent(Services, GraphicsDevice);
         RegisterCrowds();
-        // The Sprites part only wants the figures on its sheets, made as it asks for them.
+        // The Sprites part only needs the figures on its sheets, built on demand.
         if (ProofDirectory is null || ProofLast != ProofStage.Sprites) PartCatalog.Prewarm();
         _audio.LoadContent(Content);
         _cursor.LoadContent(Content);
@@ -136,9 +134,9 @@ public partial class LegendQuestGame : Game
     }
 
     /// <summary>
-    /// Gives everyone in the rooms and the cast who has no recipe of their own a look from the shared
-    /// parts (PartCatalog.Crowd), by the id the rooms ask for their picture by: so nobody is drawn as
-    /// the old pixel figures once the painted parts are there. Creatures keep their own pictures.
+    /// Gives everyone in the rooms and cast without their own recipe a look from the shared parts
+    /// (PartCatalog.Crowd), under the id the rooms use for their picture, so nobody is drawn as the
+    /// old pixel figures once the painted parts exist. Creatures keep their own pictures.
     /// </summary>
     private static void RegisterCrowds()
     {
@@ -156,8 +154,7 @@ public partial class LegendQuestGame : Game
         }
     }
 
-    /// <summary>Moves the proof run along if there is one, then updates the components (which is the screens and the sound), then F11 for full screen.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the proof run if there is one, updates the components (screens and audio), then handles F11 for full screen.</summary>
     protected override void Update(GameTime gameTime)
     {
         StartFrameTime();
@@ -173,8 +170,7 @@ public partial class LegendQuestGame : Game
         }
     }
 
-    /// <summary>Clears the canvas to the void, draws the screens and then the cursor on it, saves it if a shot is due, and puts it in the window.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Clears the canvas, draws the screens and then the cursor, saves a picture if one is due, and presents it to the window.</summary>
     protected override void Draw(GameTime gameTime)
     {
         _canvas.Begin(GraphicsDevice);

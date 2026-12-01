@@ -7,32 +7,32 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest;
 
 /// <summary>
-/// Drawing a line of text over its shadow, the dark smudge that goes behind text out on a map, and
-/// breaking a line into rows that fit. Shared by every screen that writes anything.
+/// Text helpers used by every screen: drawing a line over its shadow, the dark backing behind text
+/// on maps, and word wrapping.
 /// </summary>
 public static class Text
 {
-    /// <summary>Draws a line centred across the screen, over a hard offset shadow.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with.</param>
-    /// <param name="font">The SpriteFont to measure and render with.</param>
+    /// <summary>Draws a line centered across the screen, over a hard offset shadow.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
+    /// <param name="font">The SpriteFont to measure and draw with.</param>
     /// <param name="text">The text to draw.</param>
     /// <param name="y">Top of the line, in screen pixels.</param>
-    /// <param name="color">Colour of the text.</param>
-    /// <param name="shadow">Colour of the shadow behind it.</param>
+    /// <param name="color">Text color.</param>
+    /// <param name="shadow">Shadow color.</param>
     public static void DrawCentered(SpriteBatch spriteBatch, SpriteFont font, string text, float y, Color color, Color shadow) =>
         Draw(spriteBatch, font, text, LegendQuestGame.ScreenWidth / 2f, y, color, shadow, centred: true);
 
-    /// <summary>Draws a line against a point, over a hard offset shadow.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with.</param>
-    /// <param name="font">The SpriteFont to measure and render with.</param>
+    /// <summary>Draws a line aligned to a point, over a hard offset shadow.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
+    /// <param name="font">The SpriteFont to measure and draw with.</param>
     /// <param name="text">The text to draw.</param>
-    /// <param name="x">The left edge, the centre, or the right edge, depending on the flags.</param>
+    /// <param name="x">The left edge, center, or right edge, depending on the flags.</param>
     /// <param name="y">Top of the line, in screen pixels.</param>
-    /// <param name="color">Colour of the text.</param>
-    /// <param name="shadow">Colour of the shadow behind it.</param>
-    /// <param name="centred">True to centre the line on <paramref name="x"/>.</param>
+    /// <param name="color">Text color.</param>
+    /// <param name="shadow">Shadow color.</param>
+    /// <param name="centred">True to center the line on <paramref name="x"/>.</param>
     /// <param name="rightAligned">True to end the line at <paramref name="x"/>.</param>
-    /// <param name="width">The widest it may be, in screen pixels: a longer line is drawn smaller to fit, centred on its line's height. 0 for any width.</param>
+    /// <param name="width">Max width in screen pixels. Longer lines are scaled down to fit, centered vertically. 0 for no limit.</param>
     public static void Draw(SpriteBatch spriteBatch, SpriteFont font, string text, float x, float y,
         Color color, Color shadow, bool centred = false, bool rightAligned = false, float width = 0f)
     {
@@ -48,17 +48,17 @@ public static class Text
         spriteBatch.DrawString(font, text, position, color, 0f, Vector2.Zero, scale, SpriteEffects.None, Layers.Text);
     }
 
-    /// <summary>Draws a soft smudge round some text, so it reads over bright grass as well as the dark.</summary>
+    /// <summary>Draws a soft smudge behind text so it's readable over bright grass or dark ground.</summary>
     /// <remarks>
-    /// The glow texture drawn in the backing colour, cut in three: a round end each side and the
-    /// middle stretched between them, so a long line doesn't fade out at its ends the way one
-    /// stretched glow would. Needs a linear sampled batch, or the soft edge comes out in steps.
+    /// The glow texture in the backing color, cut in three: a round cap on each side and the middle
+    /// stretched between, so long lines don't fade at the ends like one stretched glow would. Needs a
+    /// linear-sampled batch or the soft edge shows steps.
     /// </remarks>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled, back to front.</param>
+    /// <param name="spriteBatch">The SpriteBatch to draw with, linear-sampled, back to front.</param>
     /// <param name="glow">The glow texture.</param>
-    /// <param name="area">The text and the room round it, in screen pixels. The round ends go outside this.</param>
-    /// <param name="ends">How wide each round end is, in screen pixels.</param>
-    /// <param name="color">The backing's colour, premultiplied, so scale it down to fade it.</param>
+    /// <param name="area">The text plus padding, in screen pixels. The round caps go outside this.</param>
+    /// <param name="ends">Width of each round cap, in screen pixels.</param>
+    /// <param name="color">Backing color, premultiplied, so scale it down to fade it.</param>
     public static void DrawBacking(SpriteBatch spriteBatch, Texture2D glow, Rectangle area, int ends, Color color)
     {
         int half = glow.Width / 2;
@@ -70,10 +70,10 @@ public static class Text
             color, 0f, Vector2.Zero, SpriteEffects.None, Layers.TextBacking);
     }
 
-    /// <summary>Breaks a line into rows that fit a width, at the spaces. A word wider than the width on its own gets a row to itself.</summary>
+    /// <summary>Word-wraps a line to fit a width. A word wider than the width gets its own row.</summary>
     /// <param name="text">The line.</param>
     /// <param name="font">The SpriteFont it'll be drawn in.</param>
-    /// <param name="width">The widest a row can be, in screen pixels.</param>
+    /// <param name="width">Max row width in screen pixels.</param>
     public static List<string> Wrap(string text, SpriteFont font, float width)
     {
         var rows = new List<string>();

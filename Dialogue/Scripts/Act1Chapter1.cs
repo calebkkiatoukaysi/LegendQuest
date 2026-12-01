@@ -5,31 +5,31 @@ namespace LegendQuest.Dialogue.Scripts;
 /// board in the Lantern Market.
 /// </summary>
 /// <remarks>
-/// A1-C1-01 and A1-C1-02 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1;
-/// this class keeps their flags by name, and Fennick's line for after. A1-C1-01 is two conversations either side of the fight with
-/// the Red Gulls (EncounterCatalog's a1-c1-01-gulls): every way into it ends with Grell sending the
-/// thugs at you, and winning it plays the rest. The flags change the docks as it goes: the thugs are
-/// gone once they're beaten, Grell once he's dealt with, and the Watch turns up.
+/// A1-C1-01 and A1-C1-02 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1.
+/// This class holds their flag names and Fennick's follow-up line. A1-C1-01 is two conversations
+/// around the Red Gulls fight (EncounterCatalog's a1-c1-01-gulls). Every path ends with Grell
+/// sending the thugs at you. The flags update the docks: the thugs leave once beaten, Grell once
+/// he's dealt with, and the Watch shows up.
 /// </remarks>
 public static class Act1Chapter1
 {
 
-    /// <summary>The Red Gulls are beaten: the thugs leave the docks.</summary>
+    /// <summary>The Red Gulls are beaten. The thugs leave the docks.</summary>
     public const string GullsBeaten = "red-gulls-beaten";
 
-    /// <summary>Grell's been dealt with one way or another: he leaves the docks.</summary>
+    /// <summary>Grell has been dealt with one way or another. He leaves the docks.</summary>
     public const string GrellGone = "grell-gone";
 
-    /// <summary>The flag A1-C1-01 sets when the Soul-Bound kicks Grell into the harbour.</summary>
+    /// <summary>Set in A1-C1-01 when the Soul-Bound kicks Grell into the harbor.</summary>
     public const string DockCruelty = "sb-dock-cruelty";
 
     /// <summary>The docks scene is over.</summary>
     public const string DocksDone = "a1-c1-01";
 
-    /// <summary>The quest board's been read and the Mirewood contract taken.</summary>
+    /// <summary>The quest board has been read and the Mirewood contract taken.</summary>
     public const string BoardRead = "a1-c1-02";
 
-    /// <summary>Fennick once the contract's taken.</summary>
+    /// <summary>Fennick after the contract is taken.</summary>
     public static readonly DialogueScript FennickAfter = new()
     {
         Id = "a1-c1-02-after",

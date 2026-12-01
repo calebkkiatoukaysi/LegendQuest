@@ -3,13 +3,10 @@ using System.Collections.Generic;
 
 namespace LegendQuest.Story;
 
-/// <summary>
-/// The things the story hands you: the trinkets, the relics and the letters.
-/// </summary>
+/// <summary>Story items: trinkets, relics and letters.</summary>
 /// <remarks>
-/// They go in the save as a list of ids until the inventory exists, which is when they get their
-/// pictures and stats. Kept as a table so a script handing over an item that doesn't exist is
-/// found when the game starts.
+/// Saved as a list of ids until the inventory exists, then they'll get pictures and stats. Kept as
+/// a table so a script giving an item that doesn't exist is caught at startup.
 /// </remarks>
 public static class KeyItems
 {
@@ -26,19 +23,17 @@ public static class KeyItems
 
     private static readonly Dictionary<string, KeyItem> ById = new();
 
-    /// <summary>Indexes the table.</summary>
-    /// <remarks>Throws on purpose, so a typo shows up when the game starts.</remarks>
+    /// <summary>Builds the lookup.</summary>
+    /// <remarks>Throws on purpose so a typo shows up at startup.</remarks>
     static KeyItems()
     {
         foreach (KeyItem item in Table)
             if (!ById.TryAdd(item.Id, item)) throw new InvalidOperationException($"Two key items are called {item.Id}.");
     }
 
-    /// <summary>Whether there's an item called this.</summary>
-    /// <param name="id">What a script calls it.</param>
+    /// <summary>Whether an item with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One item.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets an item by id. The id must exist.</summary>
     public static KeyItem Get(string id) => ById[id];
 }

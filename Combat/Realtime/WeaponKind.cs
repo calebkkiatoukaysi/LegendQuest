@@ -4,13 +4,13 @@ using LegendQuest.Items;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// How a fighter holds what they fight with, which picks their auto attack's clips
-/// (auto-&lt;kind&gt;-1, -2, -3), its swing timer, and the sound family of its blows.
+/// How a fighter holds their weapon. Picks the auto attack clips (auto-&lt;kind&gt;-1, -2, -3), the
+/// swing time, and the hit sound family.
 /// </summary>
-/// <remarks>Contract §2.3 and §4. The clip names are the kebab-case of these (WeaponKinds.Clip).</remarks>
+/// <remarks>Contract §2.3 and §4. Clip names use the kebab-case form (WeaponKinds.Clip).</remarks>
 public enum WeaponKind
 {
-    /// <summary>A sword, an axe, a mace in one hand.</summary>
+    /// <summary>A one-handed sword, axe or mace.</summary>
     OneHand,
 
     /// <summary>A greatsword, or anything heavy or two-handed that isn't ranged.</summary>
@@ -38,10 +38,10 @@ public enum WeaponKind
     Crossbow,
 }
 
-/// <summary>Working out a weapon kind, and its names and timers.</summary>
+/// <summary>Works out a weapon kind, plus its names and swing times.</summary>
 public static class WeaponKinds
 {
-    /// <summary>The swing timer of most weapons: 2.0 s (11-combat.md §2.5).</summary>
+    /// <summary>Swing time for most weapons: 2.0 s (11-combat.md §2.5).</summary>
     public const int SwingMs = 2000;
 
     /// <summary>Light and finesse weapons: 1.8 s.</summary>
@@ -53,8 +53,8 @@ public static class WeaponKinds
     /// <summary>Crossbows: 2.6 s.</summary>
     public const int CrossbowSwingMs = 2600;
 
-    /// <summary>Contract §4: the kind from what's in the main hand.</summary>
-    /// <param name="item">The main-hand item, or null for nothing.</param>
+    /// <summary>The kind from the main-hand item (contract §4).</summary>
+    /// <param name="item">The main-hand item, or null.</param>
     public static WeaponKind Of(ItemDefinition item)
     {
         if (item is null || item.Kind != ItemKind.Weapon) return WeaponKind.Unarmed;
@@ -69,10 +69,9 @@ public static class WeaponKinds
     }
 
     /// <summary>A party member's kind, from their main hand.</summary>
-    /// <param name="member">Who.</param>
     public static WeaponKind Of(PartyMember member) => Of(member.WornIn(EquipmentSlot.MainHand));
 
-    /// <summary>The swing timer a weapon gives, before haste: light and finesse 1.8 s, heavy and two-handed 2.4 s, crossbows 2.6 s, the rest 2.0 s.</summary>
+    /// <summary>Swing time for a weapon before haste: light and finesse 1.8 s, heavy and two-handed 2.4 s, crossbows 2.6 s, the rest 2.0 s.</summary>
     /// <param name="item">The main-hand weapon, or null.</param>
     public static int SwingOf(ItemDefinition item)
     {
@@ -83,8 +82,7 @@ public static class WeaponKinds
         return SwingMs;
     }
 
-    /// <summary>The kind as clip names write it: one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow.</summary>
-    /// <param name="kind">The kind.</param>
+    /// <summary>The kind as written in clip names: one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow.</summary>
     public static string Clip(WeaponKind kind) => kind switch
     {
         WeaponKind.OneHand => "one-hand",
@@ -98,12 +96,11 @@ public static class WeaponKinds
         _ => "crossbow",
     };
 
-    /// <summary>The auto attack's clip for the nth swing: auto-&lt;kind&gt;-1, -2, -3, then round again.</summary>
+    /// <summary>The auto attack clip for the nth swing: auto-&lt;kind&gt;-1, -2, -3, then repeat.</summary>
     /// <param name="kind">The kind.</param>
     /// <param name="swing">How many swings came before this one.</param>
     public static string AutoClip(WeaponKind kind, int swing) => $"auto-{Clip(kind)}-{swing % 3 + 1}";
 
-    /// <summary>Whether the kind shoots rather than swings, so its auto attack's blow is a release.</summary>
-    /// <param name="kind">The kind.</param>
+    /// <summary>True if the kind shoots instead of swings, so its auto attack's hit is a release.</summary>
     public static bool Shoots(WeaponKind kind) => kind is WeaponKind.Bow or WeaponKind.Crossbow;
 }

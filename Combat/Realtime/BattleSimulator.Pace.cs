@@ -6,25 +6,25 @@ using LegendQuest.Characters;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// How a fight felt, measured while it runs: the heartbeat of your auto attack, how often you pressed a
-/// skill and how often one was ready to press, how long a foe lasted once the party started on it, how
-/// long a boss spent in each phase, and how much of the foes' time each member held them under control.
+/// Measures how a fight felt while it runs: auto attack rhythm, how often you used a skill and how
+/// often one was ready, how long foes lasted once attacked, time in each boss phase, and how much of
+/// the foes' time each member kept them controlled.
 /// </summary>
 /// <remarks>
-/// 11-combat.md asks for fights that move at a steady pace: an auto about every 2 s, a skill to press
-/// every 1.5 to 3 s, an ordinary foe down in about 8 to 15 s of the party's fire, and a boss that lasts
-/// 75 to 180 s with every phase seen. A Pace watches one fight's events and samples it every 200 ms;
-/// PaceTally adds up many. Nothing here changes the fight.
+/// 11-combat.md wants a steady pace: an auto about every 2 s, a skill every 1.5-3 s, a normal foe
+/// down in about 8-15 s of party fire, and a boss lasting 75-180 s with every phase seen. A Pace
+/// watches one fight's events and samples every 200 ms; PaceTally sums many. Nothing here changes
+/// the fight.
 /// </remarks>
 internal sealed class Pace
 {
-    /// <summary>How often the fight is sampled, in fight time.</summary>
+    /// <summary>Sampling interval, in fight time.</summary>
     internal const int SampleMs = 200;
 
-    /// <summary>The longest gap between two of your autos that still counts as the heartbeat (a longer one is you walking, down, or busy).</summary>
+    /// <summary>Longest gap between your autos that still counts for the rhythm. Longer means walking, down or busy.</summary>
     internal const int LongestAutoGapMs = 6000;
 
-    /// <summary>What counts as holding a foe under control: it can't act, can't move, can't reach, or fights badly because of you.</summary>
+    /// <summary>Conditions that count as controlling a foe: it can't act, move or reach, or fights worse because of you.</summary>
     internal static readonly HashSet<ConditionId> Control = new()
     {
         ConditionId.Stunned, ConditionId.Frozen, ConditionId.Restrained, ConditionId.Prone, ConditionId.Slowed,
@@ -36,46 +36,46 @@ internal sealed class Pace
     private int _lastAutoMs = -1;
     private string _bossId;
 
-    /// <summary>The gaps between your autos that count, summed, and how many.</summary>
+    /// <summary>Total of the counted gaps between your autos, and how many.</summary>
     public long AutoGapMs;
     public int AutoGaps;
 
-    /// <summary>Your skill presses (not the auto, not the potion).</summary>
+    /// <summary>Your skill uses (not the auto or potion).</summary>
     public int Presses;
 
-    /// <summary>The Focus your presses cost, summed; your Focus at the first and last samples; and the presses your bar allows a second by cooldowns and the GCD alone, with its mean Focus cost.</summary>
+    /// <summary>Focus spent on your skills; your Focus at the first and last samples; and how many skills per second your bar allows by cooldowns and GCD alone, with their mean Focus cost.</summary>
     public long FocusSpent;
     public int FocusFirst = -1, FocusLast;
     public double BarRate, BarCost;
 
-    /// <summary>Samples you were standing in, and those of them with a skill (keys 2 to 5) you could press.</summary>
+    /// <summary>Samples where you were standing, and how many of them had a skill (keys 2-5) ready.</summary>
     public int StandingSamples;
     public int ReadySamples;
 
-    /// <summary>Your Focus over the samples you were standing in, summed, and how many of them found it at 95 or more (nothing to spend it on).</summary>
+    /// <summary>Your Focus summed over standing samples, and how many were at 95 or more (nothing to spend it on).</summary>
     public long FocusSum;
     public int FocusFullSamples;
 
-    /// <summary>Ordinary foes beaten (dead, knocked out or yielding), and the time from each one's first wound to its fall, summed.</summary>
+    /// <summary>Normal foes beaten (dead, knocked out or yielded), and total time from each one's first wound to its fall.</summary>
     public int FoesBeaten;
     public long FoeLifeMs;
 
-    /// <summary>The beaten ordinary foes' most hit points, summed; and the party's damage and the fight's length, for how long the whole party's fire takes to drop one.</summary>
+    /// <summary>Total max HP of beaten normal foes, plus party damage and fight length, for how long party fire takes to drop one.</summary>
     public long FoeMaxHp;
     public long PartyDamage;
     public int FightMs;
 
-    /// <summary>Samples of standing foes, and each member's share of them they held under control.</summary>
+    /// <summary>Samples of standing foes, and each member's share of them spent controlled.</summary>
     public long FoeSamples;
     public readonly Dictionary<string, long> ControlSamples = new(StringComparer.Ordinal);
 
-    /// <summary>Each member's healing by their skills, potions left out (a potion is nobody's role).</summary>
+    /// <summary>Each member's skill healing, not counting potions (potions aren't anyone's role).</summary>
     public readonly Dictionary<string, long> SkillHealing = new(StringComparer.Ordinal);
 
-    /// <summary>A boss's time in each of its phases, when it fell (empty otherwise).</summary>
+    /// <summary>A boss's time in each phase, if it fell (empty otherwise).</summary>
     public readonly List<int> PhaseMs = new();
 
-    /// <summary>Takes in one tick's events, and samples the fight when a sample is due.</summary>
+    /// <summary>Reads one tick's events and samples the fight when due.</summary>
     public void Observe(Battle battle, IReadOnlyList<BattleEvent> events)
     {
         Fighter you = battle.Leader ?? battle.Fighters.FirstOrDefault(f => f.Id == Origins.You && f.Kind == FighterKind.Member);
@@ -154,7 +154,7 @@ internal sealed class Pace
         }
     }
 
-    /// <summary>What your bar allows: each active skill but the auto and the ultimate pressed as often as its cooldown (or the GCD) lets it, and what that costs on average.</summary>
+    /// <summary>What your bar allows: each active skill except the auto and ultimate used as often as its cooldown (or the GCD) allows, and the average cost.</summary>
     private void Bar(Fighter you)
     {
         FocusFirst = you.Focus;
@@ -169,7 +169,7 @@ internal sealed class Pace
         BarCost = BarRate > 0 ? cost / BarRate : 0;
     }
 
-    /// <summary>Takes the fight's end: the party's damage and the length.</summary>
+    /// <summary>Records the fight's end: party damage and length.</summary>
     public void Finish(Battle battle)
     {
         FightMs = battle.NowMs;
@@ -184,7 +184,7 @@ internal sealed class Pace
         _phaseStarts.Add(atMs);
     }
 
-    /// <summary>The boss fell: how long each phase lasted, from the first wound in the first.</summary>
+    /// <summary>The boss fell: records how long each phase lasted, from the first wound.</summary>
     private void EndPhases(int atMs)
     {
         if (_firstHurtMs.TryGetValue(_bossId, out int firstWound) && _phaseStarts.Count > 0) _phaseStarts[0] = Math.Max(_phaseStarts[0], firstWound);
@@ -193,10 +193,10 @@ internal sealed class Pace
     }
 }
 
-/// <summary>Many fights' Paces, added up.</summary>
+/// <summary>Totals of many fights' Paces.</summary>
 internal sealed class PaceTally
 {
-    /// <summary>The least time a boss must spend in a phase for it to count as seen.</summary>
+    /// <summary>Minimum time a boss must spend in a phase for it to count as seen.</summary>
     internal const int PhaseSeenMs = 8000;
 
     private long _autoGapMs, _foeLifeMs, _foeSamples, _foeMaxHp, _partyDamage, _fightMs;
@@ -244,19 +244,19 @@ internal sealed class PaceTally
         }
     }
 
-    /// <summary>The mean time between your autos, in seconds (0 if none).</summary>
+    /// <summary>Average seconds between your autos (0 if none).</summary>
     public double AutoEvery => _autoGaps == 0 ? 0 : _autoGapMs / 1000.0 / _autoGaps;
 
-    /// <summary>The mean time between your skill presses while standing, in seconds (0 if none).</summary>
+    /// <summary>Average seconds between your skill uses while standing (0 if none).</summary>
     public double PressEvery => _presses == 0 ? 0 : _standing * (Pace.SampleMs / 1000.0) / _presses;
 
-    /// <summary>The share of your standing time with a skill ready to press.</summary>
+    /// <summary>Share of your standing time with a skill ready.</summary>
     public double ReadyShare => _standing == 0 ? 0 : _ready / (double)_standing;
 
     /// <summary>
-    /// How often your bar lets you press a skill, in seconds: its skills (not the auto or the ultimate)
-    /// each as often as its cooldown or the GCD allows, or as often as the Focus you earned pays for their
-    /// mean cost, whichever is slower. 0 with nothing on the bar but the auto.
+    /// How often your bar lets you use a skill, in seconds. Each skill (not auto or ultimate) as often as
+    /// its cooldown or GCD allows, or as often as your earned Focus pays for their mean cost, whichever
+    /// is slower. 0 if the bar only has the auto.
     /// </summary>
     public double AvailableEvery
     {
@@ -270,33 +270,33 @@ internal sealed class PaceTally
         }
     }
 
-    /// <summary>Your mean Focus while standing.</summary>
+    /// <summary>Your average Focus while standing.</summary>
     public double MeanFocus => _standing == 0 ? 0 : _focusSum / (double)_standing;
 
-    /// <summary>The share of your standing time with your Focus at 95 or more.</summary>
+    /// <summary>Share of your standing time with Focus at 95 or more.</summary>
     public double FocusFullShare => _standing == 0 ? 0 : _focusFull / (double)_standing;
 
-    /// <summary>The mean life of an ordinary foe from its first wound, in seconds (0 if none fell).</summary>
+    /// <summary>Average life of a normal foe from its first wound, in seconds (0 if none fell).</summary>
     public double FoeLasts => _foesBeaten == 0 ? 0 : _foeLifeMs / 1000.0 / _foesBeaten;
 
-    /// <summary>How long the whole party's fire takes to drop an ordinary foe, in seconds: its most hit points over the party's damage a second (0 if none fell).</summary>
+    /// <summary>Seconds for the whole party's fire to drop a normal foe: its max HP over party damage per second (0 if none fell).</summary>
     public double FoeUnderFire => _foesBeaten == 0 || _partyDamage == 0 ? 0 : _foeMaxHp / (double)_foesBeaten / (_partyDamage * 1000.0 / _fightMs);
 
-    /// <summary>Whether a boss fell in any of these fights.</summary>
+    /// <summary>True if a boss fell in any of these fights.</summary>
     public bool HadBoss => _bossFalls > 0;
 
-    /// <summary>A boss's mean seconds in each phase, over the fights it fell in.</summary>
+    /// <summary>A boss's average seconds in each phase, over the fights where it fell.</summary>
     public IEnumerable<double> PhaseSeconds => _phaseMs.Select(ms => _bossFalls == 0 ? 0 : ms / 1000.0 / _bossFalls);
 
-    /// <summary>The mean seconds from a boss's first wound to its fall.</summary>
+    /// <summary>Average seconds from a boss's first wound to its fall.</summary>
     public double BossLasts => PhaseSeconds.Sum();
 
-    /// <summary>The share of the boss's falls in which it spent at least PhaseSeenMs in every phase.</summary>
+    /// <summary>Share of boss falls where it spent at least PhaseSeenMs in every phase.</summary>
     public double AllPhasesSeen => _bossFalls == 0 ? 0 : _allSeen / (double)_bossFalls;
 
-    /// <summary>A member's healing by their skills over all these fights (potions left out).</summary>
+    /// <summary>A member's total skill healing over these fights (no potions).</summary>
     public long SkillHealing(string id) => _healing.TryGetValue(id, out long healed) ? healed : 0;
 
-    /// <summary>The share of the standing foes' time a member held one under their control.</summary>
+    /// <summary>Share of standing foes' time a member kept one controlled.</summary>
     public double ControlShare(string id) => _foeSamples == 0 ? 0 : (_control.TryGetValue(id, out long held) ? held : 0) / (double)_foeSamples;
 }

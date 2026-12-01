@@ -6,25 +6,24 @@ using LegendQuest.Items;
 namespace LegendQuest.Rules;
 
 /// <summary>
-/// Works out someone's armour class from what they're wearing.
+/// Works out someone's armor class from their gear.
 /// </summary>
 /// <remarks>
-/// The spec's table (6.5), which is the SRD 5.1's: the body armour's base, plus Dexterity (all of it
-/// in light armour or none, up to +2 in medium, none at all in heavy), plus every AcBonus worn: a
-/// shield's +2, a magic cloak's or ring's +1. With nothing on the body it's 10 plus Dexterity.
-/// Wearing armour you aren't trained in doesn't change it; it costs you in combat instead. Class
-/// features that add to it, like the Swordhand's Defence, are the combat engine's.
+/// The spec's table (6.5), same as the SRD 5.1: body armor base, plus Dexterity (all of it in light
+/// armor or none, up to +2 in medium, none in heavy), plus every worn AcBonus (a shield's +2, a magic
+/// cloak or ring's +1). With no body armor it's 10 + Dexterity. Untrained armor doesn't change AC;
+/// it costs you in combat instead. Class features that add AC, like the Swordhand's Defence, are
+/// handled by the combat engine.
 /// </remarks>
 public static class ArmourClass
 {
-    /// <summary>The AC of someone with nothing on, before their Dexterity.</summary>
+    /// <summary>AC with no armor, before Dexterity.</summary>
     public const int Unarmoured = 10;
 
-    /// <summary>Someone's AC, as they're dressed now.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>Someone's AC with their current gear.</summary>
     public static int Of(PartyMember member) => Of(member.Scores, member.Worn);
 
-    /// <summary>The AC someone with these scores would have in these things, for comparing before you equip something.</summary>
+    /// <summary>The AC for these scores and gear. Used to compare before equipping something.</summary>
     /// <param name="scores">Their ability scores.</param>
     /// <param name="worn">Everything they'd be wearing and holding.</param>
     public static int Of(AbilityScores scores, IEnumerable<ItemDefinition> worn)
@@ -42,10 +41,8 @@ public static class ArmourClass
         return body + bonuses;
     }
 
-    /// <summary>How much of someone's Dexterity a suit of armour lets count.</summary>
-    /// <remarks>Heavy armour's MaxDex is 0, and it ignores a Dexterity penalty as well as a bonus.</remarks>
-    /// <param name="armour">The armour.</param>
-    /// <param name="dexterity">Their Dexterity modifier.</param>
+    /// <summary>How much of someone's Dexterity modifier counts in a suit of armor.</summary>
+    /// <remarks>Heavy armor's MaxDex is 0, and it ignores a Dexterity penalty as well as a bonus.</remarks>
     private static int DexterityIn(ItemDefinition armour, int dexterity) => armour.MaxDex switch
     {
         null => dexterity,

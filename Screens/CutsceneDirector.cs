@@ -10,34 +10,32 @@ using LegendQuest.Story;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Plays a line's stage cues before the line shows (build plan §5): who's put where and who walks
-/// where, the clips, the camera, the fades, the sounds.
+/// Plays a line's stage cues before the line shows (build plan §5): placing and walking actors, clips,
+/// the camera, fades and sounds.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The timing is §5.2's. Everyone on the stage has a queue of their own: a cue waits for that
-/// person's last one to finish (only walking and a clip take any time), and cues on different
-/// people go together, so anim soulbound strike and anim crane die play at once. A cue on nobody in
-/// particular (a sound, a tint, a shake) goes the moment it comes. Fade, wait, backdrop, camera,
-/// travel-actor and slow are barriers: they wait for everything before them, and everything after
-/// waits for them. The line shows once nothing's left. Skip puts every cue still to come at its end
-/// at once, without its sound. A cue line's {if …} is looked at as the line comes up, and a cue
-/// whose conditions don't hold is left out.
+/// Timing follows §5.2. Each actor has their own queue: a cue waits for that actor's previous cue to
+/// finish (only walks and clips take time), and cues on different actors run together, so "anim
+/// soulbound strike" and "anim crane die" play at once. Cues on nobody (sound, tint, shake) run right
+/// away. Fade, wait, backdrop, camera, travel-actor and slow are barriers: they wait for everything
+/// before them, and everything after waits for them. The line shows when nothing is left. Skip jumps
+/// every remaining cue to its end, without sounds. A cue's {if …} is checked when the line comes up,
+/// and cues whose conditions fail are skipped.
 /// </para>
 /// <para>
-/// It keeps the clock and the order, and the world's left to an ICutsceneStage, so nothing here
-/// knows about tiles. The fade, the sounds and the music are its own (the dialogue screen draws
-/// the fade, over the painting and under the panel), and so is the slow, which slows its clock and
-/// the stage's together. Hold and drop go in the save's sockets. With no stage (the creation
-/// screen's scripts, which aren't on a map) a cue on the world does nothing, quietly; the
-/// fades, waits, sounds and backdrops still play. A cue that can't play (its words wrong, or
-/// someone or somewhere it names not here) goes in the error log and is skipped; the start-up check
-/// means that's only ever someone the flags have taken off the map.
+/// This class owns the clock and ordering; the world is left to an ICutsceneStage, so nothing here
+/// knows about tiles. Fades, sounds and music are handled here (the dialogue screen draws the fade
+/// over the painting and under the panel), and so is slow, which slows both this clock and the stage's.
+/// Hold and drop go in the save's sockets. With no stage (creation screen scripts, which aren't on a
+/// map) world cues quietly do nothing, but fades, waits, sounds and backdrops still play. A cue that
+/// can't play (bad syntax, or it names someone or somewhere not present) is logged and skipped; the
+/// startup check means that only happens for someone the flags removed from the map.
 /// </para>
 /// </remarks>
 public sealed class CutsceneDirector
 {
-    /// <summary>How long a tint takes to come over, in seconds (03b-world-art.md §5).</summary>
+    /// <summary>Tint fade time in seconds (03b-world-art.md §5).</summary>
     private const float TintSeconds = 0.6f;
 
     private readonly ICutsceneStage _stage;
@@ -45,41 +43,41 @@ public sealed class CutsceneDirector
     private readonly AudioManager _audio;
     private readonly string _script;
 
-    /// <summary>The cues still to come, in order.</summary>
+    /// <summary>Cues not started yet, in order.</summary>
     private readonly Queue<StageDirection> _pending = new();
 
-    /// <summary>The cues waiting for someone's last cue to finish, in order, with who they're on.</summary>
+    /// <summary>Cues waiting for an actor's previous cue to finish, in order, with the actors they're on.</summary>
     private readonly List<(StageDirection Cue, IReadOnlyList<string> Keys)> _waiting = new();
 
-    /// <summary>Everyone striking a clip's pose, and how much longer before their next cue can go.</summary>
+    /// <summary>Actors holding a clip pose, and time left before their next cue can run.</summary>
     private readonly Dictionary<string, float> _posing = new();
 
-    /// <summary>Everyone a walk's sent somewhere who isn't there yet, and who to face when they are, if anyone.</summary>
+    /// <summary>Actors still walking to where a walk sent them, and who to face on arrival, if anyone.</summary>
     private readonly HashSet<string> _walking = new();
     private readonly Dictionary<string, string> _faceAfter = new();
 
-    /// <summary>The barrier going on, if one is, and how long it's been going.</summary>
+    /// <summary>The current barrier, if any, and how long it's been running.</summary>
     private StageDirection _barrier;
     private float _barrierClock;
 
-    /// <summary>Where a fade starts from and goes to: 0 is clear and 1 black.</summary>
+    /// <summary>Fade start and end: 0 is clear, 1 is black.</summary>
     private float _fadeFrom;
     private float _fadeTo;
 
-    /// <summary>How fast the scene's clock runs: 1, or what a slow cue says.</summary>
+    /// <summary>Scene clock speed: 1, or whatever a slow cue sets.</summary>
     private float _speed = 1f;
 
-    /// <summary>Whether it's putting everything at its end for a skip, which plays no sounds.</summary>
+    /// <summary>Whether it's jumping everything to its end for a skip (no sounds).</summary>
     private bool _skipping;
 
-    /// <summary>Which line the cues are for, for the log.</summary>
+    /// <summary>Which line the cues belong to, for the log.</summary>
     private string _where;
 
-    /// <summary>Gets a conversation's cues ready to play.</summary>
-    /// <param name="stage">Where they play, or null for a conversation that isn't over a map.</param>
-    /// <param name="game">The game, for the cues' conditions and the sockets.</param>
-    /// <param name="audio">Where the sounds and the music go.</param>
-    /// <param name="script">The script's id, for the log.</param>
+    /// <summary>Sets up a conversation's cues.</summary>
+    /// <param name="stage">Where they play, or null for a conversation not over a map.</param>
+    /// <param name="game">The game, for cue conditions and sockets.</param>
+    /// <param name="audio">Where sounds and music go.</param>
+    /// <param name="script">The script id, for the log.</param>
     public CutsceneDirector(ICutsceneStage stage, SaveData game, AudioManager audio, string script)
     {
         _stage = stage;
@@ -88,19 +86,19 @@ public sealed class CutsceneDirector
         _script = script;
     }
 
-    /// <summary>Raised when a backdrop cue comes: whatever painting the line has goes up behind the scene now, not when the line shows.</summary>
-    /// <remarks>The script compiler has already put the backdrop's painting on the line (Painting), if it's one there is, so that's what goes up.</remarks>
+    /// <summary>Raised on a backdrop cue: the line's painting goes up behind the scene now instead of when the line shows.</summary>
+    /// <remarks>The script compiler already put the backdrop's painting on the line (Painting), if it exists, so that's what shows.</remarks>
     public event Action Backdrop;
 
-    /// <summary>How far faded to black the screen is, 0 to 1, from the fade cues.</summary>
+    /// <summary>How faded to black the screen is from fade cues, 0 to 1.</summary>
     public float Blackout { get; private set; }
 
-    /// <summary>Whether any cue is still to come or still going. The line waits for this to be false.</summary>
+    /// <summary>Whether any cue is still pending or running. The line waits until this is false.</summary>
     public bool Playing => _pending.Count > 0 || _waiting.Count > 0 || _barrier is not null || _posing.Count > 0 || _walking.Count > 0;
 
-    /// <summary>Starts a line's cues, or the closing's, after letting go of the poses the last line struck.</summary>
+    /// <summary>Starts a line's cues (or the closing cues), after releasing the last line's poses.</summary>
     /// <param name="cues">The cues, in order.</param>
-    /// <param name="where">Which line they're for, for the log: its id, or where it is in the script.</param>
+    /// <param name="where">Which line they're for, for the log: its id or its position in the script.</param>
     public void Play(IReadOnlyList<StageCue> cues, string where)
     {
         _where = where;
@@ -113,8 +111,8 @@ public sealed class CutsceneDirector
         Pump();
     }
 
-    /// <summary>Runs the clock a frame on: the stage, the fade, the poses, the walking, then whatever can start.</summary>
-    /// <param name="seconds">How long the frame was.</param>
+    /// <summary>Advances the clock: the stage, the fade, poses, walking, then starts whatever can start.</summary>
+    /// <param name="seconds">Frame length.</param>
     public void Update(float seconds)
     {
         float time = seconds * _speed;
@@ -137,7 +135,7 @@ public sealed class CutsceneDirector
         Pump();
     }
 
-    /// <summary>Puts every cue still to come or still going at its end, now: everyone where they were going, the fade done, the camera there. Sounds still to come don't play.</summary>
+    /// <summary>Jumps every pending or running cue to its end: actors at their targets, fade done, camera there. Pending sounds don't play.</summary>
     public void Skip()
     {
         if (!Playing) return;
@@ -147,14 +145,14 @@ public sealed class CutsceneDirector
         _skipping = false;
     }
 
-    /// <summary>The conversation's over: the stage lets go of what the scene put up for itself, and time goes back to its own speed.</summary>
+    /// <summary>The conversation is over: the stage releases what the scene added, and time goes back to normal speed.</summary>
     public void End()
     {
         _stage?.Wrap();
         _speed = 1f;
     }
 
-    /// <summary>Starts whatever can start: waiting cues whose people are free, then the next cues in order, up to a barrier that has to wait or one that's going.</summary>
+    /// <summary>Starts whatever can start: waiting cues whose actors are free, then the next cues in order, up to a barrier that must wait or is running.</summary>
     private void Pump()
     {
         while (true)
@@ -188,7 +186,7 @@ public sealed class CutsceneDirector
         }
     }
 
-    /// <summary>Starts the first waiting cue whose people are free and that no earlier waiting cue is ahead of.</summary>
+    /// <summary>Starts the first waiting cue whose actors are free and that no earlier waiting cue blocks.</summary>
     /// <returns>True if one started.</returns>
     private bool StartWaiting()
     {
@@ -204,7 +202,7 @@ public sealed class CutsceneDirector
         return false;
     }
 
-    /// <summary>Whether the barrier that's going is done: a fade or a wait when its seconds are up, the camera when it's there, the rest at once.</summary>
+    /// <summary>Whether the current barrier is done: fades and waits when their time is up, the camera when it arrives, the rest immediately.</summary>
     private bool BarrierDone() => _barrier.Verb switch
     {
         "fade" or "wait" => _barrierClock >= _barrier.Number,
@@ -212,13 +210,13 @@ public sealed class CutsceneDirector
         _ => true,
     };
 
-    /// <summary>Whether anyone's still busy with a cue, or a cue's waiting on them.</summary>
+    /// <summary>Whether any actor is busy with a cue, or a cue is waiting on them.</summary>
     private bool Busy() => _waiting.Count > 0 || _posing.Count > 0 || _walking.Count > 0;
 
-    /// <summary>Whether someone's still busy with a cue: walking, or striking a pose.</summary>
+    /// <summary>Whether an actor is busy with a cue: walking or holding a pose.</summary>
     private bool Busy(string key) => _posing.ContainsKey(key) || _walking.Contains(key);
 
-    /// <summary>Who a cue's on, one key each, for their queues: none for a cue on nobody, or with no stage. A light on an item is on whoever's holding it.</summary>
+    /// <summary>The actors a cue is on, one key each, for their queues. Empty for a cue on nobody or with no stage. A light on an item is on whoever is holding it.</summary>
     private IReadOnlyList<string> Keys(StageDirection cue)
     {
         if (_stage is null || cue.Actor is null || cue.Verb == "sigil") return Array.Empty<string>();
@@ -228,7 +226,7 @@ public sealed class CutsceneDirector
         return keys;
     }
 
-    /// <summary>Does what a cue does. During a skip, whatever it starts is put at its end straight away.</summary>
+    /// <summary>Runs a cue. During a skip, whatever it starts jumps to its end right away.</summary>
     private void Start(StageDirection cue, IReadOnlyList<string> keys)
     {
         switch (cue.Verb)
@@ -260,7 +258,7 @@ public sealed class CutsceneDirector
             case "board":
             case "reflection":
             case "trail":
-                // A wait is all clock; the board's on the line already (DialogueNode.Board); Legacy draws no reflection and no trail.
+                // A wait is just the clock; the board is already on the line (DialogueNode.Board); Legacy draws no reflection or trail.
                 break;
 
             case "hold":
@@ -276,7 +274,7 @@ public sealed class CutsceneDirector
         if (_skipping) Settle();
     }
 
-    /// <summary>Does a cue that's something on the stage.</summary>
+    /// <summary>Runs a cue that acts on the stage.</summary>
     private void OnStage(StageDirection cue, IReadOnlyList<string> keys)
     {
         switch (cue.Verb)
@@ -312,7 +310,7 @@ public sealed class CutsceneDirector
                 break;
 
             case "light":
-                // On someone, or on an item, which Legacy doesn't draw: whoever's holding it glows, and nobody if nobody is.
+                // On an actor, or on an item (which Legacy doesn't draw): whoever holds it glows, or nobody if nobody does.
                 foreach (string key in keys) _stage.Glow(key, cue.Glow);
                 if (keys.Count == 0 && !KeyItems.Exists(cue.Actor)) Missing(cue, cue.Actor);
                 break;
@@ -340,7 +338,7 @@ public sealed class CutsceneDirector
                 break;
 
             case "swap":
-                // An item's other pictures (Brannock's shield with more names) aren't drawn in Legacy.
+                // Alternate item images (Brannock's shield with more names) aren't drawn in Legacy.
                 if (KeyItems.Exists(cue.Actor) || Holder(cue.Actor) is not null) break;
                 if (keys.Count == 0) Missing(cue, cue.Actor);
                 else if (!_stage.Swap(cue.Actor, cue.Look)) Missing(cue, cue.Look);
@@ -371,7 +369,7 @@ public sealed class CutsceneDirector
         }
     }
 
-    /// <summary>Sends someone walking: to a spawn, or to beside someone, and then to face them.</summary>
+    /// <summary>Starts an actor walking: to a spawn, or next to someone and then facing them.</summary>
     private void Walk(StageDirection cue, IReadOnlyList<string> keys)
     {
         if (keys.Count == 0)
@@ -395,14 +393,14 @@ public sealed class CutsceneDirector
         }
     }
 
-    /// <summary>Keeps everyone a clip's on busy for as long as it takes.</summary>
+    /// <summary>Keeps the actors a clip is on busy for its duration.</summary>
     private void Pose(IReadOnlyList<string> keys, float seconds)
     {
         if (seconds <= 0f || _skipping) return;
         foreach (string key in keys) _posing[key] = seconds;
     }
 
-    /// <summary>Puts an item in a socket, or empties one, for everyone the cue's on: in the save, so it's there whatever draws them. Nothing's drawn for it in Legacy.</summary>
+    /// <summary>Puts an item in a socket, or empties one, for every actor the cue is on. It's stored in the save so it shows however they're drawn. Legacy draws nothing for it.</summary>
     private void Hold(StageDirection cue, IReadOnlyList<string> keys)
     {
         if (_stage is null) return;
@@ -421,7 +419,7 @@ public sealed class CutsceneDirector
         }
     }
 
-    /// <summary>Whoever on the stage is holding an item in one of their sockets, or null.</summary>
+    /// <summary>The actor on stage holding an item in a socket, or null.</summary>
     private string Holder(string item)
     {
         foreach ((string key, Dictionary<string, string> held) in _game.Sockets)
@@ -429,7 +427,7 @@ public sealed class CutsceneDirector
         return null;
     }
 
-    /// <summary>Where a camera cue looks: a spawn, or whoever it names.</summary>
+    /// <summary>Where a camera cue looks: a spawn, or the named actor.</summary>
     private Vector2? Where(string target)
     {
         if (_stage.TryGetSpawn(target, out Vector2 spawn)) return spawn;
@@ -437,14 +435,14 @@ public sealed class CutsceneDirector
         return null;
     }
 
-    /// <summary>Someone a walk sent somewhere has got there: they turn to whoever they walked up to.</summary>
+    /// <summary>An actor reached where a walk sent them: they turn to face whoever they walked up to.</summary>
     private void Arrived(string key)
     {
         _walking.Remove(key);
         if (_faceAfter.Remove(key, out string other) && _stage.Actors(other).Count > 0) _stage.FaceToward(key, other);
     }
 
-    /// <summary>Puts everything that's going at its end: the stage's walking and camera, and the poses.</summary>
+    /// <summary>Jumps everything running to its end: stage walking and camera, and poses.</summary>
     private void Settle()
     {
         _stage?.Finish();
@@ -455,7 +453,7 @@ public sealed class CutsceneDirector
     /// <summary>Logs a cue that can't play because someone or something it names isn't here.</summary>
     private void Missing(StageDirection cue, string id) => Log(cue.Cue, $"names {id}, who or which isn't here");
 
-    /// <summary>Writes a cue that can't play to the error log, the same way the start-up check words it.</summary>
+    /// <summary>Logs a cue that can't play, worded the same as the startup check.</summary>
     private void Log(StageCue cue, string problem) =>
         Console.Error.WriteLine($"Dialogue {_script}: {_where} has a cue, {cue.Verb} {string.Join(' ', cue.Args)}, that {problem}.");
 }

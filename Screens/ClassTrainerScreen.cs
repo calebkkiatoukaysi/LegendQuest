@@ -17,23 +17,22 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Popup. The Class Trainer (10-classes.md §4.2), and the party's Classes page: the party down the
-/// left, the classes in the middle, and the picked class on the right, with its role, what it's
-/// trained in, its seven skills (the ones the rank hasn't opened greyed, with the rank that does) and
-/// what pressing Enter would do.
+/// Popup for the Class Trainer (10-classes.md §4.2) and the party's Classes page. The party is on the
+/// left, classes in the middle, and the selected class on the right with its role, training, its seven
+/// skills (locked ones greyed with the rank that unlocks them) and what Enter would do.
 /// </summary>
 /// <remarks>
 /// <para>
-/// From a trainer (DialogueEffect.Train) the middle is what they teach, at their price per person, and
-/// each of the party shows whether they know it. Learning one pays, puts it in that person's classes at
-/// rank 1 and hands over its weapons (ClassChange.Learn); a class with a trial switches them to it and
-/// closes the screen for the trial to start (TrialChosen). A trainer whose Needs don't hold shows their
-/// NeedText instead of a price.
+/// From a trainer (DialogueEffect.Train) the middle lists what they teach at their per-person price,
+/// and each party member shows whether they know it. Learning a class pays, adds it at rank 1 and gives
+/// its weapons (ClassChange.Learn). A class with a trial switches them to it and closes the screen so
+/// the trial can start (TrialChosen). A trainer whose Needs aren't met shows their NeedText instead of
+/// a price.
 /// </para>
 /// <para>
-/// Opened on its own (K, or the CLASSES tab on the character sheet) the middle is every class the
-/// picked person knows, with its rank, and Enter switches to it (ClassChange.Equip), warning first, in
-/// the action line, about armour the class isn't trained in. Q and E change who's picked, as on the
+/// Opened directly (K, or the CLASSES tab on the character sheet) the middle lists every class the
+/// selected member knows, with its rank, and Enter switches to it (ClassChange.Equip), first warning in
+/// the action line about armor the class isn't trained in. Q and E change the selected member, like the
 /// other sheets.
 /// </para>
 /// </remarks>
@@ -41,21 +40,21 @@ public class ClassTrainerScreen : GameScreen
 {
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
 
-    /// <summary>The panel, and its three columns: the party, the classes, and the picked class.</summary>
+    /// <summary>The panel and its three columns: party, classes, and selected class.</summary>
     private static readonly Rectangle Panel = new(40, 24, 1520, 820);
     private static readonly Rectangle WhoColumn = new(80, 190, 300, 610);
     private static readonly Rectangle ClassColumn = new(400, 190, 400, 610);
     private static readonly Rectangle DetailColumn = new(830, 160, 690, 640);
 
-    /// <summary>How tall a row of the party and of the classes is, and the room between rows.</summary>
+    /// <summary>Row heights for the party and class lists, and the gap between rows.</summary>
     private const int WhoRow = 80, ClassRow = 92, RowGap = 6;
 
-    /// <summary>The line along the bottom of the screen, and how long a line about what's just happened stays up.</summary>
+    /// <summary>Y of the bottom line, and how long a status message stays up.</summary>
     private const float HintTop = 856f;
     private const float SayingSeconds = 3.5f;
     private const float SayingFade = 0.5f;
 
-    /// <summary>How many lines of the picked skill's description show under the list, and how far a skill's name starts in from its icon.</summary>
+    /// <summary>Lines of skill description shown under the list, and the name's indent from its icon.</summary>
     private const int DescriptionLines = 3;
     private const int IconRoom = 30;
 
@@ -63,14 +62,14 @@ public class ClassTrainerScreen : GameScreen
     private const string TrainerHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  LEARN OR SWITCH      ESC  ·  LEAVE";
     private const string ClassesHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  SWITCH      K  ·  CLOSE";
 
-    /// <summary>The rank each of a kit's seven opens at, in ClassKit.All's order.</summary>
+    /// <summary>The rank each of a kit's seven skills unlocks at, in ClassKit.All order.</summary>
     private static readonly int[] OpensAt =
     {
         1, 1, ClassRanks.Opens(ClassRanks.Skill2Rank), ClassRanks.Opens(ClassRanks.Skill3Rank), ClassRanks.Opens(ClassRanks.UltimateRank),
         ClassRanks.Opens(ClassRanks.PassiveRank), ClassRanks.Opens(ClassRanks.LastPassiveRank),
     };
 
-    /// <summary>The kit's seven in the order their ranks open them: the auto and skill 1, skills 2 and 3, the first passive, the ultimate, the last passive.</summary>
+    /// <summary>The kit's seven skills in unlock order: auto and skill 1, skills 2 and 3, first passive, ultimate, last passive.</summary>
     private static readonly int[] ByRank = { 0, 1, 2, 3, 5, 4, 6 };
 
     private readonly InputAction _close = new(new[] { Buttons.B, Buttons.Back }, new[] { Keys.Escape }, true);
@@ -83,7 +82,7 @@ public class ClassTrainerScreen : GameScreen
     private readonly InputAction _left = new(new[] { Buttons.DPadLeft, Buttons.LeftThumbstickLeft }, new[] { Keys.Left, Keys.A }, true);
     private readonly InputAction _right = new(new[] { Buttons.DPadRight, Buttons.LeftThumbstickRight }, new[] { Keys.Right, Keys.D }, true);
 
-    /// <summary>Which of the picked class's seven skills has its words under the list.</summary>
+    /// <summary>Which of the selected class's seven skills has its description shown under the list.</summary>
     private int _skill;
     private readonly SaveData _game;
     private readonly TrainerDefinition _trainer;
@@ -95,29 +94,29 @@ public class ClassTrainerScreen : GameScreen
     private SpriteFont _font;
     private SpriteFont _detailFont;
 
-    /// <summary>The classes in the middle, who's picked, and which class.</summary>
+    /// <summary>The classes in the middle, the selected member, and the selected class.</summary>
     private readonly List<ClassId> _classes = new();
     private int _member;
     private int _picked;
 
-    /// <summary>Where the action line is, to be clicked.</summary>
+    /// <summary>The action line's area, for clicking.</summary>
     private Rectangle _actionArea;
 
-    /// <summary>What's just happened, for the bottom line, its colour, and how long it's been up.</summary>
+    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
     private string _saying;
     private Color _sayingColour;
     private float _sayingAge;
 
-    /// <summary>Raised when someone's class or weapons changed, so the map can dress them again.</summary>
+    /// <summary>Raised when someone's class or weapons changed, so the map can redress them.</summary>
     public event Action Changed;
 
-    /// <summary>Raised as the screen closes for a trial: the trial's encounter id, and the place in the party of whoever takes it.</summary>
+    /// <summary>Raised when the screen closes for a trial: the trial's encounter id, and the party slot of whoever takes it.</summary>
     public event Action<string, int> TrialChosen;
 
     /// <summary>Opens the trainer screen, or the party's Classes page.</summary>
-    /// <param name="game">The game: its party, gold and bag.</param>
+    /// <param name="game">The game: party, gold and bag.</param>
     /// <param name="trainer">The trainer, or null for the Classes page.</param>
-    /// <param name="member">Who's picked first, by their place in the party.</param>
+    /// <param name="member">Party slot of the member selected first.</param>
     public ClassTrainerScreen(SaveData game, TrainerDefinition trainer, int member)
     {
         IsPopup = true;
@@ -133,10 +132,10 @@ public class ClassTrainerScreen : GameScreen
 
     private ClassId? PickedClass => _picked < _classes.Count ? _classes[_picked] : null;
 
-    /// <summary>The class picked in the middle, for the proof run.</summary>
+    /// <summary>The selected class, for the proof run.</summary>
     internal ClassId? Picked => PickedClass;
 
-    /// <summary>Picks a class in the middle, for the proof run, as a click on it would.</summary>
+    /// <summary>Selects a class in the middle like a click would, for the proof run.</summary>
     internal void ProofPick(ClassId id)
     {
         int at = _classes.IndexOf(id);
@@ -146,7 +145,7 @@ public class ClassTrainerScreen : GameScreen
     /// <summary>Does what Enter would, for the proof run.</summary>
     internal void ProofAct() => Act();
 
-    /// <summary>Loads the panel, the fonts and the skill icons.</summary>
+    /// <summary>Loads the panel, fonts and skill icons.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -161,7 +160,7 @@ public class ClassTrainerScreen : GameScreen
     /// <summary>Unloads everything.</summary>
     public override void Unload() => _content?.Unload();
 
-    /// <summary>Leaving, who and which class, the mouse, and Enter.</summary>
+    /// <summary>Closing, selecting member and class, the mouse, and Enter.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_close.Occurred(input) || _trainer is null && _classesKey.Occurred(input))
@@ -198,14 +197,14 @@ public class ClassTrainerScreen : GameScreen
         if (_act.Occurred(input)) Act();
     }
 
-    /// <summary>Runs the bottom line's clock.</summary>
+    /// <summary>Updates the bottom line's timer.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
         _sayingAge += (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
-    /// <summary>Draws the veil, the panel, the rows' backings and the skills' icons, then every word.</summary>
+    /// <summary>Draws the veil, panel, row backings and skill icons, then all the text.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch batch = ScreenManager.SpriteBatch;
@@ -228,9 +227,9 @@ public class ClassTrainerScreen : GameScreen
         batch.End();
     }
 
-    // Picking.
+    // Selection.
 
-    /// <summary>Picks someone in the party, and for the Classes page their classes, keeping the pick on the class they have on.</summary>
+    /// <summary>Selects a party member (and on the Classes page, refills their classes), keeping the class they have equipped selected.</summary>
     private void PickMember(int index)
     {
         _member = index;
@@ -238,7 +237,7 @@ public class ClassTrainerScreen : GameScreen
         _audio?.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Picks a class in the middle, if there's one there.</summary>
+    /// <summary>Selects a class in the middle, if there's one at that index.</summary>
     private void PickClass(int index)
     {
         if (index < 0 || index >= _classes.Count || index == _picked) return;
@@ -246,7 +245,7 @@ public class ClassTrainerScreen : GameScreen
         _audio?.Play(Sfx.MenuMove);
     }
 
-    /// <summary>The classes in the middle: the trainer's, or everything the picked person knows.</summary>
+    /// <summary>Fills the middle list: the trainer's classes, or everything the selected member knows.</summary>
     private void Refill()
     {
         ClassId? was = PickedClass;
@@ -264,9 +263,9 @@ public class ClassTrainerScreen : GameScreen
         _picked = was is ClassId keep && _classes.IndexOf(keep) is int at && at >= 0 ? at : 0;
     }
 
-    // Doing.
+    // Actions.
 
-    /// <summary>What Enter does for the picked person and class, in words, its colour, and whether it can be done.</summary>
+    /// <summary>What Enter does for the selected member and class: the text, its color, and whether it's allowed.</summary>
     private (string Text, Color Colour, bool CanDo) Action()
     {
         if (PickedClass is not ClassId id) return ("Nothing to learn here.", Palette.Note, false);
@@ -331,7 +330,7 @@ public class ClassTrainerScreen : GameScreen
         Changed?.Invoke();
     }
 
-    /// <summary>Switches the picked person to the class and closes the screen for its trial.</summary>
+    /// <summary>Switches the selected member to the class and closes the screen for its trial.</summary>
     private void StartTrial(ClassId id, string trial)
     {
         ClassChange.Equip(Member, id, _game.Bag);
@@ -340,10 +339,10 @@ public class ClassTrainerScreen : GameScreen
         TrialChosen?.Invoke(trial, _member);
     }
 
-    /// <summary>Whether a trial's been won: its Victory flag is up.</summary>
+    /// <summary>Whether a trial has been won (its Victory flag is set).</summary>
     private bool TrialWon(string trial) => EncounterCatalog.Get(trial).Victory is string flag && _game.Flags.Contains(flag);
 
-    /// <summary>The trainer's row for a class, or null on the Classes page.</summary>
+    /// <summary>The trainer's entry for a class, or null on the Classes page.</summary>
     private TrainerClass Taught(ClassId id)
     {
         if (_trainer is null) return null;
@@ -352,13 +351,13 @@ public class ClassTrainerScreen : GameScreen
         return null;
     }
 
-    // Laying out.
+    // Layout.
 
     private static Rectangle WhoRect(int i) => new(WhoColumn.Left, WhoColumn.Top + i * (WhoRow + RowGap), WhoColumn.Width, WhoRow);
 
     private static Rectangle ClassRect(int i) => new(ClassColumn.Left, ClassColumn.Top + i * (ClassRow + RowGap), ClassColumn.Width, ClassRow);
 
-    /// <summary>A row's backing: enamel, brighter and trimmed in gold when it's the one picked.</summary>
+    /// <summary>Draws a row's backing: enamel, brighter with a gold trim when selected.</summary>
     private void Backing(SpriteBatch batch, Rectangle row, bool picked, float alpha)
     {
         if (row.Bottom > Panel.Bottom - FormPanel.Padding) return;
@@ -368,7 +367,7 @@ public class ClassTrainerScreen : GameScreen
         batch.Draw(pixel, new Rectangle(row.Left, row.Top, 4, row.Height), Palette.Trim * alpha);
     }
 
-    /// <summary>Each skill's icon in front of its name, greyed while the rank's still to come.</summary>
+    /// <summary>Draws each skill's icon before its name, greyed while still locked.</summary>
     private void DrawIcons(SpriteBatch batch, float alpha)
     {
         if (PickedClass is not ClassId id) return;
@@ -377,7 +376,7 @@ public class ClassTrainerScreen : GameScreen
             _icons.Draw(batch, skill.Id, new Vector2(DetailColumn.Left, y + 2), scale, (locked ? Color.Gray * 0.45f : Color.White) * alpha);
     }
 
-    /// <summary>Where each of the picked class's seven skills goes, and whether its rank is still to come for the picked person.</summary>
+    /// <summary>Row position for each of the selected class's seven skills, and whether it's still locked for the selected member.</summary>
     private IEnumerable<(SkillDefinition Skill, float Y, bool Locked, int Index)> SkillRows(ClassId id)
     {
         IReadOnlyList<SkillDefinition> kit = SkillCatalog.Kit(id).All;
@@ -391,12 +390,12 @@ public class ClassTrainerScreen : GameScreen
         }
     }
 
-    /// <summary>Where the skills start, under the class's name, role and training.</summary>
+    /// <summary>Y where the skills start, below the class name, role and training.</summary>
     private float SkillsTop() => DetailColumn.Top + _font.LineSpacing + _detailFont.LineSpacing * 4 + 8;
 
     // Drawing.
 
-    /// <summary>The trainer's name and place (or CLASSES and whose), and the party's gold.</summary>
+    /// <summary>Draws the trainer's name and location (or CLASSES and whose), and the party's gold.</summary>
     private void DrawHeader(SpriteBatch batch, float alpha)
     {
         float top = Panel.Top + FormPanel.Padding;
@@ -407,7 +406,7 @@ public class ClassTrainerScreen : GameScreen
         Text.Draw(batch, _detailFont, Gold(_game.Gold).ToUpperInvariant(), Panel.Right - FormPanel.Padding, top, Palette.Gold * alpha, Palette.FormShadow * alpha, rightAligned: true);
     }
 
-    /// <summary>The party: each name, with their class and rank, and from a trainer whether they know the picked class.</summary>
+    /// <summary>Draws the party list: names with class and rank, and from a trainer, whether they know the selected class.</summary>
     private void DrawWho(SpriteBatch batch, float alpha)
     {
         Text.Draw(batch, _detailFont, "WHO", WhoColumn.Left, WhoColumn.Top - _detailFont.LineSpacing - 4, Palette.Heading * alpha, Palette.FormShadow * alpha);
@@ -424,7 +423,7 @@ public class ClassTrainerScreen : GameScreen
         }
     }
 
-    /// <summary>The classes: each name and role, and its price, or the picked person's rank in it.</summary>
+    /// <summary>Draws the class list: name and role, and the price or the member's rank in it.</summary>
     private void DrawClasses(SpriteBatch batch, float alpha)
     {
         string heading = _trainer is not null ? "TEACHES" : $"{Member.Name.ToUpperInvariant()} KNOWS";
@@ -449,7 +448,7 @@ public class ClassTrainerScreen : GameScreen
         }
     }
 
-    /// <summary>The picked class: its name, role and hit points, what it's trained in, its seven skills, and the action line.</summary>
+    /// <summary>Draws the selected class: name, role and HP, training, seven skills, and the action line.</summary>
     private void DrawDetail(SpriteBatch batch, float alpha)
     {
         if (PickedClass is not ClassId id)
@@ -485,7 +484,7 @@ public class ClassTrainerScreen : GameScreen
             bottom = top + _detailFont.LineSpacing;
         }
 
-        // The picked skill's words under the list: left and right, or the mouse, pick which.
+        // The selected skill's description under the list. Left/right or the mouse pick which.
         if (described is not null)
         {
             List<string> rows = Text.Wrap(described.Description.Replace("⁺", string.Empty), _detailFont, width);
@@ -510,7 +509,7 @@ public class ClassTrainerScreen : GameScreen
         }
     }
 
-    /// <summary>The rank a skill of a class's kit opens at.</summary>
+    /// <summary>The rank a skill in a class's kit unlocks at.</summary>
     private static int OpensAtOf(ClassId id, SkillDefinition skill)
     {
         IReadOnlyList<SkillDefinition> kit = SkillCatalog.Kit(id).All;
@@ -519,7 +518,7 @@ public class ClassTrainerScreen : GameScreen
         return 1;
     }
 
-    /// <summary>What a class is trained in, in a line: its armour, shields, and weapons.</summary>
+    /// <summary>A class's training on one line: armor, shields, and weapons.</summary>
     private static (string Armour, string Weapons) Training(ClassDefinition kind)
     {
         string armour = kind.ArmourUpTo switch
@@ -541,7 +540,7 @@ public class ClassTrainerScreen : GameScreen
         return (string.Join(", ", parts) + ".", "Fights with " + string.Join(" and ", weapons) + ".");
     }
 
-    /// <summary>What a skill costs in a fight, like "BONUS · 20 FOCUS · 9 S".</summary>
+    /// <summary>A skill's combat cost, like "BONUS · 20 FOCUS · 9 S".</summary>
     private static string Tag(SkillDefinition skill)
     {
         var parts = new List<string>
@@ -560,7 +559,7 @@ public class ClassTrainerScreen : GameScreen
         return string.Join(Separator, parts);
     }
 
-    /// <summary>The line along the bottom of the screen: what's just happened, fading back to the keys.</summary>
+    /// <summary>Draws the bottom line: the latest status message, fading back to the key hints.</summary>
     private void DrawBottomLine(SpriteBatch batch, float alpha)
     {
         if (_saying is not null && _sayingAge < SayingSeconds)
@@ -572,7 +571,7 @@ public class ClassTrainerScreen : GameScreen
         Text.DrawCentered(batch, _detailFont, _trainer is not null ? TrainerHint : ClassesHint, HintTop, Palette.Note * alpha, Palette.FormShadow * alpha);
     }
 
-    /// <summary>Puts a line on the bottom of the screen for a few seconds.</summary>
+    /// <summary>Shows a message on the bottom line for a few seconds.</summary>
     private void Say(string line, Color colour)
     {
         _saying = line;

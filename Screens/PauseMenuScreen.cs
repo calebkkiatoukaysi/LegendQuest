@@ -7,12 +7,12 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Escape while playing: RESUME, INVENTORY, JOURNAL, OPTIONS, HOW TO PLAY, or QUIT TO TITLE. It's a popup so
-/// the paused screen stays drawn underneath.
+/// The pause menu (Escape while playing): RESUME, INVENTORY, JOURNAL, OPTIONS, HOW TO PLAY, or QUIT
+/// TO TITLE. It's a popup so the paused screen still draws underneath.
 /// </summary>
 /// <remarks>
-/// The screen underneath stops itself while this has focus (the IsActive check in its Update),
-/// the same as The Black Box. SAVE and LOAD go on it once there's a game to save.
+/// The screen underneath pauses itself while this has focus (the IsActive check in its Update), same
+/// as The Black Box. SAVE and LOAD go here once there's a game to save.
 /// </remarks>
 public class PauseMenuScreen : MenuScreen
 {
@@ -33,7 +33,7 @@ public class PauseMenuScreen : MenuScreen
 
     private readonly FormPanel _panel = new();
 
-    /// <summary>The line under the heading: the usual one, or why something's missing (no saving mid-fight).</summary>
+    /// <summary>The line under the heading: the usual one, or why something is missing (no saving mid-fight).</summary>
     private readonly string _note;
 
     private SpriteFont _font;
@@ -42,10 +42,10 @@ public class PauseMenuScreen : MenuScreen
     private float _noteY;
 
     /// <summary>Builds the menu.</summary>
-    /// <param name="inventory">What INVENTORY does once the menu's closed, or null for a menu without it.</param>
-    /// <param name="note">The line under the heading, or null for the usual one. A fight uses it to say why there's no saving.</param>
-    /// <param name="lockDifficulty">Whether a fight's on, so OPTIONS holds the difficulty where it is.</param>
-    /// <param name="journal">What JOURNAL does once the menu's closed, or null for a menu without it.</param>
+    /// <param name="inventory">What INVENTORY does after the menu closes, or null to leave it out.</param>
+    /// <param name="note">The line under the heading, or null for the usual one. Fights use it to explain there's no saving.</param>
+    /// <param name="lockDifficulty">Whether a fight is on, so OPTIONS locks the difficulty.</param>
+    /// <param name="journal">What JOURNAL does after the menu closes, or null to leave it out.</param>
     public PauseMenuScreen(Action inventory = null, string note = null, bool lockDifficulty = false, Action journal = null)
     {
         _note = note ?? Note;
@@ -53,7 +53,7 @@ public class PauseMenuScreen : MenuScreen
         TransitionOnTime = FadeTime;
         TransitionOffTime = FadeTime;
 
-        // Torchlight keeps playing, ember is the way out.
+        // Torchlight color continues the game, ember color leaves.
         var resume = new MenuEntry(ResumeLabel, Palette.Torch);
         var options = new MenuEntry(OptionsLabel, Palette.Bone);
         var help = new MenuEntry(HelpLabel, Palette.Bone);
@@ -103,15 +103,14 @@ public class PauseMenuScreen : MenuScreen
         Audio.Play(Sfx.Pause);
     }
 
-    /// <summary>Pressing Escape again is the same as RESUME.</summary>
+    /// <summary>Escape again works like RESUME.</summary>
     protected override void OnCancel()
     {
         Audio.Play(Sfx.MenuBack);
         ExitScreen();
     }
 
-    /// <summary>Draws the veil, the panel and its lines, then the entries.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, the panel and its text, then the entries.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -132,14 +131,14 @@ public class PauseMenuScreen : MenuScreen
         base.Draw(gameTime);
     }
 
-    /// <summary>For the proof run, since it can't press keys: QUIT TO TITLE.</summary>
+    /// <summary>For the proof run, which can't press keys: QUIT TO TITLE.</summary>
     internal void ProofQuitToTitle() => QuitToTitle();
 
-    /// <summary>Goes back to the title, through the loading screen so everything under this fades out first.</summary>
+    /// <summary>Goes back to the title through the loading screen, so everything under this fades out first.</summary>
     private void QuitToTitle() =>
         LoadingScreen.Load(ScreenManager, null, new TitleBackgroundScreen(), new TitleScreen());
 
-    /// <summary>Sizes the panel to fit everything and centres it.</summary>
+    /// <summary>Sizes the panel to fit everything and centers it.</summary>
     private void LayOut()
     {
         float entries = -EntryGap;

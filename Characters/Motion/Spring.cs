@@ -3,16 +3,15 @@ using System;
 namespace LegendQuest.Characters.Motion;
 
 /// <summary>
-/// A second-order follower: a value that chases another the way a weight on a spring does, with a
-/// natural frequency, damping and response, for what hangs and swings (a skirt, a cape).
+/// A second-order follower: a value that chases a target like a weight on a spring. Used for
+/// things that hang and swing (a skirt, a cape).
 /// </summary>
 /// <remarks>
-/// The damped-spring form animators use for procedural secondary motion (t3ssel8r's "giving
-/// personality to procedural animations"): <c>y + k1·y' + k2·y'' = x + k3·x'</c>, with k1 = ζ/(πf),
-/// k2 = 1/(2πf)², k3 = rζ/(2πf). f is how quickly it answers (hertz), ζ how soon it settles (under 1
-/// overshoots and swings back), r how it starts (0 sluggish, 1 at once, over 1 anticipating). It's
-/// stepped semi-implicitly with k2 clamped to what the step can take, so a long frame can't make it
-/// blow up. A step of nothing leaves it where it is, so a hit-stop holds it.
+/// The damped-spring form from t3ssel8r's "giving personality to procedural animations":
+/// <c>y + k1·y' + k2·y'' = x + k3·x'</c>, with k1 = ζ/(πf), k2 = 1/(2πf)², k3 = rζ/(2πf).
+/// f is the speed (hertz), ζ the damping (under 1 overshoots), r the initial response (0 slow,
+/// 1 immediate, over 1 anticipates). Stepped semi-implicitly with k2 clamped so a long frame can't
+/// blow it up. A zero step leaves it alone, so hit-stop holds it.
 /// </remarks>
 public sealed class Spring
 {
@@ -20,10 +19,10 @@ public sealed class Spring
     private float _x, _y, _v;
     private bool _started;
 
-    /// <summary>A spring with its frequency, damping and response.</summary>
-    /// <param name="frequency">How quickly it answers, in hertz.</param>
-    /// <param name="damping">How soon it settles: under 1 it swings past and back.</param>
-    /// <param name="response">How it starts: 0 sluggish, 1 at once, more than 1 ahead of the move.</param>
+    /// <summary>Creates a spring.</summary>
+    /// <param name="frequency">Speed, in hertz.</param>
+    /// <param name="damping">Damping. Under 1 overshoots and swings back.</param>
+    /// <param name="response">Initial response: 0 slow, 1 immediate, over 1 anticipates.</param>
     public Spring(float frequency, float damping, float response = 0f)
     {
         float w = MathF.PI * 2f * frequency;
@@ -32,7 +31,7 @@ public sealed class Spring
         _k3 = response * damping / w;
     }
 
-    /// <summary>Puts it at a value at rest.</summary>
+    /// <summary>Sets it to a value at rest.</summary>
     public void Reset(float value)
     {
         _x = _y = value;
@@ -40,10 +39,10 @@ public sealed class Spring
         _started = true;
     }
 
-    /// <summary>Moves it on toward where it's chasing.</summary>
-    /// <param name="seconds">How long since the last update; nothing happens for none.</param>
-    /// <param name="target">Where it's chasing now.</param>
-    /// <returns>Where it is now.</returns>
+    /// <summary>Moves it toward the target.</summary>
+    /// <param name="seconds">Time since the last update. Nothing happens for zero.</param>
+    /// <param name="target">Current target.</param>
+    /// <returns>The new value.</returns>
     public float Update(float seconds, float target)
     {
         if (!_started) Reset(target);

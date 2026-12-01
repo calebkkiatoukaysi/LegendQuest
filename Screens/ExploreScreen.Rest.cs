@@ -7,34 +7,31 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Getting hit points back between fights: slowly as you go about (1% of the most each has every
-/// 2 s), and quickly while the party rests (R, out of a fight: everyone kneels and gets 5% of their
-/// most back every second, until they're full or you move).
+/// HP regen between fights. Walking around gives back 1% of max HP every 2 s. Resting (R, outside a
+/// fight) makes everyone kneel and get 5% back every second until they're full or you move.
 /// </summary>
 /// <remarks>
-/// Story/11-combat.md §2.6. It's what makes the fields (ExploreScreen.Field) something to fight over
-/// and over: a field fight heals nothing afterwards, as a story fight does. Resting stops when you
-/// walk (keys or a click), when someone talks to you, and when a fight starts, an aggressive field
-/// coming at you included. Party members only; whoever's waiting at camp is resting already.
+/// Story/11-combat.md §2.6. This is what makes fields (ExploreScreen.Field) replayable, since field
+/// fights don't heal afterwards like story fights do. Resting stops when you walk, when someone talks
+/// to you, or when a fight starts. Only party members regen; campers are already resting.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How often walking about gives back a share of everyone's most hit points, in seconds, and how big a share.</summary>
+    /// <summary>Regen while walking: interval in seconds and share of max HP.</summary>
     private const float RegenSeconds = 2f;
     private const float RegenShare = 0.01f;
 
-    /// <summary>How often resting gives back a share, in seconds, and how big a share.</summary>
+    /// <summary>Regen while resting: interval in seconds and share of max HP.</summary>
     private const float RestSeconds = 1f;
     private const float RestShare = 0.05f;
 
     private readonly InputAction _rest = new(Array.Empty<Buttons>(), new[] { Keys.R }, true);
 
-    /// <summary>Whether the party's resting, and how long since the last share came back.</summary>
+    /// <summary>Whether the party is resting, and time since the last tick.</summary>
     private bool _resting;
     private float _regenClock;
 
-    /// <summary>R out of a fight: the party kneels and rests, or gets up again. Says whether it took the key.</summary>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>R outside a fight starts or stops resting. Returns true if it used the key.</summary>
     private bool HandleRestInput(InputState input)
     {
         if (!_rest.Occurred(input) || InCombat || _talking) return false;
@@ -43,7 +40,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Everyone in the party down on one knee, if anyone's hurt.</summary>
+    /// <summary>Puts the party down on one knee, if anyone is hurt.</summary>
     private void StartResting()
     {
         if (!AnyoneHurt())
@@ -62,7 +59,7 @@ public partial class ExploreScreen
         _toast.Show("The party rests");
     }
 
-    /// <summary>Everyone back on their feet.</summary>
+    /// <summary>Stands everyone back up.</summary>
     private void StopResting()
     {
         if (!_resting) return;
@@ -71,8 +68,7 @@ public partial class ExploreScreen
         foreach (WalkerSprite walker in _walkers) walker.Release();
     }
 
-    /// <summary>Runs the hit points coming back a frame on, out of a fight: a share every few seconds, faster while resting; and ends a rest that's done or been broken.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Ticks HP regen outside fights (faster while resting) and ends a rest that's finished or interrupted.</summary>
     private void UpdateRest(GameTime gameTime)
     {
         if (InCombat || _talking || _resting && Leader.IsWalking)
@@ -100,7 +96,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Whether anyone in the party is short of their most hit points.</summary>
+    /// <summary>Whether anyone in the party is below max HP.</summary>
     private bool AnyoneHurt()
     {
         foreach (PartyMember member in _game.Party)

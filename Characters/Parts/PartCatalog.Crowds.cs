@@ -5,47 +5,45 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Everyone else in the painted art: a room's townsfolk and crowd, and the cast whose own recipe
-/// isn't made yet, each put together from the shared parts (a face from the set, a library hair,
-/// the everyday clothes of their trade, dyed) rather than drawn as the old pixel figures.
+/// Everyone else in the painted art: townsfolk, crowds, and cast members without their own recipe
+/// yet. Each is built from shared parts (a set face, a library hair, work clothes, dyed) instead of
+/// the old pixel figures.
 /// </summary>
 /// <remarks>
-/// A crowd look is worked out from who it's for (their id and name) and never changes, so the same
-/// deckhand is the same person every time: a man or a woman (by what their name says, else by
-/// chance), a face from the set of their age (a child for a brat, an elder for a grandmother), a
-/// hairstyle, clothes (their trade's, if their name says it: CrowdClothes), and skin, hair, eye and
-/// clothes colours. A child's or a Hearthling's is made small, a
-/// Stoneborn's stout. The game registers who needs one as it loads (Crowd), and ImportedArt.Get
-/// falls back to it (CrowdFigure), so the rooms, the scenes, the fights and the portraits all get it.
-/// Prewarm puts them together with the recipes, so a room doesn't stall to make them.
+/// A crowd look comes from the person's id and name and never changes, so the same deckhand looks
+/// the same every time. It picks a gender (from the name, else random), a face for their age (child
+/// for a brat, elder for a grandmother), a hairstyle, clothes (by trade if the name says: see
+/// CrowdClothes), and skin, hair, eye and clothing colors. Children and Hearthlings are small,
+/// Stoneborn are stout. The game registers who needs one while loading (Crowd), and ImportedArt.Get
+/// falls back to it (CrowdFigure), so rooms, scenes, fights and portraits all use it. Prewarm builds
+/// them with the recipes so rooms don't stall.
 /// </remarks>
 public static partial class PartCatalog
 {
-    /// <summary>The words in a name that say who someone is: a woman, a man, a child, someone old.</summary>
+    /// <summary>Words in a name that mark a woman, a man, a child, or someone old.</summary>
     private static readonly string[] WomanWords = { "woman", "wife", "girl", "lady", "maid", "mother", "sister", "widow", "matron", "grandmother", "granny", "aunt", "daughter", "nun", "queen", "duchess", "fishwife", "laundress", "seamstress", "barmaid", "her " };
     private static readonly string[] ManWords = { "man", "boy", "lad", "father", "brother", "son", "grandfather", "uncle", "king", "duke", "lord", "monk", "friar", "fisherman", "his " };
     private static readonly string[] ChildWords = { "child", "brat", "urchin", "boy", "girl", "kid", "lad ", "orphan", "little" };
     private static readonly string[] OldWords = { "old", "elder", "grand", "granny", "widow", "aged", "veteran" };
 
-    /// <summary>The faces of the set by age (Story/13 §4.0's order): child, then young, grown and old, for each base.</summary>
+    /// <summary>Set faces by age (Story/13 §4.0 order): child, young, grown and old, for each base.</summary>
     private static readonly int[] ChildFaces = { 1 }, YoungFaces = { 2, 3, 4 }, GrownFaces = { 3, 4, 5, 6, 7, 8 }, OldFaces = { 9, 10 };
 
-    /// <summary>The hairstyles a crowd wears, shorter for the men and longer for the women (both from the library, each on their own base).</summary>
+    /// <summary>Library hairstyles for crowds: shorter for men, longer for women (each on their own base).</summary>
     private static readonly int[] MenHairs = { 2, 3, 4, 5, 6, 7, 10, 13, 14, 17, 18, 19, 22, 24, 25, 26, 32, 42 };
     private static readonly int[] WomenHairs = { 15, 16, 18, 20, 21, 22, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 45 };
 
     /// <summary>
-    /// The clothes colours a crowd is dyed in (Swatches.Cloth's numbers), the everyday ones of a
-    /// harbour town: the main colour from the earthy and muted, the trim from those or a little
-    /// brighter. The vivid swatches are left to the cast and the player.
+    /// Crowd clothing dyes (Swatches.Cloth indexes), everyday harbor town colors: earthy, muted base
+    /// colors with slightly brighter trim. The vivid swatches are for the cast and the player.
     /// </summary>
     private static readonly int[] CrowdBases = { 4, 6, 7, 8, 11, 12, 14, 16, 17, 18, 19, 20, 22 };
     private static readonly int[] CrowdTrims = { 1, 4, 5, 6, 8, 9, 12, 16, 17, 18, 19, 20, 22 };
 
     /// <summary>
-    /// What a crowd wears by their trade, as their name gives it (Story/13 §5's everyday armors): a
-    /// deckhand a sailor's clothes, a porter a carrier's, a barmaid a tavern apron. Only what's painted
-    /// on their own base is worn; with none of their trade's, they wear the everyday clothes.
+    /// Crowd clothes by trade, from the name (Story/13 §5's everyday armors): a deckhand gets sailor
+    /// clothes, a porter a carrier's, a barmaid a tavern apron. Only clothes painted on their base are
+    /// used. Otherwise they get everyday clothes.
     /// </summary>
     private static readonly (string[] Words, string[] Clothes)[] Trades =
     {
@@ -65,7 +63,7 @@ public static partial class PartCatalog
         (new[] { "farmer", "farmhand", "woodcutter", "labourer", "worker", "gardener" }, new[] { "armor-villager-man", "armor-villager-woman", "armor-road" }),
     };
 
-    /// <summary>A child's clothes, an old townsfolk's, and everyone else's (the town's everyday, the townsfolk's twice as likely).</summary>
+    /// <summary>Clothes for children, old townsfolk, and everyone else (everyday town clothes, with townsfolk ones twice as likely).</summary>
     private static readonly string[] ChildClothes = { "armor-urchin", "armor-urchin-f", "armor-child-cove", "armor-child-cove-f" };
     private static readonly string[] OldClothes = { "armor-elder-coat", "armor-elder-woman" };
     private static readonly string[] EverydayClothes =
@@ -74,33 +72,32 @@ public static partial class PartCatalog
         "armor-road", "armor-tavern-m", "armor-clerk", "armor-clerk-f", "armor-trader", "armor-maid", "armor-refugee-woman", "armor-traveller", "armor-traveller-f",
     };
 
-    /// <summary>The morph of a child, and of the small and stout peoples (Story/13 §3.2).</summary>
+    /// <summary>Morphs for children and for the small and stout ancestries (Story/13 §3.2).</summary>
     private static readonly Morph ChildMorph = new(0.72f, 0.8f), SmallMorph = new(0.74f, 0.82f), StoutMorph = new(0.86f, 1.28f);
 
-    /// <summary>Who has a crowd look, by the id ImportedArt.Get is asked for, and what it is.</summary>
+    /// <summary>Crowd looks by the id ImportedArt.Get is called with.</summary>
     private static readonly Dictionary<string, Outfit> Crowds = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// Gives someone a crowd look if they need one: anyone who isn't a creature, whose own recipe
-    /// isn't there to put together. Their id is the one ImportedArt.Get is asked for them by.
+    /// Gives someone a crowd look if they need one: anyone who isn't a creature and has no recipe of
+    /// their own. The id is the one ImportedArt.Get will be called with.
     /// </summary>
     /// <param name="id">Who.</param>
-    /// <param name="name">What they're called, which says something about them.</param>
-    /// <param name="ancestry">Their people, if they've a look that says.</param>
+    /// <param name="name">Their name, which hints at who they are.</param>
+    /// <param name="ancestry">Their ancestry, if known.</param>
     public static void Crowd(string id, string name, Ancestry? ancestry = null)
     {
         if (id is null || _file is null || Crowds.ContainsKey(id) || _file.Recipes.ContainsKey(id) || PlayerFaces.Count == 0) return;
         if (CrowdOutfit(id, name ?? string.Empty, ancestry) is Outfit outfit) Crowds[id] = outfit;
     }
 
-    /// <summary>Someone's crowd figure, or null if they've none.</summary>
-    /// <param name="id">Who.</param>
+    /// <summary>Someone's crowd figure, or null if they don't have one.</summary>
     public static ImportedFigure CrowdFigure(string id) => id is not null && Crowds.TryGetValue(id, out Outfit outfit) ? Build(outfit) : null;
 
     /// <summary>The crowd looks, for Prewarm.</summary>
     private static IEnumerable<Outfit> CrowdOutfits => Crowds.Values;
 
-    /// <summary>A crowd look, the same every time for the same id and name; null if there's no base to put it on.</summary>
+    /// <summary>A crowd look, the same every time for the same id and name. Null if there's no base for it.</summary>
     private static Outfit CrowdOutfit(string id, string name, Ancestry? ancestry)
     {
         var dice = new Random(StableHash(id));
@@ -121,7 +118,7 @@ public static partial class PartCatalog
             string pick = "hair-" + hairs[dice.Next(hairs.Length)].ToString("00", System.Globalization.CultureInfo.InvariantCulture);
             if (Has(pick)) hair = pick;
         }
-        // An old man's hair now and then goes, or thins.
+        // Some old men are bald or thinning.
         if (old && !woman && dice.Next(3) == 0) hair = Has("hair-11") ? "hair-11" : hair;
 
         Morph morph = child ? ChildMorph : ancestry switch
@@ -130,7 +127,7 @@ public static partial class PartCatalog
             Ancestry.Stoneborn => StoutMorph,
             _ => new Morph(0.96f + (float)dice.NextDouble() * 0.08f, 0.94f + (float)dice.NextDouble() * 0.12f),
         };
-        // Grey for the old; otherwise any hair colour but the bright ones.
+        // Grey for the old, otherwise any non-bright hair color.
         int hairTint = old ? 9 + dice.Next(2) : 1 + dice.Next(7);
         var tints = new Tints(
             Swatches.Pick(Swatches.Skin, 1 + dice.Next(10)),
@@ -143,9 +140,8 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// What a crowd wears: a child's clothes, else their trade's (Trades), else an old townsfolk's,
-    /// else the everyday; each painted on their base, chosen by the dice. With nothing painted, the
-    /// stand-in (null with none of that either).
+    /// Picks crowd clothes: a child's, else their trade's (Trades), else an old townsfolk's, else
+    /// everyday. Only clothes painted on their base count. If none are painted, the stand-in (or null).
     /// </summary>
     private static string CrowdClothes(string name, string onBase, bool child, bool old, Random dice)
     {
@@ -164,7 +160,7 @@ public static partial class PartCatalog
         return pick.Count > 0 ? pick[dice.Next(pick.Count)] : StandIn(onBase)?.Id;
     }
 
-    /// <summary>A face of the set with one of these numbers, painted, chosen by the dice; null if none is.</summary>
+    /// <summary>A random painted set face with one of these numbers, or null if none are painted.</summary>
     private static string Painted(string prefix, int[] numbers, Random dice)
     {
         int start = dice.Next(numbers.Length);
@@ -183,7 +179,7 @@ public static partial class PartCatalog
         return false;
     }
 
-    /// <summary>A hash of a string that's the same in every run (string.GetHashCode isn't).</summary>
+    /// <summary>A string hash that's the same every run (string.GetHashCode isn't).</summary>
     private static int StableHash(string text)
     {
         unchecked

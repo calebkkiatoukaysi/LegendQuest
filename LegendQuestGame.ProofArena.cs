@@ -15,54 +15,53 @@ using LegendQuest.World;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's fight stages, each asked for by name and run on its own: Arena (story fights from
-/// the gulls to the sappers, and the fields), Boss (the Thornmother through her three phases) and
-/// Classes (seven classes in your place in the raid on Thornbridge, each pressing its skills).
+/// Fight stages of the proof run, each run alone when asked for by name: Arena (story fights from
+/// the gulls to the sappers, plus field fights), Boss (the Thornmother's three phases) and Classes
+/// (seven classes as you in the Thornbridge raid, each using its skills).
 /// </summary>
 /// <remarks>
 /// <para>
-/// <c>--proof &lt;dir&gt; Arena</c> (or Boss, or Classes) starts at that stage rather than the menus.
-/// Each bout is a fresh game made the way the story has it at that fight: you, the Soul-Bound and the
-/// companions who've joined by then, at LevelTable's level and the class rank the story's fights
-/// before it give (ClassRanks.ExpectedRank, as the simulator has it), in the room the fight's fought
-/// in, standing where the story leaves you, with the story's flags up to it. The save is made as the
-/// fight starts, so the room starts it as it loads, the way loading a save made mid-fight does; a
-/// field bout instead walks at an aggressive field until it comes at the party, or points at a
-/// sleeping construct and clicks it. The party's AI fights for everyone (ExploreScreen.ProofArena
-/// says what each bout films).
+/// <c>--proof &lt;dir&gt; Arena</c> (or Boss, or Classes) starts at that stage instead of the menus.
+/// Each bout is a fresh game set up the way the story has it at that fight: you, the Soul-Bound and
+/// the companions who've joined by then, at LevelTable's level and the class rank earlier fights
+/// give (ClassRanks.ExpectedRank, like the simulator), in the fight's room, where the story leaves
+/// you, with the story flags up to then. The save is made as the fight starts, so the room starts
+/// it on load like a mid-fight save. A field bout instead walks toward an aggressive enemy until it
+/// attacks, or clicks a sleeping construct. Party AI fights for everyone (ExploreScreen.ProofArena
+/// lists what each bout captures).
 /// </para>
 /// <para>
-/// The shots go in arena/, boss/, classes/ and field/, the frame runs in seq/. A bout that's lost is
-/// fought again on the next seed, at most ArenaTries times, with a line on the error stream each
-/// time; one that runs past ArenaLongest frames is given up on with a line, so the run never hangs.
+/// Pictures go in arena/, boss/, classes/ and field/, frame sequences in seq/. A lost bout is
+/// refought on the next seed, up to ArenaTries times, with a line on stderr each time. One that
+/// runs past ArenaLongest frames is skipped with a line, so the run never hangs.
 /// </para>
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>An environment variable that, when it's set, keeps only the bouts whose shots' paths have it in them ("field/", "sappers"), to look at a few again without the rest.</summary>
+    /// <summary>Env variable that, when set, keeps only bouts whose picture paths contain it ("field/", "sappers"), to rerun a few by themselves.</summary>
     private const string ArenaOnly = "LQ_ARENA_ONLY";
 
-    /// <summary>How many times a bout's fought before the run gives up on it, and the longest it runs, in drawn frames (three minutes).</summary>
+    /// <summary>Max tries per bout, and the longest a bout can run in drawn frames (three minutes).</summary>
     private const int ArenaTries = 3, ArenaLongest = 10800;
 
-    /// <summary>One bout: the fight, the room and where you stand in it (canvas pixels, as the zone files have it), the fight whose party it borrows, what it films, and you as another class at a rank, if so.</summary>
+    /// <summary>One bout: the fight, the room and your position in it (canvas pixels, like the zone files), the fight whose party it borrows, what it captures, and optionally you as another class at a rank.</summary>
     private sealed record ArenaBout(string Fight, string Zone, string Room, Vector2 Feet, string PartyAs, ArenaPlan Plan, string[] Flags,
         ClassId? YouAs = null, int Rank = 0);
 
-    /// <summary>The bouts of the stage that's running, which one it's on, its screen, how many times it's been fought, and its clock.</summary>
+    /// <summary>The current stage's bouts, the current bout, its screen, how many tries so far, and its timer.</summary>
     private List<ArenaBout> _bouts;
     private int _bout = -1;
     private ExploreScreen _arenaScreen;
     private int _arenaTries;
     private int _arenaFrames;
 
-    /// <summary>Starts the run at Arena, Boss or Classes when that's the part asked for.</summary>
+    /// <summary>Starts the run at Arena, Boss or Classes when that part is asked for.</summary>
     private void BeginArenaProof()
     {
         if (ProofLast is ProofStage.Arena or ProofStage.Boss or ProofStage.Classes or ProofStage.Advanced or ProofStage.Trainers) _proofStage = ProofLast;
     }
 
-    /// <summary>One frame of a fight stage: the next bout put up when the last is done, a lost one fought again, and the bout's step.</summary>
+    /// <summary>One frame of a fight stage: starts the next bout when the last is done, refights a lost one, and steps the current bout.</summary>
     private string ProofArena()
     {
         _bouts ??= Bouts(_proofStage).Where(each => Environment.GetEnvironmentVariable(ArenaOnly) is not string only || each.Plan.Prefix.Contains(only)).ToList();
@@ -99,20 +98,20 @@ public partial class LegendQuestGame
         return shot;
     }
 
-    /// <summary>Moves on to the next bout, with a line on the error stream about this one if there's something to say.</summary>
+    /// <summary>Moves to the next bout, logging a line to stderr about this one if needed.</summary>
     private void NextBout(string why)
     {
         if (why is not null) Console.Error.WriteLine($"proof: {_bouts[_bout].Plan.Prefix} ({_bouts[_bout].Fight}) {why}.");
         _arenaScreen = null;
     }
 
-    /// <summary>Takes every screen off.</summary>
+    /// <summary>Removes every screen.</summary>
     private void ClearScreens()
     {
         foreach (GameScreen screen in _screenManager.GetScreens()) _screenManager.RemoveScreen(screen);
     }
 
-    /// <summary>Puts the bout up: every screen off, a fresh game made for it, and its room on, on the bout's seed.</summary>
+    /// <summary>Starts the bout: removes every screen, makes a fresh game for it, and opens its room on the bout's seed.</summary>
     private void StartBout()
     {
         ClearScreens();
@@ -123,7 +122,7 @@ public partial class LegendQuestGame
         _screenManager.AddScreen(_arenaScreen);
     }
 
-    /// <summary>A fresh game for a bout: the party the story has by then, at its level and rank, in the bout's room with the story's flags, the bag's two potions, and the fight under way if the save starts it.</summary>
+    /// <summary>A fresh game for a bout: the story's party at that point at its level and rank, in the bout's room with the story flags, two potions in the bag, and the fight started if the save starts it.</summary>
     private static SaveData ArenaGame(ArenaBout bout)
     {
         List<PartyMember> party = BattleSimulator.Party(EncounterCatalog.Get(bout.PartyAs ?? bout.Fight), bout.YouAs);
@@ -157,28 +156,28 @@ public partial class LegendQuestGame
         return game;
     }
 
-    /// <summary>The bouts of a stage, in order.</summary>
+    /// <summary>A stage's bouts, in order.</summary>
     private static List<ArenaBout> Bouts(ProofStage stage) => stage switch
     {
         ProofStage.Arena => new List<ArenaBout>
         {
-            // The story's fights, each in its own room with the party it has by then; the gulls' melee filmed
-            // from Grell's first Hook Pull, to see how a crowd stands round its targets, and the raid's Hex.
+            // Story fights, each in its own room with the party the story has by then. The gulls' melee is
+            // captured from Grell's first Hook Pull to see how a crowd surrounds its targets, plus the raid's Hex.
             new("a1-c1-01-gulls", "docks", "harbourside", new Vector2(700, 770), null, new ArenaPlan { Prefix = "arena/gulls", FilmMove = "foe-hook-pull" }, Array.Empty<string>()),
             new("a1-c2-01-gloomfangs", "mirewood", "edge", new Vector2(1400, 760), null, new ArenaPlan { Prefix = "arena/gloomfangs" },
                 new[] { Act1Chapter1.GullsBeaten }),
             new("a1-c3-02-raid", "thornbridge", "river-edge", new Vector2(620, 740), null,
                 new ArenaPlan { Prefix = "arena/raid", FilmFoeSkills = new[] { "foe-hex" } },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.SuppliesDone }),
-            // Kael's duel on his shelf, his Smoke Bomb (from his second phase) and Cunning Disengage filmed.
+            // Kael's duel on his shelf, capturing his Smoke Bomb (from his second phase) and Cunning Disengage.
             new("a1-c4-02-kael", "old-crown-vault", "strongroom", new Vector2(2200, 740), null,
                 new ArenaPlan { Prefix = "arena/kael", FilmFoeSkills = new[] { "foe-smoke-bomb", "foe-cunning-disengage" } },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.RaidBeaten }),
             new("a1-c4-02-sappers", "old-crown-vault", "strongroom", new Vector2(2200, 740), null, new ArenaPlan { Prefix = "arena/sappers" },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.RaidBeaten, Act1Chapter4.KaelTruce }),
 
-            // The fields: the Mirewood's pack coming at the party on the path, back a minute after
-            // it's beaten; and a sleeping construct in the vault, pointed at and clicked.
+            // Field fights: the Mirewood pack attacking the party on the path, back a minute after it's beaten,
+            // and a sleeping construct in the vault that gets clicked.
             new("rnd-mirewood-gloomfangs", "mirewood", "deep", new Vector2(520, 770), "a1-c2-02-thornmother",
                 new ArenaPlan { Prefix = "field/wolves", Start = ArenaStart.Walk, WaitForRespawn = true },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.EdgeDone }),
@@ -187,8 +186,8 @@ public partial class LegendQuestGame
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter3.RaidBeaten }),
         },
 
-        // The Thornmother in her den, with the Lodge's wardens on the lip (Tamsin was told), through all
-        // three phases, her Thorn Burst filmed from its first telegraph.
+        // The Thornmother in her den with the Lodge's wardens on the edge (Tamsin was told), through all
+        // three phases, capturing her Thorn Burst from its first telegraph.
         ProofStage.Boss => new List<ArenaBout>
         {
             new("a1-c2-02-thornmother", "mirewood-quarry", "floor", new Vector2(1700, 760), null,
@@ -196,13 +195,13 @@ public partial class LegendQuestGame
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.LetterRead, EncounterCatalog.LodgeTold }),
         },
 
-        // Seven classes in your place in the raid on Thornbridge (the longest of Act 1's fights, with the
-        // most to hit and Mira and the Watch beside you), at rank 5 so the ultimate's on the bar, each
-        // pressing its four skills as soon as each can go; the first two classes' ultimates filmed, and
-        // the skills whose moves were made their own (a guard, a breath, a shield rapped), and again on a
-        // go with nobody stood over the leader if the first had somebody.
+        // Seven classes as you in the Thornbridge raid (Act 1's longest fight, with the most targets and
+        // Mira and the Watch with you), at rank 5 so the ultimate is on the bar. Each uses its four skills
+        // as soon as they're ready. Captures the first two classes' ultimates and the skills with their own
+        // moves (a guard, a breath, a shield rap), and reruns with nobody next to the leader if the first
+        // run had someone there.
         ProofStage.Classes => new[] { ClassId.Fighter, ClassId.Wizard, ClassId.Cleric, ClassId.Paladin, ClassId.Hemomancer, ClassId.LodgeRanger, ClassId.Warlock }
-            // LQ_CLASSES_ONLY=Fighter,Warlock runs only those (by ClassId's name), to look at a change quickly.
+            // LQ_CLASSES_ONLY=Fighter,Warlock runs only those (by ClassId name), to check a change quickly.
             .Where(cls => System.Environment.GetEnvironmentVariable("LQ_CLASSES_ONLY") is not string only
                 || only.Split(',').Contains(cls.ToString(), System.StringComparer.OrdinalIgnoreCase))
             .Select((cls, i) => new ArenaBout("a1-c3-02-raid", "thornbridge", "river-edge", new Vector2(620, 740), null,
@@ -220,8 +219,8 @@ public partial class LegendQuestGame
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.SuppliesDone }, cls, 5))
             .ToList(),
 
-        // The ten Act 1 advanced classes (10-classes.md §3.1) in the same raid at rank 5, each pressing
-        // its skills and its ultimate filmed.
+        // The ten Act 1 advanced classes (10-classes.md section 3.1) in the same raid at rank 5, each using
+        // its skills, with its ultimate captured.
         ProofStage.Advanced => new[]
             {
                 ClassId.Watchblade, ClassId.Netcaster, ClassId.Deckhand, ClassId.LodgeRanger, ClassId.Battlemage,
@@ -236,8 +235,8 @@ public partial class LegendQuestGame
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter2.ThornmotherBeaten, Act1Chapter3.SuppliesDone }, cls, 5))
             .ToList(),
 
-        // The trainers: Hale on the Harbourside, the Watchblade learned and its trial fought alone, and
-        // Tamsin in the Lantern Market, the Lodge Ranger learned; each switched to on the Classes page.
+        // The trainers: Hale on the Harbourside (learn Watchblade and fight its trial alone) and Tamsin in
+        // the Lantern Market (learn Lodge Ranger). Each is switched to on the Classes page.
         ProofStage.Trainers => new List<ArenaBout>
         {
             new("trial-watch", "docks", "harbourside", new Vector2(900, 760), "a1-c4-02-sappers",

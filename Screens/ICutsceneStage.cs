@@ -5,145 +5,144 @@ using LegendQuest.Dialogue;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Where a conversation's stage cues play out: whatever's under it with people and places on it.
-/// CutsceneDirector says what happens and when; this does it to the world.
+/// Where a conversation's stage cues play out: the screen under it, with its actors and places.
+/// CutsceneDirector decides what happens and when; this applies it to the world.
 /// </summary>
 /// <remarks>
-/// Everything goes through in the script's own words (an actor id, a spawn's name, a map's) and as
-/// world positions, never as tiles, so the tile maps and the side-on rooms that replace them can
-/// both be one. Anything that takes time (walking, the camera going somewhere, a tint coming over)
-/// is started by one call and goes on in Advance, so the director keeps the clock and can ask
-/// whether it's done. A call naming nobody on the stage does nothing; the director has already
-/// asked Actors and logged it.
+/// Everything uses the script's own names (actor ids, spawn names, map names) and world positions,
+/// never tiles, so both the old tile maps and the side-view rooms can implement it. Anything that
+/// takes time (walking, moving the camera, a tint fading in) is started by one call and continues in
+/// Advance, so the director owns the clock and can check when it's done. A call naming nobody on the
+/// stage does nothing; the director has already checked Actors and logged it.
 /// <para>
-/// Who an id names (build plan §5.4): you, soulbound, party (everyone in it) and both (you and the
-/// Soul-Bound); a companion by their origin id while they're in the party; someone on the map by
-/// their id, or by their cast id, which is everyone the map puts down as that one of the cast;
-/// copies by their number (royal-guard-2). An id that's a group (a cast id several stand as, or
-/// whoever a place cue made copies of) names all of them, and so does its plural (royal-guards).
+/// Actor ids (build plan §5.4): you, soulbound, party (everyone in it) and both (you and the
+/// Soul-Bound); a companion by origin id while in the party; a map NPC by id, or by cast id, which
+/// means everyone the map places as that cast member; copies by number (royal-guard-2). A group id
+/// (a cast id used by several NPCs, or the copies a place cue made) means all of them, and so does
+/// its plural (royal-guards).
 /// </para>
 /// </remarks>
 public interface ICutsceneStage
 {
-    /// <summary>Everyone an actor id names who's on the stage now, one key each, in a steady order. A key names that one person again: their origin id in the party, their id on the map, or a copy's.</summary>
-    /// <param name="id">The actor id, as a cue has it.</param>
-    /// <returns>Their keys, or none if nobody it names is here.</returns>
+    /// <summary>Everyone on stage an actor id refers to, one key each, in a stable order. A key refers to that one person again: their origin id in the party, their map id, or a copy's id.</summary>
+    /// <param name="id">The actor id from the cue.</param>
+    /// <returns>Their keys, or empty if nobody is here.</returns>
     IReadOnlyList<string> Actors(string id);
 
-    /// <summary>Where a spawn is, by its name.</summary>
+    /// <summary>Finds a spawn by name.</summary>
     /// <param name="name">The spawn's name.</param>
-    /// <param name="at">Where it is, in world pixels.</param>
-    /// <returns>False if there's no spawn called that here.</returns>
+    /// <param name="at">Its position, in world pixels.</param>
+    /// <returns>False if there's no spawn with that name here.</returns>
     bool TryGetSpawn(string name, out Vector2 at);
 
-    /// <summary>Where a place cue's spot is: a spawn, beside someone, on, before or over a prop or someone, or a free spot in the crowd.</summary>
-    /// <param name="spot">The spot, in the cue's words.</param>
-    /// <param name="at">Where it is, in world pixels.</param>
-    /// <returns>False if it names a spawn, a prop or someone that isn't here.</returns>
+    /// <summary>Finds a place cue's spot: a spawn, beside someone, on/before/over a prop or someone, or a free spot in the crowd.</summary>
+    /// <param name="spot">The spot from the cue.</param>
+    /// <param name="at">Its position, in world pixels.</param>
+    /// <returns>False if it names a spawn, prop or actor that isn't here.</returns>
     bool TryGetSpot(CueSpot spot, out Vector2 at);
 
-    /// <summary>Puts someone at a spot at once, turned the way it says (or the way a spawn faces, if it doesn't). Someone who isn't here but is one of the cast or the creatures is brought on; copies are made round the spot, numbered from 1.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="spot">Where.</param>
-    /// <param name="facing">Which way they face after, or null to leave it to the spot.</param>
-    /// <param name="copies">How many copies to make of them, or 0 for them alone.</param>
-    /// <returns>False if there was nobody to put there: they aren't here and can't be brought on, or the spot isn't.</returns>
+    /// <summary>Instantly places someone at a spot, facing the given way (or the spawn's facing if none). Absent cast members or creatures are spawned; copies are made around the spot, numbered from 1.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="spot">The spot.</param>
+    /// <param name="facing">Facing afterwards, or null to use the spot's.</param>
+    /// <param name="copies">How many copies to make, or 0 for just them.</param>
+    /// <returns>False if nobody could be placed: they aren't here and can't be spawned, or the spot doesn't exist.</returns>
     bool Place(string actor, CueSpot spot, CueFacing? facing, int copies);
 
-    /// <summary>Starts someone walking somewhere along the stage's own paths. A group goes to spots round it.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="to">Where, in world pixels.</param>
+    /// <summary>Starts someone walking to a point using the stage's pathfinding. A group walks to spots around it.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="to">The target, in world pixels.</param>
     void Walk(string actor, Vector2 to);
 
-    /// <summary>Whether someone's still on their way somewhere a walk sent them.</summary>
-    /// <param name="key">Who, by one of Actors' keys.</param>
+    /// <summary>Whether someone is still walking where a walk sent them.</summary>
+    /// <param name="key">One of the keys from Actors.</param>
     bool IsWalking(string key);
 
     /// <summary>Turns someone left or right.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="way">Which way.</param>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="way">The direction.</param>
     void Face(string actor, CueFacing way);
 
     /// <summary>Turns someone to face someone else.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="other">Who they face.</param>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="other">Who to face.</param>
     void FaceToward(string actor, string other);
 
-    /// <summary>Plays a clip on someone, toward someone or something if it says.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="clip">The clip's name.</param>
-    /// <param name="partner">Who or what it's at, or null.</param>
-    /// <returns>How long it takes, in seconds, before their next cue can go: 0 for a clip there's nothing to show for here.</returns>
+    /// <summary>Plays a clip on someone, aimed at someone or something if given.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="clip">The clip name.</param>
+    /// <param name="partner">The target, or null.</param>
+    /// <returns>Seconds before their next cue can run; 0 if the clip has nothing to show here.</returns>
     float Animate(string actor, string clip, string partner);
 
-    /// <summary>Lets go of the poses the last line's clips struck, as the next line's cues start. Someone downed stays down.</summary>
+    /// <summary>Releases the poses held from the last line's clips when the next line's cues start. Downed actors stay down.</summary>
     void EndGestures();
 
-    /// <summary>Someone saying their line moves with it, by the face it's said with (a hand that talks, a laugh, a shrug, a start), if they're standing here and no cue of the line has them doing something else.</summary>
-    /// <param name="speaker">Who's speaking, as the line names them.</param>
-    /// <param name="expression">The face it's said with (Expressions), or null for neutral.</param>
+    /// <summary>Plays a talking gesture for the line's expression (talking hand, laugh, shrug, start) if the speaker is standing here and no cue on the line has them doing something else.</summary>
+    /// <param name="speaker">The speaker, as the line names them.</param>
+    /// <param name="expression">The line's expression (Expressions), or null for neutral.</param>
     void Gesture(string speaker, string expression) { }
 
-    /// <summary>Puts a glow round someone, or takes it off.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="colour">The glow's colour, or null for none.</param>
+    /// <summary>Adds or removes a glow around someone.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="colour">Glow color, or null to remove it.</param>
     void Glow(string actor, Color? colour);
 
-    /// <summary>Makes someone a memory: there, but half seen.</summary>
-    /// <param name="actor">Who.</param>
+    /// <summary>Makes someone a memory: still there, but half transparent.</summary>
+    /// <param name="actor">The actor id.</param>
     void Echo(string actor);
 
-    /// <summary>Shows something that's hidden till it's wanted, or someone, at a place if it says.</summary>
-    /// <param name="thing">Its id on the map, or an actor id.</param>
-    /// <param name="at">Where, in world pixels, or null to leave it where it is.</param>
-    /// <returns>False if there's nothing called that here.</returns>
+    /// <summary>Shows a hidden object or actor, at a position if given.</summary>
+    /// <param name="thing">A map id or actor id.</param>
+    /// <param name="at">Position in world pixels, or null to leave it where it is.</param>
+    /// <returns>False if nothing with that id is here.</returns>
     bool Show(string thing, Vector2? at);
 
-    /// <summary>Hides something, or someone.</summary>
-    /// <param name="thing">Its id on the map, or an actor id.</param>
-    /// <returns>False if there's nothing called that here.</returns>
+    /// <summary>Hides an object or actor.</summary>
+    /// <param name="thing">A map id or actor id.</param>
+    /// <returns>False if nothing with that id is here.</returns>
     bool Hide(string thing);
 
-    /// <summary>Changes someone to another of their looks.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="look">The look's name: one of their Cast entry's, or their own id for the usual one.</param>
-    /// <returns>False if they haven't a look called that.</returns>
+    /// <summary>Switches someone to another of their looks.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="look">The look name: one from their Cast entry, or their own id for the default.</param>
+    /// <returns>False if they have no look with that name.</returns>
     bool Swap(string actor, string look);
 
-    /// <summary>Brings a tint over everything on the stage, or takes it off back to the stage's own.</summary>
+    /// <summary>Fades a tint over the whole stage, or back to the stage's own tint.</summary>
     /// <param name="colour">The tint, or null for the stage's own.</param>
-    /// <param name="seconds">How long it takes to come over.</param>
+    /// <param name="seconds">Fade duration.</param>
     void Tint(Color? colour, float seconds);
 
-    /// <summary>Starts the camera going to look at a point.</summary>
+    /// <summary>Starts moving the camera to look at a point.</summary>
     /// <param name="at">The point, in world pixels.</param>
     void Camera(Vector2 at);
 
-    /// <summary>Whether the camera's still on its way where Camera sent it.</summary>
+    /// <summary>Whether the camera is still moving to where Camera sent it.</summary>
     bool CameraMoving { get; }
 
     /// <summary>Shakes the stage.</summary>
-    /// <param name="strength">How hard, more than 0 and up to 3.</param>
+    /// <param name="strength">Strength, above 0 and up to 3.</param>
     void Shake(float strength);
 
-    /// <summary>Shows the Soul-Link's sigil on the screen in a state, or flashes it into one for a frame.</summary>
+    /// <summary>Shows the Soul-Link sigil in a state, or flashes it into one for a frame.</summary>
     /// <param name="state">The state.</param>
-    /// <param name="oneFrame">Whether it's only a flash, after which it goes back to how it was.</param>
+    /// <param name="oneFrame">Whether it's just a one-frame flash before going back.</param>
     void Sigil(SigilState state, bool oneFrame);
 
-    /// <summary>Takes someone to another map or zone mid-scene, onto a spawn there; you takes the whole party.</summary>
-    /// <param name="actor">Who.</param>
-    /// <param name="mapOrZone">Where to, by its id.</param>
+    /// <summary>Moves someone to another map or zone mid-scene, onto a spawn there. "you" moves the whole party.</summary>
+    /// <param name="actor">The actor id.</param>
+    /// <param name="mapOrZone">The destination id.</param>
     /// <param name="spawn">The spawn they arrive at.</param>
     void TravelActor(string actor, string mapOrZone, string spawn);
 
-    /// <summary>Runs everything that's going on a frame on: the walking, the clips, the camera, the tint, the shake.</summary>
-    /// <param name="seconds">How long the frame is, slowed if a slow cue says.</param>
+    /// <summary>Updates everything in progress: walking, clips, camera, tint and shake.</summary>
+    /// <param name="seconds">Frame length, slowed if a slow cue is active.</param>
     void Advance(float seconds);
 
-    /// <summary>Puts everything that's going on at its end at once: everyone walking where they were going, the camera there, the tint over. For a skip.</summary>
+    /// <summary>Jumps everything in progress to its end: walkers at their targets, camera there, tint done. Used for skipping.</summary>
     void Finish();
 
-    /// <summary>The scene's over: lets go of every pose, glow, echo and sigil it put up. Where people were put and the tint stay.</summary>
+    /// <summary>The scene is over: releases every pose, glow, echo and sigil it added. Positions and tint stay.</summary>
     void Wrap();
 }

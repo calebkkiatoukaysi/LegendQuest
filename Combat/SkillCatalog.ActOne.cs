@@ -3,16 +3,16 @@ using LegendQuest.Combat.Realtime;
 
 namespace LegendQuest.Combat;
 
-/// <summary>Act 1's ten advanced classes' kits (10-classes.md §3.1), converted to real time by 11-combat.md §4.2 and §4.3.</summary>
+/// <summary>Kits for Act 1's ten advanced classes (10-classes.md §3.1), converted to real time per 11-combat.md §4.2 and §4.3.</summary>
 /// <remarks>
-/// As SkillCatalog.Base.cs: each line of a table is one row, in the table's order, "until your next
-/// turn" is 3 s, "N turns" N × 3 s, "the back row" a 40 px knockback, "the front row" the foes within
-/// 60 px in front, "any row" long reach. Where a line needs more than that, the row's Description
-/// says what it does now.
+/// Same as SkillCatalog.Base.cs: one row per table line, in table order. "Until your next turn" is
+/// 3 s, "N turns" is N × 3 s, "the back row" is a 40 px knockback, "the front row" is foes within
+/// 60 px in front, and "any row" is long reach. When a line needs more than that, the row's
+/// Description says what it does now.
 /// </remarks>
 public static partial class SkillCatalog
 {
-    /// <summary>Act 1's advanced classes' rows: the Watchblade to the Wayfarer.</summary>
+    /// <summary>Rows for Act 1's advanced classes, Watchblade through Wayfarer.</summary>
     private static IEnumerable<SkillDefinition> ActOneClasses()
     {
         // Watchblade (Captain Hale): defender and controller, Momentum, double threat.
@@ -402,7 +402,7 @@ public static partial class SkillCatalog
             Description = "Once a fight, drop to 1 hit point instead of 0.",
         };
 
-        // Ember Mender (Mira): healer who cauterises, Devotion.
+        // Ember Mender (Mira): healer who cauterizes, Devotion.
         yield return new()
         {
             Id = "ember-mender-cinder", Name = "Cinder", Class = ClassId.EmberMender, Kind = SkillKind.Auto, Range = SkillRange.Long, Projectile = DamageType.Fire,

@@ -18,63 +18,58 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// A fight in the room you're in: starting one where everyone stands, and how it ends, with the
-/// loot, the experience, the class points and the levels and the conversation after, or the
-/// conversation for a fight you were allowed to lose, or game over with what the difficulty offers.
+/// Fights in the current room: starting one where everyone stands, and ending it with loot, XP, class
+/// points, level-ups and the follow-up conversation, or the loss conversation for a losable fight, or
+/// game over with the difficulty's options.
 /// </summary>
 /// <remarks>
 /// <para>
-/// There's no arena and nobody walks to a slot (Story/11-combat.md §2.1): a conversation ends with
-/// DialogueEffect.Fight and the fight starts when it's over, in place. The game's autosaved first, so
-/// a lost fight can be fought again. BattleRoster says who's in it; everyone standing in the room
-/// fights from where their feet are (the party, the room's people who turn, the guests who are
-/// here), and the foes and guests who aren't here turn up at the encounter's places on the floor
-/// (BattleFloor builds the arena from the room's band and fight range). The Battle is made with the
-/// difficulty, the story's flags, the bag, the room's dark and sky, you as the leader, and a seed
-/// (the proof run's own, so its fights replay). While it's on the room's ways out, doors, triggers
-/// and scenes wait; anyone standing about who isn't in it steps back to the far edge of the floor to
-/// watch a fight to yield, or leaves by the nearest edge of the room for one that can kill, and both
-/// come back after. Whoever of the party sits it out steps back and watches.
+/// There's no separate arena and nobody walks to a slot (Story/11-combat.md §2.1). A conversation ends
+/// with DialogueEffect.Fight and the fight starts in place when it closes. The game autosaves first so
+/// a lost fight can be retried. BattleRoster says who's in it. Everyone in the room fights from where
+/// they stand (party, NPCs who turn hostile, guests present), and absent foes and guests appear at the
+/// encounter's spots (BattleFloor builds the arena from the room's band and fight range). The Battle
+/// gets the difficulty, story flags, bag, room darkness and sky, you as leader, and a seed (the proof
+/// run's own, so its fights replay). During the fight exits, doors, triggers and scenes wait. Bystanders
+/// step back to the back edge to watch a non-lethal fight, or leave by the nearest room edge for a
+/// lethal one, and come back after. Benched party members step back and watch.
 /// </para>
 /// <para>
-/// The fight itself is in partials of its own: ExploreScreen.CombatLoop steps the engine and places
-/// everyone, ExploreScreen.CombatCues is what each thing that happens looks and sounds like on the
-/// one it happens to, ExploreScreen.CombatInput is the mouse and the keys, ExploreScreen.CombatHudView
-/// turns the fight into the HUD's views, ExploreScreen.CombatDraw draws it, ExploreScreen.CombatCards
-/// says what someone is, ExploreScreen.CombatAllies has the supports and the guests,
-/// ExploreScreen.CombatTutorial teaches it, and ExploreScreen.CombatProof drives it for the proof run.
-/// Nobody in the party dies for good: everyone's back up on 1 HP when it's won, or when a fight that's
-/// allowed to be lost is. A foe who dies leaves the room for the rest of the visit; its presence flag
-/// keeps it gone after.
+/// The rest is in other partials: CombatLoop steps the engine and places fighters, CombatCues plays
+/// each event's visuals and sounds, CombatInput handles mouse and keys, CombatHudView builds the HUD
+/// views, CombatDraw draws it, CombatCards is the hover card, CombatAllies has supports and guests,
+/// CombatTutorial teaches it, and CombatProof drives it for the proof run. Party members never die
+/// permanently: everyone gets up on 1 HP after a win or after losing a losable fight. A foe that dies
+/// leaves the room for the rest of the visit; its presence flag keeps it gone after.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>The most anyone standing about takes to step back out of the fight's way or leave the room, and to come back once it's over.</summary>
+    /// <summary>Min and max time for bystanders to step out of the way or leave the room, and to come back after.</summary>
     private const float StandBackLeast = 0.35f;
     private const float StandBackMost = 1.6f;
 
-    /// <summary>How far onto the floor from its back edge they stand to watch, in world pixels.</summary>
+    /// <summary>How far in from the back edge of the floor bystanders stand to watch, in world pixels.</summary>
     private const float StandBackInset = 1f;
 
     /// <summary>How far past the room's edge someone leaving a lethal fight walks, in world pixels, so they're off the floor.</summary>
     private const float EdgeOut = 24f;
 
-    /// <summary>How long someone who turns up takes to fade in.</summary>
+    /// <summary>Fade-in time for someone appearing in a fight.</summary>
     private const float ArriveSeconds = 0.5f;
 
-    /// <summary>What the pause menu says in a fight, instead of its usual line.</summary>
+    /// <summary>Pause menu text during a fight, instead of the usual line.</summary>
     private const string NoSaving = "NO SAVING MID-FIGHT: THE AUTOSAVE IS FROM JUST BEFORE IT.";
 
-    /// <summary>The panel's headings at the end.</summary>
+    /// <summary>End panel headings.</summary>
     private const string VictoryHeading = "VICTORY";
     private const string DefeatHeading = "DEFEAT";
 
-    /// <summary>The meter that darkens the world in the second act, and the stage from which the sun's failing counts as dark for the skills that care (Story/05-script-act2.md).</summary>
+    /// <summary>The meter that darkens the world in Act 2, and the stage from which it counts as dark for skills that care (Story/05-script-act2.md).</summary>
     private const string EclipseMeter = "eclipse-stage";
     private const int EclipseDark = 3;
 
-    /// <summary>The fight's sheets, and everything on the screen that's only there in a fight.</summary>
+    /// <summary>Combat sprite sheets, and all the fight-only screen parts.</summary>
     private readonly CombatArt _combatArt = new();
     private readonly CombatEffects _effects = new();
     private readonly DamagePopups _popups = new();
@@ -86,56 +81,56 @@ public partial class ExploreScreen
     private readonly SupportBanner _supportBanner = new();
     private readonly CombatResult _result = new();
 
-    /// <summary>Everyone fighting's figure, by their id in the fight: the party's own walkers, the room's people who turned, and anyone who turned up.</summary>
+    /// <summary>Every fighter's sprite by fight id: party walkers, NPCs who turned, and anyone who appeared.</summary>
     private readonly Dictionary<string, WalkerSprite> _fighters = new();
 
-    /// <summary>The figures of those who turned up for the fight (a foe, a guest or a support from nowhere), which aren't anyone in the room, so the fight draws and runs them itself.</summary>
+    /// <summary>Sprites for fighters who appeared from nowhere (foes, guests, supports). They aren't room NPCs, so the fight draws and updates them itself.</summary>
     private readonly List<WalkerSprite> _spawned = new();
 
-    /// <summary>The room's people who died in a fight, as room/id, kept out of their room for the rest of this visit to the zone (RefreshPresence leaves them out).</summary>
+    /// <summary>Room NPCs killed in a fight, as room/id. Kept out of their room for the rest of this zone visit (RefreshPresence skips them).</summary>
     private readonly HashSet<string> _fallen = new();
 
-    /// <summary>Everyone in the room who stepped back out of the fight's way or left the room, and where they were standing before, to go back to.</summary>
+    /// <summary>Bystanders who stepped back or left the room, and where they stood, to go back to.</summary>
     private readonly Dictionary<Npc, Vector2> _standingBack = new();
 
-    /// <summary>Whoever of the party's sitting the fight out, and where they were standing before.</summary>
+    /// <summary>Benched party members, and where they stood.</summary>
     private readonly Dictionary<WalkerSprite, Vector2> _benched = new();
 
-    /// <summary>Which way each figure turns once it's got where it was walking out of the fight's way.</summary>
+    /// <summary>Which way each sprite faces once it reaches its spot out of the fight's way.</summary>
     private readonly Dictionary<WalkerSprite, Direction> _restFacing = new();
 
-    /// <summary>The names of those of the party who got up when it was over, for a line each once the panel's gone.</summary>
+    /// <summary>Names of party members who got back up after the fight, for a line each once the panel closes.</summary>
     private readonly List<string> _backUp = new();
 
-    /// <summary>The fight, or null when there's none.</summary>
+    /// <summary>The current fight, or null.</summary>
     private Battle _battle;
     private EncounterDefinition _encounter;
 
-    /// <summary>The difficulty this fight's fought on: the setting (Balanced under the proof run), or Story if it's being fought again on Story.</summary>
+    /// <summary>Difficulty for this fight: the setting (Balanced in the proof run), or Story if retrying on Story.</summary>
     private Difficulty _fightDifficulty;
 
-    /// <summary>The encounter a conversation that's up has asked to start when it's over (OnDialogue notes it), or null.</summary>
+    /// <summary>Encounter to start when the current conversation ends (set by OnDialogue), or null.</summary>
     private string _fightAfterTalk;
 
-    /// <summary>Who you were controlling before the fight, to go back to after it.</summary>
+    /// <summary>The character you controlled before the fight, to switch back after.</summary>
     private int _leaderBeforeFight;
 
-    /// <summary>Whether the fight's sheets and components have been loaded on this screen.</summary>
+    /// <summary>Whether the combat sheets and components are loaded on this screen.</summary>
     private bool _combatLoaded;
 
-    /// <summary>Whether the end of the fight has been dealt with: the panel's up, or game over.</summary>
+    /// <summary>Whether the fight's end has been handled: the panel is up, or game over.</summary>
     private bool _fightEnded;
 
-    /// <summary>Whether the fight was handed to the party from the game-over screen (WIN THIS FIGHT), so it ends as won whatever the engine says.</summary>
+    /// <summary>Whether the fight was given to the party from the game-over screen (WIN THIS FIGHT), so it ends as a win regardless of the engine.</summary>
     private bool _handedWin;
 
-    /// <summary>Whether a fight's on.</summary>
+    /// <summary>Whether a fight is on.</summary>
     private bool InCombat => _battle is not null;
 
-    /// <summary>Whether the fight's won, or was handed to the party.</summary>
+    /// <summary>Whether the fight is won, or was given to the party.</summary>
     private bool FightWon => _handedWin || _battle?.Outcome == FightOutcome.Won;
 
-    /// <summary>Starts the fight the save was made in, if it was made as one started: loading it is the fight again.</summary>
+    /// <summary>Starts the fight the save was made at, if it was saved as a fight start. Loading it restarts the fight.</summary>
     /// <returns>True if one started.</returns>
     private bool ResumeSavedFight()
     {
@@ -144,7 +139,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Starts the fight the conversation that's just ended asked for, if it asked for one.</summary>
+    /// <summary>Starts the fight the last conversation asked for, if any.</summary>
     private void StartAwaitedFight()
     {
         if (_fightAfterTalk is not string id) return;
@@ -153,9 +148,9 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// Starts a fight in this room, where everyone stands: the autosave, who's in it and where, the
-    /// arena from the room's floor, the Battle, the supports to their places and everyone else out of
-    /// the way, the battle's music, and the fight's name across the screen.
+    /// Starts a fight in this room where everyone stands: autosave, roster and positions, the arena from
+    /// the room's floor, the Battle, supports to their spots and bystanders out of the way, battle music,
+    /// and the fight's name banner.
     /// </summary>
     /// <param name="encounter">The fight.</param>
     private void StartFight(EncounterDefinition encounter)
@@ -190,14 +185,14 @@ public partial class ExploreScreen
         bool Flag(string flag) => _game.Flags.Contains(flag);
         List<CombatantSetup> setups = BattleRoster.Build(encounter, encounter.Alone ? new[] { _game.LeaderMember } : _game.Party, Flag);
 
-        // You lead, as the player's own character; if you're sitting it out, whoever of the party's first.
+        // You lead as the player character; if you're benched, the first party member leads.
         string leaderId = setups.Any(each => each.Id == Origins.You && each.Member is not null && !each.Guest)
             ? Origins.You
             : setups.FirstOrDefault(each => each.Side == Side.Party && !each.Guest)?.Id;
         int leaderIndex = _game.Party.FindIndex(each => each.Id == leaderId);
         if (leaderIndex >= 0) _game.Leader = leaderIndex;
 
-        // Everyone standing in the room fights from where their feet are; the rest turn up.
+        // Everyone in the room fights from where they stand; the rest appear.
         for (int i = 0; i < setups.Count; i++)
         {
             WalkerSprite walker = FigureFor(setups[i]);
@@ -243,7 +238,7 @@ public partial class ExploreScreen
         BeginLessons();
     }
 
-    /// <summary>What goes under the fight's name as it starts: what ends it, if it isn't beating every foe.</summary>
+    /// <summary>Text under the fight's name banner: the win condition, if it isn't "beat every foe".</summary>
     private static string BannerLine(EncounterDefinition encounter)
     {
         if (encounter.SurviveSeconds > 0) return $"HOLD FOR {encounter.SurviveSeconds} SECONDS";
@@ -251,7 +246,7 @@ public partial class ExploreScreen
         return encounter.Boss ? "A FIGHT FOR YOUR LIVES" : "TO ARMS";
     }
 
-    /// <summary>Where the foes standing in the room stand, on average, or null if none is.</summary>
+    /// <summary>Average position of the foes standing in the room, or null if there are none.</summary>
     private Vector2? FoesStanding(IReadOnlyList<CombatantSetup> setups)
     {
         Vector2 sum = Vector2.Zero;
@@ -265,7 +260,7 @@ public partial class ExploreScreen
         return count == 0 ? null : sum / count;
     }
 
-    /// <summary>The settings a fight's drawn by, taken when it starts and again every frame (the options can be changed from the pause menu mid-fight): how hard the screen shakes, whether blows flash, and whether the numbers come up.</summary>
+    /// <summary>Applies the fight's display settings, at the start and every frame (they can change from the pause menu): screen shake, hit flashes and damage numbers.</summary>
     private void ApplyFightSettings()
     {
         WalkerSprite.Flashes = _audio.Settings.HitFlashes;
@@ -273,7 +268,7 @@ public partial class ExploreScreen
         _popups.Shown = _audio.Settings.DamageNumbers;
     }
 
-    /// <summary>A figure made ready for the fight: the ready stance, and the weapon the engine says it fights with.</summary>
+    /// <summary>Gets a sprite ready to fight: combat stance and the weapon the engine gives it.</summary>
     private static void Ready(WalkerSprite walker, Fighter fighter)
     {
         walker.InFight = true;
@@ -284,7 +279,7 @@ public partial class ExploreScreen
         walker.Release();
     }
 
-    /// <summary>A figure who's turned up fading in where it stands, the way its kind arrives (Arrival).</summary>
+    /// <summary>Fades in a sprite that just appeared, the way its kind arrives (Arrival).</summary>
     private void ArriveIn(WalkerSprite walker)
     {
         walker.Opacity = 0f;
@@ -292,13 +287,13 @@ public partial class ExploreScreen
         Arrival(walker);
     }
 
-    /// <summary>A point in the room as the engine has it.</summary>
+    /// <summary>Room point to engine point.</summary>
     private static System.Numerics.Vector2 ToEngine(Vector2 point) => new(point.X, point.Y);
 
-    /// <summary>A point in the engine as the room has it.</summary>
+    /// <summary>Engine point to room point.</summary>
     private static Vector2 ToScreen(System.Numerics.Vector2 point) => new(point.X, point.Y);
 
-    /// <summary>The figure for someone in the fight: a party member's walker, the room's npc who turns, a guest standing here, or one made for a foe or a guest who turns up.</summary>
+    /// <summary>The sprite for a fighter: a party walker, a room NPC who turns, a guest in the room, or a new one for a foe or guest who appears.</summary>
     private WalkerSprite FigureFor(CombatantSetup setup)
     {
         int member = _game.Party.FindIndex(each => each.Id == setup.Id);
@@ -315,7 +310,7 @@ public partial class ExploreScreen
         return standing?.Walker ?? Spawn(GuestWalker(setup.Id));
     }
 
-    /// <summary>The figure for someone who joins partway through: theirs if they're in the fight or standing in the room, or one made for them.</summary>
+    /// <summary>The sprite for someone joining mid-fight: their existing one if they're in the fight or room, otherwise a new one.</summary>
     private WalkerSprite FigureForJoiner(Fighter fighter)
     {
         if (_fighters.TryGetValue(fighter.Id, out WalkerSprite known)) return known;
@@ -332,7 +327,7 @@ public partial class ExploreScreen
         return walker;
     }
 
-    /// <summary>The encounter's line for a foe, by its id in the fight, or null.</summary>
+    /// <summary>The encounter's entry for a foe, by fight id, or null.</summary>
     private EncounterFoe FoeOf(string id)
     {
         for (int i = 0; i < _encounter.Foes.Count; i++)
@@ -340,8 +335,8 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>The room's npc a foe line names, there or not: the fight brings them out whatever the flags say, since the encounter needs them.</summary>
-    /// <remarks>Throws if the room has nobody of that id at all, which is a mistake in EncounterCatalog or the zone file (ZoneCatalog checks every encounter's npcs are in one room).</remarks>
+    /// <summary>The room NPC a foe entry names, present or not. The fight brings them out regardless of flags, since the encounter needs them.</summary>
+    /// <remarks>Throws if the room has no NPC with that id, which means a mistake in EncounterCatalog or the zone file (ZoneCatalog checks every encounter's NPCs are in one room).</remarks>
     private Npc Turning(string npcId)
     {
         Npc npc = _everyNpc.Find(each => each.Definition.Id == npcId)
@@ -350,7 +345,7 @@ public partial class ExploreScreen
         return npc;
     }
 
-    /// <summary>Gets a figure that isn't anyone in the room ready to fight: its shadow loaded, faded out until it arrives, and drawn by the fight.</summary>
+    /// <summary>Sets up a sprite that isn't a room NPC to fight: loads its shadow, hides it until it arrives, and lets the fight draw it.</summary>
     private WalkerSprite Spawn(WalkerSprite walker)
     {
         walker.LoadContent(_content);
@@ -359,7 +354,7 @@ public partial class ExploreScreen
         return walker;
     }
 
-    /// <summary>A figure for a foe from its stat block: its creature's sheet, or its cast member's, and its imported picture if it has one.</summary>
+    /// <summary>A sprite for a foe from its stat block: its creature or cast sheet, plus its imported sprite if it has one.</summary>
     private WalkerSprite EnemyWalker(EnemyDefinition enemy)
     {
         if (enemy.Creature is not null)
@@ -373,7 +368,7 @@ public partial class ExploreScreen
         return new WalkerSprite { Sheet = sheet, Art = ImportedArt.Get(enemy.Id) };
     }
 
-    /// <summary>A figure for someone a skill calls in on the party's side (the Watch, the Order's knights): their cast's look, else their stat block's.</summary>
+    /// <summary>A sprite for an ally a skill summons (the Watch, the Order's knights): their cast look, otherwise their stat block's.</summary>
     private WalkerSprite SummonWalker(EnemyDefinition enemy)
     {
         string look = enemy.Id switch
@@ -386,7 +381,7 @@ public partial class ExploreScreen
         return EnemyWalker(enemy);
     }
 
-    /// <summary>A figure for a guest who isn't standing in the room: a companion as their origin dresses them, or a stat block's, and their imported picture if they've one.</summary>
+    /// <summary>A sprite for a guest not in the room: a companion in their origin gear, or a stat block's, plus their imported sprite if they have one.</summary>
     private WalkerSprite GuestWalker(string guest)
     {
         if (!Origins.Exists(guest)) return EnemyWalker(EnemyCatalog.Get(guest));
@@ -395,7 +390,7 @@ public partial class ExploreScreen
         return new WalkerSprite { Sheet = SheetFor(member.Look, Paperdoll.GearOf(member)), Art = ImportedArt.For(member) };
     }
 
-    /// <summary>Walks a figure somewhere at walking pace, kept between two lengths of time, turning it a way when it gets there.</summary>
+    /// <summary>Walks a sprite somewhere at walking speed, clamped between two durations, and turns it when it arrives.</summary>
     /// <returns>How long it takes.</returns>
     private float WalkTo(WalkerSprite walker, Vector2 to, Direction facing, float least, float most)
     {
@@ -405,7 +400,7 @@ public partial class ExploreScreen
         return seconds;
     }
 
-    /// <summary>Everyone in the room who isn't in the fight gets out of its way: back to the far edge of the floor to watch a fight to yield, or out by the nearest edge of the room for one that can kill. Whoever of the party sits it out steps back either way.</summary>
+    /// <summary>Moves bystanders out of the way: to the back edge to watch a non-lethal fight, or out the nearest room edge for a lethal one. Benched party members step back either way.</summary>
     private void ClearTheFloor()
     {
         var fighting = new HashSet<WalkerSprite>(_fighters.Values);
@@ -428,36 +423,34 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Everyone who got out of the way comes back to where they were standing, while the panel at the end of the fight is up.</summary>
+    /// <summary>Everyone who moved out of the way walks back to where they stood, while the end panel is up.</summary>
     private void ComeBack()
     {
         foreach ((Npc npc, Vector2 home) in _standingBack) WalkTo(npc.Walker, home, npc.Walker.Facing, StandBackLeast, StandBackMost);
         foreach ((WalkerSprite walker, Vector2 home) in _benched) WalkTo(walker, home, walker.Facing, StandBackLeast, StandBackMost);
     }
 
-    /// <summary>Where someone standing at a point stands back to: the far edge of the floor behind them.</summary>
-    /// <param name="feet">Where they were standing, in world pixels.</param>
+    /// <summary>Where someone steps back to: the back edge of the floor behind them.</summary>
+    /// <param name="feet">Their position, in world pixels.</param>
     private Vector2 StandBack(Vector2 feet) => new(feet.X, _room.BackEdgeAt(feet.X) + StandBackInset);
 
-    /// <summary>Where someone standing at a point leaves the room by: just past its nearer end, at the same depth.</summary>
-    /// <param name="feet">Where they were standing, in world pixels.</param>
+    /// <summary>Where someone leaves the room: just past the nearer end, at the same depth.</summary>
+    /// <param name="feet">Their position, in world pixels.</param>
     private Vector2 OutOfTheRoom(Vector2 feet) => new(feet.X < _room.Width / 2f ? -EdgeOut : _room.Width + EdgeOut, feet.Y);
 
-    /// <summary>The figure of someone in the fight, by their id, or null.</summary>
-    /// <param name="id">Their id in the fight.</param>
+    /// <summary>A fighter's sprite by fight id, or null.</summary>
     private WalkerSprite FighterWalker(string id) => id is null ? null : _fighters.GetValueOrDefault(id);
 
-    /// <summary>Someone in the fight by their id, or null.</summary>
+    /// <summary>A fighter by id, or null.</summary>
     private Fighter FighterOf(string id) => _battle?.Find(id);
 
-    /// <summary>Whether someone in the room died in a fight earlier in this visit to the zone, so they stay out of it.</summary>
-    /// <param name="npc">Who.</param>
+    /// <summary>Whether a room NPC died in a fight earlier this zone visit, so they stay gone.</summary>
     private bool Fallen(Npc npc) => _fallen.Contains(FallenKey(npc));
 
-    /// <summary>What _fallen knows someone by: their room and their id, since a room's people are made again every time it's entered.</summary>
+    /// <summary>Key for _fallen: room and NPC id, since room NPCs are recreated every time the room is entered.</summary>
     private string FallenKey(Npc npc) => $"{_room.Id}/{npc.Definition.Id}";
 
-    /// <summary>The fight's over and everything's been shown: on to the panel, game over with what the difficulty offers, or for a fight to lose, its panel too. Anyone who got out of the way comes back while it's up.</summary>
+    /// <summary>Handles the end of the fight once everything has played: the end panel, or game over with the difficulty's options, or the loss panel for a losable fight. Bystanders come back while it's up.</summary>
     private void EndOfFight()
     {
         _fightEnded = true;
@@ -484,7 +477,7 @@ public partial class ExploreScreen
         if (_encounter.Lost is null)
         {
             RetryState.Lost(_encounter.Id);
-            // The battle song goes and the defeat jingle plays under the game-over screen.
+            // Stop the battle music and play the defeat jingle under the game-over screen.
             _audio.EndBattle(false);
             ScreenManager.AddScreen(new GameOverScreen(_encounter.Id, RetryState.Options(_encounter.Id, _fightDifficulty), ConcedeFight));
             return;
@@ -494,7 +487,7 @@ public partial class ExploreScreen
         _result.Show(DefeatHeading, Palette.Ember, new[] { ("THE FIGHT IS LOST, BUT NOT THE STORY.", Palette.Bone) }, Array.Empty<string>());
     }
 
-    /// <summary>WIN THIS FIGHT, from the game-over screen: the fight's handed to the party, and the win plays out.</summary>
+    /// <summary>WIN THIS FIGHT from the game-over screen: the fight is given to the party and the win plays out.</summary>
     private void ConcedeFight()
     {
         if (!InCombat) return;
@@ -503,7 +496,7 @@ public partial class ExploreScreen
         _endClock = 0f;
     }
 
-    /// <summary>Gives the whole party and whoever's waiting at camp the fight's experience, each at their own level (Leveling.AwardFight), and the class points to everyone who fought (ClassRanks.AwardFight); a line on the panel for each, and for everyone it takes up a level or a rank.</summary>
+    /// <summary>Gives the fight's XP to the whole party and the campers, each at their own level (Leveling.AwardFight), and class points to everyone who fought (ClassRanks.AwardFight). Adds a panel line for each, and for each level or rank gained.</summary>
     /// <param name="lines">The panel's lines, to add to.</param>
     private void AwardExperience(List<(string Text, Color Colour)> lines)
     {
@@ -523,8 +516,8 @@ public partial class ExploreScreen
         if (levelled.Count + ranked.Count > 0) Play(SoundKeys.LevelUp, null);
     }
 
-    /// <summary>Rolls what every foe who died was carrying and the fight's own treasure, adds the gold lifted mid-fight and the party's share of the takings, and puts it in the gold and the bag.</summary>
-    /// <returns>The gold, and every item, one entry each.</returns>
+    /// <summary>Rolls loot from every dead foe plus the fight's own treasure, adds gold stolen mid-fight and the party's share of the takings, and puts it all in the gold and bag.</summary>
+    /// <returns>The gold, and every item (one entry each).</returns>
     private (int Gold, List<string> Loot) RollLoot()
     {
         int gold = 0;
@@ -541,7 +534,7 @@ public partial class ExploreScreen
             if (fighter.Side == Side.Foes && fighter.IsDead && fighter.Enemy?.LootTable is string drops) Take(drops);
         if (_encounter.LootTable is string treasure) Take(treasure);
 
-        // Pick Pocket and its like: a share of a foe's purse, whether or not it fell.
+        // Pick Pocket and similar skills: a share of a foe's purse, whether or not it died.
         foreach ((string foe, int share) in _battle.Stolen)
             if (_battle.Find(foe)?.Enemy?.LootTable is string purse)
                 gold += LootTableCatalog.Get(purse).Roll(_random).Gold * share / 100;
@@ -553,15 +546,15 @@ public partial class ExploreScreen
         return (gold, loot);
     }
 
-    /// <summary>The panel's been read: the fight's packed away, the difficulty's healing after a story fight that was won, and the conversation after it plays (the one for having lost it, if it was lost).</summary>
+    /// <summary>The panel was closed: packs the fight away, applies the difficulty's healing after a won story fight, and plays the follow-up conversation (or the loss one).</summary>
     private void DismissResult()
     {
         bool won = FightWon;
         _result.Hide();
         if (won && _encounter.Victory is string flag) _game.Flags.Add(flag);
 
-        // Nobody dies for good: anyone down or fallen gets up on 1 HP, then a won story fight heals
-        // what the difficulty says.
+        // Nobody dies permanently: anyone down gets up on 1 HP, then a won story fight heals by the
+        // difficulty's amount.
         foreach (Fighter fighter in _battle.Fighters)
         {
             if (fighter.Kind != FighterKind.Member || fighter.Member is not PartyMember member) continue;
@@ -580,7 +573,7 @@ public partial class ExploreScreen
         Converse(DialogueCatalog.Get(then), null);
     }
 
-    /// <summary>Packs the fight away: the dead out of the room, the supports gone or back where they were, everyone standing again where they are (and anyone who got out of the way where they stood before), the party following you again, and the zone's own song.</summary>
+    /// <summary>Packs the fight away: dead removed from the room, supports gone or back in place, everyone standing again (bystanders back where they were), the party following you, and the zone's music.</summary>
     private void EndFight()
     {
         _game.Fight = null;
@@ -633,14 +626,14 @@ public partial class ExploreScreen
         SeedTrail();
     }
 
-    /// <summary>Opens the pause menu in a fight: no INVENTORY (what's worn can't change mid-fight), a line that says why there's no saving, and the difficulty held where it is.</summary>
+    /// <summary>Opens the pause menu in a fight: no INVENTORY (gear can't change mid-fight), a line explaining there's no saving, and the difficulty locked.</summary>
     private void OpenCombatPause()
     {
         Halt();
         ScreenManager.AddScreen(new PauseMenuScreen(null, NoSaving, lockDifficulty: true));
     }
 
-    /// <summary>Loads the fight's sheets and components the first time a fight (or a scene's sigil) needs them on this screen.</summary>
+    /// <summary>Loads the combat sheets and components the first time a fight (or a scene's sigil) needs them.</summary>
     private void LoadCombat()
     {
         if (_combatLoaded) return;

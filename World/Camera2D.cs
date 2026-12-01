@@ -4,52 +4,52 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.World;
 
 /// <summary>
-/// The map camera. It eases after whoever you're controlling, never shows past the edge of the map,
-/// zooms in whole-number steps, and gives SpriteBatch.Begin the matrix for it.
+/// The map camera. Eases after the character you control, never shows past the map edge, zooms in
+/// whole-number steps, and gives SpriteBatch.Begin its matrix.
 /// </summary>
 /// <remarks>
-/// The Black Box's Camera2D, which was Matrix.CreateTranslation from the parallax tutorial following
-/// the player. The difference is that the world is in art pixels now and the camera does the scaling,
-/// so zoom is just the scale: 2x, 3x or 4x, never anything in between, so every art pixel stays a
-/// square of whole screen pixels. The offset is still rounded to whole screen pixels, because the
-/// tiles shimmer otherwise. In a room it's locked (LockTo): one zoom, the room's own, and the view
-/// only ever slides along the room, since a room is exactly as tall as the screen.
+/// Based on The Black Box's Camera2D, which used Matrix.CreateTranslation from the parallax tutorial
+/// to follow the player. The difference is the world is in art pixels now and the camera does the
+/// scaling, so zoom is just the scale: 2x, 3x or 4x, never in between, so every art pixel stays a
+/// square of whole screen pixels. The offset is still rounded to whole screen pixels, since tiles
+/// shimmer otherwise. In a room it's locked (LockTo) to the room's zoom and only slides sideways,
+/// since a room is exactly as tall as the screen.
 /// </remarks>
 public class Camera2D
 {
     /// <summary>How fast the camera catches up to its target. Higher is tighter.</summary>
     private const float Stiffness = 7f;
 
-    /// <summary>Where the zoom starts. 3x is the size all the art is drawn for.</summary>
+    /// <summary>Starting zoom. All art is drawn for 3x.</summary>
     private const int DefaultZoom = 3;
 
-    /// <summary>How big the view is, in screen pixels.</summary>
+    /// <summary>View size in screen pixels.</summary>
     public Point ViewSize { get; }
 
     /// <summary>The map in world pixels (art pixels). The view never goes outside it.</summary>
     public Rectangle Bounds { get; set; }
 
-    /// <summary>The world point at the middle of the view.</summary>
+    /// <summary>World point at the center of the view.</summary>
     public Vector2 Centre { get; private set; }
 
-    /// <summary>How many screen pixels one art pixel covers.</summary>
+    /// <summary>Screen pixels per art pixel.</summary>
     public int Zoom { get; private set; } = DefaultZoom;
 
-    /// <summary>The left edge of the view in world pixels, exactly where it's drawn from: what a room's layers slide against.</summary>
+    /// <summary>Left edge of the view in world pixels, exactly where it's drawn from. Room layers scroll against this.</summary>
     public float Left => Offset.X / (float)Zoom;
 
-    /// <summary>How many screen pixels across the pixels the world is drawn in are: 1, or in the pixel look an art pixel's (ArtSettings.ArtScale). The view and everything that snaps to Pixel move by this much at a time.</summary>
+    /// <summary>Size in screen pixels of the pixels the world is drawn in: 1, or an art pixel (ArtSettings.ArtScale) in the pixel look. The view and anything snapped to Pixel move in steps of this.</summary>
     public int Grain { get; set; } = 1;
 
-    /// <summary>How big one of the pixels the world is drawn in is in world pixels: a screen pixel, or in the pixel look an art pixel. Things snap to this so they move a pixel at a time.</summary>
+    /// <summary>Size in world pixels of one drawn pixel: a screen pixel, or an art pixel in the pixel look. Things snap to this so they move one pixel at a time.</summary>
     public float Pixel => (float)Grain / Zoom;
 
-    /// <summary>The top left of the view in screen pixels, rounded so the whole world sits on whole pixels (whole art pixels in the pixel look).</summary>
+    /// <summary>Top left of the view in screen pixels, rounded so the world sits on whole pixels (whole art pixels in the pixel look).</summary>
     private Point Offset => new(
         (int)MathF.Round((Centre.X * Zoom - ViewSize.X / 2f) / Grain) * Grain,
         (int)MathF.Round((Centre.Y * Zoom - ViewSize.Y / 2f) / Grain) * Grain);
 
-    /// <summary>The part of the world on screen right now, in world pixels, rounded out to whole pixels.</summary>
+    /// <summary>The visible part of the world in world pixels, rounded out to whole pixels.</summary>
     public Rectangle View
     {
         get
@@ -59,7 +59,7 @@ public class Camera2D
         }
     }
 
-    /// <summary>The world to screen matrix for SpriteBatch.Begin: scale up, then scroll.</summary>
+    /// <summary>World-to-screen matrix for SpriteBatch.Begin: scale, then scroll.</summary>
     public Matrix Transform
     {
         get
@@ -69,24 +69,24 @@ public class Camera2D
         }
     }
 
-    /// <summary>Creates a camera for a view of a given size.</summary>
-    /// <param name="viewSize">The size of the window, in screen pixels.</param>
+    /// <summary>Creates a camera for a view of the given size.</summary>
+    /// <param name="viewSize">Window size in screen pixels.</param>
     public Camera2D(Point viewSize)
     {
         ViewSize = viewSize;
     }
 
-    /// <summary>Where a point on the screen is in the world, for working out what the mouse is over.</summary>
-    /// <param name="screen">The point, in screen pixels.</param>
+    /// <summary>Converts a screen point to world space, e.g. to find what the mouse is over.</summary>
+    /// <param name="screen">The point in screen pixels.</param>
     public Vector2 ToWorld(Vector2 screen) => Vector2.Transform(screen, Matrix.Invert(Transform));
 
-    /// <summary>Where a point in the world is on the screen, for writing something over it.</summary>
-    /// <param name="world">The point, in world pixels.</param>
+    /// <summary>Converts a world point to screen space, e.g. to draw text over it.</summary>
+    /// <param name="world">The point in world pixels.</param>
     public Vector2 ToScreen(Vector2 world) => Vector2.Transform(world, Transform);
 
-    /// <summary>Locks the camera to a room: its bounds, and the one zoom a room is drawn at.</summary>
-    /// <param name="bounds">The room, in world pixels.</param>
-    /// <param name="zoom">Screen pixels to a world pixel: ZoneCatalog.RoomScale.</param>
+    /// <summary>Locks the camera to a room: its bounds and its fixed zoom.</summary>
+    /// <param name="bounds">The room in world pixels.</param>
+    /// <param name="zoom">Screen pixels per world pixel: ZoneCatalog.RoomScale.</param>
     public void LockTo(Rectangle bounds, int zoom)
     {
         Bounds = bounds;
@@ -108,9 +108,9 @@ public class Camera2D
         Centre = Clamp(Vector2.Lerp(Centre, target, t));
     }
 
-    /// <summary>Whether the camera's as good as on a point it's been following: within a distance of it, or of as near to it as the edge of the map lets the view get.</summary>
+    /// <summary>Whether the camera is close to a point it's following: within a distance of it, or of the closest the view can get given the map edges.</summary>
     /// <param name="target">The world point.</param>
-    /// <param name="within">How near counts, in world pixels.</param>
+    /// <param name="within">Distance in world pixels.</param>
     public bool IsNear(Vector2 target, float within) => Vector2.Distance(Centre, Clamp(target)) <= within;
 
     /// <summary>Keeps the view inside the map.</summary>
@@ -118,7 +118,7 @@ public class Camera2D
     {
         float halfW = ViewSize.X / 2f / Zoom, halfH = ViewSize.Y / 2f / Zoom;
 
-        // If the map is smaller than the view on an axis, just centre it.
+        // If the map is smaller than the view on an axis, just center it.
         float x = Bounds.Width <= halfW * 2f ? Bounds.Center.X : Math.Clamp(centre.X, Bounds.Left + halfW, Bounds.Right - halfW);
         float y = Bounds.Height <= halfH * 2f ? Bounds.Center.Y : Math.Clamp(centre.Y, Bounds.Top + halfH, Bounds.Bottom - halfH);
         return new Vector2(x, y);

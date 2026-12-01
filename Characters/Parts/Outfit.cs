@@ -4,39 +4,38 @@ using System.Globalization;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Everything one figure is put together from: the face, the part in each slot, and the morph. A
-/// recipe makes one (Of), and what someone in the party is wearing changes it (PartCatalog.Dress).
+/// Everything a figure is built from: the face, the part in each slot, and the morph. A recipe
+/// makes one (Of), and a party member's equipment changes it (PartCatalog.Dress).
 /// </summary>
 /// <remarks>
-/// Two outfits with the same parts and morph make the same picture, so PartCatalog keeps one figure
-/// per Key and shares it: everyone in the same kit looks the same until their faces differ.
+/// Outfits with the same parts and morph make the same picture, so PartCatalog keeps one figure
+/// per Key and shares it.
 /// </remarks>
-/// <param name="Name">Whose it is, for the picture's id and for anything that goes wrong putting it together: a recipe id.</param>
+/// <param name="Name">The recipe id. Used for the picture's id and in error messages.</param>
 /// <param name="Face">The face part, which decides the base.</param>
-/// <param name="Armor">The armor part, or null for none.</param>
-/// <param name="Cape">The cape part, or null for none.</param>
-/// <param name="Helm">What's on the head, a hair or a helm (the one slot for both), or null for nothing.</param>
-/// <param name="Weapon">The part in the near hand, or null for nothing.</param>
-/// <param name="Offhand">The part in the far hand, or null for nothing.</param>
-/// <param name="Morph">How much taller and broader than the base.</param>
-/// <param name="Tints">The colours it's dyed.</param>
+/// <param name="Armor">The armor part, or null.</param>
+/// <param name="Cape">The cape part, or null.</param>
+/// <param name="Helm">Hair or helm (they share one slot), or null.</param>
+/// <param name="Weapon">The near hand part, or null.</param>
+/// <param name="Offhand">The far hand part, or null.</param>
+/// <param name="Morph">Height and build scale relative to the base.</param>
+/// <param name="Tints">The dye colors.</param>
 public sealed record Outfit(string Name, string Face, string Armor, string Cape, string Helm, string Weapon, string Offhand, Morph Morph, Tints Tints = default)
 {
-    /// <summary>Its facial parts and marks, in the order they're drawn within their slots: a beard, earrings, a scar, pointed ears, horns.</summary>
+    /// <summary>Facial parts and marks in draw order within their slots: beard, earrings, scar, pointed ears, horns.</summary>
     public IReadOnlyList<string> Extras { get; init; } = System.Array.Empty<string>();
 
-    /// <summary>A recipe's outfit, with another face if one's given.</summary>
+    /// <summary>A recipe's outfit, optionally with a different face.</summary>
     /// <param name="name">The recipe's id.</param>
     /// <param name="recipe">The recipe.</param>
-    /// <param name="face">The face to put on it instead of its own, or null for its own.</param>
+    /// <param name="face">Face to use instead of the recipe's, or null.</param>
     public static Outfit Of(string name, PartsFile.RecipeEntry recipe, string face = null) =>
         new(name, face ?? recipe.Face, recipe.Armor, recipe.Cape, recipe.Helm, recipe.Weapon, recipe.Offhand, new Morph(recipe.Morph[0], recipe.Morph[1]), Tints.Named(recipe.Tints)) { Base = recipe.Base, Extras = recipe.Extras ?? System.Array.Empty<string>() };
 
     /// <summary>
-    /// What the pixel kit draws on the head, in the far and near hands and as the cape and the armor
-    /// when it has a part the painted catalogue hasn't (a helm or a cloak that was never painted):
-    /// the painted look falls back on something else there (their own hair, nothing), so the slot
-    /// itself can't say. Null for the same as the slot.
+    /// What the pixel kit draws in a slot when it has a part the painted catalog doesn't (like a helm
+    /// or cloak that was never painted). The painted look falls back to something else there, so the
+    /// slot alone can't say. Null means same as the slot.
     /// </summary>
     public string KitArmor { get; init; }
 
@@ -52,19 +51,22 @@ public sealed record Outfit(string Name, string Face, string Armor, string Cape,
     /// <inheritdoc cref="KitArmor"/>
     public string KitOffhand { get; init; }
 
-    /// <summary>The base its recipe is on, made yet or not: till its face is painted, it's that base's bare mannequin.</summary>
+    /// <summary>The recipe's base, whether it exists yet or not. Until the face is painted it's that base's bare mannequin.</summary>
     public string Base { get; init; }
 
-    /// <summary>The hair that goes with a face: the one split from it (hair-x for face-x), which the importer makes from a face painted with its hair.</summary>
+    /// <summary>The hair split from a face (hair-x for face-x). The importer makes it from a face painted with hair.</summary>
     /// <param name="face">The face's id.</param>
     public static string HairOf(string face) => face is not null && face.StartsWith("face-", System.StringComparison.Ordinal) ? "hair-" + face["face-".Length..] : null;
 
-    /// <summary>Everything that changes the picture, together: the parts, the morph and the dyes. Not the name.</summary>
+    /// <summary>Everything that changes the picture: parts, morph and dyes. Not the name.</summary>
     public string Key => string.Join("|", Base, Face, Armor, Cape, Helm, Weapon, Offhand, string.Join("+", Extras),
         Morph.Height.ToString("R", CultureInfo.InvariantCulture), Morph.Width.ToString("R", CultureInfo.InvariantCulture), Tints.Key,
         KitArmor, KitCape, KitHelm, KitWeapon, KitOffhand);
 
-    /// <summary>The part slot an equipment slot's item fills: body armour the armor, a cloak the cape, a head item the helm, and the hands' theirs. Null for gloves, boots, amulets and rings, which draw nothing.</summary>
+    /// <summary>
+    /// The part slot an equipment slot fills: body armor to armor, cloak to cape, head to helm, and the
+    /// hands to their own. Null for gloves, boots, amulets and rings, which draw nothing.
+    /// </summary>
     /// <param name="slot">The equipment slot.</param>
     public static PartSlot? SlotFor(EquipmentSlot slot) => slot switch
     {

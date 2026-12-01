@@ -7,40 +7,38 @@ using LegendQuest.Save;
 namespace LegendQuest.Rules;
 
 /// <summary>
-/// One class a trainer teaches: which, what it costs each person who learns it, and the trial fought
-/// straight after it's bought, if it has one.
+/// One class a trainer teaches: which class, the price per person, and the trial fought right
+/// after buying it, if any.
 /// </summary>
 /// <param name="Class">The class.</param>
-/// <param name="Price">The gold it costs, per person. 0 for free.</param>
-/// <param name="Trial">The trial's encounter id in EncounterCatalog (an EncounterKind.Trial fight), or null for none.</param>
+/// <param name="Price">Gold per person. 0 for free.</param>
+/// <param name="Trial">The trial's EncounterCatalog id (an EncounterKind.Trial fight), or null for none.</param>
 public sealed record TrainerClass(ClassId Class, int Price, string Trial = null);
 
 /// <summary>
-/// Someone who teaches classes (10-classes.md §4.1): who they are, what they teach, and what has to be
-/// true before they will.
+/// A class trainer (10-classes.md §4.1): who they are, what they teach, and what must be true first.
 /// </summary>
 public sealed class TrainerDefinition
 {
-    /// <summary>What the scripts call them: train &lt;id&gt;.</summary>
+    /// <summary>Id used by scripts: train &lt;id&gt;.</summary>
     public required string Id { get; init; }
 
-    /// <summary>Their name on the trainer screen.</summary>
+    /// <summary>Name on the trainer screen.</summary>
     public required string Name { get; init; }
 
-    /// <summary>Where they teach, on the screen under their name.</summary>
+    /// <summary>Where they teach. Shown under their name.</summary>
     public required string Place { get; init; }
 
-    /// <summary>What they teach.</summary>
+    /// <summary>The classes they teach.</summary>
     public required IReadOnlyList<TrainerClass> Classes { get; init; }
 
-    /// <summary>What has to hold before they'll teach any of it.</summary>
+    /// <summary>Conditions that must be true before they'll teach anything.</summary>
     public IReadOnlyList<DialogueCondition> Needs { get; init; } = Array.Empty<DialogueCondition>();
 
-    /// <summary>The Needs in plain words, for the screen when they don't hold ("Deliver Brannock's letters"), never a flag id.</summary>
+    /// <summary>Needs in plain words, shown when they aren't met ("Deliver Brannock's letters"). Never a flag id.</summary>
     public string NeedText { get; init; } = string.Empty;
 
-    /// <summary>Whether they'll teach now.</summary>
-    /// <param name="game">The game.</param>
+    /// <summary>Whether they'll teach right now.</summary>
     public bool Ready(SaveData game)
     {
         foreach (DialogueCondition need in Needs)
@@ -50,21 +48,20 @@ public sealed class TrainerDefinition
 }
 
 /// <summary>
-/// Every class trainer, by id: 10-classes.md §4.1's table, for the Act 1 teachers who are in the game
+/// Every class trainer by id: the table from 10-classes.md §4.1, for the Act 1 teachers in the game
 /// so far.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Where a teacher's place from the design isn't built yet, they teach from the nearest place that is
-/// (the README's classes section has the list): Captain Hale on the Harbourside (there's no Watch House
-/// room yet), Ranger Tamsin in the Lantern Market (no Rangers' Lodge), the Guild Battlemage from Ilsa
-/// on the Sunspire steps for the Archmage (no Arcanum Spire, and Thessaly isn't cast yet), Pedlar Mags
-/// standing on the road (random encounters aren't in yet), and the companions wherever they are.
+/// If a teacher's place from the design isn't built yet, they teach from the nearest place that is
+/// (the README's classes section has the list): Captain Hale on the Harbourside (no Watch House room
+/// yet), Ranger Tamsin in the Lantern Market (no Rangers' Lodge), the Guild Battlemage from Ilsa on
+/// the Sunspire steps instead of the Archmage (no Arcanum Spire, and Thessaly isn't cast yet),
+/// Pedlar Mags on the road (no random encounters yet), and the companions wherever they are.
 /// </para>
 /// <para>
-/// The companions' classes wait on their personal quests and an affinity of 40 in the design. Neither
-/// the quests nor that much affinity are reachable in Act 1 as built, so until they are, each teaches
-/// once they've joined.
+/// In the design, companion classes need their personal quest and 40 affinity. Neither is reachable
+/// in Act 1 yet, so for now each one teaches once they've joined.
 /// The Ashwalker (Brenna, at Ashfall in Chapter 7) isn't taught anywhere yet.
 /// </para>
 /// </remarks>
@@ -130,7 +127,7 @@ public static class TrainerCatalog
     private static readonly Dictionary<string, TrainerDefinition> ById = new(StringComparer.Ordinal);
 
     /// <summary>Indexes the table and checks every row.</summary>
-    /// <remarks>Throws on purpose, so a trainer who teaches a class twice, charges less than nothing, or sends you to a trial that isn't one shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose, so a trainer teaching a class twice, a negative price, or a trial that isn't a Trial fight shows up at startup.</remarks>
     static TrainerCatalog()
     {
         foreach (TrainerDefinition row in Table)
@@ -151,14 +148,12 @@ public static class TrainerCatalog
         }
     }
 
-    /// <summary>Every trainer, in the table's order.</summary>
+    /// <summary>Every trainer, in table order.</summary>
     public static IReadOnlyList<TrainerDefinition> All => Table;
 
-    /// <summary>Whether there's a trainer with this id.</summary>
-    /// <param name="id">Which.</param>
+    /// <summary>Whether a trainer with this id exists.</summary>
     public static bool Exists(string id) => id is not null && ById.ContainsKey(id);
 
-    /// <summary>One trainer.</summary>
-    /// <param name="id">Which. It has to exist.</param>
+    /// <summary>Gets one trainer. The id must exist.</summary>
     public static TrainerDefinition Get(string id) => ById[id];
 }

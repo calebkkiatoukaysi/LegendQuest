@@ -5,138 +5,137 @@ using LegendQuest.Components;
 namespace LegendQuest.Tutorial;
 
 /// <summary>
-/// Every tutorial tip, in the order HOW TO PLAY lists them, and the ids the game calls them by.
+/// Every tutorial tip, in HOW TO PLAY order, and the ids the game uses for them.
 /// </summary>
 /// <remarks>
-/// A static table like the class catalog, checked when the game starts, so a tip with no words, two
-/// tips with one id, or one too long to read at a glance stops the game there instead of turning up
-/// as a wall of text mid-play. The combat and inventory tips are written now so the screens that
-/// show them only have to call them. A few are only ever read in HOW TO PLAY: the conversation ones,
-/// since a conversation has the whole screen and a card can't go over it, and the ones about
-/// things there's no single moment for. Only the characters the fonts have: plain ASCII and the
-/// middle dot.
+/// A static table like the class catalog, checked at startup, so a tip with no text, a duplicate
+/// id, or one too long to read at a glance is caught then instead of showing as a wall of text in
+/// play. Combat and inventory tips are written already so their screens only need to call them.
+/// Some only appear in HOW TO PLAY: the conversation ones (a conversation fills the screen, so a
+/// card can't go over it), and ones with no single moment to show. Only use characters the fonts
+/// have: plain ASCII and the middle dot.
 /// </remarks>
 public static class TutorialCatalog
 {
-    /// <summary>Walking, by the keys or the mouse. The first moment you have control.</summary>
+    /// <summary>Walking with the keys or mouse. Shown the first moment you have control.</summary>
     public const string Move = "explore-move";
 
-    /// <summary>Alt, for every badge, name and way out at once. Only in HOW TO PLAY.</summary>
+    /// <summary>Alt shows every badge, name and exit at once. HOW TO PLAY only.</summary>
     public const string ShowAll = "explore-alt";
 
-    /// <summary>Chests, doors, levers and signs. The first time one's in reach.</summary>
+    /// <summary>Chests, doors, levers and signs. Shown the first time one is in reach.</summary>
     public const string Use = "explore-use";
 
-    /// <summary>Walking into a building. The first time you're by a door into one.</summary>
+    /// <summary>Entering a building. Shown the first time you're near a door into one.</summary>
     public const string Enter = "explore-enter";
 
-    /// <summary>M for the map. The first time you're somewhere that's on the world map.</summary>
+    /// <summary>M for the map. Shown the first time you're somewhere on the world map.</summary>
     public const string Map = "explore-map";
 
-    /// <summary>Waking a waypoint stone and travelling between them. The first time one's in reach.</summary>
+    /// <summary>Activating a waypoint stone and traveling between them. Shown the first time one is in reach.</summary>
     public const string Waypoint = "explore-waypoint";
 
-    /// <summary>Where every control is. Once you've had a handful of tips.</summary>
+    /// <summary>Where every control is. Shown after you've seen a few tips.</summary>
     public const string Help = "explore-help";
 
-    /// <summary>E or a click to talk. The first time someone's in reach.</summary>
+    /// <summary>E or click to talk. Shown the first time someone is in reach.</summary>
     public const string Talk = "explore-talk";
 
-    /// <summary>Going on and answering in a conversation. Only in HOW TO PLAY, since a conversation has the screen.</summary>
+    /// <summary>Continuing and answering in a conversation. HOW TO PLAY only, since a conversation fills the screen.</summary>
     public const string Choices = "talk-choices";
 
-    /// <summary>The d20 behind a risky answer. Only in HOW TO PLAY, for the same reason.</summary>
+    /// <summary>The d20 behind a risky answer. HOW TO PLAY only, for the same reason.</summary>
     public const string Checks = "talk-checks";
 
-    /// <summary>The red "!". The first time there's one.</summary>
+    /// <summary>The red "!". Shown the first time there's one.</summary>
     public const string Event = "explore-event";
 
-    /// <summary>The gold "!" over someone not in the party. The first time there's one.</summary>
+    /// <summary>The gold "!" over someone not in the party. Shown the first time there's one.</summary>
     public const string Work = "explore-work";
 
-    /// <summary>The line under the map's name. The first time it changes.</summary>
+    /// <summary>The objective line under the map name. Shown the first time it changes.</summary>
     public const string Objective = "explore-objective";
 
-    /// <summary>The Lantern Market's quest board. The first time you're in reach of it.</summary>
+    /// <summary>The Lantern Market's quest board. Shown the first time it's in reach.</summary>
     public const string Board = "explore-board";
 
-    /// <summary>Tab and F1 to F4. Once there are two of you and you've walked a while.</summary>
+    /// <summary>Tab and F1 to F4. Shown once there are two of you and you've walked a while.</summary>
     public const string Party = "explore-party";
 
-    /// <summary>One of the party with something to say. The first time one has.</summary>
+    /// <summary>A party member has something to say. Shown the first time.</summary>
     public const string Companion = "explore-companion";
 
-    /// <summary>Approval. Only in HOW TO PLAY: the toasts already say when it moves.</summary>
+    /// <summary>Approval. HOW TO PLAY only, since the toasts already say when it changes.</summary>
     public const string Approval = "party-approval";
 
-    /// <summary>Swapping with whoever's waiting at the Gilded Flagon. The first time anyone's waiting there.</summary>
+    /// <summary>Swapping with whoever is waiting at the Gilded Flagon. Shown the first time anyone is waiting there.</summary>
     public const string Camp = "explore-camp";
 
-    /// <summary>A fight in real time. The combat screen shows it when the first fight starts, and holds the fight while it's up.</summary>
+    /// <summary>Real-time fighting. The combat screen shows it when the first fight starts and pauses the fight while it's up.</summary>
     public const string CombatStart = "combat-start";
 
-    /// <summary>Targeting a foe. The tutorial fight's first lesson, while you've no target.</summary>
+    /// <summary>Targeting a foe. The tutorial fight's first lesson, while you have no target.</summary>
     public const string CombatTarget = "combat-target";
 
-    /// <summary>The cooldown sweep and the global cooldown. The lesson after your first skill.</summary>
+    /// <summary>The cooldown sweep and global cooldown. The lesson after your first skill.</summary>
     public const string CombatCooldown = "combat-cooldown";
 
-    /// <summary>The potion on 6. The lesson for the first time you're hurt, or a while after Focus.</summary>
+    /// <summary>The potion on 6. The lesson the first time you're hurt, or a while after Focus.</summary>
     public const string CombatPotion = "combat-potion";
 
-    /// <summary>The slot in the Focus lesson's body that says how your class fills it.</summary>
+    /// <summary>The slot in the Focus lesson's body that says how your class fills Focus.</summary>
     public const string FocusSlot = "focus";
 
-    /// <summary>Walking in a fight, and stepping out of a marker. The combat screen shows it a little way into the first fight.</summary>
+    /// <summary>Moving in a fight and stepping out of a marker. The combat screen shows it a bit into the first fight.</summary>
     public const string CombatMove = "combat-move";
 
-    /// <summary>Focus, what skills cost, and your class's way of filling it. The lesson after the cooldowns.</summary>
+    /// <summary>Focus, skill costs, and how your class fills it. The lesson after cooldowns.</summary>
     public const string CombatFocus = "combat-focus";
 
     /// <summary>Guests and supports. The combat screen shows it in the first fight with an ally.</summary>
     public const string CombatAllies = "combat-allies";
 
-    /// <summary>The auto attack and its swing. The lesson once you've a foe targeted.</summary>
+    /// <summary>The auto attack and its swing. The lesson once you have a foe targeted.</summary>
     public const string CombatAttack = "combat-attack";
 
-    /// <summary>Your first skill, on 2. The lesson once your first swing has landed.</summary>
+    /// <summary>Your first skill, on 2. The lesson once your first swing lands.</summary>
     public const string CombatAbility = "combat-ability";
 
-    /// <summary>A foe's telegraph: its wind-up and the marker on the floor. The combat screen shows it the first time a foe winds up.</summary>
+    /// <summary>A foe's telegraph: its wind-up and the floor marker. The combat screen shows it the first time a foe winds up.</summary>
     public const string CombatTelegraph = "combat-telegraph";
 
-    /// <summary>The Soul-Link. The combat screen shows it the first time the sigil's full.</summary>
+    /// <summary>The Soul-Link. The combat screen shows it the first time the sigil is full.</summary>
     public const string CombatSoulLink = "combat-soul-link";
 
-    /// <summary>Being Downed and helping someone up. The combat screen shows it the first time one of the party goes down.</summary>
+    /// <summary>Being Downed and reviving someone. The combat screen shows it the first time a party member goes down.</summary>
     public const string CombatDowned = "combat-downed";
 
-    /// <summary>Winning. The combat screen shows it after the first fight that's won.</summary>
+    /// <summary>Winning. The combat screen shows it after the first fight you win.</summary>
     public const string CombatVictory = "combat-victory";
 
-    /// <summary>I for the bag and C for the sheet. Shown the next time something goes in the bag after the loot tip (another chest, or buying something), unless the bag's been opened by then.</summary>
+    /// <summary>I for the bag and C for the sheet. Shown the next time something goes in the bag after the loot tip (another chest, or a purchase), unless the bag was already opened.</summary>
     public const string InventoryOpen = "inventory-open";
 
-    /// <summary>Putting gear on. The inventory shows it the first time it's open.</summary>
+    /// <summary>Equipping gear. The inventory shows it the first time it opens.</summary>
     public const string InventoryEquip = "inventory-equip";
 
-    /// <summary>Potions. The inventory shows it the first time it's open with one in the bag.</summary>
+    /// <summary>Potions. The inventory shows it the first time it opens with one in the bag.</summary>
     public const string InventoryPotion = "inventory-potion";
 
     /// <summary>Loot going in the bag. The map shows it the first time anything comes out of a chest.</summary>
     public const string Loot = "loot";
 
-    /// <summary>The most letters a title or a body can have, so every tip reads at a glance: a title fits one row of the card, and a body three.</summary>
+    /// <summary>Max characters in a title or body so every tip reads at a glance: a title fits one row of the card, a body three.</summary>
     private const int LongestTitle = 26;
     private const int LongestBody = 120;
 
-    /// <summary>The most letters on one key cap, so a row of them fits under a body.</summary>
+    /// <summary>Max characters on one key cap, so a row of them fits under the body.</summary>
     private const int LongestKey = 12;
 
-    /// <summary>The most key caps one tip shows.</summary>
+    /// <summary>Max key caps per tip.</summary>
     private const int MostKeys = 6;
 
-    /// <summary>Every id the game calls by name. Each one has to have a row, so a tip renamed in the table and not here shows up when the game starts.</summary>
+    /// <summary>Every id the game uses by name. Each needs a row, so a tip renamed in the table but not here shows up at startup.</summary>
     private static readonly string[] Called =
     {
         Move, ShowAll, Use, Enter, Map, Waypoint, Help, Talk, Choices, Checks, Event, Work, Objective, Board,
@@ -147,7 +146,7 @@ public static class TutorialCatalog
 
     private static readonly TutorialTip[] Table =
     {
-        // Walking about.
+        // Exploring.
         new()
         {
             Id = Move, Topic = TipTopic.Exploring, Title = "Finding your feet",
@@ -257,8 +256,8 @@ public static class TutorialCatalog
             Keys = new[] { "E" },
         },
 
-        // Fighting: the tutorial fight's lessons in the order it teaches them (Story/11-combat.md §7.2),
-        // each holding the fight while it's up, then the ones any fight brings the first time.
+        // Fighting: the tutorial fight's lessons in teaching order (Story/11-combat.md section 7.2), each
+        // pausing the fight while it's up, then the ones any fight shows the first time.
         new()
         {
             Id = CombatStart, Topic = TipTopic.Combat, Title = "A fight", Anchor = TipAnchor.Centre, Blocking = true,
@@ -361,8 +360,8 @@ public static class TutorialCatalog
 
     private static readonly Dictionary<string, TutorialTip> ById = new();
 
-    /// <summary>Indexes the table, and checks every tip has its words, reads at a glance, and is called by an id that's here.</summary>
-    /// <remarks>Throws on purpose, so a bad row shows up when the game starts.</remarks>
+    /// <summary>Builds the lookup and checks every tip has text, reads at a glance, and uses an id listed here.</summary>
+    /// <remarks>Throws on purpose so a bad row shows up at startup.</remarks>
     static TutorialCatalog()
     {
         foreach (TutorialTip tip in Table)
@@ -389,12 +388,12 @@ public static class TutorialCatalog
             throw new InvalidOperationException($"TutorialCatalog has {ById.Count} tips and {Called.Length} ids to call them by; one of them has no id.");
     }
 
-    /// <summary>Every tip, in the order HOW TO PLAY lists them.</summary>
+    /// <summary>Every tip, in HOW TO PLAY order.</summary>
     public static IReadOnlyList<TutorialTip> All => Table;
 
-    /// <summary>One tip.</summary>
+    /// <summary>Gets a tip by id.</summary>
     /// <param name="id">Its id.</param>
-    /// <exception cref="ArgumentException">There isn't one, which means a typo where it's called.</exception>
+    /// <exception cref="ArgumentException">No tip has that id, so there's a typo where it's called.</exception>
     public static TutorialTip Get(string id) =>
         id is not null && ById.TryGetValue(id, out TutorialTip tip) ? tip : throw new ArgumentException($"There's no tutorial tip called {id}.", nameof(id));
 }

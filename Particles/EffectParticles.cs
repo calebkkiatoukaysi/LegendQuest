@@ -4,44 +4,44 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LegendQuest.Particles;
 
-/// <summary>One of the fight's effect particles: where it is and how it moves, its shape, its size and colour from birth to death, how it turns, and whether it's light (added) or matter (laid over).</summary>
+/// <summary>One fight effect particle: motion, shape, size and color over its life, spin, and whether it's light (additive) or matter (drawn over).</summary>
 public struct EffectParticle
 {
-    /// <summary>Where it is, in world pixels.</summary>
+    /// <summary>Position in world pixels.</summary>
     public Vector2 Position;
 
-    /// <summary>How fast it's going, in world pixels a second.</summary>
+    /// <summary>Velocity in world pixels per second.</summary>
     public Vector2 Velocity;
 
-    /// <summary>What pulls on it, in world pixels a second each second (positive down).</summary>
+    /// <summary>Gravity in world pixels per second squared (positive is down).</summary>
     public Vector2 Gravity;
 
-    /// <summary>How much of its speed it loses a second to the air.</summary>
+    /// <summary>Fraction of its speed lost to air per second.</summary>
     public float Drag;
 
-    /// <summary>How long it lives and how long it's lived, in seconds.</summary>
+    /// <summary>Lifetime and current age, in seconds.</summary>
     public float Life, Age;
 
-    /// <summary>Its size at birth and at death, in world pixels across.</summary>
+    /// <summary>Size at birth and at death, in world pixels.</summary>
     public float Size0, Size1;
 
-    /// <summary>Its colour at birth and at death (not premultiplied), and its strength at birth (it fades to nothing by death as the square).</summary>
+    /// <summary>Color at birth and at death (not premultiplied). Strength fades out with the square of age.</summary>
     public Color Colour0, Colour1;
     public float Strength;
 
-    /// <summary>Which way it's turned and how fast it turns, in radians.</summary>
+    /// <summary>Rotation and spin speed, in radians.</summary>
     public float Rotation, Spin;
 
     /// <summary>Its shape.</summary>
     public EffectShape Shape;
 
-    /// <summary>Whether it's turned along the way it's going and stretched by its speed, like a spark's streak: how many world pixels long for each world pixel a second, 0 for not.</summary>
+    /// <summary>Stretch along its direction of travel by speed, like a spark streak: world pixels of length per world pixel per second. 0 for none.</summary>
     public float Stretch;
 
-    /// <summary>How long it waits before it shows, in seconds.</summary>
+    /// <summary>Delay before it appears, in seconds.</summary>
     public float Delay;
 
-    /// <summary>Whether it's laid over what's behind (dust, dark smoke) rather than added as light.</summary>
+    /// <summary>Whether it's drawn over what's behind it (dust, dark smoke) instead of added as light.</summary>
     public bool Matter;
 
     /// <summary>Whether it's alive.</summary>
@@ -49,15 +49,15 @@ public struct EffectParticle
 }
 
 /// <summary>
-/// The pool every effect particle of a fight lives in: sparks, embers, shards, leaves, smoke, dust,
-/// rays, rings and motes, each with its own shape, colours, size over its life, drag and gravity, so
-/// one pool and two draws (light added, matter laid over) cover every school's burst.
+/// The pool for every fight effect particle: sparks, embers, shards, leaves, smoke, dust, rays,
+/// rings and motes. Each has its own shape, colors, size over life, drag and gravity, so one pool
+/// and two draws (light added, matter drawn over) cover every school's bursts.
 /// </summary>
 /// <remarks>
-/// The old particle system (MoteParticleSystem) is one colour and one behaviour a system; a burst
-/// of fire is embers rising, a flame lick and a flash together, so these carry everything per particle. A fixed pool: when it's full the oldest go first. A particle's
-/// colour runs from its birth colour to its death colour, and its strength falls as the square of
-/// its age, so nothing pops out. Drawn in world pixels through the camera, smooth-sampled.
+/// The old MoteParticleSystem has one color and one behavior per system. A fire burst is rising
+/// embers, a flame lick and a flash together, so these store everything per particle. Fixed pool:
+/// when it's full the oldest go first. Color blends from birth to death color and strength falls
+/// with the square of age, so nothing pops. Drawn in world pixels through the camera, smooth-sampled.
 /// </remarks>
 public sealed class EffectParticles
 {
@@ -65,17 +65,17 @@ public sealed class EffectParticles
     private int _next;
     private readonly Random _random;
 
-    /// <summary>A pool of a size, with its own dice (seeded, so a proof run's bursts come out the same each time).</summary>
+    /// <summary>A pool of a given size with its own seeded RNG, so proof run bursts come out the same every time.</summary>
     public EffectParticles(int size = 2048, int seed = 11)
     {
         _pool = new EffectParticle[size];
         _random = new Random(seed);
     }
 
-    /// <summary>A number between two, from the pool's dice.</summary>
+    /// <summary>A random float between two values, from the pool's RNG.</summary>
     public float Range(float least, float most) => least + (float)_random.NextDouble() * (most - least);
 
-    /// <summary>Adds one, in place of a dead one or else the next in turn.</summary>
+    /// <summary>Adds a particle in place of a dead one, or else the next slot in turn.</summary>
     public void Add(in EffectParticle particle)
     {
         for (int tries = 0; tries < _pool.Length; tries++)
@@ -90,7 +90,7 @@ public sealed class EffectParticles
         _next = (_next + 1) % _pool.Length;
     }
 
-    /// <summary>Moves every live one on.</summary>
+    /// <summary>Updates every live particle.</summary>
     /// <param name="seconds">Seconds since the last update.</param>
     public void Update(float seconds)
     {
@@ -111,17 +111,17 @@ public sealed class EffectParticles
         }
     }
 
-    /// <summary>Lets every one go.</summary>
+    /// <summary>Removes every particle.</summary>
     public void Clear()
     {
         for (int i = 0; i < _pool.Length; i++) _pool[i].Age = _pool[i].Life;
     }
 
-    /// <summary>Draws the live ones of one kind: the light ones added, the matter laid over.</summary>
+    /// <summary>Draws the live particles of one kind: light ones additive, matter drawn over.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="textures">The shapes.</param>
     /// <param name="world">The camera's matrix.</param>
-    /// <param name="matter">Whether to draw the matter rather than the light.</param>
+    /// <param name="matter">Whether to draw matter instead of light.</param>
     public void Draw(SpriteBatch spriteBatch, EffectTextures textures, Matrix world, bool matter)
     {
         bool begun = false;

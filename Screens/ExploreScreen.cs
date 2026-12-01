@@ -17,69 +17,65 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// A zone being walked: one of its side-on rooms at a time, its painting, its props, the things you
-/// can use, the people, the party, and the dark if it's a dark room.
+/// The zone screen: shows one side-view room of a zone at a time, with its painting, props, usable
+/// objects, NPCs, the party, and darkness for dark rooms.
 /// </summary>
 /// <remarks>
-/// The Black Box's lobby screen, reading its rooms out of a zone file instead of having one in code.
-/// A room is the screen's height and anything up to three screens wide, so the camera slides along it
-/// and stops at the ends, and everyone on its floor band is sorted by how far down the band their feet
-/// are. The rooms of a zone swap inside the one screen, with a quick fade and an autosave; another
-/// zone is another screen, through the loading screen. It's in partials: this one walks, draws and
-/// swaps rooms, ExploreScreen.Party has the party and the followers, ExploreScreen.Pointer has the
-/// mouse, ExploreScreen.World has using things, talking, triggers, doors and the ways out,
-/// ExploreScreen.Banter has the banter and the lines over people's heads, ExploreScreen.Markers has
-/// the "!"s, ExploreScreen.Camp has whoever's waiting at camp, ExploreScreen.Tutorial has the
-/// tutorial's tips, ExploreScreen.Story has the conversations and the ship coming in, and
-/// ExploreScreen.Stage is the room as a conversation's stage, where its cues play. A fight is
-/// ExploreScreen.Combat and the partials named after it, which take over the input, the running and
-/// the drawing while it's on.
+/// Based on The Black Box's lobby screen, but rooms are read from a zone file instead of being in code.
+/// A room is screen height and up to three screens wide; the camera slides along it and stops at the
+/// ends, and everyone on the floor band is sorted by how far down their feet are. Rooms in a zone swap
+/// inside this screen with a quick fade and an autosave; another zone is a new screen via the loading
+/// screen. Split into partials: this one handles walking, drawing and room swaps; Party has the party
+/// and followers; Pointer the mouse; World objects, talking, triggers, doors and exits; Banter the
+/// banter and overhead lines; Markers the "!"s; Camp the campers; Tutorial the tips; Story the
+/// conversations and the ship arrival; Stage the room as a cutscene stage. Fights are in Combat and the
+/// Combat* partials, which take over input, update and drawing while a fight is on.
 /// </remarks>
 public partial class ExploreScreen : GameScreen
 {
-    /// <summary>How fast you walk, in art pixels per second.</summary>
-    /// <remarks>About three and a half tiles a second. The Black Box's 230 screen pixels was nearly five, which looks like running at this size.</remarks>
+    /// <summary>Walk speed, in art pixels per second.</summary>
+    /// <remarks>About 3.5 tiles a second. The Black Box's 230 screen pixels was nearly 5, which looks like running at this scale.</remarks>
     private const float WalkSpeed = 56f;
 
-    /// <summary>The smallest push that counts as walking, squared. Under it the stick's resting slop doesn't move anyone.</summary>
+    /// <summary>Smallest push (squared) that counts as walking, so stick drift doesn't move anyone.</summary>
     private const float MinimumPush = 0.04f;
 
-    /// <summary>How hard someone has to be pushed across the room to turn that way. Walking deeper or nearer with a little sideways in it keeps the way they face.</summary>
+    /// <summary>Horizontal push needed to turn that way. Walking mostly up or down with a bit of sideways keeps the current facing.</summary>
     private const float TurnPush = 0.2f;
 
-    /// <summary>How long the zone takes to fade in and out.</summary>
+    /// <summary>Zone fade in/out time.</summary>
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.8);
 
-    /// <summary>How long a room takes to fade out when you leave it for another in the zone, and the next to fade in, in seconds.</summary>
+    /// <summary>Fade out and fade in time when changing rooms within a zone, in seconds.</summary>
     private const float RoomFadeSeconds = 0.25f;
 
-    /// <summary>Footsteps: how loud, how much the pitch varies, and how far they pan left and right.</summary>
+    /// <summary>Footsteps: volume, pitch variation, and pan range.</summary>
     private const float StepVolume = 0.8f;
     private const float StepPitch = 0.1f;
     private const float StepPan = 0.12f;
 
-    /// <summary>The flickering light over each torch in a dark room: how far it reaches (art pixels) and its colour at full strength.</summary>
+    /// <summary>Flickering torch light in dark rooms: radius (art pixels) and color at full strength.</summary>
     private const float GlowRadius = 40f;
     private static readonly Color GlowColor = new Color(255, 150, 70) * 0.16f;
 
-    /// <summary>Where the heading text goes.</summary>
+    /// <summary>Y position of the heading text.</summary>
     private const float HeadingY = 14f;
     private const float Margin = 24f;
     private const string Hint = "TAB  ·  SWITCH      ALT  ·  SHOW ALL      M  ·  ZONE MAP      ESC  ·  PAUSE";
 
-    /// <summary>What goes between the zone's name and the room's in the heading.</summary>
+    /// <summary>Separator between the zone name and room name in the heading.</summary>
     private const string HeadingJoin = "  ·  ";
 
-    /// <summary>The smudge behind the heading, and how far it spreads round the text, so it reads on a bright sky as well as in the barrow.</summary>
+    /// <summary>The dark smudge behind the heading and how far it extends, so it reads on a bright sky and in the barrow.</summary>
     private static readonly Color HeadingBacking = new Color(44, 30, 82) * 0.78f;
     private static readonly Vector2 HeadingSpread = new(28f, 12f);
 
-    /// <summary>The soft dark band across the top of the screen that the heading, the keys and the objective sit on, so they read over a busy sky: how dark it is, how far down it stays that dark (past the objective), and how far under that it takes to fade to nothing. Screen pixels.</summary>
+    /// <summary>The soft dark band across the top behind the heading, keys and objective, so they read over a busy sky: its darkness, how far down it stays dark (past the objective), and the fade length below that. Screen pixels.</summary>
     private const float BandDarkness = 0.6f;
     private const int BandSolid = 82;
     private const int BandFade = 72;
 
-    /// <summary>How far down from where they'd be the toasts go in a room, in screen pixels, so they're under the band and never on the objective.</summary>
+    /// <summary>How far down toasts are moved in a room, in screen pixels, so they sit below the band and never cover the objective.</summary>
     private const float ToastDrop = 44f;
 
     private readonly InputAction _pause = new(new[] { Buttons.Start, Buttons.Back }, new[] { Keys.Escape }, true);
@@ -100,24 +96,24 @@ public partial class ExploreScreen : GameScreen
     private readonly Paperdoll _paperdoll = new();
     private readonly Random _random = ProofSeed is int seed ? new Random(seed) : new Random();
 
-    /// <summary>The ids the room file gives its props, for the ones it names, so a scene can show or hide them.</summary>
+    /// <summary>Prop ids from the room file, for the props that have one, so a scene can show or hide them.</summary>
     private readonly Dictionary<PropSprite, string> _propIds = new();
 
-    /// <summary>The seed every zone's dice start from under the proof run, so its fights go the same way every time, or null to roll freely.</summary>
+    /// <summary>RNG seed for every zone in the proof run, so fights play out the same each time. Null for random.</summary>
     internal static int? ProofSeed { get; set; }
 
-    /// <summary>The party's baked sheets, one per look, so two who look alike share one.</summary>
+    /// <summary>Baked party sprite sheets, one per look, so lookalikes share one.</summary>
     private readonly Dictionary<string, Texture2D> _sheets = new();
 
-    /// <summary>The room you're in, the painting of it, and walking in it.</summary>
+    /// <summary>The current room, its painting, and its walking.</summary>
     private RoomDefinition _room;
     private RoomScene _scene;
     private RoomWalker _walk;
 
-    /// <summary>The room you're on your way into and the spawn you'll be on there while the room you're leaving fades out, or null.</summary>
+    /// <summary>The room and spawn you're moving to while the current room fades out, or null.</summary>
     private (string Room, string Spawn)? _roomChange;
 
-    /// <summary>How dark the fade between two rooms is, 0 (none) to 1 (black), and whether it's coming back in.</summary>
+    /// <summary>Room change fade amount, 0 (none) to 1 (black), and whether it's fading back in.</summary>
     private float _roomFade;
     private bool _roomFadingIn;
 
@@ -128,10 +124,10 @@ public partial class ExploreScreen : GameScreen
     private Texture2D _band;
     private bool _stepLeft;
 
-    /// <summary>Whether Alt's held, which shows every badge, name, label and glint at once.</summary>
+    /// <summary>Whether Alt is held, which shows every badge, name, label and glint at once.</summary>
     private bool _showAll;
 
-    /// <summary>Puts the game in the zone and room its save says it's in.</summary>
+    /// <summary>Opens the zone and room the save says.</summary>
     /// <param name="game">The game being played.</param>
     public ExploreScreen(SaveData game)
     {
@@ -150,10 +146,10 @@ public partial class ExploreScreen : GameScreen
         }
     }
 
-    /// <summary>Which zone this is, so the proof run and the zone map can tell one zone's screen from the last one's.</summary>
+    /// <summary>This zone's id, so the proof run and the zone map can tell zone screens apart.</summary>
     internal string ZoneId => _zone.Id;
 
-    /// <summary>Loads the room and everyone in it, puts the party where the save says, and starts the zone's song.</summary>
+    /// <summary>Loads the room and its NPCs, places the party from the save, and starts the zone music.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -171,7 +167,7 @@ public partial class ExploreScreen : GameScreen
         _indicators.LoadContent(_content);
         LoadTutorial();
 
-        // The party is baked off the paperdoll, each to how they look and what they're wearing.
+        // Party sprites are baked from the paperdoll, each with their look and gear.
         _paperdoll.LoadContent(_content);
         for (int i = 0; i < _walkers.Count; i++) DressWalker(_walkers[i], _game.Party[i]);
 
@@ -184,7 +180,7 @@ public partial class ExploreScreen : GameScreen
         _audio.PlaySong(_zone.Music);
     }
 
-    /// <summary>Unloads the room and the zone, and disposes everything the content manager didn't make: the band across the top, the baked sheets and the strip's pixel.</summary>
+    /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the top band, the baked sheets and the strip's pixel.</summary>
     public override void Unload()
     {
         _scene?.Unload();
@@ -195,9 +191,7 @@ public partial class ExploreScreen : GameScreen
         _content?.Unload();
     }
 
-    /// <summary>The pause menu, a tip's card, the zone map, switching who you control, using things, the mouse, and walking. Nothing while a room's fading.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Handles the pause menu, tip cards, zone map, character switching, using things, the mouse, and walking. Nothing while a room is fading.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         _showAll = _proofAlt || _showEverything.Occurred(input);
@@ -231,7 +225,7 @@ public partial class ExploreScreen : GameScreen
 
         HandlePointer(input);
 
-        // The keys always win over a path the mouse set going.
+        // Keyboard movement always overrides a mouse path.
         Vector2 push = ReadMovement(input);
         if (push.LengthSquared() >= MinimumPush)
         {
@@ -244,16 +238,16 @@ public partial class ExploreScreen : GameScreen
         }
     }
 
-    /// <summary>Runs everything that moves on its own (the party, the people, the torches, the room's life, the camera, the clock, and a scene's shake or tint still settling), checks what you've walked into, then runs the banter and lets the townsfolk talk. While a room's fading, only the fade.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
+    /// <summary>Updates everything that moves by itself (party, NPCs, torches, ambient life, camera, clock, and any leftover scene shake or tint), checks what you walked into, then runs banter and townsfolk chatter. Only the fade runs while a room is fading.</summary>
+    /// <param name="gameTime">Frame time.</param>
+    /// <param name="otherScreenHasFocus">Whether a screen above has input focus.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
         UpdateTutorial(gameTime);
 
-        // Paused, so nothing moves, not even the clock, and the banter's line waits to be read.
+        // Paused: nothing moves, not even the clock, and the banter line waits.
         if (!IsActive)
         {
             foreach (WalkerSprite walker in _walkers) walker.IsWalking = false;
@@ -292,11 +286,11 @@ public partial class ExploreScreen : GameScreen
     }
 
     /// <summary>
-    /// Starts drawing the world: in the pixel look, onto the art-pixel picture (PixelWorld), with the
-    /// camera on whole art pixels; in the painted look, straight onto the screen as ever.
+    /// Starts drawing the world. In the pixel look it draws to the art-pixel buffer (PixelWorld) with the
+    /// camera snapped to whole art pixels; in the painted look it draws straight to the screen.
     /// </summary>
-    /// <param name="shake">The shake on the screen, after the camera.</param>
-    /// <returns>What goes after the camera's matrix for everything in the world: the shake, and in the pixel look the shrink to art pixels.</returns>
+    /// <param name="shake">Screen shake, applied after the camera.</param>
+    /// <returns>The matrix to put after the camera's for everything in the world: the shake, plus the scale down to art pixels in the pixel look.</returns>
     private Matrix BeginWorld(Matrix shake)
     {
         _inPixelWorld = ArtSettings.Pixel;
@@ -306,19 +300,18 @@ public partial class ExploreScreen : GameScreen
         return PixelWorld.Lens(shake);
     }
 
-    /// <summary>Ends drawing the world: in the pixel look, blows the art-pixel picture up onto the screen.</summary>
+    /// <summary>Finishes drawing the world. In the pixel look, scales the art-pixel buffer up onto the screen.</summary>
     private void EndWorld(SpriteBatch spriteBatch)
     {
         if (_inPixelWorld) _pixelWorld.End(spriteBatch);
         _inPixelWorld = false;
     }
 
-    /// <summary>The pixel look's art-pixel picture of the world, and whether the world is being drawn onto it now.</summary>
+    /// <summary>The pixel look's art-pixel world buffer, and whether the world is being drawn to it right now.</summary>
     private readonly PixelWorld _pixelWorld = new();
     private bool _inPixelWorld;
 
-    /// <summary>Draws the room behind everyone, everyone on its floor sorted by depth in its tint (or a scene's), the room in front of them, the dark over that, the light over the dark, then what's over people's heads and on the screen itself.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the room background, everyone on the floor sorted by depth in the room's (or a scene's) tint, the foreground, darkness, light, then overhead text and the screen layer.</summary>
     public override void Draw(GameTime gameTime)
     {
         if (InCombat)
@@ -333,11 +326,11 @@ public partial class ExploreScreen : GameScreen
         float pixel = _camera.Pixel;
         Color tint = WorldTint;
 
-        // 1. The room behind everyone: the sky, the far layer, the tile strip and the mid layer.
+        // 1. Background: sky, far layer, tile strip and mid layer.
         _scene.DrawBack(gameTime, spriteBatch, _camera, tint, lens);
 
-        // 2. Everything on the floor sorted by how far down the band it stands, all in the room's tint.
-        //    Not the flames, which are the light, not what it falls on.
+        // 2. Everything on the floor sorted by depth, in the room tint. Not the flames, since
+        //    they're the light source.
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
         foreach (PropSprite prop in AllProps()) prop.Draw(spriteBatch, prop.Layer(ZoneCatalog.RoomHeight), tint);
         foreach (TorchSprite torch in _torches) torch.Draw(spriteBatch, Layers.WallFlame);
@@ -346,13 +339,12 @@ public partial class ExploreScreen : GameScreen
             if (!_hiddenWalkers.Contains(walker)) walker.Draw(spriteBatch, OnFloor(walker.Position), pixel, tint);
         spriteBatch.End();
 
-        // 3. The room in front of everyone, then in a dark room the dark over all of it.
+        // 3. Foreground, then darkness over everything in dark rooms.
         _scene.DrawFront(spriteBatch, _camera, tint, lens);
         _scene.DrawDark(spriteBatch, _camera, lens);
 
-        // 4. Light, additive so it brightens what's under it: the flicker over each torch in a dark
-        //    room, the glow round anyone a scene's lit, and the pool under whatever the mouse is on,
-        //    which shows even in the dark.
+        // 4. Additive light: torch flicker in dark rooms, glows on actors a scene lit, and the
+        //    highlight under the mouse, which shows even in the dark.
         spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp, transformMatrix: world);
         if (_room.Dark)
             foreach (TorchSprite torch in _torches) torch.DrawGlow(spriteBatch, GlowRadius, GlowColor);
@@ -360,16 +352,15 @@ public partial class ExploreScreen : GameScreen
         DrawHighlight(spriteBatch);
         spriteBatch.End();
 
-        // 5. The path you'd walk if you clicked, over everything in the room, so it shows in the dark too.
+        // 5. The path preview, over the whole room so it shows in the dark too.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
         DrawPathPreview(spriteBatch);
         spriteBatch.End();
         EndWorld(spriteBatch);
 
-        // 6. The indicators: the badges over the doors, the chevrons at the ends and on the stairs,
-        //    the names over heads and the glints, none of them while the arrival or a conversation's
-        //    up. Then the soft dark band across the top that the heading sits on; while the arrival
-        //    plays it's the black bars and the card instead.
+        // 6. Indicators: door badges, exit and stair chevrons, nameplates and glints, hidden during
+        //    the arrival or a conversation. Then the dark top band behind the heading; during the
+        //    arrival it's the letterbox bars and the card instead.
         float alpha = TransitionAlpha;
         bool playing = _arriving != Arriving.None;
         bool overheads = !playing && !_talking;
@@ -380,9 +371,8 @@ public partial class ExploreScreen : GameScreen
         if (!playing) spriteBatch.Draw(_band, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, _band.Height), Color.White * alpha);
         spriteBatch.End();
 
-        // 7. What's over people's heads, laid out so none of it sits on anything else, and none of it
-        //    while a conversation's up. The markers and the arrows to the ones off the screen go
-        //    first, point sampled at the room's zoom, over the dark.
+        // 7. Overhead stuff, laid out so nothing overlaps, hidden during conversations. Markers and
+        //    off-screen arrows go first, point-sampled at the room's zoom, over the darkness.
         var bubbles = new List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)>();
         var marks = new List<(Rectangle Box, MarkerKind Kind, float Phase)>();
         if (overheads) LayOutOverheads(bubbles, marks);
@@ -395,8 +385,8 @@ public partial class ExploreScreen : GameScreen
         }
         spriteBatch.End();
 
-        // 8. The party's cards and the sigil on their corner if a scene's put it up (point sampled),
-        //    then all the writing.
+        // 8. Party cards and the sigil on their corner if a scene shows it (point-sampled), then
+        //    all the text.
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (!playing) _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, alpha);
         spriteBatch.End();
@@ -408,8 +398,8 @@ public partial class ExploreScreen : GameScreen
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
         if (!playing)
         {
-            // Where you are, kept clear of the keys on the right: a long zone and room ("THE OLD CROWN
-            // VAULT  ·  THE RELIC GALLERY") ran into TAB  ·  SWITCH, so it's drawn smaller to fit.
+            // The location heading, kept clear of the keys on the right. Long names ("THE OLD CROWN
+            // VAULT  ·  THE RELIC GALLERY") ran into TAB  ·  SWITCH, so it shrinks to fit.
             float room = LegendQuestGame.ScreenWidth - Margin * 2f - _detailFont.MeasureString(Hint).X - HeadingSpread.X * 2f;
             DrawHeading(spriteBatch, (_zone.Name + HeadingJoin + _room.Name).ToUpperInvariant(), Margin, false, alpha, room);
             DrawHeading(spriteBatch, Hint, LegendQuestGame.ScreenWidth - Margin, true, alpha);
@@ -422,24 +412,24 @@ public partial class ExploreScreen : GameScreen
         DrawArrival(spriteBatch, alpha);
         spriteBatch.End();
 
-        // 9. The toasts, in a batch of their own moved down under the band, so a long one (the
-        //    controls after the arrival) never sits on the objective.
+        // 9. Toasts in their own batch, moved down below the band so long ones (the controls after
+        //    the arrival) never cover the objective.
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp,
             transformMatrix: Matrix.CreateTranslation(0f, ToastDrop, 0f));
         _toast.Draw(spriteBatch, alpha);
         spriteBatch.End();
 
-        // 10. A tutorial tip's card, over everything in the room and under any conversation over it.
+        // 10. Tutorial tip card, over the room and under any conversation.
         DrawTutorial(spriteBatch, alpha);
 
         ScreenManager.FadeBackBufferToBlack(MathF.Max(TransitionPosition, _roomFade));
     }
 
-    /// <summary>Puts together the room you're in: its painting, walking in it, its props and things and people, whoever's waiting at camp there, what's open, and the camera on it.</summary>
-    /// <remarks>On activating, and again every time you change rooms; the room before it is let go of first. The party's figures carry over: Arrive or ChangeRoom puts them.</remarks>
+    /// <summary>Builds the current room: painting, walking, props, objects, NPCs, campers, what's open, and the camera.</summary>
+    /// <remarks>Runs on activate and on every room change, after releasing the old room. Party sprites carry over; Arrive or ChangeRoom places them.</remarks>
     private void EnterRoom()
     {
-        // What was near you was in the room you've left; the next update finds what's near you here.
+        // Whatever was near you was in the old room; the next update finds what's near here.
         _near = null;
         _nearNpc = null;
         _nearDoor = null;
@@ -484,8 +474,8 @@ public partial class ExploreScreen : GameScreen
             _everyThing.Add((thing, sprite));
         }
 
-        // The townsfolk and the creatures come dressed; the story's cast is baked off the paperdoll,
-        // each to how they look, unless one of them is drawn from a townsfolk sheet.
+        // Townsfolk and creatures come pre-dressed; story cast are baked from the paperdoll with
+        // their look, unless they use a townsfolk sheet.
         _everyNpc.Clear();
         _brought.Clear();
         _remembered.Clear();
@@ -509,10 +499,10 @@ public partial class ExploreScreen : GameScreen
         LegendQuestGame.Note("campers, presence, paths", clock.Elapsed.TotalMilliseconds);
     }
 
-    /// <summary>Starts the fade out of this room into another of the zone: you come in on a spawn there, the others behind you, and the game's autosaved once you're in.</summary>
-    /// <remarks>Contract for the other partials and the proof run: nothing moves and nothing's read from the input until the new room has faded in.</remarks>
-    /// <param name="room">The room, by its id in the zone.</param>
-    /// <param name="spawn">The spawn there you arrive on.</param>
+    /// <summary>Starts fading out to another room in the zone. You arrive on a spawn there with the party behind you, and the game autosaves once you're in.</summary>
+    /// <remarks>For the other partials and the proof run: nothing moves and no input is read until the new room has faded in.</remarks>
+    /// <param name="room">The room id in the zone.</param>
+    /// <param name="spawn">The spawn to arrive on.</param>
     private void ChangeRoom(string room, string spawn)
     {
         Halt();
@@ -520,8 +510,8 @@ public partial class ExploreScreen : GameScreen
         _roomFadingIn = false;
     }
 
-    /// <summary>Runs the fade between two rooms: out of this one, the swap, then into the next.</summary>
-    /// <returns>True while it's fading, so nothing else moves.</returns>
+    /// <summary>Runs the room change fade: out, swap, then in.</summary>
+    /// <returns>True while fading, so nothing else moves.</returns>
     private bool UpdateRoomChange(GameTime gameTime)
     {
         if (_roomChange is null && _roomFade <= 0f) return false;
@@ -543,15 +533,15 @@ public partial class ExploreScreen : GameScreen
         return true;
     }
 
-    /// <summary>Swaps this room for another of the zone at once, under the fade: you on a spawn there, the others behind you, and the autosave written.</summary>
-    /// <param name="room">The room, by its id in the zone.</param>
-    /// <param name="spawn">The spawn there you arrive on.</param>
+    /// <summary>Swaps to another room in the zone immediately, under the fade: you on a spawn, the party behind you, and an autosave.</summary>
+    /// <param name="room">The room id in the zone.</param>
+    /// <param name="spawn">The spawn to arrive on.</param>
     private void SwapRoom(string room, string spawn)
     {
         _room = _zone.Room(room);
         MapSpawn at = _room.Spawns[spawn];
         EnterRoom();
-        _toast.Clear(); // a line about the room you've left (the vault's plates) shouldn't follow you into the next
+        _toast.Clear(); // a line about the old room (like the vault's plates) shouldn't carry over
 
         Leader.Position = at.Feet;
         Leader.Facing = at.Facing;
@@ -564,13 +554,13 @@ public partial class ExploreScreen : GameScreen
         if (!Autosave()) _toast.Show(AutosaveFailedLine);
     }
 
-    /// <summary>One end of the heading, on its smudge.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled, back to front.</param>
-    /// <param name="text">What it says.</param>
-    /// <param name="x">Where it starts, or where it ends if it's right-aligned.</param>
-    /// <param name="rightAligned">Whether x is its right edge.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
-    /// <param name="width">The most room it has, or 0 for as much as it likes: wider, it's drawn smaller.</param>
+    /// <summary>Draws one end of the heading on its smudge.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch, back to front.</param>
+    /// <param name="text">The text.</param>
+    /// <param name="x">Start x, or end x if right-aligned.</param>
+    /// <param name="rightAligned">Whether x is the right edge.</param>
+    /// <param name="alpha">Screen fade.</param>
+    /// <param name="width">Max width, or 0 for no limit. Wider text is drawn smaller.</param>
     private void DrawHeading(SpriteBatch spriteBatch, string text, float x, bool rightAligned, float alpha, float width = 0f)
     {
         Vector2 size = _detailFont.MeasureString(text);
@@ -581,7 +571,7 @@ public partial class ExploreScreen : GameScreen
         Text.Draw(spriteBatch, _detailFont, text, x, HeadingY, Palette.Bone * alpha, Palette.Shadow * alpha, rightAligned: rightAligned, width: width);
     }
 
-    /// <summary>Builds the band across the top: one column of pixels, dark down past the objective and then easing off to nothing, which gets stretched across the screen.</summary>
+    /// <summary>Builds the top band texture: one column of pixels, dark down past the objective then fading out, stretched across the screen.</summary>
     private Texture2D BuildBand()
     {
         var texels = new Color[BandSolid + BandFade];
@@ -596,7 +586,7 @@ public partial class ExploreScreen : GameScreen
         return band;
     }
 
-    /// <summary>Gets a party member's walker ready to walk: its shadow, their sheet baked with what they're wearing, their imported picture if they've one, and their footsteps.</summary>
+    /// <summary>Sets up a party member's sprite: shadow, sheet baked with their gear, imported sprite if they have one, and footsteps.</summary>
     private void DressWalker(WalkerSprite walker, PartyMember member)
     {
         walker.LoadContent(_content);
@@ -605,9 +595,7 @@ public partial class ExploreScreen : GameScreen
         walker.Stepped += () => Footstep(walker);
     }
 
-    /// <summary>Someone in the room with their shadow loaded, their sheet on, and their imported picture if they've one.</summary>
-    /// <param name="npc">Who.</param>
-    /// <returns>The same npc.</returns>
+    /// <summary>Sets up a room NPC (shadow, sheet, and imported sprite if they have one) and returns it.</summary>
     private Npc Dressed(Npc npc)
     {
         npc.Walker.LoadContent(_content);
@@ -616,11 +604,11 @@ public partial class ExploreScreen : GameScreen
         return npc;
     }
 
-    /// <summary>The imported picture someone in the room is drawn as, or null: their creature's, their cast member's, their own for someone baked from a look (a party member waiting at camp), or their townsfolk sheet's.</summary>
+    /// <summary>The imported sprite for a room NPC, or null: from their creature, cast member, their own look (a camper), or their townsfolk sheet.</summary>
     private static ImportedFigure ArtFor(MapNpc npc) =>
         ImportedArt.Get(npc.Creature ?? npc.Cast ?? (npc.Look is not null ? npc.Id : npc.Sheet));
 
-    /// <summary>Someone in the room's sheet: a creature's own, the one baked for their look if they're one of a crowd (or waiting at camp), their townsfolk sheet, or their cast member's, baked if they're a look.</summary>
+    /// <summary>A room NPC's sheet: a creature's own, one baked for their look (crowds and campers), their townsfolk sheet, or their cast member's (baked if it's a look).</summary>
     private Texture2D NpcSheet(MapNpc npc)
     {
         if (npc.Creature is not null) return CreatureSheet(Creatures.Get(npc.Creature));
@@ -631,8 +619,8 @@ public partial class ExploreScreen : GameScreen
         return cast.Sheet is not null ? _content.Load<Texture2D>(Townsfolk.Texture(cast.Sheet)) : SheetFor(cast.Look);
     }
 
-    /// <summary>A creature's sheet, checked for room for every frame its walker cuts from it.</summary>
-    /// <remarks>Throws if there isn't, which means tools/generate_creatures.py and Creatures don't agree on how big its frames are.</remarks>
+    /// <summary>A creature's sheet, checked to be big enough for every frame its sprite uses.</summary>
+    /// <remarks>Throws if not, which means tools/generate_creatures.py and Creatures disagree on frame size.</remarks>
     private Texture2D CreatureSheet(Creature creature)
     {
         var sheet = _content.Load<Texture2D>(creature.Texture);
@@ -642,19 +630,17 @@ public partial class ExploreScreen : GameScreen
     }
 
     /// <summary>
-    /// Whether a prop is only a grey placeholder for scenery the room's painting already has (the
-    /// harbour's ship, the square's fountain, the crates and benches), so it isn't put in the room:
-    /// not drawn, not lit, not in the way. A prop the story turns on or off with a flag, or that a cue
-    /// names, stays, placeholder or not. Only while the mannequins are on (the placeholder look).
+    /// Hides grey placeholder props in painted rooms (the harbour ship, the square's fountain, crates and
+    /// benches). The painting already shows them. Props a flag or cue uses stay. Only while the mannequins
+    /// are on.
     /// </summary>
     private static bool Scenery(MapProp placed, PropSprite prop) =>
         Mannequins.On && placed.Id is null && placed.Presence == MapPresence.Always && prop.IsPlaceholder;
 
     /// <summary>
-    /// Whether someone in the room is an extra with no picture of their own yet (they'd be a grey
-    /// mannequin): a passer-by with only a line or two to say, not the cast, a shopkeeper, a trainer,
-    /// or anyone with a conversation. They're left out till ChatGPT paints them. Only while the
-    /// mannequins are on, and never anyone a scene brings on.
+    /// Whether an NPC is an extra with no sprite yet (a grey mannequin): a passer-by with a line or two,
+    /// not cast, a shopkeeper, a trainer, or anyone with a conversation. They're hidden until they get a
+    /// sprite. Only while the mannequins are on, and never for actors a scene brings on.
     /// </summary>
     private bool Extra(Npc npc)
     {
@@ -664,8 +650,8 @@ public partial class ExploreScreen : GameScreen
         return !Dialogue.DialogueCatalog.Any(d.Id);
     }
 
-    /// <summary>Works out who and what's in the room with the flags as they are now (and anything a scene's shown or hidden), and who's marked. Builds the paths again if anything came or went.</summary>
-    /// <returns>True if anything came or went.</returns>
+    /// <summary>Works out who and what is in the room from the current flags (plus scene show/hide) and who's marked. Rebuilds the paths if anything changed.</summary>
+    /// <returns>True if anything changed.</returns>
     private bool RefreshPresence()
     {
         List<PropSprite> props = _everyProp.FindAll(prop => _propIds.TryGetValue(prop, out string id) ? Present(id, prop.Presence) : prop.Presence.Holds(_game.Flags));
@@ -685,7 +671,7 @@ public partial class ExploreScreen : GameScreen
         return changed;
     }
 
-    /// <summary>The sheet for a look and the gear they're wearing (none for the townsfolk and the cast), baked the first time it's asked for and kept after that.</summary>
+    /// <summary>The sheet for a look and gear (none for townsfolk and cast), baked on first request and cached.</summary>
     private Texture2D SheetFor(CharacterLook look, IReadOnlyList<string> gear = null)
     {
         string key = Paperdoll.Key(look, gear);
@@ -697,17 +683,17 @@ public partial class ExploreScreen : GameScreen
         return sheet;
     }
 
-    /// <summary>Where someone standing at a point sorts: the room's depth for their feet.</summary>
+    /// <summary>Sort depth for a position on the floor.</summary>
     private float OnFloor(Vector2 feet) => _scene.Depth(feet);
 
-    /// <summary>Every prop in the room, the ones you can use as well, for drawing.</summary>
+    /// <summary>All props in the room, including usable ones, for drawing.</summary>
     private IEnumerable<PropSprite> AllProps()
     {
         foreach (PropSprite prop in _props) yield return prop;
         foreach ((_, PropSprite sprite) in _things) yield return sprite;
     }
 
-    /// <summary>Which way you're pushing, from WASD, the arrows, the d-pad or the stick.</summary>
+    /// <summary>Movement direction from WASD, arrows, d-pad or stick.</summary>
     private Vector2 ReadMovement(InputState input)
     {
         if (_proofMove is Vector2 scripted) return scripted;
@@ -724,13 +710,13 @@ public partial class ExploreScreen : GameScreen
         return push;
     }
 
-    /// <summary>Moves someone along the floor, one axis at a time, so walking into something at an angle slides along it instead of stopping dead, and turns them the way they're going across the room.</summary>
-    /// <remarks>The Black Box's LobbyScreen.Walk, for anyone now, with the room's RoomWalker doing the moving.</remarks>
-    /// <param name="walker">Who's walking.</param>
-    /// <param name="push">Which way, and how hard (up to 1).</param>
-    /// <param name="speed">How fast at full push, in art pixels a second.</param>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="avoid">One more box they can't walk into, or null. Followers keep out of your feet with it.</param>
+    /// <summary>Moves a sprite along the floor one axis at a time, so walking into something at an angle slides along it instead of stopping, and turns it to face its horizontal direction.</summary>
+    /// <remarks>Based on The Black Box's LobbyScreen.Walk, generalized to any sprite, with the room's RoomWalker doing the movement.</remarks>
+    /// <param name="walker">The sprite.</param>
+    /// <param name="push">Direction and strength (up to 1).</param>
+    /// <param name="speed">Speed at full push, in art pixels per second.</param>
+    /// <param name="gameTime">Frame time.</param>
+    /// <param name="avoid">An extra box to avoid, or null. Followers use it to stay off your feet.</param>
     private void Walk(WalkerSprite walker, Vector2 push, float speed, GameTime gameTime, BoundingRectangle? avoid)
     {
         if (push.LengthSquared() < MinimumPush)
@@ -748,8 +734,8 @@ public partial class ExploreScreen : GameScreen
         if (MathF.Abs(push.X) >= TurnPush) walker.Facing = push.X < 0f ? Direction.Left : Direction.Right;
     }
 
-    /// <summary>Everything standing in the room that can't be walked through: the props, the people, and anything you use that isn't an open door. The paths go round these.</summary>
-    /// <param name="standingOnly">Whether to leave out the people who walk about, who'd be gone from where the paths were worked out by the time you got there.</param>
+    /// <summary>Everything in the room you can't walk through: props, NPCs, and objects that aren't open doors. Paths go around these.</summary>
+    /// <param name="standingOnly">Whether to skip wandering NPCs, who'll have moved by the time you get there.</param>
     private IEnumerable<BoundingRectangle> Footprints(bool standingOnly = false)
     {
         foreach (PropSprite prop in _props)
@@ -763,15 +749,15 @@ public partial class ExploreScreen : GameScreen
             if (!standingOnly || !npc.Moves) yield return npc.Footprint;
     }
 
-    /// <summary>Tells the room's walking what's standing in it. When the room's put together, and when anyone comes or goes or a door opens or shuts.</summary>
-    /// <remarks>Not the people who walk about: you walk through them as they pass, the way the townsfolk of AQW do, and they stop short of you.</remarks>
+    /// <summary>Updates the room's pathfinding with what's standing in it. Runs when the room is built, and when anyone comes or goes or a door opens or closes.</summary>
+    /// <remarks>Wandering NPCs aren't included: you walk through them like AQW townsfolk, and they stop short of you.</remarks>
     private void BuildNav() => _walk.Rebuild(Footprints(standingOnly: true));
 
     /// <summary>The feet box at a position.</summary>
     private static BoundingRectangle FeetAt(Vector2 at) => RoomWalker.FeetAt(at);
 
-    /// <summary>Plays a footstep for whatever's underfoot, a little different each time and alternating left and right.</summary>
-    /// <remarks>Only yours. Four sets of feet at once was a lot, and it's yours you want to hear change from grass to stone.</remarks>
+    /// <summary>Plays a footstep for the ground type, varied each time and alternating left and right.</summary>
+    /// <remarks>Only yours. Four sets of footsteps was too much, and yours are the ones you want to hear change from grass to stone.</remarks>
     /// <param name="walker">Whose foot it was.</param>
     private void Footstep(WalkerSprite walker)
     {

@@ -1,20 +1,20 @@
 namespace LegendQuest;
 
 /// <summary>
-/// How you talk: picked once at the start, and some lines and options only show for one of them.
+/// How you talk. Picked once at the start; some lines and options only show for one voice.
 /// </summary>
-/// <remarks>Saves keep it by name, so renaming one breaks saves and reordering them doesn't.</remarks>
+/// <remarks>Saves store it by name, so don't rename values. Reordering is fine.</remarks>
 public enum Voice
 {
-    /// <summary>Not picked yet. Only before the creation screen's question.</summary>
+    /// <summary>Not picked yet. Only before the creation screen asks.</summary>
     None,
 
-    /// <summary>Doing what's right, even when it costs.</summary>
+    /// <summary>Doing what's right, even when it costs you.</summary>
     Honorable,
 
     /// <summary>Getting the job done.</summary>
     Pragmatic,
 
-    /// <summary>A good story, and a better tavern at the end of it.</summary>
+    /// <summary>Jokes, stories, and a good tavern afterward.</summary>
     Witty,
 }

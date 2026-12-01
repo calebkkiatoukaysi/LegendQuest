@@ -10,127 +10,123 @@ using LegendQuest.Collisions;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Someone walking around a map. Cuts frames from their sheet, animates while they move, strikes
-/// the fighting poses, and draws a shadow under them.
+/// Someone walking around a map. Cuts frames from their sheet, animates while they move, plays the
+/// fighting poses, and draws a shadow under them.
 /// </summary>
 /// <remarks>
-/// The Black Box's WalkerSprite on the new sheet layout. A sheet is ten columns (standing, four
-/// walking frames, then wind-up, strike, cast, hurt and downed) and four rows, one per direction.
-/// Columns 1 and 3 are when a foot hits the ground, so that's when Stepped fires and the footsteps
-/// match the animation. How big a frame is and where the feet are in it is the Shape: a person's
-/// 32x48, the same as The Black Box's so sheets made for it still cut the same, unless they're a
-/// creature with a bigger frame of its own. A fight plays the poses (Play), nudges the figure out
-/// and back for a lunge or a recoil (Nudge), flashes it red when it's hit (Flash) and fades it in or
-/// out (Opacity). A townsfolk sheet is only the first five columns, so on one of those a pose
-/// stands instead, and the nudge and the flash carry the moment on their own. In the side-on rooms
-/// everyone faces left or right only (SideOnly): the sheets keep their four rows, and the down and
-/// up ones just never get asked for.
+/// Based on WalkerSprite from The Black Box, with the new sheet layout. A sheet is ten columns
+/// (standing, four walk frames, then wind-up, strike, cast, hurt and downed) and four rows, one per
+/// direction. Columns 1 and 3 are footfalls, so Stepped fires then and footsteps match the
+/// animation. Frame size and feet position come from Shape: 32x48 for a person (same as The Black
+/// Box, so its sheets still cut the same), or a creature's own bigger frame. In a fight, Play sets
+/// poses, Nudge moves the figure out and back for a lunge or recoil, Flash flashes it red when hit,
+/// and Opacity fades it. Townsfolk sheets only have the first five columns, so they just stand for
+/// poses and the nudge and flash do the work. In the side-on rooms everyone only faces left or
+/// right (SideOnly). The sheets keep all four rows, but up and down are never used.
 /// <para>
-/// Someone with an imported picture (Art, from ImportedArt) is drawn as that instead of a frame off
-/// the sheet, mirrored to face left, and moved by transforms where the sheet has frames: a slow
-/// breath, a bob and a lean into each step when walking, a lean forward to strike, back to wind up,
-/// cast or take a blow, and lying down when Downed. The same Play, Nudge, Flash and Opacity drive
-/// it, so a fight or a scene doesn't know which it's drawing. The box for pointing at them, the
-/// shadow and the height over their head are the picture's own (Figure, ShadowSize and Size).
+/// Someone with an imported picture (Art, from ImportedArt) is drawn with it instead of a sheet
+/// frame, mirrored to face left, and animated with transforms where a sheet has frames: a slow
+/// breath, a bob and lean when walking, leaning forward to strike, back to wind up, cast or get
+/// hit, and lying down when Downed. Play, Nudge, Flash and Opacity work the same, so fights and
+/// scenes don't need to know which kind it is. The click box, shadow and height come from the
+/// picture (Figure, ShadowSize and Size).
 /// </para>
 /// <para>
-/// The real-time fight drives them by moves instead (PlayMove): any clip by name ("auto-two-hand-2",
-/// "skill-arcanist-fire-bolt", "hurt", "die"), started again if it's the one playing, firing
-/// ClipEvent as playback crosses each of its events ("hit", "release", "land"), so the screen lands
-/// the blow on the frame the clip does; then back to "ready" in a fight (InFight) or "idle" out of
-/// one. A creature drawn from a sheet plays the same names as squash, stretch, lunge, tint and tip-over
-/// on its frames (Motion.CreatureMotion). On top of the clip, each hit is staged on the figure itself
-/// (Characters/Motion): a hit-stop that freezes just this figure for a few frames, the victim
-/// shaking (Freeze); a white flash in its own shape (FlashWhite, FlashTint); a squash (Squash) and a
-/// knock (Knockback); a smear and a fading ribbon behind the weapon through a clip's trail windows
-/// (DrawTrail); and a skirt and a cape that swing after the body on springs. Hair is painted into the
-/// head piece, so it moves with the head and has no spring of its own.
+/// The real-time fight uses moves instead (PlayMove): any clip by name ("auto-two-hand-2",
+/// "skill-arcanist-fire-bolt", "hurt", "die"), restarted if it's already playing, firing ClipEvent
+/// as playback crosses each event ("hit", "release", "land") so the screen lands the hit on the
+/// clip's frame. Afterwards it goes back to "ready" in a fight (InFight) or "idle" outside one. A
+/// creature drawn from a sheet plays the same names as squash, stretch, lunge, tint and tip-over on
+/// its frames (Motion.CreatureMotion). On top of the clip, each hit is staged on the figure
+/// (Characters/Motion): a hit-stop that freezes just this figure for a few frames with the victim
+/// shaking (Freeze), a white flash in its own shape (FlashWhite, FlashTint), a squash (Squash), a
+/// knockback (Knockback), a smear and fading trail on the weapon during a clip's trail windows
+/// (DrawTrail), and a skirt and cape that swing on springs. Hair is painted into the head piece, so
+/// it moves with the head and has no spring.
 /// </para>
 /// </remarks>
 public partial class WalkerSprite
 {
-    /// <summary>How many walking frames come after the standing one.</summary>
+    /// <summary>Number of walk frames after the standing one.</summary>
     private const int WalkFrames = 4;
 
-    /// <summary>How many fighting poses come after the walk: wind-up, strike, cast, hurt and downed.</summary>
+    /// <summary>Number of fighting poses after the walk: wind-up, strike, cast, hurt and downed.</summary>
     private const int Poses = 5;
 
-    /// <summary>How many rows a sheet has: one for each way someone can face.</summary>
+    /// <summary>Number of sheet rows, one per facing.</summary>
     private const int Rows = 4;
 
-    /// <summary>Seconds per walking frame. Four frames is one full step cycle.</summary>
+    /// <summary>Seconds per walk frame. Four frames is one full step cycle.</summary>
     private const float StepTime = 0.14f;
 
-    /// <summary>How dark the shadow under the feet is.</summary>
+    /// <summary>Shadow darkness under the feet.</summary>
     private static readonly Color ShadowColor = new Color(0, 0, 0) * 0.5f;
 
 
-    /// <summary>An imported picture's breath: how much taller it stands at the top of one, and how long one takes, in seconds.</summary>
+    /// <summary>An imported picture's breathing: how much taller it gets at the top of a breath, and breath length in seconds.</summary>
     private const float Breath = 0.012f;
     private const float BreathSeconds = 3.4f;
 
     /// <summary>
-    /// A figure put together from parts plays the clips (ClipLibrary) on its skeleton: standing
-    /// breathes, moving jogs (the party's pace) or, slower, walks (a stroll), each fighting pose plays
-    /// its move (for the weapon in hand), and a cutscene can play any clip by name (PlayClip). In a
-    /// fight, standing is the ready stance.
+    /// A parts figure plays clips (ClipLibrary) on its skeleton: idle breathes, moving jogs (party
+    /// pace) or walks when slower (a stroll), each fighting pose plays its move for the weapon held, and
+    /// cutscenes can play any clip by name (PlayClip). In a fight, idle is the ready stance.
     /// </summary>
     private const string IdleClip = "idle", ReadyClip = "ready", JogClip = "jog", StrollClip = "walk";
 
     /// <summary>
-    /// How fast someone from parts is going decides how they move: from JogFrom world pixels a second
-    /// they jog, and under StrollUnder they walk (between, whichever they were doing). A clip that
-    /// moves the figure along plays as much faster or slower as they're really going than the pace its
-    /// planted feet were worked out for, so the feet don't slide, within MinPace and MaxPace; walking
-    /// on the spot (InPlace or slower: the character screen) it plays at its own pace. The speed is
-    /// eased over SpeedSettle seconds, and a jump of more than MaxGroundSpeed (a door, a cut) isn't
-    /// walking.
+    /// Speed decides how a parts figure moves: at JogFrom world pixels per second or more they jog,
+    /// under StrollUnder they walk, and in between they keep doing whatever they were. Moving clips are
+    /// sped up or slowed to match the actual speed against the pace their feet were made for, so the
+    /// feet don't slide, clamped to MinPace and MaxPace. When walking in place (InPlace or slower, like
+    /// the character screen) the clip plays at normal speed. Speed is eased over SpeedSettle seconds,
+    /// and a jump bigger than MaxGroundSpeed (a door, a cut) doesn't count as walking.
     /// </summary>
     private const float JogFrom = 40f, StrollUnder = 34f, InPlace = 3f, MinPace = 0.6f, MaxPace = 1.7f;
     private const float SpeedSettle = 0.1f, MaxGroundSpeed = 300f;
 
-    /// <summary>How much deeper each piece behind the front one sorts, so a figure's pieces stay in order between two people at the same depth.</summary>
+    /// <summary>Depth offset per piece so a figure's pieces stay in order between two people at the same depth.</summary>
     private const float PieceStep = 1e-6f;
 
-    /// <summary>The glow in the near hand while casting: its colour, and its size against the figure's height.</summary>
+    /// <summary>Near hand glow while casting: its color, and its size relative to the figure's height.</summary>
     private static readonly Color CastGlow = new(255, 226, 150);
     private const float CastGlowSize = 0.28f;
 
-    /// <summary>How far apart in a breath each walker starts from the last one made, as a share of a breath, so a crowd doesn't breathe together.</summary>
+    /// <summary>Breath offset between each new walker and the last, as a share of a breath, so a crowd doesn't breathe in sync.</summary>
     private const float BreathSpacing = 0.618034f;
 
-    /// <summary>An imported picture walking: how far it bobs up between footfalls, in world pixels, and how far it leans into the walk and sways from step to step, in radians.</summary>
+    /// <summary>An imported picture walking: bob height between footfalls in world pixels, and forward lean and side sway in radians.</summary>
     private const float WalkBob = 1.25f;
     private const float WalkLean = 0.035f;
     private const float WalkSway = 0.018f;
 
-    /// <summary>How far an imported picture leans for each fighting pose, in radians toward the way it faces (less than nothing is back), and how much taller it stands to cast.</summary>
+    /// <summary>How far an imported picture leans for each fighting pose, in radians toward its facing (negative is back), and how much taller it stands to cast.</summary>
     private const float WindUpLean = -0.07f;
     private const float StrikeLean = 0.16f;
     private const float CastLean = -0.04f;
     private const float HurtLean = -0.13f;
     private const float CastStretch = 0.03f;
 
-    /// <summary>How quickly an imported picture eases into a pose, and down to lying or back up, as a rate a second.</summary>
+    /// <summary>How fast an imported picture eases into a pose, and down to lying or back up, as a rate per second.</summary>
     private const float PoseRate = 22f;
     private const float FallRate = 8f;
 
-    /// <summary>A lying picture: how much of its height is the thickness of its back, which it's lifted by so it lies on the floor rather than through it, and how wide its shadow spreads against its height.</summary>
+    /// <summary>A lying picture: how much of its height is its back's thickness (it's lifted by this so it doesn't sink into the floor), and how wide its shadow spreads relative to its height.</summary>
     private const float LyingRest = 0.12f;
     private const float LyingShadow = 0.9f;
 
     /// <summary>
-    /// The springs on what hangs (research feel.md §9): the skirt quick and well damped (3 Hz, 0.55),
-    /// a cape slower and swingier (2 Hz, 0.4); how far each trails for every world pixel a second the
-    /// hips go, in degrees; and the furthest either swings off the body, in degrees.
+    /// Springs on hanging things (research feel.md §9): the skirt is fast and well damped (3 Hz, 0.55),
+    /// the cape slower and swingier (2 Hz, 0.4). Also how far each trails per world pixel per second of
+    /// hip speed, in degrees, and the max swing for either, in degrees.
     /// </summary>
     private const float SkirtHertz = 3f, SkirtDamping = 0.55f, CapeHertz = 2f, CapeDamping = 0.4f;
     private const float SkirtDrag = 0.12f, CapeDrag = 0.18f, MostSwing = 30f;
 
-    /// <summary>A smear: how much longer the weapon is drawn along its blade at the fastest of a trail window, and the turn a second (degrees) that counts as fastest.</summary>
+    /// <summary>Weapon smear: how much longer the weapon is drawn along its blade at the fastest point of a trail window, and the rotation speed (degrees per second) that counts as fastest.</summary>
     private const float SmearMost = 0.45f, SmearFull = 1400f;
 
-    /// <summary>How many walkers there have been, for where in a breath the next one starts.</summary>
+    /// <summary>Walkers made so far, for picking the next one's breath offset.</summary>
     private static int _made;
 
     private Texture2D _shadow;
@@ -138,65 +134,65 @@ public partial class WalkerSprite
     private int _frame;
     private Direction _facing = SideOnly ? Direction.Right : Direction.Down;
 
-    /// <summary>The pose struck, and how much longer it's held, in seconds; a held pose has no end.</summary>
+    /// <summary>The current pose, and how much longer it's held, in seconds. A held pose has no end.</summary>
     private WalkerPose _pose;
     private float _poseLeft;
     private bool _poseHeld;
 
-    /// <summary>The nudge playing: how far out it goes at its height, how long it's been going, and how long it takes there and back. It starts as one that's finished, so nothing moves.</summary>
+    /// <summary>The current nudge: max offset, elapsed time, and total time out and back. Starts finished so nothing moves.</summary>
     private Vector2 _nudge;
     private float _nudgeClock = 1f;
     private float _nudgeLength = 1f;
 
 
-    /// <summary>An imported picture's lean (radians toward the way it faces) and stretch for its pose, and how far it's lying down (0 standing, 1 flat), each eased toward the pose's.</summary>
+    /// <summary>An imported picture's lean (radians toward its facing) and stretch for its pose, and how far it's lying down (0 standing, 1 flat), each eased toward the pose's.</summary>
     private float _lean;
     private float _stretch;
     private float _lying;
 
-    /// <summary>A figure from parts: its cast glow, eased toward the pose's.</summary>
+    /// <summary>A parts figure's cast glow, eased toward the pose's.</summary>
     private float _glow;
 
-    /// <summary>A figure from parts: the clip it's playing, the clip a cutscene asked for (held until another pose or Release), and its skeleton worked out.</summary>
+    /// <summary>A parts figure's clip player, the cutscene clip (held until another pose or Release), and its solved skeleton.</summary>
     private ClipPlayer _player;
     private Clip _gesture;
     private float[] _turns;
     private Linear2[] _linear;
 
-    /// <summary>The move the fight asked for (PlayMove), whether it's to start again next update, whether it holds its last pose when it ends, and how fast it plays.</summary>
+    /// <summary>The move the fight requested (PlayMove), whether to restart it next update, whether it holds its last pose, and its speed.</summary>
     private Clip _move;
     private bool _moveRestart, _moveHold;
     private float _moveSpeed = 1f;
 
-    /// <summary>A figure that doesn't play clips: how far into its move it is, and which kind of move that is to CreatureMotion.</summary>
+    /// <summary>For a figure without clips: time into its move and the CreatureMotion move kind.</summary>
     private float _moveTime;
     private CreatureMotion.Move _moveKind;
 
-    /// <summary>The hit-stop on this figure alone.</summary>
+    /// <summary>This figure's own hit-stop.</summary>
     private HitStop _hitStop;
 
-    /// <summary>The white flash: how long it holds at full, how long it then fades over, and how long it's been going; and the element's tint over it, its colour, length and clock.</summary>
+    /// <summary>White flash: full-strength time, fade time, and elapsed time. Plus the element tint over it: color, length and clock.</summary>
     private float _whiteHold, _whiteFade, _whiteClock = 1f;
     private Color _tintColour;
     private float _tintLength = 1f, _tintClock = 1f;
 
-    /// <summary>The squash: how much (shorter and wider at its height), how long, and how far through.</summary>
+    /// <summary>Squash: amount (shorter and wider at peak), length, and progress.</summary>
     private float _squashAmount, _squashLength = 1f, _squashClock = 1f;
 
-    /// <summary>The knock: how far, how long it takes, how far through, and whether it comes back or stays (a death's).</summary>
+    /// <summary>Knockback: distance, duration, progress, and whether it comes back or stays (for a death).</summary>
     private Vector2 _knock;
     private float _knockLength = 1f, _knockClock = 1f;
     private bool _knockStays;
 
-    /// <summary>How long a fall's knock takes to come back under the feet as they get up, in seconds.</summary>
+    /// <summary>How long a fall's knockback takes to come back under the feet while getting up, in seconds.</summary>
     private const float GetUpSeconds = 0.4f;
 
-    /// <summary>The springs on the skirt and the cape, how far each is swung off the body now (degrees), and where the hips were last update across the way the figure faces, for how fast they're going.</summary>
+    /// <summary>Skirt and cape springs, their current swing off the body (degrees), and the hips' last position along the facing, for measuring speed.</summary>
     private readonly Spring _skirt = new(SkirtHertz, SkirtDamping), _cape = new(CapeHertz, CapeDamping);
     private float _skirtSwing, _capeSwing, _lastHips;
     private bool _hipsKnown;
 
-    /// <summary>The ribbon and ghosts behind the weapon, and room to work out the skeleton between frames for it; and how hard the weapon's smeared now.</summary>
+    /// <summary>The weapon trail and ghosts, buffers for solving the skeleton between frames, and the current smear amount.</summary>
     private readonly WeaponTrail _trail = new();
     private BonePose[] _subPose;
     private float[] _subTurns;
@@ -204,17 +200,17 @@ public partial class WalkerSprite
     private Linear2[] _subLinear;
     private float _smear;
 
-    /// <summary>Where and how the figure was last placed on the map, for finding a bone on it: its feet, which way it faces, and the squash.</summary>
+    /// <summary>Where and how the figure was last placed on the map, for finding bones on it: feet, facing and squash.</summary>
     private Vector2 _placedFeet;
     private float _placedSign = 1f;
     private Linear2 _placedSquash = Linear2.Identity;
 
-    /// <summary>How fast they're going over the ground, eased, in world pixels a second; where they were last update; and whether they last moved at a stroll.</summary>
+    /// <summary>Eased ground speed in world pixels per second, last position, and whether they last moved at a stroll.</summary>
     private float _groundSpeed;
     private Vector2 _lastPosition;
     private bool _measured, _strolling;
 
-    /// <summary>Whether the clip playing says when the feet land (Stepped fires then rather than off the sheet's frames).</summary>
+    /// <summary>Whether the current clip has footstep times (Stepped fires from those instead of the sheet frames).</summary>
     private bool _clipSteps;
     private Vector2[] _joints, _at;
     private readonly List<ImportedFigure.Piece> _order = new();
@@ -222,7 +218,7 @@ public partial class WalkerSprite
     /// <summary>How far through a breath an imported picture is, in seconds.</summary>
     private float _breath = _made++ * BreathSpacing % 1f * BreathSeconds;
 
-    /// <summary>The pixel look's sprite frame, and what it was last drawn of: the figure, the clip and the step into it, the beat, and the squash, swings and smear then.</summary>
+    /// <summary>The pixel look's sprite frame and what it last drew: the figure, clip and step, the beat, and the squash, swings and smear at the time.</summary>
     private PixelPoser _poser;
     private PixelFrame _sprite;
     private PixelFrames.Key _frameKey;
@@ -240,39 +236,39 @@ public partial class WalkerSprite
     /// <summary>The sheet to cut frames from.</summary>
     public Texture2D Sheet { get; set; }
 
-    /// <summary>The imported picture their portraits use, and that they're drawn as instead of the sheet if it has a body; or null for the sheet.</summary>
+    /// <summary>The imported picture used for portraits, and drawn instead of the sheet if it has a body. Null to use the sheet.</summary>
     public ImportedFigure Art { get; set; }
 
-    /// <summary>Whether they're drawn as their picture rather than off the sheet: they've one, and it has a body. One put together before their armor's made has only a face.</summary>
+    /// <summary>Whether they're drawn from their picture instead of the sheet: they have one with a body. A parts figure built before its armor exists only has a face.</summary>
     public bool DrawsArt => Body is not null;
 
-    /// <summary>The picture they're drawn as, or null if they're drawn off the sheet.</summary>
+    /// <summary>The picture they're drawn as, or null if drawn from the sheet.</summary>
     private ImportedFigure Body => Art is { HasBody: true } ? Art : null;
 
-    /// <summary>The shape of the frames on the sheet: how big, where the feet are, the figure, the shadow and the footprint. A person's unless it says otherwise.</summary>
+    /// <summary>Sheet frame shape: size, feet, figure, shadow and footprint. A person's unless set.</summary>
     public WalkerShape Shape { get; init; } = WalkerShape.Person;
 
-    /// <summary>Where the feet are, in world pixels.</summary>
+    /// <summary>Feet position, in world pixels.</summary>
     public Vector2 Position { get; set; }
 
-    /// <summary>Whether everyone faces only left or right, as they do in the side-on rooms: setting Up or Down does nothing, and Face goes by how far across the point is alone.</summary>
-    /// <remarks>On for every walker, since there are only rooms to walk in. The sheets keep their up and down rows for whatever comes after.</remarks>
+    /// <summary>Whether everyone only faces left or right, like in the side-on rooms. Setting Up or Down does nothing, and Face only looks at x.</summary>
+    /// <remarks>On for every walker since all walking happens in rooms. The sheets keep their up and down rows in case that changes.</remarks>
     public static bool SideOnly { get; set; } = true;
 
-    /// <summary>Whether anyone hit flashes white (FlashWhite, FlashTint): the options' hit flashes. On to start with.</summary>
+    /// <summary>Whether hits flash white (FlashWhite, FlashTint). The hit flash option. On by default.</summary>
     public static bool Flashes { get; set; } = true;
 
-    /// <summary>Which way they're facing. With SideOnly on, Up and Down are ignored and they keep facing the way they were.</summary>
+    /// <summary>Facing direction. With SideOnly on, Up and Down are ignored and they keep their current facing.</summary>
     public Direction Facing
     {
         get => _facing;
         set
         {
             if (SideOnly && value is Direction.Up or Direction.Down) return;
-            // Turning round from one side to the other, the pixel look shows the turn (DrawPosed).
+            // Turning from one side to the other shows a turn in the pixel look (DrawPosed).
             if (value != _facing && value is Direction.Left or Direction.Right && _facing is Direction.Left or Direction.Right)
             {
-                // Turned back before the turn showed: no turn at all.
+                // Turned back before the turn showed, so no turn at all.
                 Direction shown = _turnClock < TurnSeconds / 2f ? _turnedFrom : _facing;
                 _turnedFrom = shown;
                 _turnClock = value == shown ? TurnSeconds : 0f;
@@ -284,57 +280,63 @@ public partial class WalkerSprite
     /// <summary>Whether they're walking. Standing still uses the first column.</summary>
     public bool IsWalking { get; set; }
 
-    /// <summary>How much of them is drawn, 0 to 1: a fight fades in someone arriving and fades out someone who's died.</summary>
+    /// <summary>Opacity, 0 to 1. Fights fade in arrivals and fade out the dead.</summary>
     public float Opacity { get; set; } = 1f;
 
-    /// <summary>The fighting pose they've struck, or None.</summary>
+    /// <summary>The current fighting pose, or None.</summary>
     public WalkerPose Pose => _pose;
 
-    /// <summary>Whether their sheet has the fighting poses: all ten columns, not just the townsfolk's five.</summary>
+    /// <summary>Whether their sheet has the fighting poses (all ten columns, not just the townsfolk's five).</summary>
     public bool HasPoses => Sheet is not null && Sheet.Width >= (1 + WalkFrames + Poses) * Shape.Frame.X * SheetTexels;
 
-    /// <summary>How many of their sheet's texels there are to one of their shape's art pixels, each way: 1 for the old sheets, 2 for a creature cut at the kit's finer pixel (tools/pixel/cut_creature.py). Read off the sheet's height, which is always four rows of frames.</summary>
+    /// <summary>
+    /// Sheet texels per shape art pixel: 1 for the old sheets, 2 for creatures cut at the kit's finer
+    /// pixel (tools/pixel/cut_creature.py). Worked out from the sheet height, which is always four rows.
+    /// </summary>
     private int SheetTexels => Sheet is null ? 1 : Math.Max(1, Sheet.Height / (Rows * Shape.Frame.Y));
 
     /// <summary>Fires when a foot hits the ground.</summary>
     public event Action Stepped;
 
-    /// <summary>Fires as playback crosses each event of the clip playing ("hit", "release", "land", "telegraph", "recover", "fx", "step"), once each time round a loop; never while the figure's frozen in a hit-stop, since its clip isn't moving.</summary>
+    /// <summary>
+    /// Fires as playback crosses each event of the current clip ("hit", "release", "land", "telegraph",
+    /// "recover", "fx", "step"), once per loop. Never fires during hit-stop since the clip is paused.
+    /// </summary>
     public event Action<ClipEvent> ClipEvent;
 
     /// <summary>
-    /// The kind of weapon they swing (one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow,
-    /// crossbow), as the engine works it out from what's in their hand; null to guess from the figure
-    /// (one-hand if it holds anything, unarmed if not).
+    /// Weapon kind (one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow), as the
+    /// engine works it out from what's in their hand. Null to guess from the figure (one-hand if it
+    /// holds anything, otherwise unarmed).
     /// </summary>
     public string WeaponKind { get; set; }
 
-    /// <summary>The kind of weapon they swing: WeaponKind, or the guess from the figure.</summary>
+    /// <summary>Weapon kind: WeaponKind, or the guess from the figure.</summary>
     public string Weapon => WeaponKind ?? (Body is ImportedFigure body && HoldsWeapon(body) ? "one-hand" : "unarmed");
 
-    /// <summary>Whether they're in a fight: standing, they hold the ready stance (the "ready" clip, breathing) rather than the town's idle.</summary>
+    /// <summary>Whether they're in a fight. Standing uses the ready stance ("ready" clip) instead of the town idle.</summary>
     public bool InFight { get; set; }
 
-    /// <summary>The equipped class's base animation style; weapon grips still select its stance.</summary>
+    /// <summary>The equipped class's base animation style. Weapon grips still pick its stance.</summary>
     public string ReadyStyle { get; set; }
 
-    /// <summary>The move the fight asked for that's playing, or null.</summary>
+    /// <summary>The fight move that's playing, or null.</summary>
     public Clip Move => _move;
 
-    /// <summary>How far into the move playing they are, in seconds of the clip.</summary>
+    /// <summary>Time into the current move, in clip seconds.</summary>
     public float MoveTime => PlaysClips ? (_player?.Clip == _move ? _player.Time : 0f) : _moveTime;
 
-    /// <summary>How fast the move playing goes against its own time: the fight nudges it a little faster for a moment when a hit-stop has left it behind the blow it's timed to.</summary>
+    /// <summary>Speed of the current move. The fight speeds it up briefly when a hit-stop has left it behind the hit it's timed to.</summary>
     public float MoveSpeed
     {
         get => _moveSpeed;
         set => _moveSpeed = MathF.Max(0.05f, value);
     }
 
-    /// <summary>Whether they're frozen in a hit-stop now.</summary>
+    /// <summary>Whether they're frozen in a hit-stop right now.</summary>
     public bool Frozen => _hitStop.Active;
 
-    /// <summary>Which way the weapon's tip was last going, in world pixels a sample, or zero if it isn't trailing: for turning sparks along the swing.</summary>
+    /// <summary>Direction the weapon tip was last moving, in world pixels per sample, or zero if not trailing. Used to aim sparks along the swing.</summary>
     public Vector2 SwingDirection
     {
         get
@@ -344,13 +346,13 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>How big the figure stands: how wide, and how tall up from the feet, in world pixels. An imported picture's own size, or the shape's figure.</summary>
+    /// <summary>Figure size: width, and height up from the feet, in world pixels. From the imported picture or the shape.</summary>
     public Vector2 Size => Body?.Size ?? Shape.Figure;
 
-    /// <summary>How wide and deep the shadow under the feet is, in world pixels: an imported picture's own, or the shape's.</summary>
+    /// <summary>Shadow width and depth in world pixels, from the imported picture or the shape.</summary>
     public Vector2 ShadowSize => Body?.Shadow ?? Shape.Shadow;
 
-    /// <summary>The box round the figure, from its feet to the top of its head, for telling when the mouse is over it. An imported picture's is the picture, which sits off the feet by however much of it is behind them.</summary>
+    /// <summary>Box around the figure from feet to head, for mouse hover. For an imported picture it's the picture's box, which can be off-center from the feet.</summary>
     public BoundingRectangle Figure
     {
         get
@@ -366,9 +368,9 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>Whether a sheet has room for every frame a walker cuts from it at a shape's size: the standing and walking columns, in all four rows.</summary>
+    /// <summary>Whether a sheet is big enough for every frame a walker cuts at a shape's size: the standing and walk columns in all four rows.</summary>
     /// <param name="sheet">The sheet.</param>
-    /// <param name="shape">The shape its frames are meant to be.</param>
+    /// <param name="shape">The intended frame shape.</param>
     public static bool Fits(Texture2D sheet, WalkerShape shape) =>
         sheet.Width >= (1 + WalkFrames) * shape.Frame.X && sheet.Height >= Rows * shape.Frame.Y;
 
@@ -376,9 +378,9 @@ public partial class WalkerSprite
     /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content) => _shadow = content.Load<Texture2D>("glow");
 
-    /// <summary>Strikes a fighting pose.</summary>
-    /// <param name="pose">Which pose. None goes back to standing or walking at once.</param>
-    /// <param name="seconds">How long to hold it before going back, or 0 to hold it until another pose or Release (someone Downed stays down).</param>
+    /// <summary>Plays a fighting pose.</summary>
+    /// <param name="pose">The pose. None goes straight back to standing or walking.</param>
+    /// <param name="seconds">How long to hold it, or 0 to hold until another pose or Release (someone Downed stays down).</param>
     public void Play(WalkerPose pose, float seconds = 0f)
     {
         _gesture = null;
@@ -388,7 +390,7 @@ public partial class WalkerSprite
         _poseLeft = seconds;
     }
 
-    /// <summary>Lets go of whatever pose or move they're in, back to standing or walking, on their own feet: a death's knock that stayed out is gone.</summary>
+    /// <summary>Clears any pose or move, back to standing or walking, and clears a death knockback that stayed out.</summary>
     public void Release()
     {
         Play(WalkerPose.None);
@@ -396,32 +398,32 @@ public partial class WalkerSprite
         _knockClock = _knockLength;
     }
 
-    /// <summary>Brings a knock that stayed out (a fall) back under the feet over a moment, for someone getting up.</summary>
+    /// <summary>Brings a knockback that stayed out (a fall) back under the feet over a moment, for getting up.</summary>
     private void RecoverKnock()
     {
         if (!_knockStays) return;
         _knockStays = false;
-        // Out and held is the curve's first fifth; the rest of it eases back.
+        // The curve is out and held for the first fifth, then eases back.
         _knockLength = GetUpSeconds / 0.8f;
         _knockClock = _knockLength * 0.2f;
     }
 
-    /// <summary>Whether a pose or a clip struck outside a fight is holding them (Play, PlayClip): someone seated, kneeling, or acting a cue.</summary>
+    /// <summary>Whether a pose or clip played outside a fight is holding them (Play, PlayClip): sitting, kneeling, or acting out a cue.</summary>
     public bool Posed => _gesture is not null || _pose != WalkerPose.None;
 
-    /// <summary>How long turning round takes in the pixel look: the figure narrows to a sliver facing the old way and widens out facing the new.</summary>
+    /// <summary>How long turning takes in the pixel look: the figure narrows to a sliver facing the old way and widens facing the new way.</summary>
     private const float TurnSeconds = 0.14f;
 
-    /// <summary>How far through a turn they are, and which way they were facing before it.</summary>
+    /// <summary>Turn progress and the facing before it.</summary>
     private float _turnClock = TurnSeconds;
     private Direction _turnedFrom = Direction.Right;
 
-    /// <summary>Whether they're a figure from parts that plays clips.</summary>
+    /// <summary>Whether they're a parts figure that plays clips.</summary>
     public bool PlaysClips => Body is { Joints: not null } && Skeleton.Current is not null;
 
-    /// <summary>Plays a clip by name (ClipLibrary) until another pose or Release: one that doesn't loop holds its last pose.</summary>
-    /// <param name="name">The clip's name, or another name for it.</param>
-    /// <returns>How long it takes, in seconds; 0 if they don't play clips or there's no such clip.</returns>
+    /// <summary>Plays a clip by name (ClipLibrary) until another pose or Release. A non-looping clip holds its last pose.</summary>
+    /// <param name="name">Clip name or alias.</param>
+    /// <returns>Its length in seconds, or 0 if they don't play clips or the clip doesn't exist.</returns>
     public float PlayClip(string name)
     {
         if (!PlaysClips || !ClipLibrary.TryGet(name, Body.Base, out Clip clip)) return 0f;
@@ -432,20 +434,19 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// Plays a fighting move by its clip's name: an auto attack ("auto-polearm-2", ClipLibrary.AutoName),
-    /// a skill ("skill-warden-shield-bash"), a reaction ("hurt", "block", "knockdown", "die"), a
-    /// telegraph's held coil. It blends in over the clip's own Blend, fires ClipEvent as it crosses each
-    /// event, and when a clip that doesn't loop ends they go back to standing (the ready stance in a
-    /// fight), unless it's to hold its last pose (a death, a knockdown until the get-up). A creature
-    /// drawn from a sheet plays the same names as procedural motion on its frames, with the same
-    /// events. A clip the library hasn't got falls back to the nearest it has (an auto attack to the
-    /// weapon's strike), so the fight never stands still for a missing clip.
+    /// Plays a fight move by clip name: an auto attack ("auto-polearm-2", ClipLibrary.AutoName), a
+    /// skill ("skill-warden-shield-bash"), a reaction ("hurt", "block", "knockdown", "die"), or a held
+    /// telegraph. It blends in over the clip's Blend and fires ClipEvent for each event. When a
+    /// non-looping clip ends they go back to standing (ready stance in a fight) unless hold is set (a
+    /// death, or a knockdown until the get-up). Creatures drawn from sheets play the same names as
+    /// procedural motion with the same events. A missing clip falls back to the closest one (an auto
+    /// attack to the weapon's strike) so the fight never stalls.
     /// </summary>
-    /// <param name="name">The clip's name.</param>
-    /// <param name="restart">Whether to start it from the beginning if it's the one playing (a second blow of the same swing).</param>
-    /// <param name="speed">How fast it plays against its own time (haste).</param>
-    /// <param name="hold">Whether to hold its last pose when it ends, until the next move or Release.</param>
-    /// <returns>The clip playing (its length and its events' times, divided by speed, are when things happen), or null for a figure with neither clips nor a sheet.</returns>
+    /// <param name="name">Clip name.</param>
+    /// <param name="restart">Whether to restart it if it's already playing (a second hit of the same swing).</param>
+    /// <param name="speed">Playback speed (haste).</param>
+    /// <param name="hold">Whether to hold the last pose when it ends, until the next move or Release.</param>
+    /// <returns>The clip (its length and event times divided by speed give the timing), or null for a figure with no clips and no sheet.</returns>
     public Clip PlayMove(string name, bool restart = true, float speed = 1f, bool hold = false)
     {
         Clip clip = PlaysClips ? ClipLibrary.Get(name, Body.Base) ?? Fallback(name) : Sheet is not null || Body is not null ? CreatureMotion.ClipFor(name) : null;
@@ -465,10 +466,10 @@ public partial class WalkerSprite
         return clip;
     }
 
-    /// <summary>Stops the move playing, back to standing (or the ready stance).</summary>
+    /// <summary>Stops the current move, back to standing (or the ready stance).</summary>
     public void StopMove() => _move = null;
 
-    /// <summary>The clip played for a move the library hasn't got: an auto attack or a skill as the weapon's strike, a telegraph as its wind-up, a knockdown as a fall, a get-up as standing, a victory as the one-handed one.</summary>
+    /// <summary>Fallback clip for a missing move: auto attacks and skills use the weapon's strike, telegraphs its wind-up, knockdown a fall, get-up standing, victory the one-handed one.</summary>
     private Clip Fallback(string name)
     {
         string weapon = Weapon;
@@ -486,9 +487,9 @@ public partial class WalkerSprite
         };
     }
 
-    /// <summary>Moves the figure out and back again, easing in and out: a lunge toward a foe, a recoil from a blow, a sidestep from one that missed.</summary>
-    /// <param name="by">How far it goes at its height, in world pixels.</param>
-    /// <param name="seconds">How long the whole of it takes, there and back.</param>
+    /// <summary>Moves the figure out and back with easing: a lunge, a recoil from a hit, or a sidestep from a miss.</summary>
+    /// <param name="by">Max offset, in world pixels.</param>
+    /// <param name="seconds">Total time out and back.</param>
     public void Nudge(Vector2 by, float seconds)
     {
         _nudge = by;
@@ -496,17 +497,21 @@ public partial class WalkerSprite
         _nudgeLength = MathF.Max(seconds, float.Epsilon);
     }
 
-    /// <summary>Freezes this figure alone for a hit-stop: its clip, nudges, squash, knock and springs stand still for a number of frames while the world goes on. The victim shakes a pixel or two across (up and down if it's in the air), tapering; the attacker creeps on.</summary>
-    /// <param name="frames">How many frames, at 60 a second (Feel.HitStopFrames).</param>
-    /// <param name="role">Which side of the blow it's on.</param>
-    /// <param name="shake">How far the victim shakes each way at first, in world pixels.</param>
-    /// <param name="airborne">Whether it's in the air, so it shakes up and down.</param>
+    /// <summary>
+    /// Hit-stop on this figure only: its clip, nudges, squash, knockback and springs pause for some
+    /// frames while the world continues. The victim shakes a pixel or two horizontally (vertically if
+    /// airborne), tapering off. The attacker creeps forward.
+    /// </summary>
+    /// <param name="frames">Frames at 60 per second (Feel.HitStopFrames).</param>
+    /// <param name="role">Which side of the hit it's on.</param>
+    /// <param name="shake">Starting shake distance for the victim, in world pixels.</param>
+    /// <param name="airborne">Whether it's in the air, so it shakes vertically.</param>
     public void Freeze(int frames, HitStopRole role, float shake = 1.5f, bool airborne = false) =>
         _hitStop.Start(frames, role, shake, airborne ? Vector2.UnitY : Vector2.UnitX);
 
-    /// <summary>Flashes the figure white in its own shape: full for a number of frames, then fading. Nothing if the options have flashes off.</summary>
-    /// <param name="frames">How many frames at full (Feel.FlashFrames, CriticalFlashFrames).</param>
-    /// <param name="fadeFrames">How many frames it fades over after.</param>
+    /// <summary>Flashes the figure white in its own shape: full strength for some frames, then fading. Does nothing if flashes are off in the options.</summary>
+    /// <param name="frames">Frames at full strength (Feel.FlashFrames, CriticalFlashFrames).</param>
+    /// <param name="fadeFrames">Frames to fade out over.</param>
     public void FlashWhite(int frames = Feel.FlashFrames, int fadeFrames = Feel.FlashFadeFrames)
     {
         if (!Flashes) return;
@@ -516,9 +521,9 @@ public partial class WalkerSprite
         Prepare();
     }
 
-    /// <summary>Washes the figure in a colour (an element's, a heal's green) for a number of frames, fading: after a spell's white flash.</summary>
-    /// <param name="colour">The colour.</param>
-    /// <param name="frames">How many frames it takes to fade.</param>
+    /// <summary>Tints the figure a color (an element's, a heal's green) that fades over some frames. Used after a spell's white flash.</summary>
+    /// <param name="colour">The color.</param>
+    /// <param name="frames">Frames to fade over.</param>
     public void FlashTint(Color colour, int frames = Feel.ElementTintFrames)
     {
         if (!Flashes) return;
@@ -528,9 +533,9 @@ public partial class WalkerSprite
         Prepare();
     }
 
-    /// <summary>Squashes the figure about its feet, keeping its volume: shorter by the amount and wider to match at once, springing back over a number of frames. A negative amount stretches it taller.</summary>
-    /// <param name="amount">How much shorter at first (0.15 is 85% of its height).</param>
-    /// <param name="frames">How many frames it takes to spring back.</param>
+    /// <summary>Squashes the figure around its feet, keeping volume: shorter and wider at once, springing back over some frames. A negative amount stretches it taller.</summary>
+    /// <param name="amount">How much shorter at first (0.15 is 85% height).</param>
+    /// <param name="frames">Frames to spring back.</param>
     public void Squash(float amount, int frames = Feel.SquashFrames)
     {
         _squashAmount = MathHelper.Clamp(amount, -0.5f, 0.5f);
@@ -538,10 +543,10 @@ public partial class WalkerSprite
         _squashClock = 0f;
     }
 
-    /// <summary>Knocks the figure along the floor: out fast, then back (a blow), or out and staying there (a kill's pop, a death's slide).</summary>
-    /// <param name="by">How far, in world pixels (Feel.Knock).</param>
-    /// <param name="seconds">How long the whole of it takes.</param>
-    /// <param name="stays">Whether it stays out rather than coming back.</param>
+    /// <summary>Knocks the figure along the floor: out fast then back (a hit), or out and staying (a kill pop, a death slide).</summary>
+    /// <param name="by">Distance in world pixels (Feel.Knock).</param>
+    /// <param name="seconds">Total time.</param>
+    /// <param name="stays">Whether it stays out instead of coming back.</param>
     public void Knockback(Vector2 by, float seconds = Feel.KnockSeconds, bool stays = false)
     {
         _knock = by;
@@ -551,18 +556,18 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// Takes a blow, staged as the feel spec has it: both fighters frozen (Feel.HitStopFrames), this
-    /// one shaking; a white flash for 2 frames (4 on a critical), then the element's tint if it's a
-    /// spell; a squash; and a knock away from the attacker. The flinch clip is the screen's to play.
+    /// Takes a hit as the feel spec describes: both fighters freeze (Feel.HitStopFrames) with this one
+    /// shaking, a white flash for 2 frames (4 on a crit) then the element tint for spells, a squash,
+    /// and a knockback away from the attacker. The screen plays the flinch clip.
     /// </summary>
-    /// <param name="attacker">Who struck, frozen too (creeping); or null for a blow from nowhere (a trap, a tick).</param>
-    /// <param name="damage">How much it did.</param>
-    /// <param name="most">The most health this figure's fighter can have.</param>
-    /// <param name="critical">Whether it was a critical.</param>
+    /// <param name="attacker">The attacker, also frozen (creeping), or null for a hit from no one (a trap, a tick).</param>
+    /// <param name="damage">Damage dealt.</param>
+    /// <param name="most">This fighter's max HP.</param>
+    /// <param name="critical">Whether it was a crit.</param>
     /// <param name="kill">Whether it killed or downed.</param>
-    /// <param name="heavy">Whether it was a heavy skill rather than an auto attack.</param>
-    /// <param name="element">The spell's colour, to wash the figure in after the white; null for a weapon.</param>
-    /// <returns>How many frames the hit-stop is.</returns>
+    /// <param name="heavy">Whether it was a heavy skill instead of an auto attack.</param>
+    /// <param name="element">Spell color for the tint after the white flash, or null for a weapon.</param>
+    /// <returns>Hit-stop length in frames.</returns>
     public int TakeHit(WalkerSprite attacker, int damage, int most, bool critical, bool kill, bool heavy, Color? element = null)
     {
         int frames = Feel.HitStopFrames(damage, most, critical, kill);
@@ -577,7 +582,7 @@ public partial class WalkerSprite
         return frames;
     }
 
-    /// <summary>Makes the white copies of the figure's pictures now, so the first flash doesn't wait on them.</summary>
+    /// <summary>Builds the white copies of the figure's pictures now so the first flash doesn't have to wait.</summary>
     private void Prepare()
     {
         if (Body is ImportedFigure body)
@@ -588,15 +593,18 @@ public partial class WalkerSprite
         else Silhouettes.Of(Sheet);
     }
 
-    /// <summary>Runs the walk cycle, or stands still, runs the clocks on the pose, the nudge and the flash, and eases an imported picture toward its pose. A hit-stop holds everything of the figure's own but the flash and its walk.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>
+    /// Runs the walk cycle or idle, ticks the pose, nudge and flash timers, and eases an imported
+    /// picture toward its pose. A hit-stop pauses everything on the figure except the flash and walk.
+    /// </summary>
+    /// <param name="gameTime">Frame timing.</param>
     public void Update(GameTime gameTime) => Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
-    /// <summary>Runs the walk cycle, or stands still, runs the clocks on the pose, the nudge and the flash, and eases an imported picture toward its pose.</summary>
+    /// <summary>Runs the walk cycle or idle, ticks the pose, nudge and flash timers, and eases an imported picture toward its pose.</summary>
     /// <param name="seconds">Seconds since the last update.</param>
     public void Update(float seconds)
     {
-        // The figure's own clock: frozen (or creeping) through a hit-stop.
+        // The figure's own clock: frozen (or creeping) during hit-stop.
         float own = _hitStop.Scale(seconds);
         _nudgeClock = MathF.Min(_nudgeLength, _nudgeClock + own);
         _whiteClock = MathF.Min(_whiteHold + _whiteFade + 1f, _whiteClock + seconds);
@@ -626,14 +634,14 @@ public partial class WalkerSprite
         _clock += seconds;
         int frame = 1 + (int)(_clock / StepTime) % WalkFrames;
 
-        // The first step happens right away, so even a quick tap makes a footstep. A figure from parts
+        // The first step happens right away so even a quick tap makes a footstep. A parts figure
         // steps when its clip's feet land instead (Animate).
         if (frame != _frame && (frame == 1 || frame == 3) && !_clipSteps) Stepped?.Invoke();
         _frame = frame;
     }
 
-    /// <summary>Eases the speed they're going over the ground toward how far they've moved since the last update.</summary>
-    /// <param name="seconds">How long since the last update.</param>
+    /// <summary>Eases the ground speed toward how far they've moved since the last update.</summary>
+    /// <param name="seconds">Time since the last update.</param>
     private void Measure(float seconds)
     {
         if (seconds <= 0f) return;
@@ -647,8 +655,8 @@ public partial class WalkerSprite
         _measured = true;
     }
 
-    /// <summary>Turns to face a point: whichever of the four ways is closest, or with SideOnly on, left or right by which side of them it's on.</summary>
-    /// <param name="target">The point, in world pixels. Straight above or below them, with SideOnly on, they don't turn.</param>
+    /// <summary>Turns to face a point: the closest of the four directions, or with SideOnly on, left or right depending on which side it's on.</summary>
+    /// <param name="target">The point, in world pixels. With SideOnly on, they don't turn if it's straight above or below.</param>
     public void Face(Vector2 target)
     {
         Vector2 to = target - Position;
@@ -664,7 +672,7 @@ public partial class WalkerSprite
             : to.Y < 0f ? Direction.Up : Direction.Down;
     }
 
-    /// <summary>Where the figure is drawn off where it stands: the nudge, the knock and the hit-stop's shake, in world pixels.</summary>
+    /// <summary>Draw offset from the position: nudge, knockback and hit-stop shake, in world pixels.</summary>
     private Vector2 Displacement
     {
         get
@@ -673,7 +681,7 @@ public partial class WalkerSprite
             if (_knockClock < _knockLength || _knockStays)
             {
                 float u = MathHelper.Clamp(_knockClock / _knockLength, 0f, 1f);
-                // Out in the first fifth with an ease-out, then (unless it stays) back smoothly.
+                // Out with an ease-out in the first fifth, then smoothly back (unless it stays).
                 float o = u < 0.2f ? 1f - (1f - u / 0.2f) * (1f - u / 0.2f) : _knockStays ? 1f : 1f - SmoothStep((u - 0.2f) / 0.8f);
                 knock = _knock * o;
             }
@@ -681,21 +689,21 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>The squash now, about the feet: how much wider and how much taller.</summary>
+    /// <summary>Current squash around the feet: x and y scale.</summary>
     private Vector2 SquashNow
     {
         get
         {
             if (_squashClock >= _squashLength || _squashAmount == 0f) return Vector2.One;
             float u = _squashClock / _squashLength;
-            // Springing back: a little past where it was, then settled.
+            // Springing back: overshoots a bit, then settles.
             float s = _squashAmount * MathF.Exp(-3.5f * u) * MathF.Cos(u * MathF.PI * 1.5f);
             float tall = 1f - s;
             return new Vector2(1f / MathF.Max(0.2f, tall), tall);
         }
     }
 
-    /// <summary>How strong the flash over the figure is now: the white's, and the tint's colour at its strength (premultiplied, both together).</summary>
+    /// <summary>Current flash strength over the figure: the white plus the tint color at its strength (premultiplied, combined).</summary>
     private Color Overlay
     {
         get
@@ -711,27 +719,27 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>Draws the shadow and the sprite at Position, nudged, flashed and faded as they are: a frame off the sheet, or the imported picture.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in world space. Point-sampled.</param>
-    /// <param name="layerDepth">Where it sorts. The map works this out from how far down it the feet are.</param>
-    /// <param name="pixel">How big one screen pixel is in world pixels. The feet snap to it so the sprite doesn't crawl.</param>
-    /// <param name="tint">What to multiply the sprite by: the map's tint. Not the shadow, which is black whatever the light.</param>
+    /// <summary>Draws the shadow and sprite at Position with the current nudge, flash and fade: a sheet frame or the imported picture.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with, in world space. Point-sampled.</param>
+    /// <param name="layerDepth">Sort depth. The map works this out from the feet's y position.</param>
+    /// <param name="pixel">One screen pixel in world pixels. The feet snap to it so the sprite doesn't crawl.</param>
+    /// <param name="tint">Color to multiply the sprite by (the map's tint). Not applied to the shadow, which stays black.</param>
     public void Draw(SpriteBatch spriteBatch, float layerDepth, float pixel, Color tint)
     {
         if (Sheet is null && Body is null || Opacity <= 0f) return;
 
-        // A figure that doesn't play clips is posed by its move, if it has one.
+        // A figure without clips is posed by its move, if it has one.
         CreaturePose posed = PlaysClips ? CreaturePose.Rest : CreaturePoseNow();
         float sign = Facing == Direction.Left ? -1f : 1f;
 
-        // Between screen pixels, the art pixels would come out two and four screen pixels wide by turns.
+        // Between screen pixels, art pixels would alternate between two and four screen pixels wide.
         Vector2 at = Position + Displacement + new Vector2(posed.Offset.X * sign, posed.Offset.Y);
-        // In the pixel look everyone stands on a whole art pixel, whatever they're drawn on.
+        // In the pixel look everyone stands on a whole art pixel.
         float art = ImportedFigure.Texel * ArtSettings.ArtScale;
         if (ArtSettings.Pixel) pixel = MathF.Max(pixel, art);
         var feet = new Vector2(MathF.Round(at.X / pixel) * pixel, MathF.Round(at.Y / pixel) * pixel);
 
-        // A picture lying down spreads its shadow back along the floor under it.
+        // A lying picture spreads its shadow back along the floor.
         float fall = _lying * _lying * (3f - 2f * _lying);
         Vector2 size = ShadowSize;
         float back = 0f;
@@ -782,7 +790,7 @@ public partial class WalkerSprite
             spriteBatch.Draw(white, feet, source, overlay, lean, origin, squash, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }
 
-    /// <summary>A figure that doesn't play clips, posed by its move now (CreatureMotion), or breathing if it's standing still with none.</summary>
+    /// <summary>Pose for a figure without clips from its current move (CreatureMotion), or breathing if it has none.</summary>
     private CreaturePose CreaturePoseNow()
     {
         if (_move is not null) return CreatureMotion.Pose(_moveKind, _moveTime, _move.Length, _breath);
@@ -790,15 +798,15 @@ public partial class WalkerSprite
         return CreaturePose.Rest;
     }
 
-    /// <summary>Draws the imported picture at the feet: mirrored facing left, breathing, bobbing and leaning into the walk, leaning into its pose, and lying back along the floor as it falls.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in world space. Point-sampled.</param>
-    /// <param name="feet">Where the feet are, snapped to the screen's pixels.</param>
-    /// <param name="pixel">How big one screen pixel is in world pixels, for snapping the bob and the lift.</param>
-    /// <param name="colour">The tint, the flash and the fade together.</param>
-    /// <param name="overlay">The white flash and any tint, premultiplied, faded with the figure.</param>
-    /// <param name="layerDepth">Where it sorts.</param>
+    /// <summary>Draws the imported picture at the feet: mirrored facing left, breathing, bobbing and leaning when walking, leaning into its pose, and lying back as it falls.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with, in world space. Point-sampled.</param>
+    /// <param name="feet">Feet position, snapped to screen pixels.</param>
+    /// <param name="pixel">One screen pixel in world pixels, for snapping the bob and lift.</param>
+    /// <param name="colour">Tint, flash and fade combined.</param>
+    /// <param name="overlay">White flash and tint, premultiplied, faded with the figure.</param>
+    /// <param name="layerDepth">Sort depth.</param>
     /// <param name="fall">How far it's lying down, eased: 0 standing, 1 flat.</param>
-    /// <param name="posed">A move's pose, for a picture that doesn't play clips.</param>
+    /// <param name="posed">A move's pose, for a picture without clips.</param>
     private void DrawArt(SpriteBatch spriteBatch, Vector2 feet, float pixel, Color colour, Color overlay, float layerDepth, float fall, CreaturePose posed)
     {
         bool left = Facing == Direction.Left;
@@ -825,12 +833,12 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// A figure from parts, piece by piece, as its clip has it now: the skeleton worked out
-    /// (Skeleton.Solve), each piece drawn turned and stretched with its bone about where its joint has
-    /// gone, mirrored facing left, back to front, with what the clip brings in front of the chest after
-    /// the head; the whole squashed about the feet; the skirt and cape swung by their springs; the
-    /// weapon smeared and its ghosts behind it through a trail window; the flash over each piece in
-    /// its own shape. Then the cast glow in the near hand.
+    /// Draws a parts figure piece by piece in its current clip pose. Solves the skeleton
+    /// (Skeleton.Solve), draws each piece rotated and scaled with its bone around its joint, mirrored
+    /// facing left, back to front, with the clip's front pieces after the head. The whole figure is
+    /// squashed around the feet, the skirt and cape swing on their springs, the weapon smears with
+    /// ghosts during a trail window, and each piece gets the flash in its own shape. Then the cast
+    /// glow in the near hand.
     /// </summary>
     private void DrawRigged(SpriteBatch spriteBatch, ImportedFigure body, Vector2 at, Vector2 scale, Color colour, Color overlay, float layerDepth)
     {
@@ -901,12 +909,11 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// The pieces in the order they're drawn at a time into the clip, into _order: back to front, what
-    /// the clip brings in front of the chest moved to just after the head, and what it puts behind the
-    /// head moved to just before it.
+    /// Puts the pieces in draw order for a clip time into _order: back to front, with the clip's
+    /// front pieces moved to just after the head and its behind-head pieces to just before it.
     /// </summary>
     /// <param name="body">The figure.</param>
-    /// <param name="time">Seconds into the clip playing.</param>
+    /// <param name="time">Seconds into the current clip.</param>
     private void Order(ImportedFigure body, float time)
     {
         _order.Clear();
@@ -914,7 +921,7 @@ public partial class WalkerSprite
         bool Behind(ImportedFigure.Piece p) => p.Key == RigComposer.Weapon || _player.Clip?.BehindHead(p.Bone, time) == true ||
             (_player.Clip is Clip c && Contains(c.BeforeHead, p.Key));
         int afterHead = -1;
-        // Running, the near foot is its side-on picture (the clip swaps it); else its own.
+        // When running, the near foot uses its side-on picture (the clip swaps it). Otherwise its own.
         bool sideFoot = _player.Clip?.PartOf("foot_near", time) == "side" && HasPiece(body, RigComposer.SideFoot);
         foreach (ImportedFigure.Piece piece in body.Rig)
         {
@@ -935,21 +942,21 @@ public partial class WalkerSprite
             if (piece.Key != (sideFoot ? "foot_near" : RigComposer.SideFoot) && Counts(piece) && Behind(piece)) _order.Insert(beforeHead++, piece);
     }
 
-    /// <summary>Whether a piece is part of the figure in the look it's drawn in: one only the pixel kit has (a cape or a weapon that was never painted) isn't in the painted look.</summary>
+    /// <summary>Whether a piece belongs in the current look. Pixel-kit-only pieces (a cape or weapon that was never painted) don't count in the painted look.</summary>
     private static bool Counts(ImportedFigure.Piece piece) => !piece.PixelOnly || ArtSettings.Pixel;
 
     /// <summary>
-    /// Where a piece is drawn in a pose and how it's turned and stretched: its bone's, with the skirt
-    /// and the cape swung by their springs (the cape about the top of its own picture) and the weapon
-    /// smeared along its blade.
+    /// Where a piece is drawn in a pose and its rotation and scale: its bone's, with the skirt and cape
+    /// swung by their springs (the cape around the top of its own picture) and the weapon smeared
+    /// along its blade.
     /// </summary>
     /// <param name="piece">The piece.</param>
-    /// <param name="bone">Its bone's place in the skeleton.</param>
-    /// <param name="at">Where each bone's joint is in the pose, on the picture.</param>
-    /// <param name="whole">Each bone's turn and stretch in the pose.</param>
-    /// <param name="where">Where the point it turns about is drawn, on the picture.</param>
-    /// <param name="about">The point it turns about, on the picture at rest.</param>
-    /// <param name="linear">How it's turned and stretched.</param>
+    /// <param name="bone">Its bone's index in the skeleton.</param>
+    /// <param name="at">Each bone's joint position in the pose, on the picture.</param>
+    /// <param name="whole">Each bone's rotation and scale in the pose.</param>
+    /// <param name="where">Where the pivot is drawn, on the picture.</param>
+    /// <param name="about">The pivot, on the picture at rest.</param>
+    /// <param name="linear">Rotation and scale.</param>
     /// <returns>Whether a spring or the smear changed it from its bone's own.</returns>
     private bool Swung(ImportedFigure.Piece piece, int bone, Vector2[] at, Linear2[] whole, out Vector2 where, out Vector2 about, out Linear2 linear)
     {
@@ -963,7 +970,7 @@ public partial class WalkerSprite
         }
         if (piece.Key == RigComposer.Cape && _capeSwing != 0f)
         {
-            // The cape hangs from the top of its own picture, the middle across, and swings about there.
+            // The cape hangs from the middle of the top of its picture and swings around there.
             about = piece.Offset + new Vector2(piece.Picture.Width / 2f, 0f);
             where = at[bone] + whole[bone].Apply(about - piece.Pivot);
             linear *= Linear2.Turn(MathHelper.ToRadians(_capeSwing));
@@ -980,13 +987,12 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// The pixel look's figure: one sprite frame of the pose (PixelPoser), drawn a texel to an art
-    /// pixel. The pose is the clip's at the last twelfth of a second it reached, so it steps like a
-    /// hand-drawn sprite's frames while where the figure stands moves every frame. A step of a clip
-    /// with nothing passing in it is a frame kept for everyone with the figure (PixelFrames); while
-    /// the pose is blending from the last clip, squashed by a hit or smearing a blade it's drawn on
-    /// the walker's own texture, again only when the step or (on a beat) one of those changes. What
-    /// the fight reads (the clip's time, its events, where the bones are) is untouched.
+    /// Draws the pixel look figure: one sprite frame of the pose (PixelPoser), one texel per art
+    /// pixel. The pose is the clip's at the last 1/12 second step, so it steps like hand-drawn frames
+    /// while the position still moves every frame. A steady pose is a cached frame shared by everyone
+    /// with the figure (PixelFrames). While blending from the last clip, squashed or smearing, it's
+    /// drawn on the walker's own texture, again only when the step or (on a beat) one of those
+    /// changes. What the fight reads (clip time, events, bone positions) is unaffected.
     /// </summary>
     private void DrawPosed(SpriteBatch spriteBatch, ImportedFigure body, Skeleton skeleton, Vector2 at, Color colour, Color overlay, float layerDepth)
     {
@@ -999,7 +1005,7 @@ public partial class WalkerSprite
 
         if (squash == Vector2.One && _smear == 0f && _player.SettledAt(time))
         {
-            // Nothing passing in the pose: the clip's own frame, kept for everyone with this figure.
+            // Steady pose: the clip's own frame, cached for everyone with this figure.
             var key = new PixelFrames.Key(body.Pixel, clip, step, (int)MathF.Round(_skirtSwing / PixelFrames.SwingStep), (int)MathF.Round(_capeSwing / PixelFrames.SwingStep));
             if (_sprite is null || key != _frameKey)
             {
@@ -1040,7 +1046,7 @@ public partial class WalkerSprite
         if (_sprite is null) return;
         _sprite.Used = PixelFrames.Now;
 
-        // Mid-turn: the old way while it narrows, the new way as it widens again.
+        // Mid-turn: the old facing while it narrows, the new one as it widens.
         float turn = _turnClock / TurnSeconds;
         bool left = (turn < 0.5f ? _turnedFrom : Facing) == Direction.Left;
         Vector2 origin = _sprite.Feet;
@@ -1052,7 +1058,7 @@ public partial class WalkerSprite
         if (overlay.A > 0) spriteBatch.Draw(_sprite.Texture, at, _sprite.Flash, overlay, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }
 
-    /// <summary>Lays the figure's pieces on the poser as the clip has them at a time, squashed, ready to be finished as a frame.</summary>
+    /// <summary>Adds the figure's pieces to the poser in the clip's pose at a time, squashed, ready to finish as a frame.</summary>
     private void LayPose(ImportedFigure body, Skeleton skeleton, float time, Vector2 squash)
     {
         _poser ??= new PixelPoser();
@@ -1061,8 +1067,8 @@ public partial class WalkerSprite
         _stepAt ??= new Vector2[skeleton.Count];
         _stepLinear ??= new Linear2[skeleton.Count];
         _player.PoseStepped(time, _stepPose);
-        // A figure from the pixel kit is posed about its build's own joints, which are on the art-pixel
-        // grid, not the painting's: at rest every piece then lands exactly where it was drawn.
+        // A pixel kit figure is posed around its build's own joints on the art-pixel grid, not the
+        // painting's, so at rest every piece lands exactly where it was drawn.
         PixelRig rig = body.Pixel;
         Vector2[] joints = _joints;
         if (rig.Joints is not null)
@@ -1095,7 +1101,7 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>The cast glow in the near hand, when there is one.</summary>
+    /// <summary>The cast glow in the near hand, if there is one.</summary>
     private void DrawGlow(SpriteBatch spriteBatch, ImportedFigure body, Skeleton skeleton, Func<Vector2, Vector2> place, float layerDepth)
     {
         if (_glow <= 0.01f) return;
@@ -1106,15 +1112,19 @@ public partial class WalkerSprite
             size / _shadow.Width, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep));
     }
 
-    /// <summary>Draws the ribbon the weapon's leaving behind it, if it's leaving one. Between Begin and End of a ribbon batch with the camera's matrix, after the room's batch.</summary>
+    /// <summary>Draws the weapon trail, if there is one. Call between Begin and End of a ribbon batch with the camera matrix, after the room's batch.</summary>
     /// <param name="batch">The ribbon batch.</param>
     public void DrawTrail(RibbonBatch batch)
     {
         if (_trail.Live && Opacity > 0f) _trail.Draw(batch, Opacity);
     }
 
-    /// <summary>Where a bone's joint was last drawn, in world pixels (hand_near for a shot let go, head for a number); for a figure that doesn't play clips, or a bone it hasn't, a point up its middle as high as the bone would be.</summary>
-    /// <param name="bone">The bone's name.</param>
+    /// <summary>
+    /// Where a bone's joint was last drawn, in world pixels (hand_near for a projectile, head for a
+    /// damage number). For a figure without clips, or a missing bone, a point up its middle at about
+    /// that bone's height.
+    /// </summary>
+    /// <param name="bone">Bone name.</param>
     public Vector2 BonePosition(string bone)
     {
         Skeleton skeleton = Skeleton.Current;
@@ -1133,7 +1143,7 @@ public partial class WalkerSprite
         return _placedFeet + _placedSquash.Apply(_at[i] - body.Feet) * new Vector2(_placedSign, 1f) * ImportedFigure.Texel;
     }
 
-    /// <summary>Where the weapon's tip was last drawn, in world pixels; the near hand if they hold nothing.</summary>
+    /// <summary>Where the weapon tip was last drawn, in world pixels. The near hand if they hold nothing.</summary>
     public Vector2 WeaponTip
     {
         get
@@ -1151,7 +1161,7 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>Whether any bone above one in the skeleton is stretched, so its piece is drawn by its whole transform rather than its own turn and stretch.</summary>
+    /// <summary>Whether any parent of a bone is scaled, so its piece has to use the full transform instead of its own rotation and scale.</summary>
     private bool ScaledAbove(Skeleton skeleton, int bone)
     {
         for (int p = skeleton.Parents[bone]; p >= 0; p = skeleton.Parents[p])
@@ -1179,14 +1189,13 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// For a figure from parts, picks the clip for what they're doing and moves it on: a cutscene's
-    /// clip while it holds; else the fight's move; else their fighting pose's move, for the weapon in
-    /// hand; else jogging or strolling, at the pace they're going; else standing (the ready stance in a
-    /// fight). Fires Stepped as the clip's feet land and ClipEvent as it crosses each event, and
-    /// samples the weapon's ribbon through a trail window. A figure that doesn't play clips just runs
-    /// its move's clock and fires its events.
+    /// For a parts figure, picks the clip for what they're doing and advances it: a held cutscene
+    /// clip, else the fight move, else the fighting pose's move for the weapon held, else jog or
+    /// stroll at their current pace, else idle (ready stance in a fight). Fires Stepped on footfalls
+    /// and ClipEvent for each event, and samples the weapon trail during trail windows. A figure
+    /// without clips just runs its move timer and fires its events.
     /// </summary>
-    /// <param name="seconds">How long since the last update, on the figure's own clock.</param>
+    /// <param name="seconds">Time since the last update, on the figure's own clock.</param>
     private void Animate(float seconds)
     {
         if (!PlaysClips)
@@ -1209,7 +1218,7 @@ public partial class WalkerSprite
         }
         ImportedFigure body = Body;
 
-        // A move that's played out goes, unless it's to hold.
+        // A finished move is cleared unless it holds.
         if (_move is { Loop: false } && !_moveHold && !_moveRestart && _player.Clip == _move && _player.Finished) _move = null;
 
         Clip clip = _gesture ?? _move ?? (_pose != WalkerPose.None ? PoseClip(_pose) : null);
@@ -1224,7 +1233,7 @@ public partial class WalkerSprite
             ?? ClipLibrary.Get($"ready-{WeaponKind}", body.Base)
             ?? ClipLibrary.Get(ReadyClip, body.Base) : null) ?? ClipLibrary.Get(IdleClip, body.Base);
 
-        // A clip that goes somewhere plays at the pace they're really going, so the feet stay put.
+        // A moving clip plays at their actual pace so the feet stay planted.
         float pace = 1f;
         if (clip is { Speed: > 0f } && _groundSpeed > InPlace && body.RigPx > 0f)
             pace = Math.Clamp(_groundSpeed / (clip.Speed * body.RigPx * ImportedFigure.Texel), MinPace, MaxPace);
@@ -1237,14 +1246,14 @@ public partial class WalkerSprite
         _player.Update(seconds);
         float now = _player.Time;
 
-        // Each event crossed since the last update, and the ribbon through a trail window.
+        // Fire each event crossed since the last update, and sample the trail during a trail window.
         if (clip is not null && (seconds > 0f || from < 0f))
         {
             if (ClipEvent is not null) clip.Crossed(from, now, ev => ClipEvent?.Invoke(ev));
             SampleTrail(body, skeleton, clip, from, now, seconds);
         }
 
-        // Each foot that's landed since the last update.
+        // Each footstep since the last update.
         _clipSteps = clip is not null && clip.Steps.Count > 0;
         if (!_clipSteps || seconds <= 0f) return;
         foreach (float step in clip.Steps)
@@ -1252,7 +1261,7 @@ public partial class WalkerSprite
                 Stepped?.Invoke();
     }
 
-    /// <summary>A figure that doesn't play clips: runs its move's clock, fires the move's events, and lets a move that's played out go (unless it holds).</summary>
+    /// <summary>For a figure without clips: runs its move timer, fires the move's events, and clears a finished move (unless it holds).</summary>
     private void AnimateMove(float seconds)
     {
         if (_move is null) return;
@@ -1268,10 +1277,9 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// Through a clip's trail window, samples the weapon a few times between the last update and this
-    /// one (the clip's pose worked out at each, the skeleton solved) and adds each to the ribbon, its
-    /// age how long ago in the frame it was; and works out how hard to smear the weapon from how fast
-    /// the near hand is turning.
+    /// During a trail window, samples the weapon a few times between the last update and this one
+    /// (solving the clip pose and skeleton at each) and adds them to the trail, with their age in the
+    /// frame. Also sets the smear amount from how fast the near hand is rotating.
     /// </summary>
     private void SampleTrail(ImportedFigure body, Skeleton skeleton, Clip clip, float from, float now, float seconds)
     {
@@ -1317,11 +1325,11 @@ public partial class WalkerSprite
     }
 
     /// <summary>
-    /// Moves the springs on what hangs: the skirt chases the angle the clip gives it and the cape the
-    /// torso's, each also dragged back by how fast the hips are going across, and each piece is
-    /// swung by however far its spring lags. Nothing moves on a frozen figure.
+    /// Updates the springs on hanging things: the skirt follows the clip's angle and the cape the
+    /// torso's, both dragged back by the hips' horizontal speed, and each piece swings by how far its
+    /// spring lags. Nothing moves while frozen.
     /// </summary>
-    /// <param name="seconds">How long since the last update, on the figure's own clock.</param>
+    /// <param name="seconds">Time since the last update, on the figure's own clock.</param>
     private void Swing(float seconds)
     {
         if (!PlaysClips || _player is null || Body is not ImportedFigure body) return;
@@ -1355,7 +1363,7 @@ public partial class WalkerSprite
         }
     }
 
-    /// <summary>The clip a fighting pose plays: the wind-up and the strike for the weapon in hand (WeaponKind, or one-handed if they hold one, unarmed if not), the cast, the flinch, or lying down.</summary>
+    /// <summary>The clip for a fighting pose: wind-up and strike for the weapon held (WeaponKind, or one-handed if holding something, otherwise unarmed), cast, flinch, or lying down.</summary>
     private Clip PoseClip(WalkerPose pose)
     {
         string weapon = Weapon;
@@ -1377,8 +1385,8 @@ public partial class WalkerSprite
         return false;
     }
 
-    /// <summary>Breathes, and eases an imported picture's lean and stretch toward its pose's, and down to lying when it's Downed or back up when it isn't.</summary>
-    /// <param name="seconds">How long since the last update.</param>
+    /// <summary>Breathes, and eases an imported picture's lean and stretch toward its pose, and down to lying when Downed or back up when not.</summary>
+    /// <param name="seconds">Time since the last update.</param>
     private void Settle(float seconds)
     {
         _breath = (_breath + seconds) % BreathSeconds;
@@ -1389,7 +1397,7 @@ public partial class WalkerSprite
         _lying += ((_pose == WalkerPose.Downed ? 1f : 0f) - _lying) * (1f - MathF.Exp(-FallRate * seconds));
     }
 
-    /// <summary>How far an imported picture leans for a pose, in radians toward the way it faces.</summary>
+    /// <summary>An imported picture's lean for a pose, in radians toward its facing.</summary>
     private static float LeanOf(WalkerPose pose) => pose switch
     {
         WalkerPose.WindUp => WindUpLean,

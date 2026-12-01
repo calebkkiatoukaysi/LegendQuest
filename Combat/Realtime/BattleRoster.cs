@@ -6,20 +6,19 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// Who starts a real-time fight: the party (less whoever the encounter sits out), its guests (those
-/// whose flag is set, at the level the story has them at), and the foes the encounter starts with.
+/// Who starts a real-time fight: the party (minus anyone sitting out), guests whose flag is set (at
+/// their story level), and the encounter's starting foes.
 /// </summary>
 /// <remarks>
-/// The waves, the supports and the guests who come later are the encounter's script, which Battle runs
-/// itself. The screen passes where everyone stands (CombatantSetup.At) when it has the room; without it
-/// the arena places them (BattleArena).
+/// Waves, supports and late guests are part of the encounter script, which Battle runs. The screen
+/// passes positions (CombatantSetup.At) when it has the room; otherwise the arena places everyone.
 /// </remarks>
 public static class BattleRoster
 {
-    /// <summary>The setups for a fight, in the order Battle takes them: the party, the guests, the foes.</summary>
+    /// <summary>The setups for a fight in the order Battle expects: party, guests, foes.</summary>
     /// <param name="encounter">The fight.</param>
-    /// <param name="party">The party, leader first. For a fight fought alone, only the first fights.</param>
-    /// <param name="flag">Whether a story flag is set, or null for none.</param>
+    /// <param name="party">The party, leader first. In a solo fight only the first one fights.</param>
+    /// <param name="flag">Checks if a story flag is set, or null for none.</param>
     public static List<CombatantSetup> Build(EncounterDefinition encounter, IReadOnlyList<PartyMember> party, Func<string, bool> flag = null)
     {
         var setups = new List<CombatantSetup>();
@@ -49,7 +48,7 @@ public static class BattleRoster
         return setups;
     }
 
-    /// <summary>Whether a list of ids has one.</summary>
+    /// <summary>True if a list of ids contains one.</summary>
     private static bool Contains(IReadOnlyList<string> list, string id)
     {
         foreach (string each in list)

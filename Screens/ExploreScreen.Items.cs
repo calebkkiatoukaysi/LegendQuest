@@ -9,31 +9,26 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's part of the party's things: I and C for the inventory and the character sheet,
-/// a shopkeeper's shop once the talking's done, the line that says what's gone in the bag, and
-/// dressing the party again when what they're wearing changes.
+/// Item handling on the zone screen: I and C open the inventory and character sheet, a shop opens
+/// after the shopkeeper's conversation, loot gets announced, and the party is redressed when gear changes.
 /// </summary>
 /// <remarks>
-/// The inventory and the shop are popups over the room, like the zone map, so the room stays drawn
-/// and paused under them. The inventory says whenever anyone's gear changes, and the figures are
-/// baked again then and there, so the party behind the veil is already wearing it when it closes.
-/// A conversation that opens a shop only says which; the shop opens when the conversation's over,
-/// the same way a conversation's travel waits for it to end.
+/// The inventory and shop are popups over the paused room, like the zone map. The inventory reports
+/// gear changes and the sprites are rebaked right away, so the party already wears it when it closes.
+/// A conversation that opens a shop only names it; the shop opens once the conversation ends.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>What goes in front of the names of whatever's come out of a chest.</summary>
+    /// <summary>Prefix for the names of items taken from a chest.</summary>
     private const string IntoTheBag = "Into the bag  ·  ";
 
     private readonly InputAction _openBag = new(Array.Empty<Buttons>(), new[] { Keys.I }, true);
     private readonly InputAction _openSheet = new(Array.Empty<Buttons>(), new[] { Keys.C }, true);
 
-    /// <summary>The shop the conversation that's up has asked to open when it's over (OnDialogue notes it), or null.</summary>
+    /// <summary>Shop to open when the current conversation ends (set by OnDialogue), or null.</summary>
     private string _shopAfterTalk;
 
-    /// <summary>I for the bag, C for the character sheet.</summary>
-    /// <param name="input">The input this frame.</param>
-    /// <returns>True if one of them was opened.</returns>
+    /// <summary>I opens the bag, C the character sheet. Returns true if one opened.</summary>
     private bool HandleInventoryInput(InputState input)
     {
         if (_openBag.Occurred(input)) OpenInventory(InventoryPage.Bag);
@@ -42,8 +37,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Opens the inventory over the room, which is the tip about opening it done.</summary>
-    /// <param name="page">The page to open on.</param>
+    /// <summary>Opens the inventory over the room, which completes the tip about opening it.</summary>
     private void OpenInventory(InventoryPage page)
     {
         Halt();
@@ -54,7 +48,7 @@ public partial class ExploreScreen
         ScreenManager.AddScreen(inventory);
     }
 
-    /// <summary>Dresses every figure in the party again in what its owner's wearing now.</summary>
+    /// <summary>Redresses every party sprite in its owner's current gear.</summary>
     private void Redress()
     {
         for (int i = 0; i < _walkers.Count; i++)
@@ -64,7 +58,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Opens the shop the conversation that's just ended asked for, if it asked for one. Buying anything there is the moment for the tip about the bag.</summary>
+    /// <summary>Opens the shop the last conversation asked for, if any. Buying there triggers the bag tip.</summary>
     private void OpenAwaitedShop()
     {
         if (_shopAfterTalk is not string id) return;
@@ -79,8 +73,10 @@ public partial class ExploreScreen
         ScreenManager.AddScreen(shop);
     }
 
-    /// <summary>Puts up the line for something that happened in the room. Things out of a chest say they've gone in the bag, and the first time it happens the tip about loot comes (or, after that, the one about opening the bag, if it's still to come).</summary>
-    /// <param name="happened">What happened.</param>
+    /// <summary>
+    /// Shows the line for a room event. Chest loot says it went in the bag; the first time, the loot tip
+    /// shows (or later the open-the-bag tip, if not seen yet).
+    /// </summary>
     private void Announce(WorldEvent happened)
     {
         if (happened.Text is null) return;

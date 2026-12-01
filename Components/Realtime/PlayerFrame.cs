@@ -5,26 +5,26 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// Your frame, top left (11-combat.md §1): your face, your name and class, your hit points and your
-/// Focus, and your auras under it with their time left.
+/// The player frame in the top left (11-combat.md §1): face, name and class, HP, Focus, and auras
+/// underneath with their timers.
 /// </summary>
 /// <remarks>
-/// The Focus bar is the fight's cool blue with a tick every ten; what the slot under the mouse
-/// would spend shows pale at its end, or the whole of it red when there isn't enough. Your
-/// passives are auras that last, so they sit in the row with no timer.
+/// The Focus bar is blue with a tick every 10. The hovered slot's cost shows pale at the end, or
+/// the whole bar goes red if there isn't enough. Passives are permanent auras, so they show in the
+/// row with no timer.
 /// </remarks>
 public class PlayerFrame : FighterFrame
 {
-    /// <summary>Where the frame is and how wide, in screen pixels.</summary>
+    /// <summary>Frame position and width, in screen pixels.</summary>
     public const int Left = 16;
     public const int Top = 16;
     public const int Width = 372;
 
-    /// <summary>How much Focus a tick on the bar marks, and the room kept at the bar's right for its number.</summary>
+    /// <summary>Focus per tick mark, and space on the right of the bar for its number.</summary>
     private const int FocusTick = 10;
     private const int NumberRoom = 34;
 
-    /// <summary>What the slot under the mouse would spend, shown on the Focus bar, or 0.</summary>
+    /// <summary>Focus cost of the hovered slot, previewed on the Focus bar, or 0.</summary>
     public int Spend { get; set; }
 
     /// <inheritdoc />
@@ -36,11 +36,10 @@ public class PlayerFrame : FighterFrame
     /// <inheritdoc />
     protected override string PortraitPiece(FighterHudView fighter) => "portrait-current";
 
-    /// <summary>Where the Focus bar is on the screen, for a lesson that points at it.</summary>
-    /// <param name="kit">The shared art and fonts.</param>
+    /// <summary>Focus bar rectangle on screen, for a tutorial that points at it.</summary>
     public Rectangle FocusArea(HudKit kit) => FocusBar(kit);
 
-    /// <summary>Where the Focus bar is: the bar under the health, short of the room for its number.</summary>
+    /// <summary>Focus bar rectangle: the under bar minus space for the number.</summary>
     private Rectangle FocusBar(HudKit kit)
     {
         Rectangle under = UnderBar(kit);

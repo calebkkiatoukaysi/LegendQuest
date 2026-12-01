@@ -1,9 +1,9 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Which pronouns the lines use for the Soul-Bound.
+/// Which pronouns the dialogue uses for the Soul-Bound.
 /// </summary>
-/// <remarks>Saves keep it by name, so renaming one breaks saves and reordering them doesn't.</remarks>
+/// <remarks>Saves store it by name, so don't rename values. Reordering is fine.</remarks>
 public enum Pronouns
 {
     /// <summary>They, them, their.</summary>

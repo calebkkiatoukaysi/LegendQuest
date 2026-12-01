@@ -7,39 +7,39 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// A row of auras: each one's icon in an edge of green (good news) or red (bad), its stacks in its
-/// corner, its time left under it, the share gone veiled over it, and a flash as it runs out.
+/// A row of buff and debuff icons: green edge for buffs, red for debuffs, stack count in the corner,
+/// time left underneath, a sweep over the part that's gone, and a flash when it's about to expire.
 /// </summary>
 /// <remarks>
-/// The frames draw one under themselves, the party's rows one beside each, without timers. The
-/// icons are 24x24 at their own size, so an aura row is the hotbar's icons at half the size. An
-/// aura that lasts (a passive, a stance) has no timer and no veil. One with under FlashUnder
-/// seconds left pulses, and its timer turns gold and shows tenths.
+/// Unit frames draw one under themselves; party frames draw one beside each member, without timers.
+/// Icons are 24x24 at native size, so half the size of the hotbar icons. Permanent auras (passives,
+/// stances) have no timer or sweep. Under FlashUnder seconds left, an aura pulses and its timer
+/// turns gold and shows tenths.
 /// </remarks>
 public static class AuraRow
 {
-    /// <summary>How big an icon's box is, its edge included, and the room between two boxes and under a box for its timer, in screen pixels.</summary>
+    /// <summary>Icon box size including the edge, the gap between boxes, and the space under a box for its timer, in screen pixels.</summary>
     public const int Box = 26;
     public const int Gap = 3;
     public const int TimerRoom = 15;
 
-    /// <summary>The room between two boxes that have their timers under them: wider, so that two timers side by side ("2.1", "24s") read as two.</summary>
+    /// <summary>Gap between boxes when timers are shown. Wider so two timers ("2.1", "24s") don't run together.</summary>
     public const int TimedGap = 9;
 
-    /// <summary>How long before it runs out an aura flashes, in seconds, and how fast.</summary>
+    /// <summary>Seconds left when an aura starts flashing, flash speed, and minimum flash brightness.</summary>
     public const float FlashUnder = 3f;
     private const float FlashRate = 3f;
     private const float FlashLeast = 0.35f;
 
-    /// <summary>How dark the veil over the share of an aura that's gone is.</summary>
+    /// <summary>Darkness of the sweep over the expired part.</summary>
     private const float Veil = 0.5f;
 
-    /// <summary>Where each aura's box goes: from a corner, left to right (or right to left), wrapping after a number a row.</summary>
-    /// <param name="count">How many auras.</param>
-    /// <param name="at">The row's first box's top left (or top right, right to left), in screen pixels.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether there's room under each box for its timer.</param>
-    /// <param name="rightToLeft">Whether the row runs leftward from its corner.</param>
+    /// <summary>Box positions for a row of auras, from a corner, left to right (or right to left), wrapping every perRow.</summary>
+    /// <param name="count">Number of auras.</param>
+    /// <param name="at">Top left of the first box (top right if right to left), in screen pixels.</param>
+    /// <param name="perRow">Boxes per row.</param>
+    /// <param name="timers">Whether to leave room for timers under each box.</param>
+    /// <param name="rightToLeft">Whether the row runs leftward.</param>
     public static Rectangle[] Layout(int count, Point at, int perRow, bool timers, bool rightToLeft = false)
     {
         var boxes = new Rectangle[count];
@@ -54,12 +54,7 @@ public static class AuraRow
         return boxes;
     }
 
-    /// <summary>What a row of so many auras covers on the screen, timers included, or an empty rectangle for none.</summary>
-    /// <param name="count">How many auras.</param>
-    /// <param name="at">The row's corner, as for Layout.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether each has its timer under it.</param>
-    /// <param name="rightToLeft">Whether the row runs leftward.</param>
+    /// <summary>Screen area a row of auras covers, timers included, or an empty rectangle for none. Arguments are the same as Layout.</summary>
     public static Rectangle Area(int count, Point at, int perRow, bool timers, bool rightToLeft = false)
     {
         Rectangle area = Rectangle.Empty;
@@ -71,20 +66,11 @@ public static class AuraRow
         return area;
     }
 
-    /// <summary>How tall a row of so many auras is, timers included.</summary>
-    /// <param name="count">How many auras.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether each has its timer under it.</param>
+    /// <summary>Height of a row of auras, timers included.</summary>
     public static int Height(int count, int perRow, bool timers) =>
         count == 0 ? 0 : (count + perRow - 1) / perRow * (Box + Gap + (timers ? TimerRoom : 0));
 
-    /// <summary>Which aura the mouse is on, or -1.</summary>
-    /// <param name="mouse">Where the mouse is, in screen pixels.</param>
-    /// <param name="count">How many auras.</param>
-    /// <param name="at">The row's corner, as for Layout.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether each has its timer under it.</param>
-    /// <param name="rightToLeft">Whether the row runs leftward.</param>
+    /// <summary>Index of the aura under the mouse, or -1. Arguments are the same as Layout.</summary>
     public static int At(Point mouse, int count, Point at, int perRow, bool timers, bool rightToLeft = false)
     {
         Rectangle[] boxes = Layout(count, at, perRow, timers, rightToLeft);
@@ -93,15 +79,7 @@ public static class AuraRow
         return -1;
     }
 
-    /// <summary>Draws the boxes: each edge, icon and veil, flashing as it runs out. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="auras">The auras, in the order they're shown.</param>
-    /// <param name="at">The row's corner.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether each has its timer under it.</param>
-    /// <param name="alpha">How faded in it is.</param>
-    /// <param name="rightToLeft">Whether the row runs leftward.</param>
+    /// <summary>Draws the boxes: edge, icon and sweep, flashing near expiry. Use a point-sampled batch.</summary>
     public static void DrawArt(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<AuraView> auras, Point at, int perRow, bool timers, float alpha, bool rightToLeft = false)
     {
         if (auras is null) return;
@@ -119,15 +97,7 @@ public static class AuraRow
         }
     }
 
-    /// <summary>Writes each aura's stacks in its corner and its time left under it. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="auras">The auras.</param>
-    /// <param name="at">The row's corner.</param>
-    /// <param name="perRow">How many to a row.</param>
-    /// <param name="timers">Whether each has its timer under it.</param>
-    /// <param name="alpha">How faded in it is.</param>
-    /// <param name="rightToLeft">Whether the row runs leftward.</param>
+    /// <summary>Draws stack counts and timers. Use a linear-sampled batch after DrawArt.</summary>
     public static void DrawWords(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<AuraView> auras, Point at, int perRow, bool timers, float alpha, bool rightToLeft = false)
     {
         if (auras is null) return;
@@ -148,8 +118,8 @@ public static class AuraRow
         }
     }
 
-    /// <summary>Puts an aura's card together: its name, what it does, its stacks and time left, and who put it there.</summary>
-    /// <param name="card">The card, cleared first.</param>
+    /// <summary>Fills a tooltip card for an aura: name, effect, stacks, time left and source.</summary>
+    /// <param name="card">The card. It's cleared first.</param>
     /// <param name="aura">The aura.</param>
     public static void Describe(CombatCard card, AuraView aura)
     {
@@ -163,7 +133,7 @@ public static class AuraRow
         if (aura.Source is not null) card.Line("From " + aura.Source, Palette.Note);
     }
 
-    /// <summary>How bright an aura is this frame: full, or pulsing as it runs out.</summary>
+    /// <summary>Aura brightness this frame: full, or pulsing near expiry.</summary>
     private static float Flash(HudKit kit, AuraView aura) =>
         !aura.Lasting && aura.Remaining < FlashUnder ? kit.Pulse(FlashRate, FlashLeast) : 1f;
 }

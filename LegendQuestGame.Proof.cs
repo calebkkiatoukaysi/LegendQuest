@@ -13,46 +13,46 @@ using LegendQuest.World;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run: plays through the screens on its own, saves a picture of each one, and quits.
+/// The proof run: plays through the screens by itself, saves a picture of each, and quits.
 /// </summary>
 /// <remarks>
-/// Same harness as The Black Box. It goes through the game like a player would, on a scratch save
-/// folder inside the shots folder, so it never touches a real slot. It's silent: every sound that
-/// would have played gets written to audio.log with the frame it was asked for on. Screens with a
-/// schedule of their own get their own frame count once they're up.
+/// Same harness as The Black Box. It goes through the game like a player, using a scratch save
+/// folder inside the pictures folder so it never touches a real slot. It's silent: every sound that
+/// would play is written to audio.log with its frame. Screens with their own schedule get their own
+/// frame count once they open.
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>Where the shots go, or null when the game is being played.</summary>
+    /// <summary>Where the pictures go, or null in normal play.</summary>
     public string ProofDirectory { get; init; }
 
-    /// <summary>Whether the run is the tour of the creation screen: every option of every row, a picture each, and then it quits.</summary>
+    /// <summary>Whether this is the creation screen tour: every option of every row, a picture of each, then quit.</summary>
     public bool ProofTour { get; init; }
 
-    /// <summary>The tour's steps, each ending with the picture to take; how many frames since the last was taken; and the picture it's waiting to take.</summary>
+    /// <summary>The tour's steps (each ending with the picture to take), frames since the last picture, and the picture it's waiting to take.</summary>
     private IEnumerator<string> _tour;
     private int _tourFrames = -2;
     private string _tourShot;
 
-    /// <summary>The least and the most frames the tour gives a change to show before its picture.</summary>
+    /// <summary>Min and max frames the tour waits for a change to show before its picture.</summary>
     private const int TourLeast = 5, TourMost = 600;
 
-    /// <summary>The part of the run to stop after, so I can look at one part without sitting through the rest. Done runs all of it.</summary>
+    /// <summary>The part of the run to stop after, so I can check one part without the rest. Done runs everything.</summary>
     public ProofStage ProofLast { get; init; } = ProofStage.Done;
 
-    /// <summary>The seed the zones' dice start from under the proof run, so a run goes the same way as the last.</summary>
+    /// <summary>The starting seed for zone dice in the proof run, so every run plays out the same.</summary>
     private const int ProofCombatSeed = 1;
 
-    /// <summary>The most fights the run will lose and fight again before it decides one's too hard. The story's fights are tuned for 80 to 92 wins in a hundred, the boss's for 65 to 80, so a few losses in a run are the dice.</summary>
+    /// <summary>Max fights the run can lose and retry before deciding one is too hard. Story fights are tuned for 80-92 wins in 100 and the boss for 65-80, so a few losses are just bad luck.</summary>
     private const int ProofMostLosses = 5;
 
-    /// <summary>How many times a fight has to be lost before the run retries it on Story, as a player would.</summary>
+    /// <summary>Losses before the run retries a fight on Story difficulty, like a player would.</summary>
     private const int ProofStoryAfter = 2;
 
     /// <summary>How many fights the run has lost so far.</summary>
     private int _proofLosses;
 
-    // The menus by frame. Each one gets time to fade in before its shot.
+    // Menu timings in frames. Each menu gets time to fade in before its picture.
     private const int ProofTitleShot = 60;
     private const int ProofOptionsOpen = 61;
     private const int ProofOptionsShot = 85;
@@ -69,32 +69,32 @@ public partial class LegendQuestGame
     private const int ProofNewClose = 196;
     private const int ProofNewGame = 215;
 
-    /// <summary>The frame the new game's run from the slots to the ship ends on, counted from when it starts.</summary>
+    /// <summary>The frame the new game flow (slots to ship) ends on, counted from its start.</summary>
     private const int ProofNewGameEnd = 446;
 
-    /// <summary>The slot the proof breaks on purpose, and then erases.</summary>
+    /// <summary>The slot the proof run breaks on purpose and then erases.</summary>
     private const int ProofBrokenSlot = 1;
 
-    /// <summary>How long the title gets to settle after coming back through the loading screen, and when the slots open over it after.</summary>
+    /// <summary>How long the title gets to settle after the loading screen, and when the slots open over it.</summary>
     private const int ProofSettle = 60;
     private const int ProofSlotsAgainOpen = ProofSettle + 1;
     private const int ProofSlotsAgainShot = ProofSettle + 26;
 
-    /// <summary>The frame the proof run is on, which is what schedules it.</summary>
+    /// <summary>The proof run's current frame, which drives its schedule.</summary>
     private int _proofFrame;
 
-    /// <summary>Whether a frame has been drawn since the schedule last moved.</summary>
+    /// <summary>Whether a frame has been drawn since the schedule last advanced.</summary>
     /// <remarks>
-    /// Saving a PNG stalls the fixed timestep, and it catches up with a burst of Updates with no
-    /// Draw between. The Black Box's first draft lost shots to that burst, so the schedule only
+    /// Saving a PNG stalls the fixed timestep, which then catches up with a burst of Updates and no
+    /// Draw in between. The Black Box's first version lost pictures to that, so the schedule only
     /// counts drawn frames.
     /// </remarks>
     private bool _proofDrawn = true;
 
-    /// <summary>The file the next frame is to be written to, or null.</summary>
+    /// <summary>The file the next frame gets saved to, or null.</summary>
     private string _proofPending;
 
-    /// <summary>Which part of the run it's on, the screen whose schedule is running, and the frame that screen opened on.</summary>
+    /// <summary>The current part of the run, the screen whose schedule is running, and the frame that screen opened on.</summary>
     private ProofStage _proofStage = ProofStage.Menus;
     private GameScreen _proofSubject;
     private int _proofSubjectStart;
@@ -102,15 +102,15 @@ public partial class LegendQuestGame
     /// <summary>The frame the run started waiting for the current part's screen to open.</summary>
     private int _proofWaitStart;
 
-    /// <summary>The longest the run waits for a part's screen to open, in drawn frames: half a minute, far past any loading screen.</summary>
+    /// <summary>Max drawn frames to wait for a part's screen to open: half a minute, way longer than any loading screen.</summary>
     private const int ProofLostFrames = 1800;
 
-    /// <summary>Every sound the run played, by frame. Gets written out at the end.</summary>
+    /// <summary>Every sound the run played, by frame. Written out at the end.</summary>
     private readonly StringBuilder _proofAudio = new();
     private int _proofAudioSeen;
 
-    /// <summary>Makes the run silent and blind to the real devices, and gives it a scratch save folder with one of every kind of slot in it.</summary>
-    /// <remarks>The scratch folder gets wiped first, so every run starts from the same slots.</remarks>
+    /// <summary>Mutes the run, makes it ignore the real devices, and gives it a scratch save folder with one of every kind of slot.</summary>
+    /// <remarks>The scratch folder is wiped first so every run starts from the same slots.</remarks>
     private void BeginProof()
     {
         _audio.Silent = true;
@@ -118,12 +118,12 @@ public partial class LegendQuestGame
         _screenManager.IgnoreWindowFocus = true;
         _screenManager.Input.IgnoreDevices = true;
 
-        // The tips are a player's, not the run's: the shots are of the game as it plays once you've
-        // seen them, and a card up would catch the run's presses. A proof step can still put one up.
+        // Tips are off for the run: the pictures show the game after you've seen them, and a tip card would
+        // catch the run's key presses. A proof step can still show one.
         Tutorials.Quiet = true;
 
-        // The fights are rolled like any other, so a run could lose one now and then. A fixed seed
-        // makes every run fight them the same way, and the same shots come out each time.
+        // Fights are random like any other, so a run could lose one. A fixed seed makes every run fight the
+        // same way and produce the same pictures.
         ExploreScreen.ProofSeed = ProofCombatSeed;
 
         string saves = Path.Combine(ProofDirectory, "saves");
@@ -136,7 +136,7 @@ public partial class LegendQuestGame
         BeginHudProof();
         BeginArenaProof();
 
-        // The Moves part is filmed on its own, so it starts at once rather than after the rest.
+        // The Moves part runs by itself, so it starts right away instead of after the rest.
         if (ProofLast == ProofStage.Moves) _proofStage = ProofStage.Moves;
         if (ProofLast == ProofStage.Rooms) _proofStage = ProofStage.Rooms;
         if (ProofLast == ProofStage.Sprites) _proofStage = ProofStage.Sprites;
@@ -161,7 +161,7 @@ public partial class LegendQuestGame
         if (was == ProofLast && _proofStage != was) _proofStage = ProofStage.Done;
     }
 
-    /// <summary>One frame of whichever part of the run it's on.</summary>
+    /// <summary>One frame of the current part of the run.</summary>
     private void RunProofStage()
     {
         switch (_proofStage)
@@ -344,7 +344,7 @@ public partial class LegendQuestGame
             case ProofLoadShot:
                 return "slots-load.png";
 
-            // Erase the broken slot the way a player would: ERASE, then SURE?.
+            // Erase the broken slot like a player would: ERASE, then SURE?.
             case ProofEraseAsk:
             case ProofEraseSure:
                 Find<SaveSlotScreen>()?.ProofErase(ProofBrokenSlot);
@@ -370,7 +370,7 @@ public partial class LegendQuestGame
                     if (screen is OptionsScreen or SaveSlotScreen) screen.ExitScreen();
                 return null;
 
-            // A new game in the first slot, the way the slots hand one to the creation screen.
+            // Start a new game in the first slot, the same way the slots screen hands it to the creation screen.
             case ProofNewGame:
                 CharacterCreationScreen.Begin(_screenManager, 0);
                 _proofStage = ProofStage.Creation;
@@ -383,9 +383,9 @@ public partial class LegendQuestGame
     }
 
     /// <summary>
-    /// One frame of the tour: the next step's changes made, then, once the figure for them is up (or
-    /// it's waited long enough), its picture named; a frame's left after a picture before the next
-    /// step, so the picture is of what was asked for. When the steps run out the run's done.
+    /// One frame of the tour: applies the next step's changes, then once the figure updates (or it has
+    /// waited long enough) returns its picture name. It leaves one frame after a picture before the
+    /// next step so the picture matches. When the steps run out the run is done.
     /// </summary>
     private string ProofTourStep(CharacterCreationScreen creation)
     {
@@ -409,10 +409,10 @@ public partial class LegendQuestGame
     }
 
     /// <summary>
-    /// The tour: every tab; every painted face; on a man's face and a woman's, every hair, every skin,
-    /// hair and eye swatch and every extra of every kind; then the things that could go wrong: a beard
-    /// kept through a change to a woman's face, the ends of the height and the build, every people and
-    /// class, the armor's dyes and what it hides, RANDOM ten times, and them turned round.
+    /// The tour: every tab, every painted face, then on one male and one female face every hair, every
+    /// skin, hair and eye swatch, and every extra. Then edge cases: a beard kept through a switch to a
+    /// female face, min and max height and build, every people and class, armor dyes and hiding, RANDOM
+    /// ten times, and turned around.
     /// </summary>
     private static IEnumerable<string> Tour(CharacterCreationScreen c)
     {
@@ -432,7 +432,7 @@ public partial class LegendQuestGame
             yield return $"face-{face:00}.png";
         }
 
-        // A man's face and a woman's: the men's are the first half of the painted ones.
+        // One male and one female face. The male faces are the first half of the painted ones.
         int men = (faces - 1) / 2;
         foreach ((int face, string who) in new[] { (Math.Min(3, men), "m"), (men + Math.Min(3, faces - 1 - men), "f") })
         {
@@ -471,7 +471,7 @@ public partial class LegendQuestGame
             }
         }
 
-        // A bearded man with an earring, then a woman's face picked: the beard goes, the earring stays.
+        // A bearded man with an earring, then a female face picked: the beard goes, the earring stays.
         c.ProofPage(1);
         c.ProofPick(c.ProofFindRow("PORTRAIT"), Math.Min(5, men));
         c.ProofPage(2);
@@ -490,7 +490,7 @@ public partial class LegendQuestGame
         c.ProofPick(c.ProofFindRow("BEARD"), 0);
         c.ProofPick(c.ProofFindRow("EARRINGS"), 0);
 
-        // The ends of the height and the build, by the arrow keys, past their ends.
+        // Height and build pushed past their ends with the arrow keys.
         c.ProofPage(1);
         foreach ((string label, int step, string name) in new[] { ("HEIGHT", -1, "shortest"), ("HEIGHT", 1, "tallest"), ("BUILD", -1, "slightest"), ("BUILD", 1, "broadest") })
         {
@@ -513,7 +513,7 @@ public partial class LegendQuestGame
             yield return $"class-{cls:00}.png";
         }
 
-        // The armor's dyes, and the helm and the cape hidden.
+        // Armor dyes, and the helmet and cape hidden.
         c.ProofPage(3);
         foreach ((string label, int option) in new[] { ("BASE", 3), ("TRIM", 9), ("BASE", 12), ("TRIM", 2) })
         {
@@ -538,7 +538,7 @@ public partial class LegendQuestGame
             yield return $"preview-{action}.png";
         }
 
-        // Down on a knee and sat, in what they stand up in: a skirt or a coat's tails gathers, it doesn't hang through the deck.
+        // Kneeling and sitting in their own clothes: a skirt or coat tails should bunch up, not clip through the deck.
         c.ProofPreview(0);
         foreach (string clip in new[] { "kneel", "sit", "block" })
         {
@@ -547,8 +547,8 @@ public partial class LegendQuestGame
         }
     }
 
-    /// <summary>A new game from the slots to the ship: the Prologue's card, you made (on every tab), what drives you, the Soul-Bound made from the memory, what you remember, and the red moon.</summary>
-    /// <remarks>Every step goes through the screens' own proof hooks, so it's the same code a player's keys and clicks reach.</remarks>
+    /// <summary>A new game from the slots to the ship: the Prologue card, making you (every tab), what drives you, making the Soul-Bound from the memory, what you remember, and the red moon.</summary>
+    /// <remarks>Every step goes through the screens' own proof hooks, so it runs the same code as a player's keys and clicks.</remarks>
     private string ProofNewGameFlow()
     {
         int frame = Frame();
@@ -557,8 +557,8 @@ public partial class LegendQuestGame
 
         switch (frame)
         {
-            // The two lines of the card, each up in full as it comes. Its fade in from black is
-            // skipped, the way Escape would, so the first is up in time for its shot.
+            // The card's two lines, each fully shown as it comes. Its fade in from black is skipped like
+            // Escape would, so the first line is up in time for its picture.
             case 39:
                 talk?.ProofSkip();
                 return null;
@@ -594,8 +594,8 @@ public partial class LegendQuestGame
             case 130:
                 return "create-face.png";
 
-            // The HAIR row's grid: him in each hair. Then taller and broader, with HEIGHT's slider
-            // under the rows, then back as he was.
+            // The HAIR row grid: him in each hair. Then taller and broader with the HEIGHT slider below the
+            // rows, then back to normal.
             case 131:
                 creation?.ProofShape(0, 0, row: 1);
                 return null;
@@ -610,7 +610,7 @@ public partial class LegendQuestGame
             case 140:
                 return "create-height.png";
 
-            // FEATURES: the BEARD row's grid, him with each beard.
+            // FEATURES: the BEARD row grid, him with each beard.
             case 141:
                 creation?.ProofShape(0, 0, row: 0);
                 creation?.ProofPage(2);
@@ -665,8 +665,8 @@ public partial class LegendQuestGame
                 creation?.ProofBegin();
                 return null;
 
-            // The pier's two lines, Corra asking what you remember (that she always wanted more), the
-            // red moon, the oath, and the mark.
+            // The pier's two lines, Corra asking what you remember (that she always wanted more), the red
+            // moon, the oath, and the mark.
             case 360:
             case 361:
             case 362:
@@ -710,7 +710,7 @@ public partial class LegendQuestGame
         }
     }
 
-    /// <summary>Back on the title: a shot of it, then the load slots, which should have the autosave from the barrow in them.</summary>
+    /// <summary>Back on the title: a picture of it, then the load slots, which should have the autosave from the barrow.</summary>
     private string ProofTitleAgain()
     {
         switch (Frame())
@@ -730,7 +730,7 @@ public partial class LegendQuestGame
         }
     }
 
-    /// <summary>Runs one visit to a zone: waits for that zone's screen, then its beats for this stage, until it leaves the zone or ExploreScreen.ProofVisitEnd.</summary>
+    /// <summary>Runs one zone visit: waits for that zone's screen, then runs its beats for this stage until it leaves the zone or hits ExploreScreen.ProofVisitEnd.</summary>
     /// <param name="zoneId">The zone the visit is in.</param>
     /// <param name="next">Which part comes next.</param>
     private string RunZone(string zoneId, ProofStage next)
@@ -744,8 +744,8 @@ public partial class LegendQuestGame
         ProofStage stage = _proofStage;
         return RunSubject<ExploreScreen>(ExploreStep, ExploreScreen.ProofVisitEnd, next, s => s.ZoneId == zoneId);
 
-        // The part's clock stops while a fight's on: a fight takes as long as its dice say, and
-        // nothing in a schedule is waiting on it, so it picks up after where it left off.
+        // The part's frame count pauses during a fight. A fight takes as long as its dice say and nothing
+        // in the schedule waits on it, so it picks up where it left off.
         string ExploreStep(ExploreScreen screen)
         {
             if (screen.ProofInFight) _proofSubjectStart++;
@@ -754,13 +754,13 @@ public partial class LegendQuestGame
     }
 
     /// <summary>
-    /// A fight the party lost, fought again the way a player would: RETRY THE FIGHT, which loads the
-    /// autosave from just before it, on dice seeded one further along so it doesn't go the same way;
-    /// and after losing it twice, RETRY ON STORY where the difficulty offers it, saying so on the
-    /// error stream (a party the fight's too hard for on Balanced still gets its shots).
-    /// The part of the run picks up in the zone that's loaded, from the beat that was playing when the fight began.
+    /// Retries a lost fight like a player would: RETRY THE FIGHT loads the autosave from just before it,
+    /// with the dice seed bumped so it doesn't go the same way. After two losses it uses RETRY ON STORY
+    /// where offered and logs it to stderr (so a party the fight is too hard for on Balanced still gets
+    /// its pictures). The run continues in the loaded zone from the beat that was playing when the
+    /// fight started.
     /// </summary>
-    /// <exception cref="InvalidOperationException">If the run's lost more fights than it's allowed, which means a fight's too hard, not unlucky.</exception>
+    /// <exception cref="InvalidOperationException">If the run lost more fights than allowed, which means a fight is too hard, not unlucky.</exception>
     private void FightAgain(GameOverScreen over)
     {
         if (++_proofLosses > ProofMostLosses)
@@ -774,7 +774,7 @@ public partial class LegendQuestGame
         _proofWaitStart = _proofFrame;
     }
 
-    /// <summary>The first screen of type T on the stack that isn't on its way out (and passes the test, if there is one), or null.</summary>
+    /// <summary>The first screen of type T on the stack that isn't exiting (and passes the test, if given), or null.</summary>
     private T Find<T>(System.Func<T, bool> test = null) where T : GameScreen
     {
         foreach (GameScreen screen in _screenManager.GetScreens())
@@ -782,12 +782,12 @@ public partial class LegendQuestGame
         return null;
     }
 
-    /// <summary>Waits for a screen of type T to open, then runs one step of its schedule each frame until it's done.</summary>
+    /// <summary>Waits for a screen of type T to open, then runs one step of its schedule each frame until done.</summary>
     /// <typeparam name="T">The screen to wait for.</typeparam>
     /// <param name="step">One frame of its schedule. Returns the file name to save, or null.</param>
     /// <param name="end">The last frame of its schedule.</param>
     /// <param name="next">Which part comes next.</param>
-    /// <param name="test">Which screen of type T it has to be, or null for any. The zones use it, since the last zone's screen is still fading out when the next one's stage starts.</param>
+    /// <param name="test">Which screen of type T it must be, or null for any. Zones use this because the last zone's screen is still fading out when the next one's stage starts.</param>
     private string RunSubject<T>(System.Func<T, string> step, int end, ProofStage next, System.Func<T, bool> test) where T : GameScreen
     {
         if (_proofSubject is not T subject)
@@ -800,8 +800,8 @@ public partial class LegendQuestGame
             }
             else if (_proofFrame - _proofWaitStart > ProofLostFrames)
             {
-                // Throws on purpose: a part whose screen never opens means the part before it didn't
-                // end where it should, and waiting on would only hang the run with nothing said.
+                // Throws on purpose: if a part's screen never opens, the previous part didn't end where it should,
+                // and waiting longer would just hang the run with no message.
                 throw new InvalidOperationException($"The proof run waited {ProofLostFrames} frames for {_proofStage}'s screen, and it never opened.");
             }
             return null;
@@ -821,14 +821,14 @@ public partial class LegendQuestGame
     /// <summary>How many frames the current screen has been open.</summary>
     private int Frame() => _proofFrame - _proofSubjectStart;
 
-    /// <summary>Copies any new sounds from the audio manager's log, along with the frame they played on.</summary>
+    /// <summary>Copies new sounds from the audio manager's log, with the frame they played on.</summary>
     private void RecordProofAudio()
     {
         for (; _proofAudioSeen < _audio.Log.Count; _proofAudioSeen++)
             _proofAudio.Append(_proofFrame).Append(' ').AppendLine(_audio.Log[_proofAudioSeen]);
     }
 
-    /// <summary>Writes the canvas out if a shot was pending. It's the frame at the canvas's own size, whatever size the window is.</summary>
+    /// <summary>Saves the canvas if a picture is pending. It's always canvas size, whatever size the window is.</summary>
     private void EndProofCapture()
     {
         _proofDrawn = true;

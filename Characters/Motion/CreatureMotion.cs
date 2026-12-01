@@ -4,47 +4,46 @@ using Microsoft.Xna.Framework;
 
 namespace LegendQuest.Characters.Motion;
 
-/// <summary>How a creature drawn as one picture (a sheet's frame, or a whole imported picture) is posed at a moment of a move: which column of its sheet, and how the picture is moved, stretched, turned, tinted and faded.</summary>
-/// <param name="Column">The sheet's column: 0 standing, 5 wind-up, 6 strike, 7 cast, 8 hurt, 9 downed; -1 to leave it to the walk.</param>
-/// <param name="Offset">How far it's moved, in world pixels: across toward the way it faces, and down.</param>
-/// <param name="Scale">How much wider and taller it's drawn, about its feet.</param>
-/// <param name="Lean">How far it's turned about its feet, in radians toward the way it faces (less than nothing is back).</param>
-/// <param name="Tint">The colour washed over it, or transparent for none (premultiplied: a colour times its strength).</param>
-/// <param name="Alpha">How much of it shows, 0 to 1.</param>
+/// <summary>Pose of a creature drawn as one picture (a sheet frame or an imported picture) at a moment in a move.</summary>
+/// <param name="Column">Sheet column: 0 standing, 5 wind-up, 6 strike, 7 cast, 8 hurt, 9 downed; -1 leaves it to the walk.</param>
+/// <param name="Offset">Offset in world pixels: x toward its facing, y down.</param>
+/// <param name="Scale">Scale, around its feet.</param>
+/// <param name="Lean">Rotation around its feet, in radians toward its facing (negative leans back).</param>
+/// <param name="Tint">Color tint, or transparent for none (premultiplied).</param>
+/// <param name="Alpha">Opacity, 0 to 1.</param>
 public readonly record struct CreaturePose(int Column, Vector2 Offset, Vector2 Scale, float Lean, Color Tint, float Alpha)
 {
-    /// <summary>Standing as it is.</summary>
+    /// <summary>Standing still.</summary>
     public static readonly CreaturePose Rest = new(-1, Vector2.Zero, Vector2.One, 0f, Color.Transparent, 1f);
 }
 
 /// <summary>
-/// The fighting moves of the creatures that have no rig (the sea-wraith, the gloomfang and the
-/// Thornmother are ten-column pixel sheets): each move made from the frames they have by squash,
-/// stretch, lean, lunge, tint and tip-over, with no new art.
+/// Fighting moves for creatures without a rig (the sea-wraith, gloomfang and Thornmother use
+/// ten-column pixel sheets). Each move is made from their existing frames with squash, stretch,
+/// lean, lunge, tint and tipping over. No new art.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Each move is a clip with no bones (Clip with only a length and events), so a creature's attack
-/// times its blow the same way a person's does: the screen asks for "auto-claw-1" or
-/// "telegraph-bite", gets back a clip with a "hit" in it, and the walker fires ClipEvent on it. Pose
-/// says what the picture does at each moment:
+/// Each move is a Clip with no bones, just a length and events, so a creature's attack times its
+/// hit the same way a person's does. The screen asks for "auto-claw-1" or "telegraph-bite", gets a
+/// clip with a "hit" event, and the walker fires ClipEvent. Pose says what the picture does:
 /// </para>
 /// <list type="bullet">
-/// <item><b>telegraph</b>: crouched into the wind-up frame, squashed (shorter and wider), leaning back, with a red tint pulsing, held as long as the wind-up lasts.</item>
-/// <item><b>an attack</b> (auto, skill, foe moves, strike): a quick coil, then stretched long toward the target and lunging into the strike frame on the blow, and easing back with a little overshoot.</item>
-/// <item><b>hurt</b>: the hurt frame, squashed and knocked back, springing back to size.</item>
-/// <item><b>block, dodge</b>: braced in the wind-up frame and pushed back; or a hop back.</item>
-/// <item><b>knockdown, getup</b>: tipping back from the hurt frame onto the downed one ("land"), and back up.</item>
-/// <item><b>die</b>: a flinch, sliding back as it tips over, landing on the downed frame ("land"), a held beat, then fading out ("fx" death-motes, when the screen lets the motes go).</item>
+/// <item><b>telegraph</b>: wind-up frame, squashed, leaning back, with a pulsing red tint, held for the wind-up.</item>
+/// <item><b>an attack</b> (auto, skill, foe moves, strike): a quick coil, then a stretched lunge into the strike frame on the hit, easing back with a small overshoot.</item>
+/// <item><b>hurt</b>: hurt frame, squashed and knocked back, then springs back.</item>
+/// <item><b>block, dodge</b>: braced in the wind-up frame and pushed back, or a hop back.</item>
+/// <item><b>knockdown, getup</b>: tips back from the hurt frame onto the downed frame ("land"), and back up.</item>
+/// <item><b>die</b>: flinch, slide back and tip over onto the downed frame ("land"), hold, then fade out ("fx" death-motes).</item>
 /// <item><b>idle and ready</b>: breathing, a slow swell.</item>
 /// </list>
 /// </remarks>
 public static class CreatureMotion
 {
-    /// <summary>The sheet's columns.</summary>
+    /// <summary>Sheet columns.</summary>
     public const int Stand = 0, WindUp = 5, Strike = 6, Cast = 7, Hurt = 8, Downed = 9;
 
-    /// <summary>What each kind of move is.</summary>
+    /// <summary>Kinds of move.</summary>
     public enum Move
     {
         /// <summary>Breathing.</summary>
@@ -53,7 +52,7 @@ public static class CreatureMotion
         /// <summary>A held wind-up.</summary>
         Telegraph,
 
-        /// <summary>A blow.</summary>
+        /// <summary>A hit.</summary>
         Attack,
 
         /// <summary>Casting.</summary>
@@ -62,7 +61,7 @@ public static class CreatureMotion
         /// <summary>A flinch.</summary>
         Hurt,
 
-        /// <summary>Braced against a blow.</summary>
+        /// <summary>Bracing against a hit.</summary>
         Block,
 
         /// <summary>A hop back.</summary>
@@ -71,7 +70,7 @@ public static class CreatureMotion
         /// <summary>Knocked off its feet.</summary>
         Knockdown,
 
-        /// <summary>Back up.</summary>
+        /// <summary>Getting back up.</summary>
         GetUp,
 
         /// <summary>Lying down.</summary>
@@ -81,22 +80,24 @@ public static class CreatureMotion
         Die,
     }
 
-    /// <summary>An attack's timing: the coil, the blow landing, the end of the lunge, and the whole.</summary>
+    /// <summary>Attack timing in seconds: end of coil, hit, end of lunge, total length.</summary>
     private const float AttackCoil = 0.2f, AttackHit = 0.27f, AttackRecover = 0.4f, AttackLength = 0.62f;
 
-    /// <summary>Death's timing: the tip over ends and it lands, the hold ends and it starts to fade, and the whole.</summary>
+    /// <summary>Death timing in seconds: lands, starts fading, total length.</summary>
     private const float DieLand = 0.42f, DieFade = 0.95f, DieLength = 1.6f;
 
-    /// <summary>Knockdown's: when it lands, and the whole.</summary>
+    /// <summary>Knockdown timing in seconds: lands, total length.</summary>
     private const float KnockLand = 0.32f, KnockLength = 0.55f;
 
-    /// <summary>The red of a telegraph's pulse.</summary>
+    /// <summary>Red used for the telegraph pulse.</summary>
     private static readonly Color Warning = new(255, 40, 30);
 
     private static readonly Dictionary<string, Clip> Made = new(StringComparer.Ordinal);
 
-    /// <summary>What kind of move a clip name is, for a creature: telegraph-*, the attacks (auto-*, skill-*, foe-*, strike, attack), hurt, block, dodge, knockdown, getup, downed, die, cast and channel, or breathing for anything else.</summary>
-    /// <param name="name">The clip's name.</param>
+    /// <summary>
+    /// The move kind for a clip name: telegraph-*, attacks (auto-*, skill-*, foe-*, strike, attack),
+    /// hurt, block, dodge, knockdown, getup, downed, die, cast and channel. Anything else is breathing.
+    /// </summary>
     public static Move Kind(string name)
     {
         if (name is null) return Move.Idle;
@@ -117,8 +118,8 @@ public static class CreatureMotion
         };
     }
 
-    /// <summary>The clip a creature plays for a move by name: no bones, its length and its events, made once for each name.</summary>
-    /// <param name="name">The clip's name, as a person's would be.</param>
+    /// <summary>The bone-less clip a creature plays for a move name, with its length and events. Cached per name.</summary>
+    /// <param name="name">The clip name, same as a person's.</param>
     public static Clip ClipFor(string name)
     {
         name ??= "idle";
@@ -147,11 +148,11 @@ public static class CreatureMotion
         return made;
     }
 
-    /// <summary>How the picture is posed at a time into a move.</summary>
+    /// <summary>The picture's pose at a time in a move.</summary>
     /// <param name="kind">The move.</param>
     /// <param name="time">Seconds into it.</param>
-    /// <param name="length">How long the move is.</param>
-    /// <param name="breath">Seconds through the creature's own breath, for breathing.</param>
+    /// <param name="length">Length of the move.</param>
+    /// <param name="breath">Seconds into the creature's breathing cycle.</param>
     public static CreaturePose Pose(Move kind, float time, float length, float breath)
     {
         float swell = 1f + 0.018f * MathF.Sin(breath / 2.4f * MathHelper.TwoPi);
@@ -173,7 +174,7 @@ public static class CreatureMotion
                 }
                 if (time < AttackRecover)
                 {
-                    // Snapping out to the full lunge by the blow, held through it.
+                    // Snap out to the full lunge by the hit and hold it.
                     float u = MathHelper.Clamp((time - AttackCoil) / (AttackHit - AttackCoil), 0f, 1f);
                     float o = 1f - (1f - u) * (1f - u);
                     return new CreaturePose(Strike, new Vector2(-3f + 13f * o, 0f), new Vector2(1f + 0.2f * o, 1f - 0.12f * o), 0.08f * o, Color.Transparent, 1f);
@@ -229,7 +230,7 @@ public static class CreatureMotion
         }
     }
 
-    /// <summary>Tipping back off its feet: the hurt frame turning back and sliding as it goes over, then the downed frame from the landing, with a little bounce.</summary>
+    /// <summary>Tipping over backward: the hurt frame rotates and slides, then the downed frame from the landing with a small bounce.</summary>
     private static CreaturePose Fall(float time, float land, float alpha)
     {
         if (time < land)
@@ -254,6 +255,6 @@ public static class CreatureMotion
         return 1f + (s + 1f) * w * w * w + s * w * w;
     }
 
-    /// <summary>A squash that hits at once and springs back past nothing and settles: 1 at the start, a small dip below 0 and back to 0.</summary>
+    /// <summary>A squash that hits at once, springs back a bit past zero and settles: 1 at the start, a small dip below 0, then 0.</summary>
     private static float Wobble(float u) => MathF.Exp(-5f * u) * MathF.Cos(u * MathF.PI * 2.2f);
 }

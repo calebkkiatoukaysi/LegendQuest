@@ -25,7 +25,7 @@ public partial class LegendQuestGame
         return shot;
     }
 
-    /// <summary>Review the actual runtime figures and portraits without story or combat prerequisites.</summary>
+    /// <summary>Shows the in-game figures and portraits without needing story or combat progress.</summary>
     private sealed class CastGallery : GameScreen
     {
         private static readonly string[] Names = { "valencia", "sera", "mira", "corra", "leon", "kael", "brannock" };

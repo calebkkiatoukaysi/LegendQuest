@@ -6,57 +6,57 @@ using LegendQuest.Collisions;
 namespace LegendQuest.World;
 
 /// <summary>
-/// Walking in a side-on room: where feet can stand on its floor band, moving along it, the paths
-/// the mouse and the followers take, and finding somewhere on it to stand.
+/// Walking in a side-on room: where feet can stand on the floor band, moving along it, mouse and
+/// follower paths, and finding places to stand.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Feet are a point on the floor with a small box over it, as they were on the tile maps. The point
-/// has to stay on the floor (inside the band, outside its ellipses), and the box out of the
-/// footprints of whatever's standing in the room: the props, the shut doors, and anyone who stands
-/// still. Moving goes one axis at a time, as The Black Box's lobby did: a footprint pushes the feet
-/// back out right against its edge, and the edge of the floor turns a step that would leave it into
-/// a slide along it, by looking a little either side for floor, so walking into a sloping back edge
-/// or round a fountain carries you along it instead of stopping you dead.
+/// Feet are a point on the floor with a small box over it, same as on the tile maps. The point has
+/// to stay on the floor (inside the band, outside its ellipses), and the box has to stay out of the
+/// footprints of anything standing in the room: props, closed doors, and anyone standing still.
+/// Movement goes one axis at a time like The Black Box's lobby: a footprint pushes the feet back
+/// out against its edge, and a step that would leave the floor becomes a slide along the edge by
+/// checking a little to each side for floor. So walking into a sloped back edge or around a
+/// fountain slides you along instead of stopping you.
 /// </para>
 /// <para>
-/// Paths go over a NavGrid of the room in Cell-sized cells: a cell's walkable if its middle is on the
-/// floor and no footprint, grown by the feet box, covers it. Growing the footprints is what keeps a
-/// path's feet clear of them, so a straight line only has to be looked along, not either side of it.
+/// Paths use a NavGrid of the room in Cell-sized cells. A cell is walkable if its center is on the
+/// floor and no footprint, grown by the feet box, covers it. Growing the footprints keeps a path's
+/// feet clear of them, so a straight line only needs checking along itself, not to each side.
 /// Not from a tutorial.
 /// </para>
 /// </remarks>
 public sealed class RoomWalker
 {
-    /// <summary>How big a cell of the path grid is, in world pixels: 32 canvas pixels, so a band is a few dozen cells deep.</summary>
+    /// <summary>Path grid cell size in world pixels: 32 canvas pixels, so a band is a few dozen cells deep.</summary>
     public const float Cell = 8f;
 
-    /// <summary>The feet box, in world pixels: what collides. Narrower than a person, so two can pass in the band.</summary>
+    /// <summary>The feet box in world pixels, used for collision. Narrower than a person so two can pass in the band.</summary>
     public static readonly Vector2 FeetSize = new(10f, 4f);
 
-    /// <summary>How far off a footprint the feet get left. The tutorial's rectangles count touching as colliding, so it can't be exactly 0.</summary>
+    /// <summary>Gap left between feet and a footprint. The tutorial's rectangles count touching as colliding, so it can't be exactly 0.</summary>
     private const float CollisionGap = 0.01f;
 
-    /// <summary>How far either side of a step that would leave the floor to look for floor to slide onto, as a share of the step, and in how many tries: a slope steeper than this stops you.</summary>
+    /// <summary>How far to each side of an off-floor step to look for floor to slide onto, as a fraction of the step, and how many tries. A slope steeper than this stops you.</summary>
     private const float SlideReach = 1.5f;
     private const int SlideTries = 4;
 
-    /// <summary>How far inside the floor's edge a point put back on it goes, in world pixels.</summary>
+    /// <summary>How far inside the floor edge a point moved back onto it goes, in world pixels.</summary>
     private const float EdgeInset = 0.5f;
 
-    /// <summary>How many cells round a point that isn't a path's to look for one that is.</summary>
+    /// <summary>How many cells around a non-path point to search for a path cell.</summary>
     private const int AimSearch = 2;
 
-    /// <summary>How much further a spot deeper or nearer counts as, against one along the floor, when spreading people out round someone: they line up along the room.</summary>
+    /// <summary>Extra distance weight for spots deeper or nearer versus along the floor when spreading people around someone, so they line up along the room.</summary>
     private const float DepthWeight = 2f;
 
     /// <summary>How many tries a stroll gets to land on the floor before staying home.</summary>
     private const int StrollTries = 6;
 
-    /// <summary>The nearest a stroll goes from home, as a share of how far it can go, so a stroll is a walk and not a shuffle.</summary>
+    /// <summary>Minimum stroll distance from home as a fraction of the range, so a stroll is a walk and not a shuffle.</summary>
     private const float StrollLeast = 0.3f;
 
-    /// <summary>The furthest a stroll goes deeper or nearer, as a share of how far it can go: the floor's shallow, so strolls go along it.</summary>
+    /// <summary>Max stroll depth change as a fraction of the range. The floor is shallow, so strolls go along it.</summary>
     public const float StrollDepth = 0.15f;
 
     private readonly RoomDefinition _room;
@@ -68,7 +68,7 @@ public sealed class RoomWalker
     private readonly float _left;
     private readonly float _right;
 
-    /// <summary>Lays the path grid over a room's floor. Nothing's standing on it until Rebuild.</summary>
+    /// <summary>Lays the path grid over a room's floor. Nothing is standing on it until Rebuild.</summary>
     /// <param name="room">The room.</param>
     public RoomWalker(RoomDefinition room)
     {
@@ -92,13 +92,13 @@ public sealed class RoomWalker
         }
     }
 
-    /// <summary>The feet box with the feet at a point: as wide as FeetSize, and as deep up from the point.</summary>
-    /// <param name="feet">The point, in world pixels.</param>
+    /// <summary>The feet box with the feet at a point: FeetSize wide, extending up from the point.</summary>
+    /// <param name="feet">The point in world pixels.</param>
     public static BoundingRectangle FeetAt(Vector2 feet) =>
         new(feet.X - FeetSize.X / 2f, feet.Y - FeetSize.Y, FeetSize.X, FeetSize.Y);
 
-    /// <summary>Says what's standing in the room now, which nobody walks through and the paths go round. Cheap enough to do whenever a door opens or anyone comes or goes.</summary>
-    /// <param name="standing">The footprints of everything standing still: props, shut doors, and people who don't walk about.</param>
+    /// <summary>Sets what's standing in the room, which nobody walks through and paths go around. Cheap enough to redo whenever a door opens or someone comes or goes.</summary>
+    /// <param name="standing">Footprints of everything standing still: props, closed doors, and people who don't move.</param>
     public void Rebuild(IEnumerable<BoundingRectangle> standing)
     {
         _standing.Clear();
@@ -110,16 +110,16 @@ public sealed class RoomWalker
         _nav.Build(grown);
     }
 
-    /// <summary>Whether feet could stand at a point: on the floor, and clear of everything standing.</summary>
-    /// <param name="feet">The point, in world pixels.</param>
+    /// <summary>Whether feet can stand at a point: on the floor and clear of everything standing.</summary>
+    /// <param name="feet">The point in world pixels.</param>
     public bool Fits(Vector2 feet) => _room.OnFloor(feet) && Clear(feet, null);
 
-    /// <summary>Moves feet a step, across and then in depth, pushed back out of anything they walk into and slid along the edge of the floor.</summary>
-    /// <remarks>Feet that are off the floor to start with (put there by a scene) move freely until they're back on it, so nobody's ever stuck.</remarks>
-    /// <param name="from">Where the feet are, in world pixels.</param>
-    /// <param name="step">How far to move them, in world pixels.</param>
-    /// <param name="avoid">One more box they can't walk into, or null. Followers keep out of your feet with it.</param>
-    /// <returns>Where they end up.</returns>
+    /// <summary>Moves feet one step, across then in depth, pushed out of anything they hit and slid along the floor edge.</summary>
+    /// <remarks>Feet that start off the floor (put there by a scene) move freely until they're back on it, so nobody gets stuck.</remarks>
+    /// <param name="from">Current feet position, in world pixels.</param>
+    /// <param name="step">Movement, in world pixels.</param>
+    /// <param name="avoid">One extra box they can't walk into, or null. Followers use it to stay out of your feet.</param>
+    /// <returns>The new position.</returns>
     public Vector2 Move(Vector2 from, Vector2 step, BoundingRectangle? avoid)
     {
         Vector2 at = from;
@@ -128,11 +128,11 @@ public sealed class RoomWalker
         return at;
     }
 
-    /// <summary>Finds a way along the floor round everything standing, to a point or to within reach of it.</summary>
-    /// <param name="from">Where the feet are now, in world pixels.</param>
-    /// <param name="to">Where to go.</param>
-    /// <param name="reach">How close is close enough, in world pixels. 0 means the point itself, or as near it as a path gets if the feet don't fit there.</param>
-    /// <returns>The points to walk through, in order, not counting where you are; or null if there's no way there.</returns>
+    /// <summary>Finds a path along the floor around everything standing, to a point or to within reach of it.</summary>
+    /// <param name="from">Current feet position, in world pixels.</param>
+    /// <param name="to">Destination.</param>
+    /// <param name="reach">How close is close enough, in world pixels. 0 means the point itself, or as close as a path gets if the feet don't fit there.</param>
+    /// <returns>The points to walk through in order, not counting the start; or null if there's no path.</returns>
     public List<Vector2> FindPath(Vector2 from, Vector2 to, float reach)
     {
         if (reach > 0f) return Pathfinder.Find(_nav, from, to, reach);
@@ -143,8 +143,8 @@ public sealed class RoomWalker
         return path;
     }
 
-    /// <summary>The nearest point to one that's on the floor: the point itself if it is, else straight up or down onto the band, else the middle of the nearest cell of floor.</summary>
-    /// <param name="point">The point, in world pixels.</param>
+    /// <summary>The nearest floor point: the point itself if on the floor, else straight up or down onto the band, else the center of the nearest floor cell.</summary>
+    /// <param name="point">The point in world pixels.</param>
     public Vector2 NearestOnFloor(Vector2 point)
     {
         if (_room.OnFloor(point)) return point;
@@ -154,7 +154,7 @@ public sealed class RoomWalker
         var onto = new Vector2(x, MathF.Max(back, MathF.Min(point.Y, front)));
         if (_room.OnFloor(onto)) return onto;
 
-        // In a fountain, or round a bend in the band.
+        // In a fountain, or around a bend in the band.
         Vector2 best = onto;
         float nearest = float.MaxValue;
         for (int y = 0; y < _nav.Height; y++)
@@ -172,13 +172,13 @@ public sealed class RoomWalker
         return best;
     }
 
-    /// <summary>Spots for people to stand round someone: on the floor, clear of everything, a spacing from them and from each other, nearest first and behind them before in front, along the room before deeper or nearer.</summary>
-    /// <param name="at">Where they are, in world pixels.</param>
-    /// <param name="spacing">How far apart, in world pixels.</param>
-    /// <param name="count">How many spots.</param>
-    /// <param name="facing">Which way they face, so the spots go behind them. Only left and right count.</param>
-    /// <param name="taken">Spots already spoken for, which the new ones keep a spacing from too, or null.</param>
-    /// <returns>Count spots; any there's no room for are on the point itself.</returns>
+    /// <summary>Spots for people to stand around someone: on the floor, clear of everything, spaced from them and each other. Nearest first, behind before in front, along the room before deeper or nearer.</summary>
+    /// <param name="at">Their position, in world pixels.</param>
+    /// <param name="spacing">Spacing in world pixels.</param>
+    /// <param name="count">Number of spots.</param>
+    /// <param name="facing">Their facing, so spots go behind them. Only left and right matter.</param>
+    /// <param name="taken">Spots already taken, which new ones also keep spacing from, or null.</param>
+    /// <returns>Count spots; any that don't fit are on the point itself.</returns>
     public List<Vector2> SpotsNear(Vector2 at, float spacing, int count, Direction facing, IEnumerable<Vector2> taken = null)
     {
         float ahead = facing switch { Direction.Left => -1f, Direction.Right => 1f, _ => 0f };
@@ -188,7 +188,7 @@ public sealed class RoomWalker
             return MathF.Abs(to.X) + MathF.Abs(to.Y) * DepthWeight + (to.X * ahead > 0f ? spacing * 2f : 0f);
         }
 
-        // Every free cell near enough along the room that they'd all fit in a line either side.
+        // Every free cell close enough along the room that they'd all fit in a line on either side.
         float across = spacing * (count + 2);
         Point first = _nav.CellOf(new Vector2(at.X - across, 0f)), last = _nav.CellOf(new Vector2(at.X + across, 0f));
         var found = new List<Vector2>();
@@ -220,11 +220,11 @@ public sealed class RoomWalker
         return spots;
     }
 
-    /// <summary>Somewhere to stroll to from home: mostly along the room, a little deeper or nearer, and on the floor clear of everything.</summary>
-    /// <param name="home">Where they were put, in world pixels.</param>
-    /// <param name="range">How far a stroll can go, in world pixels.</param>
-    /// <param name="random">The dice, theirs so they stroll the same every time.</param>
-    /// <returns>Where to go, or home if StrollTries found nowhere.</returns>
+    /// <summary>A spot to stroll to from home: mostly along the room, a little deeper or nearer, on the floor and clear.</summary>
+    /// <param name="home">Their home spot, in world pixels.</param>
+    /// <param name="range">Max stroll distance, in world pixels.</param>
+    /// <param name="random">Their own Random, so they stroll the same every time.</param>
+    /// <returns>The destination, or home if StrollTries found nothing.</returns>
     public Vector2 Stroll(Vector2 home, float range, Random random)
     {
         for (int i = 0; i < StrollTries; i++)
@@ -237,7 +237,7 @@ public sealed class RoomWalker
         return home;
     }
 
-    /// <summary>Moves feet a step along one axis: out of anything they walk into, and along the edge of the floor if the step would leave it.</summary>
+    /// <summary>Moves feet one step on one axis: out of anything hit, and along the floor edge if the step would leave it.</summary>
     private Vector2 Step(Vector2 from, Vector2 step, BoundingRectangle? avoid)
     {
         Vector2 to = PushOut(from + step, step, avoid);
@@ -254,7 +254,7 @@ public sealed class RoomWalker
         return from;
     }
 
-    /// <summary>Pushes the feet back out of anything they've walked into along a step, right up against its edge.</summary>
+    /// <summary>Pushes the feet back out of anything they walked into on a step, right against its edge.</summary>
     private Vector2 PushOut(Vector2 at, Vector2 step, BoundingRectangle? avoid)
     {
         foreach (BoundingRectangle solid in Solids(avoid))
@@ -269,7 +269,7 @@ public sealed class RoomWalker
         return at;
     }
 
-    /// <summary>Whether the feet box at a point is clear of everything standing, and of one more box if there is one.</summary>
+    /// <summary>Whether the feet box at a point is clear of everything standing, plus an extra box if given.</summary>
     private bool Clear(Vector2 feet, BoundingRectangle? avoid)
     {
         BoundingRectangle box = FeetAt(feet);
@@ -278,14 +278,14 @@ public sealed class RoomWalker
         return true;
     }
 
-    /// <summary>Everything standing, and one more box if there is one.</summary>
+    /// <summary>Everything standing, plus an extra box if given.</summary>
     private IEnumerable<BoundingRectangle> Solids(BoundingRectangle? avoid)
     {
         foreach (BoundingRectangle footprint in _standing) yield return footprint;
         if (avoid is BoundingRectangle extra) yield return extra;
     }
 
-    /// <summary>The middle of the path cell a point's in, or of the nearest one to it within AimSearch cells; null if there's none.</summary>
+    /// <summary>Center of the path cell a point is in, or of the nearest one within AimSearch cells. Null if none.</summary>
     private Vector2? PathCellNear(Vector2 point)
     {
         Point centre = _nav.CellOf(point);

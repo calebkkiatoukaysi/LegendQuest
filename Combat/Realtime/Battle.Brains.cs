@@ -6,29 +6,28 @@ using LegendQuest.Characters;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The brains (11-combat.md §5.1 and §5.3): the party AI for everyone on the party's side but the
-/// leader, and the foes' AI, each run only when a fighter is free to think, about every 0.3 s.
+/// The AI (11-combat.md §5.1 and §5.3): party AI for everyone on the party's side except the
+/// leader, and foe AI. A fighter only thinks when it's free, about every 0.3 s.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The party AI is the old EnemyMind's utility scoring in real time: it scores every skill it could
-/// use on every target worth thinking about, by expected damage, healing and control, weighed by what
-/// the target means to the fight, less the price in Focus, and does the best one; failing that it
-/// keeps its auto attack on its target. Healers heal first, defenders taunt foes hitting someone else
-/// and stand in front, everyone assists the leader's target unless something's more urgent, ranged
-/// fighters step away from foes in melee with them, and anyone free helps a Downed ally up when
-/// nobody's healing them. Everyone steps out of a telegraph's ground marker.
+/// The party AI is the old EnemyMind utility scoring in real time. It scores each skill on each
+/// relevant target by expected damage, healing and control, weighted by how much the target
+/// matters, minus the Focus cost, and uses the best. Otherwise it keeps auto attacking. Healers
+/// heal first, defenders taunt foes hitting others and stand in front, everyone assists the
+/// leader's target unless something is more urgent, ranged fighters step away from melee, and
+/// anyone free helps up a Downed ally nobody is healing. Everyone steps out of telegraph markers.
 /// </para>
 /// <para>
-/// With BattleRules.HumanHandicap (the simulator) the party side plays as a person would: each
-/// decision waits 0.4 s before it's acted on, and 15% of the time it takes its second-best choice,
-/// drawn from the fight's own dice so it replays from the seed.
+/// With BattleRules.HumanHandicap (the simulator) the party plays more like a person: each
+/// decision waits 0.4 s, and 15% of the time it picks the second-best choice. That roll uses the
+/// fight's own dice so it replays from the seed.
 /// </para>
 /// <para>
-/// Foes keep a threat table (Battle.Life) and attack the top of it, switching only when someone
-/// passes 110% of their target's threat (130% for a ranged foe); a taunt overrides it. They use their
-/// moves when they're ready and worth it, walk into reach, keep their range, and a foe pulled more
-/// than 300 px from home that nobody's hit for 6 s walks back and heals.
+/// Foes keep a threat table (Battle.Life) and attack the top of it. They only switch when someone
+/// passes 110% of the current target's threat (130% for ranged foes); a taunt overrides it. They use
+/// moves when ready and worth it, walk into reach, and keep their range. A foe pulled more than
+/// 300 px from home that nobody has hit for 6 s walks back and heals.
 /// </para>
 /// </remarks>
 public sealed partial class Battle
@@ -36,39 +35,38 @@ public sealed partial class Battle
     /// <summary>How often a free fighter's AI thinks.</summary>
     public const int ThinkMs = 300;
 
-    /// <summary>The human handicap's reaction time.</summary>
+    /// <summary>Human handicap reaction time.</summary>
     public const int ReactionMs = 400;
 
-    /// <summary>The human handicap's share of best choices, in percent.</summary>
+    /// <summary>Human handicap: how often it picks the best choice, in percent.</summary>
     public const int BestChoicePct = 85;
 
-    /// <summary>How far a foe may be pulled from home before it thinks about resetting.</summary>
+    /// <summary>How far a foe can be pulled from home before it thinks about resetting.</summary>
     public const float LeashPx = 300f;
 
-    /// <summary>How long nobody may have hit a foe that's too far from home before it resets.</summary>
+    /// <summary>How long a foe that's too far from home must go unhit before it resets.</summary>
     public const int ResetQuietMs = 6000;
 
     /// <summary>
-    /// How long a foe walking home to reset has to get there before it recovers where it stands: with
-    /// someone standing on its home it could only ever get a few pixels short of it, and walked on the
-    /// spot for good, ignored by the party and never fighting, so the fight never ended (a whelp the
-    /// Thornmother called, whose home was behind the party's back line).
+    /// How long a resetting foe has to get home before it just recovers where it is. Without this,
+    /// someone standing on its home spot could leave it walking in place forever and the fight never
+    /// ended (a Thornmother whelp whose home was behind the party's back line).
     /// </summary>
     public const int ResetGiveUpMs = 10000;
 
-    /// <summary>The least a choice has to be worth, in points of damage, to be worth a button.</summary>
+    /// <summary>Minimum value of a choice, in damage points, to be worth using.</summary>
     private const double WorthPressing = 2.0;
 
-    /// <summary>What a point of Focus is worth to the AI, in points of damage.</summary>
+    /// <summary>Value of one point of Focus to the AI, in damage points.</summary>
     private const double FocusPrice = 0.08;
 
-    /// <summary>What a percent of a foe's loot taken as gold is worth to the AI, in points of damage.</summary>
+    /// <summary>Value of one percent of a foe's loot taken as gold, in damage points.</summary>
     private const double GoldWorth = 0.2;
 
-    /// <summary>The chance the AI's attack lands, for its sums.</summary>
+    /// <summary>Assumed hit chance for the AI's math.</summary>
     private const double HitGuess = 0.65;
 
-    /// <summary>Runs the AI of everyone free to think, in joining order.</summary>
+    /// <summary>Runs the AI for everyone free to think, in join order.</summary>
     private void Think()
     {
         for (int i = 0; i < _fighters.Count; i++)
@@ -91,7 +89,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Acts on a decision: at once for a foe, or after the reaction time for the party with the human handicap.</summary>
+    /// <summary>Acts on a decision: right away for foes, or after the reaction time for the party with the human handicap.</summary>
     private void Decide(Fighter f, BattleCommand command)
     {
         if (Rules.HumanHandicap && f.Side == Side.Party)
@@ -103,9 +101,9 @@ public sealed partial class Battle
         Apply(command);
     }
 
-    // The party.
+    // Party.
 
-    /// <summary>One think of a fighter on the party's side.</summary>
+    /// <summary>One think for a fighter on the party's side.</summary>
     private void ThinkAlly(Fighter f)
     {
         if (Danger(f) is BattleArea danger)
@@ -174,7 +172,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Backs a hurt fighter who isn't a defender out of a melee foe's reach, behind the sturdiest ally between them and the foes (or just away), now and then; says whether it did.</summary>
+    /// <summary>Now and then backs a hurt non-defender out of a melee foe's reach, behind the sturdiest ally (or just away). Returns true if it did.</summary>
     private bool Retreat(Fighter f)
     {
         if (f.Defender || f.HpShare >= 0.45 || NowMs < f.KiteReadyMs) return false;
@@ -207,10 +205,9 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// The Focus a fighter on the party's side is saving for their ultimate, as a player would: its
-    /// cost while it's off its cooldown, more than they have, and worth pressing now if they had it
-    /// (enough foes for an area, someone Downed for Nobody Left Behind...); 0 when they're saving for
-    /// nothing.
+    /// Focus a party fighter is saving for their ultimate, like a player would: its cost when it's off
+    /// cooldown, more than they have, and worth using now if they had it (enough foes for an area,
+    /// someone Downed for Nobody Left Behind...). 0 when not saving.
     /// </summary>
     private int Saving(Fighter f, Fighter target)
     {
@@ -226,7 +223,7 @@ public sealed partial class Battle
         return 0;
     }
 
-    /// <summary>Whether using a skill would spend Focus saved for an ultimate: a Focus skill other than a heal, a defence or a taunt, that would leave less than the saving.</summary>
+    /// <summary>True if a skill would spend Focus saved for an ultimate: a Focus skill that isn't a heal, defense or taunt and would drop below the saving.</summary>
     private bool Spends(Fighter f, SkillDefinition skill, int saving)
     {
         if (skill.Ultimate || skill.Ai is AiUse.Heal or AiUse.Defensive or AiUse.Taunt) return false;
@@ -234,10 +231,10 @@ public sealed partial class Battle
         return cost > 0 && f.Focus - cost < saving;
     }
 
-    /// <summary>The ground marker of a foe's telegraph or cast that someone's standing in, or null.</summary>
+    /// <summary>The foe telegraph or cast marker someone is standing in, or null.</summary>
     private BattleArea Danger(Fighter f) => DangerAt(f, f.Position);
 
-    /// <summary>The ground marker of a foe's telegraph or cast that someone would be in if they stood at a point, or null.</summary>
+    /// <summary>The foe telegraph or cast marker someone would be in at a point, or null.</summary>
     private BattleArea DangerAt(Fighter f, Vector2 point)
     {
         foreach (Fighter foe in _fighters)
@@ -249,7 +246,7 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>The foe someone on the party's side should be fighting: a defender takes a foe hitting someone else; everyone else assists the leader's target, keeps their own, or takes whoever's hitting them or nearest.</summary>
+    /// <summary>The foe a party fighter should fight. Defenders take a foe hitting someone else; others assist the leader's target, keep their own, or take whoever is hitting them or nearest.</summary>
     private Fighter PickTarget(Fighter f)
     {
         bool Good(Fighter t) => t is not null && Hostile(f, t) && t.IsStanding && !t.Vanished && !Has(t, ConditionId.Frozen) && !t.Resetting;
@@ -280,7 +277,7 @@ public sealed partial class Battle
         return Good(nearest) ? nearest : null;
     }
 
-    /// <summary>Who a skill's worth thinking about using on: its target if it's one at a foe (and any foe casting), each ally for a heal or a buff, or the user.</summary>
+    /// <summary>Targets worth scoring for a skill: its target if it's an attack (and any foe casting), each ally for a heal or buff, or the user.</summary>
     private IEnumerable<Fighter> Candidates(Fighter f, SkillDefinition skill, Fighter target)
     {
         switch (skill.Target)
@@ -303,7 +300,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A Downed ally nobody's helping, healing or already on their way to, or null.</summary>
+    /// <summary>A Downed ally nobody is helping, healing or heading to, or null.</summary>
     private Fighter HelpCandidate(Fighter f)
     {
         Fighter best = null;
@@ -326,7 +323,7 @@ public sealed partial class Battle
         return best;
     }
 
-    /// <summary>What using a skill on someone is worth to the AI now, in points of damage: what it does, by its effects, less its Focus.</summary>
+    /// <summary>What a skill on someone is worth to the AI right now, in damage points: its effects minus its Focus cost.</summary>
     private double Value(Fighter f, SkillDefinition skill, Fighter t)
     {
         var caught = Caught(f, skill, t);
@@ -477,7 +474,7 @@ public sealed partial class Battle
                     break;
                 case EffectType.Gold:
                 {
-                    // Gold is worth a little to the party: a fifth of a foe's loot about 4 points, once a foe.
+                    // Gold is worth a little to the party: a fifth of a foe's loot is about 4 points, once per foe.
                     var on = e.On == EffectOn.AllFoes ? SideOf(f, EffectOn.AllFoes, false) : t is null ? new List<Fighter>() : new List<Fighter> { t };
                     foreach (Fighter foe in on)
                         if (Hostile(f, foe) && !_stolen.ContainsKey(foe.Id)) value += e.Amount * GoldWorth;
@@ -497,7 +494,7 @@ public sealed partial class Battle
         return value;
     }
 
-    /// <summary>The healing already on its way to someone: allies' heal skills decided on, ordered or in motion at them, at their averages.</summary>
+    /// <summary>Healing already headed to someone: allies' heals that are decided, ordered or in motion, at their averages.</summary>
     private double IncomingHeal(Fighter on, Fighter not)
     {
         double total = 0;
@@ -523,7 +520,7 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Who a skill would catch if it were used on someone now, for the AI's sums.</summary>
+    /// <summary>Who a skill would hit if used on someone now, for the AI's math.</summary>
     private List<Fighter> Caught(Fighter f, SkillDefinition skill, Fighter t)
     {
         var list = new List<Fighter>();
@@ -561,7 +558,7 @@ public sealed partial class Battle
         return list;
     }
 
-    /// <summary>How many of a side are standing: the user's allies, or their foes.</summary>
+    /// <summary>How many of the user's allies, or foes, are standing.</summary>
     private int CountSide(Fighter f, bool allies)
     {
         int count = 0;
@@ -570,7 +567,7 @@ public sealed partial class Battle
         return count;
     }
 
-    /// <summary>A damage effect's average, for the AI.</summary>
+    /// <summary>Average of a damage effect, for the AI.</summary>
     private static double Average(Fighter f, Effect e)
     {
         double total = 0;
@@ -582,7 +579,7 @@ public sealed partial class Battle
         return total;
     }
 
-    /// <summary>A heal's (or temporary hit points') average, for the AI.</summary>
+    /// <summary>Average of a heal (or temporary HP), for the AI.</summary>
     private double HealAverage(Fighter f, Effect e, Fighter on)
     {
         if (e.Id == "potion") return BestPotion()?.Heals.Average ?? 0;
@@ -591,7 +588,7 @@ public sealed partial class Battle
         return total + Sum(f, Stat.HealingFlat, default);
     }
 
-    /// <summary>Whether an aura of an id is on someone (from a source, if one's given).</summary>
+    /// <summary>True if an aura with this id is on someone (from a given source, if any).</summary>
     private static bool HasAura(Fighter who, string id, Fighter from = null)
     {
         foreach (Aura aura in who.AuraList)
@@ -599,7 +596,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether a foe is attacking someone.</summary>
+    /// <summary>True if a foe is attacking someone.</summary>
     private bool Attacked(Fighter who)
     {
         foreach (Fighter foe in _fighters)
@@ -608,9 +605,9 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// How much a defence on someone is worth now, as a multiple of what it's worth to one foe at them:
-    /// 0.3 with nobody at them, one more for each foe at them past the first (to three), and half as much
-    /// again under half health, so a defence goes up when it's needed and stays down when it isn't.
+    /// How much a defense on someone is worth now, as a multiple of its value against one foe:
+    /// 0.3 with nobody attacking, +1 for each attacker past the first (up to three), and x1.5 under half
+    /// HP. So defenses get used when needed and saved when not.
     /// </summary>
     private double Pressed(Fighter who)
     {
@@ -621,9 +618,9 @@ public sealed partial class Battle
         return Math.Min(3, at) * (who.HpShare < 0.5 ? 1.5 : 1.0);
     }
 
-    // The foes.
+    // Foes.
 
-    /// <summary>One think of a foe (or anyone on the foes' side).</summary>
+    /// <summary>One think for a foe (or anyone on the foes' side).</summary>
     private void ThinkFoe(Fighter f)
     {
         if (f.Resetting)
@@ -694,7 +691,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Who a foe means to hit: its taunter while it's taunted; otherwise the top of its threat table it can get at, switching from its current target only when someone passes 110% of that target's threat (130% for a ranged foe); with nobody on its table, whoever's nearest. Whoever it may not pick (Hold, Sanctuary, They Know Me) it passes over.</summary>
+    /// <summary>Who a foe attacks: its taunter while taunted. Otherwise the top of its threat table that it can reach, switching only when someone passes 110% of the current target's threat (130% for ranged). With an empty table, the nearest. Skips anyone it can't pick (Hold, Sanctuary, They Know Me).</summary>
     private Fighter FoeTarget(Fighter f)
     {
         bool Good(Fighter t) => t is not null && Hostile(f, t) && t.IsStanding && !t.Vanished && MayPick(f, t);
@@ -733,7 +730,7 @@ public sealed partial class Battle
         return nearest;
     }
 
-    /// <summary>Whether a foe may pick someone as its target: not someone held out of reach (Hold), not someone under Sanctuary it has failed its Wisdom save against (one save an aura), and, for a beast, not a beekeeper who hasn't hurt it (They Know Me).</summary>
+    /// <summary>True if a foe can target someone: not held out of reach (Hold), not under a Sanctuary it failed the WIS save against (one save per aura), and for beasts, not a beekeeper who hasn't hurt it (They Know Me).</summary>
     private bool MayPick(Fighter foe, Fighter t)
     {
         if (foe.Side != Side.Foes) return true;
@@ -753,7 +750,7 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>Who a foe's move goes at: its target, or for a pull, whoever of its foes is furthest out of melee within the move's reach (its target if nobody is).</summary>
+    /// <summary>A foe move's target: its current target, or for a pull, the foe furthest out of melee within reach (its target if none).</summary>
     private Fighter FoeSkillTarget(Fighter f, SkillDefinition skill, Fighter target)
     {
         switch (skill.Target)
@@ -781,7 +778,7 @@ public sealed partial class Battle
         return best ?? target;
     }
 
-    /// <summary>Whether a move pulls its target in.</summary>
+    /// <summary>True if a move pulls its target in.</summary>
     private static bool Pulls(SkillDefinition skill)
     {
         foreach (Effect effect in skill.Effects)
@@ -789,7 +786,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether a foe's ready move is worth using now: an area move needs someone in it, a curse a target without it, a vanish or a disengage someone in melee, a feint its target in reach.</summary>
+    /// <summary>True if a foe's ready move is worth using now: area moves need someone in them, curses a target without one, vanish or disengage someone in melee, feints a target in reach.</summary>
     private bool FoeSkillWorth(Fighter f, SkillDefinition skill, Fighter on)
     {
         if (IsArea(skill.Area))

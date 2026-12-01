@@ -6,20 +6,18 @@ using LegendQuest.Combat;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// An item put into words for its tooltip: what sort of thing it is and where it's worn, and its
-/// numbers, written the way the SRD writes them.
+/// Tooltip text for an item: its kind, where it's worn, and its stats in SRD style.
 /// </summary>
 /// <remarks>
-/// Draws nothing, so the inventory, the shop and anything later that shows an item all say the same
-/// thing about it. Each number is a line of its own, so a tooltip can set them one under another.
-/// Distances are in metres, the way the combat grid counts them.
+/// Draws nothing, so the inventory, shop and anything else that shows an item say the same thing.
+/// Each stat is its own line so a tooltip can stack them. Distances are in meters, like the combat grid.
 /// </remarks>
 public static class ItemReadout
 {
-    /// <summary>What goes between the parts of the kind line.</summary>
+    /// <summary>Separator between the parts of the kind line.</summary>
     private const string Separator = "  ·  ";
 
-    /// <summary>What a weapon's properties are called, in the order they're listed.</summary>
+    /// <summary>Display names for weapon properties, in list order.</summary>
     private static readonly (WeaponProperty Property, string Name)[] PropertyNames =
     {
         (WeaponProperty.Finesse, "Finesse"),
@@ -33,8 +31,7 @@ public static class ItemReadout
         (WeaponProperty.Loading, "Loading"),
     };
 
-    /// <summary>What sort of thing it is and where it's worn, like "Uncommon  ·  Martial weapon  ·  Main hand".</summary>
-    /// <param name="item">The item.</param>
+    /// <summary>Kind and slot line, like "Uncommon  ·  Martial weapon  ·  Main hand".</summary>
     public static string Kind(ItemDefinition item)
     {
         var parts = new List<string>();
@@ -44,8 +41,7 @@ public static class ItemReadout
         return string.Join(Separator, parts);
     }
 
-    /// <summary>A slot's name, the way the tooltips write it: "Main hand", "Body".</summary>
-    /// <param name="slot">The slot.</param>
+    /// <summary>A slot's tooltip name: "Main hand", "Body".</summary>
     public static string SlotName(EquipmentSlot slot) => slot switch
     {
         EquipmentSlot.MainHand => "Main hand",
@@ -53,8 +49,7 @@ public static class ItemReadout
         _ => slot.ToString(),
     };
 
-    /// <summary>Its numbers, a line each: damage, properties and reach for a weapon, AC and what it asks of you for armour, what it adds when it's worn, and what drinking or throwing it does.</summary>
-    /// <param name="item">The item.</param>
+    /// <summary>Its stats, one per line: damage, properties and reach for weapons, AC and requirements for armor, worn bonuses, and what drinking or throwing it does.</summary>
     public static IReadOnlyList<string> Stats(ItemDefinition item)
     {
         var lines = new List<string>();
@@ -75,15 +70,13 @@ public static class ItemReadout
         return lines;
     }
 
-    /// <summary>A whole number with its sign: +1, -2, +0.</summary>
-    /// <param name="value">The number.</param>
+    /// <summary>An integer with its sign: +1, -2, +0.</summary>
     public static string Signed(int value) => (value < 0 ? "-" : "+") + Math.Abs(value).ToString(CultureInfo.InvariantCulture);
 
-    /// <summary>A distance in metres, without a trailing .0: 1.5, 24.</summary>
-    /// <param name="metres">The distance.</param>
+    /// <summary>A distance in meters without a trailing .0: 1.5, 24.</summary>
     public static string Metres(float metres) => metres.ToString("0.#", CultureInfo.InvariantCulture);
 
-    /// <summary>What it is, without its rarity or slot.</summary>
+    /// <summary>The kind name, without rarity or slot.</summary>
     private static string KindName(ItemDefinition item) => item.Kind switch
     {
         ItemKind.Weapon => item.Category + " weapon",
@@ -98,7 +91,7 @@ public static class ItemReadout
         _ => item.Kind.ToString(),
     };
 
-    /// <summary>A weapon's damage, its magic, its properties and how far it reaches.</summary>
+    /// <summary>A weapon's damage, magic bonuses, properties and reach.</summary>
     private static void WeaponLines(ItemDefinition item, List<string> lines)
     {
         string damage = item.Damage + " " + Lower(item.DamageType);
@@ -123,7 +116,7 @@ public static class ItemReadout
         lines.Add(reach);
     }
 
-    /// <summary>Body armour's AC, how much Dexterity counts in it, and what it asks of whoever wears it.</summary>
+    /// <summary>Body armor's AC, Dexterity cap, and requirements.</summary>
     private static void ArmourLines(ItemDefinition item, List<string> lines)
     {
         string ac = "AC " + item.BaseAc.ToString(CultureInfo.InvariantCulture);
@@ -150,7 +143,7 @@ public static class ItemReadout
             lines.Add("In a fight: +" + item.FocusRestored.ToString(CultureInfo.InvariantCulture) + " Focus");
     }
 
-    /// <summary>What wearing it adds: AC, damage, speed, hit points, spell attacks.</summary>
+    /// <summary>Bonuses when worn: AC, damage, speed, HP, spell attacks.</summary>
     private static void WornLines(ItemDefinition item, List<string> lines)
     {
         if (item.AcBonus != 0) lines.Add(Signed(item.AcBonus) + " AC");
@@ -160,6 +153,6 @@ public static class ItemReadout
         if (item.SpellAttackBonus != 0) lines.Add(Signed(item.SpellAttackBonus) + " to spell attacks");
     }
 
-    /// <summary>A damage type in lower case, the way it's read in a sentence.</summary>
+    /// <summary>A damage type in lower case, for use in a sentence.</summary>
     private static string Lower(DamageType type) => type.ToString().ToLowerInvariant();
 }

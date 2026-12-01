@@ -8,67 +8,68 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's markers and indicators: the gold "!" over anyone with work or a quest for you,
-/// the red one over an event, an arrow at the side of the screen for any that are off it, and the
-/// room's badges, chevrons, name plates and glints, which IndicatorLayer draws.
+/// Quest markers and indicators on the zone screen: a gold "!" over anyone with a job or quest, a red
+/// one over an event, edge arrows for markers off screen, and the room's badges, chevrons, nameplates
+/// and glints (drawn by IndicatorLayer).
 /// </summary>
 /// <remarks>
-/// Who's marked only changes when the flags or the party do, so it's worked out then (after a
-/// conversation, a trigger, using something, or changing who you control), not every frame, and so
-/// is the "!" each room through a door or a way out has. One of the party with something new to say
-/// to you is marked like anyone else, but never whoever you're controlling. They're drawn after the
-/// dark, at the room's zoom so they're the size of everything else in it, and they bob a little so
-/// the eye goes to them. A room is the screen's height, so a marker off the screen is only ever off
-/// one side or the other, and its arrow points along the room. Anyone with a name plate over their
-/// head has their marker, their prompt and what they say lifted clear of it.
+/// Markers only change when flags or the party change, so they're recalculated then (after a
+/// conversation, trigger, use, or switching characters), not every frame. Same for the "!" on rooms
+/// behind doors and exits. Party members with something new to say get marked too, but never the one
+/// you control. Markers are drawn after the darkness at the room's zoom and bob a little to catch the
+/// eye. Rooms are screen height, so an off-screen marker is only ever off the left or right side.
+/// Markers, prompts and speech above someone with a nameplate are moved up clear of it.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>One cell of markers.png, in art pixels, and how wide the "!" in it is. Have to match MARKER and BANG_WIDTH in tools/generate_ui.py.</summary>
+    /// <summary>Size of one cell in markers.png and width of the "!" in it, in art pixels. Must match MARKER and BANG_WIDTH in tools/generate_ui.py.</summary>
     private const int MarkerCell = 14;
     private const int BangWidth = 8;
 
-    /// <summary>The columns of markers.png: the "!", then the arrow to one that's off the screen, pointing right. Each kind of marker has a row.</summary>
+    /// <summary>Columns in markers.png: the "!" and the right-pointing off-screen arrow. Each marker kind has its own row.</summary>
     private const int BangColumn = 0;
     private const int ArrowColumn = 1;
 
-    /// <summary>How far over someone's head a "!" floats, and how high it bobs, in art pixels.</summary>
+    /// <summary>How far above a head a "!" floats, and how high it bobs, in art pixels.</summary>
     private const float MarkerGap = 2f;
     private const float MarkerBob = 2f;
 
-    /// <summary>How fast the markers bob, and how far out of step one is with another for every art pixel between them, so a row of them doesn't bob together.</summary>
+    /// <summary>Bob speed, and the phase offset per art pixel so a row of markers doesn't bob in sync.</summary>
     private const float MarkerBobRate = 2.4f;
     private const float MarkerBobStagger = 0.05f;
 
-    /// <summary>How far over the middle of a trigger its "!" floats, in art pixels.</summary>
+    /// <summary>How far above a trigger's center its "!" floats, in art pixels.</summary>
     private const float MarkerOverArea = 6f;
 
-    /// <summary>Where the arrows to markers off the screen go, in screen pixels: this far in from the sides, and between this far down (under the band across the top) and this far up from the bottom.</summary>
+    /// <summary>Where off-screen arrows go, in screen pixels: inset from the sides, and the top (below the top band) and bottom limits.</summary>
     private const int ArrowInset = 40;
     private const int ArrowTop = 150;
 
-    /// <summary>How big the arrows are drawn, and how far they nudge toward what they're pointing at, in screen pixels.</summary>
+    /// <summary>Arrow draw scale, and how far they nudge toward their target, in screen pixels.</summary>
     private const float ArrowScale = 3f;
     private const float ArrowNudge = 5f;
 
-    /// <summary>Where a glint goes on a thing's picture, as a share of its height up from its foot: a little above the middle.</summary>
+    /// <summary>Glint height on a sprite as a fraction of its height from the feet: a bit above the middle.</summary>
     private const float GlintRise = 0.6f;
 
     private readonly IndicatorLayer _indicators = new();
 
     private Texture2D _markers;
 
-    /// <summary>Everyone and everywhere marked: the figure it floats over (null for a trigger), where they were stood or the middle of the trigger, and which marker.</summary>
-    /// <remarks>The marker follows anyone who wanders, and the party as they walk. Where they were stood only sets its bob, so the bob doesn't speed up and slow down as they go.</remarks>
+    /// <summary>Everything marked: the sprite it floats over (null for a trigger), the spot (where they stood or the trigger's center), and the marker kind.</summary>
+    /// <remarks>The marker follows anyone who moves. The spot only sets the bob phase, so the bob doesn't change speed as they walk.</remarks>
     private readonly List<(WalkerSprite Walker, Vector2 Spot, MarkerKind Kind)> _marked = new();
 
-    /// <summary>The "!" of each room a door or a way out leads into, by zone and room, as far as it's been asked for since the flags last changed.</summary>
+    /// <summary>Cached "!" for rooms behind doors and exits, by zone and room. Cleared when flags change.</summary>
     private readonly Dictionary<(string Zone, string Room), MarkerKind> _behind = new();
 
-    /// <summary>The figures with a name plate over their head this frame.</summary>
+    /// <summary>Sprites with a nameplate showing this frame.</summary>
     private readonly HashSet<WalkerSprite> _plated = new();
 
-    /// <summary>Works out who and what's marked with the flags as they are: anyone in the room whose conversation now has a marker, the same for the party but you, and every trigger the room marks that's there and hasn't gone off. Forgets what the rooms through the doors had.</summary>
+    /// <summary>
+    /// Recalculates markers from the current flags: room NPCs whose conversation has a marker, party
+    /// members except you, and active untriggered room triggers. Clears the cache of rooms behind doors.
+    /// </summary>
     private void RefreshMarkers()
     {
         _marked.Clear();
@@ -97,21 +98,19 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>The "!" a room through a door or a way out has, worked out the first time it's asked for after the flags change.</summary>
-    /// <param name="zone">The zone it's in.</param>
-    /// <param name="room">The room.</param>
+    /// <summary>The "!" for a room behind a door or exit, calculated on first request after flags change.</summary>
     private MarkerKind MarkerBehind(string zone, string room)
     {
         if (!_behind.TryGetValue((zone, room), out MarkerKind kind)) _behind[(zone, room)] = kind = RoomMarkers.In(zone, room, _game);
         return kind;
     }
 
-    /// <summary>What IndicatorLayer draws this frame: the room, the plates over everyone in it, the glints on what's still to be used, where you and the mouse are, and whether Alt's held. Notes who has a plate.</summary>
+    /// <summary>What IndicatorLayer draws this frame: the room, nameplates, glints on unused things, player and mouse positions, and whether Alt is held. Records who has a nameplate.</summary>
     private IndicatorFrame Indicators()
     {
         _plated.Clear();
         var plates = new List<(string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile)>();
-        // Whoever you're next to has their name in the prompt over them already (DrawPrompt), so not a plate too.
+        // The NPC you're next to already has their name in the prompt (DrawPrompt), so skip the nameplate.
         Npc prompted = _nearNpc is Npc near && Prompting() is not null ? near : null;
         foreach (Npc npc in _npcs)
         {
@@ -131,17 +130,17 @@ public partial class ExploreScreen
         return new IndicatorFrame(_room, _game.Flags, _showAll, Leader.Position, _mouseWorld, plates, glints, MarkerBehind);
     }
 
-    /// <summary>Where the top of someone's head is on the screen, lifted clear of their name plate if they've one up.</summary>
+    /// <summary>Top of a sprite's head on screen, moved above their nameplate if one is showing.</summary>
     private Vector2 HeadOnScreen(WalkerSprite walker) =>
         _camera.ToScreen(HeadOf(walker)) - new Vector2(0f, _plated.Contains(walker) ? IndicatorLayer.PlateRoom : 0f);
 
-    /// <summary>Where a marker floats over, on the screen: the top of someone's head, wherever they've walked to and clear of their plate, or a little over the middle of a trigger.</summary>
+    /// <summary>Where a marker floats on screen: over a sprite's head (clear of the nameplate) or a bit above a trigger's center.</summary>
     private Vector2 MarkedAt(WalkerSprite walker, Vector2 spot) =>
         walker is not null ? HeadOnScreen(walker) : _camera.ToScreen(spot - new Vector2(0f, MarkerOverArea));
 
-    /// <summary>Works out where each marker on the screen goes, over its head or its trigger, moved up out of the way of the prompt and the lines over people's heads.</summary>
-    /// <param name="taken">What's already over people's heads, on screen. Each marker's room is added to it.</param>
-    /// <param name="marks">Filled with each marker's room on screen (with space at the top for its bob), which marker, and where its bob's up to.</param>
+    /// <summary>Lays out the markers on screen over heads or triggers, moved up out of the way of prompts and speech.</summary>
+    /// <param name="taken">Screen areas already used above heads. Each marker's area gets added.</param>
+    /// <param name="marks">Filled with each marker's screen area (with room for the bob), kind and bob phase.</param>
     private void PlaceMarkers(List<Rectangle> taken, List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
     {
         int zoom = _camera.Zoom;
@@ -156,11 +155,11 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Draws each marker on the screen at the room's zoom, bobbing up from the bottom of its room.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point sampled.</param>
-    /// <param name="marks">Where each goes, from LayOutOverheads.</param>
-    /// <param name="gameTime">The frame's timing, for the bob.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws the markers at the room's zoom, bobbing up from the bottom of their area.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="marks">Marker layout from PlaceMarkers.</param>
+    /// <param name="gameTime">Frame time, for the bob.</param>
+    /// <param name="alpha">Screen fade.</param>
     private void DrawMarkers(SpriteBatch spriteBatch, List<(Rectangle Box, MarkerKind Kind, float Phase)> marks, GameTime gameTime, float alpha)
     {
         float time = (float)gameTime.TotalGameTime.TotalSeconds;
@@ -173,10 +172,10 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Draws an arrow at the side of the screen for every marker that's off it, in the marker's colour, pointing along the room to it at its height.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point sampled.</param>
-    /// <param name="gameTime">The frame's timing, for the nudge.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws an edge arrow for each off-screen marker, in its color, pointing toward it at its height.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="gameTime">Frame time, for the nudge.</param>
+    /// <param name="alpha">Screen fade.</param>
     private void DrawArrows(SpriteBatch spriteBatch, GameTime gameTime, float alpha)
     {
         float nudge = (0.5f - 0.5f * MathF.Cos((float)gameTime.TotalGameTime.TotalSeconds * MarkerBobRate)) * ArrowNudge;
@@ -194,7 +193,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>One cell of markers.png: a column, in the row for a kind of marker.</summary>
+    /// <summary>One cell of markers.png: a column in the given marker kind's row.</summary>
     private static Rectangle Cell(int column, MarkerKind kind) =>
         new(column * MarkerCell, ((int)kind - 1) * MarkerCell, MarkerCell, MarkerCell);
 }

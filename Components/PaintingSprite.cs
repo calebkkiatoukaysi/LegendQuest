@@ -8,41 +8,39 @@ using LegendQuest.Story;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// One of the story's paintings, filling the screen, its layers swaying against each other, and
-/// whatever moves over it: rain, lightning, glints on the water, a lantern swinging, and the two of
-/// you as silhouettes with the Soul-Bond's mark glowing between you.
+/// A full-screen story painting with parallax sway between its layers, plus animated effects: rain,
+/// lightning, water glints, a swinging lantern, and the two heroes as silhouettes with the
+/// Soul-Bond mark glowing between them.
 /// </summary>
 /// <remarks>
-/// The title background's sway, for any painting: the whole view drifts from side to side on a slow
-/// sine and each layer moves by its depth's share of that, like the parallax tutorial's layers
-/// except nothing scrolls. A layer is a little wider than the screen so the sway never shows an
-/// edge. What moves over a painting is in Story/Paintings.cs, and it's all worked out from the
-/// clock the same way every time (where each raindrop is, when the lightning strikes, where a glint
-/// turns up), so nothing's random and nothing has to be kept per drop. The figures are the two of
-/// you off your own baked sheets, standing facing away, turned into silhouettes once when they're
-/// handed over: dark all through, with a hint of your own light and dark, and an edge of the light
-/// behind you that's brightest where it faces it.
+/// Uses the title background's sway for any painting: the view drifts side to side on a slow sine,
+/// and each layer moves by its depth, like the parallax tutorial's layers but without scrolling.
+/// Layers are a bit wider than the screen so the edge never shows. The effects for each painting are
+/// in Story/Paintings.cs, and they're all computed from the clock (raindrop positions, lightning
+/// timing, glint spots), so nothing is random and nothing is stored per drop. The figures are made
+/// from the heroes' baked sheets, standing facing away, turned into silhouettes once: dark, with a
+/// hint of their own shading, and a rim light on edges facing the backlight.
 /// </remarks>
 public class PaintingSprite
 {
-    /// <summary>How much bigger an art pixel is on screen. The same as the title's.</summary>
+    /// <summary>Screen pixels per art pixel. Same as the title screen.</summary>
     private const float Scale = 4f;
 
-    /// <summary>The canvas every layer is drawn on, in art pixels. The same as the title's.</summary>
+    /// <summary>Canvas size for every layer, in art pixels. Same as the title screen.</summary>
     private const int CanvasWidth = 416;
     private const int CanvasHeight = 277;
 
-    /// <summary>How far the nearest layer sways either way, in art pixels, and how long a sway takes there and back.</summary>
+    /// <summary>How far the nearest layer sways each way (art pixels), and the sway period in seconds.</summary>
     private const float SwayReach = 6f;
     private const float SwaySeconds = 22f;
 
-    /// <summary>weather.png: a white cell the flash is stretched from, then a near raindrop and a far one. Has to match WEATHER_CELL in tools/generate_paintings.py.</summary>
+    /// <summary>weather.png cells: a white cell for the flash, then a near and a far raindrop. Must match WEATHER_CELL in tools/generate_paintings.py.</summary>
     private static readonly Point WeatherCell = new(8, 16);
     private static readonly Rectangle FlashCell = new(0, 0, 1, 1);
     private const int NearDrop = 1;
     private const int FarDrop = 2;
 
-    /// <summary>The rain: one drop in this many is a near one; how fast near and far ones fall (art pixels a second, give or take RainSpread of that); how far a drop goes sideways for each pixel down (the slant they're drawn at); how strong each kind is; and the sway it takes, all of it, since it's in front of everything.</summary>
+    /// <summary>Rain settings: one in NearEvery drops is near; fall speeds (art pixels/second, varied by RainSpread); slant per pixel down; opacity for each kind; and full sway, since it's in front.</summary>
     private const int NearEvery = 3;
     private const float NearSpeed = 300f;
     private const float FarSpeed = 190f;
@@ -53,17 +51,17 @@ public class PaintingSprite
     private const float RainDepth = 1f;
     private const int RainSeed = 61;
 
-    /// <summary>bolts.png: the bolts side by side, each coming down from the middle of its top edge. Has to match BOLT_CELL.</summary>
+    /// <summary>bolts.png: bolts side by side, each starting at the middle of its top edge. Must match BOLT_CELL.</summary>
     private static readonly Point BoltCell = new(44, 92);
     private const int BoltFrames = 2;
 
-    /// <summary>When the lightning strikes: the first soon after the painting comes up, then between the shortest and longest gap after the last.</summary>
+    /// <summary>Lightning timing: the first strike soon after the painting shows, then a varying gap between ShortestGap and LongestGap.</summary>
     private const float FirstStrike = 1.5f;
     private const float ShortestGap = 5f;
     private const float LongestGap = 11f;
     private const int StrikeSeed = 41;
 
-    /// <summary>A strike's flash, seconds after it: full till FlashHold, dimmed to DipStrength till FlashDip, back to SecondStrength till FlashSecond, then fading out over FlashFade. The bolt's there while it's full and while it's back.</summary>
+    /// <summary>Flash timing after a strike: full until FlashHold, DipStrength until FlashDip, SecondStrength until FlashSecond, then fades over FlashFade. The bolt shows during the full and second parts.</summary>
     private const float FlashHold = 0.06f;
     private const float FlashDip = 0.11f;
     private const float FlashSecond = 0.18f;
@@ -71,39 +69,39 @@ public class PaintingSprite
     private const float DipStrength = 0.3f;
     private const float SecondStrength = 0.75f;
 
-    /// <summary>How the flash lights the sky behind everything else, and how much it lights everything in front.</summary>
+    /// <summary>Flash color and strength on the sky, and its strength on everything in front.</summary>
     private static readonly Color SkyFlash = new(196, 210, 255);
     private const float SkyFlashStrength = 0.5f;
     private const float FrontFlashStrength = 0.2f;
 
-    /// <summary>glint.png: a speck, a plus and a little star. Has to match GLINT_CELL. Each glint turns up somewhere new every GlintSeconds and is lit for the first GlintLit of that, growing and going again.</summary>
+    /// <summary>glint.png: a speck, a plus and a small star. Must match GLINT_CELL. Each glint moves every GlintSeconds and is lit for the first GlintLit of that.</summary>
     private const int GlintCell = 5;
     private const int GlintFrames = 3;
     private const float GlintSeconds = 1.8f;
     private const float GlintLit = 0.4f;
     private const int GlintSeed = 23;
 
-    /// <summary>sigil.png: the Soul-Bond's glow, then its mark, each a square centred where it goes. Has to match SIGIL_CELL. They pulse once every SigilSeconds, the glow from SigilLow to full and the mark from MarkLow.</summary>
+    /// <summary>sigil.png: the Soul-Bond glow, then its mark, each centered on its spot. Must match SIGIL_CELL. They pulse every SigilSeconds; the glow from SigilLow to full, the mark from MarkLow.</summary>
     private const int SigilCell = 24;
     private const float SigilSeconds = 2.4f;
     private const float SigilLow = 0.35f;
     private const float MarkLow = 0.7f;
 
-    /// <summary>lantern.png: the lantern swung left to swung right, each frame hanging from the middle of its top edge. Has to match LANTERN_CELL and LANTERN_SWING. A swing there and back takes LanternSeconds.</summary>
+    /// <summary>lantern.png: the lantern from swung left to swung right, each hanging from the middle of its top edge. Must match LANTERN_CELL and LANTERN_SWING. One full swing takes LanternSeconds.</summary>
     private static readonly Point LanternCell = new(16, 26);
     private const int LanternFrames = 5;
     private const float LanternSeconds = 2.8f;
 
-    /// <summary>On a walking sheet, the frame standing facing away (column 0, row 3), and where its feet are in it.</summary>
+    /// <summary>The standing-facing-away frame on a walking sheet (column 0, row 3), and its feet position.</summary>
     private static readonly Rectangle StandingAway = new(0, 144, 32, 48);
     private static readonly Vector2 Feet = new(16, 46);
 
-    /// <summary>The silhouettes: how much of a figure's own light and dark shows through (a hint of hair and cloak), how squarely an edge has to face the light to catch it, and the least it catches when it does.</summary>
+    /// <summary>Silhouette settings: how much of the figure's own shading shows through, how directly an edge must face the light to get rim light, and the minimum rim strength.</summary>
     private const float Detail = 0.18f;
     private const float RimFrom = 0.25f;
     private const float RimLeast = 0.35f;
 
-    /// <summary>The eight pixels round one, for finding a silhouette's edges.</summary>
+    /// <summary>The eight neighbors of a pixel, for finding silhouette edges.</summary>
     private static readonly Point[] Around = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1), new(1, 1), new(-1, 1), new(1, -1), new(-1, -1) };
 
     private readonly Dictionary<string, List<(string Name, Texture2D Texture, float Depth)>> _loaded = new();
@@ -118,8 +116,7 @@ public class PaintingSprite
     private float _nextStrike = FirstStrike;
     private int _strikes;
 
-    /// <summary>Loads every painting's layers, and the pictures that move over them.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads every painting's layers and the effect sprites.</summary>
     public void LoadContent(ContentManager content)
     {
         foreach (string id in Paintings.All)
@@ -136,9 +133,9 @@ public class PaintingSprite
         _lantern = content.Load<Texture2D>("Paintings/lantern");
     }
 
-    /// <summary>Makes your and the Soul-Bound's silhouettes for every painting the two of you are in, from your baked sheets.</summary>
-    /// <remarks>The silhouettes are kept till Unload; the sheets aren't, so whoever baked them can let them go.</remarks>
-    /// <param name="you">Your baked sheet.</param>
+    /// <summary>Makes the hero silhouettes for every painting that has them, from their baked sheets.</summary>
+    /// <remarks>The silhouettes are kept until Unload. The sheets aren't kept, so the caller can dispose them.</remarks>
+    /// <param name="you">The player's baked sheet.</param>
     /// <param name="soulBound">The Soul-Bound's baked sheet.</param>
     public void SetFigures(Texture2D you, Texture2D soulBound)
     {
@@ -155,7 +152,7 @@ public class PaintingSprite
         }
     }
 
-    /// <summary>Lets go of the silhouettes. The layers belong to the content manager.</summary>
+    /// <summary>Disposes the silhouettes. The layers belong to the content manager.</summary>
     public void Unload()
     {
         foreach (Texture2D[] figures in _figures.Values)
@@ -163,8 +160,7 @@ public class PaintingSprite
         _figures.Clear();
     }
 
-    /// <summary>Runs the clock everything moves by, and the lightning's strikes.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the clock and the lightning strikes.</summary>
     public void Update(GameTime gameTime)
     {
         _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -176,10 +172,10 @@ public class PaintingSprite
         }
     }
 
-    /// <summary>Draws a painting over the whole screen: its layers back to front with what's on each, then the rain and the flash in front of it all.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="id">Which painting.</param>
-    /// <param name="alpha">How far it's faded in.</param>
+    /// <summary>Draws a painting full screen: layers back to front with their effects, then rain and flash on top.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="id">Painting id.</param>
+    /// <param name="alpha">Fade-in amount.</param>
     public void Draw(SpriteBatch spriteBatch, string id, float alpha)
     {
         if (!_loaded.TryGetValue(id, out var layers)) return;
@@ -200,7 +196,7 @@ public class PaintingSprite
         if (lightning) DrawFlash(spriteBatch, Color.White * (Flash() * FrontFlashStrength * alpha));
     }
 
-    /// <summary>The bolt, while it's there, and the sky lit up behind everything in front of it.</summary>
+    /// <summary>Draws the bolt (while it shows) and the sky flash behind the front layers.</summary>
     private void DrawLightning(SpriteBatch spriteBatch, Painting painting, float depth, float alpha)
     {
         if (_strikes == 0) return;
@@ -216,7 +212,7 @@ public class PaintingSprite
         DrawFlash(spriteBatch, SkyFlash * (Flash() * SkyFlashStrength * alpha));
     }
 
-    /// <summary>How bright the last strike's flash is right now, 0 to 1.</summary>
+    /// <summary>Current flash brightness from the last strike, 0 to 1.</summary>
     private float Flash()
     {
         if (_strikes == 0) return 0f;
@@ -228,11 +224,11 @@ public class PaintingSprite
         return SecondStrength * MathF.Max(0f, 1f - (since - FlashSecond) / FlashFade);
     }
 
-    /// <summary>The whole screen washed with a colour, for the flash.</summary>
+    /// <summary>Fills the screen with a color, for the flash.</summary>
     private void DrawFlash(SpriteBatch spriteBatch, Color colour) =>
         spriteBatch.Draw(_weather, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), FlashCell, colour);
 
-    /// <summary>The rain: each drop falling down its own slanted line and coming round again at the top, a little brighter in a flash.</summary>
+    /// <summary>Draws the rain. Each drop falls along a slanted line and wraps to the top. Slightly brighter during a flash.</summary>
     private void DrawRain(SpriteBatch spriteBatch, Painting painting, bool lightning, float alpha)
     {
         float travel = CanvasHeight + WeatherCell.Y;
@@ -249,7 +245,7 @@ public class PaintingSprite
         }
     }
 
-    /// <summary>The glints on the water, each turning up somewhere new, growing to a star and going.</summary>
+    /// <summary>Draws the water glints. Each appears in a new spot, grows to a star and fades.</summary>
     private void DrawGlints(SpriteBatch spriteBatch, Painting painting, float depth, float alpha)
     {
         Rectangle water = painting.Water;
@@ -268,7 +264,7 @@ public class PaintingSprite
         }
     }
 
-    /// <summary>The two of you, if you've been handed over, and the Soul-Bond's mark pulsing where your hands meet.</summary>
+    /// <summary>Draws the hero silhouettes (if set) and the pulsing Soul-Bond mark between them.</summary>
     private void DrawFigures(SpriteBatch spriteBatch, string id, Painting painting, float depth, float alpha)
     {
         if (!_figures.TryGetValue(id, out Texture2D[] figures)) return;
@@ -283,7 +279,7 @@ public class PaintingSprite
         DrawArt(spriteBatch, _sigil, new Rectangle(SigilCell, 0, SigilCell, SigilCell), corner, depth, Color.White * ((MarkLow + (1f - MarkLow) * pulse) * alpha));
     }
 
-    /// <summary>The lantern, swinging on its hook.</summary>
+    /// <summary>Draws the swinging lantern.</summary>
     private void DrawLantern(SpriteBatch spriteBatch, Painting painting, float depth, float alpha)
     {
         if (painting.Lantern is not Vector2 hook) return;
@@ -294,12 +290,12 @@ public class PaintingSprite
         DrawArt(spriteBatch, _lantern, source, hook - new Vector2(LanternCell.X / 2, 0f), depth, Color.White * alpha);
     }
 
-    /// <summary>Draws part of a picture with its top left at a point on the canvas, on a layer that takes `depth` of the sway.</summary>
+    /// <summary>Draws part of a texture with its top left at a canvas point, on a layer with the given sway depth.</summary>
     private void DrawArt(SpriteBatch spriteBatch, Texture2D texture, Rectangle source, Vector2 canvas, float depth, Color colour) =>
         spriteBatch.Draw(texture, ToScreen(canvas, depth), source, colour, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
 
-    /// <summary>Where a point on the canvas is on screen right now, for a layer that takes `depth` of the sway.</summary>
-    /// <remarks>Whole art pixels, so nothing shimmers as it moves. The canvas's middle is the screen's middle.</remarks>
+    /// <summary>Screen position of a canvas point right now, for a layer with the given sway depth.</summary>
+    /// <remarks>Rounded to whole art pixels so nothing shimmers. The canvas center is the screen center.</remarks>
     private Vector2 ToScreen(Vector2 canvas, float depth)
     {
         float sway = MathF.Round(MathF.Sin(_clock / SwaySeconds * MathHelper.TwoPi) * SwayReach * depth);
@@ -308,7 +304,7 @@ public class PaintingSprite
             LegendQuestGame.ScreenHeight / 2f + (MathF.Round(canvas.Y) - CanvasHeight / 2f) * Scale);
     }
 
-    /// <summary>One of you as a silhouette: the frame standing facing away, filled with the painting's shadow (a hint of your own light and dark left in it), and every edge that faces the light behind you lit with its rim, the more squarely the brighter.</summary>
+    /// <summary>Makes a silhouette from the standing-facing-away frame: filled with the painting's shadow color (with a hint of the original shading), and edges facing the backlight get rim light, brighter the more directly they face it.</summary>
     private static Texture2D Silhouette(Texture2D sheet, Painting painting, Vector2 feet)
     {
         int width = StandingAway.Width, height = StandingAway.Height;
@@ -346,7 +342,7 @@ public class PaintingSprite
         return silhouette;
     }
 
-    /// <summary>A repeatable 0..1 number for three whole numbers. The same as hash01 in tools/pixels.py.</summary>
+    /// <summary>A repeatable 0..1 hash of three ints. Same as hash01 in tools/pixels.py.</summary>
     private static float Hash(int a, int b, int seed)
     {
         unchecked

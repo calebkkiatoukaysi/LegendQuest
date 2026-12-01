@@ -4,40 +4,40 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Particles;
 
 /// <summary>
-/// Motes of light coming up off the lake behind the title, the city's magic or just the evening:
-/// they rise slowly, drift, twinkle, and fade.
+/// Motes of light rising off the lake behind the title screen. They rise slowly, drift, twinkle
+/// and fade.
 /// </summary>
 /// <remarks>
-/// The embers' system from the night gate, cooled down and slowed down: the same white dot and the
-/// same additive blend, so two that cross get brighter, but pale blue, pink or gold, and in no hurry.
+/// A slower, cooler version of the night gate's ember system: same white dot and additive blend (so
+/// overlapping motes get brighter), but pale blue, pink or gold.
 /// </remarks>
 public class SparkleParticleSystem : ParticleSystem
 {
-    /// <summary>How many motes one rise lets go, at least and at most (exclusive).</summary>
+    /// <summary>Motes per rise, min and max (exclusive).</summary>
     private const int FewestPerRise = 1;
     private const int MostPerRise = 2;
 
-    /// <summary>How fast they rise and drift, in screen pixels a second, and how much they wander.</summary>
+    /// <summary>Rise and drift speed in screen pixels per second, and how much they wander.</summary>
     private const float RiseMin = 8f;
     private const float RiseMax = 22f;
     private const float Drift = 10f;
     private const float Wander = 6f;
 
-    /// <summary>How long one lasts, and how big it's drawn (mote.png is 8 pixels across).</summary>
+    /// <summary>Lifetime, and draw size (mote.png is 8 pixels across).</summary>
     private const float LifeMin = 3f;
     private const float LifeMax = 6f;
     private const float ScaleMin = 0.4f;
     private const float ScaleMax = 0.9f;
 
-    /// <summary>How fast a mote twinkles, in radians a second, and how much.</summary>
+    /// <summary>Twinkle speed in radians per second, and its strength.</summary>
     private const float Twinkle = 7f;
     private const float TwinkleDepth = 0.5f;
 
-    /// <summary>The colours a mote can be.</summary>
+    /// <summary>Possible mote colors.</summary>
     private static readonly Color[] Colours = { new(170, 220, 255), new(255, 190, 226), new(255, 230, 170) };
 
     /// <summary>Makes room for a set number of motes.</summary>
-    /// <param name="maxSparkles">How many can be in the air at once.</param>
+    /// <param name="maxSparkles">Max motes in the air at once.</param>
     public SparkleParticleSystem(int maxSparkles) : base(maxSparkles) { }
 
     /// <inheritdoc/>
@@ -65,15 +65,15 @@ public class SparkleParticleSystem : ParticleSystem
     {
         base.UpdateParticle(ref particle, dt);
 
-        // Its lifetime is as good as a random number, so it picks the colour and where in the
-        // twinkle it starts. It fades in and out over its life so none of them pops.
+        // The lifetime works as a random number to pick the color and twinkle phase.
+        // It fades in and out over its life so nothing pops.
         Color colour = Colours[(int)(particle.Lifetime * 1000f) % Colours.Length];
         float twinkle = 1f - TwinkleDepth * (0.5f + 0.5f * MathF.Sin(particle.TimeSinceStart * Twinkle + particle.Lifetime * 40f));
         float life = MathF.Sin(MathHelper.Pi * particle.Age);
         particle.Color = colour * (twinkle * life);
     }
 
-    /// <summary>Lets a mote or two go from somewhere off the water.</summary>
-    /// <param name="water">The part of the screen they come up from.</param>
+    /// <summary>Releases a mote or two from somewhere on the water.</summary>
+    /// <param name="water">The screen area they rise from.</param>
     public void Rise(Rectangle water) => AddParticles(water);
 }

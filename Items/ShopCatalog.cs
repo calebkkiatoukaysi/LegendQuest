@@ -4,19 +4,19 @@ using System.Collections.Generic;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// Every shop: the Lantern Market's trader, Halden's Forge, the apothecary, and the Chandler's.
+/// Every shop: the Lantern Market trader, Halden's Forge, the apothecary, and the Chandler's.
 /// </summary>
 /// <remarks>
-/// Kept as a table like the other catalogues, so a shop stocking something that doesn't exist shows
-/// up when the game starts. The markups follow what the shopkeepers say: the market trader's
-/// "everything's half price, half of a higher price" is a quarter over the odds, and the Chandler's
-/// prices are honest. Magic is rare in Questeria's shops, and priced to be saved up for.
+/// A table like the other catalogs, so a shop stocking a missing item shows up at startup. Markups
+/// match what the shopkeepers say: the market trader's "everything's half price, half of a higher
+/// price" is 25% over, and the Chandler's prices are fair. Magic is rare in Questeria's shops and
+/// priced to save up for.
 /// </remarks>
 public static class ShopCatalog
 {
     private static readonly ShopDefinition[] Table =
     {
-        // The Trader's stall in the Lantern Market: travelling gear, a few weapons, potions, and a couple of curios.
+        // The Trader's stall in the Lantern Market: travel gear, a few weapons, potions, and a couple of curios.
         new()
         {
             Id = "lantern-market", Name = "The Trader's Stall", BuyMarkup = 1.25f,
@@ -28,7 +28,7 @@ public static class ShopCatalog
             },
         },
 
-        // Halden's Forge, at the market's east end: every weapon and suit of armour in the book, and the Royal Wardens' shields.
+        // Halden's Forge, east end of the market: every weapon and armor in the book, and the Royal Wardens' shields.
         new()
         {
             Id = "forge", Name = "Halden's Forge",
@@ -41,14 +41,14 @@ public static class ShopCatalog
             },
         },
 
-        // An apothecary's shelf: potions, fire and focus, at a little over cost.
+        // An apothecary: potions, fire and focus, a bit over cost.
         new()
         {
             Id = "apothecary", Name = "The Apothecary", BuyMarkup = 1.1f,
             Stock = new[] { ItemCatalog.HealingPotion, "greater-healing-potion", "alchemists-fire", "elixir-of-focus" },
         },
 
-        // The Chandler's, by the docks: what a ship's crew needs ashore.
+        // The Chandler's, by the docks: what a ship's crew needs on land.
         new()
         {
             Id = "chandler", Name = "The Chandler's",
@@ -59,7 +59,7 @@ public static class ShopCatalog
             },
         },
 
-        // Pedlar Mags's donkey packs, on the road: rope, salt and liniment, as she has it, which is
+        // Pedlar Mags's donkey packs, on the road. She says rope, salt and liniment, but it's
         // potions, a cloak, boots and a walking stick.
         new()
         {
@@ -71,7 +71,7 @@ public static class ShopCatalog
     private static readonly Dictionary<string, ShopDefinition> ById = new();
 
     /// <summary>Indexes the table and checks every shop.</summary>
-    /// <remarks>Throws on purpose, so a typo shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose, so a typo shows up at startup.</remarks>
     static ShopCatalog()
     {
         foreach (ShopDefinition shop in Table)
@@ -94,11 +94,9 @@ public static class ShopCatalog
     /// <summary>Every shop. Reading it checks the table, which the game does at startup.</summary>
     public static IEnumerable<ShopDefinition> All => ById.Values;
 
-    /// <summary>Whether there's a shop called this.</summary>
-    /// <param name="id">What a script calls it.</param>
+    /// <summary>Whether a shop with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One shop.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets one shop. The id must exist.</summary>
     public static ShopDefinition Get(string id) => ById[id];
 }

@@ -9,18 +9,18 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The party's fallen in a fight they weren't meant to lose: what the difficulty offers (RETRY THE
-/// FIGHT, RETRY ON STORY, WIN THIS FIGHT) and QUIT TO TITLE, over the room where it happened.
+/// Game over, after the party falls in a fight they weren't meant to lose. Shows the difficulty's options
+/// (RETRY THE FIGHT, RETRY ON STORY, WIN THIS FIGHT) and QUIT TO TITLE over the room.
 /// </summary>
 /// <remarks>
-/// A popup, so the fight stays drawn behind its veil. The pause menu's form, with the game over
-/// sting outside a fight; a fight's end has played the defeat jingle under it. RETRY THE FIGHT loads whichever slot was written last, which is the autosave from just
-/// before the fight unless you've saved since, and a save made as a fight starts is that fight again,
-/// fresh, with the same allies; it's dead if no slot has a game in it. RETRY ON STORY does the same
-/// with the fight marked to be fought on Story (RetryState). WIN THIS FIGHT, which Story offers once
-/// a fight's been lost twice, hands the fight to the party and goes back to it for the win. Without
-/// any options (outside a fight) it's LOAD LAST SAVE. Escape does nothing: there's no going back to a
-/// lost fight.
+/// A popup, so the fight stays drawn behind the veil. Uses the pause menu's form, with the game over
+/// sting outside fights (in a fight the defeat jingle already played). RETRY THE FIGHT loads the most
+/// recently written slot, which is the autosave from just before the fight unless you've saved since;
+/// a save made at a fight's start restarts that fight fresh with the same allies. It's disabled if no
+/// slot has a game. RETRY ON STORY does the same with the fight marked for Story (RetryState). WIN
+/// THIS FIGHT, offered on Story after two losses, gives the fight to the party and goes back for the
+/// win. With no options (outside a fight) it's LOAD LAST SAVE. Escape does nothing, since there's no
+/// going back to a lost fight.
 /// </remarks>
 public class GameOverScreen : MenuScreen
 {
@@ -42,10 +42,10 @@ public class GameOverScreen : MenuScreen
     private readonly MenuEntry _load;
     private readonly MenuEntry _story;
 
-    /// <summary>The fight that was lost, by its encounter id, or null outside one.</summary>
+    /// <summary>The lost fight's encounter id, or null outside a fight.</summary>
     private readonly string _fight;
 
-    /// <summary>The fight that was lost, for the proof run.</summary>
+    /// <summary>The lost fight, for the proof run.</summary>
     internal string ProofFight => _fight;
 
     private SpriteFont _font;
@@ -54,9 +54,9 @@ public class GameOverScreen : MenuScreen
     private float _noteY;
 
     /// <summary>Builds the menu.</summary>
-    /// <param name="fight">The fight that was lost, by its encounter id, or null.</param>
-    /// <param name="options">What the difficulty offers (RetryState.Options); None for just LOAD LAST SAVE.</param>
-    /// <param name="win">What WIN THIS FIGHT does once the screen's gone (the fight conceded to the party), or null.</param>
+    /// <param name="fight">The lost fight's encounter id, or null.</param>
+    /// <param name="options">The difficulty's options (RetryState.Options); None for just LOAD LAST SAVE.</param>
+    /// <param name="win">What WIN THIS FIGHT does once the screen closes (gives the fight to the party), or null.</param>
     public GameOverScreen(string fight = null, LossOptions options = LossOptions.None, Action win = null)
     {
         _fight = fight;
@@ -91,7 +91,7 @@ public class GameOverScreen : MenuScreen
         MenuEntries.Add(title);
     }
 
-    /// <summary>Loads the form, lays it out, deadens LOAD LAST SAVE if there's nothing to load, and plays the sting, unless it's a fight's: the fight's end has already played the defeat jingle.</summary>
+    /// <summary>Loads the form, lays it out, disables LOAD LAST SAVE if there's nothing to load, and plays the sting unless it's a fight (the defeat jingle already played).</summary>
     public override void Activate()
     {
         base.Activate();
@@ -107,11 +107,10 @@ public class GameOverScreen : MenuScreen
         if (_fight is null) Audio.Play(Sfx.GameOver);
     }
 
-    /// <summary>Escape does nothing here: there's nowhere to go back to.</summary>
+    /// <summary>Escape does nothing here: there's nothing to go back to.</summary>
     protected override void OnCancel() { }
 
-    /// <summary>Draws the veil, the panel and its lines, then the entries.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, the panel and its text, then the entries.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -132,11 +131,11 @@ public class GameOverScreen : MenuScreen
         base.Draw(gameTime);
     }
 
-    /// <summary>For the proof run, since it can't press keys: RETRY THE FIGHT (or LOAD LAST SAVE).</summary>
+    /// <summary>For the proof run, which can't press keys: RETRY THE FIGHT (or LOAD LAST SAVE).</summary>
     internal void ProofLoadLastSave() => LoadLastSave();
 
-    /// <summary>For the proof run: RETRY ON STORY, if the screen offers it; otherwise RETRY THE FIGHT.</summary>
-    /// <returns>True if it was retried on Story.</returns>
+    /// <summary>For the proof run: RETRY ON STORY if offered, otherwise RETRY THE FIGHT.</summary>
+    /// <returns>True if it retried on Story.</returns>
     internal bool ProofRetryOnStory()
     {
         if (_story is null)
@@ -148,7 +147,7 @@ public class GameOverScreen : MenuScreen
         return true;
     }
 
-    /// <summary>Loads whichever slot was written last, onto its map. If it's gone since the screen came up, LOAD LAST SAVE just goes dead.</summary>
+    /// <summary>Loads the most recently written slot onto its map. If it's gone since the screen opened, LOAD LAST SAVE just gets disabled.</summary>
     private void LoadLastSave()
     {
         SaveSlot latest = SaveSystem.Latest();
@@ -162,7 +161,7 @@ public class GameOverScreen : MenuScreen
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(game.ZoneId).Name.ToUpperInvariant(), new ExploreScreen(game));
     }
 
-    /// <summary>Marks the fight to be fought on Story, then loads the save from before it.</summary>
+    /// <summary>Marks the fight for Story, then loads the save from before it.</summary>
     private void RetryOnStory()
     {
         if (SaveSystem.Latest() is null) return;
@@ -170,11 +169,11 @@ public class GameOverScreen : MenuScreen
         LoadLastSave();
     }
 
-    /// <summary>Goes back to the title, through the loading screen so everything under this fades out first.</summary>
+    /// <summary>Goes back to the title through the loading screen, so everything under this fades out first.</summary>
     private void QuitToTitle() =>
         LoadingScreen.Load(ScreenManager, null, new TitleBackgroundScreen(), new TitleScreen());
 
-    /// <summary>Sizes the panel to fit everything and centres it.</summary>
+    /// <summary>Sizes the panel to fit everything and centers it.</summary>
     private void LayOut()
     {
         float entries = -EntryGap;

@@ -5,18 +5,17 @@ namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
 /// The companions' own conversations for Act 1, Chapters 2 to 4: what the Soul-Bound, Sera, Mira,
-/// Kael and Brannock say when you walk up to them between the story's scenes.
+/// Kael and Brannock say when you talk to them between story scenes.
 /// </summary>
 /// <remarks>
-/// Mine, not the story's, written to COMPANIONS.md: each companion's wound, voice and approval table
-/// are there, and every approval number here comes from those tables. Talking to a follower plays
-/// the first of their conversations in DialogueCatalog that can start, so each person's play in
-/// order: each needs a flag from the story and stops once it's set its own. They're written in the
-/// past tense about the scenes before them, so one that's waited a chapter still reads true, and
-/// where it matters they check what you chose (the crystal, the crowd, the court) and say something
-/// different. Each companion's personal quest is hooked here with a flag the later chapters read.
-/// The story's own flags are named here too, as the scripts for Chapters 2 to 4 set them, so these
-/// and the banters can read them.
+/// My own writing, based on COMPANIONS.md, which has each companion's wound, voice and approval
+/// table. Every approval number here comes from those tables. Talking to a companion plays their
+/// first conversation in DialogueCatalog that can start, so each person's talks play in order: each
+/// needs a story flag and stops once it sets its own. They're written in past tense about earlier
+/// scenes so they still make sense if one waits a chapter, and where it matters they check your
+/// choices (the crystal, the crowd, the court). Each companion's personal quest is hooked here with
+/// a flag later chapters read. The story's flags are also named here, as the Chapter 2 to 4 scripts
+/// set them, so these and the banters can read them.
 /// </remarks>
 public static class Companions
 {
@@ -27,31 +26,31 @@ public static class Companions
     private const string Kael = "kael";
     private const string Brannock = "brannock";
 
-    // Each companion's approval, and Kael's hidden loyalty to the Soul-Bound, by id in Meters.
+    // Each companion's approval, and Kael's hidden loyalty to the Soul-Bound, by Meters id.
     private const string SeraApproval = "affinity-sera";
     private const string MiraApproval = "affinity-mira";
     private const string KaelApproval = "affinity-kael";
     private const string KaelLoyalty = "affinity-kael-sb";
     private const string BrannockApproval = "affinity-brannock";
 
-    /// <summary>The approval a companion needs before their second flirt is offered: a little past where they start, so it follows something you did beyond the first.</summary>
+    /// <summary>Approval needed before the second flirt is offered: a bit above the start value, so it follows something you did after the first.</summary>
     private const int RomanceSeed = 25;
 
-    // The story's flags, as Chapters 2 to 4 set them.
+    // Story flags, as Chapters 2 to 4 set them.
 
-    /// <summary>Sera's joined (A1-C2-01).</summary>
+    /// <summary>Sera joined (A1-C2-01).</summary>
     public const string SeraRecruited = "sera-recruited";
 
     /// <summary>You flirted with Sera when you met her (A1-C2-01).</summary>
     public const string SeraFlirt = "sera-flirt-1";
 
-    /// <summary>The black crystal in the quarry's been purified, shattered or guarded while Sera purified it (A1-C2-02).</summary>
+    /// <summary>The black crystal in the quarry was purified, shattered, or guarded while Sera purified it (A1-C2-02).</summary>
     public const string CrystalDealtWith = "crystal-dealt-with";
 
     /// <summary>The crystal was purified, by Sera alone or with you guarding her (A1-C2-02).</summary>
     public const string CrystalPurified = "crystal-purified";
 
-    /// <summary>The crystal was shattered, and the black ran into the stream (A1-C2-02).</summary>
+    /// <summary>The crystal was shattered and the black ran into the stream (A1-C2-02).</summary>
     public const string CrystalShattered = "crystal-shattered";
 
     /// <summary>You and the Soul-Bound held the quarry while Sera purified the crystal (A1-C2-02).</summary>
@@ -60,7 +59,7 @@ public static class Companions
     /// <summary>The night camp in the Mirewood is over (A1-C2-03).</summary>
     public const string MirewoodCamp = "a1-c2-03";
 
-    /// <summary>Fennick's paid for the Mirewood and sent you to the east gate (A1-C2-04).</summary>
+    /// <summary>Fennick paid for the Mirewood and sent you to the east gate (A1-C2-04).</summary>
     public const string FennickPaid = "a1-c2-04";
 
     /// <summary>The scene at Questeria's east gate is over (A1-C3-01).</summary>
@@ -75,25 +74,25 @@ public static class Companions
     /// <summary>You let the Soul-Bound speak to the refugees, and they cheered {sb}'s name (A1-C3-02).</summary>
     public const string CrowdLoved = "sb-crowd-loved";
 
-    /// <summary>Mira's joined (A1-C3-02).</summary>
+    /// <summary>Mira joined (A1-C3-02).</summary>
     public const string MiraRecruited = "mira-recruited";
 
     /// <summary>You flirted with Mira when you met her (A1-C3-02).</summary>
     public const string MiraFlirt = "mira-flirt-1";
 
-    /// <summary>Chapter 3 is over: Thornbridge is held and Mira's with you.</summary>
+    /// <summary>Chapter 3 is over: Thornbridge is held and Mira is with you.</summary>
     public const string Thornbridge = "a1-c3";
 
-    /// <summary>Princess Elara's asked you to find the Sunheart (A1-C4-01).</summary>
+    /// <summary>Princess Elara asked you to find the Sunheart (A1-C4-01).</summary>
     public const string Summoned = "a1-c4-01";
 
-    /// <summary>Kael's joined (A1-C4-02).</summary>
+    /// <summary>Kael joined (A1-C4-02).</summary>
     public const string KaelRecruited = "kael-recruited";
 
     /// <summary>You flirted with Kael in the vault (A1-C4-02).</summary>
     public const string KaelFlirt = "kael-flirt-1";
 
-    /// <summary>The Old Crown Vault is done and the Sunheart's back (A1-C4-02).</summary>
+    /// <summary>The Old Crown Vault is done and the Sunheart is back (A1-C4-02).</summary>
     public const string VaultDone = "a1-c4-02";
 
     /// <summary>The audience with King Leon is over (A1-C4-03).</summary>
@@ -108,93 +107,93 @@ public static class Companions
     /// <summary>The scene with Crane is over (A1-C4-04).</summary>
     public const string CraneDone = "a1-c4-04";
 
-    /// <summary>Brannock's joined (A1-C4-05).</summary>
+    /// <summary>Brannock joined (A1-C4-05).</summary>
     public const string BrannockRecruited = "brannock-recruited";
 
-    /// <summary>Brannock heard the Soul-Bound talk like a warlord, and said so (A1-C4-05).</summary>
+    /// <summary>Brannock heard the Soul-Bound talk like a warlord and said so (A1-C4-05).</summary>
     public const string BrannockWary = "brannock-wary-sb";
 
-    /// <summary>Chapter 4 is over: Brannock's with you and the caravan leaves at dawn.</summary>
+    /// <summary>Chapter 4 is over: Brannock is with you and the caravan leaves at dawn.</summary>
     public const string Chapter4Done = "a1-c4";
 
-    // Mine: each conversation's own flag, so it only plays once.
+    // Each conversation's own flag, so it only plays once.
 
-    /// <summary>The Soul-Bound's talked about the courier's letter and the skiff.</summary>
+    /// <summary>The Soul-Bound talked about the courier's letter and the skiff.</summary>
     public const string SbTalk1 = "sb-talk-1-done";
 
-    /// <summary>The Soul-Bound's talked about Thornbridge.</summary>
+    /// <summary>The Soul-Bound talked about Thornbridge.</summary>
     public const string SbTalk2 = "sb-talk-2-done";
 
-    /// <summary>The Soul-Bound's talked about the court, Crane and Lord Harrow.</summary>
+    /// <summary>The Soul-Bound talked about the court, Crane and Lord Harrow.</summary>
     public const string SbTalk3 = "sb-talk-3-done";
 
-    /// <summary>Sera's talked about her reach and the count.</summary>
+    /// <summary>Sera talked about her reach and the count.</summary>
     public const string SeraTalk1 = "sera-talk-1-done";
 
-    /// <summary>Sera's talked about the crystal and the last silverbark.</summary>
+    /// <summary>Sera talked about the crystal and the last silverbark.</summary>
     public const string SeraTalk2 = "sera-talk-2-done";
 
-    /// <summary>Sera's told you what she saw in the Soul-Bound at Thornbridge.</summary>
+    /// <summary>Sera told you what she saw in the Soul-Bound at Thornbridge.</summary>
     public const string SeraTalk3 = "sera-talk-3-done";
 
-    /// <summary>Mira's talked about her father and the Ember Index.</summary>
+    /// <summary>Mira talked about her father and the Ember Index.</summary>
     public const string MiraTalk1 = "mira-talk-1-done";
 
-    /// <summary>Mira's talked about the black-iron coin.</summary>
+    /// <summary>Mira talked about the black-iron coin.</summary>
     public const string MiraTalk2 = "mira-talk-2-done";
 
-    /// <summary>Mira's talked about the court.</summary>
+    /// <summary>Mira talked about the court.</summary>
     public const string MiraTalk3 = "mira-talk-3-done";
 
-    /// <summary>Kael's talked about why he took the job.</summary>
+    /// <summary>Kael talked about why he took the job.</summary>
     public const string KaelTalk1 = "kael-talk-1-done";
 
-    /// <summary>Kael's talked about knights, thieves and his mother.</summary>
+    /// <summary>Kael talked about knights, thieves and his mother.</summary>
     public const string KaelTalk2 = "kael-talk-2-done";
 
-    /// <summary>Brannock's talked about Greywatch and the letters.</summary>
+    /// <summary>Brannock talked about Greywatch and the letters.</summary>
     public const string BrannockTalk1 = "brannock-talk-1-done";
 
-    // Mine: the personal quests' hooks, the second flirts, and choices later chapters read.
+    // Personal quest hooks, second flirts, and choices later chapters read.
 
     /// <summary>The Heron's Due: the Soul-Bound saw Lord Harrow at court.</summary>
     public const string SbQuestHook = "sb-quest-hook";
 
-    /// <summary>You told the Soul-Bound the cove could have stood up together. Act 3's dream-visit can recall it.</summary>
+    /// <summary>You told the Soul-Bound the cove could have stood up together. Act 3's dream visit can bring it up.</summary>
     public const string SbSharedCatch = "sb-shared-catch";
 
     /// <summary>The Soul-Bound asked you to say whenever they sound like Maleficio, and you promised.</summary>
     public const string SbTellMe = "sb-tell-me";
 
-    /// <summary>The Last Silverbark: Sera's told you about the Hollins and the one tree left.</summary>
+    /// <summary>The Last Silverbark: Sera told you about the Hollins and the one tree left.</summary>
     public const string SeraQuestHook = "sera-quest-hook";
 
-    /// <summary>You guessed, with a check, that someone kind once let Sera down.</summary>
+    /// <summary>You guessed (with a check) that someone kind once let Sera down.</summary>
     public const string SeraGuessed = "sera-surveyors-guessed";
 
     /// <summary>The second flirt with Sera.</summary>
     public const string SeraFlirt2 = "sera-flirt-2";
 
-    /// <summary>The Ember Index: Mira's told you about her father and the half of the Index she left behind.</summary>
+    /// <summary>The Ember Index: Mira told you about her father and the half of the Index she left behind.</summary>
     public const string MiraQuestHook = "mira-quest-hook";
 
     /// <summary>The second flirt with Mira.</summary>
     public const string MiraFlirt2 = "mira-flirt-2";
 
-    /// <summary>You told Mira that Crane courted the Soul-Bound. A1-C7-03 can let her suspect him.</summary>
+    /// <summary>You told Mira that Crane was courting the Soul-Bound. A1-C7-03 can let her suspect him.</summary>
     public const string MiraHeardCrane = "mira-heard-crane";
 
-    /// <summary>A Name on a Door: Kael's told you about Mother Gannet and Tallow Lane.</summary>
+    /// <summary>A Name on a Door: Kael told you about Mother Gannet and Tallow Lane.</summary>
     public const string KaelQuestHook = "kael-quest-hook";
 
     /// <summary>The second flirt with Kael.</summary>
     public const string KaelFlirt2 = "kael-flirt-2";
 
-    /// <summary>Forty Letters: Brannock's told you about the letters he never sent, and Hester at Kestrel Ford.</summary>
+    /// <summary>Forty Letters: Brannock told you about the letters he never sent, and Hester at Kestrel Ford.</summary>
     public const string BrannockQuestHook = "brannock-quest-hook";
 
-    // What the crystal, the crowd and the court came to, for the lines that differ by them. These
-    // come before the scripts, which read them as they're built.
+    // Conditions for how the crystal, the crowd and the court went, for lines that change with them.
+    // They're declared before the scripts, which read them when they're built.
 
     private static readonly DialogueCondition[] Guarded = { DialogueCondition.Is(CrystalGuarded) };
     private static readonly DialogueCondition[] PurifiedAlone = { DialogueCondition.Is(CrystalPurified), DialogueCondition.Not(CrystalGuarded) };
@@ -207,7 +206,7 @@ public static class Companions
     private static readonly DialogueCondition[] BeforeCourt = { DialogueCondition.Not(CourtDone) };
     private static readonly DialogueCondition[] AfterCourt = { DialogueCondition.Is(CourtDone) };
 
-    /// <summary>The Soul-Bound after the night camp in the Mirewood: the courier's letter, the crystal, Sera watching, and the skiff in the hungry winter.</summary>
+    /// <summary>The Soul-Bound after the Mirewood night camp: the courier's letter, the crystal, Sera watching, and the skiff in the hungry winter.</summary>
     public static readonly DialogueScript SoulBoundMirewood = new()
     {
         Id = "sb-talk-1",
@@ -237,7 +236,7 @@ public static class Companions
             new() { Id = "generals", Speaker = SoulBound, Line = "Kings and generals. Right. Let's hope one of them's awake.", Next = "crystal" },
             new() { Id = "breakfast", Speaker = SoulBound, Direction = "a laugh, despite everything", Line = "It can wait until after yours. Mine's long gone." },
 
-            // The crystal, however it went.
+            // The crystal, whichever way it went.
             new() { Id = "crystal", Speaker = SoulBound, Conditions = Guarded, Line = "And the quarry. You and me in the mouth of it, Sera at the crystal, every rotten thing in the wood coming at us." },
             new() { Speaker = SoulBound, Conditions = Guarded, Line = "That was good. That was us. I'd hold a door with you anywhere." },
             new() { Speaker = SoulBound, Conditions = Shattered, Line = "And you backed me on the crystal. Smash it, done, home. Sera's still sore about her stream, mind." },
@@ -275,7 +274,7 @@ public static class Companions
             new() { Speaker = You, Line = "I don't know. That's what bothers me." },
             new() { Speaker = SoulBound, Direction = "quietly", Line = "...You'd tell me. Wouldn't you? If you ever saw it too." },
 
-            // The skiff, the winter after the nets.
+            // The skiff, the winter after the nets were taken.
             new() { Id = "skiff", Speaker = SoulBound, Line = "Remember the skiff? Old Bram's, the winter after they took the nets?" },
             new() { Speaker = You, Line = "I remember the cold." },
             new() { Speaker = SoulBound, Line = "I remember the herring. A whole sack, out of Harrow's water. We knocked on every door in the cove before it got light." },
@@ -390,7 +389,7 @@ public static class Companions
             new() { Speaker = SoulBound, Conditions = new[] { DialogueCondition.Is(BriskShoved) }, Line = "I shoved him, at the gate. A sergeant doing what he was told. I'd do it again, and I hate that I would." },
             new() { Speaker = SoulBound, Line = "Somebody higher up made the job that shape. I'd like to meet them. I'd like to ask them a few things." },
 
-            // Mira's word in your ear.
+            // Mira's warning.
             new()
             {
                 Speaker = SoulBound, Line = "Mira had a word with you after. Privately. I saw her face. She asked you to keep an eye on me, didn't she?",
@@ -444,7 +443,7 @@ public static class Companions
             new() { Id = "details", Speaker = SoulBound, Line = "Details. Lovely, important, miserable details. Let me have one evening.", Next = "court" },
             new() { Id = "suits", Speaker = SoulBound, Direction = "laughing", Line = "Say it again. No, don't. I'll get used to it." },
 
-            // How you stood in the throne room.
+            // How you acted in the throne room.
             new() { Id = "court", Speaker = SoulBound, Conditions = Backed, Line = "And you stood up with me. In front of the whole court. 'Waiting costs lives.' I won't forget that. Not ever." },
             new()
             {
@@ -459,7 +458,7 @@ public static class Companions
             new() { Id = "cell", Speaker = SoulBound, Conditions = NotBacked, Line = "Fair. I'd be terrible in a cell. All that waiting." },
             new() { Id = "court-end", Speaker = SoulBound, Conditions = NotBacked, Line = "It's fine. We're fine. We're knights. Nearly." },
 
-            // The king who thanks, and weighs.
+            // The king who thanks you, and is weighing you up.
             new() { Speaker = SoulBound, Line = "He's a good man. I mean it. He thanked us. He bowed his head to us, in front of everyone." },
             new()
             {
@@ -493,7 +492,7 @@ public static class Companions
             new() { Speaker = SoulBound, Direction = "hearing it", Line = "Listen to me. 'About to matter.' One speech and a promise, and I'm talking like them.", Next = "harrow" },
             new() { Id = "right", Speaker = SoulBound, Direction = "after a moment", Line = "...Yes. Yes, they do." },
 
-            // The heron in the gallery.
+            // Harrow in the gallery.
             new() { Id = "harrow", Speaker = SoulBound, Direction = "the smile going", Line = "Something else. In the gallery, when the king said thank you. A man clapping, in a green coat. A heron on the breast." },
             new() { Speaker = You, Line = "...Harrow's heron." },
             new() { Speaker = SoulBound, Line = "Lord Harrow. In the king's own hall, clapping for us. He looked straight at me and didn't know me." },
@@ -538,7 +537,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Sera once she's joined: her reach, the count going wrong, and what she thinks of people.</summary>
+    /// <summary>Sera after she joins: her reach, the count going wrong, and what she thinks of people.</summary>
     public static readonly DialogueScript SeraJoined = new()
     {
         Id = "sera-talk-1",
@@ -634,7 +633,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Sera after the crystal and the night camp: what you chose, the Hollins, and the last silverbark. The hook for her personal quest.</summary>
+    /// <summary>Sera after the crystal and the night camp: your choice, the Hollins, and the last silverbark. Hooks her personal quest.</summary>
     public static readonly DialogueScript SeraCrystal = new()
     {
         Id = "sera-talk-2",
@@ -644,7 +643,7 @@ public static class Companions
         Marker = MarkerKind.Quest,
         Nodes = new DialogueNode[]
         {
-            // The crystal, however it went.
+            // The crystal, whichever way it went.
             new() { Speaker = Sera, Conditions = Guarded, Line = "You kept them off me at the quarry. Every rotten thing in the wood, and not one got past you to the crystal." },
             new() { Speaker = Sera, Conditions = Guarded, Line = "I've stood alone at a lot of things. That wasn't alone. I noticed.", Effects = new[] { DialogueEffect.Add(SeraApproval, 2) } },
             new() { Speaker = Sera, Conditions = PurifiedAlone, Line = "You let me do it slowly. Two days, and nobody came down the steps to hurry me." },
@@ -723,7 +722,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Sera after Thornbridge: what she saw in the Soul-Bound there, and that she doesn't want to be right.</summary>
+    /// <summary>Sera after Thornbridge: what she saw in the Soul-Bound there, and that she hopes she's wrong.</summary>
     public static readonly DialogueScript SeraThornbridge = new()
     {
         Id = "sera-talk-3",
@@ -779,7 +778,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Mira once she's joined: the healing light, her father among the Hollowed, and the half of the Ember Index she left behind. The hook for her personal quest.</summary>
+    /// <summary>Mira after she joins: the healing light, her father among the Hollowed, and the half of the Ember Index she left behind. Hooks her personal quest.</summary>
     public static readonly DialogueScript MiraJoined = new()
     {
         Id = "mira-talk-1",
@@ -919,7 +918,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Mira after the court: Crane calling her country dramatic, the Soul-Bound saying the brave thing for her, and why that frightens her.</summary>
+    /// <summary>Mira after the court: Crane calling her country dramatic, the Soul-Bound standing up for her, and why that scares her.</summary>
     public static readonly DialogueScript MiraCourt = new()
     {
         Id = "mira-talk-3",
@@ -977,7 +976,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Kael once he's joined: why he took the Sunheart job (Mother Gannet, Tallow Lane, Wren), and what the Soul-Bound's offer meant. The hook for his personal quest.</summary>
+    /// <summary>Kael after he joins: why he took the Sunheart job (Mother Gannet, Tallow Lane, Wren), and what the Soul-Bound's offer meant. Hooks his personal quest.</summary>
     public static readonly DialogueScript KaelJoined = new()
     {
         Id = "kael-talk-1",
@@ -1043,7 +1042,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Kael after the court: whether knights keep thieves, the fire on the Low Quay, and his mother.</summary>
+    /// <summary>Kael after the court: whether knights keep thieves around, the fire on the Low Quay, and his mother.</summary>
     public static readonly DialogueScript KaelKnights = new()
     {
         Id = "kael-talk-2",
@@ -1115,7 +1114,7 @@ public static class Companions
         },
     };
 
-    /// <summary>Brannock once he's joined: the crown paying his tab, Greywatch and Pim Hollis, the forty letters, and the Soul-Bound. The hook for his personal quest.</summary>
+    /// <summary>Brannock after he joins: the crown paying his tab, Greywatch and Pim Hollis, the forty letters, and the Soul-Bound. Hooks his personal quest.</summary>
     public static readonly DialogueScript BrannockJoined = new()
     {
         Id = "brannock-talk-1",

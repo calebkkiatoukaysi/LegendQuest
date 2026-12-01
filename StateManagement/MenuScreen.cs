@@ -11,7 +11,7 @@ using LegendQuest.Audio;
 namespace LegendQuest.StateManagement;
 
 /// <summary>
-/// A screen with a list of entries you can move through with the keyboard or a pad, or click.
+/// A screen with a list of entries you can move through with the keyboard or a gamepad, or click.
 /// </summary>
 /// <remarks>
 /// Up and down always move. Left and right move too since the title's entries are in a row,
@@ -41,26 +41,26 @@ public abstract class MenuScreen : GameScreen
         new[] { Buttons.B, Buttons.Back },
         new[] { Keys.Escape }, true);
 
-    /// <summary>Whether the menu had focus last frame. When it gets focus back the plates get reset so an old click can't land.</summary>
+    /// <summary>Whether the menu had focus last frame. When focus comes back the plates reset so an old click can't land.</summary>
     private bool _wasActive;
 
     /// <summary>This screen's own content, unloaded with it.</summary>
     protected ContentManager Content { get; private set; }
 
-    /// <summary>The sounds. Grabbed from the game's services when the screen comes on.</summary>
+    /// <summary>The audio manager. Taken from the game's services when the screen activates.</summary>
     protected AudioManager Audio { get; private set; }
 
-    /// <summary>The entries, in the order the keyboard goes through them.</summary>
+    /// <summary>The entries, in keyboard order.</summary>
     protected IList<MenuEntry> MenuEntries => _menuEntries;
 
-    /// <summary>The entry the keyboard is on.</summary>
+    /// <summary>The entry the keyboard selection is on.</summary>
     protected int SelectedEntry
     {
         get => _selectedEntry;
         set => _selectedEntry = MathHelper.Clamp(value, 0, _menuEntries.Count - 1);
     }
 
-    /// <summary>Makes the content manager, grabs the sounds and loads every entry. Lay the menu out after this.</summary>
+    /// <summary>Creates the content manager, gets the audio and loads every entry. Lay out the menu after this.</summary>
     public override void Activate()
     {
         Content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -70,7 +70,7 @@ public abstract class MenuScreen : GameScreen
         {
             entry.LoadContent(Content);
 
-            // Adjustable entries get changed with left and right, so they don't make the confirm sound on Enter.
+            // Adjustable entries change with left and right, so they don't play the confirm sound on Enter.
             entry.Plate.Clicked += () =>
             {
                 if (!entry.IsAdjustable) Audio?.Play(Sfx.MenuConfirm);
@@ -81,14 +81,14 @@ public abstract class MenuScreen : GameScreen
     /// <summary>Unloads this screen's content.</summary>
     public override void Unload() => Content?.Unload();
 
-    /// <summary>Moves the selection, adjusts, picks and backs out, then runs the plates.</summary>
+    /// <summary>Moves the selection, adjusts, selects and backs out, then updates the plates.</summary>
     /// <remarks>
-    /// The plates run here and not in Update (The Black Box did it in Update), because they need the
-    /// mouse and this is where the input comes in. It's only called while the menu has focus, so a
-    /// menu under a popup still can't be clicked.
+    /// The plates update here instead of in Update (The Black Box did it in Update) because they need
+    /// the mouse and this is where input comes in. It's only called while the menu has focus, so a menu
+    /// under a popup can't be clicked.
     /// </remarks>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <param name="input">This frame's input.</param>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_menuEntries.Count == 0) return;
@@ -99,8 +99,8 @@ public abstract class MenuScreen : GameScreen
             _wasActive = true;
         }
 
-        // The mouse picks whatever it's over, but only on frames it actually moved. Otherwise a mouse
-        // sitting on a plate fights the keyboard.
+        // The mouse selects whatever it's over, but only on frames it moved. Otherwise a mouse resting on a
+        // plate fights the keyboard.
         if (input.MouseMoved)
         {
             for (int i = 0; i < _menuEntries.Count; i++)
@@ -130,7 +130,7 @@ public abstract class MenuScreen : GameScreen
         }
         else if (_menuSelect.Occurred(input))
         {
-            // Goes through the plate so it sinks like it was clicked.
+            // Goes through the plate so it presses in like it was clicked.
             if (selected.Plate.Enabled) selected.Plate.Activate();
         }
         else if (_menuCancel.Occurred(input))
@@ -142,7 +142,7 @@ public abstract class MenuScreen : GameScreen
             _menuEntries[i].Update(i == _selectedEntry, gameTime, input);
     }
 
-    /// <summary>Runs the transition, and notices when the menu loses focus.</summary>
+    /// <summary>Runs the transition and notices when the menu loses focus.</summary>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
@@ -164,16 +164,16 @@ public abstract class MenuScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>What Escape does. Leaves the menu unless a screen overrides it.</summary>
+    /// <summary>What Escape does. Exits the menu unless a screen overrides it.</summary>
     protected virtual void OnCancel()
     {
         Audio?.Play(Sfx.MenuBack);
         ExitScreen();
     }
 
-    /// <summary>Lines the entries up in a column, centred on a point.</summary>
-    /// <param name="centre">The middle of the column.</param>
-    /// <param name="gap">The gap between one plate and the next.</param>
+    /// <summary>Lays the entries out in a column centered on a point.</summary>
+    /// <param name="centre">The center of the column.</param>
+    /// <param name="gap">The gap between plates.</param>
     protected void LayOutColumn(Vector2 centre, float gap)
     {
         float total = -gap;
@@ -187,9 +187,9 @@ public abstract class MenuScreen : GameScreen
         }
     }
 
-    /// <summary>Lines the entries up in a row, centred on a point.</summary>
-    /// <param name="centre">The middle of the row.</param>
-    /// <param name="gap">The gap between one plate and the next.</param>
+    /// <summary>Lays the entries out in a row centered on a point.</summary>
+    /// <param name="centre">The center of the row.</param>
+    /// <param name="gap">The gap between plates.</param>
     protected void LayOutRow(Vector2 centre, float gap)
     {
         float total = -gap;
@@ -203,7 +203,7 @@ public abstract class MenuScreen : GameScreen
         }
     }
 
-    /// <summary>Moves the selection, wrapping around and skipping anything that can't be picked.</summary>
+    /// <summary>Moves the selection, wrapping around and skipping entries that can't be picked.</summary>
     /// <param name="step">-1 or 1.</param>
     private void Move(int step)
     {

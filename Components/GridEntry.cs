@@ -4,11 +4,11 @@ using LegendQuest.Items;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// One place in an ItemGrid: the item, how many, and the line under it if the grid has room for one.
+/// One slot in an ItemGrid: the item, the count, and an optional label under it.
 /// </summary>
-/// <param name="Item">What's there.</param>
-/// <param name="Count">How many. Over one, it's written in the corner.</param>
-/// <param name="Label">The line under it, like a price, or null.</param>
-/// <param name="LabelColour">The line's colour.</param>
-/// <param name="Dim">Whether it's greyed out: something the party can't have, like what it can't afford.</param>
+/// <param name="Item">The item.</param>
+/// <param name="Count">Stack size. Shown in the corner if over one.</param>
+/// <param name="Label">Line under the slot, like a price, or null.</param>
+/// <param name="LabelColour">Label color.</param>
+/// <param name="Dim">Whether it's greyed out, like something the party can't afford.</param>
 public readonly record struct GridEntry(ItemDefinition Item, int Count, string Label, Color LabelColour, bool Dim);

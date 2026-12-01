@@ -1,34 +1,34 @@
 namespace LegendQuest;
 
 /// <summary>
-/// What a sigil cue does to the Soul-Link's sigil, the art spec's states of it (03-art-overhaul.md
-/// §4.4): sigil you on, sigil both gold, sigil soulbound flicker-violet.
+/// What a sigil cue does to the Soul-Link sigil. The states from the art spec
+/// (03-art-overhaul.md §4.4), e.g. sigil you on, sigil both gold, sigil soulbound flicker-violet.
 /// </summary>
 /// <remarks>
-/// The cue writes them in kebab case; each is its name here with the hyphens taken out, so
-/// flicker-gold is FlickerGold. The two flickers are a flash that goes back to whatever was showing.
+/// Cues write them in kebab case; the enum name is the same without hyphens, so flicker-gold is
+/// FlickerGold. The two flickers flash and then go back to the previous state.
 /// </remarks>
 public enum SigilState
 {
-    /// <summary>The mark there, as it is the rest of the time.</summary>
+    /// <summary>The mark shown normally.</summary>
     On,
 
-    /// <summary>Not there at all.</summary>
+    /// <summary>Hidden.</summary>
     Off,
 
-    /// <summary>Gold, as when the bond's charged.</summary>
+    /// <summary>Gold, as when the bond is charged.</summary>
     Gold,
 
-    /// <summary>Gold with a light round it, as when it's full.</summary>
+    /// <summary>Gold with a glow, as when it's full.</summary>
     Glow,
 
-    /// <summary>Violet, as when one of the two of you is down.</summary>
+    /// <summary>Violet, as when one of you is down.</summary>
     Violet,
 
     /// <summary>Grey: broken.</summary>
     Grey,
 
-    /// <summary>Cold: the grey of broken, gone colder.</summary>
+    /// <summary>Cold: a colder grey than broken.</summary>
     Cold,
 
     /// <summary>A flash of gold.</summary>

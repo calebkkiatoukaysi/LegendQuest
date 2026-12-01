@@ -1,7 +1,7 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Where a room's way out is: off one end of the floor, or up or down a stair standing somewhere along it.
+/// Where a room's exit is: off one end of the floor, or a stair up or down somewhere along it.
 /// </summary>
 public enum ExitSide
 {
@@ -11,9 +11,9 @@ public enum ExitSide
     /// <summary>Off the right end of the room.</summary>
     East,
 
-    /// <summary>Up a stair, at an x along the floor.</summary>
+    /// <summary>A stair up, at an x along the floor.</summary>
     Up,
 
-    /// <summary>Down a stair, at an x along the floor.</summary>
+    /// <summary>A stair down, at an x along the floor.</summary>
     Down,
 }

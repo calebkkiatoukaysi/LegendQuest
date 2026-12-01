@@ -9,7 +9,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.StateManagement;
 
 /// <summary>
-/// Keeps the stack of screens, updates and draws them, and gives the input to the top one.
+/// Holds the stack of screens, updates and draws them, and sends input to the top one.
 /// </summary>
 public class ScreenManager : DrawableGameComponent
 {
@@ -21,14 +21,14 @@ public class ScreenManager : DrawableGameComponent
     /// <summary>A SpriteBatch shared by every screen.</summary>
     public SpriteBatch SpriteBatch { get; private set; }
 
-    /// <summary>One white pixel, stretched out for fades and veils.</summary>
+    /// <summary>One white pixel, stretched for fades and veils.</summary>
     public Texture2D BlankTexture { get; private set; }
 
-    /// <summary>The keyboard, mouse and gamepads, read once a frame here and handed to the top screen.</summary>
+    /// <summary>Keyboard, mouse and gamepads, read once a frame and passed to the top screen.</summary>
     public InputState Input { get; } = new();
 
-    /// <summary>Whether the top screen still gets input when the window isn't in front.</summary>
-    /// <remarks>Off when you play. The proof run turns it on since it plays itself, usually with the window behind everything else.</remarks>
+    /// <summary>Whether the top screen still gets input when the window isn't focused.</summary>
+    /// <remarks>Off in normal play. The proof run turns it on since it plays itself, usually behind other windows.</remarks>
     public bool IgnoreWindowFocus { get; set; }
 
     /// <summary>Constructs a new ScreenManager.</summary>
@@ -42,7 +42,7 @@ public class ScreenManager : DrawableGameComponent
         _isInitialized = true;
     }
 
-    /// <summary>Loads the shared batch and pixel, then has every screen that's already added load too.</summary>
+    /// <summary>Loads the shared batch and pixel, then loads any screens already added.</summary>
     protected override void LoadContent()
     {
         SpriteBatch = new SpriteBatch(GraphicsDevice);
@@ -115,13 +115,13 @@ public class ScreenManager : DrawableGameComponent
         screen.ScreenManager = this;
         screen.IsExiting = false;
 
-        // If the graphics device is ready the screen can load right away.
+        // If the graphics device is ready, the screen can load right away.
         if (_isInitialized) screen.Activate();
 
         _screens.Add(screen);
     }
 
-    /// <summary>Takes a screen off the stack right away. Screens usually call ExitScreen instead so they fade out first.</summary>
+    /// <summary>Removes a screen from the stack right away. Screens usually call ExitScreen instead so they fade out first.</summary>
     /// <param name="screen">The screen to remove.</param>
     public void RemoveScreen(GameScreen screen)
     {
@@ -139,8 +139,8 @@ public class ScreenManager : DrawableGameComponent
     /// <returns>A copy, so it's safe to exit screens while looping over it.</returns>
     public GameScreen[] GetScreens() => _screens.ToArray();
 
-    /// <summary>Draws black over the whole screen. Used for the fades.</summary>
-    /// <param name="alpha">How black, from 0 to 1.</param>
+    /// <summary>Draws black over the whole screen. Used for fades.</summary>
+    /// <param name="alpha">Opacity, 0 to 1.</param>
     public void FadeBackBufferToBlack(float alpha)
     {
         if (alpha <= 0f) return;

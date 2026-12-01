@@ -5,50 +5,48 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// A cast bar: what someone's winding up, filling as it comes, with its icon at its left end, its
-/// name in it and the time left at its right.
+/// A cast bar: fills up as the cast progresses, with the icon on the left, the spell name inside,
+/// and the time left on the right.
 /// </summary>
 /// <remarks>
-/// The leader's fills gold, over the hotbar. A foe's fills ember orange when it can be stopped,
-/// and steel grey with a small lock at its end when it can't, so the eye knows at once whether
-/// an interrupt is worth it. A stopped cast shows full and red with INTERRUPTED for as long as the
-/// screen keeps it up. A bright line marks the fill's leading edge.
+/// The leader's bar fills gold, above the hotbar. An enemy's bar is orange when it can be
+/// interrupted, and grey with a small lock when it can't, so you can tell at a glance whether to
+/// interrupt. An interrupted cast shows full and red with INTERRUPTED for as long as the screen
+/// keeps it. A bright line marks the fill's leading edge.
 /// </remarks>
 public static class CastBar
 {
-    /// <summary>The fills: the party's, a foe's that can be stopped, one that can't, and one stopped.</summary>
+    /// <summary>Fill colors: party, interruptible enemy, uninterruptible enemy, interrupted.</summary>
     public static readonly Color PartyFill = new(240, 196, 90);
     public static readonly Color FoeFill = new(246, 132, 52);
     public static readonly Color LockedFill = new(150, 152, 170);
     public static readonly Color StoppedFill = new(196, 46, 46);
 
-    /// <summary>What a stopped cast says.</summary>
+    /// <summary>Text shown for an interrupted cast.</summary>
     private const string Stopped = "INTERRUPTED";
 
-    /// <summary>How far in from the bar's ends its words go, in screen pixels.</summary>
+    /// <summary>Text inset from the bar ends, in screen pixels.</summary>
     private const int TextInset = 6;
 
-    /// <summary>How tall a cast bar has to be for its icon at its left end: an icon at its own size and an edge.</summary>
+    /// <summary>Minimum bar height to fit the icon: native icon size plus an edge.</summary>
     public const int IconRoom = 26;
 
-    /// <summary>Whether a cast's icon goes at the bar's left end: it has one, and there's room.</summary>
-    /// <param name="cast">The cast.</param>
-    /// <param name="area">The whole cast bar.</param>
+    /// <summary>Whether the cast's icon is drawn: it has one, and the bar is tall enough.</summary>
     public static bool HasIcon(CastView cast, Rectangle area) => cast.IconId is not null && area.Height >= IconRoom;
 
-    /// <summary>The bar itself, past the icon at its left end (the bar's height square).</summary>
-    /// <param name="area">The whole cast bar, icon included.</param>
+    /// <summary>The bar itself, after the square icon area on the left.</summary>
+    /// <param name="area">Whole cast bar, icon included.</param>
     /// <param name="icon">Whether there's an icon.</param>
     public static Rectangle Bar(Rectangle area, bool icon) =>
         icon ? new Rectangle(area.X + area.Height + 2, area.Y, area.Width - area.Height - 2, area.Height) : area;
 
-    /// <summary>Draws the bar, its fill and its icon. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="area">Where, icon included, in screen pixels. Its height is the icon's size.</param>
+    /// <summary>Draws the bar, fill and icon. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="area">Bar area with icon, in screen pixels. Its height is the icon size.</param>
     /// <param name="cast">The cast.</param>
-    /// <param name="foe">Whether it's a foe's.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="foe">Whether it's an enemy's cast.</param>
+    /// <param name="alpha">Opacity.</param>
     public static void DrawArt(SpriteBatch spriteBatch, HudKit kit, Rectangle area, CastView cast, bool foe, float alpha)
     {
         if (cast is null) return;
@@ -75,12 +73,7 @@ public static class CastBar
         if (foe && !cast.Interruptible && !cast.Interrupted) DrawLock(spriteBatch, kit, new Point(bar.Right + 3, bar.Center.Y), alpha);
     }
 
-    /// <summary>Writes the cast's name in the bar and its time left at the right. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="area">Where, icon included.</param>
-    /// <param name="cast">The cast.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the cast name in the bar and the time left on the right. Use a linear-sampled batch after DrawArt.</summary>
     public static void DrawWords(SpriteBatch spriteBatch, HudKit kit, Rectangle area, CastView cast, float alpha)
     {
         if (cast is null) return;
@@ -92,7 +85,7 @@ public static class CastBar
             HudKit.Outlined(spriteBatch, kit.Small, HudKit.Seconds(cast.Left), new Vector2(bar.Right - TextInset, middle), Palette.Bone * alpha, alpha, align: 1f, middle: true);
     }
 
-    /// <summary>A small padlock, its left middle at a point: a cast nothing can stop.</summary>
+    /// <summary>Draws a small padlock with its left middle at a point, for an uninterruptible cast.</summary>
     private static void DrawLock(SpriteBatch spriteBatch, HudKit kit, Point at, float alpha)
     {
         Color steel = new Color(214, 218, 236) * alpha, dark = HudKit.BarEdge * alpha;

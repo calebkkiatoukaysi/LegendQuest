@@ -7,17 +7,17 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// Someone in a real-time fight: a party member, a guest, a foe or a summon. Where they stand, how
-/// hurt they are, their Focus, their auras, what they're doing and their timers.
+/// Someone in a real-time fight: a party member, guest, foe or summon. Holds their position, HP,
+/// Focus, auras, current action and timers.
 /// </summary>
 /// <remarks>
-/// The engine (Battle) changes it; the screen and the AI only read it. Hit points are the fighter's
-/// own for the length of the fight: Battle.ApplyToParty writes the party's back when it's over. Every
-/// time is fight time in milliseconds (Battle.NowMs); every distance is world pixels.
+/// Battle changes it; the screen and AI only read it. HP is the fighter's own during the fight, and
+/// Battle.ApplyToParty writes the party's back afterward. All times are fight time in ms
+/// (Battle.NowMs) and all distances are world pixels.
 /// </remarks>
 public sealed class Fighter
 {
-    /// <summary>The most Focus anyone holds.</summary>
+    /// <summary>Max Focus.</summary>
     public const int MaxFocus = 100;
 
     internal readonly List<Aura> AuraList = new();
@@ -38,7 +38,7 @@ public sealed class Fighter
     internal readonly HashSet<Fighter> HurtBy = new();
     internal readonly Dictionary<Aura, bool> SanctuarySaves = new();
 
-    /// <summary>Sets a fighter up; Battle fills in the rest.</summary>
+    /// <summary>Creates a fighter. Battle fills in the rest.</summary>
     internal Fighter(string id, string name, Side side, FighterKind kind, int index)
     {
         Id = id;
@@ -48,39 +48,39 @@ public sealed class Fighter
         Index = index;
     }
 
-    // Who.
+    // Identity.
 
-    /// <summary>Who they are: a party member's origin id, the foe's npc id or a made-up one.</summary>
+    /// <summary>A party member's origin id, a foe's npc id, or a made-up one.</summary>
     public string Id { get; }
 
-    /// <summary>What they're called on screen.</summary>
+    /// <summary>Display name.</summary>
     public string Name { get; }
 
-    /// <summary>Which side they fight on.</summary>
+    /// <summary>Their side.</summary>
     public Side Side { get; }
 
-    /// <summary>What they are to the fight.</summary>
+    /// <summary>Their role in the fight.</summary>
     public FighterKind Kind { get; }
 
-    /// <summary>Their place in Battle.Fighters, which is also the order everything is done in each tick.</summary>
+    /// <summary>Their index in Battle.Fighters, which is also the update order each tick.</summary>
     public int Index { get; }
 
-    /// <summary>Their class, for a party member or a companion guest; null for a stat block.</summary>
+    /// <summary>Their class, for a party member or companion guest. Null for a stat block.</summary>
     public ClassId? ClassId { get; internal set; }
 
-    /// <summary>Their stat block's id, for a foe, a summon or a stat-block guest; null for a party member.</summary>
+    /// <summary>Their stat block id, for a foe, summon or stat block guest. Null for a party member.</summary>
     public string EnemyId => Enemy?.Id;
 
-    /// <summary>The party member they are, or null.</summary>
+    /// <summary>Their party member, or null.</summary>
     public PartyMember Member { get; internal set; }
 
-    /// <summary>The stat block they fight from, or null.</summary>
+    /// <summary>Their stat block, or null.</summary>
     public EnemyDefinition Enemy { get; internal set; }
 
     /// <summary>Their level.</summary>
     public int Level { get; internal set; } = 1;
 
-    /// <summary>Their rank in their class, 1 to 10 (10 for a stat block, which has every skill it has).</summary>
+    /// <summary>Their class rank, 1 to 10 (10 for stat blocks, which have all their skills).</summary>
     public int Rank { get; internal set; } = ClassRanks.MaxRank;
 
     /// <summary>Their ability scores.</summary>
@@ -89,7 +89,7 @@ public sealed class Fighter
     /// <summary>Their proficiency bonus.</summary>
     public int Proficiency { get; internal set; } = 2;
 
-    // Where.
+    // Position.
 
     /// <summary>Where their feet are, in world pixels.</summary>
     public Vector2 Position { get; internal set; }
@@ -97,27 +97,27 @@ public sealed class Fighter
     /// <summary>Which way they face: +1 to the right, -1 to the left.</summary>
     public int Facing { get; internal set; } = 1;
 
-    /// <summary>How much further than their feet their body reaches, for reach and areas: a big foe's bulk.</summary>
+    /// <summary>How far past their feet their body reaches, for reach and areas (a big foe's bulk).</summary>
     public float Size { get; internal set; }
 
-    /// <summary>When they next look for a freer spot round their target, if they're crowded (Battle.Resettle).</summary>
+    /// <summary>When they next look for a freer spot around their target if crowded (Battle.Resettle).</summary>
     internal int ResettleAtMs { get; set; }
 
-    /// <summary>Where they're walking to, or null if they're standing.</summary>
+    /// <summary>Where they're walking to, or null if standing still.</summary>
     public Vector2? Goal { get; internal set; }
 
-    /// <summary>Where they started the fight, for a foe pulled too far from home.</summary>
+    /// <summary>Their starting position, for foes pulled too far from home.</summary>
     public Vector2 Home { get; internal set; }
 
-    // How hurt.
+    // Health.
 
-    /// <summary>Their hit points.</summary>
+    /// <summary>Current HP.</summary>
     public int Hp { get; internal set; }
 
-    /// <summary>The most hit points they can have.</summary>
+    /// <summary>Max HP.</summary>
     public int MaxHp { get; internal set; }
 
-    /// <summary>Their temporary hit points: every shield aura's, added up.</summary>
+    /// <summary>Temporary HP: the total of all shield auras.</summary>
     public int TempHp
     {
         get
@@ -132,272 +132,272 @@ public sealed class Fighter
     /// <summary>Their Focus, 0 to 100.</summary>
     public int Focus => FocusMilli / 1000;
 
-    /// <summary>Their Focus in thousandths, so a second's regeneration can be paid a tick at a time.</summary>
+    /// <summary>Focus in thousandths, so per-second regen can be paid per tick.</summary>
     internal int FocusMilli { get; set; }
 
-    /// <summary>The auras on them, in the order they went on.</summary>
+    /// <summary>Auras on them, in the order applied.</summary>
     public IReadOnlyList<Aura> Auras => AuraList;
 
-    /// <summary>Whether they're at 0 and on the ground: a Downed party member (or a knocked-out one in a brawl).</summary>
+    /// <summary>True if at 0 and on the ground: a Downed party member (or knocked out in a brawl).</summary>
     public bool IsDown { get; internal set; }
 
-    /// <summary>Whether they're dead (a foe) or have fallen for the rest of the fight (a party member who failed three death saves).</summary>
+    /// <summary>True if dead (a foe) or out for the fight (a party member who failed three death saves).</summary>
     public bool IsDead { get; internal set; }
 
-    /// <summary>Whether they've left the fight standing: a guest who fell back, a foe who yielded or was knocked out in a brawl, a summon whose time was up.</summary>
+    /// <summary>True if they left the fight alive: a guest who dropped out, a foe who yielded or was knocked out in a brawl, a summon that timed out.</summary>
     public bool HasLeft { get; internal set; }
 
-    /// <summary>Whether they're out of it for now: down, dead or gone.</summary>
+    /// <summary>True if out of the fight for now: down, dead or gone.</summary>
     public bool IsOut => IsDown || IsDead || HasLeft || !Present;
 
-    /// <summary>Whether they're standing and in it.</summary>
+    /// <summary>True if standing and in the fight.</summary>
     public bool IsStanding => !IsOut;
 
-    /// <summary>Whether they've arrived: false for a wave or a guest that hasn't come yet.</summary>
+    /// <summary>True once they've arrived. False for a wave or guest that hasn't come yet.</summary>
     public bool Present { get; internal set; } = true;
 
-    /// <summary>A Downed party member's death saves made.</summary>
+    /// <summary>Successful death saves while Downed.</summary>
     public int DeathSuccesses { get; internal set; }
 
-    /// <summary>A Downed party member's death saves failed.</summary>
+    /// <summary>Failed death saves while Downed.</summary>
     public int DeathFailures { get; internal set; }
 
-    /// <summary>Whether a Downed party member is stable: no more death saves, still down.</summary>
+    /// <summary>True if Downed and stable: no more death saves, but still down.</summary>
     public bool Stable { get; internal set; }
 
-    /// <summary>How many times they've been Downed this fight.</summary>
+    /// <summary>Times Downed this fight.</summary>
     public int Downs { get; internal set; }
 
-    // What they're doing.
+    // Current action.
 
     /// <summary>Who they're fighting (or healing), or null.</summary>
     public Fighter Target { get; internal set; }
 
-    /// <summary>Whether their auto attack is on.</summary>
+    /// <summary>True if their auto attack is on.</summary>
     public bool AutoAttackOn { get; internal set; }
 
-    /// <summary>How long until their auto attack comes round; 0 when it's ready and waiting for them to be free and in reach.</summary>
+    /// <summary>Time until their next auto attack. 0 when it's ready and waiting for them to be free and in reach.</summary>
     public int SwingLeftMs { get; internal set; }
 
-    /// <summary>Their auto attack's whole interval, after haste.</summary>
+    /// <summary>Full auto attack interval after haste.</summary>
     public int SwingTotalMs { get; internal set; }
 
-    /// <summary>What they're casting or winding up, for the cast bar and the telegraph, or null.</summary>
+    /// <summary>What they're casting or winding up, for the cast bar and telegraph, or null.</summary>
     public CastView Casting => Action is { } a && (a.CastUntilMs > 0 || a.TelegraphUntilMs > 0) && !a.InMotion
         ? new CastView(a.Skill.Id, a.Skill.Name, a.CastStartMs, a.CastUntilMs > 0 ? a.CastUntilMs : a.TelegraphUntilMs, a.Skill.Interruptible, a.TelegraphUntilMs > 0)
         : null;
 
-    /// <summary>The clip they're playing for their current move, or null.</summary>
+    /// <summary>The animation clip for their current move, or null.</summary>
     public string CurrentMotion { get; internal set; }
 
-    /// <summary>When CurrentMotion started, in fight time.</summary>
+    /// <summary>Fight time CurrentMotion started.</summary>
     public int MotionStartMs { get; internal set; }
 
-    /// <summary>How they fight, for their auto attack's clips and sounds.</summary>
+    /// <summary>How they fight, for auto attack clips and sounds.</summary>
     public WeaponKind WeaponKind { get; internal set; }
 
-    /// <summary>The form they've taken (Wild Shape), or null.</summary>
+    /// <summary>Their current form (Wild Shape), or null.</summary>
     public FormDefinition Form { get; internal set; }
 
-    /// <summary>When their form ends, in fight time.</summary>
+    /// <summary>Fight time their form ends.</summary>
     internal int FormUntilMs { get; set; }
 
-    /// <summary>Whether they've vanished from sight (a smoke bomb): nobody can target them.</summary>
+    /// <summary>True if vanished (a smoke bomb). Nobody can target them.</summary>
     public bool Vanished => VanishUntilMs > 0;
 
-    /// <summary>When they step out of the smoke, or 0.</summary>
+    /// <summary>Fight time they come out of the smoke, or 0.</summary>
     internal int VanishUntilMs { get; set; }
 
-    /// <summary>The boss phase they're in, 1 for the first (or for anyone without phases).</summary>
+    /// <summary>Current boss phase. 1 for the first (or for anyone without phases).</summary>
     public int Phase { get; internal set; } = 1;
 
-    /// <summary>When the GCD ends for them, in fight time.</summary>
+    /// <summary>Fight time their GCD ends.</summary>
     public int GcdUntilMs { get; internal set; }
 
-    /// <summary>How long their last GCD was, for the sweep.</summary>
+    /// <summary>Length of their last GCD, for the sweep.</summary>
     public int GcdTotalMs { get; internal set; }
 
-    /// <summary>When the bonus skills' short lockout ends.</summary>
+    /// <summary>Fight time the bonus skill lockout ends.</summary>
     internal int BonusUntilMs { get; set; }
 
-    /// <summary>When the potion is ready again.</summary>
+    /// <summary>Fight time the potion is ready again.</summary>
     public int PotionReadyMs { get; internal set; }
 
-    /// <summary>The ally they're helping up, while they channel it.</summary>
+    /// <summary>The ally they're helping up, while channeling.</summary>
     public Fighter Helping { get; internal set; }
 
-    /// <summary>When the help channel finishes.</summary>
+    /// <summary>Fight time the Help channel finishes.</summary>
     internal int HelpUntilMs { get; set; }
 
-    /// <summary>The move in progress, from its cast or wind-up to its last blow.</summary>
+    /// <summary>The move in progress, from cast or wind-up to its last hit.</summary>
     internal ActionState Action { get; set; }
 
-    /// <summary>What they've been told to do and haven't done yet: walk somewhere, use a skill once in reach, help someone up.</summary>
+    /// <summary>An unfinished order: walk somewhere, use a skill once in reach, or help someone up.</summary>
     internal Order Order { get; set; }
 
-    /// <summary>Whether the next action skill they use starts no cooldown (Action Surge, Command).</summary>
+    /// <summary>True if their next action skill starts no cooldown (Action Surge, Command).</summary>
     internal bool NextActionFree { get; set; }
 
     /// <summary>The concentration skill they're keeping up, or null.</summary>
     internal SkillDefinition Concentrating { get; set; }
 
-    /// <summary>How many auto-attack swings they've made, for the clip's 1, 2, 3.</summary>
+    /// <summary>Auto attack swings so far, for the clip's 1, 2, 3.</summary>
     internal int Swings { get; set; }
 
-    /// <summary>When damage last made them save to keep their concentration: at most one such save a turn.</summary>
+    /// <summary>Last time damage forced a concentration save. At most one per turn.</summary>
     internal int LastConcentrationSaveMs { get; set; } = -100000;
 
-    /// <summary>The last moment anyone hit them, for a foe's reset.</summary>
+    /// <summary>Last time anyone hit them, for foe resets.</summary>
     internal int LastHurtMs { get; set; }
 
-    /// <summary>The last moment they were hit by an ally of whoever's asking, for Sneak Attack: by side.</summary>
+    /// <summary>Last time the party hit them, for Sneak Attack.</summary>
     internal int LastHitByPartyMs { get; set; } = -100000;
 
-    /// <summary>The last moment a foe hit them.</summary>
+    /// <summary>Last time a foe hit them.</summary>
     internal int LastHitByFoesMs { get; set; } = -100000;
 
-    /// <summary>The last moment their Sneak Attack landed, for its once every 3 s.</summary>
+    /// <summary>Last time their Sneak Attack landed, for its once every 3 s limit.</summary>
     internal int LastSneakMs { get; set; } = -100000;
 
-    /// <summary>When the next death save is rolled.</summary>
+    /// <summary>Fight time of the next death save.</summary>
     internal int NextDeathSaveMs { get; set; }
 
-    /// <summary>The next moment their AI thinks.</summary>
+    /// <summary>Fight time their AI next thinks.</summary>
     internal int NextThinkMs { get; set; }
 
-    /// <summary>A decision their AI has made and will act on after its reaction delay.</summary>
+    /// <summary>A decision their AI made that it will act on after the reaction delay.</summary>
     internal BattleCommand Pending { get; set; }
 
-    /// <summary>When Pending is acted on.</summary>
+    /// <summary>Fight time Pending is acted on.</summary>
     internal int PendingAtMs { get; set; }
 
-    /// <summary>Whether they walk after their target to keep it in reach (set by targeting a foe, cleared by walking somewhere).</summary>
+    /// <summary>True if they follow their target to stay in reach. Set by targeting a foe, cleared by walking somewhere.</summary>
     internal bool Chase { get; set; }
 
-    /// <summary>The next moment their AI may step away from a foe in melee, so a ranged fighter doesn't spend the fight running.</summary>
+    /// <summary>Next time their AI may step away from a melee foe, so ranged fighters don't spend the whole fight running.</summary>
     internal int KiteReadyMs { get; set; }
 
-    /// <summary>A foe walking home to reset: it ignores everyone until it's there.</summary>
+    /// <summary>True for a foe walking home to reset. It ignores everyone until it gets there.</summary>
     internal bool Resetting { get; set; }
 
-    /// <summary>When it started walking home to reset.</summary>
+    /// <summary>Fight time it started walking home to reset.</summary>
     internal int ResetFromMs { get; set; }
 
-    /// <summary>The bar they had before they took on a form, to put back when it ends.</summary>
+    /// <summary>Their bar from before a form, restored when it ends.</summary>
     internal List<SkillDefinition> SavedBar { get; set; }
 
-    /// <summary>A summon's end, in fight time, or 0.</summary>
+    /// <summary>Fight time a summon leaves, or 0.</summary>
     internal int LeavesAtMs { get; set; }
 
-    /// <summary>Who called a summon in.</summary>
+    /// <summary>Who summoned this summon.</summary>
     internal Fighter Summoner { get; set; }
 
-    /// <summary>The time their Focus last ticked for the per-turn bonuses (rank 7, Arcane Recovery).</summary>
+    /// <summary>Next time per-turn Focus bonuses tick (rank 7, Arcane Recovery).</summary>
     internal int NextTurnMs { get; set; } = 3000;
 
-    /// <summary>The stat block's skills, by id, that a phase can add to and take from.</summary>
+    /// <summary>Stat block skill ids that a phase can add to or remove from.</summary>
     internal List<string> FoeSkills { get; } = new();
 
-    // Their numbers, worked out once as they join.
+    // Numbers worked out once when they join.
 
-    /// <summary>Their AC with everything on (before auras).</summary>
+    /// <summary>AC with all gear (before auras).</summary>
     public int BaseAc { get; internal set; }
 
-    /// <summary>How much of their AC their Dexterity gives, for dodges.</summary>
+    /// <summary>AC from DEX, for dodges.</summary>
     internal int DexAc { get; set; }
 
-    /// <summary>How much of their AC their shield gives, for blocks.</summary>
+    /// <summary>AC from their shield, for blocks.</summary>
     internal int ShieldAc { get; set; }
 
-    /// <summary>Their main attack: the weapon in hand, or a stat block's first attack.</summary>
+    /// <summary>Main attack: the weapon in hand, or a stat block's first attack.</summary>
     internal AttackProfile MainAttack { get; set; }
 
-    /// <summary>A stat block's attacks, in order: a Multiattack's combo.</summary>
+    /// <summary>A stat block's attacks in order (the Multiattack combo).</summary>
     internal IReadOnlyList<AttackProfile> Attacks { get; set; } = Array.Empty<AttackProfile>();
 
     /// <summary>The ability their spells and skills use.</summary>
     internal Ability CastingAbility { get; set; } = Ability.Strength;
 
-    /// <summary>What they add to a spell attack, before proficiency.</summary>
+    /// <summary>Spell attack bonus before proficiency.</summary>
     internal int SpellAttackExtra { get; set; }
 
-    /// <summary>The swing interval of their auto before haste.</summary>
+    /// <summary>Auto attack interval before haste.</summary>
     internal int BaseSwingMs { get; set; } = WeaponKinds.SwingMs;
 
-    /// <summary>The Focus model they fill by.</summary>
+    /// <summary>Their Focus model.</summary>
     public FocusModel FocusModel { get; internal set; }
 
-    /// <summary>The threat they make, in percent.</summary>
+    /// <summary>Threat multiplier in percent.</summary>
     internal int ThreatPct { get; set; } = 100;
 
-    /// <summary>How fast they walk, in world pixels a second, before auras.</summary>
+    /// <summary>Walk speed in world pixels per second, before auras.</summary>
     internal float WalkSpeed { get; set; } = 72f;
 
-    /// <summary>Whether they fight from range: archers and casters keep their distance.</summary>
+    /// <summary>True if they fight at range. Archers and casters keep their distance.</summary>
     public bool Ranged { get; internal set; }
 
-    /// <summary>Whether they're one of the party's healers, to the AI.</summary>
+    /// <summary>True if the AI treats them as a healer.</summary>
     internal bool Healer { get; set; }
 
-    /// <summary>Whether they're a defender, to the AI: they taunt and stand in front.</summary>
+    /// <summary>True if the AI treats them as a defender: they taunt and stand in front.</summary>
     internal bool Defender { get; set; }
 
-    // What they've done, for the simulator.
+    // Stats for the simulator.
 
     /// <summary>Damage they've dealt this fight.</summary>
     public int DamageDone { get; internal set; }
 
-    /// <summary>Healing they've done this fight (to others and themselves, what landed).</summary>
+    /// <summary>Healing done this fight (to others and themselves, actual amount).</summary>
     public int HealingDone { get; internal set; }
 
     /// <summary>Damage they've taken this fight.</summary>
     public int DamageTaken { get; internal set; }
 
-    /// <summary>How long they've been the top of some foe's threat, in milliseconds.</summary>
+    /// <summary>Time spent at the top of a foe's threat table, in ms.</summary>
     public int ThreatHeldMs { get; internal set; }
 
-    /// <summary>Every skill they've used this fight, by id, and how often.</summary>
+    /// <summary>Every skill used this fight, by id, with counts.</summary>
     public Dictionary<string, int> Uses { get; } = new(StringComparer.Ordinal);
 
-    /// <summary>Their bar's skills in order: the auto first, then the skills and the ultimate they have the rank for (or a form's).</summary>
+    /// <summary>Bar skills in order: auto first, then skills and ultimate they have the rank for (or a form's).</summary>
     public IReadOnlyList<SkillDefinition> Skills => BarSkills;
 
-    /// <summary>Their passives they have the rank for.</summary>
+    /// <summary>Passives they have the rank for.</summary>
     public IReadOnlyList<SkillDefinition> Passives => PassiveSkills;
 
     /// <summary>Their auto attack.</summary>
     public SkillDefinition Auto { get; internal set; }
 
-    /// <summary>The share of their hit points left, 0 to 1.</summary>
+    /// <summary>Share of HP left, 0 to 1.</summary>
     public double HpShare => MaxHp <= 0 ? 0 : Hp / (double)MaxHp;
 
     /// <inheritdoc/>
     public override string ToString() => $"{Name} ({Id})";
 }
 
-/// <summary>What a fighter is casting or winding up, as the cast bar and the ground marker show it.</summary>
+/// <summary>What a fighter is casting or winding up, for the cast bar and ground marker.</summary>
 /// <param name="SkillId">The skill.</param>
 /// <param name="Name">Its name, for the bar.</param>
 /// <param name="StartMs">When it started.</param>
-/// <param name="ImpactMs">When the cast or the wind-up finishes and the move begins.</param>
-/// <param name="Interruptible">Whether it can be stopped.</param>
-/// <param name="Telegraph">Whether it's a foe's telegraph rather than a cast.</param>
+/// <param name="ImpactMs">When the cast or wind-up finishes and the move starts.</param>
+/// <param name="Interruptible">True if it can be interrupted.</param>
+/// <param name="Telegraph">True for a foe telegraph instead of a cast.</param>
 public sealed record CastView(string SkillId, string Name, int StartMs, int ImpactMs, bool Interruptible, bool Telegraph);
 
-/// <summary>One line of a foe's threat table.</summary>
+/// <summary>One entry in a foe's threat table.</summary>
 public sealed class ThreatEntry
 {
-    /// <summary>Puts someone on the table.</summary>
+    /// <summary>Adds someone to the table.</summary>
     internal ThreatEntry(Fighter who) => Who = who;
 
-    /// <summary>Who.</summary>
+    /// <summary>The fighter.</summary>
     public Fighter Who { get; }
 
-    /// <summary>How much threat they've made on this foe.</summary>
+    /// <summary>Threat they've built on this foe.</summary>
     public double Value { get; internal set; }
 }
 
-/// <summary>A move in progress, from its cast or wind-up to its last blow.</summary>
+/// <summary>A move in progress, from cast or wind-up to its last hit.</summary>
 internal sealed class ActionState
 {
     public SkillDefinition Skill;
@@ -419,7 +419,7 @@ internal sealed class ActionState
     public bool Echo;
 }
 
-/// <summary>A reaction a fighter has armed, waiting for its trigger.</summary>
+/// <summary>An armed reaction waiting for its trigger.</summary>
 internal sealed class Armed
 {
     public SkillDefinition Skill;
@@ -435,7 +435,7 @@ internal sealed class Rider
     public int UntilMs;
 }
 
-/// <summary>What a fighter has been told to do.</summary>
+/// <summary>An order a fighter has been given.</summary>
 internal sealed class Order
 {
     public CommandKind Kind;

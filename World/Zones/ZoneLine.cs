@@ -6,43 +6,42 @@ using System.Text;
 namespace LegendQuest.World;
 
 /// <summary>
-/// One line of a zone file, split up: the words before its =, and what comes after, cut at each ·
-/// into the line's body and its fields.
+/// One zone file line, split up: the words before the =, and what's after it, split at each ·
+/// into the body and fields.
 /// </summary>
 /// <remarks>
-/// A zone file's line is head = body · field · field. A field is a word on its own (mark) or a key
-/// and the rest of the field as its value (gold 15, patrol 400 1200); a value in double quotes has
-/// them taken off. The loader takes each field it knows out as it goes, then calls Done, which
-/// throws if anything's left, the way the tile maps' loader caught a typo. A ; outside quotes is a
-/// comment, taken off before the line gets here.
+/// A zone file line is head = body · field · field. A field is a single word (mark) or a key plus
+/// a value (gold 15, patrol 400 1200); double quotes around a value are removed. The loader takes
+/// out each field it knows, then calls Done, which throws if anything is left over, like the old
+/// map loader caught typos. A ; outside quotes starts a comment, removed before the line gets here.
 /// </remarks>
 internal sealed class ZoneLine
 {
-    /// <summary>What separates the body and the fields: a middle dot.</summary>
+    /// <summary>Separator between the body and fields: a middle dot.</summary>
     internal const char Separator = '·';
 
     private readonly string _file;
     private readonly Dictionary<string, string> _fields = new();
 
-    /// <summary>Which line of the file it is, for the errors.</summary>
+    /// <summary>Line number in the file, for errors.</summary>
     public int Line { get; }
 
-    /// <summary>Its first word, in lower case: a setting or a kind of object.</summary>
+    /// <summary>Its first word in lower case: a setting or an object kind.</summary>
     public string Key { get; }
 
-    /// <summary>Every word before its =, Key first.</summary>
+    /// <summary>Every word before the =, Key first.</summary>
     public IReadOnlyList<string> Head { get; }
 
-    /// <summary>Everything after its =, trimmed, or null if it hasn't one.</summary>
+    /// <summary>Everything after the =, trimmed, or null if there's no =.</summary>
     public string Body { get; }
 
-    /// <summary>Body cut at each · outside quotes, each trimmed. Empty if there's no body.</summary>
+    /// <summary>Body split at each · outside quotes, each trimmed. Empty if there's no body.</summary>
     public IReadOnlyList<string> Segments { get; }
 
-    /// <summary>Splits a line up.</summary>
-    /// <param name="file">The file, as errors call it: Zones/docks.txt.</param>
-    /// <param name="number">Which line it is.</param>
-    /// <param name="text">The line, trimmed, its comment off.</param>
+    /// <summary>Splits a line.</summary>
+    /// <param name="file">The file name used in errors: Zones/docks.txt.</param>
+    /// <param name="number">The line number.</param>
+    /// <param name="text">The line, trimmed, with its comment removed.</param>
     public ZoneLine(string file, int number, string text)
     {
         _file = file;
@@ -60,8 +59,8 @@ internal sealed class ZoneLine
         Segments = Body is null ? Array.Empty<string>() : Split(Body);
     }
 
-    /// <summary>Reads Segments from one on as key value fields, for the getters below to take out.</summary>
-    /// <param name="first">The first segment that's a field (the ones before it are the body's).</param>
+    /// <summary>Reads Segments from this index on as key-value fields for the getters below.</summary>
+    /// <param name="first">The first segment that's a field (earlier ones are the body).</param>
     public void TakeFields(int first)
     {
         for (int i = first; i < Segments.Count; i++)
@@ -78,7 +77,7 @@ internal sealed class ZoneLine
         }
     }
 
-    /// <summary>Takes a field's value out, or returns null if the line hasn't got it.</summary>
+    /// <summary>Takes out a field's value, or null if the line doesn't have it.</summary>
     /// <param name="key">The field.</param>
     public string Text(string key)
     {
@@ -86,12 +85,12 @@ internal sealed class ZoneLine
         return value ?? throw Fail($"{key} needs a value");
     }
 
-    /// <summary>Takes out a field that has to be there.</summary>
+    /// <summary>Takes out a required field.</summary>
     /// <param name="key">The field.</param>
-    /// <param name="kind">What the line is, for the message.</param>
+    /// <param name="kind">What the line is, for the error.</param>
     public string Required(string key, string kind) => Text(key) ?? throw Fail($"a {kind} has to set {key}");
 
-    /// <summary>Takes out a field that's a word on its own, like mark, and says whether it was there.</summary>
+    /// <summary>Takes out a single-word field like mark, and returns whether it was there.</summary>
     /// <param name="key">The field.</param>
     public bool Flag(string key)
     {
@@ -99,14 +98,14 @@ internal sealed class ZoneLine
         return value is null ? true : throw Fail($"{key} is a word on its own, with nothing after it");
     }
 
-    /// <summary>Takes out a yes or no, or returns the fallback if it isn't set.</summary>
+    /// <summary>Takes out a yes or no, or the fallback if not set.</summary>
     /// <param name="key">The field.</param>
-    /// <param name="fallback">What it is when the line doesn't set it.</param>
+    /// <param name="fallback">Value when the line doesn't set it.</param>
     public bool YesNo(string key, bool fallback) => Text(key) is string text ? ReadYesNo(text, key) : fallback;
 
-    /// <summary>Takes out a number from 0 up, or returns the fallback if it isn't set.</summary>
+    /// <summary>Takes out a number 0 or higher, or the fallback if not set.</summary>
     /// <param name="key">The field.</param>
-    /// <param name="fallback">What it is when the line doesn't set it.</param>
+    /// <param name="fallback">Value when the line doesn't set it.</param>
     public float Number(string key, float fallback)
     {
         string text = Text(key);
@@ -115,18 +114,18 @@ internal sealed class ZoneLine
         return value >= 0f ? value : throw Fail($"{key} can't be less than 0");
     }
 
-    /// <summary>Takes out a field that's several numbers, like patrol 400 1200, or returns null if it isn't set.</summary>
+    /// <summary>Takes out a multi-number field like patrol 400 1200, or null if not set.</summary>
     /// <param name="key">The field.</param>
-    /// <param name="count">How many numbers it has to be.</param>
+    /// <param name="count">How many numbers it must have.</param>
     public float[] Numbers(string key, int count) => Text(key) is string text ? ReadNumbers(text, key, count) : null;
 
     /// <summary>Takes out when and unless, which most objects can have.</summary>
     public MapPresence Presence() => new(Text("when"), Text("unless"));
 
-    /// <summary>Checks every field on the line got used.</summary>
+    /// <summary>Checks every field on the line was used.</summary>
     /// <param name="kind">What the line is.</param>
-    /// <param name="allowed">The fields its kind has, for the message.</param>
-    /// <exception cref="InvalidOperationException">If one didn't, which means it's spelled wrong or on the wrong kind.</exception>
+    /// <param name="allowed">The fields its kind allows, for the error.</param>
+    /// <exception cref="InvalidOperationException">If one wasn't, meaning it's misspelled or on the wrong kind.</exception>
     public void Done(string kind, string allowed)
     {
         if (_fields.Count == 0) return;
@@ -134,8 +133,8 @@ internal sealed class ZoneLine
     }
 
     /// <summary>Reads a yes or no.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What it is, for the message.</param>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What it is, for the error.</param>
     public bool ReadYesNo(string text, string what) => text.ToLowerInvariant() switch
     {
         "yes" or "true" => true,
@@ -143,9 +142,9 @@ internal sealed class ZoneLine
         _ => throw Fail($"{what} has to be yes or no, not {text}"),
     };
 
-    /// <summary>Reads a number, any number but not infinity or NaN.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What it is, for the message.</param>
+    /// <summary>Reads a number. Anything except infinity or NaN.</summary>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What it is, for the error.</param>
     public float ReadNumber(string text, string what)
     {
         if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) || !float.IsFinite(value))
@@ -153,10 +152,10 @@ internal sealed class ZoneLine
         return value;
     }
 
-    /// <summary>Reads several numbers between spaces.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What they are, for the message.</param>
-    /// <param name="count">How many there have to be.</param>
+    /// <summary>Reads several space-separated numbers.</summary>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What they are, for the error.</param>
+    /// <param name="count">How many there must be.</param>
     public float[] ReadNumbers(string text, string what, int count)
     {
         string[] parts = text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
@@ -167,10 +166,10 @@ internal sealed class ZoneLine
         return numbers;
     }
 
-    /// <summary>Reads a whole number from a lowest value up.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What it is, for the message.</param>
-    /// <param name="least">The lowest it can be.</param>
+    /// <summary>Reads an integer at or above a minimum.</summary>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What it is, for the error.</param>
+    /// <param name="least">The minimum.</param>
     public int ReadWhole(string text, string what, int least = 0)
     {
         if (!int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int value))
@@ -178,9 +177,9 @@ internal sealed class ZoneLine
         return value >= least ? value : throw Fail($"{what} has to be {least} or more, not {text}");
     }
 
-    /// <summary>Checks something is one word: an id, a name, a prop.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What it is, for the message.</param>
+    /// <summary>Checks something is a single word: an id, a name, a prop.</summary>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What it is, for the error.</param>
     public string ReadWord(string text, string what)
     {
         if (string.IsNullOrEmpty(text) || text.Contains('"')) throw Fail($"{what} has to be one word, not {text}");
@@ -189,9 +188,9 @@ internal sealed class ZoneLine
         return text;
     }
 
-    /// <summary>Takes the double quotes off a value that has to have them, like a door's name.</summary>
-    /// <param name="text">What the file says.</param>
-    /// <param name="what">What it is, for the message.</param>
+    /// <summary>Removes the double quotes from a value that must have them, like a door's name.</summary>
+    /// <param name="text">The file's text.</param>
+    /// <param name="what">What it is, for the error.</param>
     public string Unquote(string text, string what)
     {
         if (text.Length < 3 || text[0] != '"' || text[^1] != '"' || text[1..^1].Contains('"'))
@@ -200,11 +199,11 @@ internal sealed class ZoneLine
     }
 
     /// <summary>An error about this line.</summary>
-    /// <param name="message">What's wrong with it.</param>
+    /// <param name="message">What's wrong.</param>
     public InvalidOperationException Fail(string message) => ZoneLoader.Fail(_file, Line, message);
 
-    /// <summary>Where a character first comes outside double quotes, or -1.</summary>
-    /// <param name="text">The text to look in.</param>
+    /// <summary>Index of the first occurrence of a character outside double quotes, or -1.</summary>
+    /// <param name="text">The text to search.</param>
     /// <param name="c">The character.</param>
     internal static int OutsideQuotes(string text, char c)
     {
@@ -217,7 +216,7 @@ internal sealed class ZoneLine
         return -1;
     }
 
-    /// <summary>Cuts a line's body at each separator outside quotes, trimming each piece.</summary>
+    /// <summary>Splits a line's body at each separator outside quotes, trimming each piece.</summary>
     private List<string> Split(string body)
     {
         var parts = new List<string>();

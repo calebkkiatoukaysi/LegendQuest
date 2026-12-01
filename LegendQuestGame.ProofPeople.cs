@@ -11,15 +11,12 @@ using LegendQuest.StateManagement;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's People part (--proof dir People): the new art direction's sprites (PeopleArt) as the
-/// game draws them, so a converted sheet can be checked by eye. Each sheet is a grid of real walkers,
-/// each stepped through a clip to a time, labelled with the clip, so it shows which frame the game
-/// picks for what: a named character (Sera) standing, walking, jogging, talking, ready, winding up,
-/// striking, casting, blocking, hurt, down and winning, and facing left; the heroes (both bases, a
-/// Stoneborn and a Hearthling, recoloured, with hair); a standing townsperson (Tomas); and the
-/// player's portraits put together from their parts, every expression, with the HUD's bust.
-/// Whoever has no sheet is drawn as before, so on a checkout without ChatGPT's sheets this shows the
-/// figures from parts.
+/// People part of the proof run (--proof dir People). Draws the PeopleArt sprites the way the game
+/// does so converted sheets can be checked by eye. Each sheet is a grid of walkers, each stepped to
+/// a time in a clip and labeled. Shows Sera in every clip and facing left, the heroes (both bases,
+/// a Stoneborn and a Hearthling, recolored, with hair), a townsperson (Tomas), and the player's
+/// portraits in every expression with the HUD bust.
+/// Anyone without a sheet is drawn from parts, so without ChatGPT's sheets this shows the old figures.
 /// </summary>
 public partial class LegendQuestGame
 {
@@ -115,7 +112,7 @@ public partial class LegendQuestGame
             _sheets.Add(("hero-male", Grid(() => new WalkerSprite { Art = ImportedArt.For(man), WeaponKind = "one-hand" }), null));
             _sheets.Add(("hero-female", Grid(() => new WalkerSprite { Art = ImportedArt.For(woman), WeaponKind = "one-hand" }), null));
 
-            // The four heroes side by side, standing and striking, for their heights and colours.
+            // The four heroes side by side, standing and striking, to compare heights and colors.
             var line = new List<Cell>();
             PartyMember[] heroes = { man, woman, stone, hearth };
             string[] names = { "human man", "sylvan woman", "stoneborn", "hearthling" };
@@ -128,7 +125,7 @@ public partial class LegendQuestGame
             }
             _sheets.Add(("heroes", line, new List<PartyMember>(heroes)));
 
-            // A townsperson: standing, a blink, talking, walking.
+            // A townsperson: standing, blinking, talking, walking.
             var town = new List<Cell>();
             (string Clip, float Time, string Label)[] standing = { (null, 1f, "stand"), (null, 0.05f, "blink?"), ("talk", 0.4f, "talk"), ("walk", 0.1f, "step"), ("walk", 0.4f, "step 2"), (null, 0.5f, "facing left") };
             for (int i = 0; i < standing.Length; i++)
@@ -167,7 +164,7 @@ public partial class LegendQuestGame
             if (cell.Clip is string clip)
             {
                 walker.InFight = !walking && clip != "talk";
-                // A townsperson steps while they're walking; anyone else plays the clip.
+                // Townspeople step while walking. Everyone else plays the clip.
                 if (walking && walker.People is { Standing: true }) walker.IsWalking = true;
                 else if (walker.PlayMove(clip, hold: true) is null) walker.PlayMove("auto-one-hand-1", hold: true);
             }
@@ -191,7 +188,7 @@ public partial class LegendQuestGame
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
             if (portraits is not null)
             {
-                // Each hero's portrait in every expression it has, and the HUD's bust of it.
+                // Each hero's portrait in every expression, plus the HUD bust.
                 for (int p = 0; p < portraits.Count; p++)
                 {
                     PartyMember who = portraits[p];

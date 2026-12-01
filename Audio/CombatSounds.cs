@@ -4,22 +4,21 @@ using System.Collections.Generic;
 namespace LegendQuest.Audio;
 
 /// <summary>
-/// The real-time fight's sounds by key, and how each one is played: which weapon family or spell
-/// school a key belongs to, how far its pitch may wander, whether it ducks the music, and how far
-/// into a swing its whoosh is loudest.
+/// Real-time combat sounds by key, and how each is played: its weapon family or spell school, how
+/// much its pitch varies, whether it ducks the music, and when in a swing its whoosh peaks.
 /// </summary>
 /// <remarks>
-/// A key is a kebab string (hit-axe, cast-fire, crit). Every key has takes 1 to 3 at
+/// Keys are kebab-case strings (hit-axe, cast-fire, crit). Each key has takes 1 to 3 at
 /// Content/Sfx/Combat/&lt;key&gt;-&lt;take&gt;.wav, built by tools/generate_audio.py, and
-/// AudioManager.PlayCombat turns through them. README "Music and sound" says when each one plays.
-/// No MonoGame types here, so the screens and the engine can both ask it things.
+/// AudioManager.PlayCombat cycles through them. The README's "Music and sound" section says when
+/// each plays. No MonoGame types here, so both screens and the engine can use it.
 /// </remarks>
 public static class CombatSounds
 {
-    /// <summary>How many takes of each sound there are on disk.</summary>
+    /// <summary>Number of takes of each sound on disk.</summary>
     public const int Takes = 3;
 
-    /// <summary>The folder under Content the takes are in.</summary>
+    /// <summary>The folder under Content with the takes.</summary>
     public const string Folder = "Sfx/Combat/";
 
     /// <summary>The weapon families, each with a swing-&lt;family&gt; and a hit-&lt;family&gt;.</summary>
@@ -34,7 +33,7 @@ public static class CombatSounds
         "fire", "frost", "lightning", "radiant", "necrotic", "force", "psychic", "nature", "thunder", "poison", "blood",
     };
 
-    /// <summary>The sounds that aren't a family's or a school's.</summary>
+    /// <summary>Sounds that don't belong to a family or school.</summary>
     public static readonly IReadOnlyList<string> Others = new[]
     {
         "crit", "block", "dodge", "miss", "heal", "buff", "debuff", "aura-tick", "telegraph", "boss-phase",
@@ -45,30 +44,30 @@ public static class CombatSounds
     /// <summary>Every key, in the order the generator builds them.</summary>
     public static IReadOnlyList<string> Keys { get; } = BuildKeys();
 
-    /// <summary>The keys whose pitch stays put: they're tuned to the battle music, so nudging them would put them out of tune with it.</summary>
+    /// <summary>Keys with fixed pitch. They're tuned to the battle music, so shifting them would put them out of tune.</summary>
     private static readonly HashSet<string> Tuned = new()
     {
         "crit", "heal", "buff", "cast-radiant", "impact-radiant", "cooldown-ready", "level-up", "victory", "defeat",
         "soul-link", "revive", "boss-phase", "debuff", "cast-necrotic", "impact-necrotic", "cast-nature",
     };
 
-    /// <summary>The keys that duck the music for a moment, so they land.</summary>
+    /// <summary>Keys that briefly duck the music so they stand out.</summary>
     private static readonly HashSet<string> Big = new()
     {
         "crit", "boss-phase", "knockdown", "soul-link", "impact-thunder", "level-up", "death", "downed",
     };
 
-    /// <summary>The UI's keys: very little pitch movement, since a click that changes every press sounds broken.</summary>
+    /// <summary>UI keys: barely any pitch change, since a click that changes every press sounds broken.</summary>
     private static readonly HashSet<string> Interface = new() { "ui-press", "ui-denied" };
 
-    /// <summary>How far into each family's swing its whoosh is loudest, in milliseconds. tools/generate_audio.py's SWING_LEAD builds them that way.</summary>
+    /// <summary>When each family's whoosh peaks after the swing starts, in ms. tools/generate_audio.py builds them this way (SWING_LEAD).</summary>
     private static readonly Dictionary<string, int> Leads = new()
     {
         ["light-blade"] = 80, ["heavy-blade"] = 140, ["axe"] = 140, ["blunt"] = 160, ["polearm"] = 100,
         ["bow"] = 0, ["crossbow"] = 0, ["unarmed"] = 70, ["claw"] = 70, ["bite"] = 100,
     };
 
-    /// <summary>The weapon family of each weapon in ItemCatalog, by its id (or the base a named weapon is made on).</summary>
+    /// <summary>Weapon family for each ItemCatalog weapon id (or the base a named weapon uses).</summary>
     private static readonly Dictionary<string, string> WeaponFamilies = new()
     {
         ["dagger"] = "light-blade", ["shortsword"] = "light-blade", ["rapier"] = "light-blade", ["scimitar"] = "light-blade",
@@ -80,7 +79,7 @@ public static class CombatSounds
         ["light-crossbow"] = "crossbow",
     };
 
-    /// <summary>The family for each of the engine's weapon kinds (Story/11-combat.md), for a fighter with no item to go by.</summary>
+    /// <summary>Family for each engine weapon kind (Story/11-combat.md), for a fighter with no item.</summary>
     private static readonly Dictionary<string, string> KindFamilies = new()
     {
         ["one-hand"] = "light-blade", ["two-hand"] = "heavy-blade", ["polearm"] = "polearm", ["dagger"] = "light-blade",
@@ -88,14 +87,12 @@ public static class CombatSounds
     };
 
     /// <summary>Whether a key is one of the combat sounds.</summary>
-    /// <param name="key">The key.</param>
     public static bool IsKey(string key) => key is not null && KeySet.Contains(key);
 
     private static readonly HashSet<string> KeySet = new(BuildKeys());
 
-    /// <summary>How far either way the pitch of a key is nudged each time it plays (1 is an octave).</summary>
-    /// <remarks>Blows and swings wander most, 0.08 (about a semitone), the rest 0.05, the bar's clicks 0.02, and anything tuned to the music not at all.</remarks>
-    /// <param name="key">The key.</param>
+    /// <summary>How far the pitch can shift either way each time it plays (1 is an octave).</summary>
+    /// <remarks>Blows and swings vary most, 0.08 (about a semitone), others 0.05, hotbar clicks 0.02, and music-tuned sounds not at all.</remarks>
     public static float PitchSpread(string key)
     {
         if (Tuned.Contains(key)) return 0f;
@@ -105,26 +102,21 @@ public static class CombatSounds
     }
 
     /// <summary>Whether a key ducks the music when it plays.</summary>
-    /// <param name="key">The key.</param>
     public static bool Ducks(string key) => Big.Contains(key);
 
-    /// <summary>How long before the blow lands to start a family's swing, so its whoosh peaks on the impact. 0 for bows and crossbows, whose swing is the shot, played on release.</summary>
-    /// <param name="family">One of Families.</param>
+    /// <summary>How long before the hit to start a family's swing so the whoosh peaks on impact. 0 for bows and crossbows, which play on release.</summary>
     public static int SwingLeadMs(string family) => family is not null && Leads.TryGetValue(family, out int ms) ? ms : 0;
 
-    /// <summary>The family of a weapon, from its item id or the base it's made on (ItemDefinition.Base ?? Id). Null gives unarmed.</summary>
-    /// <param name="weapon">The weapon's id or base, or null for bare hands.</param>
+    /// <summary>A weapon's family from its item id or base (ItemDefinition.Base ?? Id). Null means unarmed.</summary>
     public static string FamilyOfWeapon(string weapon) =>
         weapon is not null && WeaponFamilies.TryGetValue(weapon, out string family) ? family : "unarmed";
 
-    /// <summary>The family for one of the engine's weapon kinds (one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow).</summary>
-    /// <param name="kind">The weapon kind.</param>
+    /// <summary>The family for an engine weapon kind (one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow).</summary>
     public static string FamilyOfKind(string kind) =>
         kind is not null && KindFamilies.TryGetValue(kind, out string family) ? family : "unarmed";
 
-    /// <summary>The spell school a damage type sounds like, or null for the three weapon types (their sound comes from the weapon).</summary>
-    /// <remarks>Cold sounds as frost and acid as poison; there's no separate acid sound.</remarks>
-    /// <param name="type">The damage type.</param>
+    /// <summary>The spell school a damage type sounds like, or null for the three weapon types (the weapon makes the sound).</summary>
+    /// <remarks>Cold uses frost and acid uses poison. There's no separate acid sound.</remarks>
     public static string SchoolOf(DamageType type) => type switch
     {
         DamageType.Fire => "fire",
@@ -140,19 +132,15 @@ public static class CombatSounds
     };
 
     /// <summary>The swing key for a family.</summary>
-    /// <param name="family">One of Families.</param>
     public static string Swing(string family) => "swing-" + family;
 
     /// <summary>The hit key for a family.</summary>
-    /// <param name="family">One of Families.</param>
     public static string Hit(string family) => "hit-" + family;
 
     /// <summary>The cast key for a school.</summary>
-    /// <param name="school">One of Schools.</param>
     public static string Cast(string school) => "cast-" + school;
 
     /// <summary>The impact key for a school.</summary>
-    /// <param name="school">One of Schools.</param>
     public static string Impact(string school) => "impact-" + school;
 
     private static List<string> BuildKeys()

@@ -5,57 +5,56 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// One conversation: who it's with, when it can happen, and every line of it.
+/// One conversation: who it's with, when it can happen, and all its lines.
 /// </summary>
 /// <remarks>
-/// Data only, no state; DialogueRunner plays it against a game. Talking to someone on a map picks
-/// their first script whose Needs are all set and whose Unless aren't. The script's scene ids are
-/// the story's, lowercased (A1-C1-01 is a1-c1-01), so a line can be found from the script.
+/// Data only. DialogueRunner plays it against a game. Talking to someone on a map picks their first
+/// script whose Needs are all set and whose Unless flags aren't. Scene ids match the story's,
+/// lowercased (A1-C1-01 is a1-c1-01), so a line can be traced back to the script.
 /// </remarks>
 public sealed class DialogueScript
 {
-    /// <summary>Where a line or an option goes to end the conversation.</summary>
+    /// <summary>The target that ends the conversation.</summary>
     public const string End = "end";
 
-    /// <summary>The most options a question can have. The panel has room for four.</summary>
+    /// <summary>Max options per question. The panel has room for four.</summary>
     private const int MostOptions = 4;
 
-    /// <summary>The fewest options a question can have. One isn't a question.</summary>
+    /// <summary>Min options per question. One isn't a question.</summary>
     private const int FewestOptions = 2;
 
-    /// <summary>The highest DC a check can have. Anything over 30 is impossible in 5e.</summary>
+    /// <summary>Highest allowed DC. Anything over 30 is impossible in 5e.</summary>
     private const int HighestDc = 30;
 
-    /// <summary>What it's called. Triggers, scenes and other scripts start it by this.</summary>
+    /// <summary>Its id. Triggers, scenes and other scripts start it by this.</summary>
     public required string Id { get; init; }
 
-    /// <summary>The id of the person on a map it's with, or null if only a trigger, a scene or another script starts it.</summary>
+    /// <summary>The map character it's with, or null if only a trigger, scene or another script starts it.</summary>
     public string With { get; init; }
 
-    /// <summary>Flags that have to be set for talking to them to start it.</summary>
+    /// <summary>Flags that must be set for talking to them to start it.</summary>
     public IReadOnlyList<string> Needs { get; init; } = new string[0];
 
-    /// <summary>Flags that stop talking to them starting it. A script that sets one of these only plays once.</summary>
+    /// <summary>Flags that stop it from starting. A script that sets one of these only plays once.</summary>
     public IReadOnlyList<string> Unless { get; init; } = new string[0];
 
-    /// <summary>The marker over whoever it's with, while talking to them would start it: a gold "!" for work or a quest, a red one for an event, or none.</summary>
+    /// <summary>The marker over the character while this would start: a gold "!" for work or a quest, a red one for an event, or none.</summary>
     public MarkerKind Marker { get; init; }
 
-    /// <summary>The zone it happens in, by its id in ZoneCatalog, or null for one that isn't in a zone (the creation screen's).</summary>
-    /// <remarks>Only for the start-up check, which looks for the spawns and the people its cues name on it. Whatever map it's played over is the one its cues play on.</remarks>
+    /// <summary>The zone it happens in (ZoneCatalog id), or null if it's not in a zone (like the creation screen's).</summary>
+    /// <remarks>Only used by the startup check, which looks for the spawns and people its cues name. At runtime the cues play on whatever map it's played over.</remarks>
     public string Map { get; init; }
 
     /// <summary>Every line, in order. It starts on the first.</summary>
     public required IReadOnlyList<DialogueNode> Nodes { get; init; }
 
-    /// <summary>What happens on the stage after the last line, in order: the cue lines under it in the script. They play once the last line's put away, before the conversation goes.</summary>
+    /// <summary>Stage cues after the last line, in order (the cue lines below it in the script). They play once the last line closes, before the conversation ends.</summary>
     public IReadOnlyList<StageCue> Closing { get; init; } = new StageCue[0];
 
-    /// <summary>Each node's place in Nodes, by id, built by Validate.</summary>
+    /// <summary>Each node's index in Nodes by id. Built by Validate.</summary>
     private Dictionary<string, int> _index;
 
     /// <summary>Whether it can start with these flags set.</summary>
-    /// <param name="flags">The game's flags.</param>
     public bool CanStart(ISet<string> flags)
     {
         foreach (string flag in Needs)
@@ -65,19 +64,18 @@ public sealed class DialogueScript
         return true;
     }
 
-    /// <summary>Where a node is in Nodes.</summary>
+    /// <summary>A node's index in Nodes.</summary>
     /// <param name="id">The node's id.</param>
-    /// <returns>Its place, or -1 for End.</returns>
+    /// <returns>Its index, or -1 for End.</returns>
     public int IndexOf(string id) => id == End ? -1 : _index[id];
 
-    /// <summary>Checks the script can be played as written, and indexes it.</summary>
+    /// <summary>Checks the script can be played as written, and builds the index.</summary>
     /// <remarks>
-    /// Throws on purpose, like the Black Box's. Every fault here is a typo that would otherwise only
-    /// show up halfway through a conversation in front of a player: a Next pointing nowhere, a
-    /// question with one option, a check with nowhere to go, an effect naming a meter that isn't one,
-    /// a face that isn't one of the thirteen, a cue with a verb nothing knows.
+    /// Throws on purpose, like The Black Box's. Each fault is a typo that would otherwise only show up
+    /// mid-conversation: a Next pointing nowhere, a question with one option, a check with nowhere to
+    /// go, an effect with an unknown meter, an unknown expression, a cue with an unknown verb.
     /// </remarks>
-    /// <exception cref="InvalidOperationException">If it couldn't be played as written.</exception>
+    /// <exception cref="InvalidOperationException">If it can't be played as written.</exception>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(Id)) throw new InvalidOperationException("A script has no id.");
@@ -136,14 +134,14 @@ public sealed class DialogueScript
         CheckCues("the closing", Closing);
     }
 
-    /// <summary>Throws if a target names a line that isn't there. Null and End are fine.</summary>
+    /// <summary>Throws if a target points to a line that doesn't exist. Null and End are fine.</summary>
     private void CheckTarget(string where, string what, string target)
     {
         if (target is not null && target != End && !_index.ContainsKey(target))
             throw Fail($"{where} has a {what} of {target}, and there's no line called that");
     }
 
-    /// <summary>Throws if any condition or effect is badly formed.</summary>
+    /// <summary>Throws if any condition or effect is malformed.</summary>
     private void CheckAll(string where, IReadOnlyList<DialogueCondition> conditions, IReadOnlyList<DialogueEffect> effects)
     {
         foreach (DialogueCondition condition in conditions)
@@ -152,13 +150,13 @@ public sealed class DialogueScript
             if (effect.Problem() is string problem) throw Fail($"{where} has an effect that {problem}");
     }
 
-    /// <summary>Throws if any cue is badly formed.</summary>
+    /// <summary>Throws if any cue is malformed.</summary>
     private void CheckCues(string where, IReadOnlyList<StageCue> cues)
     {
         foreach (StageCue cue in cues)
             if (cue.Problem() is string problem) throw Fail($"{where} has a cue that {problem}");
     }
 
-    /// <summary>The exception for a fault, with the script's id on the front.</summary>
+    /// <summary>The exception for a fault, prefixed with the script's id.</summary>
     private InvalidOperationException Fail(string message) => new($"Dialogue {Id}: {message}.");
 }

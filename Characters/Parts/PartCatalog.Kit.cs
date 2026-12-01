@@ -6,34 +6,33 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The pixel look's figures from the pixel kit (PixelKit): which of an outfit's parts the kit has
-/// native pixel art for on its build, and the converted painting of the rest.
+/// Pixel look figures from the pixel kit (PixelKit): which outfit parts the kit has native pixel
+/// art for on this build, plus the converted painting for the rest.
 /// </summary>
 /// <remarks>
 /// <para>
-/// It falls back slot by slot (with no body drawn for the build, the whole figure is converted
-/// from the painting as before). The cape and what each hand holds are each the kit's if it has
-/// them, else the painting's, converted. The body goes with the armor: the kit's body under the
-/// kit's armor, or the painted body under their own painted armor, since painted clothes are cut
-/// to the painted body and a pixel-art one would show at their edges. The head is likewise all one
-/// or all the other, since a painted hairstyle doesn't sit on a pixel-art skull: the kit's when
-/// it has the face, the hair or helm, and any beard, ears or horns; an earring or a scar the kit
-/// hasn't is just left off a kit head.
+/// Falls back slot by slot. If the kit has no body for the build, the whole figure is converted
+/// from the painting like before. The cape and each hand use the kit's part if it has one, else the
+/// converted painting. The body matches the armor: kit body under kit armor, or painted body under
+/// painted armor, since painted clothes are cut to the painted body and would show a pixel body at
+/// the edges. The head is also all one or the other, since a painted hairstyle doesn't fit a pixel
+/// skull. It's the kit's when the kit has the face, hair or helm, and any beard, ears or horns.
+/// Earrings or scars the kit doesn't have are just left off.
 /// </para>
 /// <para>
-/// The painting's parts are put together again for this at the build's own morph (PixelKit.Snap),
-/// so they sit on the kit's joints, and converted on their own, so the kit's colours stay exact.
+/// The painted parts are rebuilt at the build's morph (PixelKit.Snap) so they sit on the kit's
+/// joints, and converted separately so the kit's colors stay exact.
 /// </para>
 /// </remarks>
 public static partial class PartCatalog
 {
-    /// <summary>The extras small enough to leave off a kit head that hasn't them: jewellery and marks on the skin.</summary>
+    /// <summary>Extras small enough to drop from a kit head that doesn't have them: jewelry and skin marks.</summary>
     private static bool SmallExtra(string id) => id.StartsWith("jewel-", StringComparison.Ordinal) || id.StartsWith("skin-", StringComparison.Ordinal);
 
-    /// <summary>Whether a part is the painted catalogue's or the pixel kit's: for what someone wears in the pixel look.</summary>
+    /// <summary>Whether a part exists in the painted catalog or the pixel kit. Used for what someone wears in the pixel look.</summary>
     private static bool HasEither(string id) => Has(id) || PixelKit.Has(id);
 
-    /// <summary>An outfit's figure from the kit, with the converted painting of what the kit hasn't; null if the kit hasn't its build.</summary>
+    /// <summary>An outfit's figure from the kit, with converted painting for whatever the kit lacks. Null if the kit doesn't have the build.</summary>
     /// <param name="outfit">The outfit.</param>
     /// <param name="baseId">The base it's on.</param>
     private static PixelRig KitRig(Outfit outfit, string baseId)
@@ -47,8 +46,8 @@ public static partial class PartCatalog
         var painted = new List<PartImage>();
         PartImage face = Part(outfit.Face);
 
-        // The armor: the kit's, else their own painted, else the stand-in (the kit's, else the painted);
-        // and the body under it, the kit's or the painted to match.
+        // The armor: the kit's, else their painted one, else the stand-in (kit's, else painted).
+        // The body under it matches (kit or painted).
         PartImage armor = Part(outfit.Armor);
         string standIn = StandIns.FirstOrDefault(id => Kit(id) && (id.EndsWith("-f", StringComparison.Ordinal) == (baseId == "base-female")));
         PartImage paintedArmor = armor is not null && armor.Base == baseId ? armor : standIn is null ? StandIn(baseId) : null;
@@ -61,7 +60,7 @@ public static partial class PartCatalog
             painted.AddRange(Drawn(paintedArmor));
         }
 
-        // The head, all the kit's or all the painting's.
+        // The head is all kit or all painting.
         string helm = OnBase(outfit.KitHelm ?? outfit.Helm, baseId);
         var extras = new List<string>();
         foreach (string extra in outfit.Extras) extras.Add(OnBase(extra, baseId));
@@ -90,7 +89,7 @@ public static partial class PartCatalog
             else if (Part(own) is PartImage held) painted.AddRange(Drawn(held));
         }
 
-        // With no skin picked, the painting's is the face's own: the kit's nearest.
+        // With no skin picked, use the face's own painted skin: the kit's closest one.
         Tints tints = outfit.Tints;
         if (tints.Skin is null && face is not null)
             tints = tints with { Skin = new Color(Vector3.Clamp(new Vector3(b.Skin[0], b.Skin[1], b.Skin[2]) / 255f * face.SkinRatio, Vector3.Zero, Vector3.One)) };
@@ -109,12 +108,12 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// An outfit standing still as pixel art, for a menu in the pixel look (the inventory): its
-    /// figure as a room draws it at rest (PixelPoser), blown up a whole number of times with hard
-    /// edges so every art pixel stays a clean square. The last few are kept with the painted ones.
+    /// An outfit standing still as pixel art, for menus in the pixel look (the inventory). Drawn like a
+    /// room draws it at rest (PixelPoser), scaled up by a whole number with hard edges so every art
+    /// pixel stays square. The last few are cached with the painted ones.
     /// </summary>
     /// <param name="outfit">The outfit.</param>
-    /// <param name="zoom">How many screen pixels an art pixel is across.</param>
+    /// <param name="zoom">Screen pixels per art pixel.</param>
     public static Standing PixelPicture(Outfit outfit, int zoom)
     {
         if (_device is null || outfit is null || zoom < 1) return null;
@@ -151,8 +150,8 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// What the pixel kit draws in a slot when it isn't what the painted look does: the part the
-    /// outfit would have there if the kit's parts counted as made, or null when that's the same.
+    /// What the pixel kit draws in a slot when it differs from the painted look: the part the outfit
+    /// would have if kit parts counted, or null when it's the same.
     /// </summary>
     private static string KitOnly(string kit, string painted) => kit == painted || !PixelKit.Has(kit) ? null : kit;
 }

@@ -4,25 +4,25 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LegendQuest.Particles;
 
-/// <summary>The shapes the fight's effects are drawn with (EffectTextures makes each).</summary>
+/// <summary>Shapes used to draw fight effects (EffectTextures makes each).</summary>
 public enum EffectShape
 {
     /// <summary>A soft round dot of light, brightest in the middle.</summary>
     Dot,
 
-    /// <summary>A soft line, long across: a spark's streak, a ray.</summary>
+    /// <summary>A soft wide line: a spark's streak, a ray.</summary>
     Streak,
 
     /// <summary>A sharp four-sided splinter: ice, glass, a thorn.</summary>
     Shard,
 
-    /// <summary>A thin ring: a shockwave, a ripple, a bubble.</summary>
+    /// <summary>A thin ring: shockwave, ripple, bubble.</summary>
     Ring,
 
-    /// <summary>A four-pointed flare: a glint, the white of an impact.</summary>
+    /// <summary>A four-pointed flare: a glint, the white flash of an impact.</summary>
     Star,
 
-    /// <summary>A crescent, its bright edge on the outside: the arc a blade cuts through the air at the moment it lands.</summary>
+    /// <summary>A crescent with its bright edge outside: the arc a blade cuts when it lands.</summary>
     Slash,
 
     /// <summary>A soft lumpy puff: smoke, dust, a wisp.</summary>
@@ -33,22 +33,21 @@ public enum EffectShape
 }
 
 /// <summary>
-/// The pictures the fight's impacts, bursts and projectiles are drawn with, made in code when the
-/// fight's effects load, so there's no art to import or credit: every one is white (premultiplied,
-/// so drawing it in a colour gives that colour) and drawn smooth and additive, the way light is.
+/// Textures for fight impacts, bursts and projectiles, generated in code when fight effects load,
+/// so there's no art to import or credit. All white (premultiplied, so tinting gives that color),
+/// drawn smooth and additive like light.
 /// </summary>
 /// <remarks>
-/// Each is worked out pixel by pixel from a formula: a dot is a Gaussian, a streak a Gaussian
-/// stretched four to one, a shard a diamond with a hard edge, a ring a thin band of a Gaussian
-/// round a circle, a star two crossed streaks and a dot, the slash a crescent between two circles
-/// that's brightest along its outer edge and fades toward its tips, a puff a few overlapping dots
-/// placed by a fixed seed, and a leaf a pointed oval. They're the same on every run.
+/// Each pixel comes from a formula: dot is a Gaussian, streak a Gaussian stretched 4:1, shard a
+/// hard-edged diamond, ring a thin Gaussian band around a circle, star two crossed streaks and a
+/// dot, slash a crescent between two circles (brightest on the outer edge, fading at the tips),
+/// puff a few overlapping dots from a fixed seed, leaf a pointed oval. Same result every run.
 /// </remarks>
 public sealed class EffectTextures : IDisposable
 {
     private readonly Texture2D[] _textures;
 
-    /// <summary>Makes every shape on a device.</summary>
+    /// <summary>Creates every shape on a device.</summary>
     public EffectTextures(GraphicsDevice device)
     {
         _textures = new Texture2D[Enum.GetValues<EffectShape>().Length];
@@ -63,16 +62,16 @@ public sealed class EffectTextures : IDisposable
         _textures[(int)EffectShape.Leaf] = Make(device, 16, 10, (x, y) => Edge(1f - (x * x + MathF.Pow(MathF.Abs(y) / (1f - 0.7f * MathF.Abs(x)), 2f))) * (0.8f + 0.2f * MathF.Sign(-y)));
     }
 
-    /// <summary>A shape's picture.</summary>
+    /// <summary>A shape's texture.</summary>
     public Texture2D this[EffectShape shape] => _textures[(int)shape];
 
-    /// <summary>Lets go of every picture.</summary>
+    /// <summary>Disposes every texture.</summary>
     public void Dispose()
     {
         foreach (Texture2D texture in _textures) texture?.Dispose();
     }
 
-    /// <summary>A picture of a size, each pixel's strength from a formula over -1 to 1 across and down.</summary>
+    /// <summary>Makes a texture where each pixel's strength comes from a formula over -1 to 1 in x and y.</summary>
     private static Texture2D Make(GraphicsDevice device, int width, int height, Func<float, float, float> strength)
     {
         var pixels = new Color[width * height];
@@ -98,11 +97,11 @@ public sealed class EffectTextures : IDisposable
     /// <summary>A hard edge softened over a pixel or so.</summary>
     private static float Edge(float inside) => MathHelper.Clamp(inside * 8f, 0f, 1f);
 
-    /// <summary>The slash: between a circle and a smaller one set below it, bright at the outer edge, fading to each tip.</summary>
+    /// <summary>The slash: between a circle and a smaller one below it, bright on the outer edge, fading to each tip.</summary>
     private static float Crescent(float x, float y)
     {
-        // In the picture's own pixels (128 by 64): the outer circle's middle is the bottom middle, and
-        // the inner one's lower still and bigger, so the band between them thins to a point each end.
+        // In texture pixels (128x64): the outer circle is centered at the bottom middle, the inner one is
+        // lower and bigger, so the band between them thins to a point at each end.
         float px = x * 64f, py = (y + 1f) * 32f;
         float outer = Len(px, py - 64f), inner = Len(px, py - 96f);
         if (outer > 62f || inner < 86f) return 0f;
@@ -112,7 +111,7 @@ public sealed class EffectTextures : IDisposable
         return (0.3f * body + 0.9f * rim) * tips;
     }
 
-    /// <summary>A puff: a handful of soft dots round the middle, from a fixed seed.</summary>
+    /// <summary>A puff: a few soft dots around the middle, from a fixed seed.</summary>
     private static float Puff(float x, float y)
     {
         float a = 0f;

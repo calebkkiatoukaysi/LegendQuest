@@ -10,11 +10,11 @@ using LegendQuest.Combat;
 
 namespace LegendQuest.Characters;
 
-/// <summary>A character's sprite sheet in the new art direction, ready to draw: a row of frames facing right.</summary>
+/// <summary>A character's sprite sheet in the new art style, ready to draw: a row of frames facing right.</summary>
 /// <param name="Texture">The frames, side by side.</param>
-/// <param name="Frames">How many: 16 (moves then fight), 8 (moves only) or 4 (a townsperson's stand, blink, talk and step).</param>
-/// <param name="Frame">How big one frame is, in texels (an art pixel each).</param>
-/// <param name="Feet">Where the feet are in a frame, in texels.</param>
+/// <param name="Frames">Frame count: 16 (moves then fight), 8 (moves only) or 4 (a townsperson's stand, blink, talk and step).</param>
+/// <param name="Frame">Frame size, in texels (one art pixel each).</param>
+/// <param name="Feet">Feet position in a frame, in texels.</param>
 public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vector2 Feet)
 {
     /// <summary>Whether it's a townsperson's four standing frames.</summary>
@@ -22,37 +22,37 @@ public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vec
 }
 
 /// <summary>
-/// The people's own sprites (docs/characters-for-ChatGPT.md): each character painted whole by ChatGPT in
+/// Character sprites (docs/characters-for-ChatGPT.md): each character painted whole by ChatGPT in
 /// the style of their dialogue portrait, cut by tools/pixel/cut_character.py into Content/People/v2,
-/// one sheet per character, with people.json saying what's there.
+/// one sheet each, listed in people.json.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Whoever has a sheet is drawn as it (WalkerSprite.DrawPeople) instead of their figure from parts,
-/// whose skeleton still plays every clip, so the fight's timing and events are unchanged; whoever
-/// hasn't is drawn as before. A walker finds its sheet through its Art: ImportedArt tags each figure
-/// it hands out with whose it is (an id, or a party member), here.
+/// Anyone with a sheet is drawn from it (WalkerSprite.DrawPeople) instead of their parts figure. The
+/// skeleton still plays every clip, so fight timing and events don't change. Anyone without one is
+/// drawn as before. A walker finds its sheet through its Art: ImportedArt tags each figure it hands
+/// out with who it belongs to (an id or a party member).
 /// </para>
 /// <para>
-/// The player and the Soul-Bound are drawn as their class's hero sheet (hero-&lt;class&gt;-&lt;base&gt;),
-/// painted bald in four fixed skin tones with blue irises: recoloured to the skin and eyes they picked,
-/// with their hairstyle's grey layer tinted their hair colour and moved onto each frame's head, and,
-/// for a Stoneborn or a Hearthling, made shorter by taking rows out under the head (never by scaling).
-/// Each look's sheet is made once and kept.
+/// The player and the Soul-Bound use their class's hero sheet (hero-&lt;class&gt;-&lt;base&gt;),
+/// painted bald in four fixed skin tones with blue eyes. It's recolored to their chosen skin and
+/// eyes, their hairstyle's grey layer is tinted and placed on each frame's head, and Stoneborn or
+/// Hearthling heroes are made shorter by removing rows below the head (never by scaling). Each
+/// look's sheet is made once and cached.
 /// </para>
 /// </remarks>
 public static class PeopleArt
 {
-    /// <summary>Where the sheets are, under Content.</summary>
+    /// <summary>Folder of the sheets, under Content.</summary>
     public const string Folder = "People/v2";
 
-    /// <summary>How tall a Stoneborn and a Hearthling hero stand against the sheet's grown-up (docs/characters-for-ChatGPT.md §2: 80 and 65 art pixels to 100).</summary>
+    /// <summary>Height of Stoneborn and Hearthling heroes relative to the sheet's adult (docs/characters-for-ChatGPT.md §2: 80 and 65 art pixels to 100).</summary>
     private const float StoneShare = 0.8f, HearthShare = 0.65f;
 
-    /// <summary>The grey the hair's shades are measured against: a pixel this light is the hair colour itself.</summary>
+    /// <summary>Reference grey for hair shading. A pixel this light becomes the hair color exactly.</summary>
     private const float HairMid = 190f;
 
-    /// <summary>Speakers' ids the sheets are under another name (the foes drawn as one of the Cast).</summary>
+    /// <summary>Speaker ids whose sheets use another name (foes drawn as one of the Cast).</summary>
     private static readonly Dictionary<string, string> Aliases = new(StringComparer.Ordinal)
     {
         ["red-gull-thug"] = "red-gull",
@@ -60,7 +60,7 @@ public static class PeopleArt
         ["highwayman-hob"] = "hob",
     };
 
-    /// <summary>The creation screen's hairs (hair-01 on, Story/13-art-prompts.md §4.8) as the brief's five hero hairstyles.</summary>
+    /// <summary>Maps the creation screen's hairs (hair-01 on, Story/13-art-prompts.md §4.8) to the brief's five hero hairstyles.</summary>
     private static readonly string[] HairStyles =
     {
         "cropped", "cropped", "tousled", "tousled", "cropped", "cropped", "cropped", "tousled", "tail", "cropped",
@@ -94,12 +94,12 @@ public static class PeopleArt
     private static Point _frame = new(144, 144);
     private static Vector2 _feet = new(72, 140);
 
-    /// <summary>The portrait parts people.json lists (PlayerPortraits), or null if there are none.</summary>
+    /// <summary>The portrait parts listed in people.json (PlayerPortraits), or null if there are none.</summary>
     internal static JsonElement? Portraits { get; private set; }
 
-    /// <summary>Reads people.json if the build has one and gets ready to load its sheets. Nothing's there until ChatGPT's pictures are cut, and then nobody changes.</summary>
-    /// <param name="services">The game's services, for a content manager of the sheets' own.</param>
-    /// <param name="device">The device to make recoloured sheets on.</param>
+    /// <summary>Reads people.json if the build has one and prepares to load its sheets. Without it nothing changes.</summary>
+    /// <param name="services">The game's services, for the sheets' own content manager.</param>
+    /// <param name="device">Graphics device for recolored sheets.</param>
     public static void LoadContent(IServiceProvider services, GraphicsDevice device)
     {
         _device = device;
@@ -149,9 +149,12 @@ public static class PeopleArt
         return colours;
     }
 
-    /// <summary>Notes whose a figure ImportedArt.Get handed out is, if they've a sheet (and forgets a note for someone else, so a shared figure never shows the wrong person).</summary>
+    /// <summary>
+    /// Records whose figure ImportedArt.Get returned, if they have a sheet. Clears the record if it's
+    /// someone else's, so a shared figure never shows the wrong person.
+    /// </summary>
     /// <param name="figure">The figure, or null.</param>
-    /// <param name="id">Who it was asked for.</param>
+    /// <param name="id">Who it was requested for.</param>
     /// <returns>The same figure.</returns>
     public static ImportedFigure Tagged(ImportedFigure figure, string id)
     {
@@ -161,9 +164,9 @@ public static class PeopleArt
         return figure;
     }
 
-    /// <summary>Notes that a figure ImportedArt.For handed out is a party member's, so the player and the Soul-Bound can be drawn as their class's hero and a companion as their own sheet.</summary>
+    /// <summary>Records that a figure from ImportedArt.For is a party member's, so heroes use their class sheet and companions their own.</summary>
     /// <param name="figure">The figure, or null.</param>
-    /// <param name="member">Whose.</param>
+    /// <param name="member">Whose it is.</param>
     /// <returns>The same figure.</returns>
     public static ImportedFigure Tagged(ImportedFigure figure, PartyMember member)
     {
@@ -172,16 +175,14 @@ public static class PeopleArt
         return figure;
     }
 
-    /// <summary>The party member a figure was handed out for, or null.</summary>
-    /// <param name="figure">The figure.</param>
+    /// <summary>The party member a figure was made for, or null.</summary>
     public static PartyMember MemberOf(ImportedFigure figure) =>
         figure is not null && Tags.TryGetValue(figure, out Tag tag) ? tag.Member : null;
 
-    /// <summary>Whether someone is drawn as a hero sheet: the player or the Soul-Bound.</summary>
+    /// <summary>Whether someone uses a hero sheet: the player or the Soul-Bound.</summary>
     public static bool IsHero(PartyMember member) => member is not null && (member.Id == Origins.You || member.Id == Origins.SoulBound);
 
-    /// <summary>A sheet's name for someone: their own, an alias's, the cast member or creature an enemy is drawn as, or null if there's none.</summary>
-    /// <param name="id">Who.</param>
+    /// <summary>The sheet name for someone: their own, an alias, the cast member or creature an enemy is drawn as, or null.</summary>
     public static string Resolve(string id)
     {
         if (id is null || Sheets.Count == 0) return null;
@@ -197,7 +198,7 @@ public static class PeopleArt
         return null;
     }
 
-    /// <summary>A class's code as the brief names its hero sheets: Fighter fighter, LodgeRanger lodge-ranger.</summary>
+    /// <summary>A class's code as used in hero sheet names: Fighter is fighter, LodgeRanger is lodge-ranger.</summary>
     public static string ClassCode(ClassId id)
     {
         string name = id.ToString();
@@ -210,7 +211,7 @@ public static class PeopleArt
         return code.ToString();
     }
 
-    /// <summary>Which base a party member is built on: the base of the face they picked, else by their pronouns.</summary>
+    /// <summary>A party member's base: from their chosen face, otherwise from their pronouns.</summary>
     public static string BaseOf(PartyMember member)
     {
         string face = member.Look?.Portrait;
@@ -219,14 +220,14 @@ public static class PeopleArt
         return member.Pronouns == Pronouns.She ? "female" : "male";
     }
 
-    /// <summary>The hero sheet's name for a party member, if there's a sheet for their class and base; or null.</summary>
+    /// <summary>The hero sheet name for a party member if their class and base have one, or null.</summary>
     public static string HeroId(PartyMember member)
     {
         string id = $"hero-{ClassCode(member.Class)}-{BaseOf(member)}";
         return Sheets.ContainsKey(id) ? id : null;
     }
 
-    /// <summary>The hairstyle a party member's hair part is as a hero sheet's hair, or null for none (bald, or a hood).</summary>
+    /// <summary>A party member's hair part as a hero hairstyle, or null for none (bald or a hood).</summary>
     public static string HairStyleOf(CharacterLook look)
     {
         string part = look?.HairPart;
@@ -237,8 +238,7 @@ public static class PeopleArt
         return "tousled";
     }
 
-    /// <summary>The sheet a figure is drawn as, or null to draw it as it is.</summary>
-    /// <param name="art">The walker's figure.</param>
+    /// <summary>The sheet to draw a figure with, or null to draw it normally.</summary>
     public static PeopleSheet SheetFor(ImportedFigure art)
     {
         if (art is null || Sheets.Count == 0 || !Tags.TryGetValue(art, out Tag tag)) return null;
@@ -257,7 +257,7 @@ public static class PeopleArt
         return Resolve(tag.Id) is string id ? Plain(id) : null;
     }
 
-    /// <summary>Until their own hairstyle's painted, any that is on their base (so a hero isn't bald when they chose hair); null if none is.</summary>
+    /// <summary>Until their own hairstyle is painted, any hairstyle painted for their base (so a hero who chose hair isn't bald). Null if none.</summary>
     private static string AnyHair(string onBase)
     {
         foreach (string id in Hairs.Keys)
@@ -269,7 +269,7 @@ public static class PeopleArt
 
     private static readonly ConditionalWeakTable<PartyMember, Remembered> LastHero = new();
 
-    /// <summary>Everything a hero's sheet and portrait are made from, as one string: their class, their look and what's on their head.</summary>
+    /// <summary>Everything a hero's sheet and portrait depend on, as one string: class, look and headwear.</summary>
     internal static string Signature(PartyMember member)
     {
         CharacterLook l = member.Look ?? new CharacterLook();
@@ -278,7 +278,7 @@ public static class PeopleArt
         return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras, head, member.Pronouns);
     }
 
-    /// <summary>A sheet as it was cut, loaded the first time.</summary>
+    /// <summary>A sheet as cut, loaded the first time.</summary>
     private static PeopleSheet Plain(string id)
     {
         if (Made.TryGetValue(id, out PeopleSheet made)) return made;
@@ -295,7 +295,7 @@ public static class PeopleArt
         return sheet;
     }
 
-    /// <summary>A hero sheet made for a party member's look: their skin, their eyes, their hair on top, their people's height.</summary>
+    /// <summary>A hero sheet made for a party member's look: their skin, eyes, hair and ancestry height.</summary>
     private static PeopleSheet Hero(string id, PartyMember member)
     {
         CharacterLook look = member.Look ?? new CharacterLook();
@@ -324,7 +324,7 @@ public static class PeopleArt
             hairSheet.Texture.GetData(hair);
             for (int f = 0; f < info.Frames && f < hairInfo.Frames; f++)
             {
-                // The hair's head (the template's hero's) onto this hero's head in the frame, by the top middle.
+                // Line up the hair's head (from the template hero) with this hero's head in the frame, by the top middle.
                 Point by = Point.Zero;
                 if (info.Heads is not null && hairInfo.Heads is not null && f < info.Heads.Length && f < hairInfo.Heads.Length)
                 {
@@ -349,7 +349,10 @@ public static class PeopleArt
         return made;
     }
 
-    /// <summary>The fixed skin tones to a skin (each kept in its shade's proportion to the lightest, channel by channel), and the iris to the eyes. Premultiplied pixels with hard alpha, so an opaque one's colour is its colour.</summary>
+    /// <summary>
+    /// Swaps the fixed skin tones for a skin (keeping each shade's ratio to the lightest, per channel)
+    /// and the iris for the eyes. Pixels are premultiplied with hard alpha.
+    /// </summary>
     internal static void Recolour(Color[] pixels, Color[] fixedSkin, Color? skin, Color[] fixedEyes, Color? eyes)
     {
         if (fixedSkin is null || fixedSkin.Length == 0) return;
@@ -387,14 +390,14 @@ public static class PeopleArt
         }
     }
 
-    /// <summary>A grey layer's pixel tinted a colour: its lightness against HairMid times the colour.</summary>
+    /// <summary>Tints a pixel of a grey layer: its lightness relative to HairMid times the color.</summary>
     internal static Color Tint(Color grey, Color colour)
     {
         float k = grey.R / HairMid;
         return new Color(Vector3.Clamp(colour.ToVector3() * k, Vector3.Zero, Vector3.One));
     }
 
-    /// <summary>Lays one frame of a grey layer, tinted and moved, over a sheet's frame.</summary>
+    /// <summary>Draws one frame of a grey layer, tinted and offset, over a sheet frame.</summary>
     private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color colour)
     {
         int x0 = f * frame.X;
@@ -410,10 +413,10 @@ public static class PeopleArt
     }
 
     /// <summary>
-    /// Makes one frame shorter by taking rows out between the bottom of the head and the feet, evenly
-    /// spaced, so the head keeps its size and the feet stay on their line (the way a pixel artist
-    /// shrinks a sprite, as tools/pixel/kit/head.py's SEAMS do). A figure lying down loses columns
-    /// across its length instead, away from its head.
+    /// Makes a frame shorter by removing evenly spaced rows between the bottom of the head and the
+    /// feet, so the head keeps its size and the feet stay on their line (like a pixel artist would, and
+    /// like the SEAMS in tools/pixel/kit/head.py). A lying-down figure loses columns along its length
+    /// instead, away from the head.
     /// </summary>
     private static void Shorten(Color[] pixels, int width, Point frame, int f, int count, Rectangle head, int feet)
     {
@@ -447,7 +450,7 @@ public static class PeopleArt
         }
         else
         {
-            // The head's at one end: columns come out of the rest, which closes up toward the head.
+            // The head is at one end. Columns come out of the rest, which closes up toward the head.
             bool headLeft = head.IsEmpty || head.Center.X < (left + right) / 2;
             int from = headLeft ? (head.IsEmpty ? left : head.Right) + 1 : left + 1, to = headLeft ? right - 1 : (head.IsEmpty ? right : head.Left) - 1;
             count = Math.Min(count / 2, Math.Max(0, (to - from) / 2));
@@ -465,7 +468,7 @@ public static class PeopleArt
             Array.Copy(cut, y * frame.X, pixels, y * width + x0, frame.X);
     }
 
-    /// <summary>A sheet's texture loaded through the sheets' content manager, or null if it isn't there.</summary>
+    /// <summary>Loads a sheet texture through the sheets' content manager, or null if it's missing.</summary>
     internal static Texture2D Load(string name)
     {
         try
@@ -478,6 +481,6 @@ public static class PeopleArt
         }
     }
 
-    /// <summary>The device sheets are made on.</summary>
+    /// <summary>Graphics device for the sheets.</summary>
     internal static GraphicsDevice Device => _device;
 }

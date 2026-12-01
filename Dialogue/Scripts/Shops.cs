@@ -4,16 +4,15 @@ namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
 /// The capital's shopkeepers: the Trader at the blue stall in the Lantern Market, the smith at
-/// Halden's Forge, the Chandler down by the south canal, and the spice seller at the teal stall, who
-/// keeps the apothecary's shelf while her sister's away.
+/// Halden's Forge, the Chandler by the south canal, and the spice seller at the teal stall, who
+/// runs the apothecary's shelf while her sister is away.
 /// </summary>
 /// <remarks>
-/// Mine, written round the bible: the Watch sent east, the eastern ships gone quiet, the Red Gulls
-/// working the harbour. Each keeper has a first conversation, which sets a flag, and something
-/// shorter to say every time after; either way, asking to see what they've got opens their shop
-/// once the talking's done (DialogueEffect.Shop, a shop in ShopCatalog). The smith inside the forge
-/// and the one outside its door share an id on their maps, so they share a conversation, and it's
-/// written so either can say it.
+/// My own writing, based on the story bible (the Watch sent east, the eastern ships gone quiet, the
+/// Red Gulls working the harbor). Each keeper has a first conversation that sets a flag, and a
+/// shorter one after that. Asking to see their goods opens their shop once the talk ends
+/// (DialogueEffect.Shop, a shop in ShopCatalog). The smith inside the forge and the one outside
+/// share an id, so they share a conversation written to work for either.
 /// </remarks>
 public static class Shops
 {
@@ -24,13 +23,13 @@ public static class Shops
     private const string ChandlerMet = "met-chandler";
     private const string ApothecaryMet = "met-apothecary";
 
-    /// <summary>What each keeper's shop is in ShopCatalog.</summary>
+    /// <summary>Each keeper's shop id in ShopCatalog.</summary>
     private const string LanternMarket = "lantern-market";
     private const string Forge = "forge";
     private const string Chandler = "chandler";
     private const string Apothecary = "apothecary";
 
-    /// <summary>The Trader the first time: sizing you up, and the famous half price.</summary>
+    /// <summary>The Trader, first time: sizing you up, and the famous half price.</summary>
     public static readonly DialogueScript TraderHello = new()
     {
         Id = "shop-trader-hello",
@@ -67,7 +66,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The Trader after that.</summary>
+    /// <summary>The Trader after the first time.</summary>
     public static readonly DialogueScript TraderAgain = new()
     {
         Id = "shop-trader",
@@ -88,7 +87,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The smith the first time: what the forge makes, what the Watch took east, and who Halden was.</summary>
+    /// <summary>The smith, first time: what the forge makes, what the Watch took east, and who Halden was.</summary>
     public static readonly DialogueScript SmithHello = new()
     {
         Id = "shop-smith-hello",
@@ -124,7 +123,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The smith after that.</summary>
+    /// <summary>The smith after the first time.</summary>
     public static readonly DialogueScript SmithAgain = new()
     {
         Id = "shop-smith",
@@ -145,7 +144,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The Chandler the first time: what a ship needs, and what landfolk buy instead.</summary>
+    /// <summary>The Chandler, first time: what ships need, and what land folk buy instead.</summary>
     public static readonly DialogueScript ChandlerHello = new()
     {
         Id = "shop-chandler-hello",
@@ -182,7 +181,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The Chandler after that.</summary>
+    /// <summary>The Chandler after the first time.</summary>
     public static readonly DialogueScript ChandlerAgain = new()
     {
         Id = "shop-chandler",
@@ -203,7 +202,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The spice seller the first time: the remedies under the counter, and the sister they belong to.</summary>
+    /// <summary>The spice seller, first time: the remedies under the counter and her sister who owns them.</summary>
     public static readonly DialogueScript ApothecaryHello = new()
     {
         Id = "shop-apothecary-hello",
@@ -242,7 +241,7 @@ public static class Shops
         },
     };
 
-    /// <summary>The spice seller after that.</summary>
+    /// <summary>The spice seller after the first time.</summary>
     public static readonly DialogueScript ApothecaryAgain = new()
     {
         Id = "shop-apothecary",

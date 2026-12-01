@@ -10,43 +10,40 @@ using LegendQuest.Items;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Bakes someone's look, and the gear they're wearing, into one sheet: every layer it calls for
-/// drawn over the body in PaperdollOrder, then recoloured to their presets.
+/// Bakes a look and worn gear into one sheet: every needed layer drawn over the body in
+/// PaperdollOrder, then recolored to the look's presets.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Once per change, not per frame, the same rule as the palette swap: whoever bakes a sheet keeps it
-/// and disposes it when they're done. WalkerSprite then animates the baked sheet like any other.
-/// Every layer is the body's layout (ten frames across: standing, four steps, and the fights'
-/// wind-up, strike, cast, hurt and downed; a row each way someone faces), so a pixel in one lands
-/// on the same pixel of the body in all of them. There are three bodies: the lean one most peoples
-/// have, the Stoneborn's stout one and the Hearthling's small one, and every layer is drawn again
-/// for each, in a folder of its own. Each screen that bakes has its own Paperdoll, loaded through
-/// its own content manager.
+/// Baked once per change, not per frame, like the palette swap. Whoever bakes a sheet owns it and
+/// disposes it. WalkerSprite then animates it like any other sheet. Every layer uses the body's
+/// layout (ten frames across: standing, four walk steps, then wind-up, strike, cast, hurt and
+/// downed; one row per facing), so pixels line up across layers. There are three bodies: lean (most
+/// ancestries), stout (Stoneborn) and small (Hearthling), each with its own folder of layers. Each
+/// screen that bakes has its own Paperdoll and content manager.
 /// </para>
 /// <para>
-/// Gear is named the way ItemDefinition.Layer names it (armour-plate, weapon-bow and the rest).
-/// Metal and leather are drawn in key shades of their own, so a gear layer can be given a tint after
-/// a colon (weapon-longsword:gold, armour-leather:black), which swaps its keys for that row of
-/// gear-palettes.png: one drawn sheet makes several items. A helm takes the place of the look's
-/// hat, and a great helm hides the hair and ears the way a hood does.
+/// Gear uses ItemDefinition.Layer names (armour-plate, weapon-bow, etc.). Metal and leather are
+/// drawn in their own key shades, so a gear layer can take a tint after a colon
+/// (weapon-longsword:gold, armour-leather:black), which swaps its keys for that row of
+/// gear-palettes.png. That way one sheet makes several items. A helm replaces the look's hat, and
+/// a great helm hides the hair and ears like a hood.
 /// </para>
 /// <para>
-/// Every layer is checked to be there, for every body, when the Paperdoll loads, so a sheet that's
-/// missing stops the game there and then rather than the first time someone puts it on. Each is
-/// only read (and its size checked) the first time a sheet's baked with it, since most looks use a
-/// handful of the two hundred.
+/// Every layer is checked to exist for every body when the Paperdoll loads, so a missing sheet
+/// fails at startup. Each layer is only read (and size checked) the first time it's baked, since
+/// most looks only use a few of the two hundred.
 /// </para>
 /// </remarks>
 public class Paperdoll
 {
-    /// <summary>What separates a gear layer's name from the tint it's in: weapon-longsword:gold.</summary>
+    /// <summary>Separates a gear layer's name from its tint: weapon-longsword:gold.</summary>
     private const char TintMark = ':';
 
-    /// <summary>The gear layer a cloak draws. It isn't a sheet of its own but the cape's two halves, in the look's cloak dye (woad if the look hasn't a cloak).</summary>
+    /// <summary>The gear layer for a cloak. Not its own sheet but the two cape halves in the look's cloak dye (woad if the look has no cloak).</summary>
     private const string Cloak = "cloak";
 
-    /// <summary>The folder each body's sheets are in, under Content/Paperdoll. The lean body's are at the top.</summary>
+    /// <summary>Each body's folder under Content/Paperdoll. The lean body's are at the top level.</summary>
     private static readonly Dictionary<Build, string> Folders = new()
     {
         [Build.Lean] = "Paperdoll/",
@@ -54,14 +51,14 @@ public class Paperdoll
         [Build.Small] = "Paperdoll/Small/",
     };
 
-    /// <summary>The sheets every body has whatever the look: the body, the cape's two halves, and every people's parts.</summary>
+    /// <summary>Sheets every body always has: the body, the two cape halves, and every ancestry's parts.</summary>
     private static readonly string[] Always =
     {
         "body", "cape-back", "cape-front", "ears-pointed", "ears-wolf", "ears-hawk", "ears-bear",
         "horns-curl", "horns-swept", "tail-ember-back", "tail-ember-front", "tail-wolf-back", "tail-wolf-front",
     };
 
-    /// <summary>Every gear layer, by the name ItemDefinition.Layer uses, and the slot it goes in. Each but the cloak is a sheet in every body's folder.</summary>
+    /// <summary>Every gear layer by ItemDefinition.Layer name, and its slot. All but the cloak are sheets in every body folder.</summary>
     private static readonly Dictionary<string, PaperdollSlot> GearSlots = new()
     {
         ["armour-padded"] = PaperdollSlot.Armour,
@@ -98,16 +95,16 @@ public class Paperdoll
         ["weapon-crossbow"] = PaperdollSlot.Weapon,
     };
 
-    /// <summary>The gear that covers the whole head, so the hair and ears under it aren't drawn: the great helm. It covers the face as well, but it's drawn over that, so there's nothing to leave out.</summary>
+    /// <summary>Gear that covers the whole head so the hair and ears aren't drawn: the great helm. It also covers the face, but it's drawn on top so nothing needs hiding.</summary>
     private static readonly HashSet<string> HidesHair = new() { "helm-full" };
 
-    /// <summary>The tints metal can be given, in gear-palettes.png's order after metal's keys.</summary>
+    /// <summary>Metal tints, in gear-palettes.png order after the metal keys.</summary>
     private static readonly string[] MetalTints = { "iron", "blackened", "bronze", "gold" };
 
-    /// <summary>The tints leather can be given, in gear-palettes.png's order after leather's keys, which come after metal's block.</summary>
+    /// <summary>Leather tints, in gear-palettes.png order after the leather keys, which come after the metal block.</summary>
     private static readonly string[] LeatherTints = { "dark", "black", "tan", "red" };
 
-    /// <summary>The ways someone can face, which are the sheet's rows, top to bottom.</summary>
+    /// <summary>Facing directions, which are the sheet's rows from top to bottom.</summary>
     private static readonly Direction[] Directions = Enum.GetValues<Direction>();
 
     private readonly CharacterPalettes _palettes = new();
@@ -117,11 +114,11 @@ public class Paperdoll
     private int _width;
     private int _height;
 
-    /// <summary>The bodies.</summary>
+    /// <summary>Body types.</summary>
     private enum Build { Lean, Stout, Small }
 
     /// <summary>Checks the gear tables against each other and against every item that draws something.</summary>
-    /// <remarks>Throws on purpose, so an item that names a layer the paperdoll hasn't got shows up when the game starts, not the first time someone puts it on.</remarks>
+    /// <remarks>Throws on purpose so an item naming a missing layer shows up at startup.</remarks>
     static Paperdoll()
     {
         foreach (string helm in HidesHair)
@@ -138,9 +135,9 @@ public class Paperdoll
         }
     }
 
-    /// <summary>Loads the palettes, the gear tints and the lean body, whose size every layer has to be, and checks every other layer's there for every body.</summary>
-    /// <remarks>Throws if a layer's missing: it means tools/generate_paperdoll.py hasn't been run since a layer was added.</remarks>
-    /// <param name="content">The content manager to load with. Layers are loaded through it later, as they're needed.</param>
+    /// <summary>Loads the palettes, gear tints and the lean body (which sets the layer size), and checks every layer exists for every body.</summary>
+    /// <remarks>Throws if a layer is missing, which means tools/generate_paperdoll.py hasn't been run since it was added.</remarks>
+    /// <param name="content">Content manager. Layers are loaded through it later when needed.</param>
     public void LoadContent(ContentManager content)
     {
         _content = content;
@@ -162,18 +159,18 @@ public class Paperdoll
         }
     }
 
-    /// <summary>Bakes a look, and what they're wearing, into a sheet of its own.</summary>
-    /// <param name="device">The device to make the texture on.</param>
-    /// <param name="look">How they look.</param>
-    /// <param name="gear">The gear layers they're wearing, each with a tint after a colon if it has one (GearOf makes this from what a party member has on), or null for none. One a slot at most.</param>
-    /// <returns>A new texture. Whoever calls this has to dispose it.</returns>
+    /// <summary>Bakes a look and its gear into a new sheet.</summary>
+    /// <param name="device">Graphics device for the texture.</param>
+    /// <param name="look">The look.</param>
+    /// <param name="gear">Worn gear layers, each with an optional tint after a colon (GearOf builds this from a party member), or null. At most one per slot.</param>
+    /// <returns>A new texture. The caller must dispose it.</returns>
     public Texture2D Compose(GraphicsDevice device, CharacterLook look, IReadOnlyList<string> gear = null)
     {
         string folder = Folders[BuildOf(look.Ancestry)];
         Dictionary<PaperdollSlot, string> worn = Wear(gear);
         var pixels = new Color[_width * _height];
 
-        // Each row of frames is one way of facing, and goes down in that way's order.
+        // Each row of frames is one facing, in Directions order.
         int band = _width * (_height / Directions.Length);
         foreach (Direction facing in Directions)
         {
@@ -200,16 +197,18 @@ public class Paperdoll
         return sheet;
     }
 
-    /// <summary>A key for one baked sheet: the look's, and the gear, in an order that doesn't depend on the order it's listed in. Two people with the same key can share a sheet.</summary>
-    /// <param name="look">How they look.</param>
-    /// <param name="gear">The gear layers they're wearing, or null for none.</param>
+    /// <summary>Cache key for a baked sheet: the look plus the gear in a fixed order. Same key means the sheet can be shared.</summary>
+    /// <param name="look">The look.</param>
+    /// <param name="gear">Worn gear layers, or null.</param>
     public static string Key(CharacterLook look, IReadOnlyList<string> gear) =>
         gear is null || gear.Count == 0
             ? look.Key
             : look.Key + "|" + string.Join(",", gear.OrderBy(layer => layer, StringComparer.Ordinal));
 
-    /// <summary>The gear layers a party member's wearing, for Compose: every worn item's Layer, but a weapon in the off hand, which isn't drawn because the paperdoll's weapons are all in the weapon hand.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>
+    /// A party member's gear layers for Compose: each worn item's Layer, except an off-hand weapon,
+    /// since paperdoll weapons are all drawn in the weapon hand.
+    /// </summary>
     public static IReadOnlyList<string> GearOf(PartyMember member)
     {
         var gear = new List<string>();
@@ -222,7 +221,7 @@ public class Paperdoll
         return gear;
     }
 
-    /// <summary>Which body a people has.</summary>
+    /// <summary>Which body an ancestry uses.</summary>
     private static Build BuildOf(Ancestry ancestry) => ancestry switch
     {
         Ancestry.Stoneborn => Build.Stout,
@@ -230,7 +229,7 @@ public class Paperdoll
         _ => Build.Lean,
     };
 
-    /// <summary>Which layer goes in a slot for a look and what they're wearing (with its tint, if it has one), or null if nothing does.</summary>
+    /// <summary>The layer for a slot given the look and worn gear (with tint if any), or null if nothing goes there.</summary>
     private static string Sheet(PaperdollSlot slot, CharacterLook look, IReadOnlyDictionary<PaperdollSlot, string> worn) => slot switch
     {
         PaperdollSlot.Body => "body",
@@ -245,21 +244,21 @@ public class Paperdoll
         PaperdollSlot.Horns => look.Ancestry == Ancestry.Emberkin ? Line(look) == 0 ? "horns-curl" : "horns-swept" : null,
         PaperdollSlot.TailBack => Tail(look) is string tail ? tail + "-back" : null,
         PaperdollSlot.TailFront => Tail(look) is string tail ? tail + "-front" : null,
-        // The rest are gear's alone: boots, armour, gloves, the shield and the weapon.
+        // The rest are gear only: boots, armor, gloves, shield and weapon.
         _ => worn.GetValueOrDefault(slot),
     };
 
-    /// <summary>Whether they've a cape on: their look's, or a cloak they're wearing.</summary>
+    /// <summary>Whether they have a cape: from their look or a worn cloak.</summary>
     private static bool Cloaked(CharacterLook look, IReadOnlyDictionary<PaperdollSlot, string> worn) =>
         look.Cloak > 0 || worn.ContainsKey(PaperdollSlot.CapeBack);
 
-    /// <summary>Whether what's on their head covers their hair and ears: a helm they're wearing that does, or if they've no helm on, their look's hood.</summary>
+    /// <summary>Whether the hair and ears are covered: by a worn helm that hides them, or by the look's hood when there's no helm.</summary>
     private static bool HairHidden(CharacterLook look, IReadOnlyDictionary<PaperdollSlot, string> worn) =>
         worn.TryGetValue(PaperdollSlot.Hat, out string helm)
             ? HidesHair.Contains(NameOf(helm))
             : LookOptions.Hats[LookOptions.Wrap(look.Hat, LookOptions.Hats.Count)].HidesHair;
 
-    /// <summary>A people's ears: the Sylvan's points and the Wildkin's beast's.</summary>
+    /// <summary>Ancestry ears: pointed for Sylvan, beast ears for Wildkin.</summary>
     private static string Ears(CharacterLook look) => look.Ancestry switch
     {
         Ancestry.Sylvan => "ears-pointed",
@@ -267,7 +266,7 @@ public class Paperdoll
         _ => null,
     };
 
-    /// <summary>A people's tail, if they've one: the Emberkin's, and the Wildkin wolf line's.</summary>
+    /// <summary>Ancestry tail, if any: Emberkin, and the Wildkin wolf line.</summary>
     private static string Tail(CharacterLook look) => look.Ancestry switch
     {
         Ancestry.Emberkin => "tail-ember",
@@ -275,25 +274,25 @@ public class Paperdoll
         _ => null,
     };
 
-    /// <summary>Which of their people's lines someone is, wrapped round.</summary>
+    /// <summary>Their lineage index, wrapped.</summary>
     private static int Line(CharacterLook look) => LookOptions.Wrap(look.Lineage, LookOptions.Lineages(look.Ancestry).Count);
 
-    /// <summary>The sheet for a number into a list, wrapped round.</summary>
+    /// <summary>The sheet for an index into a list, wrapped.</summary>
     private static string Pick(IReadOnlyList<LookOptions.Option> options, int index) =>
         options[LookOptions.Wrap(index, options.Count)].Sheet;
 
     /// <summary>A gear layer's name without its tint.</summary>
     private static string NameOf(string layer) => layer.Split(TintMark)[0];
 
-    /// <summary>The tint a gear layer's given after its colon, or null if it hasn't one.</summary>
+    /// <summary>A gear layer's tint after the colon, or null if none.</summary>
     private static string TintOf(string layer)
     {
         int mark = layer.IndexOf(TintMark);
         return mark < 0 ? null : layer[(mark + 1)..];
     }
 
-    /// <summary>What a list of gear layers puts in each slot, checked.</summary>
-    /// <remarks>Throws if a layer or a tint isn't one there is, if the cloak's given a tint (it's the look's cloak dye), or if two layers want one slot: that's a bug in whoever made the list.</remarks>
+    /// <summary>Maps a list of gear layers to slots, with checks.</summary>
+    /// <remarks>Throws if a layer or tint doesn't exist, if the cloak has a tint (it uses the look's dye), or if two layers want the same slot. Any of those is a bug in the caller.</remarks>
     private Dictionary<PaperdollSlot, string> Wear(IReadOnlyList<string> gear)
     {
         var worn = new Dictionary<PaperdollSlot, string>();
@@ -312,8 +311,8 @@ public class Paperdoll
         return worn;
     }
 
-    /// <summary>Reads gear-palettes.png: metal's keys and each of its tints, a row each, then leather's.</summary>
-    /// <remarks>Throws if it hasn't a row for every tint: the script and the names here don't match.</remarks>
+    /// <summary>Reads gear-palettes.png: metal keys and a row per tint, then the same for leather.</summary>
+    /// <remarks>Throws if a tint has no row, which means the script and these names don't match.</remarks>
     private void LoadTints(ContentManager content)
     {
         Texture2D palettes = content.Load<Texture2D>("gear-palettes");
@@ -338,8 +337,8 @@ public class Paperdoll
         }
     }
 
-    /// <summary>Checks a layer's built, by opening its file the way the content manager would and closing it again, without loading it.</summary>
-    /// <remarks>Throws if it isn't there.</remarks>
+    /// <summary>Checks a layer is built by opening and closing its file the way the content manager would, without loading it.</summary>
+    /// <remarks>Throws if it's missing.</remarks>
     private void Check(string name)
     {
         try
@@ -352,8 +351,8 @@ public class Paperdoll
         }
     }
 
-    /// <summary>A layer's pixels, loaded and read the first time they're wanted and kept after that.</summary>
-    /// <remarks>Throws if the layer isn't the body's size: it was drawn for a different layout, and tools/generate_paperdoll.py hasn't been run since.</remarks>
+    /// <summary>A layer's pixels, loaded the first time and cached.</summary>
+    /// <remarks>Throws if the layer isn't the body's size, which means it was drawn for a different layout and tools/generate_paperdoll.py needs rerunning.</remarks>
     private Color[] Pixels(string name)
     {
         if (!_layers.TryGetValue(name, out Color[] pixels))

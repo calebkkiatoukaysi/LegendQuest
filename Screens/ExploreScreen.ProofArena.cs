@@ -9,144 +9,143 @@ using LegendQuest.Combat.Realtime;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// What one bout of the proof run's Arena, Boss and Classes stages films (LegendQuestGame.ProofArena):
-/// where its shots go, and which of the fight's moments it waits for.
+/// What one bout of the proof run's Arena, Boss and Classes stages records (LegendQuestGame.ProofArena):
+/// where its screenshots go and which fight moments it waits for.
 /// </summary>
 internal sealed class ArenaPlan
 {
-    /// <summary>The start of every shot's path, folder and all: "arena/gulls".</summary>
+    /// <summary>Path prefix for every screenshot, folder included: "arena/gulls".</summary>
     public required string Prefix { get; init; }
 
-    /// <summary>Whether the bout presses the leader's skills, 2 to 5, each once as soon as it can be used, with a shot of each.</summary>
+    /// <summary>Whether the bout presses the leader's skills 2 to 5, each once as soon as it's usable, with a screenshot of each.</summary>
     public bool PressSkills { get; init; }
 
-    /// <summary>Whether it films the leader's ultimate, every second frame from the moment it starts, into seq/.</summary>
+    /// <summary>Whether it records the leader's ultimate, every second frame from when it starts, into seq/.</summary>
     public bool FilmUltimate { get; init; }
 
-    /// <summary>A foe move it films from its telegraph, every second frame, into seq/, or null.</summary>
+    /// <summary>A foe move to record from its telegraph, every second frame, into seq/, or null.</summary>
     public string FilmMove { get; init; }
 
-    /// <summary>The leader's skills it films, each the first time it starts, and again ("-clear") the first time after that it starts with nobody stood over the leader if somebody was, every second frame for 1.5 s, into seq/.</summary>
+    /// <summary>Leader skills to record the first time each starts, and again ("-clear") the next time it starts with nobody covering the leader if someone was. Every second frame for 1.5 s, into seq/.</summary>
     public string[] FilmSkills { get; init; } = Array.Empty<string>();
 
-    /// <summary>Foe moves it films, each the first time a foe starts it, every second frame for 1.5 s, into seq/: those with no telegraph for FilmMove to start from.</summary>
+    /// <summary>Foe moves to record the first time a foe starts each, every second frame for 1.5 s, into seq/. For moves with no telegraph for FilmMove to start from.</summary>
     public string[] FilmFoeSkills { get; init; } = Array.Empty<string>();
 
-    /// <summary>What the bout does before its fight: none (the save starts the fight), walk at an aggressive field, or click a field's foe.</summary>
+    /// <summary>What the bout does before the fight: nothing (the save starts it), walk at an aggressive field, or click a field foe.</summary>
     public ArenaStart Start { get; init; }
 
-    /// <summary>The field's foe the bout points at and clicks, by npc id, for ArenaStart.Click.</summary>
+    /// <summary>The field foe to point at and click, by NPC id, for ArenaStart.Click.</summary>
     public string ClickAt { get; init; }
 
-    /// <summary>Whether it waits after the fight for the field to fill again, with a shot of it.</summary>
+    /// <summary>Whether it waits after the fight for the field to respawn, with a screenshot.</summary>
     public bool WaitForRespawn { get; init; }
 
-    /// <summary>Whether it opens your character sheet before the fight, for a shot of the class's kit, rank and class points.</summary>
+    /// <summary>Whether it opens the character sheet before the fight, for a screenshot of the class kit, rank and class points.</summary>
     public bool SheetShot { get; init; }
 
-    /// <summary>For ArenaStart.Trainer, the trainer whose screen it opens and learns from, by TrainerCatalog id.</summary>
+    /// <summary>For ArenaStart.Trainer: the trainer whose screen it opens and learns from, by TrainerCatalog id.</summary>
     public string Trainer { get; init; }
 }
 
 /// <summary>How a bout's fight starts.</summary>
 internal enum ArenaStart
 {
-    /// <summary>The save is made mid-fight, so the room starts it as it loads (ResumeSavedFight).</summary>
+    /// <summary>The save is made mid-fight, so the room starts it on load (ResumeSavedFight).</summary>
     Saved,
 
-    /// <summary>The party walks east at an aggressive field until it comes at them.</summary>
+    /// <summary>The party walks east at an aggressive field until it attacks.</summary>
     Walk,
 
-    /// <summary>The pretend mouse goes over a field's foe and clicks it.</summary>
+    /// <summary>The fake mouse moves over a field foe and clicks it.</summary>
     Click,
 
-    /// <summary>A trainer's screen opens and you learn their class; its trial is fought if it has one, and then the Classes page switches you to it.</summary>
+    /// <summary>Opens a trainer's screen and learns their class. Fights its trial if it has one, then switches to it on the Classes page.</summary>
     Trainer,
 }
 
 /// <summary>
-/// The fight's part of the proof run's Arena, Boss and Classes stages: playing one bout in this room,
-/// and taking the shots that show the system (the thick of it with skills and numbers, the bar's
-/// cooldowns, a telegraph's marker filling, a boss's phase changing, a downed friend helped up, the
-/// panel at the end) and the frame runs of a foe's big move and an ultimate.
+/// The fight part of the proof run's Arena, Boss and Classes stages: plays one bout in this room and
+/// takes screenshots that show off the system (a busy moment with skills and numbers, hotbar cooldowns,
+/// a telegraph marker filling, a boss phase change, a downed ally revived, the end panel), plus frame
+/// recordings of a foe's big move and an ultimate.
 /// </summary>
 /// <remarks>
-/// The party's AI drives everyone, the leader included (Battle.LeaderAutoplay), on the run's lockstep
-/// clock, so each shot is the frame the moment comes on. A shot is due a set time after the event
-/// it's of (a telegraph's marker part-filled, a phase's banner up); one comes once a bout. The
-/// class bouts press the leader's skills through the same code keys 2 to 5 use (UseSlot), each as
-/// soon as it can go off. Nothing here changes the fight: it only looks, and presses what a player
-/// could.
+/// The party AI drives everyone including the leader (Battle.LeaderAutoplay) on the lockstep clock, so
+/// each screenshot lands on the right frame. A screenshot is scheduled a set time after its event (a
+/// telegraph marker part-filled, a phase banner up), once per bout. Class bouts press skills through
+/// the same code as keys 2-5 (UseSlot), each as soon as it can fire. Nothing here changes the fight;
+/// it only watches and presses what a player could.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How long the room gets to settle before a field bout starts walking or pointing, in frames.</summary>
+    /// <summary>Frames the room settles before a field bout starts walking or pointing.</summary>
     private const int ArenaSettle = 60;
 
-    /// <summary>How long a bout's shot of the character sheet takes, opening and putting it away, in frames.</summary>
+    /// <summary>Frames for the character sheet screenshot, including opening and closing it.</summary>
     private const int ArenaSheetFrames = 70;
 
-    /// <summary>How long the party walks back from a field it's beaten, in frames, out of reach of it filling again.</summary>
+    /// <summary>Frames the party walks back from a beaten field, out of its respawn range.</summary>
     private const int ArenaStepBack = 150;
 
-    /// <summary>How long the party rests after it, before the shot of them kneeling, in frames.</summary>
+    /// <summary>Frames the party rests after that, before the kneeling screenshot.</summary>
     private const int ArenaRestFrames = 240;
 
-    /// <summary>How long the pretend mouse rests on a field's foe before the shot of it and the click, in frames.</summary>
+    /// <summary>Frames the fake mouse hovers a field foe before the screenshot and click.</summary>
     private const int ArenaHover = 30;
 
-    /// <summary>How far into a fight its busy shot can be taken from, and the latest, in the fight's milliseconds; and how busy it has to be.</summary>
+    /// <summary>Earliest and latest fight time for the busy screenshot, in fight ms, and how busy it has to be.</summary>
     private const int ArenaBusyFrom = 4000, ArenaBusyLatest = 25000, ArenaBusyCount = 5;
 
-    /// <summary>How long a frame run is, in frames, and how often it saves one.</summary>
+    /// <summary>Frame recording length, and how often it saves a frame.</summary>
     private const int ArenaFilmFrames = 216, ArenaFilmEvery = 2;
 
-    /// <summary>How long a frame run of one skill or foe move is, in frames (1.5 s): longer than any skill clip, the longest being My Father's Sword's 1.383 s.</summary>
+    /// <summary>Recording length for one skill or foe move, in frames (1.5 s). Longer than any skill clip; the longest is My Father's Sword at 1.383 s.</summary>
     private const int ArenaSkillFilmFrames = 90;
 
-    /// <summary>How near another fighter can stand to the leader, across and in front (room px), for a skill of the leader's to be filmed: nearer, and they'd be drawn over the move.</summary>
+    /// <summary>How close another fighter can be to the leader, across and in front (room px), for a leader skill to be recorded. Any closer and they'd be drawn over the move.</summary>
     private const float ArenaFilmClearAcross = 36f, ArenaFilmClearInFront = 60f;
 
-    /// <summary>How long after a pressed skill goes off its shot is taken, in the fight's milliseconds: about when a skill's clip lands its blow.</summary>
+    /// <summary>Delay after a pressed skill fires before its screenshot, in fight ms: about when the clip lands its hit.</summary>
     private const float ArenaSkillShotMs = 420f;
 
-    /// <summary>The longest a bout presses for a skill that won't go, in the fight's milliseconds, before it gives up on it.</summary>
+    /// <summary>Max time a bout keeps pressing a skill that won't fire before giving up, in fight ms.</summary>
     private const int ArenaPressPatience = 15000;
 
-    /// <summary>The bout being filmed, or null when the stage isn't one of the Arena's.</summary>
+    /// <summary>The bout being recorded, or null when the stage isn't an Arena one.</summary>
     private ArenaPlan _arena;
 
-    /// <summary>The bout's clock in drawn frames, and its moment in the fight before its fight started.</summary>
+    /// <summary>The bout's clock in drawn frames, and its clock value when the fight started.</summary>
     private int _arenaClock;
 
-    /// <summary>Which moments have had their shot.</summary>
+    /// <summary>Moments that have had their screenshot.</summary>
     private readonly HashSet<string> _arenaTaken = new();
 
-    /// <summary>Shots waiting for their moment: when in the fight's shown time, and the shot.</summary>
+    /// <summary>Screenshots waiting for their moment: shown fight time, and the screenshot.</summary>
     private readonly List<(float AtMs, string Shot)> _arenaDue = new();
 
-    /// <summary>The run of frames being filmed: its name, how far in it is, or null.</summary>
+    /// <summary>The frame recording in progress (name, current frame, length), or null.</summary>
     private (string Name, int Frame, int Length)? _arenaFilm;
 
-    /// <summary>Whether this bout's fight has started, and the panel's clock once it's up.</summary>
+    /// <summary>Whether this bout's fight has started, and the panel timer once it's up.</summary>
     private bool _arenaFought;
     private int _arenaEnding;
 
-    /// <summary>The skill slots still to press (2 to 5), the one pressed and waiting to go off, and since when.</summary>
+    /// <summary>Skill slots still to press (2 to 5), the one pressed and waiting to fire, and since when.</summary>
     private readonly List<int> _arenaPresses = new();
     private int _arenaPressed;
     private string _arenaPressedSkill;
     private float _arenaPressedAt;
 
-    /// <summary>How many phases the boss has changed in this bout.</summary>
+    /// <summary>Boss phase changes so far in this bout.</summary>
     private int _arenaPhases;
 
-    /// <summary>Whether the bout's done: its panel shot taken (and, for a field, its room filled again).</summary>
+    /// <summary>Whether the bout is done: its panel screenshot taken (and for a field, the room respawned).</summary>
     internal bool ArenaDone { get; private set; }
 
-    /// <summary>One frame of a bout: whatever comes before its fight, the fight's moments, and after.</summary>
+    /// <summary>One frame of a bout: the setup before the fight, the fight's moments, and after.</summary>
     /// <param name="plan">The bout.</param>
-    /// <returns>The shot to take this frame, as a path in the run's folder, or null.</returns>
+    /// <returns>The screenshot to take this frame, as a path in the run's folder, or null.</returns>
     internal string ArenaStep(ArenaPlan plan)
     {
         if (_arena != plan)
@@ -167,7 +166,7 @@ public partial class ExploreScreen
         }
         _arenaClock++;
 
-        // The pretend mouse, as the story's visits have it: a click is the button down for a frame.
+        // Fake mouse, same as the story visits: a click is the button down for one frame.
         if (_proofAim is Vector2 aim)
         {
             Vector2 screen = _camera.ToScreen(aim);
@@ -180,14 +179,14 @@ public partial class ExploreScreen
         return ArenaAfter(plan);
     }
 
-    /// <summary>Before the fight: a field bout walks at its foes or points at one and clicks; a saved one waits for the room to start it.</summary>
+    /// <summary>Before the fight: a field bout walks at its foes or points at one and clicks; a saved bout waits for the room to start it.</summary>
     private string ArenaBefore(ArenaPlan plan)
     {
         if (plan.Start == ArenaStart.Saved || _arenaClock < ArenaSettle) return null;
         if (_arenaClock == ArenaSettle) return plan.Prefix + "-before.png";
         if (plan.Start == ArenaStart.Trainer) return ArenaTrainer(plan, _arenaClock - ArenaSettle);
 
-        // The sheet, opened the way C opens it, and put away again.
+        // The character sheet, opened like C does, then closed.
         int sheet = plan.SheetShot ? ArenaSheetFrames : 0;
         if (plan.SheetShot && _arenaClock == ArenaSettle + 1) ScreenManager.AddScreen(new InventoryScreen(_game, InventoryPage.Character));
         if (plan.SheetShot && _arenaClock == ArenaSettle + ProofScreenSettles) return plan.Prefix + "-sheet.png";
@@ -210,7 +209,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>After a field fight's panel's put away: the party steps back from where the field stands, a shot of the room cleared, the party resting (R) with what it did to their hit points, and then one of the field filled again.</summary>
+    /// <summary>After a field fight's panel closes: the party steps back from the field, a screenshot of the cleared room, the party resting (R) with its effect on HP, then one of the respawned field.</summary>
     private string ArenaAfter(ArenaPlan plan)
     {
         if (plan.Start == ArenaStart.Trainer)
@@ -233,7 +232,7 @@ public partial class ExploreScreen
         if (_arenaClock == ArenaStepBack + 10) return plan.Prefix + "-cleared.png";
         if (_arenaClock == ArenaStepBack + 12)
         {
-            // The pack seldom leaves a mark, so the run takes the party down to half first, to see a rest bring them back.
+            // The pack rarely does much damage, so drop the party to half HP first to show resting bring them back.
             foreach (PartyMember member in _game.Party) member.Hp = Math.Max(1, member.MaxHp / 2);
             ProofNote($"{plan.Prefix}: before resting, " + string.Join(", ", _game.Party.Select(member => $"{member.Name} {member.Hp}/{member.MaxHp}")));
             StartResting();
@@ -257,7 +256,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>One frame of the fight: the AI on, the frame runs, the shots that are due, the busy shot, the presses, and the panel's shot at the end.</summary>
+    /// <summary>One frame of the fight: AI on, frame recordings, due screenshots, the busy screenshot, skill presses, and the end panel screenshot.</summary>
     private string ArenaFightStep(ArenaPlan plan)
     {
         if (!_arenaFought)
@@ -305,7 +304,7 @@ public partial class ExploreScreen
         return shot;
     }
 
-    /// <summary>Presses one of the leader's skills that's still to go, as key 2 to 5 would: the first of them that can be used now, with a foe targeted; gives up on one pressed that didn't go off after a while.</summary>
+    /// <summary>Presses one of the leader's remaining skills like keys 2-5: the first usable one, with a foe targeted. Gives up on a pressed skill that doesn't fire after a while.</summary>
     private void ArenaPress()
     {
         if (_arenaPresses.Count == 0 && _arenaPressed == 0 || _battle.Leader is not Fighter leader || !leader.IsStanding) return;
@@ -338,8 +337,8 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Notes the events a bout's shots are of, and sets each shot for the moment it shows best.</summary>
-    /// <param name="happened">What the engine did, as it's shown.</param>
+    /// <summary>Watches for the events the bout's screenshots are of, and schedules each for its best moment.</summary>
+    /// <param name="happened">The engine event, as it's shown.</param>
     private void ArenaSaw(BattleEvent happened)
     {
         if (_arena is null) return;
@@ -374,7 +373,7 @@ public partial class ExploreScreen
                 break;
 
             case BattleEventKind.SkillUsed when leader && _arenaPressed != 0 && happened.SkillId == _arenaPressedSkill:
-                // Its shot a moment on, when its clip's at its blow (or its cast's under way).
+                // Screenshot a moment later, when the clip reaches its hit (or the cast is under way).
                 Due("skill-" + _arenaPressed, happened.AtMs + ArenaSkillShotMs, $"{prefix}-skill-{_arenaPressed}.png");
                 _arenaPressed = 0;
                 break;
@@ -385,8 +384,8 @@ public partial class ExploreScreen
                     _arenaFilm = (Short(prefix) + "-ultimate-" + skill.Id, 0, ArenaFilmFrames);
                 else if (_arena.FilmSkills.Contains(skill.Id) && _arenaFilm is null)
                 {
-                    // Its first go is filmed whatever; if someone stood over the leader, its next go
-                    // that nobody does is filmed too, as "-clear".
+                    // The first use is always recorded. If someone covered the leader, the next use with nobody
+                    // in the way is recorded too, as "-clear".
                     string over = CoveredBy(actor);
                     if (_arenaTaken.Add("film-" + skill.Id))
                     {
@@ -406,7 +405,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Who stands where they'd be drawn over this fighter (level with them or in front, and near across), or null if nobody does: a skill of the leader's waits for a go without them to be filmed.</summary>
+    /// <summary>Who stands where they'd be drawn over this fighter (level or in front, and close across), or null. A leader skill waits for a use without them to be recorded.</summary>
     private string CoveredBy(Fighter fighter)
     {
         if (FighterWalker(fighter.Id) is not WalkerSprite own) return null;
@@ -420,23 +419,23 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Sets a shot for a moment of the fight, once a bout.</summary>
+    /// <summary>Schedules a screenshot for a fight moment, once per bout.</summary>
     private void Due(string moment, float atMs, string shot)
     {
         if (_arenaTaken.Add(moment)) _arenaDue.Add((atMs, shot));
     }
 
-    /// <summary>A prefix's last part, for a frame run's name: "boss/thornmother" is "thornmother".</summary>
+    /// <summary>The last part of a prefix, for a recording name: "boss/thornmother" gives "thornmother".</summary>
     private static string Short(string prefix) => prefix[(prefix.LastIndexOf('/') + 1)..];
 }
 
-/// <summary>The proof run's Trainers stage: a trainer's screen, a class learned, its trial if it has one, and the Classes page switching to it.</summary>
+/// <summary>The proof run's Trainers stage: a trainer's screen, learning a class, its trial if it has one, and switching to it on the Classes page.</summary>
 public partial class ExploreScreen
 {
-    /// <summary>The class the Trainers bout learned, to switch to on the Classes page.</summary>
+    /// <summary>The class learned in the Trainers bout, to switch to on the Classes page.</summary>
     private ClassId? _arenaLearned;
 
-    /// <summary>Before any trial: the trainer's screen, the class learned on it, and (with no trial) the Classes page.</summary>
+    /// <summary>Before any trial: the trainer's screen, learning the class there, and (if there's no trial) the Classes page.</summary>
     /// <param name="plan">The bout.</param>
     /// <param name="at">Frames since the room settled.</param>
     private string ArenaTrainer(ArenaPlan plan, int at)
@@ -458,7 +457,7 @@ public partial class ExploreScreen
         return at > settle * 2 + 1 ? ArenaClassesPage(plan, at - settle * 2 - 1) : null;
     }
 
-    /// <summary>After the trial: the line after it, then the Classes page.</summary>
+    /// <summary>After the trial: the follow-up line, then the Classes page.</summary>
     private string ArenaAfterTrial(ArenaPlan plan, int at)
     {
         if (at == 40) return plan.Prefix + "-after.png";
@@ -471,7 +470,7 @@ public partial class ExploreScreen
         return at > 41 ? ArenaClassesPage(plan, at - 41) : null;
     }
 
-    /// <summary>The Classes page (K) on the class learned, switching to it, and the room after with the class's weapon in hand.</summary>
+    /// <summary>The Classes page (K) on the learned class, switching to it, and the room after with the class weapon in hand.</summary>
     private string ArenaClassesPage(ArenaPlan plan, int at)
     {
         int settle = ProofScreenSettles;
@@ -495,7 +494,7 @@ public partial class ExploreScreen
 
     private PartyMember LeaderMember() => _game.LeaderMember;
 
-    /// <summary>The topmost screen of a kind that's up, or null.</summary>
+    /// <summary>The topmost open screen of a type, or null.</summary>
     private T Top<T>() where T : StateManagement.GameScreen
     {
         T found = null;

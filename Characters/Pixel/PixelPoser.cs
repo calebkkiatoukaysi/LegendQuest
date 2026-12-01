@@ -7,47 +7,46 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Draws one pose of a pixel figure (PixelRig) as a sprite frame on the art-pixel grid: each piece
-/// turned and stretched as its bone has it, every art pixel the colour most of the nine sub-cells
-/// under it have; then a lighter line where one limb crosses another, and one dark outline round
-/// the whole figure.
+/// Draws one pose of a pixel figure (PixelRig) as a sprite frame on the art-pixel grid. Each piece
+/// is rotated and scaled by its bone, and each art pixel takes the majority color of the nine
+/// sub-cells under it. Then a lighter line is drawn where one limb crosses another, and a dark
+/// outline around the whole figure.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A walker keeps one of these and asks for a new frame only when its pose steps (twelve times a
-/// second), so a frame is a real sprite frame: it's drawn a texel to an art pixel, never turned or
-/// stretched on the screen, and so can't shimmer or show a pixel that isn't square. The pieces are
-/// laid back to front (Add) and the frame is finished once: on the poser's own texture (End), or
-/// on one to keep (Bake), since a clip's steps come round again (PixelFrames). Because the outline
-/// goes round the posed figure rather than each piece, no line crosses an elbow or a knee, and the
-/// pieces' overlap at a joint closes it.
+/// A walker keeps one of these and only asks for a new frame when its pose steps (12 times a
+/// second), so frames are real sprite frames: drawn one texel per art pixel, never rotated or
+/// scaled on screen, so they can't shimmer or show non-square pixels. Pieces are added back to
+/// front (Add), then the frame is finished once, either on the poser's own texture (End) or on one
+/// to cache (Bake), since a clip's steps repeat (PixelFrames). The outline goes around the posed
+/// figure, not each piece, so no line crosses an elbow or knee and the overlap closes the joints.
 /// </para>
 /// <para>
-/// The frame's texture is the picture on the left and, beside it, the figure's inside in white for
-/// the hit flash, so a flash brightens the figure inside its outline rather than whiting it out.
+/// The texture has the picture on the left and the figure's white silhouette beside it for the
+/// hit flash, so the flash brightens inside the outline instead of whiting it out.
 /// </para>
 /// </remarks>
 public sealed class PixelPoser : IDisposable
 {
-    /// <summary>The clear art pixels kept round a frame, for the outline.</summary>
+    /// <summary>Clear art pixels kept around a frame, for the outline.</summary>
     private const int Margin = 1;
 
-    /// <summary>How many of the nine sub-cells under an art pixel have to be solid for it to be: fewer if the one under its middle is, so a bowstave or a blade's tip a pixel wide isn't broken into dashes when it turns.</summary>
+    /// <summary>How many of the nine sub-cells must be solid for an art pixel to be solid. Fewer if the middle one is, so a one-pixel bowstave or blade tip doesn't break into dashes when rotated.</summary>
     private const int Solid = 5, SolidMiddle = 3;
 
-    /// <summary>How many sub-cells a feature of the face counts as when an art pixel picks its colour, so an eye half a pixel wide is still drawn.</summary>
+    /// <summary>How many sub-cells a face feature counts as when picking a pixel's color, so a half-pixel eye still gets drawn.</summary>
     private const int FeatureWeight = 2;
 
-    /// <summary>The bit kept with a pixel's limb that says it's a feature of the face, which tidying leaves alone; and the bits that are the limb.</summary>
+    /// <summary>Bit on a pixel's limb marking a face feature (tidying leaves it alone), and the mask for the limb bits.</summary>
     private const int Kept = 64, Limb = 63;
 
-    /// <summary>How far a piece can have moved, or its far end swung, since the frame was drawn without it being drawn again, in art pixels.</summary>
+    /// <summary>How far a piece can move (or its far end swing) before the frame is redrawn, in art pixels.</summary>
     private const float Still = 0.12f;
 
-    /// <summary>Added to a place on a piece before it's cut to a whole number and taken off after, so the cut rounds down either side of zero; a multiple of PixelRig.Sub.</summary>
+    /// <summary>Added before truncating to an int and removed after, so it rounds down on both sides of zero. A multiple of PixelRig.Sub.</summary>
     private const int Lift = 3072;
 
-    /// <summary>The widest and tallest a frame can be, in art pixels: far more than anyone holding the longest spear overhead.</summary>
+    /// <summary>Max frame width and height, in art pixels. Way more than anyone holding the longest spear overhead.</summary>
     private const int Most = 512;
 
     private readonly struct Draw
@@ -80,15 +79,14 @@ public sealed class PixelPoser : IDisposable
     private readonly float[] _stepX = new float[9], _stepY = new float[9];
     private Texture2D _texture;
 
-    /// <summary>The frame last finished on the poser's own texture, and whether it's still the last one drawn into the buffer.</summary>
+    /// <summary>The last frame finished on the poser's own texture, and whether it's still the last one drawn into the buffer.</summary>
     private PixelFrame _own;
     private bool _ownIsLast;
 
-    /// <summary>The frame last finished to be kept.</summary>
+    /// <summary>The last frame finished for caching.</summary>
     private PixelFrame _baked;
 
     /// <summary>Starts a frame of a figure.</summary>
-    /// <param name="rig">The figure.</param>
     public void Begin(PixelRig rig)
     {
         _rig = rig;
@@ -96,14 +94,13 @@ public sealed class PixelPoser : IDisposable
     }
 
     /// <summary>
-    /// Lays a piece on the frame, over those laid before. A point of the piece at rest, `rest` art
-    /// pixels from the feet, is drawn `now` from them; the rest of the piece is turned and stretched
-    /// about it by `linear`.
+    /// Adds a piece over the ones before it. The point on the piece at `rest` art pixels from the feet
+    /// is drawn at `now`, and the rest of the piece is rotated and scaled around it by `linear`.
     /// </summary>
     /// <param name="key">The piece's key.</param>
-    /// <param name="linear">How the piece is turned and stretched.</param>
-    /// <param name="rest">The point it's turned about, where it is at rest, in art pixels from the feet.</param>
-    /// <param name="now">Where that point is drawn, in art pixels from the feet.</param>
+    /// <param name="linear">Rotation and scale.</param>
+    /// <param name="rest">The pivot's rest position, in art pixels from the feet.</param>
+    /// <param name="now">Where the pivot is drawn, in art pixels from the feet.</param>
     public void Add(string key, Linear2 linear, Vector2 rest, Vector2 now)
     {
         if (_rig is null || !_rig.Pieces.TryGetValue(key, out PixelPiece piece)) return;
@@ -111,7 +108,7 @@ public sealed class PixelPoser : IDisposable
         if (MathF.Abs(det) < 1e-4f) return;
         var inverse = new Linear2(linear.M22 / det, -linear.M12 / det, -linear.M21 / det, linear.M11 / det);
 
-        // The box the piece lands in: its four corners, moved.
+        // The box the piece lands in: its four corners, transformed.
         float l = (float)piece.Left / PixelRig.Sub, t = (float)piece.Top / PixelRig.Sub;
         float r = l + (float)piece.Width / PixelRig.Sub, b = t + (float)piece.Height / PixelRig.Sub;
         float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
@@ -129,8 +126,8 @@ public sealed class PixelPoser : IDisposable
         _draws.Add(new Draw(piece, linear, inverse, rest, now, LimbOf(key), box));
     }
 
-    /// <summary>Finishes the frame on the poser's own texture: draws the pieces, the lines between limbs and the outline, unless nothing has moved a pixel's worth since it last did.</summary>
-    /// <param name="device">The device the texture is made on.</param>
+    /// <summary>Finishes the frame on the poser's own texture: draws pieces, limb lines and the outline, unless nothing moved a pixel since last time.</summary>
+    /// <param name="device">Graphics device for the texture.</param>
     /// <returns>The frame, or null if there's nothing to draw.</returns>
     public PixelFrame End(GraphicsDevice device)
     {
@@ -150,13 +147,13 @@ public sealed class PixelPoser : IDisposable
         return _own;
     }
 
-    /// <summary>Finishes the frame on a texture of its own, to be kept (PixelFrames).</summary>
-    /// <param name="device">The device the texture is made on.</param>
+    /// <summary>Finishes the frame on its own texture to be cached (PixelFrames).</summary>
+    /// <param name="device">Graphics device for the texture.</param>
     /// <returns>The frame, or null if there's nothing to draw.</returns>
     public PixelFrame Bake(GraphicsDevice device)
     {
         if (_rig is null || _draws.Count == 0) return null;
-        // Most steps of a breath are the picture the step before was: the same frame, kept twice.
+        // Most steps of a breath look the same as the step before, so reuse that frame.
         if (_baked is not null && !_ownIsLast && !_baked.Texture.IsDisposed && Unmoved()) return _baked;
         if (!Render(out int w, out int h, out Rectangle all)) return null;
         _ownIsLast = false;
@@ -165,7 +162,7 @@ public sealed class PixelPoser : IDisposable
         return _baked = new PixelFrame(texture, new Rectangle(0, 0, w, h), new Rectangle(w, 0, w, h), new Vector2(-all.X, -all.Y));
     }
 
-    /// <summary>Draws the frame into the upload buffer: the pieces front to back, the tidying, the lines between limbs, the outline and the white inside.</summary>
+    /// <summary>Draws the frame into the upload buffer: pieces front to back, tidying, limb lines, outline and white silhouette.</summary>
     private bool Render(out int w, out int h, out Rectangle all)
     {
         _drawnRig = _rig;
@@ -187,7 +184,7 @@ public sealed class PixelPoser : IDisposable
         Array.Clear(_index, 0, w * h);
         Array.Clear(_owner, 0, w * h);
 
-        // Front to back, so what a nearer piece covers isn't worked out for the ones behind it.
+        // Front to back, so pixels covered by a nearer piece aren't computed for the ones behind.
         for (int d = _draws.Count - 1; d >= 0; d--) Lay(_draws[d], d + 1, all);
         Tidy(w, h);
 
@@ -197,10 +194,10 @@ public sealed class PixelPoser : IDisposable
     }
 
     /// <summary>
-    /// Whether the frame asked for is the one already drawn, to within Still of an art pixel: the same
-    /// pieces in the same order, none of them moved or turned enough to change a pixel's worth. Most
-    /// of a breath is, so someone standing is drawn again only a few times a second; the difference
-    /// is always taken from the frame that was drawn, so a slow drift still gets there.
+    /// Whether the requested frame matches the last one drawn to within Still of an art pixel: same
+    /// pieces, same order, none moved enough to change a pixel. True for most of a breath, so a
+    /// standing figure only redraws a few times a second. The difference is always measured from the
+    /// drawn frame, so a slow drift still catches up.
     /// </summary>
     private bool Unmoved()
     {
@@ -218,7 +215,7 @@ public sealed class PixelPoser : IDisposable
         return true;
     }
 
-    /// <summary>Lets the texture go.</summary>
+    /// <summary>Disposes the texture.</summary>
     public void Dispose()
     {
         _texture?.Dispose();
@@ -226,12 +223,12 @@ public sealed class PixelPoser : IDisposable
         _own = null;
     }
 
-    /// <summary>A size rounded up to the next 64, so a texture isn't made again for every pixel a frame grows.</summary>
+    /// <summary>Rounds a size up to the next 64 so the texture isn't remade every time a frame grows a pixel.</summary>
     private static int Grown(int size) => (size + 63) / 64 * 64;
 
     /// <summary>
-    /// The limb a piece is part of. Pieces of one limb are joined (an upper arm, its forearm and its
-    /// hand), and no line is drawn between them; a line is drawn where one limb crosses another.
+    /// The limb a piece belongs to. Pieces of the same limb (upper arm, forearm, hand) are joined with
+    /// no line between them. A line is drawn where one limb crosses another.
     /// </summary>
     private static int LimbOf(string key) => key switch
     {
@@ -247,7 +244,7 @@ public sealed class PixelPoser : IDisposable
         _ => 10,
     };
 
-    /// <summary>Draws one piece into the frame: each art pixel in its box takes the colour most of the nine sub-cells under it have.</summary>
+    /// <summary>Draws one piece into the frame: each art pixel in its box takes the majority color of the nine sub-cells under it.</summary>
     [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     private void Lay(in Draw draw, int order, Rectangle all)
     {
@@ -266,26 +263,26 @@ public sealed class PixelPoser : IDisposable
         for (int k = 0; k < 9; k++)
         {
             int dx = k % 3 - 1, dy = k / 3 - 1;
-            // Kept above zero, so a cast rounds down.
+            // Kept above zero so the cast rounds down.
             stepX[k] = inv.M11 * dx + inv.M12 * dy + Lift;
             stepY[k] = inv.M21 * dx + inv.M22 * dy + Lift;
         }
         for (int y = box.Top; y < box.Bottom; y++)
         {
-            // The art pixel's middle, taken back to where it is on the piece at rest, in sub-cells.
+            // The art pixel's center, mapped back to the piece at rest, in sub-cells.
             float oy = y + 0.5f - draw.Now.Y, ox = box.Left + 0.5f - draw.Now.X;
             float ax = (draw.Rest.X + inv.M11 * ox + inv.M12 * oy) * PixelRig.Sub - piece.Left;
             float ay = (draw.Rest.Y + inv.M21 * ox + inv.M22 * oy) * PixelRig.Sub - piece.Top;
             float alongX = inv.M11 * PixelRig.Sub, alongY = inv.M21 * PixelRig.Sub;
             for (int x = box.Left; x < box.Right; x++, ax += alongX, ay += alongY)
             {
-                // Nothing of the piece anywhere near: most of a turned piece's box.
+                // Nothing of the piece nearby. True for most of a rotated piece's box.
                 int bx = (int)(ax + Lift) / PixelRig.Sub - Lift / PixelRig.Sub + 1, by = (int)(ay + Lift) / PixelRig.Sub - Lift / PixelRig.Sub + 1;
                 if (bx < 0 || by < 0 || bx >= nw || by >= nh || !near[by * nw + bx]) continue;
 
                 int at = (y - all.Y) * w + x - all.X;
                 if (index[at] != 0) continue;
-                // Well inside a flat patch of colour, every sub-cell under the pixel is that colour.
+                // Well inside a flat patch, every sub-cell under the pixel is that color.
                 int mx = (int)(ax + Lift) - Lift, my = (int)(ay + Lift) - Lift;
                 if (mx >= 0 && my >= 0 && mx < pw && my < ph && flat[my * pw + mx])
                 {
@@ -305,7 +302,7 @@ public sealed class PixelPoser : IDisposable
                 }
                 if (solid < (taps[4] != 0 ? SolidMiddle : Solid)) continue;
 
-                // The commonest colour, a feature of the face counting three times; the middle sub-cell's wins a tie.
+                // Most common color, with face features counting three times. The middle sub-cell wins ties.
                 int best = 0, most = 0, middle = taps[4] & PixelRig.Number;
                 for (int k = 0; k < 9; k++)
                 {
@@ -333,9 +330,9 @@ public sealed class PixelPoser : IDisposable
     }
 
     /// <summary>
-    /// Tidies the frame as a pixel artist would: a lone pixel sticking out of the figure is dropped, a
-    /// one-pixel hole is filled, and a speck of a colour its neighbours don't share takes theirs (not
-    /// a feature of the face: an eye is a pixel or two).
+    /// Cleans up the frame like a pixel artist would: drops lone pixels sticking out, fills one-pixel
+    /// holes, and recolors specks that don't match their neighbors (except face features, since an
+    /// eye is only a pixel or two).
     /// </summary>
     private void Tidy(int w, int h)
     {
@@ -350,7 +347,7 @@ public sealed class PixelPoser : IDisposable
                 if (own == 0)
                 {
                     if (around < 4) continue;
-                    // A hole: the colour beside it, and the piece's that colour is of.
+                    // A hole: take the color next to it and that color's piece.
                     _index[at] = left;
                     _owner[at] = _owner[at - 1];
                     _limb[at] = _limb[at - 1];
@@ -363,8 +360,8 @@ public sealed class PixelPoser : IDisposable
                     continue;
                 }
                 if ((_limb[at] & Kept) != 0 || around < 4) continue;
-                // A speck in the middle of the figure (at most one of the eight round it shares its
-                // colour, so it isn't part of a line) takes the colour three of the four beside it have.
+                // A speck inside the figure (at most one of its eight neighbors matches, so it isn't part of a
+                // line) takes the color that three of its four side neighbors have.
                 int alike = (own == up ? 1 : 0) + (own == down ? 1 : 0) + (own == left ? 1 : 0) + (own == right ? 1 : 0)
                     + (own == _index[at - w - 1] ? 1 : 0) + (own == _index[at - w + 1] ? 1 : 0) + (own == _index[at + w - 1] ? 1 : 0) + (own == _index[at + w + 1] ? 1 : 0);
                 if (alike > 1) continue;
@@ -374,7 +371,7 @@ public sealed class PixelPoser : IDisposable
         }
     }
 
-    /// <summary>Colours the frame: each pixel its palette colour, darker along the edge of another limb in front of it; the outline in the clear pixels beside the figure; and the white inside for the flash.</summary>
+    /// <summary>Colors the frame: each pixel its palette color, darker along the edge of a limb in front; the outline in clear pixels next to the figure; and the white silhouette for the flash.</summary>
     private void Paint(int w, int h)
     {
         Color[] colours = _rig.Colours, outline = _rig.Outline, shade = _rig.Shade;
@@ -394,7 +391,7 @@ public sealed class PixelPoser : IDisposable
                 }
                 else
                 {
-                    // The outline: beside the figure, the colour of the pixel under it first, so a lit top edge keeps a lighter line.
+                    // The outline uses the color of the pixel below first, so a lit top edge keeps a lighter line.
                     byte beside = y + 1 < h && _index[at + w] != 0 ? _index[at + w]
                         : y > 0 && _index[at - w] != 0 ? _index[at - w]
                         : x > 0 && _index[at - 1] != 0 ? _index[at - 1]
@@ -407,7 +404,7 @@ public sealed class PixelPoser : IDisposable
         }
     }
 
-    /// <summary>Whether a pixel is beside one of another limb that's in front of it: where the line between two limbs goes, on the one behind.</summary>
+    /// <summary>Whether a pixel is next to one from a limb in front of it. That's where the line between limbs goes, on the one behind.</summary>
     private bool Crossed(int at, int x, int y, int w, int h)
     {
         int order = _owner[at], limb = _limb[at] & Limb;

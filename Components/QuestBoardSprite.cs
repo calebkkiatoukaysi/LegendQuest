@@ -8,26 +8,26 @@ using LegendQuest.Story;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The Lantern Market's quest board, filling the top of the screen: a cork board in a wooden frame,
-/// its three columns of contracts pinned up, and the main quest's glowing gold.
+/// The Lantern Market quest board across the top of the screen: a cork board in a wooden frame
+/// with three columns of notes, and the main quest glowing gold.
 /// </summary>
-/// <remarks>Drawn behind a conversation's line, the way a painting is, so Fennick can talk you through it.</remarks>
+/// <remarks>Drawn behind the dialogue like a painting, so Fennick can walk you through it.</remarks>
 public class QuestBoardSprite
 {
-    /// <summary>Where the board goes, and how thick its frame is.</summary>
+    /// <summary>Board area, and frame thickness.</summary>
     private static readonly Rectangle Bounds = new(230, 40, 1140, 540);
     private const int Frame = 18;
 
-    /// <summary>The headers along the top, in PostingColumn's order.</summary>
+    /// <summary>Column headers, in PostingColumn order.</summary>
     private static readonly string[] Headers = { "MONSTERS", "BANDITS", "LOST AND FOUND" };
 
-    /// <summary>A note: how wide it is (as wide as a column leaves; each is as tall as what's written on it), the gap between notes, and how far down the board they start.</summary>
+    /// <summary>Note width (height fits the text), gap between notes, top offset on the board, and text inset.</summary>
     private const int NoteWidth = 352;
     private const int NoteGap = 14;
     private const int NotesTop = 56;
     private const int NoteInset = 12;
 
-    /// <summary>The colours: the frame, the cork, the paper, the pin, the main quest's glow, and who posted a note, in a sepia that's quieter than the ink but still reads on the paper.</summary>
+    /// <summary>Colors: frame, cork, paper, pin, main quest glow, and a sepia for the poster's name that's lighter than the ink but still readable.</summary>
     private static readonly Color Wood = new(78, 48, 36);
     private static readonly Color WoodLight = new(132, 88, 58);
     private static readonly Color Cork = new(166, 122, 82);
@@ -37,16 +37,14 @@ public class QuestBoardSprite
     private static readonly Color Glow = new(255, 214, 110);
     private static readonly Color GiverInk = new(138, 88, 64);
 
-    /// <summary>How fast the main quest's glow pulses, in pulses a second.</summary>
+    /// <summary>Main quest glow pulse rate, in pulses per second.</summary>
     private const float PulseRate = 0.8f;
 
     private Texture2D _pixel;
     private SpriteFont _detailFont;
     private float _clock;
 
-    /// <summary>Loads the fonts, and makes the pixel the board's drawn with.</summary>
-    /// <param name="content">The content manager to load with.</param>
-    /// <param name="device">The device, for the pixel.</param>
+    /// <summary>Loads the font and makes the pixel for drawing.</summary>
     public void LoadContent(ContentManager content, GraphicsDevice device)
     {
         _detailFont = content.Load<SpriteFont>("spectral-detail");
@@ -57,13 +55,12 @@ public class QuestBoardSprite
     /// <summary>Disposes the pixel.</summary>
     public void Unload() => _pixel?.Dispose();
 
-    /// <summary>Runs the glow's pulse.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the glow pulse.</summary>
     public void Update(GameTime gameTime) => _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-    /// <summary>Draws the frame, the cork, the headers and every note.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled for the writing.</param>
-    /// <param name="alpha">How far it's faded in.</param>
+    /// <summary>Draws the frame, cork, headers and every note.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch, for the text.</param>
+    /// <param name="alpha">Fade-in amount.</param>
     public void Draw(SpriteBatch spriteBatch, float alpha)
     {
         Fill(spriteBatch, Bounds, Wood * alpha);
@@ -103,9 +100,9 @@ public class QuestBoardSprite
         }
     }
 
-    /// <summary>A plain filled rectangle.</summary>
+    /// <summary>Fills a rectangle with a flat color.</summary>
     private void Fill(SpriteBatch spriteBatch, Rectangle area, Color colour) => spriteBatch.Draw(_pixel, area, colour);
 
-    /// <summary>A rectangle grown by some pixels all round.</summary>
+    /// <summary>Grows a rectangle by some pixels on every side.</summary>
     private static Rectangle Grow(Rectangle area, int by) => new(area.X - by, area.Y - by, area.Width + by * 2, area.Height + by * 2);
 }

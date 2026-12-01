@@ -6,21 +6,19 @@ using LegendQuest.Save;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// Fills the tokens in a line: your name, the Soul-Bound's name and pronouns, your peoples and
-/// classes, and whoever you're courting.
+/// Fills in the tokens in a line: your name, the Soul-Bound's name and pronouns, your people and
+/// class, and who you're romancing.
 /// </summary>
 /// <remarks>
-/// A token with a capital first letter ({Sb_they}) comes out capitalised, for the start of a
-/// sentence. An unknown token is left as it is, so a typo shows on screen instead of vanishing.
+/// A token with a capital first letter ({Sb_they}) comes out capitalized, for the start of a
+/// sentence. Unknown tokens are left as they are so typos show on screen.
 /// </remarks>
 public static class TextTokens
 {
-    /// <summary>What's said about someone whose name isn't known yet.</summary>
+    /// <summary>Used for someone whose name you don't know yet.</summary>
     private const string Nobody = "someone";
 
-    /// <summary>A line with every token filled in.</summary>
-    /// <param name="text">The line.</param>
-    /// <param name="game">The game the names come from.</param>
+    /// <summary>Returns the line with every token filled in.</summary>
     public static string Fill(string text, SaveData game)
     {
         if (string.IsNullOrEmpty(text) || text.IndexOf('{') < 0) return text;
@@ -47,7 +45,7 @@ public static class TextTokens
         return filled.ToString();
     }
 
-    /// <summary>What a token stands for, or null if it's not a token.</summary>
+    /// <summary>What a token stands for, or null if it isn't a token.</summary>
     private static string Value(string token, SaveData game)
     {
         PartyMember you = game.You;
@@ -70,7 +68,7 @@ public static class TextTokens
         };
     }
 
-    /// <summary>A word with its first letter capitalised.</summary>
+    /// <summary>Capitalizes the first letter.</summary>
     private static string Capitalise(string value) =>
         value.Length == 0 ? value : char.ToUpperInvariant(value[0]) + value[1..];
 }

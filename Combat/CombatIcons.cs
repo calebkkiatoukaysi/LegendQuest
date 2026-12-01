@@ -6,67 +6,60 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// Where every piece of combat art is: the ability icons, the condition icons, and the named pieces
-/// of the fight's screen (the hotbar's slots, the initiative portraits, the action pips, the
-/// movement bar, death saves, the Soul-Link sigil, the rings and dots on the ground, and the things
-/// that fly), each as a source rectangle on its sheet under Content/Combat/.
+/// Source rectangles for all combat art: ability icons, condition icons, and the HUD pieces
+/// (hotbar slots, portraits, pips, bars, rings, projectiles). Sheets are under Content/Combat/.
 /// </summary>
 /// <remarks>
 /// <para>
-/// tools/generate_combat_art.py draws the sheets. Before it draws a thing it reads this file and the
-/// AbilityId and ConditionId enums, and stops with what's different if the names, the places or the
-/// sizes here aren't its own, so the art and this index can't drift apart.
+/// tools/generate_combat_art.py draws the sheets. It reads this file and the AbilityId and
+/// ConditionId enums first, and stops if the names, positions or sizes don't match its own.
 /// </para>
 /// <para>
-/// Everything is keyed by name, spelt the script's way ("fire-bolt"). A name is matched without its
-/// hyphens and whatever its case, so an enum's own name ("FireBolt") finds the same icon: that's
-/// how the combat screen gets from an AbilityId or a ConditionId to its icon, and the overloads
-/// that take the enums do it for you. The static constructor checks every AbilityId and every
-/// ConditionId has its icon, in the enum's order, and throws on purpose if one doesn't, so an
-/// ability added to the enum without its icon shows up the first time a fight draws.
+/// Names are the script's ("fire-bolt"). Lookups ignore hyphens and case, so "FireBolt" finds the
+/// same icon. The static constructor checks every AbilityId and ConditionId has an icon in enum
+/// order and throws if not, so a missing icon shows up the first time a fight draws.
 /// </para>
 /// </remarks>
 public static class CombatIcons
 {
-    /// <summary>The ability icons' sheet, as the content manager names it.</summary>
+    /// <summary>Content name of the ability icon sheet.</summary>
     public const string AbilitySheet = "Combat/abilities";
 
-    /// <summary>The condition icons' sheet, as the content manager names it.</summary>
+    /// <summary>Content name of the condition icon sheet.</summary>
     public const string ConditionSheet = "Combat/conditions";
 
-    /// <summary>The sheet with every other piece on it, as the content manager names it.</summary>
+    /// <summary>Content name of the sheet with all the other HUD pieces.</summary>
     public const string HudSheet = "Combat/hud";
 
-    /// <summary>An ability icon's size, in art pixels: a tile with its icon drawn on it. ICON in the script.</summary>
+    /// <summary>Ability icon size in art pixels. ICON in the script.</summary>
     public const int AbilitySize = 24;
 
-    /// <summary>How many ability icons there are to a row. COLUMNS in the script.</summary>
+    /// <summary>Ability icons per row. COLUMNS in the script.</summary>
     public const int AbilityColumns = 16;
 
-    /// <summary>A condition icon's size, in art pixels. CONDITION in the script.</summary>
+    /// <summary>Condition icon size in art pixels. CONDITION in the script.</summary>
     public const int ConditionSize = 12;
 
     /// <summary>
-    /// How far in from a hotbar slot's or an initiative portrait's edge, in art pixels, the well is
-    /// that the icon (24x24) or the face (24x26) goes in. FRAME_INSET in the script.
+    /// Inset in art pixels from a slot or portrait frame's edge to the well where the icon (24x24)
+    /// or face (24x26) goes. FRAME_INSET in the script.
     /// </summary>
     public const int FrameInset = 3;
 
     /// <summary>
-    /// The cell the icons that aren't abilities start from: the first of the fourth row, so the
-    /// abilities can grow to that many before they meet them. EXTRAS_FROM in the script.
+    /// First cell for the non-ability icons (start of the fourth row), leaving room for more
+    /// abilities. EXTRAS_FROM in the script.
     /// </summary>
     private const int ExtrasFrom = 48;
 
-    /// <summary>How wide hud.png is, in pixels. HUD_WIDTH in the script.</summary>
+    /// <summary>Width of hud.png in pixels. HUD_WIDTH in the script.</summary>
     private const int HudWidth = 256;
 
-    /// <summary>How tall hud.png is, in pixels. HUD_HEIGHT in the script.</summary>
+    /// <summary>Height of hud.png in pixels. HUD_HEIGHT in the script.</summary>
     private const int HudHeight = 132;
 
     /// <summary>
-    /// Every ability's icon, in AbilityId's order: an ability's icon is the cell numbered (int)its
-    /// id. ABILITIES in the script.
+    /// Ability icons in AbilityId order. The cell number is (int)id. ABILITIES in the script.
     /// </summary>
     private static readonly string[] Abilities =
     {
@@ -79,12 +72,12 @@ public static class CombatIcons
     };
 
     /// <summary>
-    /// The icons on the ability sheet that aren't abilities, from ExtrasFrom: the End Turn button,
-    /// and Attack for someone with a bow or a crossbow in hand. EXTRAS in the script.
+    /// Non-ability icons on the ability sheet, from ExtrasFrom: End Turn, and the ranged Attack
+    /// for bows and crossbows. EXTRAS in the script.
     /// </summary>
     private static readonly string[] Extras = { "end-turn", "ranged-attack" };
 
-    /// <summary>Every condition's icon, in ConditionId's order. CONDITIONS in the script.</summary>
+    /// <summary>Condition icons in ConditionId order. CONDITIONS in the script.</summary>
     private static readonly string[] Conditions =
     {
         "downed", "prone", "slowed", "disengaged", "dodging", "restrained", "hexed", "inspired", "stable",
@@ -93,24 +86,17 @@ public static class CombatIcons
     };
 
     /// <summary>
-    /// Every piece of hud.png: its name, its first frame, and how many frames it has, side by side to
-    /// the right. HUD in the script.
+    /// Every piece of hud.png: name, first frame, and frame count (frames go left to right). HUD in the script.
     /// </summary>
     /// <remarks>
-    /// The frames have a black edge, a bevel and a trim round a well FrameInset in: draw the frame,
-    /// then the icon or the face in the well. A disabled slot wants its icon drawn greyed as well.
-    /// The pips (the action, bonus, reaction and Shift) come full, spent (a hollow) and preview
-    /// (pale, for what the thing you're pointing at would spend). The Focus pieces are three-sliced,
-    /// a three-pixel cap at each end and the two middle columns stretched: the track first at the
-    /// bar's length, then the fill as far as there's Focus, then the preview or the over piece, and a
-    /// tick every ten. The death saves are 10x10 sockets. The Soul-Link sigil's five states are the
-    /// story's: gold, the one-frame violet flicker, violet, broken grey, and grey with gold coming
-    /// back. The target rings go under someone's feet and turn over their four frames. The slot
-    /// plate's five frames are a place in the rows plain, a foe's you can reach, an ally's you can
-    /// reach, caught (filled), and one to Shift to; the Shift chevron points down at a plate, plain
-    /// and under the mouse. The support banner is three-sliced across (four, four stretched, four),
-    /// and the progress ring's frame k is k eighths full. The things that fly point right with their
-    /// middle at the middle of the frame, for turning to where they're going.
+    /// Frames have a well FrameInset in: draw the frame, then the icon or face. Disabled slots draw
+    /// the icon greyed too. Pips come full, spent and preview. Focus pieces are three-sliced (3 px
+    /// caps, middle stretched): track, then fill, then preview or over, with a tick every ten.
+    /// Death saves are 10x10. The Soul-Link sigil has five states: gold, violet flicker, violet,
+    /// broken grey, and grey with gold coming back. Target rings spin over four frames. The slot
+    /// plate's frames are plain, reachable foe, reachable ally, taken, and Shift target. The support
+    /// banner is three-sliced (4, stretched, 4), and progress ring frame k is k eighths full.
+    /// Projectiles point right, centered in the frame, so they can be rotated.
     /// </remarks>
     private static readonly (string Name, Rectangle Source, int Frames)[] Pieces =
     {
@@ -161,17 +147,17 @@ public static class CombatIcons
         ("progress-ring", new Rectangle(0, 116, 16, 16), 9),
     };
 
-    /// <summary>Each ability icon's cell on its sheet, extras included, by name without its hyphens.</summary>
+    /// <summary>Ability sheet cells (extras included), keyed by name without hyphens.</summary>
     private static readonly Dictionary<string, int> AbilityCells = new();
 
-    /// <summary>Each condition icon's cell on its sheet, by name without its hyphens.</summary>
+    /// <summary>Condition sheet cells, keyed by name without hyphens.</summary>
     private static readonly Dictionary<string, int> ConditionCells = new();
 
-    /// <summary>Each piece's first frame and how many frames it has, by name without its hyphens.</summary>
+    /// <summary>Each piece's first frame and frame count, keyed by name without hyphens.</summary>
     private static readonly Dictionary<string, (Rectangle Source, int Frames)> PieceSources = new();
 
-    /// <summary>Indexes the tables, and checks them against the enums and against each other.</summary>
-    /// <remarks>Throws on purpose, so an ability or a condition without its icon, or two pieces drawn over each other, shows up the first time a fight draws.</remarks>
+    /// <summary>Builds the lookups and checks them against the enums and each other.</summary>
+    /// <remarks>Throws on purpose, so a missing icon or overlapping pieces show up the first time a fight draws.</remarks>
     static CombatIcons()
     {
         CheckOrder(Enum.GetNames<AbilityId>(), Abilities, nameof(AbilityId));
@@ -204,18 +190,16 @@ public static class CombatIcons
     }
 
     /// <summary>An ability's icon.</summary>
-    /// <param name="id">Which ability.</param>
     public static Rectangle Ability(AbilityId id) => AbilityCell((int)id);
 
-    /// <summary>An icon on the ability sheet by name: an ability's, or one of the extras ("end-turn", "ranged-attack").</summary>
-    /// <remarks>Throws if there's no icon called that; TryAbility doesn't.</remarks>
-    /// <param name="name">The name, hyphenated or as the enum spells it.</param>
+    /// <summary>An ability sheet icon by name: an ability, or an extra ("end-turn", "ranged-attack").</summary>
+    /// <remarks>Throws if there's no such icon. TryAbility doesn't.</remarks>
     public static Rectangle Ability(string name) =>
         TryAbility(name, out Rectangle source) ? source : throw new KeyNotFoundException($"There's no ability icon called {name}.");
 
-    /// <summary>An icon on the ability sheet by name, if there's one called that.</summary>
+    /// <summary>An ability sheet icon by name, if there is one.</summary>
     /// <param name="name">The name, hyphenated or as the enum spells it.</param>
-    /// <param name="source">Where it is on the sheet, or empty if there's none.</param>
+    /// <param name="source">Its rectangle on the sheet, or empty if none.</param>
     public static bool TryAbility(string name, out Rectangle source)
     {
         bool found = AbilityCells.TryGetValue(Key(name), out int cell);
@@ -224,19 +208,17 @@ public static class CombatIcons
     }
 
     /// <summary>A condition's icon.</summary>
-    /// <param name="id">Which condition.</param>
     public static Rectangle Condition(ConditionId id) => ConditionCell((int)id);
 
     /// <summary>A condition's icon by name.</summary>
-    /// <remarks>Throws if there's no icon called that.</remarks>
-    /// <param name="name">The name, hyphenated or as the enum spells it.</param>
+    /// <remarks>Throws if there's no such icon.</remarks>
     public static Rectangle Condition(string name) =>
         ConditionCells.TryGetValue(Key(name), out int cell) ? ConditionCell(cell) : throw new KeyNotFoundException($"There's no condition icon called {name}.");
 
-    /// <summary>One frame of a piece of hud.png.</summary>
-    /// <remarks>Throws if there's no piece called that.</remarks>
-    /// <param name="name">The piece, as named in the table ("hotbar-hover", "target-foe").</param>
-    /// <param name="frame">Which frame, counting from 0. It wraps, so a running count animates it.</param>
+    /// <summary>One frame of a hud.png piece.</summary>
+    /// <remarks>Throws if there's no such piece.</remarks>
+    /// <param name="name">The piece name ("hotbar-hover", "target-foe").</param>
+    /// <param name="frame">Frame index from 0. It wraps, so a running count animates it.</param>
     public static Rectangle Piece(string name, int frame = 0)
     {
         if (!PieceSources.TryGetValue(Key(name), out (Rectangle Source, int Frames) piece))
@@ -245,16 +227,15 @@ public static class CombatIcons
         return new Rectangle(piece.Source.X + wrapped * piece.Source.Width, piece.Source.Y, piece.Source.Width, piece.Source.Height);
     }
 
-    /// <summary>How many frames a piece of hud.png has.</summary>
-    /// <remarks>Throws if there's no piece called that.</remarks>
-    /// <param name="name">The piece, as named in the table.</param>
+    /// <summary>How many frames a hud.png piece has.</summary>
+    /// <remarks>Throws if there's no such piece.</remarks>
     public static int Frames(string name) =>
         PieceSources.TryGetValue(Key(name), out (Rectangle Source, int Frames) piece) ? piece.Frames : throw new KeyNotFoundException($"There's no hud piece called {name}.");
 
-    /// <summary>Checks a loaded sheet is the size these tables say it is.</summary>
-    /// <remarks>Throws if it isn't. That means the sheet was drawn by an older or newer script than this file, and I'd rather find out when it loads than draw the wrong icons.</remarks>
-    /// <param name="asset">Which sheet: AbilitySheet, ConditionSheet or HudSheet.</param>
-    /// <param name="sheet">The sheet as loaded.</param>
+    /// <summary>Checks a loaded sheet is the size these tables expect.</summary>
+    /// <remarks>Throws if not. That means the sheet came from a different version of the script, and it's better to fail on load than draw the wrong icons.</remarks>
+    /// <param name="asset">AbilitySheet, ConditionSheet or HudSheet.</param>
+    /// <param name="sheet">The loaded sheet.</param>
     public static void CheckSheet(string asset, Texture2D sheet)
     {
         int abilityRows = (ExtrasFrom + Extras.Length + AbilityColumns - 1) / AbilityColumns;
@@ -269,7 +250,7 @@ public static class CombatIcons
             throw new InvalidOperationException($"{asset}.png is {sheet.Width}x{sheet.Height}; CombatIcons expects {expected.X}x{expected.Y}. Run tools/generate_combat_art.py.");
     }
 
-    /// <summary>Checks a table of names is in an enum's order, one for one.</summary>
+    /// <summary>Checks a name table matches an enum's order one for one.</summary>
     private static void CheckOrder(string[] enumNames, string[] names, string enumName)
     {
         for (int i = 0; i < Math.Max(enumNames.Length, names.Length); i++)
@@ -283,13 +264,13 @@ public static class CombatIcons
         }
     }
 
-    /// <summary>Indexes one name, and throws if it's there already.</summary>
+    /// <summary>Adds one name to a lookup. Throws if it's already there.</summary>
     private static void Add(Dictionary<string, int> cells, string name, int cell, string what)
     {
         if (!cells.TryAdd(Key(name), cell)) throw new InvalidOperationException($"Two {what}s are called {name}.");
     }
 
-    /// <summary>A name as the tables are keyed: no hyphens, lower case.</summary>
+    /// <summary>The lookup key for a name: no hyphens, lower case.</summary>
     private static string Key(string name) => (name ?? string.Empty).Replace("-", string.Empty).ToLowerInvariant();
 
     /// <summary>A cell on the ability sheet.</summary>
@@ -299,6 +280,6 @@ public static class CombatIcons
     /// <summary>A cell on the condition sheet.</summary>
     private static Rectangle ConditionCell(int cell) => new(cell * ConditionSize, 0, ConditionSize, ConditionSize);
 
-    /// <summary>The whole strip of a piece's frames, for checking it fits and doesn't overlap another.</summary>
+    /// <summary>The full strip of a piece's frames, for the fit and overlap checks.</summary>
     private static Rectangle Strip(Rectangle first, int frames) => new(first.X, first.Y, first.Width * frames, first.Height);
 }

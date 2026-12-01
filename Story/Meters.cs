@@ -4,33 +4,33 @@ using System.Collections.Generic;
 namespace LegendQuest.Story;
 
 /// <summary>
-/// Every meter the story keeps: how close you are to the Soul-Bound, how far they're drifting,
-/// each companion's approval, your renown, how far the sun's gone, and which act it is.
+/// Every story meter: bond with the Soul-Bound, their drift, each companion's approval, fame, the
+/// eclipse stage, and the current act.
 /// </summary>
 /// <remarks>
-/// The numbers are the story's. Kept as a table like the class catalog, so a typo in a script's
-/// meter shows up when the game starts. The hidden ones (Kael's and Valencia's loyalty to the
-/// Soul-Bound) have no companion, so moving them never pops a toast.
+/// Values come from the story docs. Kept as a table like the class catalog so a typo in a script
+/// shows up at startup. Hidden meters (Kael's and Valencia's loyalty to the Soul-Bound) have no
+/// companion, so changing them never shows a toast.
 /// </remarks>
 public static class Meters
 {
     /// <summary>Closeness to the Soul-Bound.</summary>
     public const string Bond = "bond";
 
-    /// <summary>The Soul-Bound's quiet drift towards power.</summary>
+    /// <summary>The Soul-Bound's quiet drift toward power.</summary>
     public const string Ambition = "ambition";
 
-    /// <summary>Renown. People mention it.</summary>
+    /// <summary>Fame. People mention it.</summary>
     public const string Fame = "fame";
 
     /// <summary>How far the Long Eclipse has gone, 0 to 5.</summary>
     public const string EclipseStage = "eclipse-stage";
 
-    /// <summary>Which act the story's in, 1 to 3, set by the cards that open each act. 0 is a new game before the first of them.</summary>
-    /// <remarks>A meter rather than a flag per act, so a line can ask for one act with act:2 and a save carries it for free.</remarks>
+    /// <summary>Current act, 1 to 3, set by each act's opening card. 0 is a new game before the first one.</summary>
+    /// <remarks>A meter instead of a flag per act, so a line can check act:2 and the save carries it for free.</remarks>
     public const string Act = "act";
 
-    /// <summary>The most fame there is. It isn't really capped; it just has to stop somewhere.</summary>
+    /// <summary>Max fame. It's not a real cap, it just has to stop somewhere.</summary>
     private const int MostFame = 999;
 
     private static readonly MeterDefinition[] Table =
@@ -52,8 +52,8 @@ public static class Meters
 
     private static readonly Dictionary<string, MeterDefinition> ById = new();
 
-    /// <summary>Indexes the table.</summary>
-    /// <remarks>Throws on purpose, so a bad row shows up when the game starts.</remarks>
+    /// <summary>Builds the lookup.</summary>
+    /// <remarks>Throws on purpose so a bad row shows up at startup.</remarks>
     static Meters()
     {
         foreach (MeterDefinition meter in Table)
@@ -64,15 +64,12 @@ public static class Meters
         }
     }
 
-    /// <summary>Whether there's a meter called this.</summary>
-    /// <param name="id">What a script calls it.</param>
+    /// <summary>Whether a meter with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One meter.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets a meter by id. The id must exist.</summary>
     public static MeterDefinition Get(string id) => ById[id];
 
-    /// <summary>Whether someone's approval is kept, by their origin id: every companion, Valencia among them before Origins has her.</summary>
-    /// <param name="id">Who.</param>
+    /// <summary>Whether this origin id has an approval meter. True for every companion, including Valencia before Origins has her.</summary>
     public static bool IsCompanion(string id) => id is not null && Array.Exists(Table, meter => meter.Companion == id);
 }

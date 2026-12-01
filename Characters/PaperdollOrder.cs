@@ -4,29 +4,25 @@ using System.Collections.Generic;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The order the paperdoll's layers go down in, bottom first, for each way someone can face.
+/// Draw order of the paperdoll layers, bottom first, for each facing.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The cloak is behind someone facing you and over them walking away, and so are the tails. Each
-/// comes as two sheets so that one place in the stack works for every direction: the back half
-/// is what hangs behind (all of a cape facing you, none of it facing away), and the front half
-/// is what shows over them (the drape on the shoulders and the clasp facing you, all of it facing
-/// away). The back halves go under the body and the front halves over it.
+/// The cloak (and tails) are behind someone facing you and in front when walking away. So each
+/// comes as two sheets: the back half hangs behind (all of a cape facing you, none facing away)
+/// and the front half shows on top (shoulder drape and clasp facing you, all of it facing away).
+/// Back halves go under the body and front halves over it.
 /// </para>
 /// <para>
-/// The weapon's in the right hand from the front and from behind. From the side it's in the hand
-/// nearer you, the one that swings in front of the body, since the two side rows are each other
-/// in a mirror the way the youth was drawn. So the weapon goes on top of everything every way they
-/// face. The shield is on the other arm: facing you it's on their left arm, out in front of them,
-/// and goes over everything but the weapon; from the side it's on the far arm and from behind it's
-/// held out in front of them, so both times it goes under everything, and only its rim shows past
-/// them.
+/// The weapon is in the right hand from the front and back. From the side it's in the near hand,
+/// since the side rows are mirrors of each other. So the weapon always goes on top. The shield is
+/// on the other arm: facing you it's out in front and goes over everything but the weapon. From the
+/// side and back it's on the far side, so it goes under everything and only the rim shows.
 /// </para>
 /// <para>
-/// Boots go on under a skirt, armour over the skirt (a robe or a hauberk covers it), gloves over
-/// the armour's sleeves, and a beard over the armour's chest. The hair goes over the cloak, so long
-/// hair falls down the back of it, and the hat over the hair. A helm takes the hat's place.
+/// Boots go under a skirt, armor over the skirt (a robe or hauberk covers it), gloves over the
+/// sleeves, and a beard over the chest. Hair goes over the cloak so long hair falls down the back,
+/// and the hat goes over the hair. A helm replaces the hat.
 /// </para>
 /// </remarks>
 public static class PaperdollOrder
@@ -63,8 +59,8 @@ public static class PaperdollOrder
         },
     };
 
-    /// <summary>Checks the table has an order for every direction, each with every slot in it once.</summary>
-    /// <remarks>Throws on purpose, so a slot left out (which would never be drawn) shows up when the game starts.</remarks>
+    /// <summary>Checks every direction has an order with every slot exactly once.</summary>
+    /// <remarks>Throws on purpose so a missing slot (which would never be drawn) shows up at startup.</remarks>
     static PaperdollOrder()
     {
         foreach (Direction facing in Enum.GetValues<Direction>())
@@ -86,7 +82,7 @@ public static class PaperdollOrder
         }
     }
 
-    /// <summary>The order the layers go down in for one way of facing, bottom first.</summary>
-    /// <param name="facing">Which way: which row of the sheet it's for.</param>
+    /// <summary>Layer order for one facing, bottom first.</summary>
+    /// <param name="facing">The facing, which is the sheet row.</param>
     public static IReadOnlyList<PaperdollSlot> Of(Direction facing) => Orders[facing];
 }

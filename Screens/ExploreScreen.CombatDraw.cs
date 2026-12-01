@@ -13,45 +13,42 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Drawing a fight: the room and everyone in it, with the markers on the floor and the ring under
-/// your target, the dark, the weapons' trails, what's flying and what's thrown about, then the
-/// screen: the nameplates, the frames and the hotbar (CombatHud), the numbers, the lines said, the
-/// supports' banners, the log, the banner, the card, and the panel at the end.
+/// Draws a fight: the room and fighters, floor markers and the target ring, darkness, weapon trails,
+/// projectiles and particles, then the screen layer: nameplates, frames and hotbar (CombatHud),
+/// numbers, barks, support banners, the log, the banner, the hover card and the end panel.
 /// </summary>
 /// <remarks>
-/// The room's own order of batches (RoomScene's back, the floor, its front, its dark) with the
-/// fight's in among them (Characters/WalkerSprite's draw order for blows: the ground markers under
-/// everyone, the figures, then their trails, then the particles), so it's drawn instead of the
-/// room's Draw while a fight's on. The room's foreground is drawn faint while a fight's on, and so is
-/// a prop that stands in front of a fighter, so a tree never hides a foe. The whole room shakes with
-/// a blow, and with a scene's shake still settling; the HUD doesn't.
+/// Uses the room's batch order (RoomScene back, floor, front, dark) with the fight's layers mixed in
+/// (ground markers under everyone, then sprites, trails, particles), so it replaces the room's Draw
+/// during a fight. The foreground and any prop in front of a fighter are drawn faded so they never
+/// hide a foe. The room shakes with hits and scene shake; the HUD doesn't.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How much of the room's foreground (the trees and posts in front of everyone) is drawn while a fight's on.</summary>
+    /// <summary>Opacity of the room's foreground during a fight.</summary>
     private const float ForegroundInFight = 0.3f;
 
-    /// <summary>How strong the ring under your target is.</summary>
+    /// <summary>Opacity of the ring under your target.</summary>
     private const float RingStrength = 0.9f;
 
-    /// <summary>What the top right corner of the screen says in a fight: short, so it stays clear of the target's and the boss's frames in the middle.</summary>
+    /// <summary>Top-right hint in a fight. Kept short so it stays clear of the target and boss frames.</summary>
     private const string CombatHint = "L  ·  LOG      ESC  ·  PAUSE";
 
-    /// <summary>How far over the hotbar the line saying why something can't be done goes, in screen pixels.</summary>
+    /// <summary>How far above the hotbar the "can't do that" line sits, in screen pixels.</summary>
     private const int RefusalRise = 16;
 
-    /// <summary>The widest a line said mid-fight runs in the barks' lane before it wraps, and the room between two lines there, in screen pixels.</summary>
+    /// <summary>Max width of the bark lane before a line wraps, and the gap between lines, in screen pixels.</summary>
     private const float BarkLaneWidth = 640f;
     private const int BarkLaneGap = 4;
 
-    /// <summary>How faint the supports' banners go while the banner's across the middle, which they'd otherwise show through.</summary>
+    /// <summary>Opacity of the support banners while the main banner is up, so it doesn't show through.</summary>
     private const float SupportsUnderBanner = 0.2f;
 
-    /// <summary>What the numbers and words over the room keep off this frame, and everyone's nameplate by their id; kept to save making them every frame.</summary>
+    /// <summary>Areas the floating numbers avoid this frame, and nameplates by id. Reused to avoid allocating every frame.</summary>
     private readonly List<Rectangle> _keepOff = new();
     private readonly List<(string Id, Rectangle Box)> _plates = new();
 
-    /// <summary>Whether a prop stands in front of anyone in the fight and covers them, so it's drawn faint the way the room's foreground is.</summary>
+    /// <summary>Whether a prop covers a fighter, so it gets drawn faded like the foreground.</summary>
     private bool HidesAFighter(PropSprite prop)
     {
         Point size = prop.Size;
@@ -62,8 +59,7 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>Draws the fight, in place of the room's own Draw.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the fight instead of the room's own Draw.</summary>
     private void DrawCombat(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -75,12 +71,11 @@ public partial class ExploreScreen
         HudView view = _hudView ?? BuildHudView();
         Point? mouse = _proofAutoplay && _proofAim is null ? null : _mouse;
 
-        // 1. The room behind everyone, the markers on the floor and the ring under your target, then
-        //    everything standing on the floor sorted by how far down the band it stands, then the
-        //    room in front of everyone, faint.
+        // 1. Room background, floor markers and target ring, then everything on the floor sorted
+        //    by depth, then the faded foreground.
         _scene.DrawBack(gameTime, spriteBatch, _camera, tint, shake);
         _effects.DrawGround(world);
-        // The ring is laid out in screen pixels: in the pixel look it's shrunk onto the art pixels with the rest of the floor.
+        // The ring is laid out in screen pixels; in the pixel look it gets scaled down with the floor.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: _inPixelWorld ? PixelWorld.Screen : Matrix.Identity);
         _hud.DrawRing(spriteBatch, view, alpha * RingStrength);
         spriteBatch.End();
@@ -94,7 +89,7 @@ public partial class ExploreScreen
         spriteBatch.End();
         _scene.DrawFront(spriteBatch, _camera, tint * ForegroundInFight, shake);
 
-        // 2. The dark, in a dark room, and the torches in light over it.
+        // 2. Darkness for dark rooms, with torch light over it.
         _scene.DrawDark(spriteBatch, _camera, shake);
         if (_room.Dark)
         {
@@ -103,7 +98,7 @@ public partial class ExploreScreen
             spriteBatch.End();
         }
 
-        // 3. The weapons' trails, what's thrown about as light, and what's flying.
+        // 3. Weapon trails, light particles and projectiles.
         if (_effects.Ribbons is RibbonBatch ribbons)
         {
             ribbons.Begin(world);
@@ -116,8 +111,8 @@ public partial class ExploreScreen
         spriteBatch.End();
         EndWorld(spriteBatch);
 
-        // 4. The screen: the band across the top, then the HUD's art, the supports' banners, the
-        //    words, the numbers (kept off everything else) and the lines said.
+        // 4. Screen layer: top band, HUD art, support banners, words, numbers (kept off everything
+        //    else) and barks.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         spriteBatch.Draw(_band, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, _band.Height), Color.White * alpha);
         spriteBatch.End();
@@ -144,7 +139,7 @@ public partial class ExploreScreen
         DrawFighterCard(spriteBatch, alpha);
         spriteBatch.End();
 
-        // 5. The panel at the end, the toasts, and a tip's card over all of it.
+        // 5. End panel, toasts, and a tip card on top.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         _result.DrawArt(spriteBatch, alpha);
         spriteBatch.End();
@@ -162,11 +157,9 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// Where the lines said mid-fight go: a lane of their own across the middle of the screen, under
-    /// the HUD's frames at the top (the boss's or the target's, with their cast bars and auras), each
-    /// under the one before, oldest at the top. Over the speaker's head a line sat on their nameplate
-    /// and their numbers, and a boss's on its own; every line says who's speaking, so it needn't be
-    /// over them. One still waiting for the banner to go isn't placed.
+    /// Places the barks (lines said mid-fight) in their own lane across the middle of the screen, below the
+    /// HUD frames, oldest at the top. Over the speaker's head they covered nameplates and numbers, and each
+    /// line already names the speaker. Lines waiting for the banner to go aren't placed.
     /// </summary>
     private List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> PlaceBarks()
     {
@@ -191,9 +184,8 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// What the numbers and words over the room keep off, on the screen: the HUD's frames and aura
-    /// rows, everyone's nameplate, the supports' banners, the barks, the banner while it's up, the log,
-    /// the hint in the corner and the line saying why something can't be done. Fills in _plates too.
+    /// Screen areas the floating numbers avoid: HUD frames and aura rows, nameplates, support banners,
+    /// barks, the banner, the log, the corner hint and the "can't do that" line. Also fills in _plates.
     /// </summary>
     private List<Rectangle> KeepOff(HudView view, IReadOnlyList<SupportBannerView> supports, List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> barks)
     {
@@ -224,7 +216,7 @@ public partial class ExploreScreen
         return _keepOff;
     }
 
-    /// <summary>Why the last thing tried couldn't be done, over the hotbar, fading.</summary>
+    /// <summary>Draws why the last action failed, over the hotbar, fading out.</summary>
     private void DrawRefusal(SpriteBatch spriteBatch, float alpha)
     {
         if (_refusalClock <= 0f || _refusal is null) return;

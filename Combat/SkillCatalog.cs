@@ -6,66 +6,65 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// Every class's kit and every foe's move for the real-time engine, by skill id: 10-classes.md's
-/// tables as data.
+/// Every class kit and foe move for the real-time engine, by skill id. 10-classes.md's tables as data.
 /// </summary>
 /// <remarks>
 /// <para>
-/// HOW TO ADD A CLASS. Adding a class is adding rows, nothing else:
+/// HOW TO ADD A CLASS. It's only adding rows:
 /// </para>
 /// <list type="number">
 /// <item>Its ClassId and ClassDefinition are already in ClassCatalog (every class in 10-classes.md is),
-/// with its Code (the start of every skill id), Focus model, threat and saves.</item>
-/// <item>Write a new partial, SkillCatalog.&lt;Group&gt;.cs, with a static method that returns its seven
+/// with its Code (the prefix of every skill id), Focus model, threat and saves.</item>
+/// <item>Write a new partial, SkillCatalog.&lt;Group&gt;.cs, with a static method returning its seven
 /// SkillDefinitions: the rank 1 auto (Kind Auto), the rank 1, 2 and 3 skills, the rank 5 ultimate
-/// (Ultimate = true) and the rank 4 and 10 passives (Kind Passive). Ids are
-/// `&lt;code&gt;-&lt;kebab name&gt;`. Then add one line calling it to the Advanced partial method (see
-/// SkillCatalog.Base.cs's BaseClasses for the shape): implement
+/// (Ultimate = true), and the rank 4 and 10 passives (Kind Passive). Ids are
+/// `&lt;code&gt;-&lt;kebab name&gt;`. Call it from the Advanced partial method (see BaseClasses in
+/// SkillCatalog.Base.cs for the shape): implement
 /// <c>static partial void Advanced(List&lt;SkillDefinition&gt; rows)</c> in your partial and add your rows there.
 /// Forms (like the bear) go in <c>static partial void AdvancedForms(List&lt;FormDefinition&gt; forms)</c>.</item>
-/// <item>Convert each table line by 11-combat.md §4.2 and §4.3: A is Kind Action (on the GCD), B Bonus,
-/// R Reaction (an Arm effect first, then what it does when it fires, On = Attacker for whoever set it off),
-/// P Passive (Mods for always-on numbers, Procs for things it does when something happens, AllyMods for
-/// what it gives allies near). CD 1 to 4 are Cd1 to Cd4 (3000, 6000, 9000 and 12000 ms, the tuned numbers); 1/fight is CooldownMs 45000 with
-/// Ultimate = true (ready at the start). A turn is 3000 ms. Shapes: "1 foe, front" is Range Melee (or
-/// Weapon); "1 foe" Long; "foe + neighbours" AreaShape.Neighbours; "1 row" Row; "front row of foes" Front
-/// with Target None; "a column" Line; "all foes"/"all allies" AllFoes/AllAllies with Range Room and
-/// Target None; "N random foes" RandomFoes with Count and Strikes N; "your row" AlliesNear.</item>
-/// <item>Effects say what happens, in order, each to whoever its On says: Damage (Delivery Attack, Save
-/// or Sure; Weapon for weapon dice, Plus for the tables' ⁺), Heal, TempHp, Aura (an AuraDefinition: a
-/// condition, stat mods, a tick), Cleanse, Knockback, Pull, Dash, Teleport, Swap, Taunt, Summon (an
-/// EnemyCatalog id), Transform (a form id), Arm, Rider (effects on the next hit), Focus, Reset (take
-/// another action), Gold, Rewind, Dispel, Interrupt, Strike, Charge, Vanish. IfLanded makes an effect
-/// wait on the one before it landing (a hit, or a failed save). If a skill needs something no kind
-/// does, add the smallest new EffectType (or Stat, When, ProcTrigger) on the end of its enum and its
-/// case in Battle.Effects.cs.</item>
-/// <item>Each non-passive skill gets a clip, skill-&lt;id&gt; (tools/rig/combat_clips.py makes them), except a weapon auto,
-/// which plays the weapon's auto-&lt;kind&gt;-n. Its blows land on that clip's hit or release events;
-/// set Strikes for a skill with several. Set Projectile to the school for anything that flies.</item>
-/// <item>Give the AI what it needs: Ai (what it's for), AiValue (what a buff, control or taunt is worth
-/// in points of damage), AiMinTargets for an area skill.</item>
-/// <item>Run `--simulate selftest`: it uses every skill of every class with a kit in a scripted fight
-/// and checks each does what its kind says; then `--simulate classes`.</item>
+/// <item>Convert each table line per 11-combat.md §4.2 and §4.3. A is Kind Action (on the GCD), B is Bonus,
+/// R is Reaction (an Arm effect first, then what it does when it fires, with On = Attacker for whoever
+/// triggered it), P is Passive (Mods for always-on numbers, Procs for triggered effects, AllyMods for
+/// nearby allies). CD 1-4 are Cd1-Cd4 (3000, 6000, 9000 and 12000 ms, the tuned numbers). 1/fight is
+/// CooldownMs 45000 with Ultimate = true (ready at the start). A turn is 3000 ms. Shapes: "1 foe, front"
+/// is Range Melee (or Weapon); "1 foe" is Long; "foe + neighbours" is AreaShape.Neighbours; "1 row" is
+/// Row; "front row of foes" is Front with Target None; "a column" is Line; "all foes"/"all allies" is
+/// AllFoes/AllAllies with Range Room and Target None; "N random foes" is RandomFoes with Count and
+/// Strikes N; "your row" is AlliesNear.</item>
+/// <item>Effects run in order, each on whoever its On says: Damage (Delivery Attack, Save or Sure; Weapon
+/// for weapon dice, Plus for the tables' ⁺), Heal, TempHp, Aura (an AuraDefinition: a condition, stat
+/// mods, a tick), Cleanse, Knockback, Pull, Dash, Teleport, Swap, Taunt, Summon (an EnemyCatalog id),
+/// Transform (a form id), Arm, Rider (effects on the next hit), Focus, Reset (another action), Gold,
+/// Rewind, Dispel, Interrupt, Strike, Charge, Vanish. IfLanded makes an effect depend on the previous
+/// one landing (a hit, or a failed save). If no existing kind fits, add the smallest new EffectType (or
+/// Stat, When, ProcTrigger) at the end of its enum, plus its case in Battle.Effects.cs.</item>
+/// <item>Each non-passive skill gets a clip, skill-&lt;id&gt; (made by tools/rig/combat_clips.py), except
+/// weapon autos, which play the weapon's auto-&lt;kind&gt;-n. Hits land on the clip's hit or release
+/// events; set Strikes for multi-hit skills. Set Projectile to the school for anything that flies.</item>
+/// <item>Fill in the AI fields: Ai (what it's for), AiValue (what a buff, control or taunt is worth in
+/// damage points), and AiMinTargets for area skills.</item>
+/// <item>Run `--simulate selftest`, which uses every class skill in a scripted fight and checks each
+/// does what its kind says. Then run `--simulate classes`.</item>
 /// </list>
 /// <para>
-/// The static constructor checks every row (a kit of seven at the right ranks, an id that starts with its
-/// class's code, effects with what their kinds need), so a mistake shows up when the game starts. Every class
-/// has its kit; ClassDefinition.InterimKit is only there for a class added before its kit is written,
-/// which fights with that class's kit until it has its own.
+/// The static constructor checks every row (seven skills at the right ranks, ids starting with the
+/// class code, effects with the fields their kinds need), so mistakes show up at launch. Every class
+/// has its kit. ClassDefinition.InterimKit is only for a class added before its kit is written; it
+/// borrows that class's kit until it has its own.
 /// </para>
 /// </remarks>
 public static partial class SkillCatalog
 {
-    /// <summary>The generic auto attack of a foe's stat block: its attacks, as a combo for a Multiattack.</summary>
+    /// <summary>A foe stat block's generic auto attack: its attacks, as a combo for Multiattack.</summary>
     public const string FoeAttack = "foe-attack";
 
-    /// <summary>The Soul-Link Strike, the duo's (11-combat.md §5.3).</summary>
+    /// <summary>The duo's Soul-Link Strike (11-combat.md §5.3).</summary>
     public const string SoulLinkStrike = "soul-link-strike";
 
-    /// <summary>A turn, in milliseconds (11-combat.md §3.5).</summary>
+    /// <summary>A turn, in ms (11-combat.md §3.5).</summary>
     public const int Turn = 3000;
 
-    /// <summary>The tables' CD 1 to 4, and once a fight, in milliseconds (11-combat.md §4.2).</summary>
+    /// <summary>The tables' CD 1 to 4 and once a fight, in ms (11-combat.md §4.2).</summary>
     public const int Cd1 = 3000, Cd2 = 6000, Cd3 = 9000, Cd4 = 12000, OncePerFight = 45000;
 
     private static readonly Dictionary<string, SkillDefinition> ById = new(StringComparer.Ordinal);
@@ -73,8 +72,8 @@ public static partial class SkillCatalog
     private static readonly Dictionary<string, FormDefinition> FormsById = new(StringComparer.Ordinal);
     private static readonly List<SkillDefinition> Rows = new();
 
-    /// <summary>Gathers every partial's rows, indexes them and checks them.</summary>
-    /// <remarks>Throws on purpose, so a row that can't work shows up when the game starts.</remarks>
+    /// <summary>Collects every partial's rows, builds the lookups and checks them.</summary>
+    /// <remarks>Throws on purpose, so a broken row shows up at launch.</remarks>
     static SkillCatalog()
     {
         Rows.AddRange(BaseClasses());
@@ -106,8 +105,8 @@ public static partial class SkillCatalog
         foreach (EnemyDefinition enemy in EnemyCatalog.All) CheckFoe(enemy);
     }
 
-    /// <summary>Checks a stat block's real-time moves are all here: its auto, its moves, and what its phases add.</summary>
-    /// <remarks>Here rather than in EnemyCatalog, which this catalog reads (for summons) as it starts.</remarks>
+    /// <summary>Checks a stat block's real-time moves all exist: its auto, its moves, and what its phases add.</summary>
+    /// <remarks>Done here instead of in EnemyCatalog, since this catalog reads EnemyCatalog (for summons) while starting up.</remarks>
     private static void CheckFoe(EnemyDefinition enemy)
     {
         string name = $"Enemy {enemy.Id}";
@@ -130,7 +129,7 @@ public static partial class SkillCatalog
                 throw new InvalidOperationException($"{name} uses {move}, which isn't a foe's move in SkillCatalog.");
     }
 
-    /// <summary>Every clip the real-time engine asks for that clips.json should have (contract §2.3): each class skill's own, each rigged foe's moves (a foe that holds a weapon is a rigged figure; claws and teeth are a creature's sheet), the autos and telegraphs of every weapon kind, and the reactions; for --validate's warnings.</summary>
+    /// <summary>Every clip the engine expects in clips.json (contract §2.3), for --validate warnings: each class skill's, each rigged foe's moves (foes with weapons are rigged; claws and teeth use a creature sheet), autos and telegraphs for every weapon kind, and reactions.</summary>
     public static IEnumerable<string> Clips()
     {
         foreach (SkillDefinition row in Rows)
@@ -153,36 +152,31 @@ public static partial class SkillCatalog
             yield return reaction;
     }
 
-    /// <summary>The advanced classes' rows, added by their own partials (see the guide above).</summary>
-    /// <param name="rows">The list to add them to.</param>
+    /// <summary>Advanced class rows, added by their own partials (see the guide above).</summary>
+    /// <param name="rows">The list to add to.</param>
     static partial void Advanced(List<SkillDefinition> rows);
 
-    /// <summary>The advanced classes' forms, added by their own partials.</summary>
-    /// <param name="forms">The list to add them to.</param>
+    /// <summary>Advanced class forms, added by their own partials.</summary>
+    /// <param name="forms">The list to add to.</param>
     static partial void AdvancedForms(List<FormDefinition> forms);
 
-    /// <summary>Whether there's a skill with this id.</summary>
-    /// <param name="id">Which.</param>
+    /// <summary>True if a skill with this id exists.</summary>
     public static bool Exists(string id) => id is not null && ById.ContainsKey(id);
 
-    /// <summary>One skill.</summary>
-    /// <param name="id">Which. It has to exist.</param>
+    /// <summary>One skill. The id must exist.</summary>
     public static SkillDefinition Get(string id) =>
         id is not null && ById.TryGetValue(id, out SkillDefinition row) ? row : throw new KeyNotFoundException($"There's no skill called {id}.");
 
-    /// <summary>A form, by id.</summary>
-    /// <param name="id">Which. It has to exist.</param>
+    /// <summary>A form by id. The id must exist.</summary>
     public static FormDefinition Form(string id) => FormsById[id];
 
-    /// <summary>Whether a class has its own kit here yet.</summary>
-    /// <param name="id">The class.</param>
+    /// <summary>True if a class has its own kit here yet.</summary>
     public static bool HasKit(ClassId id) => Kits.ContainsKey(id);
 
-    /// <summary>A class's kit: its own, or (for a class whose rows aren't written yet) its InterimKit class's.</summary>
-    /// <param name="id">The class.</param>
+    /// <summary>A class's kit: its own, or its InterimKit class's if its rows aren't written yet.</summary>
     public static ClassKit Kit(ClassId id) => Kits.TryGetValue(id, out ClassKit kit) ? kit : Kits[ClassCatalog.Get(id).InterimKit];
 
-    /// <summary>Every class with a kit of its own, in the enum's order.</summary>
+    /// <summary>Every class with its own kit, in enum order.</summary>
     public static IEnumerable<ClassId> KittedClasses
     {
         get
@@ -192,7 +186,7 @@ public static partial class SkillCatalog
         }
     }
 
-    /// <summary>A class's seven skills in their slots, from its rows by rank and kind, or null if it has none.</summary>
+    /// <summary>A class's seven skills in their slots, picked from its rows by rank and kind, or null if it has none.</summary>
     private static ClassKit KitFrom(ClassDefinition kind)
     {
         var mine = new List<SkillDefinition>();
@@ -214,7 +208,7 @@ public static partial class SkillCatalog
         return new ClassKit(auto, first, second, third, ultimate, passive, last);
     }
 
-    /// <summary>The one row of a kit that's what's asked for, or an error.</summary>
+    /// <summary>The one row of a kit matching the condition, or an error.</summary>
     private static SkillDefinition One(List<SkillDefinition> rows, string name, Func<SkillDefinition, bool> what, string words)
     {
         SkillDefinition found = null;
@@ -227,7 +221,7 @@ public static partial class SkillCatalog
         return found ?? throw new InvalidOperationException($"{name} has no {words}.");
     }
 
-    /// <summary>Checks one row, and throws with what's wrong if it can't work.</summary>
+    /// <summary>Checks one row and throws with the problem if it can't work.</summary>
     private static void Check(SkillDefinition row)
     {
         string name = $"Skill {row.Id}";
@@ -251,7 +245,7 @@ public static partial class SkillCatalog
             foreach (Effect effect in proc.Effects) CheckEffect(name + "'s proc", row, effect);
     }
 
-    /// <summary>Checks one effect has what its kind needs.</summary>
+    /// <summary>Checks one effect has the fields its kind needs.</summary>
     private static void CheckEffect(string name, SkillDefinition row, Effect effect)
     {
         bool amount = !effect.Dice.IsNone || effect.Weapon || effect.Flat != 0 || effect.LevelTimes != 0 || effect.AddAbility is not null || effect.AddCasting;
@@ -280,15 +274,15 @@ public static partial class SkillCatalog
         foreach (Effect rider in effect.Rider) CheckEffect(name + "'s rider", row, rider);
     }
 
-    // Shorthand for the partials' tables.
+    // Shorthand helpers for the partials' tables.
 
-    /// <summary>Dice from their text.</summary>
+    /// <summary>Parses dice.</summary>
     private static DiceExpression D(string text) => DiceExpression.Parse(text);
 
-    /// <summary>A weapon blow: the weapon's dice and everything it adds, on an attack roll.</summary>
+    /// <summary>A weapon hit: the weapon's dice and bonuses, with an attack roll.</summary>
     private static Effect WeaponHit => new() { Kind = EffectType.Damage, Weapon = true, Delivery = Delivery.Attack };
 
-    /// <summary>A spell attack's damage.</summary>
+    /// <summary>Spell attack damage.</summary>
     private static Effect SpellHit(string dice, DamageType type, bool plus = false) =>
         new() { Kind = EffectType.Damage, Dice = D(dice), Type = type, Plus = plus, Delivery = Delivery.Attack };
 
@@ -304,31 +298,31 @@ public static partial class SkillCatalog
     private static Effect Heal(string dice, bool plus = false, bool casting = true, int levelTimes = 0) =>
         new() { Kind = EffectType.Heal, Dice = D(dice), Plus = plus, AddCasting = casting, LevelTimes = levelTimes };
 
-    /// <summary>Puts an aura on whoever On says, on a failed save if there's a save.</summary>
+    /// <summary>Applies an aura to whoever On says, only on a failed save if there's a save.</summary>
     private static Effect Put(AuraDefinition aura, EffectOn on = EffectOn.Targets, Ability? save = null, bool ifLanded = false) =>
         new() { Kind = EffectType.Aura, Aura = aura, On = on, Save = save, IfLanded = ifLanded };
 
     /// <summary>Arms the skill's reaction.</summary>
     private static Effect Arm => new() { Kind = EffectType.Arm, On = EffectOn.Self, Once = true };
 
-    /// <summary>An aura that's a 5e condition, for so long, with a save each tick to end it if saveEnds.</summary>
+    /// <summary>An aura that's a 5e condition for a duration, with a save each tick to end it if saveEnds is set.</summary>
     private static AuraDefinition Condition(string id, string name, ConditionId condition, int ms, Ability? saveEnds = null) =>
         new() { Id = id, Name = name, Condition = condition, DurationMs = ms, SaveEnds = saveEnds };
 
-    /// <summary>A buff of stat mods for so long.</summary>
+    /// <summary>A buff of stat mods for a duration.</summary>
     private static AuraDefinition Buff(string id, string name, int ms, params StatMod[] mods) =>
         new() { Id = id, Name = name, Beneficial = true, DurationMs = ms, Mods = mods };
 
-    /// <summary>A debuff of stat mods for so long.</summary>
+    /// <summary>A debuff of stat mods for a duration.</summary>
     private static AuraDefinition Debuff(string id, string name, int ms, params StatMod[] mods) =>
         new() { Id = id, Name = name, DurationMs = ms, Mods = mods };
 
-    /// <summary>A shield of temporary hit points (the amount comes from the TempHp effect), lasting so long.</summary>
+    /// <summary>A temporary HP shield (the TempHp effect sets the amount) for a duration.</summary>
     internal static AuraDefinition TempHpShield(string id, string name, int ms) =>
         new() { Id = id, Name = name, Beneficial = true, DurationMs = ms, Shield = true };
 }
 
-/// <summary>A class's seven skills, in their slots.</summary>
+/// <summary>A class's seven skills in their slots.</summary>
 /// <param name="Auto">Slot 1: the auto attack (rank 1).</param>
 /// <param name="Skill1">Slot 2 (rank 1).</param>
 /// <param name="Skill2">Slot 3 (rank 2).</param>
@@ -339,9 +333,9 @@ public static partial class SkillCatalog
 public sealed record ClassKit(SkillDefinition Auto, SkillDefinition Skill1, SkillDefinition Skill2, SkillDefinition Skill3,
     SkillDefinition Ultimate, SkillDefinition Passive1, SkillDefinition Passive2)
 {
-    /// <summary>The bar's five class slots in order: the auto, the three skills, the ultimate.</summary>
+    /// <summary>The five class slots on the bar in order: auto, three skills, ultimate.</summary>
     public IReadOnlyList<SkillDefinition> Bar => new[] { Auto, Skill1, Skill2, Skill3, Ultimate };
 
-    /// <summary>All seven.</summary>
+    /// <summary>All seven skills.</summary>
     public IReadOnlyList<SkillDefinition> All => new[] { Auto, Skill1, Skill2, Skill3, Ultimate, Passive1, Passive2 };
 }

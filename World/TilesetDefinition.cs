@@ -7,20 +7,20 @@ namespace LegendQuest.World;
 /// One tileset: the sheet it's cut from, and every tile on it in order.
 /// </summary>
 /// <remarks>
-/// A tile's id is its place in Tiles counting from 1, same as the tilemap exercise (0 is an empty
-/// cell). The sheet has to have the tiles in this order, which tools/generate_world.py (or
-/// tools/cut_supplied.py, for Questeria) makes sure of by working from the same list. Tilemap
-/// checks the sheet is the right size when it loads.
+/// A tile's id is its index in Tiles counting from 1, same as the tilemap exercise (0 is an empty
+/// cell). The sheet must have the tiles in this order, which tools/generate_world.py (or
+/// tools/cut_supplied.py for Questeria) ensures by using the same list. Tilemap checks the sheet
+/// size when it loads.
 /// </remarks>
 public sealed class TilesetDefinition
 {
-    /// <summary>What map files call it.</summary>
+    /// <summary>Id used in map files.</summary>
     public required string Id { get; init; }
 
-    /// <summary>The sheet, by content name.</summary>
+    /// <summary>Content name of the sheet.</summary>
     public required string Texture { get; init; }
 
-    /// <summary>How many texels across a tile is on its sheet: 16 for a set drawn a pixel at a time, 64 for one painted by tools/rooms/paint_tiles.py. A tile is Tilemap.TileSize world pixels either way, so a painted one is one texel to a screen pixel.</summary>
+    /// <summary>Texels per tile on the sheet: 16 for a pixel-drawn set, 64 for one painted by tools/rooms/paint_tiles.py. A tile is Tilemap.TileSize world pixels either way, so a painted one is one texel per screen pixel.</summary>
     public int TileTexels { get; init; } = 16;
 
     /// <summary>Every tile, in sheet order.</summary>
@@ -30,30 +30,30 @@ public sealed class TilesetDefinition
     private Dictionary<string, int> _ids;
     private int[] _firstFrames;
 
-    /// <summary>How many frames the sheet should have: every frame of every variant of every tile, every tile of every block.</summary>
+    /// <summary>Expected frame count on the sheet: every frame of every variant of every tile, and every tile of every block.</summary>
     public int FrameCount { get; private set; }
 
-    /// <summary>One tile, by id.</summary>
-    /// <param name="id">From 1. 0 is an empty cell and has no tile.</param>
+    /// <summary>Gets a tile by id.</summary>
+    /// <param name="id">From 1. 0 is an empty cell with no tile.</param>
     public TileDefinition this[int id] => Tiles[id - 1];
 
-    /// <summary>Looks a tile up by name.</summary>
+    /// <summary>Looks up a tile id by name.</summary>
     /// <param name="name">The tile's name.</param>
-    /// <param name="id">Its id, from 1, if there's a tile called that.</param>
-    /// <returns>True if there is.</returns>
+    /// <param name="id">Its id from 1, if found.</param>
+    /// <returns>True if found.</returns>
     public bool TryGetId(string name, out int id) => _ids.TryGetValue(name, out id);
 
-    /// <summary>Which frame of the sheet a tile shows in one cell of a map, at a moment.</summary>
+    /// <summary>Which sheet frame a tile shows in one map cell at a given time.</summary>
     /// <remarks>
-    /// The variant comes from where the cell is (or where its block is), so it's the same every time.
-    /// The hash is the one The Black Box's lobby floor used; its low bits repeat, so it's shifted off them.
-    /// A tile that moves counts its frames on from the clock, starting from a frame the same hash
-    /// picks, so the cells next to each other aren't in step.
+    /// The variant comes from the cell's (or block's) position, so it never changes. The hash is the
+    /// one The Black Box's lobby floor used; its low bits repeat, so they're shifted off. An animated
+    /// tile counts frames from the clock, starting on a frame picked by the same hash, so neighboring
+    /// cells aren't in sync.
     /// </remarks>
     /// <param name="id">The tile, from 1.</param>
     /// <param name="x">The cell's column.</param>
     /// <param name="y">The cell's row.</param>
-    /// <param name="seconds">How long the game's been running, for a tile that moves.</param>
+    /// <param name="seconds">Game run time, for animated tiles.</param>
     public int FrameOf(int id, int x, int y, float seconds)
     {
         TileDefinition tile = Tiles[id - 1];
@@ -64,8 +64,8 @@ public sealed class TilesetDefinition
         return _firstFrames[id - 1] + (variant * tile.Frames + step) * block * block + y % block * block + x % block;
     }
 
-    /// <summary>Which frame of the sheet is one of a tile's edges.</summary>
-    /// <param name="id">The tile, from 1. It has to be Edged.</param>
+    /// <summary>Sheet frame for one of a tile's edges.</summary>
+    /// <param name="id">The tile, from 1. Must be Edged.</param>
     /// <param name="side">0 north, 1 east, 2 south, 3 west.</param>
     public int EdgeFrame(int id, int side)
     {
@@ -73,8 +73,8 @@ public sealed class TilesetDefinition
         return _firstFrames[id - 1] + tile.Variants * tile.Frames * tile.Block * tile.Block + side;
     }
 
-    /// <summary>Checks the tileset and indexes it.</summary>
-    /// <remarks>Throws on purpose, at startup. A tile with no name or no variants is a typo in the catalogue.</remarks>
+    /// <summary>Checks and indexes the tileset.</summary>
+    /// <remarks>Throws on purpose at startup. A tile with no name or no variants is a catalog typo.</remarks>
     public void Validate()
     {
         var ids = new Dictionary<string, int>();

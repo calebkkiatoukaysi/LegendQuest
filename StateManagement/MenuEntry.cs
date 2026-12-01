@@ -10,32 +10,32 @@ using LegendQuest.Components;
 namespace LegendQuest.StateManagement;
 
 /// <summary>
-/// One entry on a MenuScreen. The sample just draws text, but each entry is one of my button
-/// plates so the menus match the rest of the game and can still be clicked.
+/// One entry on a MenuScreen. The sample just draws text, but here each entry is one of my button
+/// plates so menus match the rest of the game and can be clicked.
 /// </summary>
 public class MenuEntry
 {
-    /// <summary>The plate the entry is drawn as.</summary>
+    /// <summary>The button plate the entry is drawn as.</summary>
     public ButtonSprite Plate { get; }
 
-    /// <summary>What the entry says.</summary>
+    /// <summary>The entry's text.</summary>
     public string Text
     {
         get => Plate.Label;
         set => Plate.Label = value;
     }
 
-    /// <summary>Whether left and right change this entry instead of moving off it. True once something listens to Adjusted.</summary>
+    /// <summary>Whether left/right change this entry instead of moving off it. True once something handles Adjusted.</summary>
     public bool IsAdjustable => Adjusted is not null;
 
-    /// <summary>Raised when the entry is picked, by Enter or a click.</summary>
+    /// <summary>Raised when the entry is picked with Enter or a click.</summary>
     public event Action Selected;
 
     /// <summary>Raised with -1 or 1 when left or right is pressed on it.</summary>
     public event Action<int> Adjusted;
 
     /// <summary>Creates an entry.</summary>
-    /// <param name="text">What it says.</param>
+    /// <param name="text">Its text.</param>
     /// <param name="accent">The light in its groove. See ButtonSprite.</param>
     /// <param name="size">Its size, or default to fit the text.</param>
     public MenuEntry(string text, Color accent, Point size = default)
@@ -44,8 +44,7 @@ public class MenuEntry
         Plate.Clicked += OnSelectEntry;
     }
 
-    /// <summary>Loads the plate. It measures its label here, so lay the menu out after this.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads the plate. It measures its label here, so lay out the menu after this.</summary>
     public void LoadContent(ContentManager content) => Plate.LoadContent(content);
 
     /// <summary>Raises Selected.</summary>
@@ -55,10 +54,10 @@ public class MenuEntry
     /// <param name="direction">-1 for left, 1 for right.</param>
     protected internal virtual void OnAdjust(int direction) => Adjusted?.Invoke(direction);
 
-    /// <summary>Runs the plate. Only called while the menu has focus, so you can't click a menu that's under a popup.</summary>
-    /// <param name="isSelected">Whether this is the entry the keyboard is on.</param>
+    /// <summary>Updates the plate. Only called while the menu has focus, so you can't click a menu under a popup.</summary>
+    /// <param name="isSelected">Whether the keyboard selection is on this entry.</param>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame, for the mouse.</param>
+    /// <param name="input">This frame's input, for the mouse.</param>
     public void Update(bool isSelected, GameTime gameTime, InputState input)
     {
         Plate.Focused = isSelected;
@@ -66,9 +65,9 @@ public class MenuEntry
     }
 
     /// <summary>Draws the plate, faded with the menu's transition.</summary>
-    /// <param name="screen">The menu it is on.</param>
+    /// <param name="screen">The menu it's on.</param>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="spriteBatch">The SpriteBatch to render with. Point-sampled.</param>
+    /// <param name="spriteBatch">The SpriteBatch to draw with. Point-sampled.</param>
     public void Draw(MenuScreen screen, GameTime gameTime, SpriteBatch spriteBatch)
     {
         Plate.Opacity = screen.TransitionAlpha;

@@ -2,13 +2,11 @@ using System.Collections.Generic;
 
 namespace LegendQuest.Story;
 
-/// <summary>
-/// The contracts on the Lantern Market's quest board.
-/// </summary>
+/// <summary>The contracts on the Lantern Market's quest board.</summary>
 /// <remarks>
-/// The story's A1-C1-02: the main quest's posting, from the Rangers' Lodge, glows among the side
-/// quests (Rats in the Flagon, the Missing Ledger, the Tollroad Bandits and the Bellringer's Widow),
-/// whose townsfolk start them (Townspeople, SideQuests) and whose titles the journal uses (Quests).
+/// Story beat A1-C1-02. The main quest's posting from the Rangers' Lodge glows among the side quests
+/// (Rats in the Flagon, the Missing Ledger, the Tollroad Bandits, the Bellringer's Widow). Townspeople
+/// and SideQuests start those, and Quests uses the same titles in the journal.
 /// </remarks>
 public static class Postings
 {

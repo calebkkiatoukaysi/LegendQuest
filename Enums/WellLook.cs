@@ -1,17 +1,17 @@
 namespace LegendQuest;
 
 /// <summary>
-/// How the well an item sits in is drawn.
+/// How an item's slot background (the well) is drawn.
 /// </summary>
-/// <remarks>The order is the order of the first three cells of Content/Items/slots.png.</remarks>
+/// <remarks>Same order as the first three cells of Content/Items/slots.png.</remarks>
 public enum WellLook
 {
-    /// <summary>As it is.</summary>
+    /// <summary>Normal.</summary>
     Plain,
 
-    /// <summary>Under the mouse, or where the keys are: a bronze edge.</summary>
+    /// <summary>Under the mouse or keyboard cursor: a bronze edge.</summary>
     Hover,
 
-    /// <summary>Picked out in gold: the slot the item you're on would go into.</summary>
+    /// <summary>Highlighted in gold: the slot the selected item would go into.</summary>
     Picked,
 }

@@ -6,19 +6,19 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.World;
 
 /// <summary>
-/// A room's tile strip as something to draw and walk on: its tiles cut from the tileset and drawn in
-/// two layers, the ground under the floor band (and an interior's back wall) and what lies on it.
+/// A room's tile strip for drawing and walking: tiles cut from the tileset and drawn in two layers,
+/// the ground under the floor band (and an interior's back wall) and the detail on top.
 /// </summary>
 /// <remarks>
 /// This is the tilemap exercise's Tilemap: cut the tileset into source rectangles in LoadContent,
-/// then draw the tiles in a double loop. What's new is the two layers, picking a variant per cell
-/// (and the part of a block), the edges where one kind of ground meets another, the animated water,
-/// and only drawing the tiles that are on screen. The strip is drawn at an origin partway down its
-/// room, and has no walls: the room's floor band says where feet go.
+/// then draw the tiles in a double loop. New here: the two layers, picking a variant per cell (and
+/// block part), edges where ground types meet, animated water, and only drawing tiles on screen.
+/// The strip is drawn at an origin partway down the room and has no walls; the room's floor band
+/// says where feet go.
 /// </remarks>
 public class Tilemap
 {
-    /// <summary>One tile, in world pixels.</summary>
+    /// <summary>Tile size in world pixels.</summary>
     public const int TileSize = 16;
 
     private readonly TilesetDefinition _tileset;
@@ -27,18 +27,18 @@ public class Tilemap
     private readonly int _width;
     private readonly int _height;
 
-    /// <summary>Where the top left of the first tile is, in world pixels: how far down its room the strip starts.</summary>
+    /// <summary>Top left of the first tile in world pixels: how far down the room the strip starts.</summary>
     private readonly Point _origin;
 
     private Texture2D _sheet;
     private Rectangle[] _frames;
 
-    /// <summary>World pixels to a texel of the sheet: 1 for a pixel set, a quarter for a painted one.</summary>
+    /// <summary>World pixels per sheet texel: 1 for a pixel set, a quarter for a painted one.</summary>
     private float _texelScale = 1f;
 
-    /// <summary>Gets a room's tile strip ready to draw, its top left at an origin. The tiles load in LoadContent.</summary>
+    /// <summary>Sets up a room's tile strip with its top left at an origin. Tiles load in LoadContent.</summary>
     /// <param name="strip">The strip's tiles.</param>
-    /// <param name="origin">Where its top left goes, in world pixels: (0, the room's TilesTop).</param>
+    /// <param name="origin">Top left in world pixels: (0, the room's TilesTop).</param>
     public Tilemap(TileLayers strip, Point origin)
     {
         _tileset = strip.Tileset;
@@ -49,8 +49,8 @@ public class Tilemap
         _origin = origin;
     }
 
-    /// <summary>Loads the tileset's sheet and cuts it into one source rectangle per tile, TileTexels across.</summary>
-    /// <remarks>Throws if the sheet hasn't got every tile the tileset lists. That means the painter and TilesetCatalog don't match.</remarks>
+    /// <summary>Loads the tileset sheet and cuts it into one source rectangle per tile, TileTexels across.</summary>
+    /// <remarks>Throws if the sheet is missing tiles the tileset lists, which means the painter and TilesetCatalog don't match.</remarks>
     /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content)
     {
@@ -72,11 +72,11 @@ public class Tilemap
         }
     }
 
-    /// <summary>Draws both layers of whatever is on screen, the tiles that move on the frame the clock says.</summary>
+    /// <summary>Draws both layers of whatever is on screen, with animated tiles on the current frame.</summary>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in world space, point-sampled, back to front.</param>
-    /// <param name="view">The part of the world on screen, in world pixels.</param>
-    /// <param name="tint">Colour multiplied into every tile: the room's tint.</param>
+    /// <param name="spriteBatch">The SpriteBatch, in world space, point-sampled, back to front.</param>
+    /// <param name="view">The visible world area, in world pixels.</param>
+    /// <param name="tint">Color multiplied into every tile: the room's tint.</param>
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle view, Color tint)
     {
         Point first = CellOf(new Vector2(view.Left - _origin.X, view.Top - _origin.Y));
@@ -96,8 +96,8 @@ public class Tilemap
         }
     }
 
-    /// <summary>What the ground is like underfoot at a point, for the footsteps.</summary>
-    /// <param name="world">The point, in world pixels.</param>
+    /// <summary>The ground surface at a point, for footsteps.</summary>
+    /// <param name="world">The point in world pixels.</param>
     public Surface SurfaceAt(Vector2 world)
     {
         Point cell = CellOf(world - _origin.ToVector2());
@@ -105,8 +105,8 @@ public class Tilemap
         return _tileset[_ground[cell.X, cell.Y]].Surface;
     }
 
-    /// <summary>The cell a point is in, measured from the strip's origin.</summary>
-    /// <param name="local">The point, in world pixels from the strip's top left.</param>
+    /// <summary>The cell a point is in, from the strip's origin.</summary>
+    /// <param name="local">The point in world pixels from the strip's top left.</param>
     private static Point CellOf(Vector2 local) =>
         new((int)MathF.Floor(local.X / TileSize), (int)MathF.Floor(local.Y / TileSize));
 
@@ -119,7 +119,7 @@ public class Tilemap
         spriteBatch.Draw(_sheet, CellCorner(x, y), source, tint, 0f, Vector2.Zero, _texelScale, SpriteEffects.None, layerDepth);
     }
 
-    /// <summary>Draws a ground tile's edges along whichever of its sides meet ground of another kind. Not along the edge of the strip.</summary>
+    /// <summary>Draws a ground tile's edges on any side that meets a different ground type. Not along the strip's outer edge.</summary>
     private void DrawEdges(SpriteBatch spriteBatch, int x, int y, Color tint)
     {
         int tile = _ground[x, y];
@@ -138,10 +138,10 @@ public class Tilemap
         }
     }
 
-    /// <summary>Where a cell's top left is in the world.</summary>
+    /// <summary>A cell's top left in the world.</summary>
     private Vector2 CellCorner(int x, int y) => new(_origin.X + x * TileSize, _origin.Y + y * TileSize);
 
-    /// <summary>Which way each side is: north, east, south, west.</summary>
+    /// <summary>Direction offsets for each side: north, east, south, west.</summary>
     private static readonly int[] Across = { 0, 1, 0, -1 };
     private static readonly int[] Down = { -1, 0, 1, 0 };
 }

@@ -1,17 +1,17 @@
 namespace LegendQuest;
 
 /// <summary>
-/// How rare an item is. Anything magic is at least Uncommon; the icons show it with a glint.
+/// How rare an item is. Anything magic is at least Uncommon. The icons show it with a glint.
 /// </summary>
-/// <remarks>The DMG's scale goes higher, but nothing in Act 1 needs it to. New ones go on the end.</remarks>
+/// <remarks>The DMG's scale goes higher, but Act 1 doesn't need it. Add new ones at the end.</remarks>
 public enum Rarity
 {
-    /// <summary>Anyone sells it.</summary>
+    /// <summary>Sold everywhere.</summary>
     Common,
 
-    /// <summary>Magic, or finely made.</summary>
+    /// <summary>Magic, or well made.</summary>
     Uncommon,
 
-    /// <summary>One of a kind, near enough.</summary>
+    /// <summary>Close to one of a kind.</summary>
     Rare,
 }

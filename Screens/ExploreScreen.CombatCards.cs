@@ -7,17 +7,16 @@ using LegendQuest.Components;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The card for whoever the mouse is on in the room, in a fight: who they are, their health and armour,
-/// what they're winding up, who they're after, and what a click on them does.
+/// The hover card for a fighter in the room during a fight: name, health, armor, what they're
+/// charging, their target, and what clicking them does.
 /// </summary>
 /// <remarks>
-/// The HUD draws its own cards (a slot's, the sigil's, an aura's: CombatHud.DrawWords); this one is
-/// for the people in the room, drawn by the mouse. Every number says what it is, and the last line,
-/// in torchlight, is what a click does.
+/// The HUD draws its own cards (CombatHud.DrawWords). This one is for fighters under the mouse.
+/// The last line, in torchlight color, says what a click does.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Draws the card for whoever the mouse is on in the room, if anyone. Goes in the linear sampled screen batch.</summary>
+    /// <summary>Draws the hover card for the fighter under the mouse, if any. Goes in the linear-sampled screen batch.</summary>
     private void DrawFighterCard(SpriteBatch spriteBatch, float alpha)
     {
         if (_hoverFighter is not Fighter fighter || _proofAutoplay && _proofAim is null) return;

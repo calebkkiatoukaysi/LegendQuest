@@ -10,68 +10,67 @@ using LegendQuest.Collisions;
 namespace LegendQuest.World;
 
 /// <summary>
-/// A room as something to draw: its painted layers at their scales and parallax, its tile strip, the
-/// little things moving in it, and its dark.
+/// Draws a room: its painted layers with their scales and parallax, its tile strip, the small
+/// moving things in it, and its darkness.
 /// </summary>
 /// <remarks>
 /// <para>
 /// The layers are Content/Rooms/(Paint)/sky, far, mid and fore, painted by tools/rooms/paint_all.py
-/// (or, for a room it has no recipe for yet, tools/rooms/generate_room_placeholders.py). A layer is
-/// always the screen's height, 900 canvas pixels, at whatever resolution it was painted at, so each
-/// is drawn at the scale its height gives (RoomHeight / its height): a painted layer is 900 texels
-/// tall and drawn one texel to a screen pixel; a placeholder's sky and foreground are 225 tall (4 screen
-/// pixels to a texel), its far layer 450 (2) and its mid layer 300 (3). A layer wider than the widest
-/// texture the graphics profile takes is written in pieces, (layer)-0, (layer)-1 and on, drawn side by
-/// side. A layer with parallax p slides p times as far as the room does: the sky 0.1, the far layer
-/// 0.3, the mid layer and the tile strip 1, the foreground 1.15. A flat room has no sky or far layer
-/// and nothing slides: an interior, or a room painted as one picture, sky to floor, which
-/// tools/rooms/cut_room.py makes its mid layer (opaque down to the floor band, where the tile strip
-/// shows through) with a foreground if it has one. The mid layer's buildings stand on the floor
-/// band's back edge with their doorways on their door boxes, and doors.txt beside the layers says
-/// where each doorway is painted (DoorArt). If a layer of a room that isn't flat hasn't been painted,
-/// the room's scenery lines are drawn from the props' own pictures instead.
+/// (or tools/rooms/generate_room_placeholders.py for rooms without a recipe yet). A layer is always
+/// screen height, 900 canvas pixels, at whatever resolution it was painted, so each is drawn at
+/// RoomHeight / its height. A painted layer is 900 texels tall, one texel per screen pixel; a
+/// placeholder's sky and foreground are 225 tall (4 screen pixels per texel), far 450 (2) and mid
+/// 300 (3). A layer wider than the graphics profile's max texture width is split into (layer)-0,
+/// (layer)-1 and so on, drawn side by side. A layer with parallax p scrolls p times as far as the
+/// room: sky 0.1, far 0.3, mid and tile strip 1, foreground 1.15. A flat room has no sky or far
+/// layer and nothing scrolls: an interior, or a room painted as one image, which
+/// tools/rooms/cut_room.py turns into a mid layer (opaque down to the floor band, where the tile
+/// strip shows through) plus an optional foreground. Mid-layer buildings stand on the floor band's
+/// back edge with doorways on their door boxes, and doors.txt next to the layers says where each
+/// doorway is painted (DoorArt). If a non-flat room is missing a painted layer, its scenery lines
+/// are drawn from the prop images instead.
 /// </para>
 /// <para>
-/// A pixel-art room (tools/rooms/cut_pixel_room.py) is 450 texels tall, two screen pixels to a texel,
-/// and its layers.txt says "layered" and each layer's parallax. Its layers are each as wide as the
-/// room and slide about the room's middle rather than its left end: with the camera in the middle
-/// every layer sits where it was painted, and a slow layer never runs out at either end.
+/// A pixel-art room (tools/rooms/cut_pixel_room.py) is 450 texels tall, two screen pixels per
+/// texel, and its layers.txt says "layered" plus each layer's parallax. Each layer is as wide as the
+/// room and scrolls around the room's middle instead of its left end, so with the camera centered
+/// every layer sits where it was painted and slow layers never run out at either end.
 /// </para>
 /// <para>
-/// To wire it into ExploreScreen:
+/// To use it in ExploreScreen:
 /// </para>
 /// <list type="number">
 /// <item>On entering a room, <c>new RoomScene(room)</c> and <c>LoadContent(Game.Services, GraphicsDevice)</c>;
-/// on leaving it, <c>Unload()</c>. It loads into a content manager of its own, so a room's pictures go when it does.</item>
+/// on leaving, <c>Unload()</c>. It has its own content manager, so a room's images are freed with it.</item>
 /// <item>Lock the camera to it: <c>camera.LockTo(scene.Bounds, (int)ZoneCatalog.RoomScale)</c>.</item>
 /// <item>Each frame, <c>Update(gameTime)</c>.</item>
 /// <item>To draw, outside any batch: <c>DrawBack</c>, then the world batch (back to front, each prop and
-/// walker at <c>Depth(feet)</c>), then <c>DrawFront</c>, then <c>DrawDark</c>, then the glows, indicators and
-/// screen. Each of the three starts and ends its own batches, and takes the shake a cue's put on the
-/// screen (ScreenShake.Transform) so the painting shakes with the people. In a dark room DrawDark is
-/// what puts the canvas's alpha back after the sky and far layer drew, so it has to come after DrawBack.</item>
-/// <item>Footsteps read <c>SurfaceAt(feet)</c>; the indicators outline <c>DoorArt(door)</c> on hover and float
-/// the badge over it, while the click stays the door's own Area.</item>
+/// walker at <c>Depth(feet)</c>), then <c>DrawFront</c>, then <c>DrawDark</c>, then glows, indicators and
+/// screen UI. Each of the three starts and ends its own batches and takes the cue's screen shake
+/// (ScreenShake.Transform) so the painting shakes with the people. In a dark room DrawDark resets
+/// the canvas alpha after the sky and far layer, so it must come after DrawBack.</item>
+/// <item>Footsteps use <c>SurfaceAt(feet)</c>; the indicators outline <c>DoorArt(door)</c> on hover and put
+/// the badge over it, while clicks still use the door's own Area.</item>
 /// </list>
 /// </remarks>
 public sealed class RoomScene
 {
-    /// <summary>Screen pixels to an art pixel for each layer drawn from the props' own pictures, when it hasn't been painted. The world is RoomScale screen pixels to a world pixel.</summary>
+    /// <summary>Screen pixels per art pixel for each layer drawn from prop images when it isn't painted. The world is RoomScale screen pixels per world pixel.</summary>
     private const float FarScale = 2f, MidScale = 3f, ForeScale = 4f;
 
-    /// <summary>How far each layer slides for every world pixel the camera does, unless the room is flat.</summary>
+    /// <summary>How far each layer scrolls per world pixel of camera movement, unless the room is flat.</summary>
     private const float SkyParallax = 0.1f, FarParallax = 0.3f, ForeParallax = 1.15f;
 
-    /// <summary>Half the screen's width in world pixels: what something in a sliding layer is placed about, so it's where it should be when the camera's centred on it.</summary>
+    /// <summary>Half the screen width in world pixels. Things in scrolling layers are placed relative to this so they line up when the camera is centered on them.</summary>
     private const float HalfView = LegendQuestGame.ScreenWidth / 2f / ZoneCatalog.RoomScale;
 
-    /// <summary>How far above the floor's back edge the far layer's things stand, in world pixels, when they're drawn from the props.</summary>
+    /// <summary>How far above the floor's back edge far-layer props stand, in world pixels, when drawn from props.</summary>
     private const float FarGround = 10f;
 
-    /// <summary>How much of a foreground prop sinks below the bottom of the screen, when it's drawn from the props.</summary>
+    /// <summary>How much of a foreground prop sinks below the bottom of the screen, when drawn from props.</summary>
     private const float ForeSink = 0.18f;
 
-    /// <summary>The sky when it hasn't been painted, top to horizon: the title's blue going pink.</summary>
+    /// <summary>Unpainted sky colors, top to horizon: the title's blue fading to pink.</summary>
     private static readonly Color[] SkyBands =
     {
         new(78, 124, 210), new(112, 158, 230), new(168, 184, 240), new(226, 184, 224), new(252, 214, 206),
@@ -82,25 +81,25 @@ public sealed class RoomScene
     private readonly LifeLoops _life;
     private readonly Dictionary<string, BoundingRectangle> _doorArt = new();
 
-    /// <summary>What each unpainted layer is drawn from: a prop's picture, its first frame, and where its foot goes in the layer, in world pixels.</summary>
+    /// <summary>What each unpainted layer is drawn from: a prop image, its first frame, and its foot position in the layer in world pixels.</summary>
     private readonly Dictionary<string, List<(Texture2D Texture, Rectangle Source, Vector2 Foot)>> _pieces = new();
 
     private ContentManager _content;
     private LightMap _lightMap;
-    /// <summary>Each painted layer's pieces, left to right (most layers are one), or null if it hasn't been painted.</summary>
+    /// <summary>Each painted layer's pieces, left to right (usually one), or null if not painted.</summary>
     private List<Texture2D> _sky, _far, _mid, _fore;
     private Texture2D _pixel;
 
-    /// <summary>Whether the room has no sky and no far layer: an interior, or a street painted as one picture. Nothing in it slides.</summary>
+    /// <summary>Whether the room has no sky or far layer: an interior, or a street painted as one image. Nothing scrolls.</summary>
     private bool _flat;
 
-    /// <summary>How far the sky, the far layer and the foreground slide: the defaults, or what a layered room's layers.txt says.</summary>
+    /// <summary>Parallax for the sky, far layer and foreground: the defaults, or what a layered room's layers.txt says.</summary>
     private float _skyParallax = SkyParallax, _farParallax = FarParallax, _foreParallax = ForeParallax;
 
-    /// <summary>Whether the sliding layers slide about the room's middle (a layered room's, each as wide as the room) rather than its left end.</summary>
+    /// <summary>Whether scrolling layers scroll around the room's middle (layered rooms, where each is as wide as the room) instead of its left end.</summary>
     private bool _centred;
 
-    /// <summary>Gets a room ready to draw. Nothing loads until LoadContent.</summary>
+    /// <summary>Sets up a room to draw. Nothing loads until LoadContent.</summary>
     /// <param name="room">The room.</param>
     public RoomScene(RoomDefinition room)
     {
@@ -109,12 +108,12 @@ public sealed class RoomScene
         _life = new LifeLoops(room);
     }
 
-    /// <summary>The room, in world pixels: what the camera's locked to.</summary>
+    /// <summary>The room in world pixels. The camera locks to this.</summary>
     public Rectangle Bounds => new(0, 0, (int)_room.Width, (int)ZoneCatalog.RoomHeight);
 
-    /// <summary>Loads the room's layers, tiles, doorways and the pictures its life loops use, and builds its dark.</summary>
+    /// <summary>Loads the room's layers, tiles, doorways and life loop images, and builds its darkness.</summary>
     /// <param name="services">The game's services, for the room's own content manager.</param>
-    /// <param name="device">The device, for the textures made in code.</param>
+    /// <param name="device">The device, for textures made in code.</param>
     public void LoadContent(IServiceProvider services, GraphicsDevice device)
     {
         _content = new ContentManager(services, "Content");
@@ -133,7 +132,7 @@ public sealed class RoomScene
         _fore = foreground ? Layer("fore") : null;
         if (_far is null && !_flat) ComposePieces("far", _farParallax, FarScale);
         if (_mid is null) ComposePieces("mid", 1f, MidScale);
-        // A painted room whose layers.txt says it has no foreground has none: the props' own trees don't stand in for it.
+        // A painted room whose layers.txt says no foreground gets none; the prop trees don't fill in for it.
         if (_fore is null && !_flat && foreground) ComposePieces("fore", Parallax(_foreParallax), ForeScale);
 
         ReadDoorArt();
@@ -144,7 +143,7 @@ public sealed class RoomScene
         _lightMap.LoadContent(device);
     }
 
-    /// <summary>Lets go of everything the room loaded or made.</summary>
+    /// <summary>Frees everything the room loaded or created.</summary>
     public void Unload()
     {
         _lightMap?.Unload();
@@ -153,29 +152,28 @@ public sealed class RoomScene
     }
 
     /// <summary>Runs the life loops.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
     public void Update(GameTime gameTime) => _life.Update(gameTime);
 
-    /// <summary>Draws everything behind the people with the screen still: the sky and the far layer (unless the room is flat), the tile strip, the mid layer, and the life that's behind everyone.</summary>
-    /// <param name="gameTime">The frame's timing, for the water's ripples.</param>
+    /// <summary>Draws everything behind the people, with no shake: sky and far layer (unless flat), tile strip, mid layer, and the life behind everyone.</summary>
+    /// <param name="gameTime">The frame's timing, for the water ripples.</param>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
-    /// <param name="tint">The room's light colour, multiplied into everything.</param>
+    /// <param name="tint">The room's light color, multiplied into everything.</param>
     public void DrawBack(GameTime gameTime, SpriteBatch spriteBatch, Camera2D camera, Color tint) =>
         DrawBack(gameTime, spriteBatch, camera, tint, Matrix.Identity);
 
-    /// <summary>Draws everything behind the people: the sky and the far layer (unless the room is flat), the tile strip, the mid layer, and the life that's behind everyone.</summary>
-    /// <param name="gameTime">The frame's timing, for the water's ripples.</param>
+    /// <summary>Draws everything behind the people: sky and far layer (unless flat), tile strip, mid layer, and the life behind everyone.</summary>
+    /// <param name="gameTime">The frame's timing, for the water ripples.</param>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
-    /// <param name="tint">The room's light colour, multiplied into everything.</param>
-    /// <param name="shake">The shake on the screen, after the camera: ScreenShake.Transform.</param>
+    /// <param name="tint">The room's light color, multiplied into everything.</param>
+    /// <param name="shake">The screen shake after the camera: ScreenShake.Transform.</param>
     public void DrawBack(GameTime gameTime, SpriteBatch spriteBatch, Camera2D camera, Color tint, Matrix shake)
     {
         Matrix world = camera.Transform * shake;
         if (!_flat)
         {
-            // Out of the dark: a painted night sky already has its light.
+            // Excluded from the dark: a painted night sky already has its own lighting.
             BlendState blend = _lightMap is null ? BlendState.AlphaBlend : LightMap.OutOfTheDark;
             spriteBatch.Begin(SpriteSortMode.Deferred, blend, SamplerState.PointClamp, transformMatrix: world);
             float skyLeft = LayerLeft(camera, _skyParallax);
@@ -201,17 +199,17 @@ public sealed class RoomScene
         _life.DrawBehind(spriteBatch, world);
     }
 
-    /// <summary>Draws what's in front of the people with the screen still: the foreground, and the life that drifts in front of everyone.</summary>
+    /// <summary>Draws what's in front of the people, with no shake: the foreground and the life in front of everyone.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
-    /// <param name="tint">The room's light colour.</param>
+    /// <param name="tint">The room's light color.</param>
     public void DrawFront(SpriteBatch spriteBatch, Camera2D camera, Color tint) => DrawFront(spriteBatch, camera, tint, Matrix.Identity);
 
-    /// <summary>Draws what's in front of the people: the foreground, and the life that drifts in front of everyone.</summary>
+    /// <summary>Draws what's in front of the people: the foreground and the life in front of everyone.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
-    /// <param name="tint">The room's light colour.</param>
-    /// <param name="shake">The shake on the screen, after the camera: ScreenShake.Transform.</param>
+    /// <param name="tint">The room's light color.</param>
+    /// <param name="shake">The screen shake after the camera: ScreenShake.Transform.</param>
     public void DrawFront(SpriteBatch spriteBatch, Camera2D camera, Color tint, Matrix shake)
     {
         Matrix world = camera.Transform * shake;
@@ -224,15 +222,15 @@ public sealed class RoomScene
         _life.DrawFront(spriteBatch, world);
     }
 
-    /// <summary>In a dark room, with the screen still, lays the dark over the floor, the mid layer, the people and the foreground (not the sky or the far layer), then the candles' glow over it. Nothing in a lit room.</summary>
+    /// <summary>In a dark room, with no shake, draws the darkness over the floor, mid layer, people and foreground (not the sky or far layer), then the candle glow. Does nothing in a lit room.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
     public void DrawDark(SpriteBatch spriteBatch, Camera2D camera) => DrawDark(spriteBatch, camera, Matrix.Identity);
 
-    /// <summary>In a dark room, lays the dark over the floor, the mid layer, the people and the foreground (not the sky or the far layer), then the candles' glow over it. Nothing in a lit room.</summary>
+    /// <summary>In a dark room, draws the darkness over the floor, mid layer, people and foreground (not the sky or far layer), then the candle glow. Does nothing in a lit room.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
-    /// <param name="shake">The shake on the screen, after the camera: ScreenShake.Transform.</param>
+    /// <param name="shake">The screen shake after the camera: ScreenShake.Transform.</param>
     public void DrawDark(SpriteBatch spriteBatch, Camera2D camera, Matrix shake)
     {
         if (_lightMap is null) return;
@@ -244,29 +242,29 @@ public sealed class RoomScene
         spriteBatch.End();
     }
 
-    /// <summary>What the ground is like underfoot, for the footsteps: the tile strip's tile there.</summary>
-    /// <param name="feet">Where, in world pixels.</param>
+    /// <summary>The ground surface at a point, for footsteps: the tile strip's tile there.</summary>
+    /// <param name="feet">The point in world pixels.</param>
     public Surface SurfaceAt(Vector2 feet) => _strip.SurfaceAt(feet);
 
-    /// <summary>The layer depth for something standing with its feet here: further down the floor is further in front.</summary>
-    /// <param name="feet">Where its feet are, in world pixels.</param>
+    /// <summary>Layer depth for something with its feet here. Lower on the floor is further in front.</summary>
+    /// <param name="feet">Foot position in world pixels.</param>
     public float Depth(Vector2 feet) => Layers.OnFloor(feet.Y, ZoneCatalog.RoomHeight);
 
-    /// <summary>Where a door's doorway is painted, in world pixels, for its hover outline and badge; its own box if nothing's painted for it.</summary>
+    /// <summary>Where a door's doorway is painted, in world pixels, for its hover outline and badge. Falls back to its own box if not painted.</summary>
     /// <param name="door">One of the room's doors.</param>
     public BoundingRectangle DoorArt(RoomDoor door) => _doorArt.TryGetValue(door.Id, out BoundingRectangle art) ? art : door.Area;
 
-    /// <summary>A layer's parallax in this room: none in a flat one.</summary>
+    /// <summary>A layer's parallax in this room. None in a flat room.</summary>
     private float Parallax(float outdoors) => _flat ? 1f : outdoors;
 
-    /// <summary>Where a layer's left edge goes in the world for where the camera is, on a whole pixel of the kind the world is drawn in so it doesn't shimmer; about the room's middle in a layered room.</summary>
+    /// <summary>Where a layer's left edge goes in the world for the camera position, snapped to a whole drawn pixel so it doesn't shimmer. Relative to the room's middle in a layered room.</summary>
     private float LayerLeft(Camera2D camera, float parallax)
     {
         float from = _centred ? _room.Width / 2f - HalfView : 0f;
         return MathF.Round((1f - parallax) * (camera.Left - from) / camera.Pixel) * camera.Pixel;
     }
 
-    /// <summary>Draws a painted layer with its left edge at a world x: each piece at the scale its height gives (the layer is the room's height), the next starting where it ends.</summary>
+    /// <summary>Draws a painted layer with its left edge at a world x: each piece at the scale its height gives (the layer is room height), each starting where the last ended.</summary>
     private static void DrawLayer(SpriteBatch spriteBatch, List<Texture2D> pieces, float left, Color tint)
     {
         float x = left;
@@ -278,7 +276,7 @@ public sealed class RoomScene
         }
     }
 
-    /// <summary>Loads one of the room's painted layers: the one picture, or its pieces (name-0, name-1 ...) if it was too wide for one; null if it hasn't been painted.</summary>
+    /// <summary>Loads one painted layer: the single image, or its pieces (name-0, name-1 ...) if it was too wide. Null if not painted.</summary>
     private List<Texture2D> Layer(string name)
     {
         Texture2D whole = TryLoad($"Rooms/{_room.Paint}/{name}");
@@ -289,7 +287,7 @@ public sealed class RoomScene
         return pieces.Count > 0 ? pieces : null;
     }
 
-    /// <summary>Loads a picture from the room's content manager, or null if there isn't one.</summary>
+    /// <summary>Loads an image from the room's content manager, or null if it's missing.</summary>
     private Texture2D TryLoad(string asset)
     {
         try
@@ -302,7 +300,7 @@ public sealed class RoomScene
         }
     }
 
-    /// <summary>Gets an unpainted layer's scenery lines ready to draw from the props' own pictures: each prop where the painter would have put it.</summary>
+    /// <summary>Prepares an unpainted layer's scenery lines to draw from prop images, each prop where the painter would have put it.</summary>
     private void ComposePieces(string layer, float parallax, float scale)
     {
         var pieces = new List<(Texture2D, Rectangle, Vector2)>();
@@ -340,7 +338,7 @@ public sealed class RoomScene
         }
     }
 
-    /// <summary>The sky when it hasn't been painted: the title's colours in bands down to the floor.</summary>
+    /// <summary>Unpainted sky: the title's colors in bands down to the floor.</summary>
     private void DrawSkyBands(SpriteBatch spriteBatch, float left, Color tint)
     {
         float band = ZoneCatalog.RoomHeight / SkyBands.Length;
@@ -351,8 +349,8 @@ public sealed class RoomScene
         }
     }
 
-    /// <summary>Reads doors.txt, where the painter says each door's doorway is: id x y width height, in canvas pixels.</summary>
-    /// <exception cref="InvalidOperationException">If a line of it is wrong. A room with no doors.txt just has no doorways painted.</exception>
+    /// <summary>Reads doors.txt, where the painter lists each doorway: id x y width height, in canvas pixels.</summary>
+    /// <exception cref="InvalidOperationException">If a line is malformed. A room without doors.txt just has no painted doorways.</exception>
     private void ReadDoorArt()
     {
         string path = $"{_content.RootDirectory}/Rooms/{_room.Paint}/doors.txt";
@@ -384,10 +382,10 @@ public sealed class RoomScene
     }
 
     /// <summary>
-    /// Reads layers.txt, if the room has one: "flat" then "foreground yes|no" (an explicit flat layout,
-    /// so obsolete XNBs can't bring back a removed sky or foreground), or "layered", then "parallax"
-    /// with each sliding layer's name and how far it slides ("parallax sky 0.15 far 0.5 fore 1"), then
-    /// "foreground yes|no", which sets the parallaxes and slides them about the room's middle.
+    /// Reads layers.txt if the room has one. Either "flat" then "foreground yes|no" (an explicit flat
+    /// layout, so stale XNBs can't bring back a removed sky or foreground), or "layered", then
+    /// "parallax" with each scrolling layer's name and amount ("parallax sky 0.15 far 0.5 fore 1"),
+    /// then "foreground yes|no", which sets the parallaxes and scrolls them around the room's middle.
     /// </summary>
     private (bool Flat, bool Foreground) ReadLayerMode()
     {
@@ -420,7 +418,7 @@ public sealed class RoomScene
 
     private static bool IsForeground(string line) => line is "foreground yes" or "foreground no";
 
-    /// <summary>Reads a layered room's "parallax sky 0.15 far 0.5 fore 1" line into the layers' parallaxes.</summary>
+    /// <summary>Reads a layered room's "parallax sky 0.15 far 0.5 fore 1" line into the layer parallaxes.</summary>
     private void ReadParallax(string path, string line)
     {
         string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -448,7 +446,7 @@ public sealed class RoomScene
         return true;
     }
 
-    /// <summary>Every pool of light in the room: the props that give off light, and its own lights.</summary>
+    /// <summary>Every light pool in the room: lit props plus the room's own lights.</summary>
     private List<(Vector2 Pool, float Reach, float Strength)> Lights()
     {
         var lights = new List<(Vector2 Pool, float Reach, float Strength)>();

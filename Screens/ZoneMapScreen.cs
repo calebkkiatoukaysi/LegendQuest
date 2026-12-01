@@ -14,97 +14,95 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone map, as a popup over the room you're in (12-rooms §2.3). One side is the zone's rooms as
-/// thumbnails, laid out the way they join, each with its badges and its "!", and you on yours: a room
-/// you've walked into can be jumped to from there. The other side is the world, with every place
-/// you've been and the roads between them. Opened from a waypoint, the world side is where you pick
-/// somewhere to travel to.
+/// The zone map popup over the current room (12-rooms §2.3). One tab shows the zone's rooms as
+/// thumbnails laid out by how they connect, with badges, "!"s and your position; you can jump to a
+/// room you've visited. The other tab is the world map, with every place you've been and the roads
+/// between them. When opened from a waypoint, the world tab is where you pick a travel destination.
 /// </summary>
 /// <remarks>
-/// <para>The rooms are placed by how they join: east and west along a row, up and down a row apart, and a
-/// door into another room of the zone a row down, since through a door is in or behind. One whose
-/// place is taken goes on along its row, and a room nothing joins starts a row of its own, so every room
-/// in the zone file shows. The thumbnails are Content/Rooms/&lt;paint&gt;/thumb.png, at 2x if they all fit,
-/// 1x if not, or as small as it takes; a room without one is a plain plate. A room you haven't been in
-/// is shown dark, without its badges, but with its "!" if it has one, since that's what you'd go there
-/// for. Jumping is the screen that opened it's to do, through JumpTo, and it says with CanJump whether
-/// you can: not in a fight or a scene.</para>
-/// <para>The world side is the old map screen's, with zones for maps: a zone's on it once any of its
-/// rooms has been walked into, and its waypoint once any of its rooms' has been found. Inside a
-/// building, which isn't on the world map, where you are is the zone you came in from.</para>
+/// <para>Rooms are placed by how they connect: east and west along a row, up and down a row apart, and a
+/// door into another room one row down (since a door leads in or behind). If a spot is taken the room
+/// moves along its row, and an unconnected room starts a new row, so every room in the zone file shows.
+/// Thumbnails are Content/Rooms/&lt;paint&gt;/thumb.png, at 2x if they all fit, 1x if not, or smaller if
+/// needed; a room without one is a plain plate. Unvisited rooms are dark with no badges, but keep their
+/// "!" since that's why you'd go there. The screen that opened the map does the jump, through JumpTo,
+/// and sets CanJump to say whether you can (not in a fight or scene).</para>
+/// <para>The world tab is the old map screen's, with zones instead of maps: a zone appears once you've
+/// entered any of its rooms, and its waypoint once you've found it. Inside a building, which isn't on
+/// the world map, your position is the zone you entered from.</para>
 /// </remarks>
 public class ZoneMapScreen : GameScreen
 {
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
 
-    /// <summary>The panel's size, in screen pixels, the same as the map screen's.</summary>
+    /// <summary>Panel size in screen pixels, same as the map screen's.</summary>
     private const int PanelWidth = 1380;
     private const int PanelHeight = 860;
 
-    /// <summary>The space between the two tab names at the top, and between them and what's under them.</summary>
+    /// <summary>Gap between the two tab names at the top, and between them and the content below.</summary>
     private const float TabGap = 90f;
     private const float AreaGap = 18f;
 
-    /// <summary>How big a thumbnail is, in its own pixels. Has to match the thumbnails tools/rooms/generate_room_placeholders.py writes; one that isn't is stretched to it.</summary>
+    /// <summary>Thumbnail size in its own pixels. Must match what tools/rooms/generate_room_placeholders.py writes; others get stretched to it.</summary>
     private static readonly Point ThumbSize = new(200, 113);
 
-    /// <summary>The biggest a thumbnail's drawn, and the room between two, across and down (under the rows of writing under each), in screen pixels. Narrow enough across for a zone of three rooms in a row, like the docks, to fit at 2x.</summary>
+    /// <summary>Max thumbnail scale, and the gaps between thumbnails across and down (below their text rows), in screen pixels. Narrow enough for a three-room row like the docks to fit at 2x.</summary>
     private const float ThumbMaxScale = 2f;
     private static readonly Point RoomGap = new(40, 22);
 
-    /// <summary>How thick the edge round a thumbnail is, in screen pixels.</summary>
+    /// <summary>Thumbnail border thickness, in screen pixels.</summary>
     private const int FrameWidth = 3;
 
-    /// <summary>The most rows a room's name wraps to under its thumbnail.</summary>
+    /// <summary>Max rows a room name wraps to under its thumbnail.</summary>
     private const int NameRowsMost = 2;
 
-    /// <summary>The gap between a thumbnail and the writing under it, and between its badges and its bottom edge.</summary>
+    /// <summary>Gap between a thumbnail and the text under it, and between its badges and its bottom edge.</summary>
     private const float NameGap = 6f;
     private const float BadgeInset = 2f;
 
-    /// <summary>One mark on map-marks.png, in art pixels, and how much they're blown up. Has to match MARK in tools/generate_ui.py.</summary>
+    /// <summary>Size of one mark in map-marks.png in art pixels, and its draw scale. Must match MARK in tools/generate_ui.py.</summary>
     private const int MarkSize = 12;
     private const float MarkScale = 3f;
 
-    /// <summary>One cell of markers.png, and how wide the "!" in it is, in art pixels; and how much a room's "!" is blown up. Have to match MARKER and BANG_WIDTH.</summary>
+    /// <summary>Size of one cell in markers.png and width of the "!" in it, in art pixels, and the draw scale for a room's "!". Must match MARKER and BANG_WIDTH.</summary>
     private const int MarkerCell = 14;
     private const int BangWidth = 8;
     private const float MarkerScale = 2f;
 
-    /// <summary>One cell of indicators.png, and the rows and column of it used here. Have to match INDICATOR and the columns in tools/generate_ui.py.</summary>
+    /// <summary>Size of one cell in indicators.png, and the rows and column used here. Must match INDICATOR and the columns in tools/generate_ui.py.</summary>
     private const int BadgeCell = 18;
     private const int BadgeRow = 0;
     private const int LockedBadgeRow = 1;
     private const int PadlockColumn = 13;
 
-    /// <summary>How a room's "!" bobs: how high, in art pixels, and how fast.</summary>
+    /// <summary>A room "!"'s bob: height in art pixels, and speed.</summary>
     private const float BobHeight = 2f;
     private const float BobRate = 2.4f;
 
-    /// <summary>The world map's roads: how far apart the dots are, and how far short of each place they stop, in screen pixels. The same dots join the rooms.</summary>
+    /// <summary>World map roads: dot spacing, and how far short of each place they stop, in screen pixels. The same dots connect the rooms.</summary>
     private const float DotSpacing = 14f;
     private const float RoadClear = 24f;
 
-    /// <summary>How close the mouse has to be to a place on the world map to pick it.</summary>
+    /// <summary>How close the mouse must be to a world map place to select it.</summary>
     private const float PickReach = 30f;
 
-    /// <summary>Where a place's name goes under it, and where its waypoint mark sits over it.</summary>
+    /// <summary>Offset of a place's name below it, and of its waypoint mark above it.</summary>
     private const float NameDrop = 22f;
     private static readonly Vector2 WaypointOver = new(0f, -34f);
 
-    /// <summary>What a room you haven't been in is multiplied by, and the plate a room without a thumbnail is.</summary>
+    /// <summary>Tint for unvisited rooms, and the plate color for rooms without a thumbnail.</summary>
     private static readonly Color Unvisited = new(96, 88, 140);
     private static readonly Color Blank = new(48, 42, 108);
 
-    /// <summary>The edge round a thumbnail: yours, the one picked, and the rest.</summary>
+    /// <summary>Thumbnail border colors: your room, the selected one, and the rest.</summary>
     private static readonly Color OtherEdge = Palette.Plum * 0.9f;
 
     private const string WorldName = "THE WORLD";
 
-    /// <summary>What a way back out the way you came in says under a room, when there's nowhere it's known to go.</summary>
+    /// <summary>Label under a room for an exit back the way you came in, when its destination isn't known.</summary>
     private const string OutLabel = "OUT";
 
-    /// <summary>How the ways out of the zone are written under the room they leave from: off the west end, and off the east end.</summary>
+    /// <summary>Format for zone exits under the room they leave from: off the west end, and off the east end.</summary>
     private const string WestLeaving = "< {0}";
     private const string EastLeaving = "{0} >";
 
@@ -152,20 +150,20 @@ public class ZoneMapScreen : GameScreen
     private int _selectedRoom;
     private int _selected;
 
-    /// <summary>Raised when a room is picked to jump to, with its id in this zone. Whoever opened the map does the jumping.</summary>
+    /// <summary>Raised when a room is picked to jump to, with its id in this zone. Whoever opened the map does the jump.</summary>
     public event Action<string> JumpTo;
 
-    /// <summary>Raised when a place is picked to travel to, with its zone's id. Whoever opened the map does the travelling, to its waypoint.</summary>
+    /// <summary>Raised when a place is picked to travel to, with its zone id. Whoever opened the map does the travel, to its waypoint.</summary>
     public event Action<string> TravelTo;
 
-    /// <summary>Whether a room can be jumped to: not in a fight, or while a scene's playing. Yes unless whoever opens it says not.</summary>
+    /// <summary>Whether rooms can be jumped to (not in a fight or during a scene). True unless the opener says otherwise.</summary>
     public bool CanJump { get; init; } = true;
 
-    /// <summary>Opens the zone map on the zone's rooms, or on the world if you're travelling.</summary>
-    /// <param name="game">The save, for the rooms you've been in, the waypoints you've found and the markers.</param>
-    /// <param name="zone">The zone you're in.</param>
-    /// <param name="room">The room of it you're in.</param>
-    /// <param name="travelling">True if this was opened from a waypoint, so you can pick somewhere to go.</param>
+    /// <summary>Opens the zone map on the room tab, or the world tab if traveling.</summary>
+    /// <param name="game">The save, for visited rooms, found waypoints and markers.</param>
+    /// <param name="zone">The current zone.</param>
+    /// <param name="room">The current room.</param>
+    /// <param name="travelling">True if opened from a waypoint, so you can pick a destination.</param>
     public ZoneMapScreen(SaveData game, string zone, string room, bool travelling)
     {
         IsPopup = true;
@@ -180,7 +178,7 @@ public class ZoneMapScreen : GameScreen
         _selectedRoom = _rooms.FindIndex(placed => placed.Room == _here);
         _view = travelling ? MapView.World : MapView.Here;
 
-        // Each join once, from the room earlier in the list.
+        // Each connection once, from the room earlier in the list.
         for (int i = 0; i < _rooms.Count; i++)
         {
             foreach ((string to, _) in JoinsOf(_zone, _rooms[i].Room))
@@ -200,7 +198,7 @@ public class ZoneMapScreen : GameScreen
         _place = _zone.World is not null ? _zone : back?.World is not null ? back : null;
     }
 
-    /// <summary>Loads the panel, the fonts, the marks and every room's thumbnail, and lays it all out.</summary>
+    /// <summary>Loads the panel, fonts, marks and every room thumbnail, and lays everything out.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -221,16 +219,14 @@ public class ZoneMapScreen : GameScreen
         _audio.Play(Sfx.MenuConfirm);
     }
 
-    /// <summary>Unloads everything, and disposes the pixel, since the content manager didn't make it.</summary>
+    /// <summary>Unloads everything and disposes the pixel texture, since the content manager didn't create it.</summary>
     public override void Unload()
     {
         _pixel?.Dispose();
         _content?.Unload();
     }
 
-    /// <summary>Closing, switching sides, picking a room and jumping to it, and on the world side, picking somewhere and going there.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Closing, switching tabs, selecting and jumping to a room, and on the world tab, selecting and traveling to a place.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_close.Occurred(input))
@@ -252,8 +248,7 @@ public class ZoneMapScreen : GameScreen
         else HandleWorld(input);
     }
 
-    /// <summary>Draws the veil and the panel, then whichever side is up, then the tabs and the hint.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil and panel, then the current tab, then the tab names and the hint.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -275,23 +270,23 @@ public class ZoneMapScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>For the proof run, since it can't press keys: jumps to a room.</summary>
-    /// <param name="room">The room's id in this zone. It has to be one you've been in.</param>
+    /// <summary>For the proof run, which can't press keys: jumps to a room.</summary>
+    /// <param name="room">The room id in this zone. Must be one you've visited.</param>
     internal void ProofJump(string room)
     {
         _selectedRoom = _rooms.FindIndex(placed => placed.Room.Id == room);
         Jump();
     }
 
-    /// <summary>For the proof run: picks a place by its zone's id and travels there.</summary>
-    /// <param name="zone">The zone to go to. It has to be one of the places you can go.</param>
+    /// <summary>For the proof run: selects a place by zone id and travels there.</summary>
+    /// <param name="zone">The destination zone. Must be one of the available places.</param>
     internal void ProofTravel(string zone)
     {
         _selected = _destinations.FindIndex(place => place.Id == zone);
         Go();
     }
 
-    /// <summary>Picking a room, by the mouse or the arrows, and jumping to it with a click or Enter if you can.</summary>
+    /// <summary>Selecting a room with the mouse or arrows, and jumping to it with a click or Enter if allowed.</summary>
     private void HandleRooms(InputState input)
     {
         int was = _selectedRoom;
@@ -304,7 +299,7 @@ public class ZoneMapScreen : GameScreen
         if ((_go.Occurred(input) || input.IsNewLeftClick && pointedAt == _selectedRoom) && CanGoTo(_selectedRoom)) Jump();
     }
 
-    /// <summary>Picking a place to travel to, by the mouse or the arrows, and going there, when it was opened from a waypoint.</summary>
+    /// <summary>Selecting a travel destination with the mouse or arrows, and going there, when opened from a waypoint.</summary>
     private void HandleWorld(InputState input)
     {
         if (_destinations.Count == 0) return;
@@ -319,7 +314,7 @@ public class ZoneMapScreen : GameScreen
         if (_go.Occurred(input) || input.IsNewLeftClick && pointedAt == _selected) Go();
     }
 
-    /// <summary>Closes the map and says which room to jump to.</summary>
+    /// <summary>Closes the map and reports the room to jump to.</summary>
     private void Jump()
     {
         _audio.Play(Sfx.MenuConfirm);
@@ -327,7 +322,7 @@ public class ZoneMapScreen : GameScreen
         JumpTo?.Invoke(_rooms[_selectedRoom].Room.Id);
     }
 
-    /// <summary>Closes the map and says where to travel to.</summary>
+    /// <summary>Closes the map and reports the travel destination.</summary>
     private void Go()
     {
         _audio.Play(Sfx.MenuConfirm);
@@ -335,7 +330,7 @@ public class ZoneMapScreen : GameScreen
         TravelTo?.Invoke(_destinations[_selected].Id);
     }
 
-    /// <summary>The line along the bottom: what the keys do on this side, and for the room that's picked, whether you can go there.</summary>
+    /// <summary>The bottom hint: the keys for this tab, and whether you can go to the selected room.</summary>
     private string HintLine()
     {
         if (_view == MapView.World)
@@ -352,7 +347,7 @@ public class ZoneMapScreen : GameScreen
         return string.Format(CultureInfo.InvariantCulture, JumpHint, picked.Name.ToUpperInvariant());
     }
 
-    /// <summary>Draws the zone's rooms: the thumbnails, the dots joining them, the edges round them, their badges and "!"s, you, and their names and the ways out of the zone under them.</summary>
+    /// <summary>Draws the zone's rooms: thumbnails, connecting dots, borders, badges and "!"s, your position, and names and zone exits under them.</summary>
     private void DrawRooms(GameTime gameTime, SpriteBatch spriteBatch, float alpha)
     {
         float time = (float)gameTime.TotalGameTime.TotalSeconds;
@@ -395,7 +390,7 @@ public class ZoneMapScreen : GameScreen
             Rectangle thumb = _thumbBounds[i];
             Color colour = i == _selectedRoom ? Palette.Torch : room == _here ? Palette.Heading : Visited(room) ? Palette.Bone : Palette.Note;
             float y = thumb.Bottom + FrameWidth + NameGap;
-            // A name wider than its room and half the gaps either side wraps, so it doesn't run into the next one's.
+            // A name wider than its room plus half the gaps on each side wraps, so it doesn't run into the next one.
             foreach (string row in NameRows(room, thumb))
             {
                 Text.Draw(spriteBatch, _detailFont, row, thumb.Center.X, y, colour * alpha, Palette.FormShadow * alpha, centred: true);
@@ -415,7 +410,7 @@ public class ZoneMapScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>Draws a room's badges along the bottom of its thumbnail, each where its door is along the room: the plain doors only when there's a "!" through them, the locked greyed with a padlock, and the "!" of the room through each.</summary>
+    /// <summary>Draws a room's badges along the bottom of its thumbnail, at each door's position: plain doors only when there's a "!" behind them, locked doors greyed with a padlock, and the "!" of the room behind each.</summary>
     private void DrawBadges(SpriteBatch spriteBatch, RoomDefinition room, Rectangle thumb, float alpha)
     {
         float scale = MathF.Max(1f, MathF.Floor(_thumbScale));
@@ -441,7 +436,7 @@ public class ZoneMapScreen : GameScreen
         }
     }
 
-    /// <summary>Draws the dots between two rooms that join, from middle to middle, leaving out any that would sit on a room or the writing under it.</summary>
+    /// <summary>Draws the dots between two connected rooms, center to center, skipping any that would land on a room or its text.</summary>
     private void DrawJoin(SpriteBatch spriteBatch, int from, int to, float alpha)
     {
         Vector2 start = _thumbBounds[from].Center.ToVector2(), end = _thumbBounds[to].Center.ToVector2();
@@ -457,7 +452,7 @@ public class ZoneMapScreen : GameScreen
         }
     }
 
-    /// <summary>Draws the world: a mark for every place you've been, the roads between them, the ones you know of but haven't been to, the waypoints, and where you are.</summary>
+    /// <summary>Draws the world map: a mark for every visited place, roads between them, known but unvisited places, waypoints, and your position.</summary>
     private void DrawWorld(SpriteBatch spriteBatch, float alpha)
     {
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
@@ -465,7 +460,7 @@ public class ZoneMapScreen : GameScreen
         {
             if (!Discovered(zone) || zone.World is null) continue;
 
-            // Each road once: from a place to anywhere it leads that isn't discovered, or that comes later in the list.
+            // Each road once: from a place to any destination that isn't discovered or comes later in the list.
             foreach (string id in ZoneCatalog.Links(zone.Id))
             {
                 ZoneDefinition other = ZoneCatalog.Get(id);
@@ -495,12 +490,12 @@ public class ZoneMapScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>Draws one tab name: bright if it's the side that's up, dim if it isn't.</summary>
+    /// <summary>Draws a tab name: bright if it's the current tab, dim if not.</summary>
     private void DrawTab(SpriteBatch spriteBatch, string name, Rectangle tab, bool up, float alpha) =>
         Text.Draw(spriteBatch, _font, name, tab.Center.X, tab.Top, (up ? Palette.Heading : Palette.Note) * alpha,
             Palette.FormShadow * alpha, centred: true);
 
-    /// <summary>A dotted road between two places, stopping short of each.</summary>
+    /// <summary>Draws a dotted road between two places, stopping short of each.</summary>
     private void DrawRoad(SpriteBatch spriteBatch, Vector2 from, Vector2 to, float alpha)
     {
         float length = Vector2.Distance(from, to);
@@ -511,7 +506,7 @@ public class ZoneMapScreen : GameScreen
             DrawMark(spriteBatch, MapMark.Dot, from + step * (RoadClear + i * DotSpacing), alpha);
     }
 
-    /// <summary>Draws one mark from map-marks.png, centred on a point.</summary>
+    /// <summary>Draws one mark from map-marks.png, centered on a point.</summary>
     private void DrawMark(SpriteBatch spriteBatch, MapMark mark, Vector2 centre, float alpha)
     {
         var source = new Rectangle((int)mark * MarkSize, 0, MarkSize, MarkSize);
@@ -527,7 +522,7 @@ public class ZoneMapScreen : GameScreen
         spriteBatch.Draw(_markers, at, source, Color.White * alpha, 0f, new Vector2(MarkerCell / 2f, MarkerCell), scale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Draws the edge round a thumbnail, just outside it.</summary>
+    /// <summary>Draws the border around a thumbnail, just outside it.</summary>
     private void DrawFrame(SpriteBatch spriteBatch, Rectangle thumb, Color colour)
     {
         Rectangle outer = thumb;
@@ -538,7 +533,7 @@ public class ZoneMapScreen : GameScreen
         spriteBatch.Draw(_pixel, new Rectangle(thumb.Right, thumb.Top, FrameWidth, thumb.Height), colour);
     }
 
-    /// <summary>Where a room is on screen with its edge and the two rows of writing under it, which the dots between rooms keep off.</summary>
+    /// <summary>A room's screen area including its border and two text rows, which the connecting dots avoid.</summary>
     private Rectangle Footprint(int index)
     {
         Rectangle thumb = _thumbBounds[index];
@@ -547,7 +542,7 @@ public class ZoneMapScreen : GameScreen
         return thumb;
     }
 
-    /// <summary>Which room's thumbnail the mouse is over, or null.</summary>
+    /// <summary>The room thumbnail under the mouse, or null.</summary>
     private int? RoomAt(Point mouse)
     {
         for (int i = 0; i < _thumbBounds.Length; i++)
@@ -555,7 +550,7 @@ public class ZoneMapScreen : GameScreen
         return null;
     }
 
-    /// <summary>Which of the places you can go the mouse is over, or null.</summary>
+    /// <summary>The travel destination under the mouse, or null.</summary>
     private int? DestinationAt(Point mouse)
     {
         for (int i = 0; i < _destinations.Count; i++)
@@ -563,18 +558,18 @@ public class ZoneMapScreen : GameScreen
         return null;
     }
 
-    /// <summary>Where a zone is on the world side, in screen pixels. Only for zones that are on it.</summary>
+    /// <summary>A zone's position on the world tab, in screen pixels. Only for zones shown on it.</summary>
     private Vector2 PlaceOf(ZoneDefinition zone) => new(
         _area.Center.X - ZoneCatalog.WorldWidth / 2f + zone.World.Value.X,
         _area.Center.Y - ZoneCatalog.WorldHeight / 2f + zone.World.Value.Y);
 
-    /// <summary>Whether you can jump to a room: one you've been in that isn't this one, when jumping's allowed.</summary>
+    /// <summary>Whether you can jump to a room: visited, not the current one, and jumping is allowed.</summary>
     private bool CanGoTo(int index) => CanJump && _rooms[index].Room != _here && Visited(_rooms[index].Room);
 
-    /// <summary>Whether you've been in a room of this zone. The one you're in counts, whatever the save says.</summary>
+    /// <summary>Whether you've visited a room in this zone. The current room always counts, whatever the save says.</summary>
     private bool Visited(RoomDefinition room) => room == _here || _game.Visited.Contains(_zone.Id + "/" + room.Id);
 
-    /// <summary>Whether any room of a zone has been walked into, which is what puts it on the world map.</summary>
+    /// <summary>Whether any room in a zone has been entered, which puts it on the world map.</summary>
     private bool Discovered(ZoneDefinition zone)
     {
         foreach (RoomDefinition room in zone.Rooms)
@@ -582,7 +577,7 @@ public class ZoneMapScreen : GameScreen
         return false;
     }
 
-    /// <summary>Whether a zone's waypoint has been found, in whichever of its rooms it's in.</summary>
+    /// <summary>Whether a zone's waypoint has been found, in whichever room it's in.</summary>
     private bool HasWaypoint(ZoneDefinition zone)
     {
         foreach (RoomDefinition room in zone.Rooms)
@@ -591,14 +586,14 @@ public class ZoneMapScreen : GameScreen
         return false;
     }
 
-    /// <summary>Where a way out of the zone goes, for the line under its room: the zone it leads to, or back where you came in from.</summary>
+    /// <summary>Where a zone exit leads, for the label under its room: the destination zone, or back where you came in from.</summary>
     private string LeavingTo(RoomExit exit)
     {
         if (exit.ToZone != RoomExit.Back) return ZoneCatalog.Get(exit.ToZone).Name;
         return _game.BackZone is string back && ZoneCatalog.Contains(back) ? ZoneCatalog.Get(back).Name : OutLabel;
     }
 
-    /// <summary>A room's thumbnail, or null if it hasn't got one.</summary>
+    /// <summary>A room's thumbnail, or null if it has none.</summary>
     private Texture2D Thumbnail(RoomDefinition room)
     {
         try
@@ -611,7 +606,7 @@ public class ZoneMapScreen : GameScreen
         }
     }
 
-    /// <summary>Centres the panel, works out where the tabs, the area and the hint go inside it, and fits the rooms into the area.</summary>
+    /// <summary>Centers the panel, positions the tabs, content area and hint inside it, and fits the rooms into the area.</summary>
     private void LayOut()
     {
         _panelBounds = new Rectangle(
@@ -635,7 +630,7 @@ public class ZoneMapScreen : GameScreen
         LayOutRooms();
     }
 
-    /// <summary>A room's name under its thumbnail, in as many rows as it takes to stay within the thumbnail and half the gap either side (two at most, as LayOutRooms leaves room for).</summary>
+    /// <summary>A room's name under its thumbnail, wrapped to stay within the thumbnail plus half the gap on each side (at most two rows, as LayOutRooms allows).</summary>
     private List<string> NameRows(RoomDefinition room, Rectangle thumb)
     {
         List<string> rows = Text.Wrap(room.Name.ToUpperInvariant(), _detailFont, thumb.Width + RoomGap.X - FrameWidth * 2);
@@ -643,7 +638,7 @@ public class ZoneMapScreen : GameScreen
         return rows;
     }
 
-    /// <summary>Works out how big the thumbnails go, the biggest whole scale up to ThumbMaxScale that fits the area or as small as it takes, and where each goes, the grid centred in the area.</summary>
+    /// <summary>Picks the thumbnail scale (the largest whole scale up to ThumbMaxScale that fits, or smaller if needed) and positions each room, centering the grid in the area.</summary>
     private void LayOutRooms()
     {
         int columns = 0, rows = 0;
@@ -653,7 +648,7 @@ public class ZoneMapScreen : GameScreen
             rows = Math.Max(rows, cell.Y + 1);
         }
 
-        // Up to two rows of name, and the way out under them.
+        // Up to two rows of name, plus the exit line under them.
         float writing = FrameWidth + NameGap + _detailFont.LineSpacing * (NameRowsMost + 1);
         float spareWidth = _area.Width - (columns - 1) * RoomGap.X - columns * FrameWidth * 2f;
         float spareHeight = _area.Height - (rows - 1) * RoomGap.Y - rows * (writing + FrameWidth);
@@ -673,7 +668,7 @@ public class ZoneMapScreen : GameScreen
         }
     }
 
-    /// <summary>Places every room of a zone on a grid by how they join, starting from the first, and lists them along the rows, top to bottom.</summary>
+    /// <summary>Places every room in a zone on a grid by how they connect, starting from the first, and lists them row by row, top to bottom.</summary>
     private static List<(RoomDefinition Room, Point Cell)> Arrange(ZoneDefinition zone)
     {
         var cells = new Dictionary<RoomDefinition, Point>();
@@ -687,7 +682,7 @@ public class ZoneMapScreen : GameScreen
             queue.Enqueue(room);
         }
 
-        // The first free cell along a row: on the way it was going for an end, or either side in turn for anything else.
+        // The first free cell along a row: in the direction it was going for an edge exit, or alternating sides otherwise.
         Point Free(Point wanted, int along)
         {
             for (int i = 0; ; i++)
@@ -702,7 +697,7 @@ public class ZoneMapScreen : GameScreen
         {
             if (cells.ContainsKey(start)) continue;
 
-            // The first room starts the grid, and any nothing joins to starts a row under everything so far.
+            // The first room starts the grid, and any unconnected room starts a new row below everything so far.
             int row = 0;
             foreach (Point cell in taken) row = Math.Max(row, cell.Y + 1);
             Put(start, new Point(0, row));
@@ -721,7 +716,7 @@ public class ZoneMapScreen : GameScreen
             }
         }
 
-        // The grid starts at 0, 0, whichever way the rooms went from the first.
+        // Shift the grid to start at 0, 0, whichever way the rooms spread from the first.
         int left = int.MaxValue, top = int.MaxValue;
         foreach (Point cell in cells.Values)
         {
@@ -735,7 +730,7 @@ public class ZoneMapScreen : GameScreen
         return placed;
     }
 
-    /// <summary>Where a room's ways out and doors go to in its own zone, and which way each is on the grid: an end's along the row, a stair's a row up or down, and a door's a row down.</summary>
+    /// <summary>Where a room's exits and doors lead within its zone, and the grid direction for each: edge exits along the row, stairs a row up or down, doors a row down.</summary>
     private static IEnumerable<(string To, Point Step)> JoinsOf(ZoneDefinition zone, RoomDefinition room)
     {
         foreach (RoomExit exit in room.Exits)

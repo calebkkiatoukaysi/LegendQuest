@@ -1,7 +1,7 @@
 namespace LegendQuest;
 
 /// <summary>
-/// The rest a conversation's rest effect gives (DialogueEffect.Rest), by name.
+/// The kind of rest a conversation's rest effect gives (DialogueEffect.Rest).
 /// </summary>
 public enum RestKind
 {

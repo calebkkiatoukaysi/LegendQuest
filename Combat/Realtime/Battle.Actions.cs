@@ -7,37 +7,37 @@ using LegendQuest.Rules;
 
 namespace LegendQuest.Combat.Realtime;
 
-/// <summary>Using skills: what can be used and why not, walking into reach, paying for it, casts and telegraphs, the clip and its blows, projectiles, the auto attack, reactions and potions.</summary>
+/// <summary>Skill use: checks, moving into reach, costs, casts and telegraphs, animation and hits, projectiles, auto attacks, reactions and potions.</summary>
 public sealed partial class Battle
 {
-    /// <summary>The GCD of an action skill before haste (11-combat.md §2.5).</summary>
+    /// <summary>Action skill GCD before haste (11-combat.md §2.5).</summary>
     public const int GcdMs = 1500;
 
-    /// <summary>The shortest haste can make the GCD.</summary>
+    /// <summary>The shortest the GCD can get with haste.</summary>
     public const int ShortestGcdMs = 1000;
 
-    /// <summary>The lockout the bonus skills share.</summary>
+    /// <summary>Shared lockout after a bonus skill.</summary>
     public const int BonusLockoutMs = 500;
 
-    /// <summary>The potion's own cooldown.</summary>
+    /// <summary>The potion's cooldown.</summary>
     public const int PotionCooldownMs = 30000;
 
-    /// <summary>How long an order may wait on a cooldown or the GCD before it's dropped.</summary>
+    /// <summary>How long an order can wait on a cooldown or the GCD before it's dropped.</summary>
     private const int LongestWaitMs = 1600;
 
-    /// <summary>How much further than its reach a blow still lands, for someone who stepped back as it came.</summary>
+    /// <summary>Extra reach a hit still lands at, for targets that step back as it comes.</summary>
     private const float Slack = 12f;
 
-    /// <summary>The time between the extra blows of a skill whose clip has fewer hits than it has strikes.</summary>
+    /// <summary>Time between extra hits when a skill has more strikes than its animation has hit events.</summary>
     private const int ExtraBlowMs = 150;
 
-    /// <summary>How long after a skill's last blow its echo lands (Echo Strike).</summary>
+    /// <summary>Delay after a skill's last hit before its echo lands (Echo Strike).</summary>
     public const int EchoMs = 400;
 
-    /// <summary>How long a telegraph has to be for the party's passives to count it a foe's big move (Somebody Allowed to Say No).</summary>
+    /// <summary>Minimum telegraph length for party passives to treat it as a foe's big move (Somebody Allowed to Say No).</summary>
     public const int BigMoveMs = 1000;
 
-    /// <summary>The potion, as a skill: it goes on its own cooldown and heals what the bottle says.</summary>
+    /// <summary>The potion as a skill. It has its own cooldown and heals what the bottle says.</summary>
     internal static readonly SkillDefinition Potion = new()
     {
         Id = "potion", Name = "Potion", Kind = SkillKind.Bonus, CooldownMs = PotionCooldownMs, Range = SkillRange.Self, Target = SkillTarget.Self,
@@ -45,13 +45,13 @@ public sealed partial class Battle
         Description = "Drink the bag's best healing potion.",
     };
 
-    // Asking.
+    // Checks.
 
-    /// <summary>Why a fighter can't use a skill on a target now, or null if they can (reach aside: a skill out of reach walks them into it).</summary>
-    /// <param name="f">Who.</param>
-    /// <param name="skill">What.</param>
-    /// <param name="target">At whom, or null for the skill's own choice.</param>
-    /// <param name="timing">Whether the cooldown, the GCD and being busy count (false for an order that will wait for them).</param>
+    /// <summary>Why a fighter can't use a skill on a target right now, or null if they can. Reach is ignored since an out-of-reach skill walks them in.</summary>
+    /// <param name="f">The user.</param>
+    /// <param name="skill">The skill.</param>
+    /// <param name="target">The target, or null to let the skill choose.</param>
+    /// <param name="timing">Whether cooldown, GCD and being busy count. False for an order that will wait for them.</param>
     internal string Problem(Fighter f, SkillDefinition skill, Fighter target, bool timing = true)
     {
         if (Outcome != FightOutcome.Ongoing) return "The fight's over";
@@ -92,7 +92,7 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Whether a skill heals (and so gets a Downed ally up).</summary>
+    /// <summary>True if a skill heals (and so can revive a Downed ally).</summary>
     private static bool Revives(SkillDefinition skill)
     {
         foreach (Effect effect in skill.Effects)
@@ -100,7 +100,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Who a skill goes at when nobody's named: the target if it suits, else the nearest foe attacking you (or the nearest), the most hurt ally, or yourself.</summary>
+    /// <summary>The default target: the current target if it fits, else the nearest foe attacking you (or just the nearest), the most hurt ally, or yourself.</summary>
     internal Fighter DefaultTarget(Fighter f, SkillDefinition skill)
     {
         switch (skill.Target)
@@ -118,7 +118,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>The nearest standing, targetable foe of someone, perhaps only among those attacking them.</summary>
+    /// <summary>The nearest standing, targetable foe, optionally only among those attacking this fighter.</summary>
     internal Fighter NearestFoe(Fighter f, bool attackingMe)
     {
         Fighter best = null;
@@ -137,7 +137,7 @@ public sealed partial class Battle
         return best;
     }
 
-    /// <summary>The most hurt ally of someone (by share of hit points), Downed first, or null if nobody's hurt.</summary>
+    /// <summary>The most hurt ally by HP share, Downed first, or null if nobody's hurt.</summary>
     internal Fighter MostHurtAlly(Fighter f)
     {
         Fighter best = null;
@@ -155,7 +155,7 @@ public sealed partial class Battle
         return best;
     }
 
-    /// <summary>Whether someone can be picked out by a skill: not vanished, and not Frozen unless the skill's an area.</summary>
+    /// <summary>True if a skill can target someone: not vanished, and not Frozen unless it's an area skill.</summary>
     internal bool Targetable(Fighter target, SkillDefinition skill)
     {
         if (target.Vanished) return false;
@@ -163,14 +163,14 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>How long until a skill's own cooldown is up, in milliseconds (the potion's included).</summary>
+    /// <summary>Time left on a skill's cooldown in ms (potion included).</summary>
     public int CooldownLeft(Fighter f, SkillDefinition skill)
     {
         if (skill == Potion) return Math.Max(0, f.PotionReadyMs - NowMs);
         return f.CooldownUntil.TryGetValue(skill.Id, out int until) ? Math.Max(0, until - NowMs) : 0;
     }
 
-    /// <summary>What a skill costs someone now: its Focus, or nothing if their next skill is free.</summary>
+    /// <summary>A skill's current Focus cost, or 0 if their next skill is free.</summary>
     internal int FocusCost(Fighter f, SkillDefinition skill)
     {
         if (skill.Focus == 0 || f.Side == Side.Foes) return 0;
@@ -179,9 +179,9 @@ public sealed partial class Battle
         return skill.Focus;
     }
 
-    // Times, with haste.
+    // Timing and haste.
 
-    /// <summary>Someone's haste, in percent, from -50 to 50 (11-combat.md §3.3): 3 a point of their Dexterity (or their casting ability, for a caster: one whose auto isn't a weapon's blow) above 0, and whatever's on them.</summary>
+    /// <summary>Haste in percent, -50 to 50 (11-combat.md §3.3): 3 per point of DEX modifier above 0 (casting ability for casters whose auto isn't a weapon), plus auras.</summary>
     internal int Haste(Fighter f)
     {
         bool caster = f.Auto is { Weapon: false } && f.ClassId is ClassId id && ClassCatalog.Get(id).CastingAbility is not null;
@@ -190,16 +190,16 @@ public sealed partial class Battle
         return Math.Clamp(fromStat + (int)Sum(f, Stat.Haste, default), -50, 50);
     }
 
-    /// <summary>Shortens a time by someone's haste.</summary>
+    /// <summary>Shortens a time by the fighter's haste.</summary>
     private int Hasted(Fighter f, int ms) => (int)Math.Round(ms * (1.0 - Haste(f) / 100.0));
 
-    /// <summary>Someone's auto attack's interval now.</summary>
+    /// <summary>Current auto attack interval.</summary>
     internal int SwingInterval(Fighter f) => Math.Max(600, Hasted(f, f.Form?.SwingMs ?? f.BaseSwingMs));
 
-    /// <summary>Someone's GCD now: 1.5 s, shortened by haste to 1.0 s at the least.</summary>
+    /// <summary>Current GCD: 1.5 s, down to 1.0 s with haste.</summary>
     internal int GcdLength(Fighter f) => Math.Max(ShortestGcdMs, Hasted(f, GcdMs));
 
-    /// <summary>A skill's cooldown for someone now: its own (or what a boss's phase made it), shortened by haste and anything that speeds cooldowns.</summary>
+    /// <summary>A skill's current cooldown: its own (or a boss phase's override), shortened by haste and cooldown speed-ups.</summary>
     internal int CooldownLength(Fighter f, SkillDefinition skill)
     {
         int own = f.CooldownOverride.TryGetValue(skill.Id, out int changed) ? changed : skill.CooldownMs;
@@ -209,7 +209,7 @@ public sealed partial class Battle
 
     // Commands into orders.
 
-    /// <summary>A Use command: the skill on someone, now if it can be, else walking into reach (or waiting out a short cooldown) first.</summary>
+    /// <summary>A Use command: uses the skill now if possible, or walks into reach (or waits out a short cooldown) first.</summary>
     private void Use(Fighter f, string skillId, Fighter target)
     {
         SkillDefinition skill = null;
@@ -242,11 +242,11 @@ public sealed partial class Battle
         TickOrder(f);
     }
 
-    /// <summary>Says a command couldn't be done.</summary>
+    /// <summary>Reports that a command couldn't be done.</summary>
     private void Deny(Fighter f, string skill, string why) =>
         Emit(new BattleEvent { Kind = BattleEventKind.Denied, ActorId = f.Id, SkillId = skill, Text = why });
 
-    /// <summary>Carries an order on: walks into reach, waits for the GCD or a cooldown, then uses the skill; or walks to a Downed ally and starts helping.</summary>
+    /// <summary>Continues an order: walks into reach, waits for the GCD or cooldown, then uses the skill. Or walks to a Downed ally and starts helping them up.</summary>
     private void TickOrder(Fighter f)
     {
         if (f.Order is not Order order) return;
@@ -294,7 +294,7 @@ public sealed partial class Battle
 
     // Starting a move.
 
-    /// <summary>Starts a skill: pays for it, starts its cooldown and the GCD, then its cast, its telegraph or its clip.</summary>
+    /// <summary>Starts a skill: pays for it, starts its cooldown and the GCD, then its cast, telegraph or animation.</summary>
     internal void StartAction(Fighter f, SkillDefinition skill, Fighter target, bool auto)
     {
         if (target is not null && target != f) Face(f, target.Position);
@@ -361,7 +361,7 @@ public sealed partial class Battle
         BeginMotion(f, action);
     }
 
-    /// <summary>Pays for a skill: Focus (or a free-skill aura), hit points, its cooldown, the GCD or the bonus lockout; says so for the bar's sweeps.</summary>
+    /// <summary>Pays for a skill: Focus (or a free-skill aura), HP, cooldown, GCD or bonus lockout. Raises events for the hotbar sweeps.</summary>
     private void Pay(Fighter f, SkillDefinition skill, Fighter target)
     {
         int focus = FocusCost(f, skill);
@@ -394,7 +394,7 @@ public sealed partial class Battle
         });
     }
 
-    /// <summary>Finishes a cast or a telegraph whose time is up, and starts its clip.</summary>
+    /// <summary>Finishes a cast or telegraph whose time is up and starts its animation.</summary>
     private void TickCast(Fighter f)
     {
         if (f.Action is not ActionState action || action.InMotion) return;
@@ -402,7 +402,7 @@ public sealed partial class Battle
         if (until > 0 && NowMs >= until) BeginMotion(f, action);
     }
 
-    /// <summary>Starts a move's clip and schedules its blows at the clip's hit and release events (or the fallback times).</summary>
+    /// <summary>Starts a move's animation and schedules its hits at the clip's hit and release events (or fallback times).</summary>
     private void BeginMotion(Fighter f, ActionState action)
     {
         SkillDefinition skill = action.Skill;
@@ -441,10 +441,10 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>How many of a stat block's attacks its Multiattack swing strikes.</summary>
+    /// <summary>How many of a stat block's attacks a Multiattack swing uses.</summary>
     private static int ComboSize(Fighter f) => f.Enemy.Combo > 0 ? Math.Min(f.Enemy.Combo, f.Attacks.Count) : f.Attacks.Count;
 
-    /// <summary>The clip a fighter plays for a skill: a weapon auto's auto-&lt;kind&gt;-n, a foe's move's foe-&lt;enemy&gt;-&lt;move&gt;, otherwise the skill's.</summary>
+    /// <summary>The clip for a skill: auto-&lt;kind&gt;-n for a weapon auto, foe-&lt;enemy&gt;-&lt;move&gt; for a foe move, otherwise the skill's own.</summary>
     internal static string MotionOf(Fighter f, SkillDefinition skill, bool auto, bool soulLink = false)
     {
         if (soulLink) return "soul-link-strike";
@@ -458,7 +458,7 @@ public sealed partial class Battle
         return skill.MotionFor(weapon, f.Swings);
     }
 
-    /// <summary>How long after a move's clip starts its first blow lands or leaves the hand, for a telegraph's marker to fill until.</summary>
+    /// <summary>Time from clip start to the first hit or release, so a telegraph marker knows when to finish filling.</summary>
     private static int FirstMomentMs(Fighter f, SkillDefinition skill)
     {
         string motion = MotionOf(f, skill, skill.Kind == SkillKind.Auto);
@@ -466,7 +466,7 @@ public sealed partial class Battle
         return moments.Count > 0 ? moments[0] : MotionTimings.Fallback(motion, skill.MotionKind).Moments[0];
     }
 
-    /// <summary>One blow of a move: it lands now, or something leaves the hand and lands when it arrives.</summary>
+    /// <summary>One hit of a move. It lands now, or launches a projectile that lands when it arrives.</summary>
     private void Blow(Fighter f, ActionState action, int index, int split)
     {
         if (f.Action != action || !f.IsStanding) return;
@@ -504,7 +504,7 @@ public sealed partial class Battle
         Resolve(f, action, index, targets, true, split);
     }
 
-    /// <summary>A skill's echo (Echo Strike): its first blow again, at half strength, on whoever it would catch now.</summary>
+    /// <summary>A skill's echo (Echo Strike): its first hit again at half strength, on whoever it would hit now.</summary>
     private void EchoOf(Fighter f, ActionState action)
     {
         if (!f.IsStanding || Outcome != FightOutcome.Ongoing) return;
@@ -516,7 +516,7 @@ public sealed partial class Battle
         Resolve(f, action, 0, null, true, 1, 0.5);
     }
 
-    /// <summary>Lets something fly from a fighter to a point, and says when it gets there.</summary>
+    /// <summary>Launches a projectile from a fighter to a point and returns when it arrives.</summary>
     private int Launch(Fighter f, SkillDefinition skill, DamageType school, Vector2 to, Fighter target)
     {
         float distance = Vector2.Distance(f.Position, to);
@@ -529,7 +529,7 @@ public sealed partial class Battle
         return arrive;
     }
 
-    /// <summary>How fast a school's projectiles fly, in world pixels a second.</summary>
+    /// <summary>Projectile speed per damage school, in world pixels per second.</summary>
     internal static float ProjectileSpeed(DamageType school) => school switch
     {
         DamageType.Fire => 360f,
@@ -543,10 +543,10 @@ public sealed partial class Battle
         _ => 400f,
     };
 
-    /// <summary>Whether a shape catches more than the one it's aimed at.</summary>
+    /// <summary>True if a shape hits more than its one target.</summary>
     internal static bool IsArea(AreaShape shape) => shape is not (AreaShape.Single or AreaShape.Spread or AreaShape.RandomFoes or AreaShape.Chain);
 
-    /// <summary>The middle of some fighters, or a fallback point if there are none.</summary>
+    /// <summary>The center of a group of fighters, or a fallback point if empty.</summary>
     private static Vector2 Centre(List<Fighter> fighters, Vector2 fallback)
     {
         if (fighters.Count == 0) return fallback;
@@ -555,7 +555,7 @@ public sealed partial class Battle
         return sum / fighters.Count;
     }
 
-    /// <summary>Stops a cast, a telegraph or a move that hasn't landed yet. Its costs stay paid.</summary>
+    /// <summary>Stops a cast, telegraph, or move that hasn't landed yet. Costs aren't refunded.</summary>
     internal void Interrupt(Fighter f, string why)
     {
         if (f.Action is not ActionState action) return;
@@ -569,16 +569,16 @@ public sealed partial class Battle
         });
     }
 
-    // The auto attack.
+    // Auto attack.
 
-    /// <summary>Runs the swing timer down while they can act.</summary>
+    /// <summary>Counts the swing timer down while they can act.</summary>
     private void TickSwing(Fighter f)
     {
         if (!CanAct(f) || f.Helping is not null) return;
         if (f.SwingLeftMs > 0) f.SwingLeftMs = Math.Max(0, f.SwingLeftMs - TickMs);
     }
 
-    /// <summary>Swings when the timer's round, they're free, and their target's in reach.</summary>
+    /// <summary>Swings when the timer is ready, they're free, and the target is in reach.</summary>
     private void TickAuto(Fighter f)
     {
         if (!f.AutoAttackOn || f.SwingLeftMs > 0 || f.Action is not null || !CanAct(f) || f.Helping is not null) return;
@@ -593,13 +593,13 @@ public sealed partial class Battle
             if (f.Chase && f.Order is null && CanMove(f)) Approach(f, target, RangeOf(f, f.Auto));
             return;
         }
-        // A walk they were sent on (a click on the floor, a step out of a marker) isn't a chase: the
-        // swing waits until they get there, rather than stopping them where they are (§2.2).
+        // A walk they were sent on (floor click, stepping out of a marker) isn't a chase. The swing
+        // waits until they arrive instead of stopping them (§2.2).
         if (f.Goal is not null && (!f.Chase || f.Auto.CastMs > 0)) return;
         StartAction(f, f.Auto, target, auto: true);
     }
 
-    /// <summary>Points the leader at a new foe when theirs is gone: the nearest attacking them, else the nearest (11-combat.md §2.3). One who's only out of sight for now (in smoke) with nobody else to turn to stays the target, the swing held until they're back.</summary>
+    /// <summary>Picks a new target when the old one is gone: nearest foe attacking them, else nearest (11-combat.md §2.3). A target only hidden for now (in smoke) stays if there's nobody else, with the swing held.</summary>
     private void Retarget(Fighter f)
     {
         Fighter next = NearestFoe(f, attackingMe: true) ?? NearestFoe(f, attackingMe: false);
@@ -608,7 +608,7 @@ public sealed partial class Battle
         if (next is null) f.AutoAttackOn = false;
     }
 
-    /// <summary>The attack a blow of a weapon move uses: the main hand, or a stat block's attack for this blow of its combo.</summary>
+    /// <summary>The attack a weapon move's hit uses: the main hand, or the stat block attack for this hit of its combo.</summary>
     internal static AttackProfile AttackOf(Fighter f, int blow, bool auto)
     {
         if (f.Enemy is not null && auto && f.Attacks.Count > 1 && f.Enemy.Abilities.Contains(AbilityId.Multiattack))
@@ -618,7 +618,7 @@ public sealed partial class Battle
 
     // Reactions.
 
-    /// <summary>Arms a reaction: it waits for its trigger for ArmMs (over an ally, for Cover).</summary>
+    /// <summary>Arms a reaction. It waits ArmMs for its trigger (on an ally, for Cover).</summary>
     private void ArmReaction(Fighter f, SkillDefinition skill, Fighter target)
     {
         var armed = new Armed { Skill = skill, Over = target ?? f, UntilMs = NowMs + skill.ArmMs };
@@ -637,7 +637,7 @@ public sealed partial class Battle
             Text = $"{f.Name} readies {skill.Name}.",
         });
 
-        // A counter armed while a foe is already winding something up answers that at once.
+        // A counter armed while a foe is already winding up answers it at once.
         if (skill.Trigger != ReactionTrigger.FoeCast) return;
         foreach (Fighter caster in _fighters)
         {
@@ -652,7 +652,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A foe's big move starting: the first of the party's passives that answers one (Somebody Allowed to Say No, once a fight) stops it.</summary>
+    /// <summary>A foe starts a big move. The first party passive that answers it (Somebody Allowed to Say No, once a fight) stops it.</summary>
     private void FoeBigMove(Fighter foe)
     {
         foreach (Fighter f in _fighters)
@@ -673,7 +673,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>The armed reaction of a skill, or null.</summary>
+    /// <summary>A skill's armed reaction, or null.</summary>
     private Armed Armed(Fighter f, SkillDefinition skill)
     {
         foreach (Armed armed in f.ArmedList)
@@ -681,10 +681,10 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Lets armed reactions that have waited too long go.</summary>
+    /// <summary>Drops armed reactions that have waited too long.</summary>
     private void TickArmed(Fighter f) => f.ArmedList.RemoveAll(armed => armed.UntilMs <= NowMs);
 
-    /// <summary>The first armed reaction anyone on a side has for a trigger (over someone, for Cover), which comes off as it fires; or null.</summary>
+    /// <summary>Takes the first armed reaction on a side for a trigger (on someone, for Cover), or null. It's removed as it fires.</summary>
     internal (Fighter Who, Armed Armed) TakeArmed(Side side, ReactionTrigger trigger, Fighter over = null, Fighter only = null)
     {
         foreach (Fighter f in _fighters)
@@ -706,7 +706,7 @@ public sealed partial class Battle
         return (null, null);
     }
 
-    /// <summary>Fires what an armed reaction does when it goes off, at whoever set it off.</summary>
+    /// <summary>Runs an armed reaction's effect on whoever triggered it.</summary>
     internal void FireReaction(Fighter who, Armed armed, Fighter attacker)
     {
         bool first = true;
@@ -725,7 +725,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Lets a foe's armed Counterspell stop a cast or telegraph that's just begun, within its range.</summary>
+    /// <summary>Lets a foe's armed Counterspell stop a cast or telegraph that just started in range.</summary>
     private void FoeCastReactions(Fighter caster, ActionState action)
     {
         Side other = caster.Side == Side.Party ? Side.Foes : Side.Party;
@@ -747,7 +747,7 @@ public sealed partial class Battle
 
     // Potions.
 
-    /// <summary>Drinks the bag's best healing potion, if there's one, it's ready, and they're hurt.</summary>
+    /// <summary>Drinks the best healing potion in the bag, if there is one, it's off cooldown, and they're hurt.</summary>
     private void DrinkPotion(Fighter f)
     {
         string why = Problem(f, Potion, f);
@@ -765,7 +765,7 @@ public sealed partial class Battle
         StartAction(f, Potion, f, auto: false);
     }
 
-    /// <summary>The best healing potion in the bag (the one that heals most), or null.</summary>
+    /// <summary>The healing potion in the bag that heals most, or null.</summary>
     internal ItemDefinition BestPotion()
     {
         if (Rules.Bag is not Inventory bag) return null;
@@ -780,9 +780,9 @@ public sealed partial class Battle
         return best;
     }
 
-    // Procs on a skill being used.
+    // Procs on skill use.
 
-    /// <summary>Runs a fighter's OnSkillUsed procs, and says whether one of them echoes the skill (Echo Strike: not a reaction's arming).</summary>
+    /// <summary>Runs a fighter's OnSkillUsed procs. Returns true if one echoes the skill (Echo Strike; not when arming a reaction).</summary>
     private bool UseProcs(Fighter f, SkillDefinition skill)
     {
         bool echo = false;

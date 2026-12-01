@@ -8,19 +8,18 @@ using LegendQuest.Save;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// Plays a conversation against a game: where it's up to, which options show, and what picking one
+/// Runs a conversation against a game: the current line, which options show, and what picking one
 /// does.
 /// </summary>
 /// <remarks>
-/// The Black Box's DiscussionPeriod pattern: it draws nothing and takes its Random, so a script can
-/// be played through without a window. Every flag, meter, item, recruit, swap, leaving and coming
-/// back, and all the experience it changes goes straight into the save, and it hands back what
-/// happened as events for the screen to turn into toasts, dice and sounds. A change to a fight that's
-/// going (support-off, fight-add, fight-guest) can't go in the save: it comes back as a FightOrder
-/// event, for the screen to hand the fight once the interlude's over. A line's effects happen when it's said (Say): the
-/// screen says it once it's up, after its stage cues, so someone a line sends to camp is still there
-/// for the cues that come before it, and going on past a line says it first if nothing has. Not from
-/// a tutorial.
+/// Follows The Black Box's DiscussionPeriod pattern: it draws nothing and takes a Random, so a
+/// script can be played without a window. Every flag, meter, item, recruit, swap, leave, rejoin and
+/// XP change goes straight into the save, and it returns events for the screen to turn into toasts,
+/// dice and sounds. Changes to a running fight (support-off, fight-add, fight-guest) can't go in the
+/// save, so they come back as FightOrder events for the screen to pass to the fight after the
+/// interlude. A line's effects run when it's said (Say). The screen calls that once the line is up,
+/// after its stage cues, so someone the line sends to camp is still there for the earlier cues.
+/// Continuing past a line says it first if it hasn't been. Not from a tutorial.
 /// </remarks>
 public sealed class DialogueRunner
 {
@@ -29,16 +28,16 @@ public sealed class DialogueRunner
     private readonly Random _random;
     private readonly List<DialogueEvent> _events = new();
 
-    /// <summary>Where it's up to in the script's nodes, or -1 once it's over.</summary>
+    /// <summary>Current index in the script's nodes, or -1 once it's over.</summary>
     private int _at = -1;
 
-    /// <summary>Whether the line it's on has been said, and its effects have happened.</summary>
+    /// <summary>Whether the current line has been said and its effects run.</summary>
     private bool _said;
 
-    /// <summary>Starts a conversation on its first line that can be said.</summary>
-    /// <param name="script">What gets said.</param>
+    /// <summary>Starts a conversation on its first line that can play.</summary>
+    /// <param name="script">The conversation.</param>
     /// <param name="game">The game it changes.</param>
-    /// <param name="random">Where the dice come from.</param>
+    /// <param name="random">Used for dice rolls.</param>
     public DialogueRunner(DialogueScript script, SaveData game, Random random)
     {
         _script = script;
@@ -50,14 +49,14 @@ public sealed class DialogueRunner
     /// <summary>The script being played.</summary>
     public DialogueScript Script => _script;
 
-    /// <summary>The line it's on, or null once it's over.</summary>
+    /// <summary>The current line, or null once it's over.</summary>
     public DialogueNode Current => _at < 0 ? null : _script.Nodes[_at];
 
     /// <summary>Whether it's over.</summary>
     public bool IsOver => _at < 0;
 
-    /// <summary>The options under the current line that show: the open ones, and the locked ones greyed.</summary>
-    /// <remarks>Empty for a line that isn't a question, and for a question whose options are all hidden, which then reads on like any line. Asked once the line's said, since what it does can open or close them.</remarks>
+    /// <summary>The options under the current line that show: open ones, plus locked ones greyed out.</summary>
+    /// <remarks>Empty for a line that isn't a question, or a question whose options are all hidden (then it continues like any line). Ask after the line is said, since its effects can open or close options.</remarks>
     public IReadOnlyList<ShownOption> Options()
     {
         var shown = new List<ShownOption>();
@@ -79,7 +78,7 @@ public sealed class DialogueRunner
         return shown;
     }
 
-    /// <summary>Says the line it's on: its effects happen, once. The screen does it as the line comes up.</summary>
+    /// <summary>Says the current line, running its effects once. The screen calls this when the line appears.</summary>
     public void Say()
     {
         if (IsOver || _said) return;
@@ -87,7 +86,7 @@ public sealed class DialogueRunner
         Apply(Current.Effects);
     }
 
-    /// <summary>Goes on past a line that isn't a question, saying it first if it hasn't been.</summary>
+    /// <summary>Continues past a line that isn't a question, saying it first if needed.</summary>
     public void Continue()
     {
         if (IsOver) return;
@@ -95,8 +94,8 @@ public sealed class DialogueRunner
         GoTo(Follow(_at, Current.Next));
     }
 
-    /// <summary>Picks an option: the question's said if it hasn't been, then the option's effects, then its check if it has one, then wherever it goes.</summary>
-    /// <param name="shown">One of what Options handed back. A greyed one does nothing.</param>
+    /// <summary>Picks an option: says the question if needed, runs the option's effects, rolls its check if any, then follows it.</summary>
+    /// <param name="shown">One of the options from Options. A greyed one does nothing.</param>
     public void Choose(ShownOption shown)
     {
         if (IsOver || !shown.Open) return;
@@ -118,7 +117,7 @@ public sealed class DialogueRunner
         GoTo(Follow(_at, result.Success ? option.OnSuccess : option.OnFailure));
     }
 
-    /// <summary>The clock on a question ran out: goes wherever the script says that leads.</summary>
+    /// <summary>A timed question ran out. Goes wherever the script says.</summary>
     public void TimeOut()
     {
         if (IsOver || Current.Seconds <= 0f) return;
@@ -126,7 +125,7 @@ public sealed class DialogueRunner
         GoTo(Follow(_at, Current.Timeout));
     }
 
-    /// <summary>Everything that's happened since the last time this was asked, oldest first.</summary>
+    /// <summary>Everything that happened since the last call, oldest first.</summary>
     public IReadOnlyList<DialogueEvent> Drain()
     {
         DialogueEvent[] happened = _events.ToArray();
@@ -134,14 +133,14 @@ public sealed class DialogueRunner
         return happened;
     }
 
-    /// <summary>Where a target leads from a line: null is the next line (or the end after the last), End is the end, and anything else is that line.</summary>
+    /// <summary>Where a target leads from a line: null is the next line (or the end after the last), End is the end, anything else is that line.</summary>
     private int Follow(int from, string target)
     {
         if (target is not null) return _script.IndexOf(target);
         return from + 1 < _script.Nodes.Count ? from + 1 : -1;
     }
 
-    /// <summary>Goes to a line, skipping on past any whose conditions aren't met. What it does waits till it's said.</summary>
+    /// <summary>Goes to a line, skipping any whose conditions fail. Effects wait until it's said.</summary>
     /// <remarks>Gives up after as many skips as there are lines, so two lines that skip to each other end the conversation instead of hanging the game.</remarks>
     private void GoTo(int index)
     {
@@ -162,8 +161,8 @@ public sealed class DialogueRunner
         _at = -1;
     }
 
-    /// <summary>Does what a line or an option does to the game, and notes it for the screen.</summary>
-    /// <remarks>An effect whose conditions don't hold is skipped. They're looked at as it comes, so an effect before it can change them.</remarks>
+    /// <summary>Applies a line's or option's effects to the game and records events for the screen.</summary>
+    /// <remarks>Effects whose conditions fail are skipped. Conditions are checked in order, so an earlier effect can change them.</remarks>
     private void Apply(IReadOnlyList<DialogueEffect> effects)
     {
         foreach (DialogueEffect effect in effects)
@@ -198,7 +197,7 @@ public sealed class DialogueRunner
                     break;
 
                 case EffectKind.GiveItem:
-                    // A key item goes with the key items; anything else the game sells or drops (a potion) goes in the bag.
+                    // Key items go with the key items. Anything else the game sells or drops (a potion) goes in the bag.
                     if (!LegendQuest.Story.KeyItems.Exists(effect.Id) && LegendQuest.Items.ItemCatalog.Exists(effect.Id)) _game.Bag.Add(effect.Id, 1);
                     else if (!_game.Items.Contains(effect.Id)) _game.Items.Add(effect.Id);
                     _events.Add(new DialogueEvent(DialogueEventKind.Item, effect.Id, 1));
@@ -276,14 +275,14 @@ public sealed class DialogueRunner
         }
     }
 
-    /// <summary>A long rest: everyone, in the party and at camp, back to full hit points. Nothing else is spent between fights: Focus and cooldowns are each fight's own.</summary>
+    /// <summary>A long rest: everyone in the party and at camp goes back to full HP. Nothing else carries between fights (Focus and cooldowns are per fight).</summary>
     private void Rest()
     {
         foreach (PartyMember member in _game.Party.Concat(_game.Camp)) member.Hp = member.MaxHp;
     }
 
-    /// <summary>Experience for everyone, in the party, at camp and away, so nobody waiting falls behind: an event for it, and one for each level anyone goes up.</summary>
-    /// <param name="amount">How much each.</param>
+    /// <summary>Gives XP to everyone (party, camp and away) so nobody falls behind. Raises an event for it, and one for each level up.</summary>
+    /// <param name="amount">XP each.</param>
     private void Experience(int amount)
     {
         _events.Add(new DialogueEvent(DialogueEventKind.Experience, "xp", amount));
@@ -295,7 +294,7 @@ public sealed class DialogueRunner
         }
     }
 
-    /// <summary>Someone joins: into the party if there's room, to wait at camp if not, at your level. Someone already waiting at camp comes out of it once there's room, and stays where they are until there is. Nobody joins twice, and someone who's away only comes back by Rejoin.</summary>
+    /// <summary>Someone joins at your level: into the party if there's room, otherwise to camp. Someone already at camp moves into the party once there's room. Nobody joins twice, and someone away only comes back through Rejoin.</summary>
     private void Recruit(string id)
     {
         if (_game.InParty(id) || _game.Away.Exists(each => each.Id == id)) return;
@@ -311,8 +310,8 @@ public sealed class DialogueRunner
         _events.Add(new DialogueEvent(DialogueEventKind.Recruited, id, joins ? 1 : 0));
     }
 
-    /// <summary>Someone new joins at your level, so the story's fights are tuned for them too: at full health, with no experience towards the next.</summary>
-    /// <param name="member">Who, fresh from their origin.</param>
+    /// <summary>A new member joins at your level so story fights are tuned for them too: full health, no XP toward the next level.</summary>
+    /// <param name="member">The member, fresh from their origin.</param>
     private PartyMember JoinsAtYourLevel(PartyMember member)
     {
         Leveling.SetLevel(member, _game.Party.Count > 0 ? _game.You.Level : 1);
@@ -320,8 +319,8 @@ public sealed class DialogueRunner
         return member;
     }
 
-    /// <summary>Someone waiting at camp takes a companion's place in the party, and the companion goes to wait in their seat, so the party and the camp stay in the same order. Never you or the Soul-Bound: the story's about the two of you.</summary>
-    /// <param name="waiting">Who's waiting, by origin id.</param>
+    /// <summary>Someone at camp takes a companion's place in the party, and the companion takes their spot at camp, so order is kept. Never you or the Soul-Bound, since the story is about the two of you.</summary>
+    /// <param name="waiting">Who's at camp, by origin id.</param>
     /// <param name="member">Whose place they take, by origin id.</param>
     private void Swap(string waiting, string member)
     {
@@ -334,11 +333,10 @@ public sealed class DialogueRunner
         _events.Add(new DialogueEvent(DialogueEventKind.Recruited, waiting, 1));
     }
 
-    /// <summary>Someone goes away for a while: out of the party, or out of the camp, and into Away till a Rejoin brings them back. Nobody goes twice, and you never go: the party's yours.</summary>
+    /// <summary>Someone leaves for a while: out of the party or camp and into Away until a Rejoin. Nobody leaves twice, and you never leave since it's your party.</summary>
     /// <remarks>
-    /// You keep control of whoever you were controlling, or of yourself if they're the one going. It
-    /// tells the screen as a Recruited event of -1, so the map catches its figures up the way it does
-    /// for someone joining.
+    /// You keep control of whoever you were controlling, or yourself if they're the one leaving. The
+    /// screen gets a Recruited event of -1 so the map updates its figures like it does for a join.
     /// </remarks>
     /// <param name="id">Who, by origin id.</param>
     private void Leave(string id)
@@ -363,7 +361,7 @@ public sealed class DialogueRunner
         _events.Add(new DialogueEvent(DialogueEventKind.Recruited, id, -1));
     }
 
-    /// <summary>Someone who went away comes back into the party, even if it's full: it can hold Origins.MostInParty for a while. Past that they wait at camp. Someone who isn't away stays where they are.</summary>
+    /// <summary>Someone who left comes back into the party, even if it's full (it can go over Origins.MostInParty for a while). Past that they wait at camp. Someone who isn't away stays put.</summary>
     /// <param name="id">Who, by origin id.</param>
     private void Rejoin(string id)
     {

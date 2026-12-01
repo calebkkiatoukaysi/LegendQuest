@@ -1,16 +1,14 @@
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// One foe in an encounter: what it fights as, the map npc who turns on you if there's one, and the
-/// slot it stands in.
+/// One foe in an encounter: its stat block, the map npc that turns on you (if any), and its slot.
 /// </summary>
 /// <remarks>
-/// A foe that's an npc walks from where the room has it standing to its slot; one that isn't turns
-/// up in its slot. A big foe (EnemyDefinition.Big) stands in its slot and the one to the right of it,
-/// so its slot is its left-hand one. In a wave, a slot that's taken when the foe arrives sends it to
-/// the nearest free slot in that row, then the other row, and failing both it waits for one.
+/// An npc foe walks from where it stands to its slot; others appear in their slot. A big foe
+/// (EnemyDefinition.Big) takes its slot and the one to its right. In a wave, if its slot is taken
+/// it goes to the nearest free slot in that row, then the other row, or waits.
 /// </remarks>
-/// <param name="Enemy">Its stat block, by EnemyCatalog id.</param>
-/// <param name="Npc">The id of the npc on the map who becomes it, or null if it isn't standing there already.</param>
-/// <param name="Slot">Where it stands: always on the foes' side. 11-combat.md §1's numbers are Slot.Of's.</param>
+/// <param name="Enemy">EnemyCatalog id of its stat block.</param>
+/// <param name="Npc">Id of the map npc that becomes it, or null if it isn't already there.</param>
+/// <param name="Slot">Its slot, always on the foes' side. Slot.Of uses 11-combat.md §1's numbers.</param>
 public sealed record EncounterFoe(string Enemy, string Npc, Slot Slot);

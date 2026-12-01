@@ -9,46 +9,45 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The real-time HUD's icons, found by id: every class skill's ("fighter-cleave"), the bar's own
-/// ("drink-potion", "soul-link-strike"), the foes' telegraphed moves ("foe-hook-pull"), and every
-/// aura's ("burning", "hexed"); and the two textures the hotbar's sweeps and glints are cut from.
+/// The real-time HUD icons, looked up by id: class skills ("fighter-cleave"), hotbar actions
+/// ("drink-potion", "soul-link-strike"), enemy telegraphs ("foe-hook-pull") and auras ("burning",
+/// "hexed"). Also makes the textures for the hotbar's cooldown sweeps and glints.
 /// </summary>
 /// <remarks>
 /// <para>
-/// tools/generate_combat_art.py draws the icons onto Combat/skills.png and Combat/auras.png, 24x24
-/// a cell, and writes Combat/icons.json beside them: each sheet's ids in cell order. This reads that
-/// index, so nothing here depends on an enum's order and a new skill only needs its icon drawn.
+/// tools/generate_combat_art.py draws the icons onto Combat/skills.png and Combat/auras.png (24x24
+/// cells) and writes Combat/icons.json with each sheet's ids in cell order. This reads that index,
+/// so nothing depends on enum order and a new skill only needs its icon drawn.
 /// </para>
 /// <para>
-/// The cooldown sweep is a fan of veils made here, once, as a texture of SweepFrames frames: frame
-/// k covers the last k/SweepFrames of the circle, clockwise from twelve, cut to the slot's square
-/// and smoothed at its edge, so a sweep at 2.4 of 12 seconds is one frame of it drawn black over
-/// the icon. A hundred and twenty frames is a step every three degrees, too fine to see at the
-/// slot's size. The glint is a soft diagonal band in a strip three wells wide; sliding a well-sized
-/// window along it sweeps the band across a slot.
+/// The cooldown sweep is a texture of SweepFrames frames made once at load: frame k covers the last
+/// k/SweepFrames of the circle, clockwise from 12 o'clock, cropped to the slot's square and
+/// antialiased. A cooldown at 2.4 of 12 seconds is one frame drawn dark over the icon. 120 frames
+/// is one step every 3 degrees, too fine to notice. The glint is a soft diagonal band in a strip
+/// three wells wide; sliding a well-sized window along it moves the band across a slot.
 /// </para>
 /// </remarks>
 public class HudIcons
 {
-    /// <summary>The index of the sheets, as the content folder names it.</summary>
+    /// <summary>Path of the icon index in the content folder.</summary>
     public const string IndexPath = "Combat/icons.json";
 
-    /// <summary>What the index's format line says, and what this reads.</summary>
+    /// <summary>Expected format line in the index.</summary>
     private const string Format = "LegendQuest hud icons 1";
 
-    /// <summary>How big a sweep's frame is (a hotbar well's size on screen), and how many frames there are.</summary>
+    /// <summary>Sweep frame size (a hotbar well on screen), and frame count.</summary>
     public const int SweepSize = 48;
     public const int SweepFrames = 120;
     private const int SweepColumns = 12;
 
-    /// <summary>How many samples a side each sweep pixel is smoothed from.</summary>
+    /// <summary>Samples per side for antialiasing each sweep pixel.</summary>
     private const int SweepSamples = 4;
 
-    /// <summary>How wide the glint's band is, in pixels, and how far it leans.</summary>
+    /// <summary>Glint band width in pixels, and its slant.</summary>
     private const float GlintWidth = 7f;
     private const float GlintLean = 0.6f;
 
-    /// <summary>The icon drawn for an id with no icon of its own: a buff's or a debuff's.</summary>
+    /// <summary>Icons to use for an id with no icon: buff or debuff.</summary>
     public const string BuffFallback = "buff";
     public const string DebuffFallback = "debuff";
 
@@ -56,22 +55,22 @@ public class HudIcons
     private readonly HashSet<string> _passives = new(StringComparer.Ordinal);
     private readonly List<string> _ids = new();
 
-    /// <summary>An icon's size, in art pixels.</summary>
+    /// <summary>Icon size, in art pixels.</summary>
     public int Size { get; private set; } = 24;
 
-    /// <summary>Every id there's an icon for, the sheets' order.</summary>
+    /// <summary>Every icon id, in sheet order.</summary>
     public IReadOnlyList<string> Ids => _ids;
 
-    /// <summary>The fan of veils the cooldown sweeps are cut from.</summary>
+    /// <summary>The cooldown sweep frames.</summary>
     public Texture2D Sweep { get; private set; }
 
-    /// <summary>The strip a ready slot's glint slides along: three wells wide, the band in its middle.</summary>
+    /// <summary>The glint strip: three wells wide, with the band in the middle.</summary>
     public Texture2D Glint { get; private set; }
 
-    /// <summary>Loads the index and its sheets, and makes the sweep and the glint.</summary>
+    /// <summary>Loads the index and its sheets, and makes the sweep and glint textures.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="device">The graphics device, for the textures made here.</param>
-    /// <exception cref="InvalidOperationException">If the index can't be read, or names a sheet too small for its icons.</exception>
+    /// <param name="device">The graphics device, for the generated textures.</param>
+    /// <exception cref="InvalidOperationException">If the index can't be read, or a sheet is too small for its icons.</exception>
     public void LoadContent(ContentManager content, GraphicsDevice device)
     {
         IconsFile file;
@@ -110,21 +109,19 @@ public class HudIcons
         Glint = MakeGlint(device);
     }
 
-    /// <summary>Whether there's an icon with an id.</summary>
-    /// <param name="id">The id.</param>
+    /// <summary>Whether there's an icon with this id.</summary>
     public bool Has(string id) => id is not null && _icons.ContainsKey(id);
 
-    /// <summary>Whether an id is a passive skill's (its icon has a gold rim).</summary>
-    /// <param name="id">The id.</param>
+    /// <summary>Whether an id is a passive skill (its icon has a gold rim).</summary>
     public bool IsPassive(string id) => id is not null && _passives.Contains(id);
 
-    /// <summary>Draws an icon by id, or the fallback's if there's none with that id.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="id">Which icon.</param>
-    /// <param name="at">Its top left, in screen pixels.</param>
-    /// <param name="scale">How much it's blown up: 1 in an aura row, 2 on the hotbar.</param>
-    /// <param name="colour">What to multiply it by.</param>
-    /// <param name="fallback">The icon to draw if there's none called id.</param>
+    /// <summary>Draws an icon by id, or the fallback if there's none.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="id">Icon id.</param>
+    /// <param name="at">Top left, in screen pixels.</param>
+    /// <param name="scale">Draw scale: 1 in an aura row, 2 on the hotbar.</param>
+    /// <param name="colour">Tint.</param>
+    /// <param name="fallback">Icon to draw if id isn't found.</param>
     public void Draw(SpriteBatch spriteBatch, string id, Vector2 at, float scale, Color colour, string fallback = BuffFallback)
     {
         if (!_icons.TryGetValue(id ?? string.Empty, out (Texture2D Sheet, Rectangle Source) icon) && !_icons.TryGetValue(fallback ?? string.Empty, out icon))
@@ -132,9 +129,9 @@ public class HudIcons
         spriteBatch.Draw(icon.Sheet, at, icon.Source, colour, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>The frame of the sweep that veils a share of a well, clockwise from twelve to the end.</summary>
-    /// <param name="remaining">How much of the circle is still veiled, 0 to 1.</param>
-    /// <returns>Its place on Sweep, or empty for none.</returns>
+    /// <summary>The sweep frame that covers a fraction of the circle, clockwise from 12 o'clock.</summary>
+    /// <param name="remaining">Fraction still covered, 0 to 1.</param>
+    /// <returns>Source rectangle on Sweep, or empty for none.</returns>
     public static Rectangle SweepFrame(float remaining)
     {
         int frame = (int)MathF.Ceiling(MathHelper.Clamp(remaining, 0f, 1f) * SweepFrames);
@@ -143,13 +140,13 @@ public class HudIcons
         return new Rectangle(index % SweepColumns * SweepSize, index / SweepColumns * SweepSize, SweepSize, SweepSize);
     }
 
-    /// <summary>Draws the sweep over a well: black, the share still to go veiled, and a pale hand along its leading edge.</summary>
+    /// <summary>Draws the cooldown sweep over a well, with a pale hand along its leading edge.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>
     /// <param name="pixel">One white pixel.</param>
     /// <param name="well">The well, in screen pixels.</param>
-    /// <param name="remaining">How much of the circle is still veiled, 0 to 1.</param>
-    /// <param name="veil">How dark the veil is.</param>
-    /// <param name="hand">How bright the hand along its edge is, or 0 for none.</param>
+    /// <param name="remaining">Fraction still covered, 0 to 1.</param>
+    /// <param name="veil">Sweep darkness.</param>
+    /// <param name="hand">Hand brightness, or 0 for none.</param>
     public void DrawSweep(SpriteBatch spriteBatch, Texture2D pixel, Rectangle well, float remaining, float veil, float hand)
     {
         Rectangle frame = SweepFrame(remaining);
@@ -157,7 +154,7 @@ public class HudIcons
         spriteBatch.Draw(Sweep, well, frame, Palette.Plum * veil);
         if (hand <= 0f || remaining >= 1f) return;
 
-        // The hand: from the middle out to the square's edge, along the veil's leading edge.
+        // The hand goes from the center out to the edge of the square, along the sweep's leading edge.
         float angle = (1f - remaining) * MathHelper.TwoPi - MathHelper.PiOver2;
         var centre = new Vector2(well.Center.X, well.Center.Y);
         var way = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
@@ -165,14 +162,14 @@ public class HudIcons
         spriteBatch.Draw(pixel, centre, null, Color.White * hand, angle, new Vector2(0f, 0.5f), new Vector2(reach, 2f), SpriteEffects.None, 0f);
     }
 
-    /// <summary>The fan of veils: frame k covers the last k/SweepFrames of the circle, clockwise from twelve.</summary>
+    /// <summary>Makes the sweep frames: frame k covers the last k/SweepFrames of the circle, clockwise from 12 o'clock.</summary>
     private static Texture2D MakeSweep(GraphicsDevice device)
     {
         int rows = (SweepFrames + SweepColumns - 1) / SweepColumns;
         int width = SweepColumns * SweepSize, height = rows * SweepSize;
         var pixels = new Color[width * height];
 
-        // Each pixel's samples' angles, clockwise from twelve as a share of the circle, once.
+        // Precompute each sample's angle as a fraction of the circle, clockwise from 12.
         int samples = SweepSamples * SweepSamples;
         var turns = new float[SweepSize * SweepSize * samples];
         float half = SweepSize / 2f;
@@ -206,7 +203,7 @@ public class HudIcons
         return texture;
     }
 
-    /// <summary>The glint's strip: three wells wide, a soft white band leaning across its middle.</summary>
+    /// <summary>Makes the glint strip: three wells wide, with a soft white diagonal band in the middle.</summary>
     private static Texture2D MakeGlint(GraphicsDevice device)
     {
         int width = SweepSize * 3, height = SweepSize;

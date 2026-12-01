@@ -7,18 +7,17 @@ using LegendQuest.Dialogue.Scripts;
 namespace LegendQuest.Story;
 
 /// <summary>
-/// Every banter in the game, by id: the party talking about where they've got to, and the
-/// townsfolk talking to each other.
+/// Every banter in the game, by id: the party talking about where they are, and townsfolk talking
+/// to each other.
 /// </summary>
 /// <remarks>
-/// Mine, not the story's, written round its bible: the Watch half gone east, ash on the wind from
-/// Doomward, the Mirewood going wrong, the Princess riding out on her own. The Soul-Bound does most
-/// of the talking, and you only get a word or two in, since how you sound is the player's to pick.
-/// A companion's line is only said if they're in the party, so theirs are asides that stand on
-/// their own (COMPANIONS.md has who notices what). A line from someone on a map names them by their
-/// id there, so a banter between two townsfolk only plays where they both stand. Kept as a table
-/// like the meters, so a map naming a banter that isn't here, or a banter with a blank line, is
-/// found when the game starts.
+/// My own writing, based on the story bible: the Watch half gone east, ash on the wind from
+/// Doomward, the Mirewood going bad, the Princess riding out alone. The Soul-Bound does most of the
+/// talking and you only get a word or two, since the player picks how you sound. Companion lines
+/// only play if they're in the party, so they're standalone asides (COMPANIONS.md has who notices
+/// what). A map character's line uses their map id, so a banter between two townsfolk only plays
+/// where both are. Kept as a table like the meters, so a missing banter or a blank line is caught
+/// at startup.
 /// </remarks>
 public static class Banters
 {
@@ -31,7 +30,7 @@ public static class Banters
 
     private static readonly Banter[] Table =
     {
-        // The Gull's Wager, at night, before the bell.
+        // The Gull's Wager at night, before the bell.
         new()
         {
             Id = "deck-night",
@@ -56,7 +55,7 @@ public static class Banters
             },
         },
 
-        // Saltwind Docks: the Red Gulls ahead, then after them.
+        // Saltwind Docks: before and after the Red Gulls.
         new()
         {
             Id = "docks-gulls-ahead",
@@ -172,7 +171,7 @@ public static class Banters
             },
         },
 
-        // Questeria: the plaza, the market and the board, before the contract's taken and after.
+        // Questeria: the plaza, the market and the board, before and after taking the contract.
         new()
         {
             Id = "city-fountain",
@@ -387,7 +386,7 @@ public static class Banters
             },
         },
 
-        // Indoors: the Flagon, the chandler's, a warehouse, and somebody's cottage.
+        // Indoors: the Flagon, the chandler's, a warehouse, and a cottage.
         new()
         {
             Id = "flagon-inside",
@@ -453,7 +452,7 @@ public static class Banters
             },
         },
 
-        // The old road, through the meadows at noon, and the barrow. Sera only walks it on the way back.
+        // The old road through the meadows at noon, and the barrow. Sera only walks it on the way back.
         new()
         {
             Id = "road-out",
@@ -572,7 +571,7 @@ public static class Banters
             },
         },
 
-        // The Mirewood: its green edge before Sera, and the rot further in with her.
+        // The Mirewood: the green edge before Sera, and the rot further in with her.
         new()
         {
             Id = "mirewood-edge",
@@ -675,7 +674,7 @@ public static class Banters
             },
         },
 
-        // Thornbridge: the camp outside the east gate, before the raid and after it.
+        // Thornbridge: the camp outside the east gate, before and after the raid.
         new()
         {
             Id = "thornbridge-camp",
@@ -840,8 +839,8 @@ public static class Banters
             },
         },
 
-        // Two companions talking, for wherever both of them are likely to be about. Each needs a
-        // trigger placed where both are, or it plays as half a conversation.
+        // Two companions talking, for places both are likely to be. Each needs a trigger where both are,
+        // or it plays as half a conversation.
         new()
         {
             Id = "party-sera-mira",
@@ -890,8 +889,8 @@ public static class Banters
 
     private static readonly Dictionary<string, Banter> ById = new();
 
-    /// <summary>Indexes the table.</summary>
-    /// <remarks>Throws on purpose, so a typo shows up when the game starts: a banter with no id or no lines, a line nobody says or that says nothing, or two banters with the same id.</remarks>
+    /// <summary>Builds the lookup.</summary>
+    /// <remarks>Throws on purpose so typos show up at startup: no id or no lines, a line with no speaker or no text, or a duplicate id.</remarks>
     static Banters()
     {
         foreach (Banter banter in Table)
@@ -905,14 +904,12 @@ public static class Banters
         }
     }
 
-    /// <summary>One banter, or null if there's none called that.</summary>
-    /// <param name="id">Its id.</param>
+    /// <summary>Gets a banter by id, or null if there isn't one.</summary>
     public static Banter Get(string id) => ById.GetValueOrDefault(id ?? string.Empty);
 
-    /// <summary>The party's own banters, the ones no trigger plays, in the order they're tried.</summary>
+    /// <summary>The party banters that no trigger plays, in the order they're tried.</summary>
     public static IEnumerable<Banter> Roaming => Table.Where(banter => banter.Roaming);
 
-    /// <summary>Whether there's a banter called this.</summary>
-    /// <param name="id">What a map's trigger calls it.</param>
+    /// <summary>Whether a banter with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 }

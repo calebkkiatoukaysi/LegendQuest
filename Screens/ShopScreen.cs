@@ -15,48 +15,46 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Popup. A shop, over the map: its shelf on the left, at its prices, and the party's bag on the
-/// right, at what the shop will pay. A click buys or sells one; with Shift held it sells the whole
-/// stack.
+/// Shop popup over the map: the shop's stock on the left at its prices, and the party's bag on the
+/// right at what the shop pays. Clicking buys or sells one; Shift-click sells the whole stack.
 /// </summary>
 /// <remarks>
-/// A conversation opens it (DialogueEffect.Shop) once the talking's done. The prices are the shop's
-/// (ShopDefinition.Price, a markup over what a thing's worth, and Offer, half), and Trade moves the
-/// gold and the goods. Whatever's sold here is on the end of the shelf until you leave, at what you
-/// got for it, so a slip of the finger can be bought back without losing a copper. The tooltips
-/// measure anything worn against one of the party, Q and E for which, the same as the inventory's;
-/// what can't be afforded is greyed with its price in red. Only the bag can be sold from: what's
-/// being worn has to come off in the inventory first, so nobody's sword is sold out of their hand.
+/// Opened by a conversation (DialogueEffect.Shop) once it ends. Prices come from the shop
+/// (ShopDefinition.Price, a markup over the item's value, and Offer, half), and Trade moves the gold
+/// and items. Anything sold here goes on the end of the shelf until you leave, at the price you got,
+/// so a misclick can be bought back for free. Tooltips compare gear against a party member (Q and E
+/// pick who), same as the inventory. Things you can't afford are greyed with the price in red. Only the
+/// bag can be sold from; equipped gear has to be taken off in the inventory first.
 /// </remarks>
 public class ShopScreen : GameScreen
 {
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
 
-    /// <summary>The panel, nearly the whole screen, split down the middle: the shelf on the left and the bag on the right.</summary>
+    /// <summary>The panel, nearly full screen, split down the middle: shelf on the left, bag on the right.</summary>
     private static readonly Rectangle Panel = new(40, 24, 1520, 820);
 
-    /// <summary>The line down the middle: how far in from the panel's top and bottom it stops, how thick it is, and its colour.</summary>
+    /// <summary>The center divider: inset from the panel's top and bottom, thickness, and color.</summary>
     private const int DividerInset = 60;
     private const int DividerWidth = 2;
     private static readonly Color DividerColour = new Color(240, 200, 104) * 0.25f;
 
-    /// <summary>Where the line along the bottom of the screen goes: the keys, or what's just happened.</summary>
+    /// <summary>Y of the bottom line (key hints or status messages).</summary>
     private const float HintTop = 856f;
 
-    /// <summary>Both grids: slots across, rows that show at once, the room for a price under each slot, and how far down the panel they start.</summary>
+    /// <summary>Grid layout for both sides: columns, visible rows, space for the price under each slot, and the top offset.</summary>
     private const int GridColumns = 8;
     private const int GridRows = 5;
     private const int PriceHeight = 28;
     private const int GridTop = 150;
 
-    /// <summary>How far down the panel the line saying who the tooltips measure against goes, under the bag.</summary>
+    /// <summary>Y of the "comparing against" line under the bag.</summary>
     private const int CompareTop = 690;
 
-    /// <summary>How long a line about what's just happened stays on the bottom line, and how long it takes to fade back to the keys.</summary>
+    /// <summary>How long a status message stays on the bottom line, and how long it takes to fade back to the key hints.</summary>
     private const float SayingSeconds = 3.5f;
     private const float SayingFade = 0.5f;
 
-    /// <summary>A markup this close to 1 is a fair price.</summary>
+    /// <summary>A markup this close to 1 counts as a fair price.</summary>
     private const float FairTolerance = 0.001f;
 
     private const string BagHeading = "THE BAG";
@@ -87,7 +85,7 @@ public class ShopScreen : GameScreen
     private readonly ItemIcons _icons = new();
     private readonly ItemTooltip _tooltip = new();
 
-    /// <summary>What's been sold here this visit, which goes on the end of the shelf at what it fetched, and its wrapper for adding and taking.</summary>
+    /// <summary>Items sold here this visit, shown at the end of the shelf at the price they sold for, plus its wrapper for adding and removing.</summary>
     private readonly List<ItemStack> _soldHere = new();
     private readonly Inventory _soldBack;
 
@@ -96,36 +94,36 @@ public class ShopScreen : GameScreen
     private SpriteFont _font;
     private SpriteFont _detailFont;
 
-    /// <summary>The bag as it's shown, sorted.</summary>
+    /// <summary>The bag as displayed, sorted.</summary>
     private List<ItemStack> _bag = new();
 
-    /// <summary>Which side the keys are on and where, whether its tooltip's up, what it was last made for, and where it goes.</summary>
+    /// <summary>Keyboard focus side and slot, whether its tooltip is showing, what the tooltip was built for, and where it goes.</summary>
     private ShopSide _side = ShopSide.Shelf;
     private int _index;
     private bool _showTip;
     private (ShopSide Side, int Index, int Member, int Version)? _tipFor;
     private Rectangle? _tipBeside;
 
-    /// <summary>Goes up by one whenever anything's bought or sold, so a tooltip made before it is made again.</summary>
+    /// <summary>Bumped on every buy or sell, so stale tooltips get rebuilt.</summary>
     private int _version;
 
-    /// <summary>Which of the party the tooltips measure what's worn against.</summary>
+    /// <summary>The party member tooltips compare gear against.</summary>
     private int _compare;
 
-    /// <summary>Whether anything's been bought, for whoever opened the shop.</summary>
+    /// <summary>Whether anything was bought, for whoever opened the shop.</summary>
     private bool _bought;
 
-    /// <summary>What's just happened, for the bottom line, its colour, and how long it's been up.</summary>
+    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
     private string _saying;
     private Color _sayingColour;
     private float _sayingAge;
 
-    /// <summary>Raised as the shop closes, with whether anything was bought.</summary>
+    /// <summary>Raised when the shop closes, with whether anything was bought.</summary>
     public event Action<bool> Closed;
 
     /// <summary>Opens a shop for a game.</summary>
     /// <param name="shop">The shop.</param>
-    /// <param name="game">The game: its gold, its bag, and the party the tooltips measure against.</param>
+    /// <param name="game">The game: gold, bag, and the party for tooltip comparisons.</param>
     public ShopScreen(ShopDefinition shop, SaveData game)
     {
         IsPopup = true;
@@ -138,7 +136,7 @@ public class ShopScreen : GameScreen
         _soldBack = new Inventory(_soldHere);
     }
 
-    /// <summary>Loads the panel, the fonts, the icons and the tooltip, fills both sides, and rings a coin on the counter.</summary>
+    /// <summary>Loads the panel, fonts, icons and tooltip, fills both sides, and plays a coin sound.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -159,9 +157,7 @@ public class ShopScreen : GameScreen
     /// <summary>Unloads everything.</summary>
     public override void Unload() => _content?.Unload();
 
-    /// <summary>Leaving, the side, who's measured against, the mouse, and the keys.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Closing, switching sides, the comparison member, the mouse, and the keys.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_close.Occurred(input))
@@ -200,10 +196,7 @@ public class ShopScreen : GameScreen
         }
     }
 
-    /// <summary>Runs the bottom line's clock and puts the tooltip where it goes.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
-    /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
+    /// <summary>Updates the bottom line timer and positions the tooltip.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
@@ -211,8 +204,7 @@ public class ShopScreen : GameScreen
         _tipBeside = PlaceTip();
     }
 
-    /// <summary>Draws the veil, the panel and the line down it, both grids, the headings, the gold and the bottom line, then the tooltip.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, panel and divider, both grids, headings, gold and bottom line, then the tooltip.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -243,8 +235,8 @@ public class ShopScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>The mouse: the wheel scrolls whichever grid it's over, and pointing at or clicking a place on either side.</summary>
-    /// <returns>True if it bought or sold something, which is the end of this frame's input.</returns>
+    /// <summary>Mouse handling: the wheel scrolls the grid under it, and hovering or clicking a slot on either side.</summary>
+    /// <returns>True if it bought or sold something, which ends this frame's input.</returns>
     private bool HandleMouse(InputState input, bool all)
     {
         Point mouse = input.MousePosition;
@@ -280,10 +272,10 @@ public class ShopScreen : GameScreen
         return true;
     }
 
-    /// <summary>Moves the keys a step in the grid they're in, and across the middle into the other.</summary>
+    /// <summary>Moves keyboard focus one step in its grid, or across the middle to the other grid.</summary>
     /// <param name="across">-1 left, 1 right, or 0.</param>
-    /// <param name="down">-1 up, 1 down, or 0. Only one of the two is ever set.</param>
-    /// <returns>True if they moved.</returns>
+    /// <param name="down">-1 up, 1 down, or 0. Only one is ever set.</param>
+    /// <returns>True if it moved.</returns>
     private bool Move(int across, int down)
     {
         ItemGrid grid = Grid(_side);
@@ -295,8 +287,8 @@ public class ShopScreen : GameScreen
         return Focus(Other(_side), Grid(Other(_side)).EnterFrom(grid.CellAt(_index).Center.Y, fromLeft: across > 0));
     }
 
-    /// <summary>Puts the keys on a place on one side, and scrolls to it.</summary>
-    /// <returns>True if there was a place to put them on.</returns>
+    /// <summary>Puts keyboard focus on a slot on one side and scrolls to it.</summary>
+    /// <returns>True if there was a slot there.</returns>
     private bool Focus(ShopSide side, int index)
     {
         ItemGrid grid = Grid(side);
@@ -308,7 +300,7 @@ public class ShopScreen : GameScreen
         return true;
     }
 
-    /// <summary>Changes who the tooltips measure against.</summary>
+    /// <summary>Changes who tooltips compare against.</summary>
     private void Compare(int index)
     {
         _compare = index;
@@ -316,8 +308,8 @@ public class ShopScreen : GameScreen
         _audio.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Buys or sells whatever the keys are on.</summary>
-    /// <param name="all">For something in the bag, whether to sell all of it there, not just one.</param>
+    /// <summary>Buys or sells whatever has keyboard focus.</summary>
+    /// <param name="all">For a bag item, whether to sell the whole stack instead of one.</param>
     private void Act(bool all)
     {
         if (_index >= Grid(_side).Count) return;
@@ -325,7 +317,7 @@ public class ShopScreen : GameScreen
         else Sell(_bag[_index], all);
     }
 
-    /// <summary>Buys one of what's on the shelf under the keys, if the party can afford it: from the stock at the shop's price, or back from what's been sold here at what it fetched.</summary>
+    /// <summary>Buys one of the focused shelf item if the party can afford it: from stock at the shop's price, or back from the sold items at what it sold for.</summary>
     private void Buy()
     {
         bool back = _index >= _shop.Stock.Count;
@@ -346,7 +338,7 @@ public class ShopScreen : GameScreen
         AfterTrade();
     }
 
-    /// <summary>Sells one of something in the bag, or all of it there.</summary>
+    /// <summary>Sells one of a bag item, or the whole stack.</summary>
     private void Sell(ItemStack stack, bool all)
     {
         ItemDefinition item = ItemCatalog.Get(stack.Id);
@@ -366,14 +358,14 @@ public class ShopScreen : GameScreen
         AfterTrade();
     }
 
-    /// <summary>Says why a deal can't be done, with the sound for it.</summary>
+    /// <summary>Shows why a trade can't happen, with the error sound.</summary>
     private void Refuse(string why)
     {
         _audio.Play(Sfx.MenuBack);
         Say(why, Palette.Ember);
     }
 
-    /// <summary>Fills both sides again after a deal, and keeps the keys on something that's still there.</summary>
+    /// <summary>Refills both sides after a trade, keeping focus on something that's still there.</summary>
     private void AfterTrade()
     {
         _version++;
@@ -385,7 +377,7 @@ public class ShopScreen : GameScreen
         else Focus(Other(_side), 0);
     }
 
-    /// <summary>Fills the shelf (the stock, then what's been sold here) and the bag, each with its price, greying what the party can't afford.</summary>
+    /// <summary>Fills the shelf (stock, then items sold here) and the bag with prices, greying what the party can't afford.</summary>
     private void Refill()
     {
         var shelf = new List<GridEntry>(_shop.Stock.Count + _soldHere.Count);
@@ -412,23 +404,23 @@ public class ShopScreen : GameScreen
         _bagGrid.Fill(bag);
     }
 
-    /// <summary>A place on the shelf: its price in gold, or greyed with its price in red if the party can't afford it.</summary>
+    /// <summary>A shelf slot: price in gold, or greyed with the price in red if the party can't afford it.</summary>
     private GridEntry Priced(ItemDefinition item, int count, int price)
     {
         bool dear = price > _game.Gold;
         return new GridEntry(item, count, price.ToString(CultureInfo.InvariantCulture), dear ? Palette.Ember : Palette.Gold, dear);
     }
 
-    /// <summary>One side's grid.</summary>
+    /// <summary>The grid for a side.</summary>
     private ItemGrid Grid(ShopSide side) => side == ShopSide.Shelf ? _shelf : _bagGrid;
 
-    /// <summary>The other side of the counter.</summary>
+    /// <summary>The opposite side.</summary>
     private static ShopSide Other(ShopSide side) => side == ShopSide.Shelf ? ShopSide.Bag : ShopSide.Shelf;
 
-    /// <summary>Some gold, the way the lines say it: "15 gold".</summary>
+    /// <summary>A gold amount as text: "15 gold".</summary>
     private static string Gold(int amount) => amount.ToString(CultureInfo.InvariantCulture) + " gold";
 
-    /// <summary>Puts a line on the bottom of the screen for a few seconds, in place of the keys.</summary>
+    /// <summary>Shows a message on the bottom line for a few seconds, in place of the key hints.</summary>
     private void Say(string line, Color colour)
     {
         _saying = line;
@@ -436,8 +428,8 @@ public class ShopScreen : GameScreen
         _sayingAge = 0f;
     }
 
-    /// <summary>Where the tooltip goes, if there's one up, and makes it again first if what it's for has changed.</summary>
-    /// <returns>The slot it's beside, or null for no tooltip.</returns>
+    /// <summary>Where the tooltip goes, if one is showing. Rebuilds it first if its item changed.</summary>
+    /// <returns>The slot it's next to, or null for no tooltip.</returns>
     private Rectangle? PlaceTip()
     {
         ItemGrid grid = Grid(_side);
@@ -455,7 +447,7 @@ public class ShopScreen : GameScreen
         return slot;
     }
 
-    /// <summary>Puts on the tooltip whatever the keys are on, with its price, measured against whoever's being compared.</summary>
+    /// <summary>Builds the tooltip for the focused item, with its price, compared against the selected party member.</summary>
     private void MakeTip()
     {
         PartyMember member = _game.Party[_compare];
@@ -476,7 +468,7 @@ public class ShopScreen : GameScreen
         _tooltip.ShowItem(onShelf, member, onShelf.SlotOn(member.Equipment), line, price > _game.Gold ? null : BuyAction);
     }
 
-    /// <summary>The shop's name over its shelf with how dear it is under it, and the bag's heading over the bag with the party's gold under it and who the tooltips measure against under the bag.</summary>
+    /// <summary>Draws the shop name over the shelf with its price level below, and the bag heading over the bag with the party's gold below and the comparison member under the bag.</summary>
     private void DrawHeadings(SpriteBatch spriteBatch, float alpha)
     {
         float left = Panel.Left + Panel.Width / 4f, right = Panel.Right - Panel.Width / 4f;
@@ -495,7 +487,7 @@ public class ShopScreen : GameScreen
         Text.Draw(spriteBatch, _detailFont, compare, right, Panel.Top + CompareTop, Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
     }
 
-    /// <summary>The line along the bottom of the screen: what's just happened, fading back to the keys.</summary>
+    /// <summary>Draws the bottom line: the latest status message, fading back to the key hints.</summary>
     private void DrawBottomLine(SpriteBatch spriteBatch, float alpha)
     {
         if (_saying is not null && _sayingAge < SayingSeconds)

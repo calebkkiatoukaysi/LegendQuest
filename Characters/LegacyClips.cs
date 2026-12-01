@@ -4,25 +4,23 @@ using System.Collections.Generic;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// What a scene's anim cues come to on a Legacy sheet: the clip names the scripts use, by the
-/// fighting pose that's nearest, or standing for the ones that get someone back up.
+/// Maps a scene's anim cues to Legacy sheet poses: the nearest fighting pose, or standing for
+/// clips that get someone back up.
 /// </summary>
 /// <remarks>
-/// A Legacy sheet has five poses past the walk (wind-up, strike, cast, hurt, downed), and the
-/// cutscene clips in 03-art-overhaul.md §4.2 and §4.3 are dozens. Only the clips one of the five
-/// actually shows are here: the combat clips themselves, a class's own wind-up and strike
-/// (windup-two-hand, strike-dagger), and the cutscene clips that are one of them in all but name
-/// (a pommel strike is a strike, a heal is a cast, a fall is downed). The rest (sit, kneel, bow,
-/// flip-coin and the like) show nothing, which is what Legacy does with them. Slump isn't here,
-/// though the rig plays it as a fall: Brannock slumped over his table would be lying on the floor
-/// beside it. Idle, stand, rise and revive let go of whatever pose someone's in.
+/// A Legacy sheet only has five poses after the walk (wind-up, strike, cast, hurt, downed), while
+/// 03-art-overhaul.md §4.2 and §4.3 list dozens of cutscene clips. Only clips that match one of the
+/// five are here (e.g. a pommel strike is a strike, a heal is a cast, a fall is downed). Others
+/// like sit, kneel and bow show nothing. Slump is left out even though the rig plays it as a fall,
+/// since Brannock slumped over his table would end up on the floor. Idle, stand, rise and revive
+/// clear the pose.
 /// </remarks>
 public static class LegacyClips
 {
-    /// <summary>How long someone strikes a pose before their next cue goes, in seconds: long enough to read it.</summary>
+    /// <summary>How long a pose is held before the next cue, in seconds.</summary>
     public const float Seconds = 0.5f;
 
-    /// <summary>The prefixes a class's own wind-up or strike has in front of its weapon class, as windup-two-hand.</summary>
+    /// <summary>Prefix of a class's own wind-up or strike before its weapon class, as in windup-two-hand.</summary>
     private const string WindUpPrefix = "windup-";
     private const string StrikePrefix = "strike-";
 
@@ -56,10 +54,10 @@ public static class LegacyClips
         ["revive"] = WalkerPose.None,
     };
 
-    /// <summary>The pose a clip comes to, if it comes to one.</summary>
-    /// <param name="clip">The clip's name, as the cue has it.</param>
-    /// <param name="pose">The pose, or None for standing (a clip that gets someone up).</param>
-    /// <returns>False for a clip Legacy shows nothing for.</returns>
+    /// <summary>Gets the pose a clip maps to, if any.</summary>
+    /// <param name="clip">The clip name from the cue.</param>
+    /// <param name="pose">The pose, or None for standing.</param>
+    /// <returns>False if Legacy shows nothing for this clip.</returns>
     public static bool TryGet(string clip, out WalkerPose pose)
     {
         if (clip is null)

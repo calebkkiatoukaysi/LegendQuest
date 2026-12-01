@@ -9,49 +9,48 @@ using LegendQuest.Items;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The card that comes up beside an item: its name in its rarity's colour, what it is, its numbers,
-/// what it says about itself, what putting it on would change (better in green, worse in red), what
-/// whoever'd wear it ought to know, what it's worth, and what a click does.
+/// The item tooltip: name in its rarity color, type, stats, description, what equipping it would
+/// change (better in green, worse in red), warnings for the wearer, value, and the click action.
 /// </summary>
 /// <remarks>
-/// The words come from ItemReadout and GearComparison, so every screen says the same about an item.
-/// Its rows are worked out once by ShowItem or ShowText and drawn until something else is shown, so a
-/// screen only calls one of those when what's under the mouse or the keys changes. It sits beside the
-/// slot it's about, on the right if there's room and on the left if not, so it never covers the slot
-/// itself, and it's cut from the forms' panel at the party cards' size with a thin edge in the
-/// item's rarity colour. The card goes in a point sampled batch and the words in a linear one after.
+/// Text comes from ItemReadout and GearComparison so every screen describes items the same way.
+/// ShowItem or ShowText builds the rows once, and they're drawn until something else is shown, so a
+/// screen only calls them when the hovered or selected item changes. The card sits to the right of
+/// the slot if there's room, otherwise to the left, so it never covers the slot. It uses the forms'
+/// panel at the party card size, with a thin edge in the rarity color. The card draws in a
+/// point-sampled batch and the text in a linear one after.
 /// </remarks>
 public class ItemTooltip
 {
-    /// <summary>How wide the card is, and how far in from its edges the words go, in screen pixels.</summary>
+    /// <summary>Card width and text inset, in screen pixels.</summary>
     private const int Width = 580;
     private const int Inset = 22;
 
-    /// <summary>How tall the space between two parts of the card is, as a share of a line.</summary>
+    /// <summary>Height of a gap row, as a fraction of a line.</summary>
     private const float GapShare = 0.45f;
 
-    /// <summary>How far from the slot the card sits, and how far it keeps from the screen's edges, in screen pixels.</summary>
+    /// <summary>Distance from the slot and from the screen edges, in screen pixels.</summary>
     private const int Beside = 12;
     private const int Margin = 16;
 
-    /// <summary>The panel the card's cut from, as PartyStrip cuts its cards: the frame, its corner, and a size down from the forms.</summary>
+    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
     private const int PanelFrame = 32;
     private const int PanelCorner = 12;
     private const float PanelScale = 2f;
 
-    /// <summary>The edge round the card: how thick, and how bright its rarity colour is.</summary>
+    /// <summary>Edge thickness and brightness of its rarity color.</summary>
     private const int EdgeThickness = 2;
     private const float EdgeBrightness = 0.7f;
 
-    /// <summary>An uncommon thing's colour and a rare one's: green and blue, like every RPG's, and like their rims in slots.png.</summary>
+    /// <summary>Uncommon and rare colors: green and blue, matching their rims in slots.png.</summary>
     private static readonly Color UncommonColour = new(142, 196, 92);
     private static readonly Color RareColour = new(110, 168, 240);
 
-    /// <summary>A change for the better and one for the worse.</summary>
+    /// <summary>Colors for better and worse stat changes.</summary>
     private static readonly Color BetterColour = new(142, 196, 92);
     private static readonly Color WorseColour = new(240, 114, 108);
 
-    /// <summary>The card's rows, top to bottom: some words and their colour, or null words for a gap.</summary>
+    /// <summary>The card's rows, top to bottom. Null text means a gap.</summary>
     private readonly List<(string Text, Color Colour)> _rows = new();
 
     private Texture2D _panel;
@@ -60,11 +59,10 @@ public class ItemTooltip
     private Color _edge;
     private int _height;
 
-    /// <summary>Whether there's anything on the card to show.</summary>
+    /// <summary>Whether the card has anything to show.</summary>
     public bool Showing => _rows.Count > 0;
 
-    /// <summary>The colour an item's name is in, for its rarity.</summary>
-    /// <param name="rarity">The rarity.</param>
+    /// <summary>The name color for a rarity.</summary>
     public static Color RarityColour(Rarity rarity) => rarity switch
     {
         Rarity.Uncommon => UncommonColour,
@@ -74,7 +72,7 @@ public class ItemTooltip
 
     /// <summary>Loads the panel and the font.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the edge: the screen manager's BlankTexture.</param>
+    /// <param name="pixel">One white pixel for the edge (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
         _panel = content.Load<Texture2D>("panel");
@@ -82,19 +80,19 @@ public class ItemTooltip
         _pixel = pixel;
     }
 
-    /// <summary>Takes everything off the card, so it doesn't show.</summary>
+    /// <summary>Clears the card so it doesn't show.</summary>
     public void Clear()
     {
         _rows.Clear();
         _height = 0;
     }
 
-    /// <summary>Puts an item on the card.</summary>
+    /// <summary>Shows an item on the card.</summary>
     /// <param name="item">The item.</param>
-    /// <param name="wearer">Who it's about, for what they ought to know before they wear it, or null for nobody.</param>
-    /// <param name="compareIn">The slot it'd go in on them, to compare against what's there; null to leave the comparison off (it's already on, or it isn't worn).</param>
-    /// <param name="price">What it's worth or costs, like "WORTH 15 GOLD", or null.</param>
-    /// <param name="action">What a click does, like "CLICK  ·  PUT IT ON", or null.</param>
+    /// <param name="wearer">Who would wear it, for warnings, or null.</param>
+    /// <param name="compareIn">Slot to compare against on the wearer, or null to skip the comparison (already worn, or not wearable).</param>
+    /// <param name="price">Value or price, like "WORTH 15 GOLD", or null.</param>
+    /// <param name="action">Click action, like "CLICK  ·  PUT IT ON", or null.</param>
     public void ShowItem(ItemDefinition item, PartyMember wearer, EquipmentSlot? compareIn, string price, string action)
     {
         Clear();
@@ -119,10 +117,10 @@ public class ItemTooltip
         if (action is not null) Add(action, Palette.Torch);
     }
 
-    /// <summary>Puts a few words on the card, for something that isn't an item: an empty slot, a key item.</summary>
-    /// <param name="title">What it is, in capitals.</param>
-    /// <param name="line">A line about it, or null.</param>
-    /// <param name="action">What a click does, or null.</param>
+    /// <summary>Shows plain text for something that isn't an item, like an empty slot or a key item.</summary>
+    /// <param name="title">Title, in capitals.</param>
+    /// <param name="line">A description line, or null.</param>
+    /// <param name="action">Click action, or null.</param>
     public void ShowText(string title, string line, string action)
     {
         Clear();
@@ -133,10 +131,10 @@ public class ItemTooltip
         if (action is not null) Add(action, Palette.Torch);
     }
 
-    /// <summary>Draws the card and its edge beside a slot. Goes in a point sampled batch, before DrawWords.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point-sampled.</param>
-    /// <param name="slot">The slot it's about, in screen pixels.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <summary>Draws the card and its edge beside a slot. Use a point-sampled batch, before DrawWords.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="slot">The slot it's for, in screen pixels.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawCard(SpriteBatch spriteBatch, Rectangle slot, float alpha)
     {
         if (!Showing) return;
@@ -153,10 +151,10 @@ public class ItemTooltip
         spriteBatch.Draw(_pixel, new Rectangle(line.Right - EdgeThickness, line.Top, EdgeThickness, line.Height), edge);
     }
 
-    /// <summary>Writes the card's rows. Goes in a linear sampled batch, after DrawCard.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled.</param>
-    /// <param name="slot">The slot it's about, the same as DrawCard had.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <summary>Draws the card's text. Use a linear-sampled batch, after DrawCard.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled batch.</param>
+    /// <param name="slot">The same slot passed to DrawCard.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawWords(SpriteBatch spriteBatch, Rectangle slot, float alpha)
     {
         if (!Showing) return;
@@ -176,7 +174,7 @@ public class ItemTooltip
         }
     }
 
-    /// <summary>What putting it on would change against what's in that slot now, each change green or red.</summary>
+    /// <summary>Adds the stat changes from equipping it over what's in that slot, each green or red.</summary>
     private void AddComparison(ItemDefinition item, PartyMember wearer, EquipmentSlot slot)
     {
         ItemDefinition worn = wearer.WornIn(slot);
@@ -190,7 +188,7 @@ public class ItemTooltip
         foreach (GearChange change in changes) Add(change.ToString(), change.Better ? BetterColour : WorseColour);
     }
 
-    /// <summary>Adds words to the card, broken into rows that fit, and makes the card tall enough for them.</summary>
+    /// <summary>Adds text, wrapped to fit, and grows the card to match.</summary>
     private void Add(string text, Color colour)
     {
         foreach (string row in Text.Wrap(text, _font, Width - Inset * 2))
@@ -200,7 +198,7 @@ public class ItemTooltip
         }
     }
 
-    /// <summary>Adds a gap between two parts of the card, unless it's at the top.</summary>
+    /// <summary>Adds a gap, unless the card is empty.</summary>
     private void AddGap()
     {
         if (_rows.Count == 0) return;
@@ -208,7 +206,7 @@ public class ItemTooltip
         _height += (int)MathF.Ceiling(_font.LineSpacing * GapShare);
     }
 
-    /// <summary>Where the card goes for a slot: beside it on the right if there's room and on the left if not, level with its top, and kept on the screen.</summary>
+    /// <summary>The card's rectangle: right of the slot if there's room, else left, level with its top, kept on screen.</summary>
     private Rectangle Place(Rectangle slot)
     {
         int height = _height + Inset * 2;

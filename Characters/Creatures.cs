@@ -5,46 +5,43 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The creatures a map can put down with npc ... creature=(id): the sea-wraiths, the beasts, the
-/// Hollowed and the things that guard the vault, each with its name and the shape of its frames.
+/// Creatures a map can place with npc ... creature=(id): sea-wraiths, beasts, the Hollowed and the
+/// vault guardians, each with a name and frame shape.
 /// </summary>
 /// <remarks>
-/// Each one's sheet is Content/Creatures/(id).png, laid out like everyone else's (ten columns, four
-/// rows, one for each way it faces), but in a frame of its own size, with its feet in the middle of
-/// the bottom, two pixels up. The sea-wraith, the gloomfang, the Thornmother and the vault construct
-/// are cut from their painted frames by tools/pixel/cut_creature.py, at two texels to an art pixel
-/// (WalkerSprite reads that off the sheet), and their frames here are that tool's; the Hollowed are
-/// drawn by tools/generate_creatures.py. The Hollowed were people, so they
-/// have a person's shape. For now they stand, look round and stroll like the townsfolk; they fight
-/// when there's fighting. Sizes are the story's.
+/// Each sheet is Content/Creatures/(id).png with the usual layout (ten columns, four facing rows)
+/// but its own frame size, feet centered at the bottom, two pixels up. The sea-wraith, gloomfang,
+/// Thornmother and vault construct are cut by tools/pixel/cut_creature.py at two texels per art
+/// pixel. The Hollowed are drawn by tools/generate_creatures.py and use a person's shape. For now
+/// they stand around and stroll like townsfolk.
 /// </remarks>
 public static class Creatures
 {
-    /// <summary>How far up from the bottom of its frame a creature's feet are, in art pixels: the same as a person's, so the shadow has room under them.</summary>
+    /// <summary>How far up a creature's feet are from the bottom of its frame, in art pixels. Same as a person's, so the shadow fits.</summary>
     private const float FeetLift = 2f;
 
     private static readonly Creature[] Table =
     {
-        // The Prologue's drowned things, up over the Gull's Wager's rail: a person's frame, but it
-        // floats, so the shadow under it is a small one, a hand's breadth below its rags.
+        // The Prologue's drowned things. Person-sized frame, but it floats, so it gets a small
+        // shadow a bit below it.
         new("sea-wraith", "Sea-wraith",
             Standing(48, 56, figure: new(16f, 40f), shadow: new(12f, 4f), footprint: new(10f, 4f))),
 
-        // A Mirewood wolf with black smoke leaking from its eyes: long and low, side on.
+        // Mirewood wolf with smoke from its eyes. Long and low.
         new("gloomfang", "Gloomfang Wolf",
             Standing(48, 56, figure: new(34f, 26f), shadow: new(30f, 6f), footprint: new(18f, 5f))),
 
-        // The boss of the old quarry: a giant she-bear gone wrong, thorns through her fur and black
-        // crystal growing out of her. She takes up most of her den.
+        // Boss of the old quarry: a giant corrupted bear with thorns and black crystal.
+        // Takes up most of her den.
         new("thornmother", "The Thornmother",
             Standing(104, 88, figure: new(76f, 72f), shadow: new(70f, 12f), footprint: new(52f, 12f))),
 
-        // The Hollowed: Doomward's dead, ash-grey and empty-eyed, in a person's frame.
+        // The Hollowed: Doomward's undead, in a person's frame.
         new("hollowed-footman", "Hollowed Footman", WalkerShape.Person),
         new("hollowed-hexer", "Hollowed Hexer", WalkerShape.Person),
         new("hollowed-sapper", "Hollowed Sapper", WalkerShape.Person),
 
-        // The vault's guardians, stone and gold, dormant by its doors.
+        // The vault's stone and gold guardians.
         new("vault-construct", "Vault Construct",
             Standing(72, 68, figure: new(32f, 58f), shadow: new(30f, 7f), footprint: new(22f, 7f))),
     };
@@ -52,7 +49,7 @@ public static class Creatures
     private static readonly Dictionary<string, Creature> ById = new();
 
     /// <summary>Indexes the table and checks every row.</summary>
-    /// <remarks>Throws on purpose, so a bad row shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose so a bad row shows up at startup.</remarks>
     static Creatures()
     {
         foreach (Creature creature in Table)
@@ -66,7 +63,7 @@ public static class Creatures
         }
     }
 
-    /// <summary>Every creature's id, in the table's order, for the error message when a map names one that isn't.</summary>
+    /// <summary>Every creature id in table order, for error messages.</summary>
     public static IEnumerable<string> Ids
     {
         get
@@ -75,16 +72,15 @@ public static class Creatures
         }
     }
 
-    /// <summary>A creature by id, or null if there's none called that.</summary>
-    /// <param name="id">What the map file says.</param>
+    /// <summary>Returns a creature by id, or null if there isn't one.</summary>
     public static Creature Get(string id) => ById.GetValueOrDefault(id ?? string.Empty);
 
-    /// <summary>The shape of a creature's frames, with its feet in the middle of the bottom, FeetLift up.</summary>
-    /// <param name="width">How wide a frame is, in art pixels.</param>
-    /// <param name="height">How tall a frame is, in art pixels.</param>
-    /// <param name="figure">The box round it for pointing at: how wide, and how tall up from its feet.</param>
-    /// <param name="shadow">The shadow under it: how wide and how tall.</param>
-    /// <param name="footprint">The floor it blocks: how wide, and how deep up from its feet.</param>
+    /// <summary>Frame shape for a creature, feet centered at the bottom and FeetLift up.</summary>
+    /// <param name="width">Frame width, in art pixels.</param>
+    /// <param name="height">Frame height, in art pixels.</param>
+    /// <param name="figure">Click box: width, and height up from the feet.</param>
+    /// <param name="shadow">Shadow width and height.</param>
+    /// <param name="footprint">Blocked floor: width, and depth up from the feet.</param>
     private static WalkerShape Standing(int width, int height, Vector2 figure, Vector2 shadow, Vector2 footprint) =>
         new(new Point(width, height), new Vector2(width / 2f, height - FeetLift), figure, shadow, footprint);
 }

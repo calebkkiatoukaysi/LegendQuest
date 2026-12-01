@@ -1,11 +1,11 @@
 namespace LegendQuest;
 
 /// <summary>
-/// What sort of thing the keys are on in the inventory.
+/// What kind of thing the keyboard cursor is on in the inventory.
 /// </summary>
 public enum InventorySpot
 {
-    /// <summary>One of the slots round whoever's being looked at.</summary>
+    /// <summary>One of the equipment slots around the selected member.</summary>
     Slot,
 
     /// <summary>A place in the bag.</summary>

@@ -7,46 +7,45 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// Life in a fight: hurting (resistance, temporary hit points, concentration, a cast's Con save),
-/// dropping (Downed, death saves, falling, a guest falling back, a foe dying or yielding), healing
-/// and getting up, Help, threat, Focus, forms, smoke, summons, and the Soul-Link (11-combat.md §5.3).
+/// Damage, going down, healing and getting up, Help, threat, Focus, forms, smoke, summons, and the
+/// Soul-Link (11-combat.md §5.3).
 /// </summary>
 public sealed partial class Battle
 {
-    /// <summary>How long Help's channel takes to get a Downed ally up.</summary>
+    /// <summary>How long Help takes to get a Downed ally up.</summary>
     public const int HelpMs = 2000;
 
-    /// <summary>The window in which both of the duo have to hit the same foe for the Soul-Link to charge, and the least time between charges.</summary>
+    /// <summary>Window for both of the duo to hit the same foe to charge the Soul-Link. Also the minimum time between charges.</summary>
     public const int SoulLinkWindowMs = 3000;
 
-    /// <summary>The charges the Soul-Link Strike needs.</summary>
+    /// <summary>Charges needed for the Soul-Link Strike.</summary>
     public const int SoulLinkCharges = 2;
 
-    /// <summary>How long a full Soul-Link is left for the player to spend (key 7), when they lead one of the duo, before the Soul-Bound's AI spends it.</summary>
+    /// <summary>How long a full Soul-Link waits for the player (key 7), when they lead one of the duo, before the Soul-Bound's AI uses it.</summary>
     public const int SoulLinkLeftToYouMs = 6000;
 
-    /// <summary>How long a hit on someone is remembered, for Sneak Attack.</summary>
+    /// <summary>How long a hit is remembered, for Sneak Attack.</summary>
     private const int RememberHitsMs = 3000;
 
     private readonly Dictionary<string, int> _duoHits = new(StringComparer.Ordinal);
     private int _soulCharges;
     private int _soulNextChargeMs;
 
-    /// <summary>When the Soul-Link last filled.</summary>
+    /// <summary>Fight time the Soul-Link last filled.</summary>
     private int _soulFullAtMs;
 
-    // Hurting.
+    // Damage.
 
-    /// <summary>Takes hit points off someone: resistance and vulnerability, what they take more or less of, temporary hit points first; then threat, Focus, concentration, a cast's Con save, a Hellish Rebuke; and dropping them at 0.</summary>
+    /// <summary>Deals damage: resistance and vulnerability, damage taken mods, temporary HP first. Then threat, Focus, concentration, a cast's CON save, Hellish Rebuke, and dropping them at 0.</summary>
     /// <param name="t">Who's hurt.</param>
-    /// <param name="amount">How much, before anything of theirs.</param>
-    /// <param name="type">The kind of damage.</param>
+    /// <param name="amount">Damage before their mods.</param>
+    /// <param name="type">The damage type.</param>
     /// <param name="source">Who did it, or null (a support, the room).</param>
-    /// <param name="flags">What sort of blow it was.</param>
+    /// <param name="flags">What kind of hit it was.</param>
     /// <param name="skill">The skill, for the log.</param>
-    /// <param name="ignoreResistance">Whether resistance counts for nothing.</param>
-    /// <param name="area">Whether it's area damage.</param>
-    /// <returns>What it took off, temporary hit points included.</returns>
+    /// <param name="ignoreResistance">True to ignore resistance.</param>
+    /// <param name="area">True for area damage.</param>
+    /// <returns>Damage taken, temporary HP included.</returns>
     internal int Hurt(Fighter t, int amount, DamageType type, Fighter source, HitFlags flags, SkillDefinition skill, bool ignoreResistance, bool area = false)
     {
         if (!t.Present || t.IsDead || t.HasLeft || amount <= 0) return 0;
@@ -114,9 +113,9 @@ public sealed partial class Battle
             return amount;
         }
 
-        // Concentration: a Con save when hurt, as 5e has it, but at most one a turn (3 s), since a fighter
-        // in real time is hit two or three times as often as once a round, and a concentration spell held
-        // for a round or two at the table would otherwise last seconds.
+        // Concentration: a CON save when hurt, like 5e, but at most one per turn (3 s). In real time a
+        // fighter gets hit two or three times as often, so a spell meant to last a round or two would
+        // otherwise only last seconds.
         if (t.Concentrating is not null && !Any(t, Stat.KeepConcentration, context) && NowMs - t.LastConcentrationSaveMs >= TurnMs)
         {
             t.LastConcentrationSaveMs = NowMs;
@@ -133,7 +132,7 @@ public sealed partial class Battle
         return amount;
     }
 
-    /// <summary>Whether a passive keeps someone on 1 hit point instead of 0 (once a fight, or on its cooldown), and says so: their own (Staying Behind), or an ally's that keeps the party up (Everyone Who Knocks).</summary>
+    /// <summary>True if a passive keeps someone at 1 HP instead of 0 (once a fight, or on cooldown): their own (Staying Behind), or an ally's (Everyone Who Knocks).</summary>
     private bool StaysUp(Fighter t)
     {
         if (t.Side != Side.Party || t.Kind == FighterKind.Summon) return StaysUpBy(t, t, ProcTrigger.OnDropped);
@@ -143,7 +142,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether one fighter's passive with a StayUp keeps someone up, for a trigger; marks it gone off and says so.</summary>
+    /// <summary>True if one fighter's StayUp passive keeps someone up for this trigger. Marks it used and reports it.</summary>
     private bool StaysUpBy(Fighter owner, Fighter t, ProcTrigger trigger)
     {
         foreach (SkillDefinition passive in owner.PassiveSkills)
@@ -162,7 +161,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether a proc keeps someone on 1 hit point.</summary>
+    /// <summary>True if a proc keeps someone at 1 HP.</summary>
     private static bool HasStayUp(Proc proc)
     {
         foreach (Effect effect in proc.Effects)
@@ -170,7 +169,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Someone at 0: a party member is Downed (stable, in a brawl), a guest falls back, a summon's gone, a foe dies (or is knocked out, in a brawl).</summary>
+    /// <summary>Someone hits 0: a party member is Downed (stable in a brawl), a guest drops out, a summon leaves, a foe dies (or is knocked out in a brawl).</summary>
     private void Drop(Fighter t, Fighter source)
     {
         t.Hp = 0;
@@ -233,7 +232,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Someone leaves the fight standing: a guest falling back, a foe yielding or knocked out in a brawl, a summon whose time is up.</summary>
+    /// <summary>Someone leaves the fight without dying: a guest dropping out, a foe yielding or knocked out in a brawl, a summon timing out.</summary>
     private void Leave(Fighter t, string text)
     {
         if (t.HasLeft) return;
@@ -245,7 +244,7 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.FellBack, ActorId = t.Id, TargetId = t.Id, Position = t.Position, Text = text });
     }
 
-    /// <summary>A Downed party member's death saves, one every 3 s: a 20 gets them up on 1, three successes make them stable, three failures and they've fallen for the rest of the fight.</summary>
+    /// <summary>Death saves for a Downed party member, one every 3 s. A 20 gets them up at 1 HP, three successes stabilize, three failures and they're out for the fight.</summary>
     private void TickDowned(Fighter f)
     {
         if (f.Stable || Encounter.Nonlethal || NowMs < f.NextDeathSaveMs) return;
@@ -264,7 +263,7 @@ public sealed partial class Battle
         if (f.DeathFailures >= 3) Fall(f);
     }
 
-    /// <summary>A foe's blow on someone Downed: a failed death save (two for a critical), and no longer stable.</summary>
+    /// <summary>A foe hits someone Downed: one failed death save (two on a crit), and they're no longer stable.</summary>
     private void FailDeathSave(Fighter t, int failures)
     {
         if (Encounter.Nonlethal) return;
@@ -274,7 +273,7 @@ public sealed partial class Battle
         if (t.DeathFailures >= 3) Fall(t);
     }
 
-    /// <summary>A party member who failed three death saves has fallen: out for the rest of the fight (they get up on 1 if it's won).</summary>
+    /// <summary>A party member with three failed death saves is out for the rest of the fight (back up at 1 HP if it's won).</summary>
     private void Fall(Fighter t)
     {
         t.IsDown = false;
@@ -282,7 +281,7 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.Died, TargetId = t.Id, Motion = "die", Position = t.Position, Text = $"{t.Name} has fallen." });
     }
 
-    /// <summary>Gets a Downed party member up, on some hit points.</summary>
+    /// <summary>Gets a Downed party member up with some HP.</summary>
     internal void Revive(Fighter t, int hp, Fighter by)
     {
         if (!t.IsDown) return;
@@ -300,13 +299,13 @@ public sealed partial class Battle
 
     // Healing.
 
-    /// <summary>Heals someone: what the healer adds (a heal's flat and percentage, rank 9's tenth), and gets the Downed up at once; then threat (half a point a point, shared by the foes engaged), Devotion's Focus and a heal-another proc.</summary>
+    /// <summary>Heals someone, with the healer's bonuses (flat, percent, rank 9's tenth), and gets the Downed up at once. Then threat (half a point per point, split among engaged foes), Devotion's Focus and heal-another procs.</summary>
     /// <param name="healer">Who heals, or null.</param>
     /// <param name="t">Who's healed.</param>
-    /// <param name="amount">How much, before the healer's mods.</param>
+    /// <param name="amount">Healing before the healer's mods.</param>
     /// <param name="skill">The skill, or null.</param>
-    /// <param name="tick">Whether it's a tick of healing over time (no mods, no Devotion Focus).</param>
-    /// <returns>The hit points that landed.</returns>
+    /// <param name="tick">True for a heal-over-time tick (no mods, no Devotion Focus).</param>
+    /// <returns>HP actually healed.</returns>
     internal int Heal(Fighter healer, Fighter t, int amount, SkillDefinition skill, bool tick)
     {
         if (!t.Present || t.IsDead || t.HasLeft) return 0;
@@ -353,13 +352,13 @@ public sealed partial class Battle
         return landed;
     }
 
-    /// <summary>What's left of a skill's healing pool this fight (Lay on Hands: so many hit points a level).</summary>
+    /// <summary>What's left of a skill's healing pool this fight (Lay on Hands: so many HP per level).</summary>
     internal int PoolLeft(Fighter f, SkillDefinition skill, Effect effect) =>
         f.Pools.TryGetValue(skill.Id, out int left) ? left : effect.PoolPerLevel * Math.Max(1, f.Level);
 
     // Help.
 
-    /// <summary>Walks to a Downed ally and, once beside them and free, starts Help's channel.</summary>
+    /// <summary>Walks to a Downed ally and starts Help once beside them and free.</summary>
     private void TickHelpOrder(Fighter f, Order order)
     {
         Fighter t = order.Target;
@@ -384,7 +383,7 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.HelpStarted, ActorId = f.Id, TargetId = t.Id, SkillId = "help", Motion = "channel", DurationMs = HelpMs, Position = t.Position, Text = $"{f.Name} helps {t.Name} up." });
     }
 
-    /// <summary>Carries a Help channel on: broken if either moves apart or the helper can't act, and when it's done the ally's up on 1.</summary>
+    /// <summary>Continues Help. It breaks if they move apart or the helper can't act; when done the ally is up at 1 HP.</summary>
     private void TickHelp(Fighter f)
     {
         if (f.Helping is not Fighter t) return;
@@ -399,7 +398,7 @@ public sealed partial class Battle
         Revive(t, 1, f);
     }
 
-    /// <summary>Stops a Help channel.</summary>
+    /// <summary>Stops Help.</summary>
     internal void CancelHelp(Fighter f)
     {
         if (f.Helping is not Fighter t) return;
@@ -409,7 +408,7 @@ public sealed partial class Battle
 
     // Threat.
 
-    /// <summary>Adds to a foe's threat table: so much threat for someone, by their class's threat (double for the defenders) and what they carry.</summary>
+    /// <summary>Adds threat on a foe's table, scaled by the class's threat (double for defenders) and gear.</summary>
     internal void AddThreat(Fighter foe, Fighter who, double amount)
     {
         if (amount <= 0 || who.Side == foe.Side) return;
@@ -438,7 +437,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Puts someone at the top of a foe's threat table, a tenth over whoever was (a taunt).</summary>
+    /// <summary>Puts someone at the top of a foe's threat table, 10% over the old top (a taunt).</summary>
     private void TopThreat(Fighter foe, Fighter who)
     {
         double top = foe.ThreatTable.Count > 0 ? foe.ThreatTable[0].Value : 0;
@@ -449,7 +448,7 @@ public sealed partial class Battle
         if (need > 0) AddThreat(foe, who, need * 100.0 / Math.Max(1, who.ThreatPct) / Math.Max(0.01, 1.0 + Sum(who, Stat.Threat, default) / 100.0));
     }
 
-    /// <summary>Healing's threat: half a point a point, shared among the foes engaged in the fight.</summary>
+    /// <summary>Healing threat: half a point per point healed, split among engaged foes.</summary>
     private void HealingThreat(Fighter healer, int amount)
     {
         int engaged = 0;
@@ -462,14 +461,14 @@ public sealed partial class Battle
 
     // Focus.
 
-    /// <summary>Gives (or takes) Focus, kept between 0 and 100.</summary>
+    /// <summary>Adds (or removes) Focus, kept between 0 and 100.</summary>
     internal void GainFocus(Fighter f, int amount)
     {
         if (amount == 0) return;
         f.FocusMilli = Math.Clamp(f.FocusMilli + amount * 1000, 0, Fighter.MaxFocus * 1000);
     }
 
-    /// <summary>Focus over time: the 1 a second everyone gets and their model's own, paid a tick at a time; and every 3 s, what they gain a turn (Arcane Recovery, rank 7's 5).</summary>
+    /// <summary>Focus over time: everyone's 1 per second plus their model's own, paid per tick. Every 3 s, their per-turn gain too (Arcane Recovery, rank 7's 5).</summary>
     private void GainFocusOverTime(Fighter f)
     {
         FocusRules rules = FocusModels.Get(f.FocusModel);
@@ -482,13 +481,13 @@ public sealed partial class Battle
 
     // Forms, smoke and summons.
 
-    /// <summary>Ends a form when its time's up.</summary>
+    /// <summary>Ends a form when its time is up.</summary>
     private void TickForm(Fighter f)
     {
         if (f.Form is not null && NowMs >= f.FormUntilMs) EndForm(f);
     }
 
-    /// <summary>Puts someone back as they were before their form.</summary>
+    /// <summary>Restores someone to how they were before the form.</summary>
     private void EndForm(Fighter f)
     {
         FormDefinition form = f.Form;
@@ -501,7 +500,7 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.Transformed, ActorId = f.Id, SkillId = form?.Id, Position = f.Position, Text = $"{f.Name} is themselves again." });
     }
 
-    /// <summary>Brings someone out of their smoke when its time's up, behind their target, ready to strike.</summary>
+    /// <summary>Brings someone out of smoke when time is up, behind their target and ready to strike.</summary>
     private void TickVanish(Fighter f)
     {
         if (f.VanishUntilMs <= 0 || NowMs < f.VanishUntilMs) return;
@@ -517,15 +516,15 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.Joined, ActorId = f.Id, TargetId = target?.Id, Position = f.Position, Text = $"{f.Name} steps out of the smoke{(target is null ? "" : " behind " + target.Name)}!" });
     }
 
-    /// <summary>Sends a summon away when its time's up.</summary>
+    /// <summary>Removes a summon when its time is up.</summary>
     private void TickSummon(Fighter f)
     {
         if (f.LeavesAtMs > 0 && NowMs >= f.LeavesAtMs) Leave(f, $"{f.Name} goes.");
     }
 
-    // The Soul-Link.
+    // Soul-Link.
 
-    /// <summary>Whether the Soul-Link is in this fight: you and the Soul-Bound both in it, and the bond not broken.</summary>
+    /// <summary>True if the Soul-Link is in this fight: the hero and the Soul-Bound are both in it and the bond isn't broken.</summary>
     public bool SoulLinkActive
     {
         get
@@ -540,7 +539,7 @@ public sealed partial class Battle
     internal Fighter PartnerOf(Fighter f) =>
         f.Id == Origins.You ? Find(Origins.SoulBound) : f.Id == Origins.SoulBound ? Find(Origins.You) : null;
 
-    /// <summary>Notes a hit by one of the duo on a foe: if the other hit the same foe within 3 s, the Soul-Link charges (once every 3 s at most).</summary>
+    /// <summary>Records a duo hit on a foe. If the other hit the same foe in the last 3 s, the Soul-Link charges (at most once every 3 s).</summary>
     private void NoteDuoHit(Fighter hitter, Fighter foe)
     {
         if (hitter.Kind != FighterKind.Member || foe.Side != Side.Foes || hitter.Id is not (Origins.You or Origins.SoulBound) || !SoulLinkActive) return;
@@ -558,7 +557,7 @@ public sealed partial class Battle
         });
     }
 
-    /// <summary>Why one of the duo can't spend the Soul-Link on a foe now, or null if they can.</summary>
+    /// <summary>Why one of the duo can't use the Soul-Link on a foe right now, or null if they can.</summary>
     public string SoulLinkProblem(Fighter f, Fighter target)
     {
         if (!SoulLinkActive) return "The Soul-Link is quiet";
@@ -571,9 +570,9 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// Whether a fighter's AI leaves a full Soul-Link alone for now: it's the player's to spend when
-    /// they lead one of the duo and can act, for SoulLinkLeftToYouMs after it fills, so the 7 on the
-    /// bar stays lit long enough to press. Down, stunned or slow to it, the Soul-Bound spends it.
+    /// True if a fighter's AI should leave a full Soul-Link alone for now. When the player leads one of
+    /// the duo and can act, it waits SoulLinkLeftToYouMs so the 7 key stays lit long enough to press.
+    /// If the player is down, stunned or slow, the Soul-Bound uses it.
     /// </summary>
     private bool LeavesSoulLink(Fighter f)
     {
@@ -582,7 +581,7 @@ public sealed partial class Battle
         return NowMs - _soulFullAtMs < SoulLinkLeftToYouMs;
     }
 
-    /// <summary>The Soul-Link Strike: both of the duo strike the foe together (whichever of them can), with the duo's own clip.</summary>
+    /// <summary>The Soul-Link Strike: both of the duo (whoever can) hit the foe together with the duo animation.</summary>
     private void SoulLinkStrike(Fighter actor, Fighter target)
     {
         string why = SoulLinkProblem(actor, target);
@@ -600,7 +599,7 @@ public sealed partial class Battle
         if (partner is not null && CanAct(partner) && partner.Action is not { InMotion: true }) StartSoulLink(partner, skill, target, partner: true);
     }
 
-    /// <summary>Starts one of the duo's half of the Soul-Link Strike.</summary>
+    /// <summary>Starts one side of the Soul-Link Strike.</summary>
     private void StartSoulLink(Fighter f, SkillDefinition skill, Fighter target, bool partner)
     {
         if (f.Action is not null) Interrupt(f, "the Soul-Link");

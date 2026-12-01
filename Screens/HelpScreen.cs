@@ -11,17 +11,16 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// HOW TO PLAY, from the pause menu: every control on the keyboard, the mouse and a pad, then every
-/// tutorial tip, a page or two to a topic, with their keys as key caps.
+/// HOW TO PLAY, from the pause menu: all the controls for keyboard, mouse and gamepad, then every
+/// tutorial tip, one or two pages per topic, with keys drawn as key caps.
 /// </summary>
 /// <remarks>
-/// The tips are the manual. Every one in TutorialCatalog is here under its topic, written once, so
-/// a tip you put away too fast, or one you never saw because tips were off, can always be found
-/// again, and the two can't say different things. The pages are laid out when the screen opens:
-/// each topic's tips flow down the left column and then the right, onto another page if they need
-/// one. The tabs along the top jump to a topic's first page; left and right (or Q and E, or the
-/// shoulders) turn a page at a time, round from the last to the first. It's a popup over the pause
-/// menu, like the options.
+/// The tips are the manual. Every tip in TutorialCatalog is here under its topic, written once, so a
+/// tip you closed too fast or never saw (tips off) can always be found again, and the two never
+/// disagree. Pages are laid out when the screen opens: each topic's tips fill the left column, then
+/// the right, then go onto a new page if needed. The tabs at the top jump to a topic's first page;
+/// left/right (or Q/E, or the shoulder buttons) turn pages, wrapping around. It's a popup over the
+/// pause menu, like the options.
 /// </remarks>
 public class HelpScreen : MenuScreen
 {
@@ -29,45 +28,45 @@ public class HelpScreen : MenuScreen
     private const string Note = "LEFT AND RIGHT TURN THE PAGE";
     private const string BackLabel = "BACK";
 
-    /// <summary>Which page this is, of how many, in the bottom right corner.</summary>
+    /// <summary>Page counter format, in the bottom right corner.</summary>
     private const string PageCounter = "{0} / {1}";
 
-    /// <summary>The first tab, the controls. The tips' topics have a tab each after it.</summary>
+    /// <summary>The first tab, for the controls. Each tip topic gets a tab after it.</summary>
     private const string ControlsTab = "KEYS";
 
-    /// <summary>The headings over the controls' second and third columns.</summary>
+    /// <summary>Headings over the second and third control columns.</summary>
     private const string KeyboardHeading = "KEYBOARD AND MOUSE";
     private const string PadHeading = "GAMEPAD";
 
-    /// <summary>The panel, nearly the whole screen: how far in from the sides and the top, in screen pixels.</summary>
+    /// <summary>Panel inset from the sides and top, in screen pixels. It covers nearly the whole screen.</summary>
     private static readonly Point PanelInset = new(48, 16);
 
-    /// <summary>The tabs: their size, the room between them, and the room under the heading over them.</summary>
+    /// <summary>Tab size, gap between tabs, and space below the heading above them.</summary>
     private static readonly Point TabSize = new(230, 54);
     private const float TabGap = 10f;
     private const float HeadingGap = 10f;
 
-    /// <summary>The room between the tabs and the page, and between the page and BACK.</summary>
+    /// <summary>Gap between the tabs and the page, and between the page and BACK.</summary>
     private const float PageGap = 20f;
 
-    /// <summary>The two columns of tips: the room between them, and between one tip and the next.</summary>
+    /// <summary>The two tip columns: the gap between them, and between one tip and the next.</summary>
     private const float ColumnGap = 48f;
     private const float TipGap = 12f;
 
-    /// <summary>The room between a tip's title and its keys when they share a row.</summary>
+    /// <summary>Gap between a tip's title and its keys when they share a row.</summary>
     private const float KeysBeside = 20f;
 
-    /// <summary>Where the controls' three columns start, from the page's left edge, in screen pixels.</summary>
+    /// <summary>X positions of the three control columns from the page's left edge, in screen pixels.</summary>
     private const float KeysColumn = 440f;
     private const float PadColumn = 880f;
 
-    /// <summary>The least and most room between two rows of controls, in screen pixels; it's whatever shares out what the page has.</summary>
+    /// <summary>Min and max gap between control rows, in screen pixels. The actual gap spreads the rows over the page.</summary>
     private const float LeastControlGap = 2f;
     private const float MostControlGap = 12f;
 
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
 
-    /// <summary>Each topic's tab, in TipTopic's order.</summary>
+    /// <summary>Tab label per topic, in TipTopic order.</summary>
     private static readonly Dictionary<TipTopic, string> TopicTabs = new()
     {
         [TipTopic.Exploring] = "WORLD",
@@ -77,8 +76,8 @@ public class HelpScreen : MenuScreen
         [TipTopic.Gear] = "GEAR",
     };
 
-    /// <summary>Every control: what it does, its keys and buttons as caps, and the pad's way of doing it (empty when a pad has none).</summary>
-    /// <remarks>The bag has its keys on its own tips, on its own page; a fight's keys are here as well as on its tips, since there are a few of them and they're the same in every fight.</remarks>
+    /// <summary>Every control: what it does, its keys and buttons as caps, and the gamepad equivalent (empty if there's none).</summary>
+    /// <remarks>Bag keys are on the bag's own tips page. Fight keys are here as well as on their tips, since there are only a few and they're the same in every fight.</remarks>
     private static readonly (string What, string[] Keys, string Pad)[] Controls =
     {
         ("Walk", new[] { "W", "A", "S", "D", "ARROWS", KeyCaps.Click }, "Left stick or d-pad"),
@@ -109,7 +108,7 @@ public class HelpScreen : MenuScreen
     private readonly KeyCaps _keys = new();
     private readonly List<ButtonSprite> _tabs = new();
 
-    /// <summary>Each page, laid out once: the tab it's under, the words on it (where each goes and its colour), and its rows of key caps.</summary>
+    /// <summary>Each page, laid out once: its tab, its text (position and color), and its rows of key caps.</summary>
     private readonly List<int> _pageTabs = new();
     private readonly List<List<(string Text, Vector2 At, Color Colour)>> _pageWords = new();
     private readonly List<List<(IReadOnlyList<string> Keys, Vector2 At)>> _pageCaps = new();
@@ -122,7 +121,7 @@ public class HelpScreen : MenuScreen
     private int _shown;
 
     /// <summary>Checks every topic has a tab.</summary>
-    /// <remarks>Throws on purpose, so a topic added to TipTopic and not here shows up when the game starts instead of its tips going missing.</remarks>
+    /// <remarks>Throws on purpose, so a topic added to TipTopic but not here fails at startup instead of its tips silently going missing.</remarks>
     static HelpScreen()
     {
         foreach (TipTopic topic in Enum.GetValues<TipTopic>())
@@ -144,7 +143,7 @@ public class HelpScreen : MenuScreen
         foreach (TipTopic topic in Enum.GetValues<TipTopic>()) AddTab(TopicTabs[topic]);
     }
 
-    /// <summary>Loads the form, the fonts, the key caps and the tabs, and lays out every page.</summary>
+    /// <summary>Loads the form, fonts, key caps and tabs, and lays out every page.</summary>
     public override void Activate()
     {
         base.Activate();
@@ -161,9 +160,7 @@ public class HelpScreen : MenuScreen
         Show(0);
     }
 
-    /// <summary>BACK and Escape, then turning the page and the tabs.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>BACK and Escape, then page turning and tabs.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         base.HandleInput(gameTime, input);
@@ -175,8 +172,7 @@ public class HelpScreen : MenuScreen
         foreach (ButtonSprite tab in _tabs) tab.Update(gameTime, input);
     }
 
-    /// <summary>Draws the veil, the panel, the tabs and the page's key caps, then the words, then BACK.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, panel, tabs and key caps, then the text, then BACK.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -208,10 +204,10 @@ public class HelpScreen : MenuScreen
         base.Draw(gameTime);
     }
 
-    /// <summary>For the proof run, since it can't press keys: one of the pages, from 0, round past the last.</summary>
+    /// <summary>For the proof run, which can't press keys: shows a page by index from 0, wrapping past the last.</summary>
     internal void ProofPage(int page) => Show(page % _pageTabs.Count);
 
-    /// <summary>Adds a tab, which jumps to the first page under it when it's clicked.</summary>
+    /// <summary>Adds a tab that jumps to its first page when clicked.</summary>
     private void AddTab(string label)
     {
         int index = _tabs.Count;
@@ -227,7 +223,7 @@ public class HelpScreen : MenuScreen
         _tabs.Add(tab);
     }
 
-    /// <summary>Turns a page forward or back, round from the last to the first.</summary>
+    /// <summary>Turns a page forward or back, wrapping around.</summary>
     /// <param name="step">-1 or 1.</param>
     private void Turn(int step)
     {
@@ -235,7 +231,7 @@ public class HelpScreen : MenuScreen
         Show((_shown + step + _pageTabs.Count) % _pageTabs.Count);
     }
 
-    /// <summary>Shows a page, and lights its tab in torchlight.</summary>
+    /// <summary>Shows a page and highlights its tab in torchlight color.</summary>
     private void Show(int page)
     {
         _shown = page;
@@ -246,7 +242,7 @@ public class HelpScreen : MenuScreen
         }
     }
 
-    /// <summary>Places the panel, the tabs under the heading, BACK at the bottom, and the page between them.</summary>
+    /// <summary>Places the panel, the tabs under the heading, BACK at the bottom, and the page in between.</summary>
     private void LayOut()
     {
         _panelBounds = new Rectangle(PanelInset.X, PanelInset.Y,
@@ -267,7 +263,7 @@ public class HelpScreen : MenuScreen
             _panelBounds.Width - FormPanel.Padding * 2, (int)(backTop - PageGap) - top);
     }
 
-    /// <summary>The controls' page: what each does down the left, its keys as caps, and the pad's way, under their headings, the rows shared out down the page.</summary>
+    /// <summary>Lays out the controls page: actions down the left, their key caps, and the gamepad column, under headings, with rows spread down the page.</summary>
     private void LayOutControls()
     {
         var words = new List<(string Text, Vector2 At, Color Colour)>();
@@ -293,7 +289,7 @@ public class HelpScreen : MenuScreen
         AddPage(0, words, caps);
     }
 
-    /// <summary>A topic's pages: each tip's title in gold with its keys beside it (or under it, if they won't fit), and its words under that, down the left column, then the right, then onto another page.</summary>
+    /// <summary>Lays out a topic's pages: each tip's title in gold with its keys beside it (or below if they don't fit) and its text under that, filling the left column, then the right, then a new page.</summary>
     private void LayOutTopic(TipTopic topic)
     {
         int tab = _tabs.FindIndex(each => each.Label == TopicTabs[topic]);
@@ -315,7 +311,7 @@ public class HelpScreen : MenuScreen
             bool beside = _detailFont.MeasureString(title).X + KeysBeside + keys <= width;
             float height = rowHeight + rows.Count * _detailFont.LineSpacing + (beside || keys == 0f ? 0f : KeyCaps.Height) + TipGap;
 
-            // Off the bottom of this column: the next one, or a new page once both are full.
+            // Past the bottom of this column: go to the next one, or a new page once both are full.
             if (y + height > _page.Bottom && y > _page.Top)
             {
                 y = _page.Top;
@@ -350,7 +346,7 @@ public class HelpScreen : MenuScreen
         if (words.Count > 0) AddPage(tab, words, caps);
     }
 
-    /// <summary>Adds a laid out page under a tab.</summary>
+    /// <summary>Adds a laid-out page under a tab.</summary>
     private void AddPage(int tab, List<(string Text, Vector2 At, Color Colour)> words, List<(IReadOnlyList<string> Keys, Vector2 At)> caps)
     {
         _pageTabs.Add(tab);

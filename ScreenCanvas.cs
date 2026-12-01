@@ -5,21 +5,20 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest;
 
 /// <summary>
-/// The canvas every screen draws on, always ScreenWidth by ScreenHeight, and how it gets onto a
-/// window that's whatever size the screen it's on wants.
+/// The canvas every screen draws on (always ScreenWidth by ScreenHeight), and how it's scaled to
+/// fit a window of any size.
 /// </summary>
 /// <remarks>
-/// The game was drawn straight onto a 1600x900 window, which is about two thirds of a laptop screen
-/// at 200% scaling, so everything came out small. Now the screens draw onto this, and it's blown up
-/// to fill the window, keeping its shape (black bars if the window's a different shape). A whole
-/// number of times bigger is just point sampled. In between, it's blown up point sampled to the next
-/// whole number first and then shrunk the rest of the way smoothly, so a pixel never comes out two
-/// screen pixels wide next to one three wide, and the edges only blur by a pixel. The mouse gets
-/// mapped back onto the canvas, so no screen knows the window isn't 1600x900.
+/// The game used to draw straight to a 1600x900 window, which is about two thirds of a laptop
+/// screen at 200% scaling, so everything looked small. Now screens draw to this canvas and it's
+/// scaled to fill the window, keeping its aspect ratio (black bars otherwise). Whole-number scales
+/// are point sampled. Other scales are point sampled up to the next whole number, then shrunk
+/// smoothly the rest of the way, so pixels never come out uneven and edges only blur by a pixel.
+/// The mouse is mapped back to the canvas, so no screen knows the window isn't 1600x900.
 /// </remarks>
 public class ScreenCanvas
 {
-    /// <summary>How much of the screen a new window takes, at most, each way. The rest is for the title bar and the taskbar.</summary>
+    /// <summary>Max fraction of the screen a new window takes each way. The rest is for the title bar and taskbar.</summary>
     private const float WindowShare = 0.88f;
 
     private readonly Game _game;
@@ -29,49 +28,44 @@ public class ScreenCanvas
     private SpriteBatch _spriteBatch;
     private bool _resizing;
 
-    /// <summary>Where the canvas lands in the window, in window pixels.</summary>
+    /// <summary>Where the canvas is drawn in the window, in window pixels.</summary>
     public Rectangle Shown { get; private set; } = new(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight);
 
     /// <summary>The canvas itself, for the proof run to save.</summary>
     public RenderTarget2D Target => _canvas;
 
-    /// <summary>Whether the game's taking up the whole screen.</summary>
+    /// <summary>Whether the game is full screen.</summary>
     public bool FullScreen => _graphics.IsFullScreen;
 
-    /// <summary>Remembers the game and its graphics.</summary>
-    /// <param name="game">The game.</param>
-    /// <param name="graphics">Its graphics device manager.</param>
+    /// <summary>Stores the game and its graphics.</summary>
     public ScreenCanvas(Game game, GraphicsDeviceManager graphics)
     {
         _game = game;
         _graphics = graphics;
     }
 
-    /// <summary>Sizes the window for the screen it's on, full screen or not, and lets it be dragged to any size.</summary>
-    /// <param name="fullScreen">Whether to start full screen.</param>
+    /// <summary>Sizes the window for the current screen, full screen or not, and lets it be resized freely.</summary>
     public void SetUp(bool fullScreen)
     {
         _game.Window.AllowUserResizing = true;
         _game.Window.ClientSizeChanged += Resized;
 
-        // Borderless, so switching doesn't change the screen's own mode and blink everything.
+        // Borderless, so switching doesn't change the display mode and make the screen blink.
         _graphics.HardwareModeSwitch = false;
         SetFullScreen(fullScreen);
     }
 
-    /// <summary>Makes the canvas and the batch that blows it up.</summary>
-    /// <param name="device">The graphics device.</param>
+    /// <summary>Creates the canvas and the batch that scales it up.</summary>
     public void LoadContent(GraphicsDevice device)
     {
-        // Kept when something else is drawn on for a moment, so a screen can draw on a target of its
-        // own (the 3D dice do) and come back to the canvas as it was.
+        // Preserve contents, so a screen can draw to its own target for a moment (the 3D dice do) and come
+        // back to the canvas unchanged.
         _canvas = new RenderTarget2D(device, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight, false,
             SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         _spriteBatch = new SpriteBatch(device);
     }
 
-    /// <summary>Goes full screen, or back to a window as big as fits.</summary>
-    /// <param name="on">Which.</param>
+    /// <summary>Switches to full screen, or back to the biggest window that fits.</summary>
     public void SetFullScreen(bool on)
     {
         DisplayMode screen = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
@@ -87,12 +81,10 @@ public class ScreenCanvas
         Place();
     }
 
-    /// <summary>Points everything that's drawn at the canvas. The first thing every frame.</summary>
-    /// <param name="device">The graphics device.</param>
+    /// <summary>Sets the canvas as the render target. First thing every frame.</summary>
     public void Begin(GraphicsDevice device) => device.SetRenderTarget(_canvas);
 
-    /// <summary>Blows the canvas up onto the window. The last thing every frame.</summary>
-    /// <param name="device">The graphics device.</param>
+    /// <summary>Scales the canvas onto the window. Last thing every frame.</summary>
     public void Present(GraphicsDevice device)
     {
         Rectangle shown = Shown;
@@ -100,7 +92,7 @@ public class ScreenCanvas
         int whole = (int)MathF.Ceiling(scale - 0.001f);
         Texture2D picture = _canvas;
 
-        // Not a whole number of times bigger: blow it up to the next whole number first.
+        // Not a whole-number scale: scale up to the next whole number first.
         if (scale > 1f && MathF.Abs(scale - MathF.Round(scale)) > 0.001f)
         {
             Point big = new(LegendQuestGame.ScreenWidth * whole, LegendQuestGame.ScreenHeight * whole);
@@ -124,9 +116,7 @@ public class ScreenCanvas
         _spriteBatch.End();
     }
 
-    /// <summary>A window position on the canvas.</summary>
-    /// <param name="window">Where, in window pixels.</param>
-    /// <returns>Where that is on the canvas, in canvas pixels.</returns>
+    /// <summary>Converts a window position to canvas pixels.</summary>
     public Point ToCanvas(Point window)
     {
         Rectangle shown = Shown;
@@ -135,7 +125,7 @@ public class ScreenCanvas
             (int)MathF.Floor((window.Y - shown.Y) * (float)LegendQuestGame.ScreenHeight / shown.Height));
     }
 
-    /// <summary>The biggest window with the canvas's shape that fits on a screen with room to spare.</summary>
+    /// <summary>The biggest window with the canvas's aspect ratio that fits on a screen with some room to spare.</summary>
     private static Point Fitted(DisplayMode screen)
     {
         float scale = MathF.Min(screen.Width * WindowShare / LegendQuestGame.ScreenWidth,
@@ -144,7 +134,7 @@ public class ScreenCanvas
         return new Point((int)(LegendQuestGame.ScreenWidth * scale), (int)(LegendQuestGame.ScreenHeight * scale));
     }
 
-    /// <summary>When the window's been dragged to a new size: makes the back buffer match it.</summary>
+    /// <summary>When the window is resized, makes the back buffer match.</summary>
     private void Resized(object sender, EventArgs e)
     {
         if (_resizing || _graphics.IsFullScreen) return;
@@ -161,7 +151,7 @@ public class ScreenCanvas
         Place();
     }
 
-    /// <summary>Works out where the canvas goes in the window: as big as fits, in the middle.</summary>
+    /// <summary>Works out where the canvas goes in the window: as big as fits, centered.</summary>
     private void Place()
     {
         int width = _graphics.PreferredBackBufferWidth, height = _graphics.PreferredBackBufferHeight;

@@ -1,44 +1,44 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Something that happened out on a map, as WorldState reports it. The map screen picks the sound
-/// from this, the same way The Black Box's table did from the lines of a round.
+/// Something that happened on a map, as WorldState reports it. The map screen picks the sound
+/// from this, like The Black Box's table did for a round's lines.
 /// </summary>
 public enum WorldEventKind
 {
-    /// <summary>A chest's lid came up. If there was nothing in it, the line says so.</summary>
+    /// <summary>A chest was opened. If it was empty, the line says so.</summary>
     ChestOpened,
 
-    /// <summary>Gold out of a chest. The line says how much.</summary>
+    /// <summary>Gold taken from a chest. The line says how much.</summary>
     GoldTaken,
 
-    /// <summary>Items out of a chest, into the party's bag. The line names them.</summary>
+    /// <summary>Items taken from a chest into the party bag. The line names them.</summary>
     ItemsTaken,
 
-    /// <summary>A door swung open.</summary>
+    /// <summary>A door opened.</summary>
     DoorOpened,
 
-    /// <summary>A door that's locked was tried.</summary>
+    /// <summary>Tried a locked door.</summary>
     DoorLocked,
 
-    /// <summary>A door that something else works was tried by hand.</summary>
+    /// <summary>Tried by hand a door that something else controls.</summary>
     DoorStuck,
 
-    /// <summary>A lever went over, one way or the other.</summary>
+    /// <summary>A lever was pulled either way.</summary>
     LeverPulled,
 
-    /// <summary>A sign was read. The line is what it says.</summary>
+    /// <summary>A sign was read. The line is its text.</summary>
     SignRead,
 
     /// <summary>A waypoint was used for the first time.</summary>
     WaypointFound,
 
-    /// <summary>A waypoint that's already been found was used, which opens the map to travel from it.</summary>
+    /// <summary>Used a waypoint that was already found. Opens the map to travel from it.</summary>
     WaypointUsed,
 
-    /// <summary>A trigger went off with something to say.</summary>
+    /// <summary>A trigger fired with a message.</summary>
     TriggerSaid,
 
-    /// <summary>A trigger went off that starts a conversation. The text is the conversation's id.</summary>
+    /// <summary>A trigger fired that starts a conversation. The text is the conversation id.</summary>
     TriggerTalked,
 }

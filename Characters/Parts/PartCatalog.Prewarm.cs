@@ -7,36 +7,34 @@ using System.Threading.Tasks;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Everyone's figure put together before it's needed, so walking into a room or starting a
-/// conversation never stalls a frame while a figure is made.
+/// Builds everyone's figure ahead of time so entering a room or starting a conversation never
+/// stalls while a figure is made.
 /// </summary>
 /// <remarks>
-/// Prewarm starts it as the game loads: every recipe's figure is put together off the main thread,
-/// MostWarming at a time, and each frame (Update) the finished ones are made into figures on the
-/// main thread (their textures), as many as fit in WarmBudgetMs, and kept with the rest (Built). By the
-/// time a player is through the title and the creation screen they're all made. A figure asked for
-/// before its turn is made at once, as before, or, if it's being put together already, waited for. The
-/// proof run makes them all as it starts (Synchronous), in parallel, so its shots and timings don't
-/// depend on how fast it got through the menus: a few at a time (WarmBatch), each made into its figure
-/// before the next few are put together, since a figure at the parts' full size is ten or twenty
-/// megabytes and all of them at once came to more than three gigabytes.
+/// Prewarm starts at load: every recipe is built in the background, MostWarming at a time, and each
+/// frame (Update) finished ones get their textures on the main thread, as many as fit in
+/// WarmBudgetMs, and are cached (Built). They're usually all done by the time the player gets past
+/// the title and creation screens. A figure needed early is built right away, or waited for if it's
+/// already in progress. The proof run builds them all at startup (Synchronous) so its screenshots
+/// and timings don't depend on menu speed. It does WarmBatch at a time, finishing each batch before
+/// the next, since a full-size figure is 10-20 MB and all at once used over 3 GB.
 /// </remarks>
 public static partial class PartCatalog
 {
-    /// <summary>How many recipes are put together at once in the background.</summary>
+    /// <summary>How many recipes are built at once in the background.</summary>
     private const int MostWarming = 2;
 
-    /// <summary>How many recipes the proof run puts together at once before making them into figures.</summary>
+    /// <summary>How many recipes the proof run builds at once before making them into figures.</summary>
     private const int WarmBatch = 4;
 
-    /// <summary>How long a frame may spend making finished figures' textures.</summary>
+    /// <summary>Max time per frame for making finished figures' textures.</summary>
     private const double WarmBudgetMs = 3.0;
 
-    /// <summary>The recipes still to put together, and those being put together now, by their outfit's Key.</summary>
+    /// <summary>Recipes still to build, and those being built now, by outfit Key.</summary>
     private static readonly Queue<Outfit> ToWarm = new();
     private static readonly Dictionary<string, (Outfit Outfit, Task<(RigComposer.Result Result, bool HasBody, float RigPx, string Base)?> Task)> Warmed = new(StringComparer.Ordinal);
 
-    /// <summary>Starts putting every recipe's figure together in the background (all at once in the proof run).</summary>
+    /// <summary>Starts building every recipe's figure in the background (all at once in the proof run).</summary>
     public static void Prewarm()
     {
         if (_file is null || _device is null) return;
@@ -67,7 +65,7 @@ public static partial class PartCatalog
         foreach (Outfit outfit in outfits) ToWarm.Enqueue(outfit);
     }
 
-    /// <summary>Moves the background work on: makes finished figures (within WarmBudgetMs) and starts the next.</summary>
+    /// <summary>Advances the background work: finishes done figures (within WarmBudgetMs) and starts the next.</summary>
     public static void Update()
     {
         if (Warmed.Count == 0 && ToWarm.Count == 0) return;
@@ -89,7 +87,7 @@ public static partial class PartCatalog
         }
     }
 
-    /// <summary>The background work putting an outfit together, if it's underway, so Build can wait for it rather than do it again.</summary>
+    /// <summary>The background build for an outfit if one is running, so Build can wait for it instead of starting again.</summary>
     private static Task<(RigComposer.Result Result, bool HasBody, float RigPx, string Base)?> Warming(string key)
     {
         if (!Warmed.TryGetValue(key, out var warming)) return null;

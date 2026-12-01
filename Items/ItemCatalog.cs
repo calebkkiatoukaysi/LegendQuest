@@ -6,61 +6,59 @@ using LegendQuest.Rules;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// Every item there is: the weapons, the armour, the shields and the things worn with them, the
-/// potions, and what's picked up to sell.
+/// Every item: weapons, armor, shields and other worn gear, potions, and sell loot.
 /// </summary>
 /// <remarks>
-/// A static table, like The Black Box's ItemCatalog, in the order the icons are drawn in, so an
-/// item's Icon is its place here. The weapons and armour are the SRD 5.1's tables, damage, ranges,
-/// properties, AC, Dexterity caps, Strength and gold included (a quarterstaff's 2 sp rounds up to a
-/// gold piece). The magic ones are the team's, priced inside the DMG's ranges for their rarity. The
-/// static constructor checks every row against its kind and throws, so a typo shows up when the game
-/// starts and not in a fight.
+/// A static table like The Black Box's ItemCatalog, in icon order, so an item's Icon is its index
+/// here. Weapons and armor come from the SRD 5.1 tables, including damage, ranges, properties, AC,
+/// Dex caps, Strength and price (a quarterstaff's 2 sp rounds up to 1 gp). Magic items are our own,
+/// priced inside the DMG ranges for their rarity. The static constructor checks every row and
+/// throws, so a typo shows up at startup instead of in a fight.
 /// </remarks>
 public static class ItemCatalog
 {
     /// <summary>The potion the party starts with two of.</summary>
     public const string HealingPotion = "healing-potion";
 
-    /// <summary>What a shield adds to AC, the SRD's +2. A magic one adds more.</summary>
+    /// <summary>AC from a shield: the SRD's +2. Magic shields add more.</summary>
     private const int ShieldAc = 2;
 
-    /// <summary>The Focus an elixir of focus gives back in a fight.</summary>
+    /// <summary>Focus restored by an elixir of focus in a fight.</summary>
     private const int ElixirFocus = 30;
 
-    /// <summary>A tile's width, in metres.</summary>
+    /// <summary>Tile width in meters.</summary>
     private const float Tile = 1.5f;
 
-    /// <summary>How far a melee weapon reaches: the next tile.</summary>
+    /// <summary>Melee reach: the next tile.</summary>
     private const float Melee = Tile;
 
-    /// <summary>How far a Reach weapon reaches: two tiles.</summary>
+    /// <summary>Reach weapon range: two tiles.</summary>
     private const float LongReach = 2 * Tile;
 
-    /// <summary>How far something thrown goes at its normal range: the SRD's 20 feet.</summary>
+    /// <summary>Normal throw range: the SRD's 20 feet.</summary>
     private const float Throw = 6f;
 
-    /// <summary>A shortbow's or a light crossbow's normal range: the SRD's 80 feet.</summary>
+    /// <summary>Shortbow and light crossbow normal range: the SRD's 80 feet.</summary>
     private const float ShortRange = 24f;
 
-    /// <summary>A longbow's normal range: the SRD's 150 feet.</summary>
+    /// <summary>Longbow normal range: the SRD's 150 feet.</summary>
     private const float LongRange = 45f;
 
-    /// <summary>The most Dexterity medium armour lets count.</summary>
+    /// <summary>Max Dexterity bonus in medium armor.</summary>
     private const int MediumDex = 2;
 
-    /// <summary>The most Dexterity heavy armour lets count: none.</summary>
+    /// <summary>Max Dexterity bonus in heavy armor: none.</summary>
     private const int HeavyDex = 0;
 
-    /// <summary>The first character the game's fonts can draw. Anything outside them shows as a "?".</summary>
+    /// <summary>First character the game fonts can draw. Anything outside the range shows as "?".</summary>
     private const char FirstPrintable = ' ';
 
-    /// <summary>The last character the game's fonts can draw.</summary>
+    /// <summary>Last character the game fonts can draw.</summary>
     private const char LastPrintable = '~';
 
     private static readonly ItemDefinition[] Table =
     {
-        // Weapons: the simple and martial ones out of the SRD's table, then the magic ones.
+        // Weapons: simple and martial from the SRD table, then magic ones.
         new()
         {
             Id = "dagger", Name = "Dagger", Kind = ItemKind.Weapon, Icon = 0, Layer = "weapon-dagger", Value = 2,
@@ -194,7 +192,7 @@ public static class ItemCatalog
             Description = "A longsword from the Old Crown's armoury, its steel folded with captured sunlight. The darker the room, the brighter it shines.",
         },
 
-        // Body armour, lightest to heaviest, then the robes. Clothes are AC 10 like nothing at all, and anyone can wear them.
+        // Body armor, lightest to heaviest, then robes. Clothes are AC 10 like no armor, and anyone can wear them.
         new()
         {
             Id = "travelling-clothes", Name = "Travelling Clothes", Kind = ItemKind.Armour, Icon = 18, Value = 2,
@@ -338,7 +336,7 @@ public static class ItemCatalog
             Description = "A grey-green cloak that stirs when there's no wind. Blows that should land somehow don't.",
         },
 
-        // An amulet and a ring, which are stats and no picture.
+        // An amulet and a ring. Stats only, no picture.
         new()
         {
             Id = "amulet-of-vigour", Name = "Amulet of Vigour", Kind = ItemKind.Amulet, Icon = 41, Value = 300,
@@ -352,7 +350,7 @@ public static class ItemCatalog
             Description = "A plain silver band with a ward cut inside it. A faint glimmer turns the edge of every blow.",
         },
 
-        // Consumables: drinking one is a bonus action, throwing one an action.
+        // Consumables: drinking is a bonus action, throwing is an action.
         new()
         {
             Id = HealingPotion, Name = "Healing Potion", Kind = ItemKind.Consumable, Icon = 43, Value = 50, Stacks = true,
@@ -378,7 +376,7 @@ public static class ItemCatalog
             Description = "A blue elixir that fizzes on the tongue and clears the head. Drunk in a fight, it gives back 30 Focus.",
         },
 
-        // Materials: the story's loot, for selling.
+        // Materials: story loot for selling.
         new()
         {
             Id = "wolf-pelt", Name = "Wolf Pelt", Kind = ItemKind.Material, Icon = 47, Value = 4, Stacks = true,
@@ -394,7 +392,7 @@ public static class ItemCatalog
     private static readonly Dictionary<string, ItemDefinition> ById = new();
 
     /// <summary>Indexes the table and checks every row.</summary>
-    /// <remarks>Throws on purpose, so a bad row shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose, so a bad row shows up at startup.</remarks>
     static ItemCatalog()
     {
         for (int i = 0; i < Table.Length; i++)
@@ -405,7 +403,7 @@ public static class ItemCatalog
             if (!ById.TryAdd(item.Id, item)) throw new InvalidOperationException($"Two items are called {item.Id}.");
         }
 
-        // After they're all in, since a magic item can come before the plain one it's a finer version of.
+        // Done after all are added, since a magic item can come before the plain item it's based on.
         foreach (ItemDefinition item in Table)
         {
             if (item.Base is not null && (!ById.TryGetValue(item.Base, out ItemDefinition plain)
@@ -414,7 +412,7 @@ public static class ItemCatalog
         }
     }
 
-    /// <summary>Every item, in the table's order, which is the icons' order.</summary>
+    /// <summary>Every item in table order, which is icon order.</summary>
     public static IEnumerable<ItemDefinition> All
     {
         get
@@ -423,18 +421,14 @@ public static class ItemCatalog
         }
     }
 
-    /// <summary>Whether there's an item called this.</summary>
-    /// <param name="id">What a table, a map or a save calls it.</param>
+    /// <summary>Whether an item with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One item.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets one item. The id must exist.</summary>
     public static ItemDefinition Get(string id) => ById[id];
 
-    /// <summary>What's wrong with a row, or null if nothing is.</summary>
-    /// <remarks>Every kind has to have what it needs and nothing another kind uses, so a setting on the wrong row can't sit there doing nothing.</remarks>
-    /// <param name="item">The row.</param>
-    /// <param name="index">Where it is in the table, which has to be its Icon.</param>
+    /// <summary>What's wrong with a row, or null if nothing.</summary>
+    /// <remarks>Each kind must have the settings it needs and none that another kind uses, so a setting on the wrong row can't be silently ignored. The row's index must match its Icon.</remarks>
     private static string Problem(ItemDefinition item, int index)
     {
         if (string.IsNullOrWhiteSpace(item.Name) || string.IsNullOrWhiteSpace(item.Description)) return "has no name or no description";
@@ -470,14 +464,14 @@ public static class ItemCatalog
         return rightRange ? null : $"has a range of {item.Range} m, which is wrong for its kind of weapon";
     }
 
-    /// <summary>What's wrong with something that isn't a weapon having weapon settings, or null.</summary>
+    /// <summary>Error if a non-weapon has weapon settings, or null.</summary>
     private static string NotWeaponProblem(ItemDefinition item) =>
         !item.Damage.IsNone || !item.VersatileDamage.IsNone || !item.ExtraDamage.IsNone || item.Properties != WeaponProperty.None
         || item.Range != 0f || item.AttackBonus != 0 || item.Base is not null
             ? "has weapon settings, and it isn't a weapon"
             : null;
 
-    /// <summary>What's wrong with body armour's settings, or null.</summary>
+    /// <summary>What's wrong with body armor's settings, or null.</summary>
     private static string ArmourProblem(ItemDefinition item)
     {
         if (item.BaseAc < ArmourClass.Unarmoured) return $"is armour with a base AC under {ArmourClass.Unarmoured}";
@@ -493,13 +487,13 @@ public static class ItemCatalog
         return item.StrengthNeeded > 0 && item.Armour != ArmourCategory.Heavy ? "needs Strength, and only heavy armour does" : null;
     }
 
-    /// <summary>What's wrong with something that isn't body armour having armour settings, or null.</summary>
+    /// <summary>Error if something that isn't body armor has armor settings, or null.</summary>
     private static string NotArmourProblem(ItemDefinition item) =>
         item.Armour != ArmourCategory.None || item.BaseAc != 0 || item.MaxDex is not null || item.StrengthNeeded != 0 || item.StealthDisadvantage
             ? "has body armour settings, and it isn't body armour"
             : null;
 
-    /// <summary>What's wrong with a consumable's settings, or null. It has to do exactly one thing.</summary>
+    /// <summary>What's wrong with a consumable's settings, or null. It must do exactly one thing.</summary>
     private static string ConsumableProblem(ItemDefinition item)
     {
         int effects = (item.Heals.IsNone ? 0 : 1) + (item.ThrownDamage.IsNone ? 0 : 1) + (item.FocusRestored > 0 ? 1 : 0);
@@ -508,18 +502,18 @@ public static class ItemCatalog
         return item.ThrownDamage.IsNone == item.ThrowRange > 0f ? "has to have a ThrowRange if and only if it's thrown" : null;
     }
 
-    /// <summary>What's wrong with something that isn't a consumable having consumable settings, or null.</summary>
+    /// <summary>Error if a non-consumable has consumable settings, or null.</summary>
     private static string NotConsumableProblem(ItemDefinition item) =>
         !item.Heals.IsNone || !item.ThrownDamage.IsNone || item.FocusRestored != 0 || item.Kind != ItemKind.Weapon && item.ThrowRange != 0f
             ? "does what a consumable does, and it isn't one"
             : null;
 
-    /// <summary>Whether an item is magic: it adds to something beyond what its plain kind does.</summary>
+    /// <summary>Whether an item is magic: it adds something beyond what its plain kind does.</summary>
     private static bool Magical(ItemDefinition item) =>
         item.AttackBonus > 0 || item.DamageBonus > 0 || !item.ExtraDamage.IsNone || item.SpeedBonus > 0f || item.MaxHpBonus > 0
         || item.SpellAttackBonus > 0 || item.FocusRestored > 0 || item.AcBonus > (item.Kind == ItemKind.Shield ? ShieldAc : 0);
 
-    /// <summary>Whether every character of some text is one the fonts can draw.</summary>
+    /// <summary>Whether every character in the text is one the fonts can draw.</summary>
     private static bool Printable(string text)
     {
         foreach (char c in text)

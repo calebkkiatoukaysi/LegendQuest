@@ -4,36 +4,34 @@ using System.Collections.Generic;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// One of a boss's phases after its first: the share of its hit points it begins at, and what
-/// changes (11-combat.md §5.2).
+/// A boss phase after the first: the HP share it starts at and what changes (11-combat.md §5.2).
 /// </summary>
 /// <remarks>
-/// A phase change interrupts whatever the boss was doing, puts the phase's name across the screen,
-/// and can bark, add and take away moves, make it faster, call foes in, and change how often its
-/// moves come round.
+/// A phase change interrupts the boss, shows the phase name on screen, and can bark, add or remove
+/// moves, add haste, summon foes, and change cooldowns.
 /// </remarks>
-/// <param name="AtShare">The share of its hit points it begins below: 0.66 for the Thornmother's second.</param>
-/// <param name="Name">What the screen calls it ("Thorns", "Enraged").</param>
+/// <param name="AtShare">HP share it starts below: 0.66 for the Thornmother's second phase.</param>
+/// <param name="Name">Name shown on screen ("Thorns", "Enraged").</param>
 public sealed record FoePhase(double AtShare, string Name)
 {
-    /// <summary>What it shouts as it begins, or null.</summary>
+    /// <summary>What it shouts when the phase starts, or null.</summary>
     public string Bark { get; init; }
 
-    /// <summary>Moves it gains, by SkillCatalog id.</summary>
+    /// <summary>Moves gained, by SkillCatalog id.</summary>
     public IReadOnlyList<string> Adds { get; init; } = Array.Empty<string>();
 
-    /// <summary>Moves it loses, by SkillCatalog id.</summary>
+    /// <summary>Moves lost, by SkillCatalog id.</summary>
     public IReadOnlyList<string> Removes { get; init; } = Array.Empty<string>();
 
-    /// <summary>Haste it gains for the rest of the fight, in percent: the Thornmother's enrage is 25.</summary>
+    /// <summary>Haste gained for the rest of the fight, in percent. The Thornmother's enrage is 25.</summary>
     public int HastePct { get; init; }
 
-    /// <summary>Who it calls in, by EnemyCatalog id, or null.</summary>
+    /// <summary>EnemyCatalog id of what it summons, or null.</summary>
     public string Summons { get; init; }
 
-    /// <summary>How many it calls in.</summary>
+    /// <summary>How many it summons.</summary>
     public int SummonCount { get; init; }
 
-    /// <summary>Moves whose cooldown changes, by SkillCatalog id, with the new cooldown in milliseconds (Thorn Burst every 10 s).</summary>
+    /// <summary>New cooldowns in ms by SkillCatalog id (Thorn Burst every 10 s).</summary>
     public IReadOnlyDictionary<string, int> Cooldowns { get; init; } = new Dictionary<string, int>();
 }

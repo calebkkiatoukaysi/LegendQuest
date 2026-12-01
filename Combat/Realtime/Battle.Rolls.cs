@@ -7,31 +7,31 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The 5e sheet underneath (11-combat.md §3): attack rolls with advantage and disadvantage, reading a
-/// miss as a dodge or a block, crits from the stats, saving throws, DCs and attack bonuses, and dice
-/// that go up with level.
+/// The 5e rules underneath (11-combat.md §3): attack rolls with advantage and disadvantage, misses
+/// shown as dodges or blocks, crits from stats, saving throws, DCs, attack bonuses, and dice that
+/// scale with level.
 /// </summary>
 public sealed partial class Battle
 {
-    /// <summary>The most crit chance anyone can have, in percent.</summary>
+    /// <summary>Max crit chance, in percent.</summary>
     public const int MostCrit = 40;
 
-    /// <summary>The crit chance a natural 20 gives, in percent.</summary>
+    /// <summary>Crit chance from a natural 20, in percent.</summary>
     public const int NaturalCrit = 5;
 
-    /// <summary>What a point of an attack's ability modifier above 0 adds to its crit chance, in percent.</summary>
+    /// <summary>Crit chance per point of the attack's ability modifier above 0, in percent.</summary>
     public const int CritPerPoint = 2;
 
-    /// <summary>Rolls an attack: armed reactions first (Cover, Refract, Shield), then the d20 with everything that gives advantage or disadvantage, then what the roll says (§3.2): a crit, a hit, a dodge, a block or a miss. Says so.</summary>
+    /// <summary>Rolls an attack: armed reactions first (Cover, Refract, Shield), then the d20 with advantage or disadvantage, then the result (§3.2): crit, hit, dodge, block or miss. Raises an event.</summary>
     /// <param name="a">The attacker.</param>
-    /// <param name="t">The target, which a reaction may change.</param>
-    /// <param name="bonus">The attack's own bonus (the weapon's, or the spell attack's).</param>
-    /// <param name="kind">Melee, ranged or a spell.</param>
-    /// <param name="skill">The skill, for the log and for ClassSkill mods.</param>
+    /// <param name="t">The target. A reaction may change it.</param>
+    /// <param name="bonus">The attack's own bonus (weapon or spell attack).</param>
+    /// <param name="kind">Melee, ranged or spell.</param>
+    /// <param name="skill">The skill, for the log and ClassSkill mods.</param>
     /// <param name="critAbility">The ability the crit chance comes from.</param>
     internal AttackResult AttackRoll(Fighter a, Fighter t, int bonus, BlowKind kind, SkillDefinition skill, Ability critAbility)
     {
-        // Reactions that move the attack or brace for it.
+        // Reactions that redirect the attack or brace for it.
         if (a.Side != t.Side)
         {
             var (coverer, cover) = TakeArmed(t.Side, ReactionTrigger.AttackOnAlly, over: t);
@@ -45,8 +45,8 @@ public sealed partial class Battle
                 Emit(new BattleEvent { Kind = BattleEventKind.Bark, ActorId = guard.Id, TargetId = t.Id, Text = $"{guard.Name} takes the blow meant for {t.Name}." });
                 t = guard;
             }
-            // Refract only goes off if there's another foe to turn the attack onto; with the attacker
-            // alone (a duel, a lone construct) it stays armed rather than firing for nothing.
+            // Refract only fires if there's another foe to redirect to. Against a lone attacker (a duel, a
+            // lone construct) it stays armed instead of firing for nothing.
             if (kind != BlowKind.Melee && _fighters.Exists(other => other.Side == a.Side && other.IsStanding && other != a && !other.Vanished))
             {
                 var (refractor, refract) = TakeArmed(t.Side, ReactionTrigger.RangedOnAlly);
@@ -67,10 +67,10 @@ public sealed partial class Battle
             return result;
         }
 
-        // An ally under Sanctuary heals when they're attacked, if its source has the passive for it.
+        // An ally under Sanctuary heals when attacked, if its source has the passive for it.
         if (a.Side != t.Side) SanctuaryHeals(t);
 
-        // A decoy (Mirror Image's images, Rooftops' feint) takes its share of the attacks meant for whoever carries it.
+        // A decoy (Mirror Image's images, Rooftops' feint) takes its share of attacks aimed at its owner.
         foreach (Aura aura in t.AuraList)
         {
             if (aura.Gone || aura.Definition.Decoy <= 0 || aura.Definition.UsedBy != AuraUse.AttackTaken || aura.Definition.Condition is not null) continue;
@@ -155,7 +155,7 @@ public sealed partial class Battle
         return result;
     }
 
-    /// <summary>Whether an attack has advantage, disadvantage, or neither (5e's rule: any of each cancels out).</summary>
+    /// <summary>Advantage, disadvantage or neither for an attack (5e rule: any of each cancels out).</summary>
     private Advantage AdvantageOf(Fighter a, Fighter t, BlowKind kind, in ModContext context, in ModContext against)
     {
         int advantages = 0, disadvantages = 0;
@@ -173,7 +173,7 @@ public sealed partial class Battle
         return AttackMath.Combine(advantages, disadvantages);
     }
 
-    /// <summary>Pack Tactics: a stat block that has it, with another of its side standing in melee with the same target.</summary>
+    /// <summary>Pack Tactics: the attacker has it and an ally is in melee with the same target.</summary>
     private bool PackTactics(Fighter a, Fighter t)
     {
         if (a.Enemy is null || !a.Enemy.Abilities.Contains(AbilityId.PackTactics)) return false;
@@ -185,11 +185,11 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Someone's crit chance with an ability, in percent: 5 for the natural 20, 2 a point of the modifier above 0, and whatever's on them, to 40 at most.</summary>
+    /// <summary>Crit chance with an ability, in percent: 5 for a natural 20, 2 per modifier point above 0, plus auras, max 40.</summary>
     internal int CritChance(Fighter f, Ability ability, in ModContext context) =>
         Math.Min(MostCrit, NaturalCrit + CritPerPoint * Math.Max(0, f.Scores.Modifier(ability)) + (int)Sum(f, Stat.Crit, context));
 
-    /// <summary>The ability a weapon attack's crit chance comes from: Dexterity for a ranged weapon, the better for a finesse one, Strength otherwise.</summary>
+    /// <summary>The ability for a weapon's crit chance: DEX for ranged, the better one for finesse, STR otherwise.</summary>
     internal static Ability WeaponAbility(Fighter f, AttackProfile attack)
     {
         int strength = f.Scores.Modifier(Ability.Strength), dexterity = f.Scores.Modifier(Ability.Dexterity);
@@ -198,15 +198,15 @@ public sealed partial class Battle
         return f.Enemy is not null && dexterity > strength ? Ability.Dexterity : Ability.Strength;
     }
 
-    /// <summary>Rolls a saving throw: d20, the save's bonus, what's on them (Bless's die, Aura of Protection), with advantage against a condition they're warded from; a failed one can be rerolled by a passive.</summary>
+    /// <summary>Rolls a saving throw: d20 plus the save bonus and mods (Bless's die, Aura of Protection), with advantage against a condition they're warded from. A passive may reroll a failure.</summary>
     /// <param name="t">Who saves.</param>
     /// <param name="ability">Which save.</param>
-    /// <param name="dc">Against what.</param>
-    /// <param name="against">The condition it's against, for the mods that ward from one.</param>
-    /// <param name="source">Who's making them save, for the log.</param>
-    /// <param name="disadvantage">Whether it's made with disadvantage (an undead against Dawnlight).</param>
-    /// <param name="type">The damage it's against, for the mods that ward from one (Doomward Born against necrotic), or null.</param>
-    /// <returns>Whether they made it.</returns>
+    /// <param name="dc">The DC.</param>
+    /// <param name="against">The condition it's against, for mods that ward from one.</param>
+    /// <param name="source">Who forced the save, for the log.</param>
+    /// <param name="disadvantage">True for disadvantage (undead against Dawnlight).</param>
+    /// <param name="type">The damage type it's against, for mods that ward from one (Doomward Born against necrotic), or null.</param>
+    /// <returns>True if they made it.</returns>
     internal bool Save(Fighter t, Ability ability, int dc, ConditionId? against, Fighter source, bool disadvantage = false, DamageType? type = null)
     {
         int bonus = t.Member is not null ? CombatStats.SaveBonus(t.Member, ability) : t.Scores.Modifier(ability);
@@ -230,7 +230,7 @@ public sealed partial class Battle
         return made;
     }
 
-    /// <summary>Whether a passive lets someone reroll a failed save now (Indomitable, once a fight).</summary>
+    /// <summary>True if a passive lets someone reroll a failed save now (Indomitable, once a fight).</summary>
     private bool Reroll(Fighter t)
     {
         foreach (SkillDefinition passive in t.PassiveSkills)
@@ -247,7 +247,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether a passive's proc can go off now, and marks it as gone off if so (its cooldown, its once a fight).</summary>
+    /// <summary>True if a passive's proc can fire now. If so, marks it used (cooldown or once per fight).</summary>
     internal bool ProcReady(Fighter f, SkillDefinition passive, Proc proc)
     {
         string key = passive.Id + "#" + proc.Trigger;
@@ -259,7 +259,7 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>The save DC of someone's skill: a foe's move's own (with the difficulty's change), or 8 + proficiency + their casting ability, and what's on them, and a point from rank 8.</summary>
+    /// <summary>Save DC for a skill: a foe move's own (plus the difficulty change), or 8 + proficiency + casting ability, plus auras and +1 from rank 8.</summary>
     internal int Dc(Fighter f, SkillDefinition skill)
     {
         if (skill is not null && skill.Dc > 0) return skill.Dc + (f.Side == Side.Foes ? DifficultyRules.FoeRolls(Rules.Difficulty) : 0);
@@ -267,7 +267,7 @@ public sealed partial class Battle
         return 8 + f.Proficiency + f.Scores.Modifier(f.CastingAbility) + (int)Sum(f, Stat.Dc, default) + rank;
     }
 
-    /// <summary>Someone's attack bonus with a spell (or any skill's attack that isn't a weapon blow): proficiency and their casting ability, and what they wear; a foe's move's own.</summary>
+    /// <summary>Spell attack bonus (or any non-weapon skill attack): proficiency, casting ability and gear. Foe moves use their own.</summary>
     internal int SpellAttack(Fighter f, SkillDefinition skill)
     {
         if (f.Enemy is not null)
@@ -275,11 +275,11 @@ public sealed partial class Battle
         return f.Proficiency + f.Scores.Modifier(f.CastingAbility) + f.SpellAttackExtra;
     }
 
-    /// <summary>Dice that go up at levels 5 and 9: one more die at each (10-classes.md §1.5).</summary>
+    /// <summary>Dice that gain one more die at levels 5 and 9 (10-classes.md §1.5).</summary>
     internal static DiceExpression Scaled(DiceExpression dice, int level) =>
         dice.Count == 0 ? dice : dice with { Count = dice.Count + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0) };
 
-    /// <summary>What someone's rolls gain from the allies still standing beside them (Name on the Door): the mod's amount for each.</summary>
+    /// <summary>Bonus from allies standing nearby (Name on the Door): the mod's amount for each.</summary>
     private int PerAlly(Fighter f)
     {
         int each = (int)Sum(f, Stat.RollsPerAlly, default);
@@ -290,7 +290,7 @@ public sealed partial class Battle
         return each * standing;
     }
 
-    /// <summary>Whoever is covering someone (Nobody Left Behind) and standing to take their blows, or null.</summary>
+    /// <summary>Whoever is covering someone (Nobody Left Behind) and can take their hits, or null.</summary>
     private Fighter CoveredBy(Fighter t)
     {
         foreach (Aura aura in t.AuraList)
@@ -302,7 +302,7 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Heals someone under Sanctuary who's being attacked, by what its source's passive says (Bees Guard the Honey).</summary>
+    /// <summary>Heals someone under Sanctuary when attacked, by the source's passive (Bees Guard the Honey).</summary>
     private void SanctuaryHeals(Fighter t)
     {
         foreach (Aura aura in t.AuraList)
@@ -316,7 +316,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A random standing fighter of a side (but not one to leave out), or null.</summary>
+    /// <summary>A random standing fighter on a side (excluding one), or null.</summary>
     internal Fighter Pick(Side side, Fighter not = null)
     {
         var standing = new List<Fighter>();
@@ -326,32 +326,32 @@ public sealed partial class Battle
     }
 }
 
-/// <summary>How a blow reaches its target, for advantage and the mods that care.</summary>
+/// <summary>How a hit reaches its target, for advantage and mods that care.</summary>
 internal enum BlowKind
 {
-    /// <summary>A melee blow: a weapon's, or any skill's at melee or reach range that doesn't fly (a Gaff, a Shield Bash, a Thorn Whip).</summary>
+    /// <summary>A melee hit: a weapon's, or any skill at melee or reach range that doesn't fly (Gaff, Shield Bash, Thorn Whip).</summary>
     Melee,
 
-    /// <summary>A ranged weapon's shot, or a thrown thing.</summary>
+    /// <summary>A ranged weapon shot or a thrown item.</summary>
     Ranged,
 
-    /// <summary>A spell, or any other skill's attack that isn't a weapon's: one that flies, or reaches further than a spear.</summary>
+    /// <summary>A spell, or any non-weapon skill attack that flies or reaches further than a spear.</summary>
     Spell,
 }
 
-/// <summary>What an attack roll came to.</summary>
+/// <summary>The result of an attack roll.</summary>
 internal sealed class AttackResult
 {
-    /// <summary>Who it was at in the end (a reaction can change it).</summary>
+    /// <summary>The final target (a reaction can change it).</summary>
     public Fighter Target;
 
-    /// <summary>Whether it hit.</summary>
+    /// <summary>True if it hit.</summary>
     public bool Hit;
 
-    /// <summary>Whether it's a critical.</summary>
+    /// <summary>True if it's a crit.</summary>
     public bool Crit;
 
-    /// <summary>What the roll said.</summary>
+    /// <summary>The roll's result flags.</summary>
     public HitFlags Flags;
 
     /// <summary>The d20 that counted.</summary>

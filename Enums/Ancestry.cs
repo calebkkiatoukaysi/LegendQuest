@@ -1,24 +1,24 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Who someone's people are. It changes how they look, and later what they're good at.
+/// Someone's people. Changes how they look, and later what they're good at.
 /// </summary>
-/// <remarks>Saves keep it by name, so renaming one breaks saves and reordering them doesn't.</remarks>
+/// <remarks>Saves store it by name, so don't rename values. Reordering is fine.</remarks>
 public enum Ancestry
 {
-    /// <summary>From every corner of Fable.</summary>
+    /// <summary>Humans from all over Fable.</summary>
     Human,
 
-    /// <summary>Long-lived forest folk with pointed ears, who remember old wars.</summary>
+    /// <summary>Long-lived forest people with pointed ears.</summary>
     Sylvan,
 
-    /// <summary>Mountain clans, short and broad, master smiths.</summary>
+    /// <summary>Short, broad mountain clans. Master smiths.</summary>
     Stoneborn,
 
-    /// <summary>Horned, and descended from a pact with a fire spirit. Often mistrusted.</summary>
+    /// <summary>Horned, descended from a pact with a fire spirit. Often mistrusted.</summary>
     Emberkin,
 
-    /// <summary>Clans with a beast's ears and tail: the wolf, hawk and bear lines.</summary>
+    /// <summary>Clans with beast ears and tails: wolf, hawk and bear lines.</summary>
     Wildkin,
 
     /// <summary>Small, lucky, and clever with tools.</summary>

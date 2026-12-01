@@ -10,7 +10,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LegendQuest;
 
-/// <summary>The Rooms proof renders every room through the game's own scene loader, with a figure for scale.</summary>
+/// <summary>Rooms proof: renders every room with the game's scene loader, with a figure for scale.</summary>
 public partial class LegendQuestGame
 {
     private RoomGallery _roomGallery;

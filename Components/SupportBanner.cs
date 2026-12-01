@@ -7,69 +7,67 @@ using LegendQuest.Combat;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// A support's banner in a fight: a ribbon with an icon and a line on it, over the support's figure
-/// behind the rows ("1D6 TO A WRAITH") and at the end of the turn order ("ODELLE'S CREW  ·  END OF
-/// ROUND"), and for a support holding out for something, a ring beside it filling as the rounds go.
+/// A support character's banner in combat: a ribbon with an icon and text, shown over the support's
+/// figure behind the rows ("1D6 TO A WRAITH") and at the end of the turn order ("ODELLE'S CREW  ·
+/// END OF ROUND"). A support waiting on something also gets a progress ring that fills over rounds.
 /// </summary>
 /// <remarks>
-/// hud.png's support-banner piece blown up twice and three-sliced across: four art pixels at each end,
-/// the swallowtail on the right, and the four between stretched to fit the line. It's lit while the
-/// support will act at the end of this round, and dim before its first round, after its last, and
-/// once a script has stood it down. The ring is hud.png's progress-ring, a frame for every eighth.
+/// Uses hud.png's support-banner piece at 2x, three-sliced: four art pixels at each end (the
+/// swallowtail on the right), with the middle four stretched to fit the text. It's lit when the
+/// support will act at the end of this round, and dim before its first round, after its last, or
+/// once a script has dismissed it. The ring is hud.png's progress-ring, one frame per eighth.
 /// </remarks>
 public class SupportBanner
 {
-    /// <summary>How much the hud art is blown up.</summary>
+    /// <summary>HUD art scale.</summary>
     private const float Scale = 2f;
 
-    /// <summary>The banner piece's ends and its middle, in art pixels.</summary>
+    /// <summary>Banner end cap and middle widths, in art pixels.</summary>
     private const int Cap = 4;
     private const int Middle = 4;
 
-    /// <summary>How far in from the banner's left the icon sits, the room after it, and the room after the line for the swallowtail, in screen pixels.</summary>
+    /// <summary>Icon inset from the left, gap after the icon, and space after the text for the swallowtail, in screen pixels.</summary>
     private const int IconInset = 8;
     private const int IconGap = 6;
     private const int TailRoom = 18;
 
-    /// <summary>How bright a dim banner is.</summary>
+    /// <summary>Brightness of a dim banner.</summary>
     private const float Dim = 0.45f;
 
-    /// <summary>The room between a banner and its ring, in screen pixels.</summary>
+    /// <summary>Gap between the banner and its ring, in screen pixels.</summary>
     private const int RingGap = 4;
 
     private CombatArt _art;
     private SpriteFont _font;
 
-    /// <summary>How tall a banner is on screen.</summary>
+    /// <summary>Banner height on screen.</summary>
     public static int Height => (int)(CombatIcons.Piece("support-banner").Height * Scale);
 
-    /// <summary>How big the ring beside it is on screen.</summary>
+    /// <summary>Ring size on screen.</summary>
     public static int RingSize => (int)(CombatIcons.Piece("progress-ring").Width * Scale);
 
-    /// <summary>Loads the font and keeps the shared art.</summary>
+    /// <summary>Loads the font and keeps the shared combat art.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="art">The fight's sheets.</param>
+    /// <param name="art">The combat sheets.</param>
     public void LoadContent(ContentManager content, CombatArt art)
     {
         _font = content.Load<SpriteFont>("spectral-detail");
         _art = art;
     }
 
-    /// <summary>How wide a banner with a line on it is, on screen.</summary>
-    /// <param name="text">The line.</param>
+    /// <summary>Width of a banner with the given text, on screen.</summary>
     public int Width(string text) => IconInset + CombatIcons.AbilitySize + IconGap + (int)MathF.Ceiling(_font.MeasureString(text ?? string.Empty).X) + TailRoom;
 
-    /// <summary>Where the ring goes beside a banner: just right of it, its middle level with the banner's.</summary>
-    /// <param name="banner">The banner, on screen.</param>
+    /// <summary>Ring rectangle: just right of the banner, vertically centered on it.</summary>
     public static Rectangle Ring(Rectangle banner) => new(banner.Right + RingGap, banner.Center.Y - RingSize / 2, RingSize, RingSize);
 
-    /// <summary>Draws the ribbon, its icon and its ring. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point-sampled, deferred.</param>
-    /// <param name="area">Where the banner is, on screen: Height tall and Width wide.</param>
-    /// <param name="icon">The icon on the ability sheet, or null for none.</param>
+    /// <summary>Draws the ribbon, icon and ring. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled, deferred batch.</param>
+    /// <param name="area">Banner area on screen: Height tall and Width wide.</param>
+    /// <param name="icon">Icon rectangle on the ability sheet, or null for none.</param>
     /// <param name="lit">Whether the support acts at the end of this round.</param>
-    /// <param name="progress">How full its ring is, 0 to 1, or null for no ring.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="progress">Ring fill, 0 to 1, or null for no ring.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, Rectangle area, Rectangle? icon, bool lit, float? progress, float alpha)
     {
         Color colour = Color.White * ((lit ? 1f : Dim) * alpha);
@@ -90,12 +88,12 @@ public class SupportBanner
         }
     }
 
-    /// <summary>Writes the banner's line. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
-    /// <param name="area">Where the banner is, on screen.</param>
-    /// <param name="text">The line.</param>
+    /// <summary>Draws the banner text. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <param name="area">Banner area on screen.</param>
+    /// <param name="text">The text.</param>
     /// <param name="lit">Whether the support acts at the end of this round.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, Rectangle area, string text, bool lit, float alpha)
     {
         float x = area.X + IconInset + CombatIcons.AbilitySize + IconGap;

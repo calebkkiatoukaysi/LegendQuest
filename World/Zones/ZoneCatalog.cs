@@ -8,39 +8,39 @@ using LegendQuest.Story;
 namespace LegendQuest.World;
 
 /// <summary>
-/// Every zone in the game, read and checked once at startup, and how they join up on the world map.
+/// Every zone in the game, read and checked once at startup, and how they connect on the world map.
 /// </summary>
 /// <remarks>
-/// Every zone's read on the first frame, as the tile maps' catalog read every map, so a mistake in
-/// one stops the game with the file and the line, and then the zones are checked against each
-/// other: every exit and door into another zone finds the room its spawn is in, the camp has
-/// somewhere to wait, and everyone and everything stands on its floor. What needs the conversations
-/// (that every talk and bark is one, and that every fight's foes stand together) is checked once
-/// those are, by ValidateAfterDialogue. tools/rooms/check_rooms.py checks all of this too, and
-/// walks every room besides, so a zone the converter writes is known good before the game reads it.
-/// The roads on the world map are wherever an exit or a door goes to another zone that's on it.
+/// Every zone is read on the first frame, like the old map catalog read every map, so a mistake in
+/// one stops the game with the file and line. Then zones are checked against each other: every exit
+/// and door into another zone finds its spawn's room, the camp has a place to wait, and everyone
+/// and everything stands on a floor. Checks that need the conversations (every talk and bark exists,
+/// every fight's foes stand together) run later in ValidateAfterDialogue.
+/// tools/rooms/check_rooms.py checks all this too and also walks every room, so a converter-written
+/// zone is known good before the game reads it. World map roads are wherever an exit or door leads
+/// to another zone on the map.
 /// </remarks>
 public static class ZoneCatalog
 {
-    /// <summary>The zone a new game starts in: the deck of the Gull's Wager, two days out from Questeria.</summary>
+    /// <summary>Starting zone for a new game: the deck of the Gull's Wager, two days out from Questeria.</summary>
     public const string Opening = "gulls-wager";
 
-    /// <summary>The zone the camp's in: anyone recruited with the party full waits in the Gilded Flagon's taproom, at its camp seats.</summary>
+    /// <summary>The camp zone: anyone recruited with a full party waits at the camp seats in the Gilded Flagon taproom.</summary>
     public const string Camp = "gilded-flagon";
 
-    /// <summary>How many canvas pixels a zone file has to a world pixel. ZoneLoader divides by it once, so walkers, props and reaches keep the numbers they had on the maps.</summary>
+    /// <summary>Canvas pixels per world pixel in zone files. ZoneLoader divides by it once, so walkers, props and reaches keep the numbers they had on the maps.</summary>
     public const float RoomScale = 4f;
 
-    /// <summary>How tall every room is, in world pixels: 900 canvas pixels.</summary>
+    /// <summary>Room height in world pixels: 900 canvas pixels.</summary>
     public const float RoomHeight = 225f;
 
-    /// <summary>How wide the world map is, in the map screen's pixels. A zone's world = x y has to be inside it.</summary>
+    /// <summary>World map width in map screen pixels. A zone's world = x y must be inside it.</summary>
     public const int WorldWidth = 1200;
 
-    /// <summary>How tall the world map is, in the map screen's pixels.</summary>
+    /// <summary>World map height in map screen pixels.</summary>
     public const int WorldHeight = 520;
 
-    /// <summary>Every zone, by id, which is also its file name in Content/Zones. They're the maps' ids, in the maps' order.</summary>
+    /// <summary>Every zone id, which is also its file name in Content/Zones. Same ids and order as the old maps.</summary>
     private static readonly string[] Ids =
     {
         "gulls-wager", "docks", "questeria", "road", "barrow", "thornbridge", "mirewood", "mirewood-quarry",
@@ -48,10 +48,10 @@ public static class ZoneCatalog
         "sunspire-keep", "old-crown-vault", "rusty-anvil",
     };
 
-    /// <summary>How far apart two doors' middles have to be, past half their widths each, so their badges don't overlap: 40 canvas pixels.</summary>
+    /// <summary>Extra gap needed between two doors' centers beyond their half-widths, so badges don't overlap: 40 canvas pixels.</summary>
     private const float BadgeGap = 10f;
 
-    /// <summary>The narrowest a badge is, in world pixels: a door narrower than this still has a badge this wide over it.</summary>
+    /// <summary>Minimum badge width in world pixels. Narrower doors still get a badge this wide.</summary>
     private const float BadgeWidth = 40f;
 
     private static readonly Dictionary<string, ZoneDefinition> Loaded = new();
@@ -66,7 +66,7 @@ public static class ZoneCatalog
         }
     }
 
-    /// <summary>Reads and checks every zone, then checks them against each other. Call it once, before anything asks for a zone, and before DialogueCatalog.ValidateAll, which checks travels against it.</summary>
+    /// <summary>Reads and checks every zone, then checks them against each other. Call once, before anything asks for a zone and before DialogueCatalog.ValidateAll, which checks travel against it.</summary>
     /// <exception cref="InvalidOperationException">If any zone file is wrong. The message says which and where.</exception>
     public static void LoadAll()
     {
@@ -75,7 +75,7 @@ public static class ZoneCatalog
 
         foreach (string id in Ids) Loaded[id] = ZoneLoader.Load(id);
 
-        // Recruiting into a full party says they'll wait here, so there has to be somewhere to wait.
+        // Recruiting into a full party says they'll wait here, so there has to be a place to wait.
         bool seats = false;
         foreach (RoomDefinition room in Loaded[Camp].Rooms) seats |= room.Camp.Count > 0;
         if (!seats) throw new InvalidOperationException($"Zones/{Camp}.txt: the camp's in this zone, and it has no camp seats for anyone waiting to stand at.");
@@ -102,8 +102,8 @@ public static class ZoneCatalog
         }
     }
 
-    /// <summary>Checks what needs the conversations: every talk is one and every bark a banter, and every fight's foes stand in one room, inside where its fights stand. Call it after DialogueCatalog.ValidateAll.</summary>
-    /// <exception cref="InvalidOperationException">On the first that isn't.</exception>
+    /// <summary>Checks things that need the conversations: every talk exists, every bark is a banter, and each fight's foes stand in one room inside its fight area. Call after DialogueCatalog.ValidateAll.</summary>
+    /// <exception cref="InvalidOperationException">On the first failure.</exception>
     public static void ValidateAfterDialogue()
     {
         var rooms = new Dictionary<string, List<RoomDefinition>>();
@@ -135,8 +135,8 @@ public static class ZoneCatalog
                 if (foe.Npc is not null) foes.Add(foe.Npc);
             if (foes.Count == 0) continue;
 
-            // A fight is fought where its foes are, so they all have to be in one room: the one room
-            // every foe's id is in (an id can be in more than one, if someone's in two zones).
+            // A fight happens where its foes are, so they must all be in one room: the single room that
+            // has every foe's id (an id can be in more than one if someone appears in two zones).
             List<RoomDefinition> together = null;
             foreach (string foe in foes)
             {
@@ -155,24 +155,22 @@ public static class ZoneCatalog
         }
     }
 
-    /// <summary>Whether there's a zone with this id. Saves get checked against this when they're read.</summary>
-    /// <param name="zone">The zone's id.</param>
+    /// <summary>Whether a zone with this id exists. Saves are checked against this when loaded.</summary>
     public static bool Contains(string zone) => zone is not null && Loaded.ContainsKey(zone);
 
-    /// <summary>One zone, by id.</summary>
-    /// <param name="zone">The zone's id. Check it with Contains first if it came from a save.</param>
+    /// <summary>Gets one zone by id.</summary>
+    /// <param name="zone">The zone id. Check it with Contains first if it came from a save.</param>
     public static ZoneDefinition Get(string zone) => Loaded[zone];
 
-    /// <summary>The zones on the world map this one has an exit or a door to: its roads.</summary>
-    /// <param name="zone">The zone's id.</param>
+    /// <summary>The world map zones this one has an exit or door to: its roads.</summary>
     public static IReadOnlyList<string> Links(string zone) => Linked[zone];
 
-    /// <summary>Finds a spawn: the room of the zone it's in, and where it is.</summary>
-    /// <param name="zone">The zone's id.</param>
-    /// <param name="spawn">The spawn's name, unique in its zone.</param>
-    /// <param name="room">The room it's in, or null.</param>
+    /// <summary>Finds a spawn: the zone room it's in, and the spawn itself.</summary>
+    /// <param name="zone">The zone id.</param>
+    /// <param name="spawn">The spawn name, unique in its zone.</param>
+    /// <param name="room">Its room, or null.</param>
     /// <param name="at">The spawn, or null.</param>
-    /// <returns>Whether the zone exists and has a spawn by that name.</returns>
+    /// <returns>Whether the zone exists and has a spawn with that name.</returns>
     public static bool TryResolve(string zone, string spawn, out RoomDefinition room, out MapSpawn at)
     {
         room = Contains(zone) ? Loaded[zone].RoomOfSpawn(spawn) : null;
@@ -180,7 +178,7 @@ public static class ZoneCatalog
         return room is not null;
     }
 
-    /// <summary>Points every exit and door into another zone at the room its spawn is in, and checks there's such a spawn.</summary>
+    /// <summary>Points every exit and door into another zone at its spawn's room, and checks the spawn exists.</summary>
     private static void ResolveWaysOut(ZoneDefinition zone, RoomDefinition room)
     {
         string where = $"Zones/{zone.Id}.txt: room {room.Id}";
@@ -202,10 +200,10 @@ public static class ZoneCatalog
         room.Doors = doors;
     }
 
-    /// <summary>Whether a way out goes to another zone, whose room isn't known yet: not back, not locked, and not a room of its own zone.</summary>
+    /// <summary>Whether an exit goes to another zone whose room isn't known yet: not back, not locked, and not in its own zone.</summary>
     private static bool Elsewhere(string toZone, string toRoom) => toZone is not null && toZone != RoomExit.Back && toRoom is null;
 
-    /// <summary>Checks a room's doors fit it without their badges overlapping, everyone and everything in it stands on its floor, and nothing stands in an edge exit.</summary>
+    /// <summary>Checks a room's doors fit without overlapping badges, everyone and everything stands on its floor, and nothing stands in an edge exit.</summary>
     private static void Check(ZoneDefinition zone, RoomDefinition room)
     {
         string where = $"Zones/{zone.Id}.txt: room {room.Id}";
@@ -221,7 +219,7 @@ public static class ZoneCatalog
         {
             RoomDoor a = doors[i - 1], b = doors[i];
 
-            // A locked twin stands where its door does, and only one of the two is ever there.
+            // A locked twin stands where its door does, and only one of the pair is ever there.
             if (a.Foot.X == b.Foot.X) continue;
             float need = (MathF.Max(a.Area.Width, BadgeWidth) + MathF.Max(b.Area.Width, BadgeWidth)) / 2f + BadgeGap;
             if (b.Foot.X - a.Foot.X < need) throw ZoneLoader.Fail(where, $"doors {a.Id} and {b.Id} are so close their badges overlap");
@@ -249,13 +247,13 @@ public static class ZoneCatalog
         {
             Stands(thing.Id, thing.Foot);
 
-            // Fast travel puts you beside the stone, not in front of it, so there has to be floor there.
+            // Fast travel puts you beside the stone, not in front of it, so there must be floor there.
             if (thing.Kind == InteractableKind.Waypoint && !room.OnFloor(thing.Beside))
                 throw ZoneLoader.Fail(where, $"waypoint {thing.Id} has no floor beside it, which is where fast travel puts you");
         }
     }
 
-    /// <summary>Checks no two of a zone's legacy rectangles overlap, since an old save finds its room by the one its feet were in.</summary>
+    /// <summary>Checks no two of a zone's legacy rectangles overlap, since an old save finds its room by which one its feet were in.</summary>
     private static void CheckLegacy(ZoneDefinition zone)
     {
         for (int i = 0; i < zone.Legacy.Count; i++)
@@ -268,7 +266,7 @@ public static class ZoneCatalog
         }
     }
 
-    /// <summary>Adds a road to another zone on the world map, if a way out goes to one and it's on the map.</summary>
+    /// <summary>Adds a world map road to another zone, if an exit leads there and it's on the map.</summary>
     private static void Link(ZoneDefinition zone, string toZone, List<string> links)
     {
         if (toZone is null || toZone == RoomExit.Back || toZone == zone.Id || links.Contains(toZone)) return;

@@ -1,13 +1,12 @@
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// An aura on someone in a fight: what it is, who put it there, how long it has left, its stacks,
-/// and what's left of a shield or its uses.
+/// An aura on a fighter: its definition, source, time left, stacks, and remaining shield or uses.
 /// </summary>
-/// <remarks>The engine changes it; the screen only reads it, for the aura rows (icon, timer, stacks, border by Beneficial).</remarks>
+/// <remarks>The engine changes it; the screen only reads it for the aura rows (icon, timer, stacks, border by Beneficial).</remarks>
 public sealed class Aura
 {
-    /// <summary>Puts an aura together; Battle.ApplyAura is what puts it on someone.</summary>
+    /// <summary>Creates an aura. Battle.ApplyAura puts it on someone.</summary>
     internal Aura(AuraDefinition definition, Fighter source, SkillDefinition skill, int startMs, int dc)
     {
         Definition = definition;
@@ -19,58 +18,57 @@ public sealed class Aura
         Charges = definition.Charges;
     }
 
-    /// <summary>What it is.</summary>
+    /// <summary>The aura's definition.</summary>
     public AuraDefinition Definition { get; }
 
     /// <summary>Its id.</summary>
     public string Id => Definition.Id;
 
-    /// <summary>What it's called.</summary>
+    /// <summary>Its name.</summary>
     public string Name => Definition.Name;
 
-    /// <summary>Whether it helps its bearer.</summary>
+    /// <summary>True if it helps the bearer.</summary>
     public bool Beneficial => Definition.Beneficial;
 
-    /// <summary>Who put it there, or null (a support, the room).</summary>
+    /// <summary>Who applied it, or null (a support, the room).</summary>
     public Fighter Source { get; internal set; }
 
-    /// <summary>Whoever put it there's id, or null.</summary>
+    /// <summary>The source's id, or null.</summary>
     public string SourceId => Source?.Id;
 
-    /// <summary>The skill that put it there, or null.</summary>
+    /// <summary>The skill that applied it, or null.</summary>
     public SkillDefinition Skill { get; }
 
-    /// <summary>When it went on (or was last refreshed), in fight time.</summary>
+    /// <summary>Fight time it was applied or last refreshed.</summary>
     public int StartMs { get; internal set; }
 
-    /// <summary>When it runs out, in fight time, or 0 if it doesn't.</summary>
+    /// <summary>Fight time it expires, or 0 if it doesn't.</summary>
     public int EndsAtMs { get; internal set; }
 
-    /// <summary>How long it lasts in all, from its last refresh; 0 if it doesn't run out.</summary>
+    /// <summary>Total duration from the last refresh, or 0 if it doesn't expire.</summary>
     public int TotalMs => EndsAtMs == 0 ? 0 : EndsAtMs - StartMs;
 
-    /// <summary>How long it has left at a moment.</summary>
-    /// <param name="now">The fight's time.</param>
+    /// <summary>Time left at a given fight time.</summary>
     public int RemainingMs(int now) => EndsAtMs == 0 ? 0 : System.Math.Max(0, EndsAtMs - now);
 
-    /// <summary>How many stacks it has.</summary>
+    /// <summary>Current stacks.</summary>
     public int Stacks { get; internal set; }
 
-    /// <summary>A shield's temporary hit points left.</summary>
+    /// <summary>Temporary HP left on a shield.</summary>
     public int Amount { get; internal set; }
 
     /// <summary>Uses left before it's gone (Mirror Image's images).</summary>
     public int Charges { get; internal set; }
 
-    /// <summary>The DC its saves are made against.</summary>
+    /// <summary>DC for saves against it.</summary>
     public int Dc { get; }
 
-    /// <summary>When it next ticks, in fight time.</summary>
+    /// <summary>Fight time of the next tick.</summary>
     internal int NextTickMs { get; set; }
 
-    /// <summary>Whether it's one of its source's concentration auras.</summary>
+    /// <summary>True if it's one of the source's concentration auras.</summary>
     internal bool Concentration { get; set; }
 
-    /// <summary>Whether it's come off, so a loop over the auras can skip it before they're swept.</summary>
+    /// <summary>True once it's removed, so loops can skip it before the sweep.</summary>
     internal bool Gone { get; set; }
 }

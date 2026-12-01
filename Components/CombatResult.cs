@@ -8,55 +8,52 @@ using LegendQuest.Items;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The panel at the end of a fight: VICTORY with the experience, the gold and what the fallen
-/// carried, or DEFEAT, and ENTER to go on.
+/// The end-of-fight panel: VICTORY with XP, gold and loot, or DEFEAT, and ENTER to continue.
 /// </summary>
 /// <remarks>
-/// It comes up over the dimmed map once the last blow's been shown, and holds until it's been read
-/// (a moment at least, so the click that won the fight doesn't also put it away). The loot is shown
-/// the way the bag shows it, each thing in its well with its count, and it's already in the bag by
-/// the time this is up. It comes in with a little life: the panel drops into place and settles, the
-/// heading pops in over slow turning rays of its colour, the lines come up one after another, each
-/// piece of loot pops into its well with a glint, and a level or a rank gained glows and twinkles.
+/// Shows over the dimmed map after the last hit plays. It stays up for a minimum time so the click
+/// that won the fight doesn't also close it. Loot is drawn like the inventory, and it's already in
+/// the bag by now. It animates in: the panel drops in, the heading pops over rotating rays, lines
+/// come in one by one, loot pops in with a glint, and level-ups glow and twinkle.
 /// </remarks>
 public class CombatResult
 {
-    /// <summary>How wide the panel is, and how far in from its edges everything goes, in screen pixels.</summary>
+    /// <summary>Panel width and inset, in screen pixels.</summary>
     private const int Width = 660;
     private const int Inset = 28;
 
-    /// <summary>How long it takes to come in, and how long before a press can put it away.</summary>
+    /// <summary>Fade-in time, and the minimum time before a key can close it, in seconds.</summary>
     private const float FadeInSeconds = 0.4f;
     private const float ReadySeconds = 0.7f;
 
-    /// <summary>How big the heading is drawn, against the title font's own size.</summary>
+    /// <summary>Heading scale relative to the title font.</summary>
     private const float HeadingScale = 0.62f;
 
-    /// <summary>The room between the parts of the panel, and between two pieces of loot, in screen pixels.</summary>
+    /// <summary>Gap between sections and between loot slots, in screen pixels.</summary>
     private const int PartGap = 16;
     private const int LootGap = 10;
 
-    /// <summary>How many pieces of loot fit on a row.</summary>
+    /// <summary>Loot slots per row.</summary>
     private const int LootPerRow = 7;
 
-    /// <summary>How dark the map goes behind it.</summary>
+    /// <summary>How much the map behind is darkened.</summary>
     private const float Veil = 0.5f;
 
     private const string ContinueLine = "ENTER  ·  CONTINUE";
 
-    /// <summary>How far above its place the panel starts, in screen pixels, and how long it takes to drop in and settle.</summary>
+    /// <summary>How far above its spot the panel starts (screen pixels), and how long the drop takes.</summary>
     private const float DropPixels = 48f, DropSeconds = 0.45f;
 
-    /// <summary>When the heading pops, and how long a pop takes.</summary>
+    /// <summary>When the heading pops in, and how long a pop takes, in seconds.</summary>
     private const float HeadingAt = 0.05f, PopSeconds = 0.3f;
 
-    /// <summary>When the first line comes up, how long after it each next one does, and how far each rises into place.</summary>
+    /// <summary>When the first line appears, the delay between lines, and how far each rises into place.</summary>
     private const float LinesAt = 0.15f, LineStagger = 0.07f, LineRise = 10f;
 
-    /// <summary>How long after the last line the loot starts popping in, and how long after each the next does.</summary>
+    /// <summary>Delay after the last line before loot starts, and the delay between loot items.</summary>
     private const float LootAfter = 0.02f, LootStagger = 0.04f;
 
-    /// <summary>How many rays turn behind the heading, and how long and wide they are, in screen pixels.</summary>
+    /// <summary>Number of rays behind the heading, and their length and width in screen pixels.</summary>
     private const int Rays = 12;
     private const float RayLength = 340f, RayWidth = 16f;
 
@@ -71,15 +68,15 @@ public class CombatResult
     private Color _headingColour;
     private float _clock;
 
-    /// <summary>Whether it's up.</summary>
+    /// <summary>Whether the panel is up.</summary>
     public bool Showing { get; private set; }
 
-    /// <summary>Whether it's been up long enough to be put away, and everything on it has come in.</summary>
+    /// <summary>Whether it can be closed: up long enough and everything has animated in.</summary>
     public bool Ready => Showing && _clock >= MathF.Max(ReadySeconds, LootStart + _loot.Count * LootStagger + PopSeconds);
 
-    /// <summary>Loads the fonts and the item icons.</summary>
+    /// <summary>Loads the fonts and item icons.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the veil and the panel: the screen manager's BlankTexture.</param>
+    /// <param name="pixel">One white pixel for the veil and panel (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
         _title = content.Load<SpriteFont>("spectral-title");
@@ -88,11 +85,11 @@ public class CombatResult
         _pixel = pixel;
     }
 
-    /// <summary>Puts it up.</summary>
+    /// <summary>Shows the panel.</summary>
     /// <param name="heading">VICTORY or DEFEAT.</param>
-    /// <param name="colour">The heading's colour.</param>
-    /// <param name="lines">The lines under it, each with its colour: the experience, the gold.</param>
-    /// <param name="loot">The items that went in the bag, by id, one entry each.</param>
+    /// <param name="colour">Heading color.</param>
+    /// <param name="lines">Lines under the heading with their colors, like XP and gold.</param>
+    /// <param name="loot">Item ids added to the bag, one entry per item.</param>
     public void Show(string heading, Color colour, IEnumerable<(string Text, Color Colour)> lines, IEnumerable<string> loot)
     {
         _heading = heading;
@@ -110,19 +107,18 @@ public class CombatResult
         Showing = true;
     }
 
-    /// <summary>Takes it down.</summary>
+    /// <summary>Hides the panel.</summary>
     public void Hide() => Showing = false;
 
-    /// <summary>Runs its clock.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the animation clock.</summary>
     public void Update(GameTime gameTime)
     {
         if (Showing) _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
-    /// <summary>Draws the veil, the panel and the loot's wells and icons. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point-sampled, deferred.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws the veil, panel, and loot slots and icons. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled, deferred batch.</param>
+    /// <param name="alpha">Screen fade.</param>
     public void DrawArt(SpriteBatch spriteBatch, float alpha)
     {
         if (!Showing) return;
@@ -146,13 +142,13 @@ public class CombatResult
         }
     }
 
-    /// <summary>When the loot starts popping in: a moment after the last line's come up.</summary>
+    /// <summary>When loot starts popping in, just after the last line.</summary>
     private float LootStart => LinesAt + _lines.Count * LineStagger + LootAfter;
 
-    /// <summary>How far through its pop something starting at a moment is: 0 before, a little past 1 and settling on it.</summary>
+    /// <summary>Pop progress for something starting at a given time: 0 before, overshoots 1 a bit, then settles.</summary>
     private float Pop(float at) => BackOut(MathHelper.Clamp((_clock - at) / PopSeconds, 0f, 1f));
 
-    /// <summary>The "back" ease out: past 1 a little and back.</summary>
+    /// <summary>"Back" ease-out: overshoots 1 slightly and comes back.</summary>
     private static float BackOut(float t)
     {
         const float C1 = 1.70158f, C3 = C1 + 1f;
@@ -161,14 +157,14 @@ public class CombatResult
         return 1f + C3 * u * u * u + C1 * u * u;
     }
 
-    /// <summary>A rectangle grown or shrunk about its middle.</summary>
+    /// <summary>Scales a rectangle around its center.</summary>
     private static Rectangle Scaled(Rectangle r, float scale)
     {
         int w = (int)MathF.Round(r.Width * scale), h = (int)MathF.Round(r.Height * scale);
         return new Rectangle(r.Center.X - w / 2, r.Center.Y - h / 2, w, h);
     }
 
-    /// <summary>Slow turning rays of the heading's colour behind the panel's top, swelling in with the heading.</summary>
+    /// <summary>Rotating rays in the heading color behind the top of the panel.</summary>
     private void DrawRays(SpriteBatch spriteBatch, Rectangle panel, float shown)
     {
         float swell = MathHelper.Clamp((_clock - HeadingAt) / PopSeconds, 0f, 1f);
@@ -182,7 +178,7 @@ public class CombatResult
         }
     }
 
-    /// <summary>A level or a rank gained (a line in the heading's colour): a soft band of gold glowing behind it and stars twinkling at its ends.</summary>
+    /// <summary>Glow and twinkles behind level-up and rank-up lines (lines in the heading color).</summary>
     private void DrawCelebrations(SpriteBatch spriteBatch, Rectangle panel, float shown)
     {
         for (int i = 0; i < _lines.Count; i++)
@@ -204,7 +200,7 @@ public class CombatResult
         }
     }
 
-    /// <summary>A four-pointed twinkle: two thin crossed bars and a small diamond in the middle.</summary>
+    /// <summary>A four-point twinkle: two thin crossed bars and a small diamond.</summary>
     private void DrawTwinkle(SpriteBatch spriteBatch, Vector2 at, float size, Color colour)
     {
         if (size < 1f) return;
@@ -213,26 +209,26 @@ public class CombatResult
         spriteBatch.Draw(_pixel, at, null, colour, MathHelper.PiOver4, new Vector2(0.5f, 0.5f), new Vector2(size * 0.45f, size * 0.45f), SpriteEffects.None, 0f);
     }
 
-    /// <summary>How far in a line is, 0 to 1.</summary>
+    /// <summary>Fade-in progress of a line, 0 to 1.</summary>
     private float LineShown(int index) => MathHelper.Clamp((_clock - (LinesAt + index * LineStagger)) / 0.25f, 0f, 1f);
 
-    /// <summary>Where a line's top is, as it rises into place.</summary>
+    /// <summary>Y of a line's top as it rises into place.</summary>
     private float LineTop(Rectangle panel, int index)
     {
         float rise = 1f - LineShown(index);
         return panel.Top + Inset + _title.LineSpacing * HeadingScale + PartGap + index * _font.LineSpacing + LineRise * rise * rise;
     }
 
-    /// <summary>Writes the heading, the lines, the loot's counts and ENTER to go on. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws the heading, lines, loot counts and the continue prompt. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <param name="alpha">Screen fade.</param>
     public void DrawWords(SpriteBatch spriteBatch, float alpha)
     {
         if (!Showing) return;
         float shown = Shown(alpha);
         Rectangle panel = Panel();
 
-        // The heading pops in about its middle, a little past its size and back.
+        // The heading pops in from its center, overshooting a little.
         float pop = Pop(HeadingAt);
         if (pop > 0f)
         {
@@ -262,24 +258,24 @@ public class CombatResult
         Text.Draw(spriteBatch, _font, ContinueLine, panel.Center.X, panel.Bottom - Inset - _font.LineSpacing, prompt, Palette.Shadow * shown, centred: true);
     }
 
-    /// <summary>How far in it is, 0 to 1.</summary>
+    /// <summary>Overall fade-in, 0 to 1.</summary>
     private float Shown(float alpha) => MathHelper.Clamp(_clock / FadeInSeconds, 0f, 1f) * alpha;
 
-    /// <summary>How many rows the loot takes.</summary>
+    /// <summary>Rows of loot.</summary>
     private int LootRows => (_loot.Count + LootPerRow - 1) / LootPerRow;
 
-    /// <summary>Where the panel is: in the middle of the screen, as tall as what's on it.</summary>
+    /// <summary>The panel rectangle: centered, sized to its content.</summary>
     private Rectangle Panel()
     {
         int heading = (int)(_title.LineSpacing * HeadingScale);
         int loot = LootRows == 0 ? 0 : LootRows * (ItemIcons.Size + LootGap) + PartGap;
         int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + _font.LineSpacing;
-        // It drops in from a little above and settles.
+        // Drops in from a bit above and settles.
         float drop = (1f - BackOut(MathHelper.Clamp(_clock / DropSeconds, 0f, 1f))) * DropPixels;
         return new Rectangle((LegendQuestGame.ScreenWidth - Width) / 2, (LegendQuestGame.ScreenHeight - height) / 2 - (int)MathF.Round(drop), Width, height);
     }
 
-    /// <summary>Where one piece of loot's well is: in rows under the lines, each row centred.</summary>
+    /// <summary>A loot slot's rectangle. Rows sit under the lines, each centered.</summary>
     private Rectangle LootSlot(int index)
     {
         Rectangle panel = Panel();

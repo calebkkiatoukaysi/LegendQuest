@@ -8,37 +8,36 @@ namespace LegendQuest.Rules;
 /// Every class, by ClassId.
 /// </summary>
 /// <remarks>
-/// A static table keyed by the enum, like The Black Box's ItemCatalog. The armour, shields, martial
-/// weapons and casting abilities are 5e's, from the SRD 5.1. Hit points aren't: they come from level
-/// and Constitution, with each class's modifier on top, 10-classes.md §1.4's (+20% for the Warden,
-/// +10% for the Swordhand, -10% for the Arcanist, nothing for the rest). One simplification:
-/// every class here is trained with every simple weapon, where the SRD gives wizards and druids a
-/// shorter list, so Sera's shortbow is hers to use. The Hexblade fights with a pact blade, so it's
-/// trained with the shortsword in its kit. The names are the story's own; the kits are the team's,
-/// each class's weapon, shield and armour plus what everyone sets out in.
+/// A static table keyed by the enum, like The Black Box's ItemCatalog. Armor, shields, martial
+/// weapons and casting abilities are from the SRD 5.1. HP isn't: it comes from level and
+/// Constitution plus each class's modifier from 10-classes.md §1.4 (+20% Warden, +10% Swordhand,
+/// -10% Arcanist, 0 for the rest). One simplification: every class is trained with all simple
+/// weapons, where the SRD gives wizards and druids a shorter list, so Sera can use her shortbow.
+/// The Hexblade fights with a pact blade, so it's trained with the shortsword in its kit. The names
+/// are the story's; the kits are our own (each class's weapon, shield and armor plus the basics).
 ///
-/// The eight base classes come first, then 10-classes.md §3's sixteen advanced classes and the
-/// Hourwarden, each trained in what its teacher fights with, out of the items there are (a cutlass is
-/// a scimitar, a wand or a censer a quarterstaff, until they're items of their own). Each has its
-/// Focus model (11-combat.md §4.1), its threat (the three defenders make double) and its two saves; an
-/// advanced class's two are the ones its role leans on.
+/// The eight base classes come first, then the sixteen advanced classes from 10-classes.md §3 and
+/// the Hourwarden, each trained in what its teacher uses, from existing items (a cutlass is a
+/// scimitar, a wand or censer is a quarterstaff, until they get their own items). Each has a Focus
+/// model (11-combat.md §4.1), a threat value (the three defenders get double) and two saves; an
+/// advanced class's saves match its role.
 /// </remarks>
 public static class ClassCatalog
 {
-    /// <summary>What everyone sets out in, whatever their class: a cloak against the weather and boots for the road.</summary>
-    /// <remarks>Before Table, since static fields are set in the order they're written and Table's kits read this.</remarks>
+    /// <summary>Gear everyone starts with regardless of class: a cloak and boots.</summary>
+    /// <remarks>Declared before Table, since static fields initialize in order and Table's kits read this.</remarks>
     private static readonly string[] Basics = { "travelling-cloak", "leather-boots" };
 
-    /// <summary>The most a class can change hit points by, either way, in percent.</summary>
+    /// <summary>Max HP change a class can have either way, in percent.</summary>
     private const int MostHpModifier = 50;
 
-    /// <summary>The threat a defender makes, in percent: double (11-combat.md §5.1).</summary>
+    /// <summary>Defender threat in percent: double (11-combat.md §5.1).</summary>
     private const int DefenderThreat = 200;
 
-    /// <summary>The threat a class that fights from the shadows makes, in percent: the Shadowstep's, so a foe it cuts doesn't always know where the cut came from.</summary>
+    /// <summary>Threat for stealthy classes in percent: the Shadowstep's, so a foe doesn't always know who hit it.</summary>
     private const int ShadowThreat = 60;
 
-    /// <summary>The Lanerunner's: a street fighter who's gone before a foe turns, if not quite a shadow.</summary>
+    /// <summary>The Lanerunner's threat: a street fighter who's hard to pin down, but not quite a shadow.</summary>
     private const int SlipperyThreat = 85;
 
     private static readonly ClassDefinition[] Table =
@@ -108,7 +107,7 @@ public static class ClassCatalog
             Focus = FocusModel.Tempo, Saves = new[] { Ability.Dexterity, Ability.Charisma }, InterimKit = ClassId.Bard,
         },
 
-        // The advanced classes (10-classes.md §3), in the table's order: Act 1's, Act 2's, Act 3's, then the Hourwarden.
+        // The advanced classes (10-classes.md §3), in table order: Act 1, Act 2, Act 3, then the Hourwarden.
         new()
         {
             Id = ClassId.Watchblade, Code = "watchblade", Name = "Watchblade", Role = "Defender and controller.", HpModifier = 20, Advanced = true,
@@ -251,7 +250,7 @@ public static class ClassCatalog
     private static readonly Dictionary<string, ClassDefinition> ByCodeId = new(StringComparer.Ordinal);
 
     /// <summary>Indexes the table, and checks every class has exactly one row and a kit it can wear.</summary>
-    /// <remarks>Throws on purpose, so a class added to the enum and not here, or a kit with a typo in it, shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose, so a class missing from here or a kit typo shows up at startup.</remarks>
     static ClassCatalog()
     {
         foreach (ClassDefinition row in Table)
@@ -279,22 +278,20 @@ public static class ClassCatalog
             if (!ById.ContainsKey(id)) throw new InvalidOperationException($"Class {id} isn't in ClassCatalog.");
     }
 
-    /// <summary>How many base classes there are: the first of the enum, the ones a character can start as.</summary>
+    /// <summary>Number of base classes: the first ones in the enum, which a character can start as.</summary>
     public const int BaseClasses = 8;
 
-    /// <summary>Every class, base classes first, in the enum's order.</summary>
+    /// <summary>Every class, base classes first, in enum order.</summary>
     public static IReadOnlyList<ClassDefinition> All => Table;
 
-    /// <summary>One class.</summary>
-    /// <param name="id">Which.</param>
+    /// <summary>Gets one class.</summary>
     public static ClassDefinition Get(ClassId id) => ById[id];
 
     /// <summary>A class by its code id (fighter, lodge-ranger), or null.</summary>
-    /// <param name="code">The code id.</param>
     public static ClassDefinition ByCode(string code) => code is not null && ByCodeId.TryGetValue(code, out ClassDefinition row) ? row : null;
 
-    /// <summary>A kit: these items, then what everyone sets out in.</summary>
-    /// <param name="own">The item ids that are this kit's own, in the order they're put on.</param>
+    /// <summary>A kit: these items, then the basics everyone gets.</summary>
+    /// <param name="own">This kit's own item ids, in equip order.</param>
     public static IReadOnlyList<string> Kit(params string[] own)
     {
         var kit = new List<string>(own);

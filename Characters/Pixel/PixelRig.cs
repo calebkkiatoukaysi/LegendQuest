@@ -5,60 +5,57 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// A figure converted to pixel art (PixelArt.Convert): its own small palette, and each of its pieces
-/// as a grid of palette numbers, ready for PixelPoser to pose on the art-pixel grid.
+/// A figure converted to pixel art (PixelArt.Convert): its own small palette and each piece as a
+/// grid of palette indexes, ready for PixelPoser to pose on the art-pixel grid.
 /// </summary>
 /// <remarks>
-/// The pieces are kept three times finer than an art pixel (Sub), so a limb can turn and still be
-/// drawn by majority colour: each art pixel of a pose looks at the nine sub-cells under it and takes
-/// the colour most of them have. At rest that's the same as shrinking the painting by majority
-/// colour; turned, it's the upscale, turn and pick filter pixel artists use, without ever blending
-/// two colours.
+/// Pieces are stored at three times art pixel resolution (Sub) so a rotated limb can still be
+/// drawn by majority color: each art pixel looks at the nine sub-cells under it and takes the most
+/// common color. At rest that's the same as shrinking by majority color. Rotated, it's the
+/// upscale-rotate-pick method pixel artists use, and it never blends two colors.
 /// </remarks>
-/// <param name="Colours">The palette: number 0 is clear, the rest opaque.</param>
-/// <param name="Outline">For each colour, the outline drawn outside a pixel of it: deep brown-violet mixed with a little of the colour.</param>
-/// <param name="Shade">For each colour, the lighter line drawn on it along the edge of a piece in front.</param>
-/// <param name="Pieces">The pieces by key: a bone's name, or RigComposer's Cape, Weapon, Offhand or SideFoot.</param>
+/// <param name="Colours">The palette. Index 0 is clear, the rest are opaque.</param>
+/// <param name="Outline">Outline color drawn outside each palette color: deep brown-violet mixed with a bit of the color.</param>
+/// <param name="Shade">Lighter line color drawn on each palette color along the edge of a piece in front.</param>
+/// <param name="Pieces">Pieces by key: a bone name, or RigComposer's Cape, Weapon, Offhand or SideFoot.</param>
 public sealed record PixelRig(Color[] Colours, Color[] Outline, Color[] Shade, IReadOnlyDictionary<string, PixelPiece> Pieces)
 {
-    /// <summary>How many sub-cells across an art pixel a piece is kept at.</summary>
+    /// <summary>Sub-cells per art pixel, in each direction.</summary>
     public const int Sub = 3;
 
-    /// <summary>The bit of a sub-cell that says it's a feature of the face (an eye, a brow, the mouth), which counts for more when an art pixel picks its colour; and the bits that are its palette number.</summary>
+    /// <summary>Bit marking a face feature sub-cell (eye, brow, mouth), which counts more when picking a pixel's color; and the mask for the palette index.</summary>
     public const byte Feature = 0x80, Number = 0x7f;
 
     /// <summary>
-    /// For a figure from the pixel kit (PixelKit), each bone's joint on its build's grid, in art pixels
-    /// from the feet: what its pieces are posed about, since the kit draws a build on whole pixels
-    /// rather than at the painting's exact morph. Null for a figure converted whole from the painting,
-    /// which is posed about the painting's own joints.
+    /// For a pixel kit figure, each bone's joint on its build's grid, in art pixels from the feet.
+    /// Pieces are posed around these since the kit draws builds on whole pixels, not at the painting's
+    /// exact morph. Null for a figure converted from the painting, which uses the painting's joints.
     /// </summary>
     public IReadOnlyDictionary<string, Vector2> Joints { get; init; }
 
-    /// <summary>For a figure from the pixel kit, its pieces' keys back to front: some may be pieces the painting hasn't.</summary>
+    /// <summary>For a pixel kit figure, piece keys back to front. Some may be pieces the painting doesn't have.</summary>
     public IReadOnlyList<string> Order { get; init; }
 
-    /// <summary>For a figure from the pixel kit with a cape, where the cape hangs from (the middle of its top edge), in art pixels from the feet.</summary>
+    /// <summary>For a pixel kit figure with a cape, where it hangs from (middle of its top edge), in art pixels from the feet.</summary>
     public Vector2? CapeHang { get; init; }
 }
 
-/// <summary>One piece of a pixel figure: a grid of palette numbers, Sub to an art pixel, and where its top left is from the figure's feet.</summary>
-/// <param name="Left">Its left edge, in sub-cells right of the feet.</param>
-/// <param name="Top">Its top edge, in sub-cells below the feet (so negative).</param>
-/// <param name="Width">How many sub-cells wide.</param>
-/// <param name="Height">How many sub-cells tall.</param>
-/// <param name="Cells">Each sub-cell's palette number, row by row, 0 for clear; with PixelRig.Feature set on a feature of the face.</param>
+/// <summary>One piece of a pixel figure: a grid of palette indexes at Sub per art pixel, and its top left relative to the feet.</summary>
+/// <param name="Left">Left edge, in sub-cells right of the feet.</param>
+/// <param name="Top">Top edge, in sub-cells below the feet (so negative).</param>
+/// <param name="Width">Width in sub-cells.</param>
+/// <param name="Height">Height in sub-cells.</param>
+/// <param name="Cells">Palette index of each sub-cell, row by row, 0 for clear, with PixelRig.Feature set on face features.</param>
 public sealed record PixelPiece(int Left, int Top, int Width, int Height, byte[] Cells)
 {
     private bool[] _near, _flat;
 
-    /// <summary>How far round a sub-cell everything has to be its colour for it to be Flat: as far as an art pixel of a turned, squashed piece reaches.</summary>
+    /// <summary>How far around a sub-cell must be one color for it to be Flat. Matches how far an art pixel of a rotated, squashed piece reaches.</summary>
     private const int FlatReach = 2;
 
     /// <summary>
-    /// For each sub-cell, whether it and every sub-cell within FlatReach of it are one colour (and no
-    /// feature of the face): an art pixel whose middle is on one is that colour without a count.
-    /// Worked out the first time and kept.
+    /// For each sub-cell, whether it and every sub-cell within FlatReach are one color (and not a face
+    /// feature). An art pixel centered on one takes that color without counting. Computed once and cached.
     /// </summary>
     public bool[] Flat
     {
@@ -87,13 +84,13 @@ public sealed record PixelPiece(int Left, int Top, int Width, int Height, byte[]
         }
     }
 
-    /// <summary>How many blocks wide Near is: the piece's art pixels, and one more each side.</summary>
+    /// <summary>Width of Near in blocks: the piece's art pixels plus one on each side.</summary>
     public int NearWidth => (Width + PixelRig.Sub - 1) / PixelRig.Sub + 2;
 
     /// <summary>
-    /// For each block of Sub by Sub sub-cells (an art pixel's worth), and a ring of blocks round the
-    /// piece, whether anything of the piece is in it or a block beside it: so PixelPoser can skip the
-    /// empty parts of a turned piece's box at a glance. Worked out the first time and kept.
+    /// For each Sub by Sub block (one art pixel) plus a ring of blocks around the piece, whether any
+    /// of the piece is in it or next to it, so PixelPoser can skip empty parts of a rotated piece's box
+    /// quickly. Computed once and cached.
     /// </summary>
     public bool[] Near
     {
@@ -120,87 +117,83 @@ public sealed record PixelPiece(int Left, int Top, int Width, int Height, byte[]
 }
 
 /// <summary>
-/// Turns a painted figure into pixel art at the size it stands in a room: one palette for the whole
-/// figure, each piece shrunk onto the art-pixel grid by majority colour, never by averaging.
+/// Converts a painted figure to pixel art at its room size: one palette for the whole figure, and
+/// each piece shrunk onto the art-pixel grid by majority color, never by averaging.
 /// </summary>
 /// <remarks>
 /// <para>
-/// It works on the figure as RigComposer put it together, after the morph, the fit, the skin tint
-/// and the dyes, not on the parts' atlases. A character's build stretches every part (most of the
-/// cast are morphed, some by half as much again), and a part painted on one base is scaled to fit
-/// the other; pixel art that's been stretched isn't pixel art any more, so the figure is shrunk
-/// last, once, at exactly the size it's drawn. The dyes and the skin tints are the painted look's
-/// own, so they can't drift, and the palette is the character's (docs/pixel-art-brief.md §1: about
-/// 32 colours a character), whatever mix of armour, helm and weapon they wear.
+/// Works on the figure as RigComposer built it, after morph, fit, skin tint and dyes, not on the
+/// part atlases. A character's build stretches every part (most of the cast are morphed, some by
+/// 50%), and parts from one base are scaled to fit the other. Stretched pixel art isn't pixel art
+/// anymore, so the figure is shrunk last, once, at its exact draw size. The dyes and skin tints are
+/// the painted look's own so they can't drift, and the palette is per character
+/// (docs/pixel-art-brief.md §1: about 32 colors) whatever armor, helm and weapon they wear.
 /// </para>
 /// <para>
-/// The steps: (1) every colour in the figure is counted, and a palette of at most Colours picked
-/// from them, no two closer than Apart in a perceptual colour space, so a painted surface's brush
-/// texture falls into one flat colour rather than a speckle of near-twins; the palette is then
-/// graded so shadows lean violet and highlights warm. (2) In each piece the painting's thin dark ink
-/// lines are found (dark, and too narrow to hold a LineWidth square) and all but kept out of the
-/// vote, since a line a fraction of an art pixel wide only survives shrinking as broken specks;
-/// except on the skin of the face, where they're the eyes, brows and mouth, and are marked as
-/// features so they come through as whole pixels. (3) Each sub-cell takes the palette colour most
-/// of its pixels have, and is solid if at least half of it is covered. (4) Specks smaller than a
-/// sub-cell's neighbours are smoothed away. The outline is not drawn here: PixelPoser draws it round
-/// the posed figure, so no line crosses a joint.
+/// Steps: (1) Count every color and pick a palette of at most Colours, no two closer than Apart in
+/// a perceptual color space, so brush texture becomes one flat color instead of speckles. Then
+/// grade the palette so shadows lean violet and highlights warm. (2) In each piece, find the thin
+/// dark ink lines (dark and too narrow for a LineWidth square) and mostly leave them out of the
+/// vote, since a line thinner than an art pixel only survives as broken specks. The exception is
+/// the face skin, where they're the eyes, brows and mouth, so they're marked as features and come
+/// through as whole pixels. (3) Each sub-cell takes its majority palette color and is solid if at
+/// least half covered. (4) Small specks are smoothed away. The outline isn't drawn here.
+/// PixelPoser draws it around the posed figure so no line crosses a joint.
 /// </para>
 /// </remarks>
 public static class PixelArt
 {
-    /// <summary>The most colours a figure's palette has.</summary>
+    /// <summary>Max colors in a figure's palette.</summary>
     public const int Colours = 32;
 
-    /// <summary>How far apart two colours of a palette are at the least, in Oklab: nearer than this, a painted surface's texture would speckle between them.</summary>
+    /// <summary>Minimum distance between two palette colors, in Oklab. Any closer and brush texture would speckle between them.</summary>
     private const float Apart = 0.052f;
 
-    /// <summary>How opaque a painted pixel has to be to count, out of 255.</summary>
+    /// <summary>Minimum alpha (out of 255) for a painted pixel to count.</summary>
     private const int Solid = 128;
 
-    /// <summary>How dark a pixel is to be ink, by its luma out of 255, and the widest a run of ink can be, in the painting's pixels, and still be a line rather than a dark area.</summary>
+    /// <summary>Max luma (out of 255) for a pixel to count as ink, and the widest run of ink, in painting pixels, that's still a line rather than a dark area.</summary>
     private const int InkLuma = 62, LineWidth = 7;
 
-    /// <summary>How much an ink line's pixel counts toward its sub-cell being solid, and toward its colour.</summary>
+    /// <summary>How much an ink line pixel counts toward its sub-cell being solid, and toward its color.</summary>
     private const float LineCover = 0.7f, LineVote = 0.12f;
 
-    /// <summary>How much of a sub-cell has to be covered for it to be solid, and how much of it has to be a feature's ink for it to be a feature.</summary>
+    /// <summary>How much of a sub-cell must be covered to be solid, and how much must be feature ink to be a feature.</summary>
     private const float Cover = 0.5f, FeatureCover = 0.3f;
 
     /// <summary>
-    /// Telling a feature of the face from the hair and the line round the jaw: how far each way from
-    /// a pixel that isn't skin is looked along for skin, in the painting's pixels; how many of the
-    /// eight ways there has to be some; and how near the cheek's colour counts as skin, in the
-    /// palette's colour space.
+    /// For telling face features from hair and the jaw line: how far to look for skin in each
+    /// direction from a non-skin pixel (in painting pixels), how many of the eight directions need
+    /// skin, and how close to the cheek color counts as skin (in palette color space).
     /// </summary>
     private const int FeatureReach = 14, FeatureWays = 6;
     private const float SkinNear = 0.16f;
 
-    /// <summary>The eight ways, across and down.</summary>
+    /// <summary>The eight directions, x and y.</summary>
     private static readonly int[] WayX = { 1, 1, 0, -1, -1, -1, 0, 1 }, WayY = { 0, 1, 1, 1, 0, -1, -1, -1 };
 
-    /// <summary>How much more a difference of hue or richness counts than one of lightness when the palette is picked: brush texture is mostly lightness, and two materials are mostly hue.</summary>
+    /// <summary>How much more hue and saturation differences count than lightness when picking the palette. Brush texture is mostly lightness, and different materials are mostly hue.</summary>
     private const float Chroma = 2f;
 
-    /// <summary>How many times each piece's specks are smoothed away.</summary>
+    /// <summary>How many smoothing passes each piece gets.</summary>
     private const int Smoothings = 2;
 
-    /// <summary>The outline's colour before a pixel's own is mixed in (docs/pixel-art-brief.md §1), how much of the pixel's colour goes into it, and how far a pixel is darkened toward it for a line inside the figure.</summary>
+    /// <summary>Outline color before mixing (docs/pixel-art-brief.md §1), how much of the pixel's color is mixed in, and how much to darken toward it for lines inside the figure.</summary>
     private static readonly Vector3 Ink = new Vector3(42, 31, 61) / 255f;
     private const float OutlineOwn = 0.2f, ShadeDeep = 0.42f;
 
-    /// <summary>A figure's layers converted, on the art-pixel grid the room's picture of it has its feet on.</summary>
+    /// <summary>Converts a figure's layers onto the art-pixel grid that its room picture's feet are on.</summary>
     /// <param name="layers">Each piece's key and its pixels on the whole canvas, premultiplied.</param>
-    /// <param name="whole">The whole figure on the canvas, premultiplied: what shows at rest, which the palette favours.</param>
-    /// <param name="width">The canvas's width.</param>
-    /// <param name="height">The canvas's height.</param>
-    /// <param name="fileHeight">How tall a standard adult is in the canvas's pixels.</param>
-    /// <param name="feet">Where the feet are on the canvas.</param>
-    /// <param name="face">The box round the head on the canvas, where ink lines on skin are features; empty for none.</param>
+    /// <param name="whole">The whole figure on the canvas, premultiplied. This is what shows at rest, so the palette favors it.</param>
+    /// <param name="width">Canvas width.</param>
+    /// <param name="height">Canvas height.</param>
+    /// <param name="fileHeight">Standard adult height in canvas pixels.</param>
+    /// <param name="feet">Feet position on the canvas.</param>
+    /// <param name="face">The head box on the canvas, where ink lines on skin are features. Empty for none.</param>
     public static PixelRig Convert(IReadOnlyList<(string Key, Color[] Pixels)> layers, Color[] whole, int width, int height, float fileHeight, Vector2 feet, Rectangle face)
     {
         (Point room, Vector2 roomFeet) = ImportedFigure.RoomFrame(width, height, fileHeight, feet);
-        // A canvas pixel's middle, in sub-cells from the feet: an art pixel is two of the room's.
+        // A canvas pixel's center, in sub-cells from the feet. An art pixel is two room pixels.
         float perX = (float)room.X / width * PixelRig.Sub / ArtSettings.ArtScale, perY = (float)room.Y / height * PixelRig.Sub / ArtSettings.ArtScale;
         float feetX = roomFeet.X * PixelRig.Sub / ArtSettings.ArtScale, feetY = roomFeet.Y * PixelRig.Sub / ArtSettings.ArtScale;
         var subX = new int[width + 1];
@@ -237,7 +230,7 @@ public static class PixelArt
         return new PixelRig(colours, outline, shade, pieces);
     }
 
-    /// <summary>One piece shrunk onto the sub-cell grid: each sub-cell the palette colour most of its pixels have, or clear.</summary>
+    /// <summary>Shrinks one piece onto the sub-cell grid: each sub-cell gets the majority palette color of its pixels, or clear.</summary>
     private static PixelPiece Piece(Color[] pixels, int stride, Rectangle box, int[] subX, int[] subY, PaletteBuilder palette, Rectangle face)
     {
         int bw = box.Width, bh = box.Height;
@@ -303,7 +296,7 @@ public static class PixelArt
                         }
                     }
                 }
-                // How many of the canvas's pixels the sub-cell covers, on or off the piece's box.
+                // How many canvas pixels the sub-cell covers, inside or outside the piece's box.
                 int area = Span(subX, x0, left + cx) * Span(subY, y0, top + cy);
                 x0 = x1;
                 if (cover < Cover * area || cover <= 0f) continue;
@@ -326,9 +319,9 @@ public static class PixelArt
     }
 
     /// <summary>
-    /// A piece's sub-cells with its specks gone: each solid sub-cell that isn't a feature takes the
-    /// colour most of the nine round it have, if more of them have that than its own. A band two
-    /// sub-cells wide (a trim, a belt) keeps its colour; a fleck of brush texture doesn't.
+    /// Removes specks from a piece: each solid non-feature sub-cell takes the majority color of its
+    /// nine neighbors if more of them have it than its own. A two-cell band (trim, a belt) keeps its
+    /// color, a fleck of brush texture doesn't.
     /// </summary>
     private static byte[] Smoothed(byte[] cells, int width, int height)
     {
@@ -362,14 +355,13 @@ public static class PixelArt
     }
 
     /// <summary>
-    /// Which of the head's pixels are features of the face (the eyes, the brows, the mouth) rather
-    /// than hair, a helm or the line round the jaw: those that aren't skin and have skin nearly all
-    /// round them. Skin is the commonest colour in the middle of the face and the palette's colours
-    /// near it.
+    /// Which head pixels are face features (eyes, brows, mouth) rather than hair, helm or the jaw line:
+    /// non-skin pixels with skin almost all around them. Skin is the most common color in the middle
+    /// of the face plus palette colors close to it.
     /// </summary>
     private static bool[] Features(byte[] index, bool[] ink, int width, int height, Rectangle face, PaletteBuilder palette)
     {
-        // The cheek: the commonest colour that isn't ink in the lower middle of the head's box.
+        // The cheek: the most common non-ink color in the lower middle of the head box.
         Span<int> counts = stackalloc int[Colours + 1];
         int cheek = 0;
         for (int y = Math.Max(0, face.Y + face.Height * 45 / 100); y < Math.Min(height, face.Y + face.Height * 85 / 100); y++)
@@ -386,9 +378,9 @@ public static class PixelArt
         Span<bool> skin = stackalloc bool[Colours + 1];
         for (int i = 1; i <= palette.Colours.Length; i++) skin[i] = palette.Distance(i - 1, cheek - 1) < SkinNear;
 
-        // From each pixel that isn't skin, a look each of eight ways for skin before the figure's
-        // edge. An eye, a brow or a mouth has skin nearly all round it; the line round the jaw has
-        // nothing beyond it, and the hair has skin on one side at most.
+        // From each non-skin pixel, look in eight directions for skin before the figure's edge. An eye,
+        // brow or mouth has skin almost all around it. The jaw line has nothing past it, and the hair
+        // has skin on one side at most.
         for (int y = Math.Max(0, face.Y); y < Math.Min(height, face.Bottom); y++)
         {
             for (int x = Math.Max(0, face.X); x < Math.Min(width, face.Right); x++)
@@ -415,7 +407,7 @@ public static class PixelArt
         return features;
     }
 
-    /// <summary>How many of the canvas's columns (or rows) fall in a sub-cell, counted from the first of them inside a box out to the sub-cell's own edges.</summary>
+    /// <summary>How many canvas columns (or rows) fall in a sub-cell, counting from the first one inside a box out to the sub-cell's edges.</summary>
     private static int Span(int[] sub, int first, int cell)
     {
         int a = Math.Min(first, sub.Length - 1), b = a;
@@ -425,8 +417,8 @@ public static class PixelArt
     }
 
     /// <summary>
-    /// Which ink pixels are lines: those a LineWidth square of ink can't be fitted over. The ink is
-    /// worn away by half a square and grown back; what doesn't come back was too thin to be an area.
+    /// Which ink pixels are lines: ones a LineWidth square of ink can't fit over. The ink is eroded by
+    /// half a square and dilated back. Whatever doesn't come back was too thin to be an area.
     /// </summary>
     private static bool[] Lines(bool[] ink, int width, int height)
     {
@@ -438,7 +430,7 @@ public static class PixelArt
         return lines;
     }
 
-    /// <summary>A run of 2 * reach + 1 along the rows or the columns: true where all of it is true (wearing away) or any of it is (growing).</summary>
+    /// <summary>A run of 2 * reach + 1 along rows or columns: true where all of it is true (erode) or any of it is (dilate).</summary>
     private static bool[] Box(bool[] from, int width, int height, int reach, bool across, bool all)
     {
         var to = new bool[from.Length];
@@ -446,7 +438,7 @@ public static class PixelArt
         for (int l = 0; l < lines; l++)
         {
             int start = l * lineStep, count = 0;
-            // The count of true in the window, slid along; off the picture counts as false.
+            // Sliding count of true values in the window. Off the picture counts as false.
             for (int i = 0; i < Math.Min(reach, length); i++)
                 if (from[start + i * step]) count++;
             for (int i = 0; i < length; i++)
@@ -459,7 +451,7 @@ public static class PixelArt
         return to;
     }
 
-    /// <summary>The box round what's solid in a picture; empty if nothing is.</summary>
+    /// <summary>Bounding box of the solid pixels. Empty if none.</summary>
     private static Rectangle Trimmed(Color[] pixels, int width, int height)
     {
         int x0 = width, y0 = height, x1 = -1, y1 = -1;
@@ -479,19 +471,19 @@ public static class PixelArt
     }
 
     /// <summary>
-    /// Picks a figure's palette: its colours counted in coarse bins, the bins clustered in a
-    /// perceptual colour space (Oklab) from the most different ones out, and each cluster's colour
-    /// graded. The same picture always gives the same palette.
+    /// Picks a figure's palette: colors counted in coarse bins, bins clustered in a perceptual color
+    /// space (Oklab) starting from the most different, and each cluster's color graded. The same
+    /// picture always gives the same palette.
     /// </summary>
     private sealed class PaletteBuilder
     {
-        /// <summary>Five bits a channel: 32768 bins.</summary>
+        /// <summary>Five bits per channel: 32768 bins.</summary>
         private const int Bits = 5, Bins = 1 << (3 * Bits);
 
-        /// <summary>How many times the clusters are settled.</summary>
+        /// <summary>Number of clustering passes.</summary>
         private const int Rounds = 8;
 
-        /// <summary>How little of the figure a colour's bin can be, against all of it, and still start a cluster of its own: less is a stray speck.</summary>
+        /// <summary>Minimum share of the figure a bin needs to start its own cluster. Less than this is a stray speck.</summary>
         private const float Speck = 0.00008f;
 
         private readonly float[] _weight = new float[Bins];
@@ -499,13 +491,13 @@ public static class PixelArt
         private readonly short[] _nearest = new short[Bins];
         private Vector3[] _labs;
 
-        /// <summary>The palette, straight colours 0 to 1.</summary>
+        /// <summary>The palette, straight colors 0 to 1.</summary>
         public Vector3[] Colours { get; private set; }
 
-        /// <summary>How far apart two of the palette's colours are, in Oklab, before grading.</summary>
+        /// <summary>Distance between two palette colors in Oklab, before grading.</summary>
         public float Distance(int a, int b) => Vector3.Distance(_labs[a], _labs[b]);
 
-        /// <summary>Counts a premultiplied picture's solid pixels, every `stride`th of them, each worth `weight`.</summary>
+        /// <summary>Counts every `stride`th solid pixel of a premultiplied picture, each worth `weight`.</summary>
         public void Count(Color[] pixels, int stride, float weight)
         {
             for (int i = 0; i < pixels.Length; i += stride)
@@ -523,7 +515,7 @@ public static class PixelArt
 
         private static int Bin(int r, int g, int b) => (r >> (8 - Bits)) << (2 * Bits) | (g >> (8 - Bits)) << Bits | b >> (8 - Bits);
 
-        /// <summary>Clusters what's been counted into at most `count` colours, no two nearer than Apart.</summary>
+        /// <summary>Clusters the counted colors into at most `count` colors, no two closer than Apart.</summary>
         public void Build(int count)
         {
             var bins = new List<int>();
@@ -554,10 +546,9 @@ public static class PixelArt
                 return;
             }
 
-            // The first centre is the commonest colour; each next is the colour furthest from all so
-            // far (among those common enough not to be a stray speck), till none is further than
-            // Apart from a centre: so a small bright trim gets a colour of its own, and a surface's
-            // brush texture doesn't get several.
+            // The first center is the most common color. Each next one is the color furthest from all the
+            // centers so far (among ones common enough not to be specks), until none is further than Apart.
+            // That way a small bright trim gets its own color, but brush texture doesn't get several.
             var centres = new List<Vector3> { lab[heaviest] };
             var far = new float[bins.Count];
             for (int k = 0; k < bins.Count; k++) far[k] = Vector3.DistanceSquared(lab[k], lab[heaviest]);
@@ -609,13 +600,13 @@ public static class PixelArt
             Array.Fill(_nearest, (short)-1);
         }
 
-        /// <summary>The palette colour nearest a colour, 0 to 255 a channel: its number from 0.</summary>
+        /// <summary>Index of the palette color nearest an RGB color (0 to 255 per channel).</summary>
         public int Nearest(int r, int g, int b)
         {
             int bin = Bin(r, g, b);
             int found = _nearest[bin];
             if (found >= 0) return found;
-            // A bin that was counted is looked up by its own mean colour; one that wasn't, by the colour itself.
+            // A counted bin is looked up by its mean color. An uncounted one by the color itself.
             Vector3 c = _weight[bin] > 0f
                 ? new Vector3(_red[bin], _green[bin], _blue[bin]) / (_weight[bin] * 255f)
                 : new Vector3(r, g, b) / 255f;
@@ -653,14 +644,14 @@ public static class PixelArt
     }
 
     /// <summary>
-    /// A palette colour graded the way pixel art's ramps run (docs/pixel-art-brief.md §1): a little
-    /// more contrast and colour, the shadows leaning toward violet-blue and the highlights toward
-    /// warm gold, by fixed amounts.
+    /// Grades a palette color like pixel art ramps (docs/pixel-art-brief.md §1): a bit more contrast
+    /// and saturation, with shadows shifted toward violet-blue and highlights toward warm gold, by
+    /// fixed amounts.
     /// </summary>
     private static Vector3 Graded(Vector3 c)
     {
         float luma = RigComposer.Luma(c);
-        // More colour, then more contrast about the middle.
+        // More saturation, then more contrast around the middle.
         c = Vector3.Lerp(new Vector3(luma), c, 1.12f);
         c = (c - new Vector3(0.5f)) * 1.06f + new Vector3(0.5f);
         float shadow = MathHelper.Clamp((0.42f - luma) / 0.42f, 0f, 1f), light = MathHelper.Clamp((luma - 0.62f) / 0.38f, 0f, 1f);
@@ -669,7 +660,7 @@ public static class PixelArt
         return Vector3.Clamp(c, Vector3.Zero, Vector3.One);
     }
 
-    /// <summary>A colour, 0 to 1 a channel, in Oklab (how light, and how green to red and blue to yellow, with equal steps looking equal), its hue and richness counted Chroma times over.</summary>
+    /// <summary>Converts a color (0 to 1 per channel) to Oklab, with hue and saturation weighted by Chroma.</summary>
     private static Vector3 Oklab(Vector3 c)
     {
         static float Linear(float v) => v <= 0.04045f ? v / 12.92f : MathF.Pow((v + 0.055f) / 1.055f, 2.4f);

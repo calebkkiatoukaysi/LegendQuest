@@ -7,27 +7,26 @@ namespace LegendQuest.World;
 /// Every tileset, by the id map files use.
 /// </summary>
 /// <remarks>
-/// The tile lists are the order the tiles are on the sheet: tools/rooms/paint_tiles.py paints every
-/// sheet from these lists (read off this file), 64 texels a tile. Tilemap throws when it loads a sheet
-/// that's the wrong size, which is what a mismatch looks like.
+/// Tile lists are in sheet order: tools/rooms/paint_tiles.py paints every sheet from these lists
+/// (read from this file), 64 texels per tile. Tilemap throws when it loads a sheet of the wrong
+/// size, which is how a mismatch shows up.
 /// </remarks>
 public static class TilesetCatalog
 {
-    /// <summary>Texels across a tile on every sheet: they're all painted by tools/rooms/paint_tiles.py, one texel to a screen pixel.</summary>
+    /// <summary>Texels per tile on every sheet. All are painted by tools/rooms/paint_tiles.py, one texel per screen pixel.</summary>
     private const int PaintedTexels = 64;
 
-    /// <summary>How long each frame of the water's ripples is up, in seconds. The harbour's and the night sea's are the same.</summary>
+    /// <summary>Seconds per water ripple frame. Same for the harbor and the night sea.</summary>
     private const float WaterFrameSeconds = 0.35f;
 
-    /// <summary>How long each frame of a lantern swinging on the Gull's Wager's rail is up, in seconds.</summary>
+    /// <summary>Seconds per frame for the lanterns swinging on the Gull's Wager rail.</summary>
     private const float LanternFrameSeconds = 0.3f;
 
-    /// <summary>Questeria and its harbour: the plaza's slabs, the terrace, cobbles, lawns, sand, water and the boardwalk. Everything standing on them is props.</summary>
+    /// <summary>Questeria and its harbor: plaza slabs, terrace, cobbles, lawns, sand, water and boardwalk. Everything standing on them is a prop.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_harbour.py, which has to list them in this order too. The lawns have
-    /// a kerb round them, the water a quay wall and a lip of coping, and the boardwalk a beam along
-    /// its front, all drawn by Tilemap wherever they meet something else. The water ripples: four
-    /// frames a variant.
+    /// Drawn by tools/generate_harbour.py, which must list them in the same order. Lawns have a curb,
+    /// water has a quay wall and coping lip, and the boardwalk has a front beam, all drawn by Tilemap
+    /// wherever they meet something else. Water ripples with four frames per variant.
     /// </remarks>
     private static readonly TilesetDefinition Questeria = new()
     {
@@ -46,12 +45,12 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The Gull's Wager: the night sea all round her, her deck, her rails and her side, the hatch, her bow and stern, the bowsprit, and the lanterns swinging on her rail.</summary>
+    /// <summary>The Gull's Wager: the night sea around her, deck, rails, side, hatch, bow and stern, bowsprit, and the lanterns swinging on her rail.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_harbour.py in daylight colours; the deck's map is dark, and its
-    /// lanterns light it. The bow and stern are blocks of nine tiles each way that go on the detail
-    /// layer, painted whole so her rails curve round them; the ground under them says where you can
-    /// stand. The bowsprit is a block of three that carries on from the bow, and the hatch a block of two.
+    /// Drawn by tools/generate_harbour.py in daylight colors; the deck map is dark and its lanterns
+    /// light it. The bow and stern are 9x9 blocks on the detail layer, painted whole so the rails curve
+    /// around them; the ground under them says where you can stand. The bowsprit is a block of three
+    /// continuing from the bow, and the hatch a block of two.
     /// </remarks>
     private static readonly TilesetDefinition Ship = new()
     {
@@ -75,9 +74,9 @@ public static class TilesetCatalog
 
     /// <summary>Inside Questeria's buildings: wood and stone floors, the rug, and the walls.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_interiors.py. The back wall shows its face, two tiles of it (plaster
-    /// with a beam, over panelling), and the other walls only their tops, so a room's open towards
-    /// you. The rug has a border, drawn wherever it meets the floor.
+    /// Drawn by tools/generate_interiors.py. The back wall shows its face, two tiles tall (plaster with
+    /// a beam over paneling), and the other walls only show their tops, so the room is open toward
+    /// you. The rug has a border drawn wherever it meets the floor.
     /// </remarks>
     private static readonly TilesetDefinition Interior = new()
     {
@@ -95,12 +94,11 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The barrow: stone floors, walls seen from above and from the front, and what's lying about.</summary>
+    /// <summary>The barrow: stone floors, walls seen from above and from the front, and debris.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_world.py, which has to list them in this order too. The floors are
-    /// blocks of two tiles each way, so the slabs can be every size; the worn floor and the floor
-    /// in a wall's shadow are the same blocks, so they carry on into the floor round them, and
-    /// they need the same number of variants as the floor for that.
+    /// Drawn by tools/generate_world.py, which must list them in the same order. Floors are 2x2 blocks
+    /// so slabs can vary in size. The worn floor and the shadowed floor next to walls use the same
+    /// blocks so they blend into the floor around them, which means they need the same variant count.
     /// </remarks>
     private static readonly TilesetDefinition Crypt = new()
     {
@@ -115,15 +113,15 @@ public static class TilesetCatalog
             new() { Name = "floor-shadow", Variants = 4, Block = 2 },
             new() { Name = "steps" },
 
-            // Walls: the top of one seen from above, then the two rows of its face. The niche and
-            // the carving go in the upper row.
+            // Walls: the top seen from above, then the two rows of its face. The niche and carving go in
+            // the upper row.
             new() { Name = "wall-top", Variants = 2, Solid = true },
             new() { Name = "wall-face", Variants = 3, Solid = true },
             new() { Name = "wall-niche", Solid = true },
             new() { Name = "wall-carving", Solid = true },
             new() { Name = "wall-base", Variants = 2, Solid = true },
 
-            // Detail, drawn over the floor. The cobwebs go in a room's top left and top right corners.
+            // Detail, drawn over the floor. Cobwebs go in a room's top left and top right corners.
             new() { Name = "rubble", Solid = true },
             new() { Name = "bones", Variants = 2 },
             new() { Name = "cobweb" },
@@ -131,13 +129,12 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The old road: grass, fallen leaves, the road and the undergrowth, and what's lying about on them.</summary>
+    /// <summary>The old road: grass, fallen leaves, the road, undergrowth, and debris on them.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_world.py, which has to list them in this order too. The leaves, the
-    /// road and the undergrowth have edges, which Tilemap draws wherever they meet other ground:
-    /// grass reaching over the leaves, a verge along the road, and the top and face of the
-    /// undergrowth. The trees, bushes, stumps and logs are props, standing on their feet, so their
-    /// crowns overlap and the ones in front of you hide you.
+    /// Drawn by tools/generate_world.py, which must list them in the same order. The leaves, road and
+    /// undergrowth have edges that Tilemap draws wherever they meet other ground: grass over the
+    /// leaves, a verge along the road, and the undergrowth's top and face. Trees, bushes, stumps and
+    /// logs are props standing on their feet, so their crowns overlap and the ones in front hide you.
     /// </remarks>
     private static readonly TilesetDefinition Forest = new()
     {
@@ -146,14 +143,14 @@ public static class TilesetCatalog
         TileTexels = PaintedTexels,
         Tiles = new TileDefinition[]
         {
-            // Ground. The undergrowth is what's under the deep wood: you can't push through it.
+            // Ground. The undergrowth under the deep woods can't be walked through.
             new() { Name = "grass", Variants = 4, Surface = Surface.Grass },
             new() { Name = "leaves", Variants = 4, Edged = true, Surface = Surface.Grass },
             new() { Name = "road", Variants = 3, Edged = true, Surface = Surface.Grass },
             new() { Name = "undergrowth", Variants = 2, Edged = true, Solid = true },
 
-            // Detail, drawn over the ground. All of it stays off the edges of its tile, so a patch of
-            // it has a ragged edge, apart from the ruts, which run on along the road.
+            // Detail, drawn over the ground. It all stays off its tile's edges so a patch has a ragged edge,
+            // except the ruts, which continue along the road.
             new() { Name = "moss", Variants = 2 },
             new() { Name = "tuft", Variants = 2 },
             new() { Name = "fern", Variants = 2 },
@@ -165,15 +162,14 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The meadows round Questeria, the old road's and Thornbridge's: grass and long grass, the footpaths and the road, ploughed fields, the stream and the ford across it, hedges, the top of the city wall, and the flowers, clover, crops and the rest lying about on them.</summary>
+    /// <summary>The meadows around Questeria, the old road and Thornbridge: grass, long grass, footpaths and road, plowed fields, the stream and its ford, hedges, the top of the city wall, and flowers, clover, crops and other detail.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_meadow.py, which has to list them in this order too. Grass is what
-    /// everything else sits in, so it's the one without edges: the long grass has short grass round
-    /// it, the paths and the road a verge, the fields grass growing over them, the stream a bank and
-    /// a line of foam, the ford wet gravel, a hedge its lit top and shadowed face, and the wall its
-    /// parapet. The stream and the ford ripple, four frames a variant, the same as the harbour. The
-    /// ford's shallow enough to wade, so a path can cross the stream without a bridge. The trees, the
-    /// farm, the bridge, the gate and the camp are props.
+    /// Drawn by tools/generate_meadow.py, which must list them in the same order. Grass is the base,
+    /// so it has no edges: long grass gets short grass around it, paths and road a verge, fields grass
+    /// growing over them, the stream a bank and foam line, the ford wet gravel, hedges a lit top and
+    /// shaded face, and the wall its parapet. The stream and ford ripple with four frames per variant,
+    /// like the harbor. The ford is shallow enough to wade, so a path can cross without a bridge.
+    /// Trees, the farm, the bridge, the gate and the camp are props.
     /// </remarks>
     private static readonly TilesetDefinition Meadow = new()
     {
@@ -182,7 +178,7 @@ public static class TilesetCatalog
         TileTexels = PaintedTexels,
         Tiles = new TileDefinition[]
         {
-            // Ground. You can't get through the stream, a hedge or the wall, and you can't see past the wall.
+            // Ground. The stream, hedges and wall block walking, and the wall blocks sight.
             new() { Name = "grass", Variants = 6, Surface = Surface.Grass },
             new() { Name = "long-grass", Variants = 3, Edged = true, Surface = Surface.Grass },
             new() { Name = "path", Variants = 3, Edged = true, Surface = Surface.Grass },
@@ -193,9 +189,9 @@ public static class TilesetCatalog
             new() { Name = "hedge", Variants = 2, Edged = true, Solid = true },
             new() { Name = "wall", Variants = 2, Edged = true, Solid = true },
 
-            // Detail, drawn over the ground. All of it stays off the edges of its tile, so a patch of
-            // it has a ragged edge, apart from the ruts and the crops, which run on along the road and
-            // the furrows. The lilies go on the stream and the stepping stones on the ford.
+            // Detail, drawn over the ground. It all stays off its tile's edges so a patch has a ragged edge,
+            // except the ruts and crops, which continue along the road and furrows. Lilies go on the stream
+            // and stepping stones on the ford.
             new() { Name = "flowers", Variants = 4 },
             new() { Name = "clover", Variants = 2 },
             new() { Name = "tuft", Variants = 2 },
@@ -209,18 +205,17 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>How long each frame of the oil going round the tar is up, in seconds. Slower than water, since tar's thick.</summary>
+    /// <summary>Seconds per frame for the oil swirling on the tar. Slower than water, since tar is thick.</summary>
     private const float TarFrameSeconds = 0.45f;
 
-    /// <summary>The Mirewood: three grasses from lush to rotten, fallen leaves and rotten ones, gloom moss, the rangers' trail, the tar-streaked stream, the undergrowth, the rock the quarry's cut into, and what's lying about on them.</summary>
+    /// <summary>The Mirewood: three grasses from lush to rotten, fallen and rotten leaves, gloom moss, the rangers' trail, the tar-streaked stream, undergrowth, the quarry rock, and detail on them.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_mirewood.py, which has to list them in this order too. The three
-    /// grasses share their light, so where one meets the next only the colour changes. The leaves,
-    /// the moss, the trail, the stream, the undergrowth and the top of the rock have edges, which
-    /// Tilemap draws wherever they meet other ground: grass reaching over the leaves and the moss, a
-    /// verge along the trail, the stream's banks, and the lip of the rock where its face drops away.
-    /// The stream and the tar lying on it move: four frames a variant, the oil going round the tar.
-    /// The trees are props, the same as the old road's.
+    /// Drawn by tools/generate_mirewood.py, which must list them in the same order. The three grasses
+    /// share their lighting, so only the color changes where they meet. Leaves, moss, trail, stream,
+    /// undergrowth and the rock top have edges that Tilemap draws wherever they meet other ground:
+    /// grass over the leaves and moss, a verge on the trail, stream banks, and the rock's lip where
+    /// its face drops off. The stream and the tar on it animate with four frames per variant. The trees
+    /// are props, like the old road's.
     /// </remarks>
     private static readonly TilesetDefinition Mirewood = new()
     {
@@ -229,8 +224,7 @@ public static class TilesetCatalog
         TileTexels = PaintedTexels,
         Tiles = new TileDefinition[]
         {
-            // Ground, lush at the west edge and rotten by the quarry. The undergrowth and the rock
-            // you can't get through.
+            // Ground, lush at the west edge and rotten near the quarry. Undergrowth and rock block walking.
             new() { Name = "grass", Variants = 4, Surface = Surface.Grass },
             new() { Name = "grass-wilt", Variants = 4, Surface = Surface.Grass },
             new() { Name = "grass-rot", Variants = 4, Surface = Surface.Grass },
@@ -247,8 +241,8 @@ public static class TilesetCatalog
             new() { Name = "cliff-face", Variants = 2, Solid = true },
             new() { Name = "cliff-base", Variants = 2, Solid = true },
 
-            // Detail, drawn over the ground and kept off the edges of its tile. The brambles go over
-            // the undergrowth, and the tar lying thick on the stream moves with it.
+            // Detail, drawn over the ground and kept off its tile's edges. Brambles go over the undergrowth,
+            // and the thick tar on the stream animates with it.
             new() { Name = "tuft", Variants = 2 },
             new() { Name = "flowers", Variants = 2 },
             new() { Name = "fern", Variants = 2 },
@@ -264,14 +258,13 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The Old Quarry: cut stone floors, the floor the black's got into, broken ground full of roots, tar welling up, the walls, and what's lying about.</summary>
+    /// <summary>The Old Quarry: cut stone floors, black-veined floor, broken ground full of roots, welling tar, walls, and debris.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_mirewood.py, which has to list them in this order too. Laid out the
-    /// barrow's way: the floors are blocks of two tiles each way, and the floor in a wall's shadow
-    /// and the black-veined floor are the same blocks, so they carry on into the floor round them
-    /// and need its number of variants. The walls show their top from above and two rows of face,
-    /// the roots and the crystal going in the upper row. The roots and the tar have edges; the tar
-    /// moves, like the Mirewood's.
+    /// Drawn by tools/generate_mirewood.py, which must list them in the same order. Laid out like the
+    /// barrow: floors are 2x2 blocks, and the shadowed floor and black-veined floor use the same
+    /// blocks so they blend into the floor around them and need its variant count. Walls show their
+    /// top from above and two rows of face, with roots and the crystal in the upper row. The roots and
+    /// tar have edges; the tar animates like the Mirewood's.
     /// </remarks>
     private static readonly TilesetDefinition Quarry = new()
     {
@@ -288,7 +281,7 @@ public static class TilesetCatalog
             new() { Name = "tar-seep", Variants = 2, Frames = 4, FrameSeconds = TarFrameSeconds, Edged = true, Solid = true },
             new() { Name = "ramp", Surface = Surface.Grass },
 
-            // Walls: the top of one seen from above, then the two rows of its face.
+            // Walls: the top seen from above, then the two rows of its face.
             new() { Name = "wall-top", Variants = 2, Solid = true },
             new() { Name = "wall-face", Variants = 3, Solid = true },
             new() { Name = "wall-roots", Solid = true },
@@ -305,14 +298,13 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>Sunspire Keep: polished marble, marble with gold in its joints, the royal carpet, the dais and its steps, and walls three tiles tall with tall windows in them.</summary>
+    /// <summary>Sunspire Keep: polished marble, gold-jointed marble, the royal carpet, the dais and its steps, and three-tile-tall walls with tall windows.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_keep.py, which has to list them in this order too. The marble's
-    /// squares meet across every tile, so its variants mix with no seams. The carpet has a crimson
-    /// and gold border and the dais a gold rim (and a riser along its front), drawn wherever they
-    /// meet other ground. A wall's face is three rows: the cornice, the courses, and the blue dado.
-    /// A window is two tiles of its own, its arch in the cornice's row and its glass and sill in the
-    /// row under it, so a map puts each one exactly where it wants it.
+    /// Drawn by tools/generate_keep.py, which must list them in the same order. The marble squares
+    /// line up across tiles, so variants mix with no seams. The carpet's crimson and gold border and
+    /// the dais's gold rim (and front riser) are drawn wherever they meet other ground. A wall face is
+    /// three rows: cornice, courses, and blue dado. A window is its own two tiles, the arch in the
+    /// cornice row and the glass and sill below, so a map can place each one exactly.
     /// </remarks>
     private static readonly TilesetDefinition Keep = new()
     {
@@ -328,7 +320,7 @@ public static class TilesetCatalog
             new() { Name = "dais", Variants = 2, Edged = true },
             new() { Name = "steps" },
 
-            // Walls: the top of one seen from above, then the three rows of its face, and the window.
+            // Walls: the top seen from above, then the three rows of its face, and the window.
             new() { Name = "wall-top", Variants = 2, Solid = true },
             new() { Name = "wall-high", Variants = 2, Solid = true },
             new() { Name = "wall-face", Variants = 3, Solid = true },
@@ -338,14 +330,13 @@ public static class TilesetCatalog
         },
     };
 
-    /// <summary>The Old Crown Vault, under the Sunspire: pale polished floors with gold let into them, the traps, the walls with their gilded cornice, and the earth the Hollowed sappers have dug through.</summary>
+    /// <summary>The Old Crown Vault under the Sunspire: pale polished floors with gold inlay, traps, walls with a gilded cornice, and the earth the Hollowed sappers dug through.</summary>
     /// <remarks>
-    /// Drawn by tools/generate_vault.py, which has to list them in this order too. The floors are
-    /// blocks of two tiles each way, like the barrow's, and the floor in a wall's shadow and the
-    /// cracked floor are the same blocks, so they need the same number of variants. The sun crest
-    /// is a block of two, so it goes on an even column and an even row. The inlay has a band of
-    /// gold round it, the pit its far wall and its lips, and the earth the broken ends of the slabs
-    /// round it, all drawn by Tilemap wherever they meet other ground.
+    /// Drawn by tools/generate_vault.py, which must list them in the same order. Floors are 2x2 blocks
+    /// like the barrow's, and the shadowed floor and cracked floor use the same blocks, so they need the
+    /// same variant count. The sun crest is a 2x2 block, so it goes on an even column and row. Tilemap
+    /// draws the inlay's gold band, the pit's far wall and lips, and the broken slab ends around the
+    /// earth wherever they meet other ground.
     /// </remarks>
     private static readonly TilesetDefinition Vault = new()
     {
@@ -354,7 +345,7 @@ public static class TilesetCatalog
         TileTexels = PaintedTexels,
         Tiles = new TileDefinition[]
         {
-            // Ground. The pit stops you walking but not seeing, like rubble does.
+            // Ground. The pit blocks walking but not sight, like rubble.
             new() { Name = "floor", Variants = 4, Block = 2 },
             new() { Name = "floor-shadow", Variants = 4, Block = 2 },
             new() { Name = "floor-cracked", Variants = 4, Block = 2 },
@@ -366,8 +357,8 @@ public static class TilesetCatalog
             new() { Name = "tunnel", Variants = 3, Surface = Surface.Grass },
             new() { Name = "steps" },
 
-            // Walls: the top of one seen from above, then the two rows of its face, with the crest
-            // and the niche in the upper row; and the banks of earth where a tunnel's come down.
+            // Walls: the top seen from above, then the two rows of its face, with the crest and niche in
+            // the upper row; plus the earth banks where a tunnel broke through.
             new() { Name = "wall-top", Variants = 2, Solid = true },
             new() { Name = "wall-face", Variants = 3, Solid = true },
             new() { Name = "wall-crest", Solid = true },
@@ -376,7 +367,7 @@ public static class TilesetCatalog
             new() { Name = "earth-top", Variants = 2, Solid = true },
             new() { Name = "earth-face", Variants = 2, Solid = true },
 
-            // Detail, drawn over the floor. The cobwebs go in a room's top left and top right corners.
+            // Detail, drawn over the floor. Cobwebs go in a room's top left and top right corners.
             new() { Name = "coins", Variants = 3 },
             new() { Name = "rubble", Variants = 2, Solid = true },
             new() { Name = "debris", Variants = 2 },
@@ -390,7 +381,7 @@ public static class TilesetCatalog
     private static readonly Dictionary<string, TilesetDefinition> ById = new();
 
     /// <summary>Indexes every tileset and checks each one.</summary>
-    /// <remarks>Throws on purpose, so a broken tileset is found when the game starts and not on the map that uses it.</remarks>
+    /// <remarks>Throws on purpose, so a broken tileset is found at startup and not on the map that uses it.</remarks>
     static TilesetCatalog()
     {
         foreach (TilesetDefinition tileset in new[] { Questeria, Ship, Interior, Crypt, Forest, Meadow, Mirewood, Quarry, Keep, Vault })
@@ -401,9 +392,6 @@ public static class TilesetCatalog
         }
     }
 
-    /// <summary>Looks a tileset up by id.</summary>
-    /// <param name="id">What map files call it.</param>
-    /// <param name="tileset">The tileset, if there's one called that.</param>
-    /// <returns>True if there is.</returns>
+    /// <summary>Looks up a tileset by its map file id.</summary>
     public static bool TryGet(string id, out TilesetDefinition tileset) => ById.TryGetValue(id ?? string.Empty, out tileset);
 }

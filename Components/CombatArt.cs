@@ -8,31 +8,28 @@ using LegendQuest.Combat;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The fight's three sheets (the ability icons, the condition icons and hud.png), loaded once and
-/// checked against CombatIcons, with the ways the fight's screen draws from them: a named piece, an
-/// icon, a face cut off someone's sheet into a portrait's well.
+/// Loads the three combat sheets (ability icons, condition icons and hud.png), checks them against
+/// CombatIcons, and draws pieces, icons and portrait faces from them.
 /// </summary>
 /// <remarks>
-/// Everything the hotbar, the turn order and the frame of whoever's turn it is share, so they draw
-/// the same art the same way. All of it is pixel art, blown up by whole steps, so it goes in a point
-/// sampled batch.
+/// Shared by the hotbar, turn order and active-character frame so they all draw the same way.
+/// Pixel art, so use a point-sampled batch.
 /// </remarks>
 public class CombatArt
 {
-    /// <summary>A person's face on their sheet: the head and shoulders of the standing frame facing you, the same crop the party's cards use. It's the size of a portrait's well.</summary>
+    /// <summary>Face crop on a standard character sheet (head and shoulders, front-facing). Same size as a portrait slot.</summary>
     public static readonly Rectangle Bust = new(4, 3, 24, 26);
 
-    /// <summary>The ability icons' sheet.</summary>
+    /// <summary>Ability icon sheet.</summary>
     public Texture2D Abilities { get; private set; }
 
-    /// <summary>The condition icons' sheet.</summary>
+    /// <summary>Condition icon sheet.</summary>
     public Texture2D Conditions { get; private set; }
 
-    /// <summary>hud.png: the frames, the pips, the bars, the sigil, the rings and what flies.</summary>
+    /// <summary>hud.png: frames, pips, bars, sigil, rings and projectiles.</summary>
     public Texture2D Hud { get; private set; }
 
-    /// <summary>Loads the three sheets and checks each is the size CombatIcons expects.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads the three sheets and checks their sizes against CombatIcons.</summary>
     public void LoadContent(ContentManager content)
     {
         Abilities = Load(content, CombatIcons.AbilitySheet);
@@ -40,36 +37,30 @@ public class CombatArt
         Hud = Load(content, CombatIcons.HudSheet);
     }
 
-    /// <summary>Draws a frame of a piece of hud.png, its top left at a point.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled, deferred.</param>
-    /// <param name="piece">The piece, by name.</param>
-    /// <param name="at">Its top left, in screen pixels.</param>
-    /// <param name="scale">How much it's blown up.</param>
-    /// <param name="colour">What to multiply it by.</param>
-    /// <param name="frame">Which frame, for a piece with more than one.</param>
+    /// <summary>Draws a named piece of hud.png with its top left at a point.</summary>
+    /// <param name="spriteBatch">Point-sampled, deferred batch.</param>
+    /// <param name="piece">Piece name.</param>
+    /// <param name="at">Top left, in screen pixels.</param>
+    /// <param name="scale">Draw scale.</param>
+    /// <param name="colour">Tint.</param>
+    /// <param name="frame">Frame index, for pieces with more than one.</param>
     public void Piece(SpriteBatch spriteBatch, string piece, Vector2 at, float scale, Color colour, int frame = 0) =>
         spriteBatch.Draw(Hud, at, CombatIcons.Piece(piece, frame), colour, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-    /// <summary>Draws an ability's icon.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled, deferred.</param>
-    /// <param name="source">The icon on the ability sheet (CombatIcons.Ability).</param>
-    /// <param name="at">Its top left, in screen pixels.</param>
-    /// <param name="scale">How much it's blown up.</param>
-    /// <param name="colour">What to multiply it by: white, or grey for one that can't be used.</param>
+    /// <summary>Draws an ability icon.</summary>
+    /// <param name="spriteBatch">Point-sampled, deferred batch.</param>
+    /// <param name="source">Icon rectangle on the ability sheet (CombatIcons.Ability).</param>
+    /// <param name="at">Top left, in screen pixels.</param>
+    /// <param name="scale">Draw scale.</param>
+    /// <param name="colour">Tint: white, or grey if it can't be used.</param>
     public void Ability(SpriteBatch spriteBatch, Rectangle source, Vector2 at, float scale, Color colour) =>
         spriteBatch.Draw(Abilities, at, source, colour, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-    /// <summary>Draws a condition's icon.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled, deferred.</param>
-    /// <param name="condition">Which condition.</param>
-    /// <param name="at">Its top left, in screen pixels.</param>
-    /// <param name="scale">How much it's blown up.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws a condition icon.</summary>
     public void Condition(SpriteBatch spriteBatch, ConditionId condition, Vector2 at, float scale, float alpha) =>
         spriteBatch.Draw(Conditions, at, CombatIcons.Condition(condition), Color.White * alpha, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-    /// <summary>Where someone's face is on their sheet.</summary>
-    /// <param name="shape">The shape of their sheet's frames.</param>
+    /// <summary>Returns the face rectangle on a character's sheet.</summary>
     public static Rectangle FaceOf(WalkerShape shape)
     {
         if (shape.Frame == WalkerShape.Person.Frame) return Bust;

@@ -14,47 +14,46 @@ using SupportView = LegendQuest.Combat.Realtime.SupportView;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// A fight's supports on the screen: their figures behind the party with a banner over each and its
-/// ring filling to the next time it acts, and what their shots and nets look like.
+/// Support allies in a fight: their sprites behind the party, a banner over each with a ring filling
+/// up to their next action, and their shot and net visuals.
 /// </summary>
 /// <remarks>
 /// Story/11-combat.md §5.4. A support is drawn as whoever the encounter says (EncounterSupport.Figure):
-/// one of the party sitting the fight out, someone standing in the room, or a figure made for it (an
-/// origin, the cast, an enemy, a creature, a townsfolk sheet, or someone a zone puts down elsewhere).
-/// Each stands on the band's back edge behind the party (BattleArena.SupportSpot, spread along the
-/// edge), those in the room walking there and the rest fading in. Its banner says what it does, lit
-/// for a moment when it acts and dim once a script's stood it down; its ring fills to its next turn,
-/// or for one holding out for something (Sera at the crystal) to the end of the hold. When it acts,
-/// its figure swings or shoots, an arrow flies if it shoots, and its name pops over it; the blow
-/// lands with the arrow. Nobody can hit a support, so nothing is drawn under one.
+/// a benched party member, an NPC in the room, or a sprite made for it (an origin, cast member, enemy,
+/// creature, townsfolk sheet, or an NPC from another zone). They stand along the back edge of the
+/// fight band behind the party (BattleArena.SupportSpot); room NPCs walk there, the rest fade in. The
+/// banner says what it does, lights up briefly when it acts, and dims when a script stands it down.
+/// The ring fills to its next turn, or to the end of a hold (Sera at the crystal). When it acts, the
+/// sprite swings or shoots, an arrow flies if it shoots, and its name pops up; damage lands with the
+/// arrow. Supports can't be hit, so nothing is drawn under them.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How far over a support's head its banner sits, in screen pixels.</summary>
+    /// <summary>Height of a support's banner above its head, in screen pixels.</summary>
     private const int SupportBannerRise = 14;
 
-    /// <summary>The room kept between a support's banner or name and the HUD's frames it's moved off, in screen pixels.</summary>
+    /// <summary>Gap kept between a support's banner or name and the HUD frames, in screen pixels.</summary>
     private const int HudClear = 6;
 
-    /// <summary>How far apart along the back edge two supports stand, in world pixels.</summary>
+    /// <summary>Spacing between supports along the back edge, in world pixels.</summary>
     private const float SupportSpacing = 22f;
 
-    /// <summary>How long a support's banner stays lit after it acts.</summary>
+    /// <summary>How long a banner stays lit after the support acts, in ms.</summary>
     private const int SupportLitMs = 700;
 
-    /// <summary>Each support's figure, by the support's id.</summary>
+    /// <summary>Support sprites by support id.</summary>
     private readonly Dictionary<string, WalkerSprite> _supportFigures = new();
 
-    /// <summary>Where each figure that was standing in the room before it was a support stood, to go back to.</summary>
+    /// <summary>Original positions of room NPCs used as supports, so they can walk back.</summary>
     private readonly Dictionary<WalkerSprite, Vector2> _supportHomes = new();
 
-    /// <summary>When a support's shot lands on each foe it's flying at, by the foe's id, for its blow to land with it.</summary>
+    /// <summary>When each support shot lands, by target foe id, so the damage lands with it.</summary>
     private readonly Dictionary<string, float> _supportShot = new();
 
-    /// <summary>A support's banner as it's drawn: who, what it says, its icon, whether it's lit, and its ring.</summary>
+    /// <summary>A support banner for drawing: id, text, icon, whether it's lit, and ring progress.</summary>
     private sealed record SupportBannerView(string Id, string Line, Rectangle? Icon, bool Lit, float? Progress);
 
-    /// <summary>Puts each support's figure at its place behind the party: one standing in the room walks there, any other fades in on it.</summary>
+    /// <summary>Moves each support sprite to its spot behind the party. Room NPCs walk there; others fade in.</summary>
     private void PlaceSupports()
     {
         _supportFigures.Clear();
@@ -86,7 +85,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>The supports go: those who were standing in the room back where they stood, and the rest with the fight's other figures.</summary>
+    /// <summary>Removes the supports. Room NPCs go back to where they stood; the rest leave with the other fight sprites.</summary>
     private void PackSupportsAway()
     {
         foreach ((WalkerSprite walker, Vector2 home) in _supportHomes)
@@ -101,7 +100,7 @@ public partial class ExploreScreen
         _supportShot.Clear();
     }
 
-    /// <summary>The figure a support is drawn as: one of the party sitting it out, someone in the room who isn't fighting, or one made for it; null if there's nobody to draw.</summary>
+    /// <summary>The sprite for a support: a benched party member, a non-fighting room NPC, or a new sprite. Null if there's nobody to draw.</summary>
     /// <param name="figure">EncounterSupport.Figure.</param>
     private WalkerSprite SupportFigure(string figure)
     {
@@ -115,7 +114,7 @@ public partial class ExploreScreen
         return MadeFigure(figure) is WalkerSprite made ? Spawn(made) : null;
     }
 
-    /// <summary>A figure made for someone who isn't anyone in the room: an origin as they'd be dressed, one of the cast, an enemy, a creature, a townsfolk sheet, or someone a zone puts down elsewhere, each with their imported picture if they've one.</summary>
+    /// <summary>Builds a sprite for a support who isn't in the room: an origin in their gear, cast member, enemy, creature, townsfolk sheet, or an NPC from another zone, using their imported sprite if they have one.</summary>
     private WalkerSprite MadeFigure(string figure)
     {
         if (Origins.Exists(figure)) return GuestWalker(figure);
@@ -133,8 +132,8 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Every support's banner as it's drawn: lit for a moment as it acts, its ring filling to its next turn (or to the end of the hold, for one holding out).</summary>
-    /// <remarks>Its line is who they are, and only while it's lit what they did: a long line up the whole fight sat across the middle of it.</remarks>
+    /// <summary>All support banners for drawing: lit briefly when acting, ring filling to the next turn (or the end of a hold).</summary>
+    /// <remarks>The text is their name, plus what they did only while lit. A long line showing the whole fight covered the middle of the screen.</remarks>
     private List<SupportBannerView> SupportBanners()
     {
         var views = new List<SupportBannerView>();
@@ -152,7 +151,7 @@ public partial class ExploreScreen
         return views;
     }
 
-    /// <summary>A support of the encounter by its id, or null.</summary>
+    /// <summary>The encounter's support with this id, or null.</summary>
     private EncounterSupport SupportOf(string id)
     {
         foreach (EncounterSupport support in _encounter.Supports)
@@ -160,7 +159,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>The icon on a support's banner: a net for one that holds a foe, a bow for one that shoots, the spell for fire or light, a blade for anything else; none for one with nothing to do.</summary>
+    /// <summary>Banner icon: a net for holding a foe, a bow for shooting, the spell icon for fire or light, a blade otherwise, none if it does nothing.</summary>
     private static Rectangle? SupportIcon(SupportAbility ability)
     {
         if (ability is null) return null;
@@ -175,7 +174,7 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Where a support's banner goes over its figure, on screen, kept inside the screen's edges and off the HUD's frames.</summary>
+    /// <summary>Where a support's banner goes over its sprite on screen, kept on screen and off the HUD frames.</summary>
     private Rectangle SupportBannerOver(WalkerSprite walker, SupportBannerView view)
     {
         Vector2 head = HeadOnScreen(walker);
@@ -185,9 +184,9 @@ public partial class ExploreScreen
         return ClearOfHud(new Rectangle(x, (int)(head.Y - SupportBannerRise - SupportBanner.Height), width + extra, SupportBanner.Height), extra);
     }
 
-    /// <summary>A box drawn over the room moved off whatever HUD frame it would sit on: under a frame in the top half of the screen, over one in the bottom half (the hotbar), several times over if moving it lands it on another (a frame, its cast bar, its auras).</summary>
-    /// <param name="box">Where it would go, in screen pixels.</param>
-    /// <param name="trim">How much of its width is for the box's own use and comes off what's returned (a banner's ring).</param>
+    /// <summary>Moves a box off any HUD frame it overlaps: below frames in the top half, above frames in the bottom half (the hotbar). Repeats if the move lands it on another frame, cast bar or aura row.</summary>
+    /// <param name="box">The box, in screen pixels.</param>
+    /// <param name="trim">Width the box keeps for itself (a banner's ring), taken off the result.</param>
     private Rectangle ClearOfHud(Rectangle box, int trim = 0)
     {
         if (_hudView is not null)
@@ -204,7 +203,7 @@ public partial class ExploreScreen
         return box;
     }
 
-    /// <summary>Where a support's name pops up when it acts, in world pixels: over its banner, kept on the screen, and under the banner instead if over it would be on a HUD frame.</summary>
+    /// <summary>Where a support's name pops up when it acts, in world pixels: above its banner, on screen, or below the banner if above would hit a HUD frame.</summary>
     private Vector2 SupportNameAt(WalkerSprite by, string id, string name)
     {
         Vector2 size = _popups.WordSize(name);
@@ -224,7 +223,7 @@ public partial class ExploreScreen
         return _camera.ToWorld(at);
     }
 
-    /// <summary>Draws the banners over the supports' figures. Goes in the point sampled screen batch.</summary>
+    /// <summary>Draws the banner art over the supports. Goes in the point-sampled screen batch.</summary>
     private void DrawSupportBannersArt(SpriteBatch spriteBatch, IReadOnlyList<SupportBannerView> views, float alpha)
     {
         foreach (SupportBannerView view in views)
@@ -234,7 +233,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Writes the lines on the banners over the supports' figures. Goes in the linear sampled screen batch.</summary>
+    /// <summary>Draws the banner text over the supports. Goes in the linear-sampled screen batch.</summary>
     private void DrawSupportBannersWords(SpriteBatch spriteBatch, IReadOnlyList<SupportBannerView> views, float alpha)
     {
         foreach (SupportBannerView view in views)
@@ -244,7 +243,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>A support acting: its figure swings or shoots at the one it's aimed at, an arrow flies if it shoots (the blow lands with it), a net or a blessing falls if that's what it does, and its name pops over it.</summary>
+    /// <summary>Plays a support's action: the sprite swings or shoots at its target, an arrow flies if it shoots (damage lands with it), a net or buff appears if that's what it does, and its name pops up.</summary>
     private void CueSupport(BattleEvent happened)
     {
         EncounterSupport support = SupportOf(happened.ActorId);
@@ -271,7 +270,7 @@ public partial class ExploreScreen
         if (happened.TargetId is string foe) _supportShot[foe] = _shownMs + SupportFlightSeconds * 1000f;
     }
 
-    /// <summary>Whether a support's ability is something shot from where it stands, so an arrow flies: its line names an arrow, a bow, a bolt or a crossbow.</summary>
+    /// <summary>Whether a support shoots from where it stands (so an arrow flies): its text mentions an arrow, bow, bolt or crossbow.</summary>
     private static bool Shoots(string text)
     {
         if (text is null) return false;
@@ -280,6 +279,6 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>The words in a support's line that mean it shoots.</summary>
+    /// <summary>Words in a support's text that mean it shoots.</summary>
     private static readonly string[] ShotWords = { "arrow", "bow", "bolt", "crossbow" };
 }

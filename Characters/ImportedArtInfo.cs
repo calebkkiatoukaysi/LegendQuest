@@ -3,31 +3,30 @@ using System;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// What tools/import_character.py wrote beside one imported picture, in its .json: how big the
-/// picture is, where the feet are in it, the box round the head for the portraits, the build and
-/// the kind it was cut as, and how big the picture from ChatGPT was before it was cut.
+/// The .json tools/import_character.py writes next to each imported picture: size, feet position,
+/// head box for portraits, build, kind, and the original ChatGPT image size.
 /// </summary>
 /// <remarks>
-/// Every number is in the picture's own pixels, where a standard adult is ImportedArt.FileHeight
-/// tall from the top of the head to the feet. The feet are the middle of the soles, so the picture
-/// is drawn from there. Read once, as the game starts, and checked then.
+/// All numbers are in the picture's pixels, where a standard adult is ImportedArt.FileHeight tall.
+/// The feet point is the middle of the soles, and the picture is drawn from there. Read and checked
+/// at startup.
 /// </remarks>
-/// <param name="Id">Whose picture it is, which is the file's name as well.</param>
-/// <param name="Build">The build it was scaled as: small, stout, standard, lean or big.</param>
-/// <param name="Kind">Whether it's a person or a creature.</param>
-/// <param name="Size">How wide and tall the picture is.</param>
-/// <param name="Feet">Where the feet are: across, and down to the bottom of the soles.</param>
-/// <param name="Head">The box round the head, from the top of it to the neck: left, top, width, height.</param>
-/// <param name="Source">How wide and tall the picture from ChatGPT was.</param>
+/// <param name="Id">Whose picture it is. Also the file name.</param>
+/// <param name="Build">Build it was scaled as: small, stout, standard, lean or big.</param>
+/// <param name="Kind">Person or creature.</param>
+/// <param name="Size">Picture width and height.</param>
+/// <param name="Feet">Feet position: x, and y at the bottom of the soles.</param>
+/// <param name="Head">Head box from the top of the head to the neck: left, top, width, height.</param>
+/// <param name="Source">Width and height of the original ChatGPT image.</param>
 public sealed record ImportedArtInfo(string Id, string Build, string Kind, int[] Size, float[] Feet, int[] Head, int[] Source)
 {
-    /// <summary>The builds a picture can be cut as.</summary>
+    /// <summary>Valid builds.</summary>
     private static readonly string[] Builds = { "small", "stout", "standard", "lean", "big" };
 
-    /// <summary>Whether it's a creature, whose shadow goes by its length rather than its height.</summary>
+    /// <summary>Whether it's a creature. A creature's shadow is based on its length instead of height.</summary>
     public bool Creature => Kind == "creature";
 
-    /// <summary>What's wrong with it, or null if it's well formed: a build and a kind there are, a size, feet inside the picture, a head box with some size inside it too, and the size of the picture it came from.</summary>
+    /// <summary>Returns what's wrong with it, or null if it's valid.</summary>
     public string Problem()
     {
         if (Array.IndexOf(Builds, Build) < 0) return $"has the build {Build}, which isn't one of {string.Join(", ", Builds)}";

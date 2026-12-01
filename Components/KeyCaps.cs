@@ -7,44 +7,42 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// A row of keys drawn as key caps, with the letters on them, and the mouse drawn as a mouse with
-/// the button that's meant lit. The tutorial's cards and HOW TO PLAY show their keys with it.
+/// Draws a row of keys as key caps with their labels, and the mouse as a mouse with the right
+/// button lit. Used by the tutorial cards and HOW TO PLAY.
 /// </summary>
 /// <remarks>
-/// keycaps.png is one cap, nine-sliced so it's as wide as what's written on it, then three mice:
-/// the left button lit, the right, and the wheel. A key's name in a tip is what's written on its
-/// cap ("E", "TAB", "F1-F4"); Click, RightClick and Wheel are the mouse. The caps are art, so they
-/// go in a point sampled batch, and the letters in a linear one after, the same split as the party's
-/// cards and their names. The letters are ink with no shadow, the way the d20's number is, since a
-/// shadow on ivory only smudges it.
+/// keycaps.png has one cap (nine-sliced to fit its label) and three mice: left button lit, right,
+/// and wheel. A key's name is the text on its cap ("E", "TAB", "F1-F4"); Click, RightClick and
+/// Wheel are the mouse. Caps draw in a point-sampled batch and labels in a linear one after. Labels
+/// are ink with no shadow, like the d20's numbers, since a shadow on ivory just smudges.
 /// </remarks>
 public class KeyCaps
 {
-    /// <summary>The key name that's a click of the mouse's left button, drawn as the mouse with it lit.</summary>
+    /// <summary>Key name for a left click, drawn as the mouse with the left button lit.</summary>
     public const string Click = "CLICK";
 
-    /// <summary>The key name that's a click of the right button.</summary>
+    /// <summary>Key name for a right click.</summary>
     public const string RightClick = "RIGHT CLICK";
 
-    /// <summary>The key name that's the mouse wheel.</summary>
+    /// <summary>Key name for the mouse wheel.</summary>
     public const string Wheel = "WHEEL";
 
-    /// <summary>One frame of keycaps.png, in art pixels, and the cap's nine-slice corner. Have to match KEYCAP and KEYCAP_CORNER in tools/generate_ui.py.</summary>
+    /// <summary>Frame size in keycaps.png (art pixels) and the cap's nine-slice corner. Must match KEYCAP and KEYCAP_CORNER in tools/generate_ui.py.</summary>
     private const int FrameSize = 14;
     private const int CornerSize = 5;
 
-    /// <summary>How much the art is blown up, the same as the buttons and the world.</summary>
+    /// <summary>Draw scale. Same as the buttons and the world.</summary>
     private const float Scale = 3f;
 
-    /// <summary>The rows of a cap's face, top and bottom, in art pixels: the letters go in the middle of these, not on the lip under them.</summary>
+    /// <summary>Top and bottom rows of the cap face, in art pixels. Labels center on this, not on the lip below.</summary>
     private const int FaceTop = 1;
     private const int FaceBottom = 9;
 
-    /// <summary>The room either side of the letters on a cap, and between one cap and the next, in screen pixels.</summary>
+    /// <summary>Padding beside the label on a cap, and the gap between caps, in screen pixels.</summary>
     private const float LetterRoom = 12f;
     private const float Gap = 8f;
 
-    /// <summary>The mice's frames on keycaps.png, after the cap's.</summary>
+    /// <summary>Mouse frame indexes in keycaps.png, after the cap.</summary>
     private static readonly Dictionary<string, int> MouseFrames = new()
     {
         [Click] = 1,
@@ -55,19 +53,18 @@ public class KeyCaps
     private Texture2D _sheet;
     private SpriteFont _font;
 
-    /// <summary>How tall a cap is on screen.</summary>
+    /// <summary>Cap height on screen.</summary>
     public static float Height => FrameSize * Scale;
 
-    /// <summary>Loads the caps and the font written on them.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads the cap sheet and the label font.</summary>
     public void LoadContent(ContentManager content)
     {
         _sheet = content.Load<Texture2D>("keycaps");
         _font = content.Load<SpriteFont>("spectral-detail");
     }
 
-    /// <summary>How wide a row of caps is on screen, gaps and all.</summary>
-    /// <param name="keys">The keys, by what's written on them.</param>
+    /// <summary>Width of a row of caps on screen, gaps included.</summary>
+    /// <param name="keys">Key labels.</param>
     /// <returns>The width, or 0 for no keys.</returns>
     public float Measure(IReadOnlyList<string> keys)
     {
@@ -76,11 +73,11 @@ public class KeyCaps
         return width;
     }
 
-    /// <summary>Draws the caps and the mice. Goes in a point sampled batch, before DrawLetters.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point-sampled, back to front.</param>
-    /// <param name="keys">The keys, by what's written on them.</param>
-    /// <param name="at">The top left of the row, in screen pixels.</param>
-    /// <param name="alpha">How far it's faded in, 0 to 1.</param>
+    /// <summary>Draws the caps and mice. Use a point-sampled batch, before DrawLetters.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled, back-to-front batch.</param>
+    /// <param name="keys">Key labels.</param>
+    /// <param name="at">Top left of the row, in screen pixels.</param>
+    /// <param name="alpha">Opacity, 0 to 1.</param>
     public void DrawCaps(SpriteBatch spriteBatch, IReadOnlyList<string> keys, Vector2 at, float alpha)
     {
         float x = MathF.Round(at.X);
@@ -102,11 +99,11 @@ public class KeyCaps
         }
     }
 
-    /// <summary>Writes each key's name on its cap. Goes in a linear sampled batch, after DrawCaps.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, back to front.</param>
-    /// <param name="keys">The keys, by what's written on them.</param>
-    /// <param name="at">The top left of the row, the same as DrawCaps had.</param>
-    /// <param name="alpha">How far it's faded in, 0 to 1.</param>
+    /// <summary>Draws each key's label on its cap. Use a linear-sampled batch, after DrawCaps.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, back-to-front batch.</param>
+    /// <param name="keys">Key labels.</param>
+    /// <param name="at">Top left of the row, same as passed to DrawCaps.</param>
+    /// <param name="alpha">Opacity, 0 to 1.</param>
     public void DrawLetters(SpriteBatch spriteBatch, IReadOnlyList<string> keys, Vector2 at, float alpha)
     {
         float x = MathF.Round(at.X);
@@ -124,7 +121,7 @@ public class KeyCaps
         }
     }
 
-    /// <summary>How wide one key is on screen: a mouse is its frame, and a cap is its letters with room either side, never narrower than its two corners.</summary>
+    /// <summary>Width of one key on screen. A mouse is its frame width; a cap is its label plus padding, at least two corners wide.</summary>
     private float Width(string key)
     {
         if (MouseFrames.ContainsKey(key)) return FrameSize * Scale;

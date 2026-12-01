@@ -4,17 +4,16 @@ using LegendQuest.Save;
 namespace LegendQuest.Tutorial;
 
 /// <summary>
-/// The tips for one game: which have been seen, whether they're wanted, the one that's up, and the
-/// ones waiting their turn.
+/// The tutorial tips for one game: which were seen, whether tips are on, the current one, and the
+/// queue.
 /// </summary>
 /// <remarks>
-/// Draws nothing; TutorialPanel shows whatever's Current and asks for the Next. A tip counts as seen
-/// the moment it comes up, not when it's put away, so quitting with one on screen doesn't bring it
-/// back. Seen is kept in the save (SaveData.Tips), so it's once a game, not once a session, and a
-/// new game on another slot teaches it all again. Tips that come at the same moment queue up and
-/// come one at a time; one that's done before its turn (you've already talked to someone) is
-/// dropped from the queue. A screen that shows tips makes one of these with its game and the
-/// settings, and a TutorialPanel to show them.
+/// Draws nothing. TutorialPanel shows Current and asks for Next. A tip counts as seen as soon as it
+/// shows, not when it's dismissed, so quitting with one on screen won't bring it back. Seen tips
+/// are in the save (SaveData.Tips), so it's once per game, not per session, and a new game teaches
+/// everything again. Tips that trigger at once queue up and show one at a time. One that's already
+/// done before its turn (you already talked to someone) is dropped. A screen that shows tips makes
+/// one of these with its game and settings, plus a TutorialPanel.
 /// </remarks>
 public sealed class Tutorials
 {
@@ -22,45 +21,43 @@ public sealed class Tutorials
     private readonly Settings _settings;
     private readonly List<TutorialTip> _waiting = new();
 
-    /// <summary>Whether the proof run has put a tip up for a shot, which comes up even though tips are quiet.</summary>
+    /// <summary>Whether the proof run has shown a tip for a picture. It shows even while tips are quiet.</summary>
     private bool _proofing;
 
-    /// <summary>When true no tip comes up by itself, whatever the settings say. The proof run turns this on, so its shots are the same as they were and nothing waits on a press it can't make.</summary>
+    /// <summary>When true, no tip shows on its own regardless of settings. The proof run sets this so its pictures stay the same and nothing waits on a key press it can't make.</summary>
     public static bool Quiet { get; set; }
 
-    /// <summary>Gets the tips ready for a game.</summary>
-    /// <param name="game">The game, whose save keeps which tips have been seen.</param>
-    /// <param name="settings">The settings, for TUTORIAL TIPS on the options. Read every time, so switching it takes effect at once.</param>
+    /// <summary>Sets up the tips for a game.</summary>
+    /// <param name="game">The game. Its save tracks which tips were seen.</param>
+    /// <param name="settings">The settings, for the TUTORIAL TIPS option. Read every time so changes apply right away.</param>
     public Tutorials(SaveData game, Settings settings)
     {
         _game = game;
         _settings = settings;
     }
 
-    /// <summary>Whether tips are wanted: TUTORIAL TIPS is on and the proof run isn't going, or the proof run has put one up.</summary>
+    /// <summary>Whether tips are on: TUTORIAL TIPS is on and it's not a proof run, or the proof run has shown one.</summary>
     public bool On => _proofing || (!Quiet && _settings.TutorialTips);
 
-    /// <summary>The tip that's up, or null.</summary>
+    /// <summary>The tip currently showing, or null.</summary>
     public TutorialTip Current { get; private set; }
 
-    /// <summary>What the game has to put in the tips' slots now, by slot name: your class's way of filling Focus, under "focus". A screen sets it before the tip comes up.</summary>
+    /// <summary>Current values for the tip slots, by slot name (like your class's Focus under "focus"). A screen sets this before the tip shows.</summary>
     public Dictionary<string, string> Filling { get; } = new();
 
-    /// <summary>A tip's body with its slots filled from Filling, or its own defaults.</summary>
-    /// <param name="tip">The tip.</param>
+    /// <summary>A tip's body with slots filled from Filling, or its defaults.</summary>
     public string Words(TutorialTip tip) => tip.Words(Filling);
 
-    /// <summary>How many tips have been seen in this game, for the tip that says where they all are.</summary>
+    /// <summary>How many tips were seen this game, for the tip that says where they all are.</summary>
     public int SeenCount => _game.Tips.Count;
 
-    /// <summary>Whether a tip has been seen in this game, or what it teaches has been done.</summary>
-    /// <param name="tipId">The tip's id in TutorialCatalog.</param>
+    /// <summary>Whether a tip was seen this game, or what it teaches was already done.</summary>
     public bool Seen(string tipId) => _game.Tips.Contains(tipId);
 
-    /// <summary>Puts a tip in line to come up, unless tips are off, it's been seen, or it's up or waiting already. Safe to call every frame the moment holds.</summary>
+    /// <summary>Queues a tip, unless tips are off, it was seen, or it's already showing or queued. Safe to call every frame.</summary>
     /// <param name="tipId">The tip's id in TutorialCatalog.</param>
-    /// <returns>True if it was put in line.</returns>
-    /// <exception cref="System.ArgumentException">There's no tip with that id, which means a typo where it's called.</exception>
+    /// <returns>True if it was queued.</returns>
+    /// <exception cref="System.ArgumentException">No tip has that id, so there's a typo where it's called.</exception>
     public bool Show(string tipId)
     {
         TutorialTip tip = TutorialCatalog.Get(tipId);
@@ -70,10 +67,10 @@ public sealed class Tutorials
         return true;
     }
 
-    /// <summary>Says you've done what a tip teaches: it counts as seen, it's put away if it's up, and it's dropped if it's waiting.</summary>
-    /// <remarks>Counted even with tips off, so switching them back on doesn't teach you something you've already shown you know.</remarks>
+    /// <summary>Marks what a tip teaches as done: it counts as seen, it's dismissed if showing, and dropped if queued.</summary>
+    /// <remarks>Counted even with tips off, so turning them back on won't teach something you already know.</remarks>
     /// <param name="tipId">The tip's id in TutorialCatalog.</param>
-    /// <exception cref="System.ArgumentException">There's no tip with that id.</exception>
+    /// <exception cref="System.ArgumentException">No tip has that id.</exception>
     public void Complete(string tipId)
     {
         TutorialTip tip = TutorialCatalog.Get(tipId);
@@ -82,8 +79,8 @@ public sealed class Tutorials
         if (Current == tip) Dismiss();
     }
 
-    /// <summary>Brings the next tip in line up, now there's room, and counts it as seen.</summary>
-    /// <returns>The tip, or null if one's up already, none is waiting, or tips are off (when the line is dropped).</returns>
+    /// <summary>Shows the next queued tip if there's room, and marks it seen.</summary>
+    /// <returns>The tip, or null if one is already showing, none are queued, or tips are off (which clears the queue).</returns>
     public TutorialTip Next()
     {
         if (!On)
@@ -99,22 +96,21 @@ public sealed class Tutorials
         return Current;
     }
 
-    /// <summary>Puts away the tip that's up: GOT IT, a click, or its time running out.</summary>
+    /// <summary>Dismisses the current tip: GOT IT, a click, or its timer running out.</summary>
     public void Dismiss()
     {
         Current = null;
         _proofing = false;
     }
 
-    /// <summary>Puts away the tip that's up and drops the line, for when tips are switched off.</summary>
+    /// <summary>Dismisses the current tip and clears the queue, for when tips are turned off.</summary>
     public void Clear()
     {
         _waiting.Clear();
         Dismiss();
     }
 
-    /// <summary>For the proof run, since tips are quiet in it: puts a tip first in line whatever Quiet and the settings say, so a shot can show its card. It goes the usual ways.</summary>
-    /// <param name="tipId">The tip's id in TutorialCatalog.</param>
+    /// <summary>For the proof run, where tips are quiet: puts a tip first in the queue regardless of Quiet and settings so a picture can show its card. It's dismissed the normal ways.</summary>
     internal void ProofShow(string tipId)
     {
         TutorialTip tip = TutorialCatalog.Get(tipId);

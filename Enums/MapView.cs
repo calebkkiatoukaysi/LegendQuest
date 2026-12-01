@@ -1,13 +1,13 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Which of the two maps the map screen, or the zone map, is showing.
+/// Which of the two maps the map screen or zone map shows.
 /// </summary>
 public enum MapView
 {
-    /// <summary>The map you're on, as much of it as you've seen; on the zone map, the zone's rooms.</summary>
+    /// <summary>The current map, as much as you've seen. On the zone map, the zone's rooms.</summary>
     Here,
 
-    /// <summary>Every place you've been, and the roads between them.</summary>
+    /// <summary>Every place you've visited, and the roads between them.</summary>
     World,
 }

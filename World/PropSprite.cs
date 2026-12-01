@@ -8,55 +8,55 @@ using LegendQuest.Collisions;
 namespace LegendQuest.World;
 
 /// <summary>
-/// One prop on the map: its picture, where it stands, and the floor under it nobody can walk through.
+/// One prop on the map: its image, position, and the floor under it that can't be walked through.
 /// </summary>
 /// <remarks>
-/// The Black Box's LobbyProp, reading what it is from a PropDefinition instead of being told in code.
-/// A prop is drawn from its painted picture, Content/Props/Painted/(id).png, if
-/// tools/rooms/paint_props.py has painted one: the same frames, each PaintedTexels times the size of
-/// the old picture's, drawn that many times smaller, so it's one texel to a screen pixel in a room and
-/// stands exactly where the old one did. Otherwise it's the old picture, a texel to a world pixel.
+/// The Black Box's LobbyProp, but reading its setup from a PropDefinition instead of code. Uses the
+/// painted image, Content/Props/Painted/(id).png, if tools/rooms/paint_props.py has made one: same
+/// frames, each PaintedTexels times the old image's size, drawn that many times smaller, so it's one
+/// texel per screen pixel in a room and stands exactly where the old one did. Otherwise it uses the
+/// old image, one texel per world pixel.
 /// </remarks>
 public class PropSprite
 {
-    /// <summary>Texels to a world pixel in a painted prop's picture: a room's 4 screen pixels to a world pixel.</summary>
+    /// <summary>Texels per world pixel in a painted prop image: a room's 4 screen pixels per world pixel.</summary>
     public const int PaintedTexels = 4;
 
     private Texture2D _texture;
 
-    /// <summary>Texels to a world pixel in the picture it's drawn from: PaintedTexels, or 1 for an old one.</summary>
+    /// <summary>Texels per world pixel in the loaded image: PaintedTexels, or 1 for an old one.</summary>
     private int _texels = 1;
 
-    /// <summary>What kind of prop it is.</summary>
+    /// <summary>The prop's definition.</summary>
     public PropDefinition Definition { get; }
 
-    /// <summary>The middle of its bottom edge, in world pixels.</summary>
+    /// <summary>Middle of its bottom edge, in world pixels.</summary>
     public Vector2 Foot { get; }
 
     /// <summary>When it's on the map.</summary>
     public MapPresence Presence { get; }
 
-    /// <summary>The floor it takes up: none for things you can walk through, one box for most, and two for an arch, one each side of the way through.</summary>
+    /// <summary>Floor it blocks: none for walk-through props, one box for most, and two for an arch (one each side of the gap).</summary>
     public IReadOnlyList<BoundingRectangle> Footprints { get; }
 
-    /// <summary>How far it's been moved off its foot, in world pixels. Only the arrival moves anything: the ship sailing in, and its near rail with the gangplank going with it.</summary>
+    /// <summary>Offset from its foot, in world pixels. Only the arrival moves props: the ship sailing in, with its near rail and gangplank.</summary>
     public Vector2 Offset { get; set; }
 
-    /// <summary>Which of its pictures to draw: 0 is shut (or up, or asleep), 1 is open. The ship and the gangplank have more, which the arrival steps through.</summary>
+    /// <summary>Which frame to draw: 0 is closed (or up, or asleep), 1 is open. The ship and gangplank have more, which the arrival steps through.</summary>
     public int Frame { get; set; }
 
-    /// <summary>How big one of its pictures is, in world (art) pixels. Only known once it's loaded.</summary>
+    /// <summary>Size of one frame in world (art) pixels. Only known after loading.</summary>
     public Point Size => new(_texture.Width / Definition.Frames / _texels, _texture.Height / _texels);
 
-    /// <summary>The fill grey tools/placeholders.py paints its stand-ins with.</summary>
+    /// <summary>The fill grey tools/placeholders.py uses for its stand-ins.</summary>
     private static readonly Color PlaceholderFill = new(200, 196, 190);
 
-    /// <summary>Which loaded pictures are placeholders, worked out once each.</summary>
+    /// <summary>Cache of which loaded images are placeholders.</summary>
     private static readonly Dictionary<Texture2D, bool> Placeholders = new();
 
     /// <summary>
-    /// Whether the picture is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT to
-    /// paint it), rather than real art: most of what's painted in it is the placeholder's fill grey.
+    /// Whether the image is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT art)
+    /// instead of real art: most of its painted pixels are the placeholder grey.
     /// </summary>
     public bool IsPlaceholder
     {
@@ -79,7 +79,7 @@ public class PropSprite
         }
     }
 
-    /// <summary>Puts a prop where the map says.</summary>
+    /// <summary>Places a prop where the map says.</summary>
     /// <param name="placed">The prop and its foot, from the map.</param>
     public PropSprite(MapProp placed)
     {
@@ -97,7 +97,7 @@ public class PropSprite
         }
         else if (size != Point.Zero)
         {
-            // An arch: a box each side of the way through.
+            // An arch: one box each side of the gap.
             float side = (size.X - Definition.Gap) / 2f;
             footprints.Add(new BoundingRectangle(left, top, side, size.Y));
             footprints.Add(new BoundingRectangle(Foot.X + Definition.Gap / 2f, top, side, size.Y));
@@ -106,8 +106,8 @@ public class PropSprite
         Footprints = footprints;
     }
 
-    /// <summary>Loads the picture: the painted one if there is one, else the old one.</summary>
-    /// <remarks>Throws if the picture doesn't split evenly into its frames. That means the painter and PropCatalog don't match.</remarks>
+    /// <summary>Loads the image: the painted one if it exists, otherwise the old one.</summary>
+    /// <remarks>Throws if the image doesn't split evenly into its frames, which means the painter and PropCatalog don't match.</remarks>
     /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content)
     {
@@ -126,13 +126,13 @@ public class PropSprite
             throw new InvalidOperationException($"{(_texels == 1 ? Definition.Texture : painted)}.png is {_texture.Width} x {_texture.Height}, which doesn't split into {Definition.Frames} pictures of whole world pixels. Run tools/rooms/paint_props.py.");
     }
 
-    /// <summary>Where a prop's painted picture is: Props/(id) becomes Props/Painted/(id).</summary>
-    /// <param name="texture">The prop's own picture, by content name.</param>
+    /// <summary>Content name of a prop's painted image: Props/(id) becomes Props/Painted/(id).</summary>
+    /// <param name="texture">The prop's original image content name.</param>
     public static string PaintedTexture(string texture) =>
         texture.StartsWith("Props/", StringComparison.Ordinal) ? "Props/Painted/" + texture["Props/".Length..] : texture;
 
-    /// <summary>Where it sorts on its map: behind everyone if it's on a wall, under everyone if it's lying on the ground, otherwise by how far down the map its foot is.</summary>
-    /// <param name="mapHeight">How tall the map is, in world pixels.</param>
+    /// <summary>Sort depth on its map: behind everyone if on a wall, under everyone if on the ground, otherwise by how far down the map its foot is.</summary>
+    /// <param name="mapHeight">Map height in world pixels.</param>
     public float Layer(float mapHeight) => Definition.Placement switch
     {
         PropPlacement.Wall => Layers.WorldWall,
@@ -140,10 +140,10 @@ public class PropSprite
         _ => Layers.OnFloor(Foot.Y + Offset.Y - Definition.SortRise, mapHeight),
     };
 
-    /// <summary>Draws the prop, standing on its foot.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in world space. Point-sampled.</param>
-    /// <param name="layerDepth">Where it sorts.</param>
-    /// <param name="tint">What to multiply it by: white on the map itself, the paper colour on the map screen.</param>
+    /// <summary>Draws the prop standing on its foot.</summary>
+    /// <param name="spriteBatch">The SpriteBatch, in world space. Point-sampled.</param>
+    /// <param name="layerDepth">Sort depth.</param>
+    /// <param name="tint">Color multiplier: white on the map, the paper color on the map screen.</param>
     public void Draw(SpriteBatch spriteBatch, float layerDepth, Color tint)
     {
         int width = _texture.Width / Definition.Frames, height = _texture.Height;

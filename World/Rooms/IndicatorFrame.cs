@@ -5,21 +5,21 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.World;
 
 /// <summary>
-/// What IndicatorLayer needs to know about a room for one frame: who's in it and where, what's
-/// still to be used, where the mouse and you are, and whether Alt's held.
+/// What IndicatorLayer needs about a room for one frame: who's there and where, what's still
+/// unused, where the mouse and player are, and whether Alt is held.
 /// </summary>
 /// <remarks>
-/// The room and its flags say which doors and ways out are there and which are locked; the rest is
-/// what only the screen walking the room knows. Everything's in world pixels.
+/// The room and flags say which doors and exits exist and which are locked; the rest only the
+/// screen knows. Everything is in world pixels.
 /// </remarks>
 /// <param name="Room">The room.</param>
-/// <param name="Flags">The game's flags, for which doors and ways out are there, the locked twins among them.</param>
-/// <param name="ShowAll">Whether Alt is held, which shows every badge, name, label and glint at once.</param>
-/// <param name="Leader">Where whoever you're controlling is standing: an end's label shows once they're near it.</param>
-/// <param name="Mouse">The point in the room under the mouse.</param>
-/// <param name="Plates">Everyone with a name over their head: the name, the top of their head, their marker, the badge beside the name for anyone you can buy from or train with (or null), and whether they're named. Townsfolk aren't, and their names only show with the mouse on them, or with Alt. And whether they're a foe you can fight (a field's, EncounterCatalog.Field), whose name is red.</param>
-/// <param name="Glints">Where a glint goes on each thing that's still to be used: on its picture, a little above the middle reads best.</param>
-/// <param name="MarkerBehind">The marker for a room, by zone and room: what a badge or an end's chevrons show for the room through them. RoomMarkers.In, or a cache of it.</param>
+/// <param name="Flags">The game's flags, for which doors and exits exist, including locked versions.</param>
+/// <param name="ShowAll">Whether Alt is held, which shows every badge, name, label and glint.</param>
+/// <param name="Leader">Where the character you control stands. An end's label shows once they're near it.</param>
+/// <param name="Mouse">The room point under the mouse.</param>
+/// <param name="Plates">Everyone with a name over their head: the name, top of the head, marker, badge if you can buy from or train with them (or null), whether they're named, and whether they're a fightable foe (a field's, EncounterCatalog.Field) shown in red. Townsfolk aren't named, so their names only show on hover or with Alt.</param>
+/// <param name="Glints">Glint positions for each unused thing. A bit above the middle of its image reads best.</param>
+/// <param name="MarkerBehind">The marker for a room by zone and room, shown on badges and end chevrons leading there. RoomMarkers.In, or a cache of it.</param>
 public sealed record IndicatorFrame(RoomDefinition Room, ISet<string> Flags, bool ShowAll, Vector2 Leader, Vector2 Mouse,
     IReadOnlyList<(string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile)> Plates,
     IReadOnlyList<Vector2> Glints, Func<string, string, MarkerKind> MarkerBehind);

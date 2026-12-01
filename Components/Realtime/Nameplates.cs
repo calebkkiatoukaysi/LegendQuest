@@ -6,66 +6,66 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The nameplates over everyone's heads in a fight (11-combat.md §1): their name, a thin health bar,
-/// and over a foe winding up a big move, the move's icon and a warning bar filling to when it lands.
+/// Nameplates over every character in a fight (11-combat.md §1): name, a thin health bar, and for
+/// an enemy winding up a big attack, its icon and a warning bar that fills until it lands.
 /// </summary>
 /// <remarks>
-/// Drawn in screen space from where the screen says each head is, so they don't scale with the
-/// world. A foe's bar is red and its name a soft red (a brighter red for one that can be clicked to
-/// start its fight); the party's are green and bone. The target's plate is brighter, bracketed in
-/// gold, and the others are a little faded, so the eye finds it. A downed fighter's bar is grey and
-/// says DOWN. While Alt's held the screen hands each its hit points to write in the bar. The
-/// telegraph's icon sits over the name in an ember edge that pulses faster as the bar fills.
+/// Drawn in screen space at head positions from the screen, so they don't scale with the world.
+/// Enemies have a red bar and a soft red name (brighter red if clicking them starts a fight); the
+/// party has green and bone. The target's plate is brighter with gold brackets, and the rest are
+/// slightly faded so it stands out. A downed fighter's bar is grey with DOWN. While Alt is held,
+/// the screen passes in HP numbers to show under the bar. The telegraph icon sits above the name
+/// in an orange box that pulses faster as the bar fills.
 /// </remarks>
 public class Nameplates
 {
-    /// <summary>The health bar's size, and the target's, in screen pixels.</summary>
+    /// <summary>Health bar size, normal and for the target, in screen pixels.</summary>
     private const int BarWidth = 64;
     private const int BarHeight = 6;
     private const int TargetBarWidth = 76;
     private const int TargetBarHeight = 8;
 
-    /// <summary>How far over the head the bar sits, the room between the parts, and the telegraph's bar.</summary>
+    /// <summary>Bar height above the head, spacing between parts, and the warning bar height.</summary>
     private const int Lift = 10;
     private const int Spacing = 2;
     private const int WarnHeight = 5;
 
-    /// <summary>How faded the plates that aren't the target's are.</summary>
+    /// <summary>Opacity of non-target plates.</summary>
     private const float Others = 0.8f;
 
-    /// <summary>The telegraph's edge, and how fast it pulses empty and full.</summary>
+    /// <summary>Telegraph color, and its pulse rate when the bar is empty and when full.</summary>
     private static readonly Color Warning = new(255, 140, 50);
     private const float PulseSlow = 2f;
     private const float PulseFast = 7f;
 
-    /// <summary>The names' colours: a foe's, one that starts its fight when clicked, and the party's.</summary>
+    /// <summary>Name colors (enemy, and enemy that starts a fight when clicked), and the downed bar color.</summary>
     private static readonly Color FoeName = CombatStyle.FoeLine;
     private static readonly Color HostileName = new(255, 110, 96);
     private static readonly Color DownBar = new(110, 104, 112);
 
     private const string Down = "DOWN";
 
-    /// <summary>How far in from the screen's edges a plate stays, in screen pixels.</summary>
+    /// <summary>Minimum distance from the screen edges, in screen pixels.</summary>
     private const int Edge = 4;
 
-    /// <summary>Where across the screen someone's plate is centred: over their head, but kept far enough in that the name and the bar stay on the screen.</summary>
+    /// <summary>Plate center x: over the head, but clamped so the name and bar stay on screen.</summary>
     private static float Across(HudKit kit, NameplateView plate)
     {
         float half = MathF.Max(TargetBarWidth, kit.Small.MeasureString(plate.Name ?? string.Empty).X) / 2f + Edge;
         return Math.Clamp(plate.Head.X, half, MathF.Max(half, LegendQuestGame.ScreenWidth - half));
     }
 
-    /// <summary>Where someone's health bar is.</summary>
+    /// <summary>Health bar rectangle.</summary>
     private static Rectangle Bar(HudKit kit, NameplateView plate)
     {
         int w = plate.IsTarget ? TargetBarWidth : BarWidth, h = plate.IsTarget ? TargetBarHeight : BarHeight;
         return new Rectangle((int)MathF.Round(Across(kit, plate) - w / 2f), (int)MathF.Round(plate.Head.Y - Lift - h), w, h);
     }
 
-    /// <summary>Where the top of someone's name is.</summary>
+    /// <summary>Top of the name text.</summary>
     private static float NameTop(HudKit kit, NameplateView plate) => Bar(kit, plate).Y - Spacing - kit.Small.LineSpacing + 2;
 
-    /// <summary>Where the telegraph's icon is: over the name.</summary>
+    /// <summary>Telegraph icon rectangle, above the name.</summary>
     private static Rectangle WarnIcon(HudKit kit, NameplateView plate)
     {
         int size = kit.Icons.Size + 2;
@@ -73,25 +73,20 @@ public class Nameplates
         return new Rectangle((int)MathF.Round(Across(kit, plate) - size / 2f), (int)MathF.Round(top), size, size);
     }
 
-    /// <summary>Where the telegraph's bar is: under its icon, over the name.</summary>
+    /// <summary>Telegraph bar rectangle, under its icon and above the name.</summary>
     private static Rectangle WarnBar(HudKit kit, NameplateView plate)
     {
         Rectangle icon = WarnIcon(kit, plate);
         return new Rectangle((int)MathF.Round(Across(kit, plate) - BarWidth / 2f), icon.Bottom + Spacing, BarWidth, WarnHeight);
     }
 
-    /// <summary>The top of everything someone's plate draws, for the target's marker to sit over.</summary>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="plate">The plate.</param>
+    /// <summary>Top of everything the plate draws, so the target marker can sit above it.</summary>
     public static float Top(HudKit kit, NameplateView plate) => plate.Telegraph is not null ? WarnIcon(kit, plate).Y : NameTop(kit, plate);
 
     /// <summary>
-    /// Everything someone's plate draws on the screen: the target's chevron over it, the telegraph,
-    /// the name, the bar, and DOWN or the hit points under it; for the numbers and words that pop
-    /// up over the room to keep off.
+    /// Screen area the plate covers (target chevron, telegraph, name, bar, and DOWN or HP), so popups
+    /// can stay clear of it.
     /// </summary>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="plate">The plate.</param>
     public static Rectangle Bounds(HudKit kit, NameplateView plate)
     {
         Rectangle bar = Bar(kit, plate);
@@ -104,11 +99,11 @@ public class Nameplates
         return new Rectangle((int)MathF.Floor(centre - wide / 2f), (int)MathF.Floor(top), (int)MathF.Ceiling(wide), (int)MathF.Ceiling(bottom - top));
     }
 
-    /// <summary>Draws the bars, the target's brackets and the telegraphs. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="plates">Everyone's plate, back to front, so the nearer are over the farther.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the bars, target brackets and telegraphs. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="plates">All plates, back to front, so nearer ones draw on top.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<NameplateView> plates, float alpha)
     {
         foreach (NameplateView plate in plates)
@@ -130,11 +125,11 @@ public class Nameplates
         }
     }
 
-    /// <summary>Writes the names, DOWN, and the hit points while Alt's held. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="plates">Everyone's plate, back to front.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws names, DOWN, and HP while Alt is held. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="plates">All plates, back to front.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<NameplateView> plates, float alpha)
     {
         foreach (NameplateView plate in plates)
@@ -151,7 +146,7 @@ public class Nameplates
         }
     }
 
-    /// <summary>The gold corners round the target's bar.</summary>
+    /// <summary>Draws gold corner brackets around the target's bar.</summary>
     private static void DrawBrackets(SpriteBatch spriteBatch, HudKit kit, Rectangle bar, float alpha)
     {
         const int reach = 3, arm = 5;

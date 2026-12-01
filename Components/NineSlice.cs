@@ -5,23 +5,23 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// Draws a fixed-size frame of pixel art stretched to any rectangle, in nine pieces.
+/// Draws a fixed-size pixel art frame stretched to any rectangle, in nine pieces.
 /// </summary>
 /// <remarks>
-/// Corners stay their drawn size, edges stretch one way, the middle stretches both. Shared by the
-/// buttons and the panels, which is why it's its own class. Straight from The Black Box.
+/// Corners keep their size, edges stretch one way, and the middle stretches both. Shared by the
+/// buttons and panels. Taken straight from The Black Box.
 /// </remarks>
 public static class NineSlice
 {
-    /// <summary>Draws one frame of the texture stretched to cover the destination.</summary>
+    /// <summary>Draws one frame of the texture stretched to fill the destination.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>
-    /// <param name="texture">The sheet the frame lives in.</param>
-    /// <param name="destination">The area to cover, in screen pixels.</param>
-    /// <param name="origin">Top-left of the frame inside the sheet.</param>
-    /// <param name="frameSize">Width and height of the frame, in texture pixels.</param>
-    /// <param name="cornerSize">Size of the fixed corner, in texture pixels.</param>
-    /// <param name="scale">How far the art is blown up, so corners keep their drawn size.</param>
-    /// <param name="tint">Colour multiplied into the frame.</param>
+    /// <param name="texture">The sheet with the frame.</param>
+    /// <param name="destination">Area to fill, in screen pixels.</param>
+    /// <param name="origin">Top-left of the frame in the sheet.</param>
+    /// <param name="frameSize">Frame size, in texture pixels.</param>
+    /// <param name="cornerSize">Corner size, in texture pixels.</param>
+    /// <param name="scale">Draw scale, so the corners keep their size.</param>
+    /// <param name="tint">Tint color.</param>
     /// <param name="layerDepth">Sort key for the batch. See Layers.</param>
     public static void Draw(SpriteBatch spriteBatch, Texture2D texture, Rectangle destination,
         Point origin, int frameSize, int cornerSize, float scale, Color tint, float layerDepth)

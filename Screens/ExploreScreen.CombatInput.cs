@@ -13,37 +13,34 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The fight's mouse and keys (Story/11-combat.md §2.3, §7.1): targeting, walking, the bar, the
-/// Soul-Link, the log and the pause.
+/// Combat mouse and keyboard input (Story/11-combat.md §2.3, §7.1): targeting, moving, the hotbar,
+/// the Soul-Link, the log and pausing.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Everything you do is a BattleCommand for the leader, so the engine owns where you are and what
-/// you're doing: a click on a foe targets it, which turns your auto attack on and walks you into its
-/// reach; a click on one of your side targets them, for heals and buffs; a click on the floor walks
-/// you there; WASD and the arrows walk you while they're held. 1 to 6 or a click on a slot use the
-/// bar: 1 turns the auto attack on and off, 2 to 5 use the skill on your target (one out of reach
-/// walks you into reach and then goes off, as the engine has it), 6 drinks the bag's best healing
-/// potion; 7 or the sigil is the Soul-Link Strike. Tab goes to the next foe, nearest first; T takes
-/// your target's target; Escape clears your target, and with none it's the pause menu; L shows the
-/// log, the wheel scrolls it; Alt shows everyone's numbers.
+/// Every action is a BattleCommand for the leader, so the engine owns position and state. Clicking a
+/// foe targets it, turns on auto attack and walks you into range. Clicking an ally targets them for
+/// heals and buffs. Clicking the floor walks there; WASD and the arrows walk while held. Keys 1-6 or
+/// clicking a slot use the hotbar: 1 toggles auto attack, 2-5 use skills on your target (out of range
+/// walks you in first), 6 drinks the best healing potion. 7 or the sigil is the Soul-Link Strike. Tab
+/// cycles foes nearest first, T assists, Escape clears the target or opens the pause menu, L shows the
+/// log (scroll with the wheel), and Alt shows everyone's numbers.
 /// </para>
 /// <para>
-/// The HUD is in front of the room, so the mouse finds it first: a slot, the sigil, a party row, an
-/// aura; then the log; then someone in the room, the one in front if two overlap; then the floor. The
-/// HUD draws the cards for the slots and the auras; the screen's own card says who someone in the
-/// room is. While the proof run has the AI playing for you, pointing still works and does nothing.
+/// The HUD is checked first (slots, sigil, party rows, auras), then the log, then fighters in the room
+/// (the front one if they overlap), then the floor. The HUD draws cards for slots and auras; the screen
+/// draws the fighter card. While the proof run's AI is playing, hovering works but clicks do nothing.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How long the line saying why something can't be done stays up.</summary>
+    /// <summary>How long the "can't do that" line stays up.</summary>
     private const float RefusalSeconds = 1.8f;
 
-    /// <summary>How far ahead of you the keys walk you each frame they're held, in world pixels: far enough to keep going until the next frame's.</summary>
+    /// <summary>How far ahead keyboard movement aims each frame, in world pixels. Enough to keep moving until the next frame.</summary>
     private const float KeyStep = 14f;
 
-    /// <summary>The bar's keys, 1 to 7.</summary>
+    /// <summary>Hotbar keys 1 to 7.</summary>
     private static readonly Keys[] BarKeys = { Keys.D1, Keys.D2, Keys.D3, Keys.D4, Keys.D5, Keys.D6, Keys.D7 };
 
     private readonly InputAction _toggleLog = new(Array.Empty<Buttons>(), new[] { Keys.L }, true);
@@ -51,25 +48,22 @@ public partial class ExploreScreen
     private readonly InputAction _assist = new(Array.Empty<Buttons>(), new[] { Keys.T }, true);
     private readonly InputAction _dismiss = new(new[] { Buttons.A }, new[] { Keys.Enter, Keys.Space }, true);
 
-    /// <summary>What the mouse is on: a part of the HUD, someone in the room, or the floor (a point), or nothing.</summary>
+    /// <summary>What the mouse is over: a HUD part, a fighter, the floor (a point), or nothing.</summary>
     private CombatHud.Spot _hoverHud = CombatHud.Spot.Nothing;
     private Fighter _hoverFighter;
     private Vector2? _hoverFloor;
 
-    /// <summary>Which way the keys were walking you last frame, to stop you when they're let go.</summary>
+    /// <summary>Last frame's keyboard movement direction, to stop you when the keys are released.</summary>
     private Vector2 _held;
 
-    /// <summary>Why the last thing tried couldn't be done, and how much longer that's shown.</summary>
+    /// <summary>Why the last action failed, and how long the message stays up.</summary>
     private string _refusal;
     private float _refusalClock;
 
-    /// <summary>The leader, while they're yours to drive: not while the proof run has the AI playing for you.</summary>
+    /// <summary>The leader when you're controlling them; null while the proof run's AI is playing.</summary>
     private Fighter Driven => _proofAutoplay || _battle.LeaderAutoplay ? null : _battle.Leader;
 
-    /// <summary>Works out what the mouse is over and does whatever the keys and the clicks ask for.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
-    /// <returns>True if a fight's on, so nothing else should look at the input.</returns>
+    /// <summary>Works out what the mouse is over and handles keys and clicks. Returns true if a fight is on, so nothing else should handle the input.</summary>
     private bool HandleCombatInput(GameTime gameTime, InputState input)
     {
         if (!InCombat) return false;
@@ -89,7 +83,7 @@ public partial class ExploreScreen
         if (_toggleLog.Occurred(input)) _log.Shown = !_log.Shown;
         if (click && !_log.Shown && _log.Bounds.Contains(_mouse))
         {
-            // The closed log's tab opens it, rather than walking you to the floor behind it.
+            // Clicking the closed log's tab opens it instead of walking to the floor behind it.
             _log.Shown = true;
             click = false;
         }
@@ -135,7 +129,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Works out what the mouse is on: the HUD first, then the log, then someone in the room, then the floor.</summary>
+    /// <summary>Works out what the mouse is over: the HUD first, then the log, then fighters, then the floor.</summary>
     private void FindHover()
     {
         _hoverHud = CombatHud.Spot.Nothing;
@@ -154,7 +148,7 @@ public partial class ExploreScreen
         if (_hoverFighter is null && _room.OnFloor(world)) _hoverFloor = world;
     }
 
-    /// <summary>Whoever in the fight the mouse is over in the room, the one in front if two overlap, or null. The dead, the gone and the hidden can't be pointed at.</summary>
+    /// <summary>The fighter under the mouse (the front one if they overlap), or null. Dead, gone or hidden fighters can't be pointed at.</summary>
     private Fighter FighterAt(Vector2 world)
     {
         Fighter found = null;
@@ -169,7 +163,7 @@ public partial class ExploreScreen
         return found;
     }
 
-    /// <summary>The cursor for what a click would do: the hand on a foe or a friend, the boot on the floor.</summary>
+    /// <summary>Cursor for what a click would do: the hand on a fighter, the boot on the floor.</summary>
     private CursorShape CursorFor(Fighter leader)
     {
         if (leader is null || _hoverHud.On != CombatHud.Part.None) return CursorShape.Default;
@@ -177,7 +171,7 @@ public partial class ExploreScreen
         return _hoverFloor is not null ? CursorShape.Move : CursorShape.Default;
     }
 
-    /// <summary>A click: a slot, the sigil, a party row (target them), someone in the room (target them, and walk into reach of a foe), or the floor (walk there).</summary>
+    /// <summary>Handles a click: a slot, the sigil, a party row (target), a fighter (target, and walk into range of a foe), or the floor (walk).</summary>
     private void Click(Fighter leader)
     {
         switch (_hoverHud.On)
@@ -203,7 +197,7 @@ public partial class ExploreScreen
         if (_hoverFloor is Vector2 floor) _battle.Command(BattleCommand.MoveTo(leader.Id, ToEngine(floor)));
     }
 
-    /// <summary>Targets someone: a foe turns your auto attack on and walks you into its reach; one of your side is there for your heals and buffs.</summary>
+    /// <summary>Targets a fighter. A foe turns on auto attack and walks you into range; an ally is targeted for heals and buffs.</summary>
     private void TargetOf(Fighter leader, Fighter fighter)
     {
         if (fighter is null || fighter.IsDead || fighter.HasLeft) return;
@@ -220,7 +214,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>One of the bar's slots pressed, 0 for key 1: the auto attack on or off, a skill on your target (or its own choice), the potion, or the Soul-Link; one that can't be used says why.</summary>
+    /// <summary>Uses a hotbar slot (0 for key 1): toggle auto attack, a skill on your target, the potion, or the Soul-Link. Shows why if it can't be used.</summary>
     /// <param name="leader">You.</param>
     /// <param name="index">The slot, 0 to 6.</param>
     private void UseSlot(Fighter leader, int index)
@@ -272,18 +266,17 @@ public partial class ExploreScreen
         Learn(TutorialCatalog.CombatAbility);
     }
 
-    /// <summary>How long after a Tab the next one carries on round the same order, in the fight's milliseconds, rather than sorting the foes by distance again.</summary>
+    /// <summary>How long after a Tab the next one keeps the same order instead of re-sorting by distance, in fight ms.</summary>
     private const float TabCycleMs = 3000f;
 
-    /// <summary>The order Tab is going round the foes in, by id, and when it was last pressed.</summary>
+    /// <summary>The current Tab order of foe ids, and when Tab was last pressed.</summary>
     private readonly List<string> _tabCycle = new();
     private float _tabAtMs = float.MinValue;
 
     /// <summary>
-    /// Tab: the next foe, nearest first, round to the nearest again after the furthest. The order's
-    /// fixed when a run of presses starts (and kept while they come within TabCycleMs of each other), so
-    /// walking towards the one you picked doesn't make it the nearest and send the next press back to
-    /// the one before; anyone who joins goes on the end.
+    /// Tab: next foe, nearest first, wrapping back to the nearest after the furthest. The order is fixed
+    /// at the first press and kept while presses come within TabCycleMs, so walking toward your pick
+    /// doesn't make the next press go back. New foes go on the end.
     /// </summary>
     private void NextFoe(Fighter leader)
     {
@@ -302,21 +295,21 @@ public partial class ExploreScreen
         TargetOf(leader, standing.First(each => each.Id == next));
     }
 
-    /// <summary>T: your target's own target, an ally's foe or a foe's victim. A foe that's after you has nobody else to point you at.</summary>
+    /// <summary>T: target your target's target (an ally's foe or a foe's victim). Does nothing for a foe that's targeting you.</summary>
     private void Assist(Fighter leader)
     {
         if (leader.Target?.Target is Fighter theirs && theirs != leader) TargetOf(leader, theirs);
         else Refuse(leader.Target?.Target == leader ? "It's after you." : "Your target isn't aiming at anyone.");
     }
 
-    /// <summary>The nearest foe still standing, or null.</summary>
+    /// <summary>The nearest living foe, or null.</summary>
     private Fighter NearestFoe(Fighter leader) => _battle.Fighters
         .Where(each => each.Side == Side.Foes && each.IsStanding && !each.Vanished)
         .OrderBy(each => System.Numerics.Vector2.Distance(each.Position, leader.Position))
         .FirstOrDefault();
 
-    /// <summary>Says why something can't be done, over the bar, with the bar's dull knock.</summary>
-    /// <param name="reason">Why, in a few words.</param>
+    /// <summary>Shows why an action failed, over the hotbar, with the error sound.</summary>
+    /// <param name="reason">A short reason.</param>
     private void Refuse(string reason)
     {
         _refusal = reason;

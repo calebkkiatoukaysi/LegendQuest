@@ -9,35 +9,31 @@ using LegendQuest.Components;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The flourishes a fight's clips name for themselves, played on the figure as its clip crosses them,
-/// and each class's colour for them.
+/// Visual effects that combat clips trigger on a sprite as the clip reaches them, and each class's
+/// effect color.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A skill's clip carries "fx" events (tools/rig/combat_clips.py): a glow gathering in the hand, the
-/// hands, the body or the weapon as the wind-up starts, a glint on the steel, a burst off the self or
-/// the ground, dust, smoke, sparks, a ring, coins and an echo; and "land" when a body meets the floor.
-/// They're only for show: the engine has timed every blow already, so none of this moves a number.
-/// Each is drawn in the colour of what the move is made of, its school's for a spell and its class's
-/// for steel (a Swordhand's is a cold steel blue, a Lightbearer's gold, a Hemomancer's crimson), so
-/// two classes' strikes don't look alike.
+/// Skill clips carry "fx" events (tools/rig/combat_clips.py): a glow in the hand, hands, body or weapon
+/// at wind-up, a glint, a burst, dust, smoke, sparks, a ring, coins, an echo, and "land" when a body
+/// hits the floor. They're visual only; the engine already timed every hit. Each uses the move's color:
+/// the spell school's for spells, the class's for weapons, so different classes look different.
 /// </para>
 /// <para>
-/// A skill's blow lands with an arc in its class's colour over the steel's own sparks, a blessing
-/// rises round whoever gets it as a pillar of light, a curse closes in on its target, a heal rises as
-/// green light, and someone turning up arrives as their kind would: the dead claw up out of the
-/// ground, others step out of a puff of smoke, and the party's own in gold.
+/// Skill hits add an arc in the class color over the weapon sparks. Buffs rise as a pillar of light,
+/// curses close in on the target, heals rise as green light, and summoned fighters arrive by kind:
+/// undead claw out of the ground, others appear in smoke, party allies in gold.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>The figures whose clip events are wired to the flourishes (once each, for as long as the screen's up).</summary>
+    /// <summary>Sprites whose clip events are already hooked up to the effects (once each).</summary>
     private readonly HashSet<WalkerSprite> _fxWired = new();
 
-    /// <summary>The colour each figure's move now is made of, and whether its school's glow is already gathering in its hand.</summary>
+    /// <summary>Each sprite's current move color, and whether its school glow is already charging in the hand.</summary>
     private readonly Dictionary<WalkerSprite, (Color Colour, Element Element, bool Charged)> _fxOf = new();
 
-    /// <summary>Each class's colour for what its skills throw about: bright, like the rest of the fight.</summary>
+    /// <summary>Effect color per class. Bright, like the rest of the fight.</summary>
     private static readonly Dictionary<ClassId, Color> ClassColours = new()
     {
         [ClassId.Fighter] = new Color(110, 176, 255),
@@ -67,35 +63,35 @@ public partial class ExploreScreen
         [ClassId.Hourwarden] = new Color(150, 220, 236),
     };
 
-    /// <summary>Whether to write each flourish played on the error stream (LQ_FX_LOG=1), to check a run's clips named theirs.</summary>
+    /// <summary>Logs each effect played to stderr when LQ_FX_LOG=1, to check the clips name theirs.</summary>
     private static readonly bool FxLog = Environment.GetEnvironmentVariable("LQ_FX_LOG") == "1";
 
-    /// <summary>A foe's colour for its own moves: the warning's orange.</summary>
+    /// <summary>Effect color for foes: the warning orange.</summary>
     private static readonly Color FoeFlourish = new(255, 140, 76);
 
-    /// <summary>The colour of the dead coming up out of the ground.</summary>
+    /// <summary>Color of undead rising out of the ground.</summary>
     private static readonly Color GraveLight = new(170, 230, 190);
 
-    /// <summary>The colour someone's skills are drawn in: their class's, a foe's orange, or gold.</summary>
+    /// <summary>Effect color for a fighter: their class color, foe orange, or gold.</summary>
     private static Color FlourishOf(Fighter fighter, SkillDefinition skill)
     {
         if ((skill?.Class ?? fighter?.ClassId) is ClassId job && ClassColours.TryGetValue(job, out Color colour)) return colour;
         return fighter?.Side == Side.Foes ? FoeFlourish : Palette.Gold;
     }
 
-    /// <summary>Wires a figure's clip events to the flourishes, the first time it's in a fight.</summary>
+    /// <summary>Hooks a sprite's clip events up to the effects the first time it's in a fight.</summary>
     private void WireFx(WalkerSprite walker)
     {
         if (walker is null || !_fxWired.Add(walker)) return;
         walker.ClipEvent += ev => ClipFx(walker, ev);
     }
 
-    /// <summary>Notes what a move that's starting is made of, for the flourishes its clip names.</summary>
-    /// <param name="by">The mover's figure.</param>
+    /// <summary>Records what a starting move is made of, for the effects its clip triggers.</summary>
+    /// <param name="by">The mover's sprite.</param>
     /// <param name="actor">The mover.</param>
-    /// <param name="skill">The skill, or null for a plain blow.</param>
-    /// <param name="school">Its spell's school, or null.</param>
-    /// <param name="charged">Whether its school's glow is gathering in the hand already (CueAction).</param>
+    /// <param name="skill">The skill, or null for a basic attack.</param>
+    /// <param name="school">The spell school, or null.</param>
+    /// <param name="charged">Whether the school glow is already charging in the hand (CueAction).</param>
     private void NoteFx(WalkerSprite by, Fighter actor, SkillDefinition skill, string school, bool charged)
     {
         WireFx(by);
@@ -104,7 +100,7 @@ public partial class ExploreScreen
         _fxOf[by] = (colour, element, charged);
     }
 
-    /// <summary>One of a figure's clip events in a fight: dust on a landing, and whatever flourish an "fx" names.</summary>
+    /// <summary>Handles one clip event in a fight: landing dust, or whatever effect an "fx" names.</summary>
     private void ClipFx(WalkerSprite walker, ClipEvent ev)
     {
         if (!InCombat || walker.Opacity <= 0f) return;
@@ -170,7 +166,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>How long until the move playing on a figure lets go or lands (its first release, else its first hit), at least a tenth of a second: how long a glow gathers.</summary>
+    /// <summary>Time until the current move releases or hits (first release, else first hit), at least 0.1 s. Used for how long a glow charges.</summary>
     private static float UntilItGoes(WalkerSprite walker)
     {
         Clip clip = walker.Move;
@@ -179,14 +175,14 @@ public partial class ExploreScreen
         return MathF.Max(0.1f, at - walker.MoveTime);
     }
 
-    /// <summary>A skill's blow landing with steel: its arc in its class's colour where it lands, over the steel's own sparks.</summary>
+    /// <summary>A weapon skill hit: an arc in the class color over the weapon sparks.</summary>
     private void SkillArcOn(Fighter actor, SkillDefinition skill, Vector2 where, Vector2 swing, bool critical)
     {
         if (skill is null || skill.Id == SkillCatalog.FoeAttack) return;
         _effects.SkillArc(where, swing, FlourishOf(actor, skill), (skill.Ultimate ? 1.35f : 1f) * (critical ? 1.15f : 1f));
     }
 
-    /// <summary>Something leaving the hand: a flash of its colour there and a puff of it thrown after it, so a shot or a bolt has a start as well as an end.</summary>
+    /// <summary>A flash and puff at the hand when something is thrown or fired, so shots have a start as well as an end.</summary>
     private void LaunchFlash(Vector2 from, Vector2 to, DamageType type)
     {
         bool steel = type is DamageType.Piercing or DamageType.Slashing or DamageType.Bludgeoning;
@@ -195,11 +191,11 @@ public partial class ExploreScreen
         if (!steel) _effects.Burst(from, CombatEffects.ElementOf(type), 0.45f, to - from);
     }
 
-    /// <summary>A blessing, a stance or a ward going on someone: a pillar of light round them in the giver's colour.</summary>
+    /// <summary>A buff, stance or ward: a pillar of light around the target in the caster's color.</summary>
     private void BlessingOn(Fighter actor, WalkerSprite on) =>
         _effects.Pillar(on.Position, on.Size.Y, actor is { Side: Side.Party } ? FlourishOf(actor, null) : CombatStyle.Blessing, 0.9f);
 
-    /// <summary>A curse going on someone: it closes in on them in its school's colour, or the giver's.</summary>
+    /// <summary>A curse: closes in on the target in its school's color, or the caster's.</summary>
     private void CurseOn(Fighter actor, SkillDefinition skill, WalkerSprite on)
     {
         string school = SchoolOf(skill);
@@ -207,7 +203,7 @@ public partial class ExploreScreen
         _effects.Swirl(ChestOf(on), colour);
     }
 
-    /// <summary>Someone turning up mid-fight, as their kind would: the dead clawing up out of the ground, a foe out of a puff of smoke, one of the party's side in gold.</summary>
+    /// <summary>A fighter showing up mid-fight: undead claw out of the ground, foes appear in smoke, allies in gold.</summary>
     private void Arrival(WalkerSprite walker)
     {
         Fighter fighter = null;

@@ -17,31 +17,30 @@ using LegendQuest.World;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's Moves part (--proof dir Moves): the fighting moves and their impacts filmed frame
-/// by frame, so the motion can be looked at rather than read about.
+/// Moves part of the proof run (--proof dir Moves): fight moves and their impacts captured frame by
+/// frame so the motion can be checked by eye.
 /// </summary>
 /// <remarks>
 /// <para>
-/// It starts straight away (it doesn't play through the menus first), puts a room up, and plays one
-/// take after another: the party's looks and a rigged foe, and the three creatures drawn from sheets,
-/// swinging, casting, flinching, blocking, dodging, falling and dying, with the hit-stops, flashes,
-/// trails, sparks, bursts, numbers, markers and shakes the fight will use. Every take runs on a fixed
-/// sixtieth of a second for each drawn frame, whatever the real clock does (saving a picture stalls
-/// it), so the frames are evenly spaced; every second frame is saved as moves/(take)-(NNN).png, with
-/// the take's name and the frame in the corner.
+/// Starts right away (no menus), opens a room, and plays one take after another: the party's looks,
+/// a rigged foe and the three sheet creatures swinging, casting, flinching, blocking, dodging,
+/// falling and dying, with the hit-stops, flashes, trails, sparks, bursts, numbers, markers and
+/// shakes the fight uses. Every take advances a fixed 1/60 s per drawn frame regardless of the real
+/// clock (saving a picture stalls it), so frames are evenly spaced. Every second frame is saved as
+/// moves/(take)-(NNN).png with the take name and frame number in the corner.
 /// </para>
 /// <para>
-/// It also writes moves/samples.tsv, every track of a few clips sampled at every frame, so the C#
-/// easing can be checked against tools/rig's to the fourth decimal place, and the effects' made
-/// shapes as moves/shape-(name).png.
+/// Also writes moves/samples.tsv (every track of a few clips sampled each frame) so the C# easing
+/// can be checked against tools/rig to four decimal places, and the generated effect shapes as
+/// moves/shape-(name).png.
 /// </para>
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>The screen the Moves part films.</summary>
+    /// <summary>The screen the Moves part captures.</summary>
     private MovesProof _movesProof;
 
-    /// <summary>One frame of the Moves part: puts its screen up the first time, then steps it and names the frame to save, until its takes are done.</summary>
+    /// <summary>One frame of the Moves part: opens its screen the first time, then steps it and returns the frame to save until all takes are done.</summary>
     private string ProofMoves()
     {
         if (_movesProof is null)
@@ -57,21 +56,21 @@ public partial class LegendQuestGame
     }
 
     /// <summary>
-    /// The room the moves are filmed in, everyone in it, and the takes: each a few seconds of moves
-    /// and effects on a schedule, stepped a sixtieth of a second a frame.
+    /// The room the moves are captured in, everyone in it, and the takes. Each take is a few seconds
+    /// of scheduled moves and effects, stepped 1/60 s per frame.
     /// </summary>
     private sealed class MovesProof : GameScreen
     {
-        /// <summary>The fixed step, a frame's worth.</summary>
+        /// <summary>The fixed step, one frame.</summary>
         private const float Step60 = 1f / 60f;
 
-        /// <summary>Which frames are saved: every this many.</summary>
+        /// <summary>Save every this many frames.</summary>
         private const int ShotEvery = 2;
 
-        /// <summary>The room, and the spot in it the fighters stand round.</summary>
+        /// <summary>The room, and the spot the fighters stand around.</summary>
         private const string Zone = "road";
 
-        /// <summary>How far apart two fighters stand for a melee blow, and for a ranged one, in world pixels.</summary>
+        /// <summary>Distance between two fighters for a melee hit and a ranged one, in world pixels.</summary>
         private const float Melee = 30f, Ranged = 120f;
 
         private readonly string _folder;
@@ -88,7 +87,7 @@ public partial class LegendQuestGame
         private int _take = -1, _frame;
         private float _clock;
 
-        /// <summary>One take: its name, how many frames it runs, what to do on which frame, and who's in it.</summary>
+        /// <summary>One take: its name, frame count, what happens on which frame, and who's in it.</summary>
         private sealed class Take
         {
             public string Name;
@@ -96,7 +95,7 @@ public partial class LegendQuestGame
             public Action Setup;
             public readonly Dictionary<int, List<Action>> At = new();
 
-            /// <summary>Does something at a time into the take.</summary>
+            /// <summary>Schedules an action at a time into the take.</summary>
             public Take On(float seconds, Action action)
             {
                 int frame = (int)MathF.Round(seconds * 60f);
@@ -108,7 +107,7 @@ public partial class LegendQuestGame
 
         public MovesProof(string folder) => _folder = folder;
 
-        /// <summary>Whether every take's been filmed.</summary>
+        /// <summary>Whether every take has been captured.</summary>
         public bool Done { get; private set; }
 
         public override void Activate()
@@ -142,7 +141,7 @@ public partial class LegendQuestGame
             _content?.Unload();
         }
 
-        /// <summary>Steps the take on a sixtieth of a second and says which frame to save, if this one.</summary>
+        /// <summary>Advances the take 1/60 s and returns the frame name to save, if this frame is saved.</summary>
         public string Step()
         {
             if (Done) return null;
@@ -218,9 +217,9 @@ public partial class LegendQuestGame
             spriteBatch.End();
         }
 
-        // ------------------------------------------------------------------ the cast
+        // ------------------------------------------------------------------ cast
 
-        /// <summary>A party member's figure, in what their origin wears with another weapon in the hand if asked (and the off hand empty unless that's asked for too).</summary>
+        /// <summary>A party member's figure in their origin's outfit, optionally with a different weapon (off hand empty unless asked for).</summary>
         private WalkerSprite Member(string origin, string weapon = null, string kind = null, string offhand = null)
         {
             PartyMember member = Origins.Create(origin);
@@ -233,7 +232,7 @@ public partial class LegendQuestGame
             return Enter(new WalkerSprite { Art = ImportedArt.For(member), WeaponKind = kind });
         }
 
-        /// <summary>A rigged foe's figure, from its parts.</summary>
+        /// <summary>A rigged foe's figure, built from its parts.</summary>
         private WalkerSprite Foe(string id, string kind = null) => Enter(new WalkerSprite { Art = ImportedArt.Get(id), WeaponKind = kind });
 
         /// <summary>A creature drawn from its sheet.</summary>
@@ -251,7 +250,7 @@ public partial class LegendQuestGame
             return walker;
         }
 
-        /// <summary>Two fighters facing each other across the middle, a distance apart.</summary>
+        /// <summary>Two fighters facing each other across the middle, some distance apart.</summary>
         private void Face(WalkerSprite attacker, WalkerSprite target, float apart, float lift = 0f)
         {
             attacker.Position = _middle + new Vector2(-apart / 2f, lift);
@@ -260,9 +259,9 @@ public partial class LegendQuestGame
             target.Facing = Direction.Left;
         }
 
-        // ------------------------------------------------------------------ what happens
+        // ------------------------------------------------------------------ effects
 
-        /// <summary>A blow landing from one on another, staged the way the fight will: the hit-stop on both, the flash, squash and knock, sparks along the swing and the arc of the blow, the number, a shake for the big ones, and the flinch (or the death).</summary>
+        /// <summary>Stages a hit like the fight does: hit-stop on both, flash, squash and knockback, sparks along the swing and its arc, the number, a shake for big hits, and the flinch (or death).</summary>
         private void Land(WalkerSprite by, WalkerSprite on, int damage, int most, bool critical = false, bool kill = false, bool heavy = false,
             Element element = Element.Physical, string blow = "slash")
         {
@@ -283,7 +282,7 @@ public partial class LegendQuestGame
             else on.PlayMove(critical || heavy ? "hurt-big" : "hurt");
         }
 
-        /// <summary>Wires a figure's clip events: a blow on an action's "hit" (a flinch's own "hit" is the frame it's struck, not a blow), a shot on "release", dust on "land", motes on a creature's fade.</summary>
+        /// <summary>Hooks up a figure's clip events: a hit on an action's "hit" (a flinch's "hit" is when it's struck, not a hit), a shot on "release", dust on "land", motes on a creature's fade.</summary>
         private void Wire(WalkerSprite walker, Action onHit = null, Action onRelease = null)
         {
             walker.ClipEvent += ev =>
@@ -307,7 +306,7 @@ public partial class LegendQuestGame
             };
         }
 
-        /// <summary>A figure from parts fading out where it lies, in motes, the way a dead foe goes.</summary>
+        /// <summary>Fades out a parts figure where it lies, in motes, like a dead foe.</summary>
         private void FadeOut(Take take, WalkerSprite walker, float from, float seconds)
         {
             take.On(from, () => _effects.DeathMotes(walker.Position - new Vector2(0f, 6f), new Vector2(walker.Size.Y, 12f), new Color(190, 170, 220)));
@@ -318,7 +317,7 @@ public partial class LegendQuestGame
             }
         }
 
-        // ------------------------------------------------------------------ the takes
+        // ------------------------------------------------------------------ takes
 
         private Take NewTake(string name, float seconds)
         {
@@ -330,9 +329,9 @@ public partial class LegendQuestGame
         /// <summary>Every take, in order.</summary>
         private void Plan()
         {
-            // Each weapon kind's three auto attacks, one after the next, on a foe that flinches. The
-            // companions are drawn as their own pictures whatever they hold, so the weapons are shown
-            // on the Wanderer, whose look is put together from what's in his hands.
+            // Each weapon kind's three auto attacks in a row, on a foe that flinches. Companions are drawn
+            // from their own pictures whatever they hold, so the weapons are shown on the Wanderer, whose
+            // look is built from what's in his hands.
             const string you = Origins.You;
             var kinds = new (string Kind, string Who, string Weapon, string Off, string Blow)[]
             {
@@ -435,7 +434,7 @@ public partial class LegendQuestGame
                 };
             }
 
-            // A heavy melee skill: a big blow with a shake and the kick.
+            // A heavy melee skill: a big hit with a shake and knockback.
             Take cleave = NewTake("skill-fighter-cleave", 2f);
             cleave.Setup = () =>
             {
@@ -448,7 +447,7 @@ public partial class LegendQuestGame
                 cleave.On(0.15f, () => by.PlayMove("skill-fighter-cleave"));
             };
 
-            // A bolt of fire: the charge in the hand, the release, the flight and the burst.
+            // A fire bolt: the charge in the hand, the release, the flight and the burst.
             Take bolt = NewTake("skill-wizard-fire-bolt", 2f);
             bolt.Setup = () =>
             {
@@ -471,7 +470,7 @@ public partial class LegendQuestGame
                 });
             };
 
-            // Three darts of force, one after another: a flurry's several blows.
+            // Three force darts in a row, to show a flurry of hits.
             Take missiles = NewTake("skill-wizard-magic-missile", 2f);
             missiles.Setup = () =>
             {
@@ -491,7 +490,7 @@ public partial class LegendQuestGame
                 }
             };
 
-            // Healing on an ally: the glow, green numbers.
+            // Healing an ally: the glow and green numbers.
             Take heal = NewTake("skill-cleric-cure-wounds", 1.6f);
             heal.Setup = () =>
             {
@@ -512,7 +511,7 @@ public partial class LegendQuestGame
                 }
             };
 
-            // The ultimate: the ball of fire with its ring on the floor first.
+            // The ultimate: the fireball, with its ring on the floor first.
             Take fireball = NewTake("skill-wizard-fireball", 3f);
             fireball.Setup = () =>
             {
@@ -595,7 +594,7 @@ public partial class LegendQuestGame
                 take.On(0.15f, () =>
                 {
                     swing = by.PlayMove(ClipLibrary.AutoName("one-hand", 0));
-                    // The dodge starts a little before the blow lands, so it's clear of it on the frame.
+                    // The dodge starts a bit before the hit lands, so it's clear on that frame.
                     float hit = swing?.FirstEvent(ClipEvent.Hit) ?? 0.3f;
                     take.On(0.15f + MathF.Max(0f, hit - 0.12f), () =>
                     {
@@ -768,7 +767,7 @@ public partial class LegendQuestGame
 
         // ------------------------------------------------------------------ checks
 
-        /// <summary>Writes every track of a handful of clips (those with per-key easing first) sampled every frame, for checking against tools/rig's sampler.</summary>
+        /// <summary>Writes every track of a few clips (per-key easing ones first) sampled every frame, to check against the tools/rig sampler.</summary>
         private void WriteSamples()
         {
             var text = new StringBuilder("clip\tbone\tchannel\tt\tvalue\n");
@@ -791,9 +790,8 @@ public partial class LegendQuestGame
                     string channel = track.Channel.ToString().ToLowerInvariant();
                     for (int f = 0; f <= (int)(clip.Length * 60f) + 1; f++)
                     {
-                        // The time as the game samples it (a float), written out in full so a check
-                        // samples at the same instant: on a fast stretch the float's rounding alone
-                        // moves the value by more than a ten-thousandth.
+                        // Write the time exactly as the game samples it (a float) so the check samples the same instant.
+                        // On a fast section, float rounding alone moves the value by more than 0.0001.
                         float t = f / 60f;
                         text.Append(name).Append('\t').Append(skeleton.Names[track.Bone]).Append('\t').Append(channel).Append('\t')
                             .Append(((double)t).ToString("R", CultureInfo.InvariantCulture)).Append('\t')
@@ -804,7 +802,7 @@ public partial class LegendQuestGame
             File.WriteAllText(Path.Combine(_folder, "samples.tsv"), text.ToString());
         }
 
-        /// <summary>Writes each of the effects' made shapes, to look at.</summary>
+        /// <summary>Writes each generated effect shape as a picture.</summary>
         private void WriteShapes()
         {
             using var textures = new EffectTextures(ScreenManager.GraphicsDevice);

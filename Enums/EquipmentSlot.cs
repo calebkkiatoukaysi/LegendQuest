@@ -1,11 +1,10 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Where on someone an item goes. Everyone has one of each.
+/// Where an item is worn. Everyone has one of each.
 /// </summary>
 /// <remarks>
-/// The spec's slots (6.5). Saves keep what's in each by name, so renaming one breaks saves and
-/// reordering them doesn't.
+/// The spec's slots (6.5). Saves store each slot by name, so don't rename values. Reordering is fine.
 /// </remarks>
 public enum EquipmentSlot
 {
@@ -15,10 +14,10 @@ public enum EquipmentSlot
     /// <summary>A shield, or a second light weapon.</summary>
     OffHand,
 
-    /// <summary>Clothes or armour.</summary>
+    /// <summary>Clothes or armor.</summary>
     Body,
 
-    /// <summary>A cap, a helm or a circlet.</summary>
+    /// <summary>A cap, helm or circlet.</summary>
     Head,
 
     /// <summary>Gloves or gauntlets.</summary>
@@ -30,9 +29,9 @@ public enum EquipmentSlot
     /// <summary>A cloak.</summary>
     Cloak,
 
-    /// <summary>An amulet. Nothing's drawn for it.</summary>
+    /// <summary>An amulet. Not drawn.</summary>
     Amulet,
 
-    /// <summary>A ring. Nothing's drawn for it.</summary>
+    /// <summary>A ring. Not drawn.</summary>
     Ring,
 }

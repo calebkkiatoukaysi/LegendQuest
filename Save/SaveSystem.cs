@@ -19,48 +19,48 @@ namespace LegendQuest.Save;
 /// Reads, writes and erases the save slots: three numbered ones, the quicksave and the autosave.
 /// </summary>
 /// <remarks>
-/// The Black Box's SaveSystem with two more slots. One slot is one JSON file in local app data,
-/// written with System.Text.Json since that ships with .NET. Not next to the exe, because bin/ gets
-/// wiped by a clean build. Nothing in here throws: a bad file shows up as an unreadable slot the
-/// player can erase, not a crash on the title screen.
+/// The Black Box's SaveSystem with two more slots. Each slot is one JSON file in local app data,
+/// written with System.Text.Json since it ships with .NET. Not next to the exe, because a clean
+/// build wipes bin/. Nothing here throws: a bad file shows up as an unreadable slot the player can
+/// erase, not a crash on the title screen.
 /// </remarks>
 public static class SaveSystem
 {
-    /// <summary>How many numbered slots there are. They come first, from 0.</summary>
+    /// <summary>Number of numbered slots. They come first, from 0.</summary>
     public const int NumberedSlots = 3;
 
     /// <summary>The slot F5 writes to.</summary>
     public const int QuickSlot = NumberedSlots;
 
-    /// <summary>The slot the game writes to on its own, between maps and before a fight.</summary>
+    /// <summary>The slot the game writes to automatically, between maps and before fights.</summary>
     public const int AutoSlot = NumberedSlots + 1;
 
-    /// <summary>Every slot, the quicksave and autosave included.</summary>
+    /// <summary>Total slots, including the quicksave and autosave.</summary>
     public const int SlotCount = NumberedSlots + 2;
 
-    /// <summary>The shape of save file this build writes.</summary>
-    /// <remarks>Bump it when an existing field changes meaning or goes away, and add a step to Upgrade. A new field with a default does not need a bump.</remarks>
+    /// <summary>The save file version this build writes.</summary>
+    /// <remarks>Bump it when an existing field changes meaning or is removed, and add a step to Upgrade. A new field with a default doesn't need a bump.</remarks>
     public const int CurrentVersion = 10;
 
-    /// <summary>Written to disk indented, so a save can be read and edited while the game is built.</summary>
-    /// <remarks>Enums go in by name, so reordering one is safe and renaming one breaks saves. A number where a name should be counts as unreadable.</remarks>
+    /// <summary>Writes indented JSON so saves can be read and edited during development.</summary>
+    /// <remarks>Enums are stored by name, so reordering is safe but renaming breaks saves. A number where a name should be counts as unreadable.</remarks>
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) },
     };
 
-    /// <summary>Why the last read, write or erase failed, or null if it did not.</summary>
+    /// <summary>Why the last read, write or erase failed, or null if it didn't.</summary>
     public static string LastError { get; private set; }
 
-    /// <summary>Where the slots live.</summary>
-    /// <remarks>Settable so the proof run can point it at a scratch folder and never touch a real slot.</remarks>
+    /// <summary>The folder the slots are in.</summary>
+    /// <remarks>Settable so the proof run can use a scratch folder and never touch a real slot.</remarks>
     public static string Folder { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "LegendQuest", "Saves");
 
     /// <summary>Reads every slot, in order.</summary>
-    /// <returns>One SaveSlot per slot, empty and unreadable ones included.</returns>
+    /// <returns>One SaveSlot per slot, including empty and unreadable ones.</returns>
     public static SaveSlot[] ReadAll()
     {
         var slots = new SaveSlot[SlotCount];
@@ -68,8 +68,8 @@ public static class SaveSystem
         return slots;
     }
 
-    /// <summary>The slot that was written to last, which is what CONTINUE loads.</summary>
-    /// <returns>The newest readable slot, or null if no slot has a game in it.</returns>
+    /// <summary>The most recently written slot, which CONTINUE loads.</summary>
+    /// <returns>The newest readable slot, or null if no slot has a game.</returns>
     public static SaveSlot Latest()
     {
         SaveSlot latest = null;
@@ -81,8 +81,8 @@ public static class SaveSystem
     }
 
     /// <summary>Reads one slot.</summary>
-    /// <param name="slot">Which slot, from 0 to SlotCount - 1.</param>
-    /// <returns>What the slot turned out to be. Never null, never throws.</returns>
+    /// <param name="slot">Which slot, 0 to SlotCount - 1.</param>
+    /// <returns>The slot's state. Never null and never throws.</returns>
     public static SaveSlot Read(int slot)
     {
         string path = PathFor(slot);
@@ -94,18 +94,18 @@ public static class SaveSystem
             string text = File.ReadAllText(path);
             SaveData data = JsonSerializer.Deserialize<SaveData>(text, Options);
 
-            // A file holding just "null" is valid JSON and deserialises to null. Catch it here.
+            // A file with just "null" is valid JSON and deserializes to null. Catch it here.
             if (data is null) return Unreadable(slot, "the file is empty");
 
-            // A save from a newer build has fields this one would quietly drop if it wrote the slot back.
+            // A save from a newer build has fields this one would silently drop if it wrote the slot back.
             if (data.Version > CurrentVersion) return Unreadable(slot, "it was saved by a newer version of the game");
 
-            // The tile maps' fields, which SaveData no longer has, for a save the tile maps wrote.
+            // Tile map fields that SaveData no longer has, for saves written in the tile map days.
             TileMapFields tiles = data.Version < 8 ? JsonSerializer.Deserialize<TileMapFields>(text, Options) : null;
             data = Upgrade(data, tiles);
             Mend(data);
 
-            // Loading it would mean walking into a zone that isn't there.
+            // Loading it would put you in a zone that doesn't exist.
             if (!ZoneCatalog.Contains(data.ZoneId)) return Unreadable(slot, "it's in a zone called " + data.ZoneId + ", which this build doesn't have");
             return new SaveSlot { Index = slot, State = SaveSlotState.Occupied, Data = data };
         }
@@ -119,12 +119,12 @@ public static class SaveSystem
         }
     }
 
-    /// <summary>Writes one slot, stamping it with the current time and version on the way out.</summary>
+    /// <summary>Writes one slot, stamping it with the current time and version.</summary>
     /// <remarks>
-    /// Written to a .tmp first and then swapped in, so if the game dies mid-write the slot still
-    /// has the old save rather than half a new one. File.Replace keeps the old one as a .bak too.
+    /// Writes to a .tmp first and then swaps it in, so if the game dies mid-write the slot still has
+    /// the old save instead of half a new one. File.Replace also keeps the old one as a .bak.
     /// </remarks>
-    /// <param name="slot">Which slot, from 0 to SlotCount - 1.</param>
+    /// <param name="slot">Which slot, 0 to SlotCount - 1.</param>
     /// <param name="data">The game to write.</param>
     /// <returns>True if the slot now holds this game.</returns>
     public static bool Write(int slot, SaveData data)
@@ -151,15 +151,15 @@ public static class SaveSystem
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
-            // Don't leave a half-written temp file lying around looking like a save.
+            // Don't leave a half-written temp file around looking like a save.
             TryDelete(temporary);
             return Fail(e.Message);
         }
     }
 
-    /// <summary>Erases one slot, and the backup behind it.</summary>
-    /// <param name="slot">Which slot, from 0 to SlotCount - 1.</param>
-    /// <returns>True if the slot is now empty, which includes it having been empty already.</returns>
+    /// <summary>Erases one slot and its backup.</summary>
+    /// <param name="slot">Which slot, 0 to SlotCount - 1.</param>
+    /// <returns>True if the slot is now empty, including if it was already empty.</returns>
     public static bool Delete(int slot)
     {
         string path = PathFor(slot);
@@ -179,8 +179,8 @@ public static class SaveSystem
         }
     }
 
-    /// <summary>The file one slot lives in.</summary>
-    /// <param name="slot">Which slot, from 0 to SlotCount - 1.</param>
+    /// <summary>The file path for a slot.</summary>
+    /// <param name="slot">Which slot, 0 to SlotCount - 1.</param>
     internal static string PathFor(int slot)
     {
         if (slot < 0 || slot >= SlotCount)
@@ -195,36 +195,26 @@ public static class SaveSystem
         return Path.Combine(Folder, name + ".json");
     }
 
-    /// <summary>Brings a save written by an older build up to CurrentVersion.</summary>
+    /// <summary>Upgrades a save from an older build to CurrentVersion.</summary>
     /// <remarks>
-    /// One step per version, each moving the file up one and falling through to the next, like The
-    /// Black Box's. Version 1 had one X, Y and Facing for you, before there was a party; version 2
-    /// gives you the starting party and puts its leader there. Version 2's party was you, Valen and
-    /// the four placeholders; version 3 has the Soul-Bound where Valen was, keeping his name and
-    /// he and him, and the placeholders gone, since the story recruits the companions. A version 2 game started on the
-    /// harbour, so the Prologue's behind it: without that flag the ship would never come in. Version 4
-    /// is when there were items: everyone in the party and at camp gets dressed in their kit (a
-    /// companion's own, or their class's), and the bag gets the healing potions a new game starts
-    /// with. Version 5 is when the act became a meter: a game that hasn't seen Act 1's last card is
-    /// in Act 1, and one that has is in Act 2. Version 6 is when the sockets went in: the herring and
-    /// Tomas's hook, if they've been given, go where the voyage and the docks put them, your neck and
-    /// your belt. Version 7 had the rooms' fields beside the tile maps', which only the tile maps kept
-    /// up; version 8 is when the game walked rooms: it finds its zone and room from its map and where
-    /// its leader stood, the party stands there, the way out of the last building gets the same, and
-    /// every room of every map it's seen counts as visited (IntoRooms). Version 9 is when there were
-    /// levels: everyone's at the level the story has the party at in the chapter its flags say it's in,
-    /// with no experience towards the next, and at their new most hit points, since the old ones were
-    /// out of a smaller most; and nothing's spent, since the rests' resources went with Focus (PartyMember
-    /// doesn't read Spent any more, so it's dropped as it's read). A fight that was going when it was
-    /// saved starts again from the beginning, as every loaded fight does (SaveData.Fight). The old fields
-    /// only survive the read because of SaveData.Extra, and the tile maps' because Read reads them on
-    /// their own. Version 10 is when classes had ranks: everyone knows the class they have, at the rank
-    /// they joined at (10-classes.md §6) and the points of every story fight the flags say was won since,
-    /// written down (IntoClassRanks).
+    /// One step per version, each falling through to the next, like The Black Box's.
+    /// <list type="bullet">
+    /// <item>v2: v1 had one X, Y and Facing for you, before parties. v2 gives you the starting party with its leader there.</item>
+    /// <item>v3: v2's party was you, Valen and four placeholders. v3 puts the Soul-Bound in Valen's place (keeping his name and he/him) and drops the placeholders, since the story recruits companions. A v2 game started at the harbor, so the Prologue is marked done (otherwise the ship never arrives).</item>
+    /// <item>v4: items. Everyone in the party and at camp gets their gear (a companion's own, or their class's), and the bag gets the starting potions.</item>
+    /// <item>v5: the act became a meter. A game that hasn't seen Act 1's last card is in Act 1, otherwise Act 2.</item>
+    /// <item>v6: sockets. The herring and Tomas's hook, if given, go on your neck and belt.</item>
+    /// <item>v7 kept room fields next to the tile map fields, but only the tile map ones were kept up to date.</item>
+    /// <item>v8: rooms. Finds the zone and room from the map and the leader's position, places the party there, does the same for the last building exit, and marks every room of every seen map as visited (IntoRooms).</item>
+    /// <item>v9: levels. Everyone is set to the story level for the chapter the flags say, with no XP toward the next, at their new max HP. Nothing is spent, since rest resources went away with Focus (PartyMember no longer reads Spent, so it's dropped on read). A fight in progress restarts from the beginning, like every loaded fight (SaveData.Fight).</item>
+    /// <item>v10: class ranks. Everyone knows their class at the rank they joined at (10-classes.md section 6) plus the points from every story fight the flags say was won (IntoClassRanks).</item>
+    /// </list>
+    /// Old fields only survive the read because of SaveData.Extra, and the tile map ones because Read
+    /// reads them separately.
     /// </remarks>
-    /// <param name="data">The save as it was read off disk.</param>
-    /// <param name="tiles">The tile maps' fields from the same file, for a save older than version 8; otherwise null.</param>
-    /// <returns>The same game, in the shape this build expects.</returns>
+    /// <param name="data">The save as read from disk.</param>
+    /// <param name="tiles">The tile map fields from the same file for saves older than v8, otherwise null.</param>
+    /// <returns>The same game in the shape this build expects.</returns>
     private static SaveData Upgrade(SaveData data, TileMapFields tiles)
     {
         if (data.Version < 2)
@@ -246,7 +236,7 @@ public static class SaveSystem
             var kept = new List<PartyMember>();
             PartyMember you = null, soulBound = null;
 
-            // Mend hasn't been at it yet, so a party or a flag list nulled by hand is still null here.
+            // Mend hasn't run yet, so a party or flag list nulled by hand is still null here.
             data.Party ??= new List<PartyMember>();
             data.Flags ??= new HashSet<string>();
             foreach (PartyMember member in data.Party)
@@ -283,7 +273,7 @@ public static class SaveSystem
 
         if (data.Version < 4)
         {
-            // Mend hasn't been at these either, so a list nulled by hand, or someone in it, can still be null.
+            // Mend hasn't run yet, so a list nulled by hand, or an entry in it, can still be null.
             data.Party ??= new List<PartyMember>();
             data.Camp ??= new List<PartyMember>();
             data.Inventory ??= new List<ItemStack>();
@@ -299,7 +289,7 @@ public static class SaveSystem
 
         if (data.Version < 5)
         {
-            // Mend hasn't been at these either.
+            // Mend hasn't run yet here either.
             data.Flags ??= new HashSet<string>();
             data.Meters ??= new Dictionary<string, int>();
             data.SetMeter(Meters.Act, data.Flags.Contains(Act1Done) ? 2 : 1);
@@ -307,7 +297,7 @@ public static class SaveSystem
 
         if (data.Version < 6)
         {
-            // Mend hasn't been at these either.
+            // Mend hasn't run yet here either.
             data.Items ??= new List<string>();
             data.Sockets ??= new Dictionary<string, Dictionary<string, string>>();
             foreach ((string item, string socket) in WornFromTheStart)
@@ -329,8 +319,8 @@ public static class SaveSystem
         return data;
     }
 
-    /// <summary>Puts everyone in the party, at camp and away at the level the story has them at for where the game's up to, with no experience towards the next and their hit points full.</summary>
-    /// <remarks>Mend hasn't been at it yet, so a list or anyone in it can be null, and nobody's most hit points can be worked out (what they're wearing may not be there). Full is set as more than anyone can have, and Mend brings it down to their most.</remarks>
+    /// <summary>Sets everyone in the party, at camp and away to the story's level for the current chapter, with no XP toward the next and full HP.</summary>
+    /// <remarks>Mend hasn't run yet, so a list or entry can be null and max HP can't be worked out (their gear may be missing). HP is set higher than anyone can have, and Mend clamps it to their max.</remarks>
     /// <param name="data">The save.</param>
     private static void IntoLevels(SaveData data)
     {
@@ -345,11 +335,10 @@ public static class SaveSystem
         }
     }
 
-    /// <summary>Gives everyone in the party, at camp and away the class they have as a class they know, at the class points the story would have given it by now (ClassRanks.PointsFromStory): the rank they joined at, and what every story fight the flags say was won is worth.</summary>
+    /// <summary>Gives everyone in the party, at camp and away their current class as a known class, with the class points the story would have given by now (ClassRanks.PointsFromStory): their join rank plus every story fight the flags say was won.</summary>
     /// <remarks>
-    /// A save from before ranks had every skill on the bar, so one from deep in the story mustn't come
-    /// back at rank 1 with half the bar locked. Mend hasn't been at it yet, so a list or anyone in it
-    /// can be null.
+    /// Saves from before ranks had every skill on the bar, so a save from late in the story shouldn't
+    /// come back at rank 1 with half the bar locked. Mend hasn't run yet, so a list or entry can be null.
     /// </remarks>
     /// <param name="data">The save.</param>
     private static void IntoClassRanks(SaveData data)
@@ -364,7 +353,7 @@ public static class SaveSystem
         }
     }
 
-    /// <summary>The level the story has the party at for the chapter a game's flags say it's in: the last chapter whose way in is open (LevelTable.ForChapter), or the Prologue's.</summary>
+    /// <summary>The story's party level for the chapter the flags say the game is in: the last chapter that's open (LevelTable.ForChapter), or the Prologue's.</summary>
     /// <param name="flags">The game's flags.</param>
     private static int LevelFromStory(ISet<string> flags)
     {
@@ -373,7 +362,7 @@ public static class SaveSystem
         return LevelTable.ForChapter(0, 0);
     }
 
-    /// <summary>The flag that opens each chapter that's built, latest first: the one that closes the chapter before it.</summary>
+    /// <summary>The flag that opens each built chapter, latest first (the one that closes the chapter before it).</summary>
     private static readonly (string Flag, int Act, int Chapter)[] ChapterOpenedBy =
     {
         (Act1Chapter4.ChapterDone, 1, 5),
@@ -383,18 +372,17 @@ public static class SaveSystem
         (Prologue.Done, 1, 1),
     };
 
-    /// <summary>Works out where in the rooms a game on the tile maps is: its zone and room, where the party stands there, the room the way out of the last building is in, and every room it's visited.</summary>
+    /// <summary>Works out where a tile map save is in the rooms: zone and room, the party's position, the room of the last building exit, and every visited room.</summary>
     /// <remarks>
-    /// A zone has its map's id. The room is the one whose old tiles the leader's feet were on, by the
-    /// zone's legacy rectangles, with the leader as far along it as they were along those tiles and
-    /// halfway down the floor; with no room there, the zone's start. The rest of the party stand with
-    /// the leader, and the room puts them behind once it's up. The way back gets the same from BackMap
-    /// and BackX and BackY, which were the map's. Every room of every map in Seen has been visited, and
-    /// so has this one. The rooms' fields a version 7 file kept beside the tile maps' were never kept
-    /// up, so they're worked out again, and dropped from Extra with the tile maps'.
+    /// A zone uses its map's id. The room is the one whose legacy rectangle the leader's feet were in,
+    /// with the leader the same fraction along it and halfway down the floor. If there's no room
+    /// there, the zone's start. The rest of the party stands with the leader and the room puts them
+    /// behind on load. The way back is worked out the same from BackMap, BackX and BackY. Every room of
+    /// every map in Seen counts as visited, plus this one. The room fields a v7 file kept were never
+    /// kept up to date, so they're recalculated and dropped from Extra with the tile map ones.
     /// </remarks>
-    /// <param name="data">The save. Mend may not have been at it yet, so its party can be missing.</param>
-    /// <param name="tiles">The tile maps' fields from the same file.</param>
+    /// <param name="data">The save. Mend may not have run yet, so its party can be missing.</param>
+    /// <param name="tiles">The tile map fields from the same file.</param>
     private static void IntoRooms(SaveData data, TileMapFields tiles)
     {
         foreach (string gone in TileMapExtras) data.Extra?.Remove(gone);
@@ -426,9 +414,9 @@ public static class SaveSystem
         data.Visited.Add(data.ZoneId + "/" + data.RoomId);
     }
 
-    /// <summary>Where feet on an old tile map are in its zone: the room whose legacy rectangle they're in, as far along it as they were along that, halfway down its floor; or the zone's start, if no room's there.</summary>
+    /// <summary>Converts feet on an old tile map to its zone: the room whose legacy rectangle they're in, the same fraction along it, halfway down its floor. Or the zone's start if no room is there.</summary>
     /// <param name="zone">The zone, which is the map's id.</param>
-    /// <param name="mapFeet">Where the feet were on the map, in its world pixels.</param>
+    /// <param name="mapFeet">Feet position on the map, in its world pixels.</param>
     private static (RoomDefinition Room, Vector2 Feet) Locate(string zone, Vector2 mapFeet)
     {
         ZoneDefinition definition = ZoneCatalog.Get(zone);
@@ -447,50 +435,48 @@ public static class SaveSystem
         return (start, at.Feet);
     }
 
-    /// <summary>How far in from each end of a room an old save's leader can land, in world pixels: the converter's margin, 64 canvas pixels.</summary>
+    /// <summary>How far in from each end of a room an old save's leader can land, in world pixels (the converter's margin, 64 canvas pixels).</summary>
     private const float RoomMargin = 16f;
 
-    /// <summary>What a save older than version 8 has that this build doesn't: the tile maps' fields (read on their own, as TileMapFields), and the rooms' a version 7 file kept beside them, worked out again.</summary>
+    /// <summary>Fields a save older than v8 has that this build doesn't: the tile map fields (read separately as TileMapFields), and the room fields a v7 file kept next to them, which get recalculated.</summary>
     private static readonly string[] TileMapExtras = { "MapId", "BackMap", "Seen", "RoomX", "RoomY", "BackRoomX", "BackRoomY" };
 
-    /// <summary>The fields a save the tile maps wrote had that SaveData doesn't any more, read out of the same file on their own for IntoRooms.</summary>
+    /// <summary>Fields from tile map saves that SaveData no longer has, read separately from the same file for IntoRooms.</summary>
     private sealed class TileMapFields
     {
-        /// <summary>The map the party was on, which is the zone's id.</summary>
+        /// <summary>The map the party was on, which is the zone id.</summary>
         public string MapId { get; set; }
 
-        /// <summary>The map the way out of the last building went back to; BackX and BackY were where on it.</summary>
+        /// <summary>The map the last building exit went back to. BackX and BackY were the position on it.</summary>
         public string BackMap { get; set; }
 
-        /// <summary>The maps that had been seen any of, by id.</summary>
+        /// <summary>Maps that were at least partly seen, by id.</summary>
         public Dictionary<string, byte[]> Seen { get; set; }
     }
 
-    /// <summary>The id Valen had before the Soul-Bound took his place.</summary>
+    /// <summary>Valen's id before the Soul-Bound replaced him.</summary>
     private const string OldValen = "valen";
 
-    /// <summary>What a version 2 save that never had Valen calls its Soul-Bound, since the Soul-Bound has no default name.</summary>
+    /// <summary>The Soul-Bound's name for a v2 save that never had Valen, since the Soul-Bound has no default name.</summary>
     private const string UpgradedSoulBoundName = "Valen";
 
-    /// <summary>The flag Act 1's last card sets, which says a version 4 save is in Act 2.</summary>
+    /// <summary>The flag Act 1's last card sets. Means a v4 save is in Act 2.</summary>
     private const string Act1Done = "act1-done";
 
-    /// <summary>The key items a scene puts on you as it hands them over, and the socket each goes in: the voyage's herring round your neck, and Tomas's hook on your belt. A version 5 save that has them gets them there.</summary>
+    /// <summary>Key items a scene puts on you when it gives them, and their socket: the voyage's herring on your neck, Tomas's hook on your belt. A v5 save that has them gets them there.</summary>
     private static readonly (string Item, string Socket)[] WornFromTheStart = { ("herring-charm", "neck"), ("tomas-hook", "belt_front") };
 
-    /// <summary>Puts back anything a hand-edited file left out or set to null, so nothing that reads the save has to check.</summary>
+    /// <summary>Restores anything a hand-edited file left out or set to null, so nothing that reads the save has to check.</summary>
     /// <remarks>
-    /// A save with nobody in the party gets the starting party, standing nowhere, which puts them on
-    /// the map's start, and one with more than Origins.MostInParty loses the ones past it. Anything
-    /// in the bag or worn that this build hasn't got is dropped, the bag is put back into stacks the
-    /// way Inventory keeps it, and something worn in a slot it doesn't go in goes back in the bag.
-    /// Hit points out of range get pulled back in, after the equipment, since what's worn can add to
-    /// the most there can be. Whoever's away is mended the same as the party and the camp. A socket
-    /// with nothing in it is dropped, and so is anyone left holding nothing. A party in a room that
-    /// isn't there, or with its leader off the floor, goes to the zone's start; a way back to a room
-    /// that isn't there is forgotten; and the room you're in counts as visited.
+    /// A save with an empty party gets the starting party with no position, which puts them at the map's
+    /// start, and one with more than Origins.MostInParty loses the extras. Unknown items in the bag or
+    /// worn are dropped, the bag is re-stacked the way Inventory keeps it, and anything worn in the wrong
+    /// slot goes back in the bag. Out-of-range HP is clamped after equipment, since gear can raise max HP.
+    /// Away members are fixed the same way as the party and camp. Empty sockets are dropped, and so is
+    /// anyone left holding nothing. A party in a missing room, or with its leader off the floor, goes to
+    /// the zone's start. A way back to a missing room is cleared, and the current room counts as visited.
     /// </remarks>
-    /// <param name="data">The save, upgraded.</param>
+    /// <param name="data">The upgraded save.</param>
     private static void Mend(SaveData data)
     {
         data.Flags ??= new();
@@ -549,8 +535,8 @@ public static class SaveSystem
         MendRooms(data);
     }
 
-    /// <summary>Puts the room fields right: a room, the party on its floor, a way back that goes somewhere, and the room in Visited.</summary>
-    /// <param name="data">The save, its party mended.</param>
+    /// <summary>Fixes the room fields: a valid room, the party on its floor, a way back that leads somewhere, and the room in Visited.</summary>
+    /// <param name="data">The save, with its party already fixed.</param>
     private static void MendRooms(SaveData data)
     {
         data.Visited ??= new();
@@ -574,7 +560,7 @@ public static class SaveSystem
         data.Visited.Add(zone.Id + "/" + data.RoomId);
     }
 
-    /// <summary>Drops anything in the bag that isn't an item or isn't there at all, and puts the rest back into stacks the way Inventory keeps them.</summary>
+    /// <summary>Drops anything in the bag that isn't a known item, and re-stacks the rest the way Inventory keeps them.</summary>
     /// <param name="data">The save.</param>
     private static void MendBag(SaveData data)
     {
@@ -586,8 +572,8 @@ public static class SaveSystem
             if (stack is not null && ItemCatalog.Exists(stack.Id) && stack.Count > 0) bag.Add(stack.Id, stack.Count);
     }
 
-    /// <summary>Drops anything worn that isn't an item, and moves anything worn where it doesn't go into the bag.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>Drops worn things that aren't items, and moves anything worn in the wrong slot into the bag.</summary>
+    /// <param name="member">The party member.</param>
     /// <param name="bag">The party's bag.</param>
     private static void MendEquipment(PartyMember member, Inventory bag)
     {
@@ -601,14 +587,14 @@ public static class SaveSystem
         }
     }
 
-    /// <summary>Deletes a file if it is there, and says nothing if it is not.</summary>
-    /// <param name="path">The file to remove.</param>
+    /// <summary>Deletes a file if it exists, and does nothing if it doesn't.</summary>
+    /// <param name="path">The file to delete.</param>
     private static void TryDelete(string path)
     {
         if (File.Exists(path)) File.Delete(path);
     }
 
-    /// <summary>Records why an operation failed, and reports the failure to the caller.</summary>
+    /// <summary>Records why an operation failed and returns false.</summary>
     /// <param name="reason">What went wrong.</param>
     private static bool Fail(string reason)
     {
@@ -616,8 +602,8 @@ public static class SaveSystem
         return false;
     }
 
-    /// <summary>Records why a slot could not be read, and describes it as unreadable.</summary>
-    /// <param name="slot">Which slot could not be read.</param>
+    /// <summary>Records why a slot couldn't be read and returns it as unreadable.</summary>
+    /// <param name="slot">Which slot couldn't be read.</param>
     /// <param name="reason">What went wrong.</param>
     private static SaveSlot Unreadable(int slot, string reason)
     {

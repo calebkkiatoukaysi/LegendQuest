@@ -10,67 +10,65 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The card a tutorial tip comes up on: its title in gold, the idea under it, the keys as key caps,
-/// and ENTER · GOT IT in the corner, where the tip says it goes.
+/// The card a tutorial tip shows on: the title in gold, the explanation, the keys as key caps, and
+/// ENTER · GOT IT in the corner. Placed where the tip says.
 /// </summary>
 /// <remarks>
-/// It shows whatever Tutorials says is up, and asks it for the next one when there's room, a moment
-/// after the last has gone so two don't blur into one. It's cut from the panel the forms are, at the
-/// party cards' size, so it belongs with them, and a gold edge round it flares as it comes in and
-/// settles, so the eye goes to it once and then leaves it alone. It eases in and out, rising into
-/// place (or dropping, at the top of the screen). It doesn't pause anything: walking carries on
-/// under it, and it goes by itself once there's been time to read it twice, unless the tip says it
-/// holds everything until it's read. Enter, X on a pad, or a click on it puts it away. While
-/// anything's over the screen it's on (a conversation, the pause menu) it fades out and its clock
-/// stops, and it comes back after.
+/// Shows whatever Tutorials has up and asks for the next one when there's room, with a short gap so
+/// two tips don't blur together. It uses the forms' panel at the party card size. A gold edge
+/// flares when it appears and then settles, so it catches the eye once. It eases in and out, rising
+/// into place (or dropping, at the top of the screen). It doesn't pause anything; the player can
+/// keep walking, and it closes by itself after enough time to read it twice, unless the tip blocks
+/// until read. Enter, X on a gamepad, or clicking it closes it. While something covers the screen
+/// (a conversation, the pause menu) it fades out and its timer stops, then it comes back.
 /// </remarks>
 public class TutorialPanel
 {
-    /// <summary>How wide the card is, and how far in from its edges the words go, in screen pixels.</summary>
+    /// <summary>Card width and text inset, in screen pixels.</summary>
     private const int CardWidth = 560;
     private const int Inset = 30;
 
-    /// <summary>The room under the title, and over the keys, in screen pixels.</summary>
+    /// <summary>Gap under the title and above the keys, in screen pixels.</summary>
     private const float TitleGap = 4f;
     private const float KeysGap = 10f;
 
-    /// <summary>How far from the screen's edges the card keeps, and how far under the top it goes: past what you're to do next, which ends about here. Screen pixels.</summary>
+    /// <summary>Margin from the screen edges, and the top offset that clears the objective text, in screen pixels.</summary>
     private const int Margin = 24;
     private const int UnderObjective = 100;
 
-    /// <summary>How much of the bottom of the screen the party's cards take, from the raised one's top: PartyStrip's margin, card and raise. Screen pixels.</summary>
+    /// <summary>Space the party cards take at the bottom of the screen, from the raised card's top (PartyStrip's margin, card and raise), in screen pixels.</summary>
     private const int StripRoom = 182;
 
-    /// <summary>The panel the card's cut from, as PartyStrip cuts its cards: the frame, its corner, and a size down from the forms.</summary>
+    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
     private const int PanelFrame = 32;
     private const int PanelCorner = 12;
     private const float PanelScale = 2f;
 
-    /// <summary>How long the card takes to come in and to go, how far it travels as it does, and the pause before the next one.</summary>
+    /// <summary>Fade-in and fade-out times, slide distance, and the pause before the next tip.</summary>
     private const float FadeInSeconds = 0.3f;
     private const float FadeOutSeconds = 0.35f;
     private const float Travel = 12f;
     private const float GapSeconds = 0.8f;
 
-    /// <summary>How long a card stays up before it goes by itself: a few seconds, and more for every letter, so a slow reader gets it twice.</summary>
+    /// <summary>Auto-close time: a few seconds plus more per letter, so a slow reader can read it twice.</summary>
     private const float HoldSeconds = 6f;
     private const float SecondsPerLetter = 0.07f;
 
-    /// <summary>The gold edge round the card: how thick, how bright it settles at, and how long it takes to settle from full.</summary>
+    /// <summary>Gold edge thickness, resting brightness, and how long it takes to settle from full.</summary>
     private const int EdgeThickness = 2;
     private const float EdgeRest = 0.35f;
     private const float EdgeSettleSeconds = 1.2f;
 
-    /// <summary>How dark the screen goes behind a tip that holds everything.</summary>
+    /// <summary>Screen darkening behind a blocking tip.</summary>
     private const float BlockingVeil = 0.45f;
 
-    /// <summary>What's written beside the key that puts it away.</summary>
+    /// <summary>Text beside the close key.</summary>
     private const string GotIt = "GOT IT";
 
-    /// <summary>The key that puts it away, on its cap.</summary>
+    /// <summary>The close key, shown on its cap.</summary>
     private static readonly IReadOnlyList<string> GotItKeys = new[] { "ENTER" };
 
-    /// <summary>The room between the ENTER cap and GOT IT, in screen pixels.</summary>
+    /// <summary>Gap between the ENTER cap and GOT IT, in screen pixels.</summary>
     private const float GotItGap = 10f;
 
     private readonly InputAction _gotIt = new(new[] { Buttons.X }, new[] { Keys.Enter }, true);
@@ -80,24 +78,24 @@ public class TutorialPanel
     private Texture2D _pixel;
     private SpriteFont _font;
 
-    /// <summary>The tip on the card, its title in capitals and its words broken into rows, and the card's size.</summary>
+    /// <summary>The current tip, its title in capitals, its wrapped text rows, and the card size.</summary>
     private TutorialTip _tip;
     private string _title;
     private List<string> _rows = new();
     private Point _size;
 
-    /// <summary>How far in the card is, 0 to 1, whether it's on its way out, how long it's been up, and how long till the next may come.</summary>
+    /// <summary>Fade-in progress (0 to 1), whether it's leaving, how long it's been up, and the wait before the next tip.</summary>
     private float _shown;
     private bool _leaving;
     private float _age;
     private float _gap;
 
-    /// <summary>Whether the mouse is on the card.</summary>
+    /// <summary>Whether the mouse is over the card.</summary>
     private bool _hovered;
 
     /// <summary>Loads the panel, the font and the key caps.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the edge and the veil: the screen manager's BlankTexture.</param>
+    /// <param name="pixel">One white pixel for the edge and veil (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
         _panel = content.Load<Texture2D>("panel");
@@ -106,17 +104,17 @@ public class TutorialPanel
         _pixel = pixel;
     }
 
-    /// <summary>Whether a card is up and in, so it can be put away.</summary>
+    /// <summary>Whether a card is fully up, so it can be closed.</summary>
     public bool Showing => _tip is not null && !_leaving && _shown > 0f;
 
-    /// <summary>Whether a point is on the card that's up.</summary>
-    /// <param name="point">Where, in screen pixels.</param>
+    /// <summary>Whether a point is on the current card.</summary>
+    /// <param name="point">Screen position.</param>
     public bool Contains(Point point) => Showing && Card().Contains(point);
 
-    /// <summary>Puts the card away on Enter, X or a click on it.</summary>
-    /// <param name="input">The input this frame.</param>
-    /// <param name="tutorials">The tips the card's showing.</param>
-    /// <returns>True if it took the input: it was put away, or it's a tip that holds everything till it's read.</returns>
+    /// <summary>Closes the card on Enter, X or a click on it.</summary>
+    /// <param name="input">This frame's input.</param>
+    /// <param name="tutorials">The tutorial tips.</param>
+    /// <returns>True if it used the input: the card closed, or it's a blocking tip.</returns>
     public bool HandleInput(InputState input, Tutorials tutorials)
     {
         _hovered = Contains(input.MousePosition);
@@ -130,10 +128,10 @@ public class TutorialPanel
         return _tip.Blocking;
     }
 
-    /// <summary>Brings the next tip in when there's room, eases the card in and out, and puts it away when its time's up.</summary>
+    /// <summary>Brings in the next tip when there's room, animates the card, and closes it when its time is up.</summary>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="tutorials">The tips to show.</param>
-    /// <param name="visible">Whether the screen it's on is the one being played: not under a conversation or a menu, and not mid-cutscene. While it isn't, the card fades out and waits.</param>
+    /// <param name="tutorials">The tutorial tips.</param>
+    /// <param name="visible">Whether its screen is active (not under a conversation or menu, and not in a cutscene). If not, the card fades out and waits.</param>
     public void Update(GameTime gameTime, Tutorials tutorials, bool visible)
     {
         float seconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -163,9 +161,9 @@ public class TutorialPanel
         if (!_tip.Blocking && !_tip.HoldsFight && _age >= HoldSeconds + _tip.Body.Length * SecondsPerLetter) tutorials.Dismiss();
     }
 
-    /// <summary>Draws the veil behind a tip that holds everything, the card, its gold edge and its key caps. Goes in a point sampled batch, before DrawWords.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, point-sampled, back to front.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <summary>Draws the veil behind a blocking tip, the card, its gold edge and the key caps. Use a point-sampled batch, before DrawWords.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled, back-to-front batch.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawCard(SpriteBatch spriteBatch, float alpha)
     {
         if (_tip is null || _shown <= 0f) return;
@@ -186,9 +184,9 @@ public class TutorialPanel
         _keys.DrawCaps(spriteBatch, GotItKeys, GotItAt(card), shown);
     }
 
-    /// <summary>Writes the title, the words, the letters on the keys and GOT IT. Goes in a linear sampled batch, after DrawCard.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, back to front.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <summary>Draws the title, text, key labels and GOT IT. Use a linear-sampled batch, after DrawCard.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, back-to-front batch.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawWords(SpriteBatch spriteBatch, float alpha)
     {
         if (_tip is null || _shown <= 0f) return;
@@ -213,7 +211,7 @@ public class TutorialPanel
             Palette.Note * shown, Palette.Shadow * shown);
     }
 
-    /// <summary>Puts a tip on the card: its title in capitals, its words broken to fit, and the card sized round them.</summary>
+    /// <summary>Shows a tip: title in capitals, text wrapped to fit, and the card sized to match.</summary>
     private void Begin(TutorialTip tip, string words)
     {
         _tip = tip;
@@ -226,7 +224,7 @@ public class TutorialPanel
         _size = new Point(CardWidth, (int)MathF.Ceiling(height));
     }
 
-    /// <summary>Where the card is on screen, as far along its way in or out as it's got.</summary>
+    /// <summary>The card rectangle on screen, including its slide-in offset.</summary>
     private Rectangle Card()
     {
         int right = LegendQuestGame.ScreenWidth - Margin - _size.X;
@@ -240,26 +238,26 @@ public class TutorialPanel
             _ => new Point(right, LegendQuestGame.ScreenHeight - Margin - _size.Y),
         };
 
-        // Into place from below, or from above for the cards along the top.
+        // Slides up into place, or down for cards at the top.
         bool fromAbove = _tip.Anchor is TipAnchor.TopLeft or TipAnchor.TopRight;
         float away = (1f - Eased()) * Travel * (fromAbove ? -1f : 1f);
         return new Rectangle(at.X, at.Y + (int)MathF.Round(away), _size.X, _size.Y);
     }
 
-    /// <summary>Where the row of the tip's own keys starts: along the bottom of the card, on the left.</summary>
+    /// <summary>Start of the tip's key row: bottom left of the card.</summary>
     private static Vector2 KeysAt(Rectangle card) => new(card.Left + Inset, card.Bottom - Inset - KeyCaps.Height);
 
-    /// <summary>Where ENTER · GOT IT starts, so it ends at the card's right edge on the same row as the keys.</summary>
+    /// <summary>Start of ENTER · GOT IT, so it ends at the card's right edge on the same row as the keys.</summary>
     private Vector2 GotItAt(Rectangle card)
     {
         float width = _keys.Measure(GotItKeys) + GotItGap + _font.MeasureString(GotIt).X;
         return new Vector2(card.Right - Inset - width, card.Bottom - Inset - KeyCaps.Height);
     }
 
-    /// <summary>How far in the card is, eased so it slows into place instead of stopping dead.</summary>
+    /// <summary>Eased fade-in progress, so it slows into place instead of stopping abruptly.</summary>
     private float Eased() => _shown * _shown * (3f - 2f * _shown);
 
-    /// <summary>How bright the gold edge is: full as the card comes in, settling over a second or so, and full again while the mouse is on it.</summary>
+    /// <summary>Gold edge brightness: full when the card appears, settling over about a second, and full again on hover.</summary>
     private float EdgeBrightness()
     {
         if (_hovered) return 1f;
@@ -267,7 +265,7 @@ public class TutorialPanel
         return MathHelper.Lerp(1f, EdgeRest, settled);
     }
 
-    /// <summary>A thin line round the card.</summary>
+    /// <summary>Draws a thin edge around the card.</summary>
     private void DrawEdge(SpriteBatch spriteBatch, Rectangle card, Color colour)
     {
         Rectangle edge = card;
@@ -278,7 +276,7 @@ public class TutorialPanel
         Fill(spriteBatch, new Rectangle(edge.Right - EdgeThickness, edge.Top, EdgeThickness, edge.Height), colour);
     }
 
-    /// <summary>Fills a rectangle with a flat colour, at the edge's layer.</summary>
+    /// <summary>Fills a rectangle with a flat color, on the edge's layer.</summary>
     private void Fill(SpriteBatch spriteBatch, Rectangle area, Color colour) =>
         spriteBatch.Draw(_pixel, area, null, colour, 0f, Vector2.Zero, SpriteEffects.None, Layers.Selection);
 }

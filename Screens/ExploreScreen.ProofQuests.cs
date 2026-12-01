@@ -5,27 +5,26 @@ using LegendQuest.Dialogue;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The proof run's side quests (LegendQuestGame.ProofQuests): each played from its hook to its
-/// ending as visits to a zone, each a queue of beats, with the journal looked in on as it goes.
+/// The proof run's side quests (LegendQuestGame.ProofQuests). Each is played from hook to ending as
+/// zone visits, each a queue of beats, checking the journal along the way.
 /// </summary>
 /// <remarks>
-/// The answers are picked to see the most in one go: Maud's INSIGHT, the Soul-Bound in the mud and
-/// the PERSUADE on the brat, and the money turned down; steel drawn in the cellar and the Red Gulls'
-/// purse sent back to the harbour; Wren talked round, the warehouse Gulls fought and the ledger
-/// opened, and owned up to; Brisk's PERSUADE, and the charcoal-burners fought and let go home. A
-/// check that fails goes the other way the script has, and the beats carry on either way. The fights
-/// are FightStep's, like every fight in the run.
+/// Choices are picked to show the most in one run: Maud's INSIGHT, the Soul-Bound in the mud, PERSUADE
+/// on the brat, and turning down the money; fighting in the cellar and sending the Red Gulls' purse back
+/// to the harbour; talking Wren round, fighting the warehouse Gulls, opening the ledger and owning up;
+/// Brisk's PERSUADE, and fighting the charcoal-burners then letting them go. A failed check takes the
+/// script's other branch and the beats continue either way. Fights use FightStep like every fight in the run.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Whether this visit's beats are all done.</summary>
+    /// <summary>Whether all of this visit's beats are done.</summary>
     internal bool QuestVisitDone { get; private set; }
 
-    /// <summary>One frame of a side quest's visit to this zone.</summary>
-    /// <param name="frame">Which drawn frame of the visit this is.</param>
-    /// <param name="run">Which quest.</param>
-    /// <param name="visit">Which of its visits, from 0.</param>
-    /// <returns>The file the frame should be written to, or null.</returns>
+    /// <summary>Runs one frame of a side quest's visit to this zone.</summary>
+    /// <param name="frame">Frame number within the visit.</param>
+    /// <param name="run">The quest.</param>
+    /// <param name="visit">Visit index, from 0.</param>
+    /// <returns>The file to write this frame to, or null.</returns>
     internal string QuestStep(int frame, string run, int visit)
     {
         if (_proofAim is Vector2 aim)
@@ -42,7 +41,7 @@ public partial class ExploreScreen
         return shot;
     }
 
-    /// <summary>A quest's visit's beats.</summary>
+    /// <summary>The beats for a quest visit.</summary>
     private IEnumerable<ProofBeat> QuestBeats(string run, int visit) => (run, visit) switch
     {
         ("widow", _) => WidowBeats(),
@@ -103,7 +102,7 @@ public partial class ExploreScreen
         _ => JournalBeats(),
     };
 
-    /// <summary>Maud's ring: her hook with its INSIGHT, the journal, the mud by the posts, the harbour brat, and Maud with her ring back.</summary>
+    /// <summary>Maud's ring: her hook with the INSIGHT check, the journal, the mud by the posts, the harbour brat, and returning the ring.</summary>
     private IEnumerable<ProofBeat> WidowBeats() => Seq(
         Shot("quests/widow-start.png"),
         Answer(1),
@@ -128,7 +127,7 @@ public partial class ExploreScreen
         Wait(30),
         Shot("quests/widow-done.png"));
 
-    /// <summary>The cellar: Pip's hook, the stair down, the whelps (Sera says what they are), the fight, the purse sent back to the harbour, and Pip paying.</summary>
+    /// <summary>The cellar: Pip's hook, the stairs down, the whelps (Sera says what they are), the fight, sending the purse back to the harbour, and Pip paying.</summary>
     private IEnumerable<ProofBeat> CellarBeats() => Seq(
         Shot("quests/cellar-start.png"),
         Answer(0, 0),
@@ -152,7 +151,7 @@ public partial class ExploreScreen
         Wait(30),
         Shot("quests/cellar-done.png"));
 
-    /// <summary>The journal with Maud's ring done, the cellar and the tollroad just heard, and the ledger a step in: the story's page, then each quest's.</summary>
+    /// <summary>The journal with Maud's ring done, the cellar and tollroad just started, and the ledger one step in: the story page, then each quest's page.</summary>
     private IEnumerable<ProofBeat> JournalBeats()
     {
         foreach (ProofBeat beat in Over(() => new JournalScreen(_game), "quests/journal-story.png", screen => ((JournalScreen)screen).ProofSelected = 0)) yield return beat;

@@ -9,25 +9,22 @@ using LegendQuest.Story;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's part of the quests: J for the journal, and a toast whenever a side quest starts,
-/// moves on a step or is finished.
+/// Quest handling on the zone screen: J opens the journal, and a toast shows when a side quest starts,
+/// advances or finishes.
 /// </summary>
 /// <remarks>
-/// Which step each quest was on is remembered against the game (not the screen), so a conversation
-/// that starts a quest and then sends you to another zone still gets its toast in the next one, and
-/// loading a game or starting one remembers where it already is without a toast for each. It's
-/// looked at every frame the room's running, which is only ever once whatever set the flag (a
-/// conversation, a fight, a trigger) is over: a handful of set lookups.
+/// The last seen quest stages are stored per game, not per screen, so a quest started in a conversation
+/// that moves you to another zone still gets its toast there. Loading or starting a game records the
+/// current stages without toasts. Checked every frame the room is running, which is cheap.
 /// </remarks>
 public partial class ExploreScreen
 {
     private readonly InputAction _openJournal = new(Array.Empty<Buttons>(), new[] { Keys.J }, true);
 
-    /// <summary>Each game's quests' stages as they were last looked at, by quest id.</summary>
+    /// <summary>Quest stages at the last check, by quest id, per game.</summary>
     private static readonly ConditionalWeakTable<SaveData, Dictionary<string, int>> QuestStages = new();
 
-    /// <summary>J for the journal.</summary>
-    /// <returns>True if it was opened.</returns>
+    /// <summary>J opens the journal. Returns true if it opened.</summary>
     private bool HandleJournalInput(InputState input)
     {
         if (!_openJournal.Occurred(input)) return false;
@@ -42,7 +39,7 @@ public partial class ExploreScreen
         ScreenManager.AddScreen(new JournalScreen(_game));
     }
 
-    /// <summary>Puts up a toast for every quest that's started, moved on or finished since the last look.</summary>
+    /// <summary>Shows a toast for each quest that started, advanced or finished since the last check.</summary>
     private void WatchQuests()
     {
         if (!QuestStages.TryGetValue(_game, out Dictionary<string, int> stages))

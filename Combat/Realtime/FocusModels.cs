@@ -3,17 +3,17 @@ using System.Collections.Generic;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The numbers of each Focus model (11-combat.md §4.1): how much a second, a hit, a crit, a dodge, a
-/// block, being hit, a heal and a tick of something over time are worth to it.
+/// Numbers for each Focus model (11-combat.md §4.1): Focus per second, hit, crit, dodge, block,
+/// being hit, heal, and over-time tick.
 /// </summary>
 /// <remarks>
-/// Everyone also gets BaseRegen a second on top. A hit is one that lands (an attack that hits, or a
-/// save failed against a skill's damage); a crit pays PerCrit instead of PerHit. Pact pays PerCursedHit
-/// for a hit on a target carrying the user's Hexed (or any curse of theirs), PerHit otherwise.
+/// Everyone also gets BaseRegen per second. A hit is one that lands (an attack that hits, or a failed
+/// save against a skill's damage). A crit pays PerCrit instead of PerHit. Pact pays PerCursedHit for
+/// a hit on a target with the user's Hexed (or any of their curses), and PerHit otherwise.
 /// </remarks>
 public static class FocusModels
 {
-    /// <summary>The Focus everyone gets a second in a fight, before their model's.</summary>
+    /// <summary>Focus everyone gets per second in a fight, before their model's.</summary>
     public const int BaseRegen = 1;
 
     private static readonly Dictionary<FocusModel, FocusRules> Table = new()
@@ -30,20 +30,19 @@ public static class FocusModels
     };
 
     /// <summary>A model's numbers.</summary>
-    /// <param name="model">The model.</param>
     public static FocusRules Get(FocusModel model) => Table[model];
 }
 
 /// <summary>One Focus model's numbers.</summary>
 public sealed record FocusRules
 {
-    /// <summary>A second, on top of the base 1.</summary>
+    /// <summary>Per second, on top of the base 1.</summary>
     public int PerSecond { get; init; }
 
-    /// <summary>For each of your hits.</summary>
+    /// <summary>Per hit you land.</summary>
     public int PerHit { get; init; }
 
-    /// <summary>For each of your crits, instead of PerHit.</summary>
+    /// <summary>Per crit, instead of PerHit.</summary>
     public int PerCrit { get; init; }
 
     /// <summary>When you dodge.</summary>
@@ -55,12 +54,12 @@ public sealed record FocusRules
     /// <summary>When you block.</summary>
     public int PerBlock { get; init; }
 
-    /// <summary>For every heal you land.</summary>
+    /// <summary>Per heal you land.</summary>
     public int PerHeal { get; init; }
 
-    /// <summary>For every tick of your damage or healing over time.</summary>
+    /// <summary>Per tick of your damage or healing over time.</summary>
     public int PerTick { get; init; }
 
-    /// <summary>For each hit on a target carrying your curse (Pact).</summary>
+    /// <summary>Per hit on a target with your curse (Pact).</summary>
     public int PerCursedHit { get; init; }
 }

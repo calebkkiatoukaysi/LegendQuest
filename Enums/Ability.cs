@@ -1,9 +1,9 @@
 namespace LegendQuest;
 
 /// <summary>
-/// The six ability scores, the same as 5e's.
+/// The six ability scores, same as 5e.
 /// </summary>
-/// <remarks>Saves keep a character's scores by these names, so renaming one breaks saves and reordering them doesn't.</remarks>
+/// <remarks>Saves store scores by these names, so don't rename them. Reordering is fine.</remarks>
 public enum Ability
 {
     /// <summary>Strength: hitting hard, lifting, forcing doors.</summary>
@@ -21,6 +21,6 @@ public enum Ability
     /// <summary>Wisdom: noticing things and reading people. A cleric casts with it.</summary>
     Wisdom,
 
-    /// <summary>Charisma: talking people round.</summary>
+    /// <summary>Charisma: persuading people.</summary>
     Charisma,
 }

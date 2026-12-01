@@ -6,46 +6,46 @@ using LegendQuest.Characters.Motion;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The people's own sprites (PeopleArt): someone with a sheet in the new art direction is drawn as one
-/// of its frames instead of their figure from parts, picked from what the skeleton's playing.
+/// Character sprites (PeopleArt): someone with a sheet in the new art style is drawn as one of its
+/// frames instead of their parts figure, picked from what the skeleton is playing.
 /// </summary>
 /// <remarks>
-/// The skeleton still plays every clip, fires its events and samples the weapon's ribbon, so a fight's
-/// timing is exactly what it was; only the picture changes. The frames are the brief's: moves (stand,
+/// The skeleton still plays every clip, fires its events and samples the weapon trail, so fight
+/// timing is exactly the same. Only the picture changes. Frames follow the brief: moves (stand,
 /// breathe, walk A to D, run, talk) and fight (ready, wind-up, strike, special, block, hurt, down,
-/// victory), or a townsperson's stand, blink, talk and step. Standing breathes between stand and
-/// breathe; walking steps through A to D with the clip's footfalls on A and C; jogging and running
-/// put the run frame on each footfall between the walk's passing frames; a gesture talks; a fighting
-/// move winds up until its blow lands ("hit") and strikes after, or for a skill that casts ("release",
-/// "fx") gathers and then shows the special; a fall goes down. Hit-stops, flashes, squashes, knocks,
-/// turning round, the shadow and fading all still apply; the frame is mirrored to face left.
+/// victory), or a townsperson's stand, blink, talk and step. Standing alternates stand and breathe.
+/// Walking steps through A to D with footfalls on A and C. Jogging and running use the run frame on
+/// each footfall between the walk's passing frames. Gestures use talk. A fighting move shows
+/// wind-up until its hit lands ("hit") and strike after, or for a casting skill ("release", "fx")
+/// shows wind-up then special. A fall shows down. Hit-stop, flashes, squash, knockback, turning,
+/// the shadow and fading all still apply, and the frame is mirrored to face left.
 /// </remarks>
 public partial class WalkerSprite
 {
-    /// <summary>The frames on a sheet, as the brief orders them.</summary>
+    /// <summary>Frame indexes on a sheet, in the brief's order.</summary>
     private const int PStand = 0, PBreathe = 1, PWalkA = 2, PWalkB = 3, PWalkC = 4, PWalkD = 5, PRun = 6, PTalk = 7,
         PReady = 8, PWindUp = 9, PStrike = 10, PSpecial = 11, PBlock = 12, PHurt = 13, PDown = 14, PVictory = 15;
 
-    /// <summary>A townsperson's four.</summary>
+    /// <summary>A townsperson's four frames.</summary>
     private const int TStand = 0, TBlink = 1, TTalk = 2, TStep = 3;
 
-    /// <summary>How long a blink shows, once a breath.</summary>
+    /// <summary>How long a blink shows, once per breath.</summary>
     private const float BlinkSeconds = 0.16f;
 
-    /// <summary>For a sheet of moves only, the moves frame each fight frame shows.</summary>
+    /// <summary>For a moves-only sheet, which moves frame stands in for each fight frame.</summary>
     private static readonly int[] MovesOnly = { PStand, PStand, PRun, PTalk, PStand, PStand, PStand, PTalk };
 
-    /// <summary>The gestures that are talking.</summary>
+    /// <summary>Gesture clips that count as talking.</summary>
     private static readonly string[] TalkClips =
     {
         "talk", "talk-open", "nod", "laugh", "shrug", "sigh", "fret", "fist-shake", "gasp", "address-crowd", "point", "wave",
         "show-palm", "raise-hand", "sign", "scream", "hesitate", "offer-hand", "give-item", "receive-item",
     };
 
-    /// <summary>The sheet they're drawn as, or null to draw them as they are.</summary>
+    /// <summary>The sheet they're drawn with, or null to draw them normally.</summary>
     public PeopleSheet People => PeopleArt.SheetFor(Art);
 
-    /// <summary>The frame of their sheet to draw now.</summary>
+    /// <summary>The sheet frame to draw now.</summary>
     public int PeopleFrame(PeopleSheet sheet)
     {
         if (sheet.Standing) return StandingFrame();
@@ -54,7 +54,7 @@ public partial class WalkerSprite
         return Math.Clamp(frame, 0, sheet.Frames - 1);
     }
 
-    /// <summary>A townsperson: a step while they walk, the talk pose through a gesture, a blink once a breath, else standing.</summary>
+    /// <summary>A townsperson's frame: step while walking, talk during a gesture, blink once per breath, otherwise stand.</summary>
     private int StandingFrame()
     {
         if (IsWalking) return (int)(_clock / (StepTime * 2f)) % 2 == 0 ? TStep : TStand;
@@ -127,10 +127,10 @@ public partial class WalkerSprite
         return Idle();
     }
 
-    /// <summary>Standing: the stand and the breath in turn, slowly; in a fight with no clip saying otherwise, the ready stance.</summary>
+    /// <summary>Standing: stand and breathe in turn, slowly. In a fight with no clip saying otherwise, the ready stance.</summary>
     private int Idle() => InFight ? PReady : _breath < BreathSeconds / 2f ? PStand : PBreathe;
 
-    /// <summary>The walk's frame for how far through its cycle the clip is: contact on each footfall (A, then C), passing between; running, the run frame on each footfall instead.</summary>
+    /// <summary>The walk frame for how far through its cycle the clip is: contact on each footfall (A, then C), passing in between. When running, the run frame on each footfall instead.</summary>
     private static int Stride(Clip clip, float t, bool running)
     {
         float length = MathF.Max(clip.Length, 1e-3f);
@@ -153,7 +153,7 @@ public partial class WalkerSprite
         };
     }
 
-    /// <summary>Draws the sheet's frame at the feet: an art pixel to a texel, mirrored facing left, narrowing through a turn, squashed by a hit, the flash in its own shape.</summary>
+    /// <summary>Draws the sheet frame at the feet: one texel per art pixel, mirrored facing left, narrowing during a turn, squashed by hits, with the flash in its own shape.</summary>
     private void DrawPeople(SpriteBatch spriteBatch, PeopleSheet sheet, Vector2 feet, Color colour, Color overlay, float layerDepth)
     {
         int frame = PeopleFrame(sheet);

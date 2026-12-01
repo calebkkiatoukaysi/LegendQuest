@@ -8,18 +8,18 @@ using System.Text;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's frame times: how long each frame's update and draw took, by the part of the run
-/// and the screen on top, written to frame-times.txt when the run ends. It's how the run says
-/// whether the game keeps up (a frame at 60 a second has 16.7 ms), and which screens stall.
+/// Frame timing for the proof run. Records how long each frame's update and draw took, by part of
+/// the run and top screen, and writes frame-times.txt at the end. Shows whether the game keeps up
+/// (16.7 ms per frame at 60 fps) and which screens stall.
 /// </summary>
 /// <remarks>
-/// The run goes as fast as it can, not at 60 frames a second, so a frame's time here is the work it
-/// took. Composing menu figures is synchronous in the run (PartCatalog.Synchronous) and is the
-/// player's off the main thread, so the creation screen's slow frames here aren't the player's.
+/// The run goes as fast as it can, not at 60 fps, so a frame's time is just its work. Menu figures
+/// are composed synchronously in the run (PartCatalog.Synchronous) but off the main thread in play,
+/// so slow creation-screen frames here don't happen for the player.
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>How long a frame may take at 60 frames a second.</summary>
+    /// <summary>Frame budget at 60 fps, in ms.</summary>
     private const double FrameBudgetMs = 1000.0 / 60.0;
 
     /// <summary>How many of the slowest frames the report lists.</summary>
@@ -27,21 +27,21 @@ public partial class LegendQuestGame
 
     private readonly Stopwatch _frameWatch = new();
 
-    /// <summary>What a frame spent its time on, noted by the code doing it (Note), in a proof run: the frame, what, and how long.</summary>
+    /// <summary>Timing notes from Note in a proof run: frame, what, and how long.</summary>
     private static readonly List<(int Frame, string What, double Ms)> Notes = new();
     private static int _notingFrame;
     private static bool _noting;
 
-    /// <summary>In a proof run, notes how long something in this frame took, for frame-times.txt's breakdown of the slow frames.</summary>
+    /// <summary>In a proof run, records how long something took this frame, for the slow-frame breakdown in frame-times.txt.</summary>
     /// <param name="what">What it was.</param>
-    /// <param name="ms">How long it took.</param>
+    /// <param name="ms">How long it took, in ms.</param>
     public static void Note(string what, double ms)
     {
         if (_noting) Notes.Add((_notingFrame, what, ms));
     }
     private readonly List<(int Frame, string Stage, string Screen, double Ms)> _frameTimes = new();
 
-    /// <summary>Starts timing a frame, in a proof run.</summary>
+    /// <summary>Starts timing a frame in a proof run.</summary>
     private void StartFrameTime()
     {
         if (ProofDirectory is null) return;
@@ -49,7 +49,7 @@ public partial class LegendQuestGame
         _frameWatch.Restart();
     }
 
-    /// <summary>Stops timing a frame once it's drawn, and keeps it.</summary>
+    /// <summary>Stops timing a frame once it's drawn and records it.</summary>
     private void EndFrameTime()
     {
         if (ProofDirectory is null || !_frameWatch.IsRunning) return;
@@ -60,7 +60,7 @@ public partial class LegendQuestGame
         _notingFrame = _proofFrame + 1;
     }
 
-    /// <summary>Writes frame-times.txt: each part of the run's frames (how many, the typical, the slowest one in twenty, the slowest, how many over budget), then the slowest frames of all.</summary>
+    /// <summary>Writes frame-times.txt: per part of the run, frame count, typical, 95th percentile, slowest and over-budget count, then the slowest frames overall.</summary>
     private void WriteFrameTimes()
     {
         if (_frameTimes.Count == 0) return;

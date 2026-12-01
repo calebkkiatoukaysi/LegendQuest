@@ -8,18 +8,18 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// `--simulate numbers`: every class's real-time numbers, read straight out of the catalog and
-/// printed as Markdown for `10-classes.md` §8 (its Focus model, the auto's swing, and each skill's
-/// kind, rank, Focus, cooldown, cast or wind-up, when its blows land, reach, area and what it does).
+/// `--simulate numbers`: prints every class's real-time numbers from the catalog as Markdown for
+/// `10-classes.md` §8 (Focus model, auto swing, and each skill's kind, rank, Focus, cooldown, cast
+/// or wind-up, hit timing, reach, area and effects).
 /// </summary>
 /// <remarks>
-/// Nothing here is typed twice: change a row in SkillCatalog and run this again, and the table in the
-/// story file follows. When the blows land is read from the clips --simulate loaded (MotionTimings), so
-/// it's the anim stream's clip times once they're in, and the fallbacks before.
+/// Nothing is typed twice: change SkillCatalog, run this again, and the doc table matches. Hit timing
+/// comes from the clips --simulate loaded (MotionTimings), so it uses real clip times once the
+/// animations exist, and the fallbacks before that.
 /// </remarks>
 public static partial class BattleSimulator
 {
-    /// <summary>What --simulate takes for the catalog's numbers as Markdown.</summary>
+    /// <summary>The --simulate argument for printing the catalog numbers as Markdown.</summary>
     public const string Numbers = "numbers";
 
     /// <summary>Prints every class's table.</summary>
@@ -53,7 +53,7 @@ public static partial class BattleSimulator
         return true;
     }
 
-    /// <summary>One skill's row.</summary>
+    /// <summary>One skill's table row.</summary>
     private static string Row(SkillDefinition skill, WeaponKind kind)
     {
         if (!skill.Active) return $"| {skill.Name} | passive | {skill.Rank} | | | | | | | {skill.Description} |";
@@ -89,7 +89,7 @@ public static partial class BattleSimulator
         return $"| {skill.Name} | {kindText} | {skill.Rank} | {(skill.Focus > 0 ? skill.Focus.ToString(CultureInfo.InvariantCulture) : "")}{(skill.HpCost > 0 ? $" + {skill.HpCost} HP" : "")} | {cooldown} | {windup} | {blows} | {reach} | {area} | {Does(skill.Effects)} |";
     }
 
-    /// <summary>What a skill's effects do, in a few words each.</summary>
+    /// <summary>A few words for each of a skill's effects.</summary>
     private static string Does(IReadOnlyList<Effect> effects)
     {
         var parts = new List<string>();
@@ -115,7 +115,7 @@ public static partial class BattleSimulator
         return string.Join("; ", parts.Distinct());
     }
 
-    /// <summary>An effect's amount: the weapon's dice or its own, and what's added.</summary>
+    /// <summary>An effect's amount: the weapon's or its own dice, plus what's added.</summary>
     private static string Amount(Effect e)
     {
         string text = e.Weapon ? (e.WeaponTimes > 1 ? $"weapon ×{e.WeaponTimes}" : "weapon") : e.Dice.IsNone ? "" : e.Dice + (e.Plus ? "⁺" : "");
@@ -130,7 +130,7 @@ public static partial class BattleSimulator
         return text.Trim();
     }
 
-    /// <summary>An aura in a few words: its name, how long, and what it ticks.</summary>
+    /// <summary>An aura in a few words: name, duration and what it ticks.</summary>
     private static string AuraText(AuraDefinition aura)
     {
         string text = aura.Name + (aura.DurationMs > 0 ? " " + Seconds(aura.DurationMs) : "");
@@ -140,7 +140,7 @@ public static partial class BattleSimulator
         return text;
     }
 
-    /// <summary>A Focus model's rates in words.</summary>
+    /// <summary>A Focus model's rates as text.</summary>
     private static string FocusText(FocusRules rules)
     {
         var parts = new List<string>();
@@ -156,6 +156,6 @@ public static partial class BattleSimulator
         return string.Join(", ", parts);
     }
 
-    /// <summary>Milliseconds as seconds: "8 s", "1.5 s".</summary>
+    /// <summary>Formats ms as seconds: "8 s", "1.5 s".</summary>
     private static string Seconds(int ms) => (ms / 1000.0).ToString("0.##", CultureInfo.InvariantCulture) + " s";
 }

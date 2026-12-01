@@ -9,11 +9,11 @@ using LegendQuest.World;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// A stage cue read: what its words mean, worked out once, so whatever plays it and the start-up
-/// check read them the same way.
+/// A parsed stage cue: its words interpreted once, so whatever plays it and the startup check read
+/// it the same way.
 /// </summary>
 /// <remarks>
-/// The forms are build plan §5.3's, as the script writes them:
+/// The forms are from build plan section 5.3, as the script writes them:
 /// <code>
 /// place x [xN] at spawn | beside y | on y | before y | over y | in-crowd [facing left|right]
 /// walk x to spawn-or-y            face x y | left | right       travel-actor x map [spawn]
@@ -25,24 +25,24 @@ namespace LegendQuest.Dialogue;
 /// fade in|out s                    shake 0-3                      slow factor
 /// sfx id                           music track|none               wait s           board on|off
 /// </code>
-/// A sound and a song are a member of Sfx and Track by the cue's word with its hyphens taken out
-/// (wall-break is WallBreak), a tint is one of Tints, and a light's state is one of the glows
-/// below. A cue only faces someone left or right. Who and where are left as words: whether they're
-/// on a map is for whatever plays it, or for the start-up check that knows the script's map.
+/// Sounds and songs are Sfx and Track members named by the cue word without hyphens (wall-break is
+/// WallBreak), a tint is one of Tints, and a light state is one of the glows below. Cues only face
+/// left or right. People and places stay as words. Whether they're on a map is up to whatever plays
+/// the cue, or the startup check that knows the script's map.
 /// </remarks>
 public sealed class StageDirection
 {
-    /// <summary>The verbs everything before has to finish for, and everything after waits for (build plan §5.2).</summary>
+    /// <summary>Verbs that wait for everything before them to finish, and that everything after waits for (build plan section 5.2).</summary>
     public static readonly IReadOnlySet<string> Barriers = new HashSet<string> { "fade", "wait", "backdrop", "camera", "travel-actor", "slow" };
 
-    /// <summary>The sockets something can be held in: a person's (03-art-overhaul.md §3.4) and a prop's.</summary>
+    /// <summary>Sockets something can be held in: a person's (03-art-overhaul.md section 3.4) and a prop's.</summary>
     public static readonly IReadOnlySet<string> Sockets = new HashSet<string>
     {
         "hand_front", "hand_back", "arm_back", "back", "belt_front", "belt_back", "pouch", "neck", "head", "shoulder", "float",
         "top", "seat", "arm",
     };
 
-    /// <summary>Who a sigil cue can be on: the two of you, or both.</summary>
+    /// <summary>Who a sigil cue can target: you, the Soul-Bound, or both.</summary>
     public static readonly IReadOnlySet<string> SigilBearers = new HashSet<string> { "you", "soulbound", Both };
 
     /// <summary>The id for everyone in the party.</summary>
@@ -51,16 +51,16 @@ public sealed class StageDirection
     /// <summary>The id for you and the Soul-Bound together.</summary>
     public const string Both = "both";
 
-    /// <summary>What a cue says to take a backdrop down or put a light out.</summary>
+    /// <summary>The word that removes a backdrop or turns a light off.</summary>
     public const string Off = "off";
 
-    /// <summary>What a music cue says to stop the music.</summary>
+    /// <summary>The word a music cue uses to stop the music.</summary>
     public const string Silence = "none";
 
-    /// <summary>The strongest shake.</summary>
+    /// <summary>Max shake strength.</summary>
     public const float MostShake = 3f;
 
-    /// <summary>The glow each state of a light cue gives whoever it's on, or none for off. Legacy draws the glow round the person, since the item isn't drawn.</summary>
+    /// <summary>The glow each light cue state gives, or none for off. Legacy draws the glow around the person since the item isn't drawn.</summary>
     private static readonly Dictionary<string, Color?> Glows = new()
     {
         ["on"] = new Color(255, 214, 140),
@@ -74,48 +74,48 @@ public sealed class StageDirection
         ["pale"] = new Color(220, 228, 255),
     };
 
-    /// <summary>An id as a cue writes one: lower case, numbers and hyphens.</summary>
+    /// <summary>An id as cues write it: lowercase, numbers and hyphens.</summary>
     private static readonly Regex Id = new("^[a-z0-9][a-z0-9_-]*$");
 
-    /// <summary>How many copies a place cue makes, as it writes it: x and a number, from ×4.</summary>
+    /// <summary>How many copies a place cue makes: x and a number, from ×4.</summary>
     private static readonly Regex Copies = new("^x([0-9]+)$");
 
     private StageDirection(StageCue cue) => Cue = cue;
 
-    /// <summary>The cue it was read from.</summary>
+    /// <summary>The cue it was parsed from.</summary>
     public StageCue Cue { get; }
 
-    /// <summary>What it does.</summary>
+    /// <summary>The verb.</summary>
     public string Verb => Cue.Verb;
 
-    /// <summary>Whether it's a barrier: everything before it finishes, then it, then what comes after.</summary>
+    /// <summary>Whether it's a barrier: everything before it finishes, then it runs, then what comes after.</summary>
     public bool IsBarrier => Barriers.Contains(Cue.Verb);
 
-    /// <summary>Who it's on: an actor id (build plan §5.4), or for light, swap, show and hide perhaps a thing instead. Null for the verbs that aren't on anyone.</summary>
+    /// <summary>The actor it's on (build plan section 5.4), or for light, swap, show and hide maybe a thing instead. Null for verbs that aren't on anyone.</summary>
     public string Actor { get; private set; }
 
     /// <summary>Where a place cue puts them.</summary>
     public CueSpot Spot { get; private set; }
 
-    /// <summary>Where a walk or a camera goes, who a face turns to, or the spawn a show puts it at, as written: a spawn's name or someone's id.</summary>
+    /// <summary>The target as written (a spawn name or someone's id): where a walk or camera goes, who a face turns to, or the spawn a show uses.</summary>
     public string Target { get; private set; }
 
-    /// <summary>Which way a place or a face cue turns them, or null to leave it (or to face Target).</summary>
+    /// <summary>Which way a place or face cue turns them, or null to leave it (or face Target).</summary>
     public CueFacing? Facing { get; private set; }
 
-    /// <summary>How many copies a place cue makes, or 0 for just the one.</summary>
+    /// <summary>How many copies a place cue makes, or 0 for just one.</summary>
     public int Count { get; private set; }
 
-    /// <summary>The clip an anim or an echo plays, or null.</summary>
+    /// <summary>The clip an anim or echo plays, or null.</summary>
     public string Clip { get; private set; }
 
-    /// <summary>Who or what an anim plays toward, or null.</summary>
+    /// <summary>Who or what an anim is aimed at, or null.</summary>
     public string Partner { get; private set; }
 
-    /// <summary>The socket a hold fills or a drop empties, or the socket or item a light picks out (null if it names none).</summary>
+    /// <summary>The socket a hold fills or a drop empties, or the socket or item a light targets (null if none).</summary>
     public string Socket { get; private set; }
 
-    /// <summary>What a hold puts in the socket.</summary>
+    /// <summary>The item a hold puts in the socket.</summary>
     public string Item { get; private set; }
 
     /// <summary>A light's glow, or null for off.</summary>
@@ -124,13 +124,13 @@ public sealed class StageDirection
     /// <summary>What a sigil cue does to the sigil.</summary>
     public SigilState Sigil { get; private set; }
 
-    /// <summary>Whether a sigil cue is only a flash, a frame long.</summary>
+    /// <summary>Whether a sigil cue is just a one-frame flash.</summary>
     public bool OneFrame { get; private set; }
 
-    /// <summary>The number in it: seconds for a fade or a wait, how hard a shake is, how slow a slow is, how far behind a reflection is.</summary>
+    /// <summary>The cue's number: seconds for a fade or wait, shake strength, slow factor, or reflection delay.</summary>
     public float Number { get; private set; }
 
-    /// <summary>Whether a fade is in from black, rather than out to it.</summary>
+    /// <summary>Whether a fade is in from black instead of out to black.</summary>
     public bool FadesIn { get; private set; }
 
     /// <summary>The sound an sfx cue plays.</summary>
@@ -139,23 +139,23 @@ public sealed class StageDirection
     /// <summary>The song a music cue plays, or null to stop the music.</summary>
     public Track? Song { get; private set; }
 
-    /// <summary>A tint cue's colour, or null to go back to the map's own.</summary>
+    /// <summary>A tint cue's color, or null to go back to the map's own.</summary>
     public Color? Tint { get; private set; }
 
     /// <summary>The map a travel-actor goes to.</summary>
     public string Map { get; private set; }
 
-    /// <summary>The spawn a travel-actor arrives at: start if it doesn't say.</summary>
+    /// <summary>The spawn a travel-actor arrives at. Defaults to start.</summary>
     public string Spawn { get; private set; }
 
     /// <summary>The look a swap changes them to.</summary>
     public string Look { get; private set; }
 
-    /// <summary>Reads a cue.</summary>
+    /// <summary>Parses a cue.</summary>
     /// <param name="cue">The cue.</param>
-    /// <param name="direction">What it says, if it's well formed.</param>
-    /// <param name="problem">What's wrong with its words, if they aren't.</param>
-    /// <returns>Whether it's well formed.</returns>
+    /// <param name="direction">The result, if it's valid.</param>
+    /// <param name="problem">What's wrong with its words, if it isn't.</param>
+    /// <returns>Whether it's valid.</returns>
     public static bool TryRead(StageCue cue, out StageDirection direction, out string problem)
     {
         direction = null;
@@ -170,7 +170,7 @@ public sealed class StageDirection
         return true;
     }
 
-    /// <summary>Works its words out, by verb.</summary>
+    /// <summary>Parses its words, by verb.</summary>
     /// <returns>What's wrong with them, or null.</returns>
     private string Fill(IReadOnlyList<string> args)
     {
@@ -367,7 +367,7 @@ public sealed class StageDirection
         return Ids(Actor, Spot.Name);
     }
 
-    /// <summary>The kind of place the word before a place cue's spot means, or null if it isn't one.</summary>
+    /// <summary>The spot kind for the word before a place cue's spot, or null if it isn't one.</summary>
     private static CueSpotKind? ReadSpot(string word) => word switch
     {
         "at" => CueSpotKind.Spawn,
@@ -394,11 +394,11 @@ public sealed class StageDirection
         return null;
     }
 
-    /// <summary>A number as a cue writes one, 0.6 or 2: no sign, so never less than nothing.</summary>
+    /// <summary>A number as cues write it (0.6 or 2). No sign, so never negative.</summary>
     private static bool TryNumber(string word, out float number) =>
         float.TryParse(word, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out number);
 
-    /// <summary>An enum member by a cue's word for it: wall-break is WallBreak. Only a name: a number isn't one.</summary>
+    /// <summary>An enum member from a cue word: wall-break is WallBreak. Names only, numbers don't count.</summary>
     private static bool TryEnum<T>(string word, out T value) where T : struct, Enum
     {
         value = default;

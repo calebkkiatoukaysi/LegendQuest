@@ -5,28 +5,25 @@ using LegendQuest.Combat.Realtime;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The fight's part of the proof run: handing the leader to the party's AI so every story fight can
-/// be fought through, pointing at someone, showing the log, putting the panel away, and what's on the
-/// screen for choosing a shot.
+/// Fight hooks for the proof run: let the party AI drive the leader, aim at a fighter, show the log,
+/// close the end-of-fight panel, and judge how busy the screen is for picking a screenshot.
 /// </summary>
 /// <remarks>
-/// Everything goes through the same code the player's does: pointing puts the proof run's pretend
-/// mouse (ProofStep moves it every frame) over someone's figure, and ProofClick, in
-/// ExploreScreen.Proof, clicks it, so a target is picked the way a player picks one. With autoplay on,
-/// the leader is the brains' (Battle.LeaderAutoplay), and the panel at the end goes by itself after a
-/// while if the run hasn't put it away.
+/// It all goes through the player's code path. Aiming moves the proof run's fake mouse (ProofStep moves
+/// it every frame) over a fighter and ProofClick in ExploreScreen.Proof clicks it. With autoplay on the
+/// AI controls the leader (Battle.LeaderAutoplay), and the end panel closes itself after a while.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Whether a fight's on.</summary>
+    /// <summary>Whether a fight is on.</summary>
     internal bool ProofInFight => InCombat;
 
-    /// <summary>Whether the panel at the end is up.</summary>
+    /// <summary>Whether the end-of-fight panel is showing.</summary>
     internal bool ProofFightOver => InCombat && _result.Showing;
 
-    /// <summary>Has the party's AI drive the leader as well as everyone else, so a fight plays itself through, at a speed against real time (1 for the run's shots).</summary>
-    /// <param name="on">Whether to.</param>
-    /// <param name="speed">How many times faster than real time the fight runs.</param>
+    /// <summary>Lets the party AI control the leader too, so the fight plays itself.</summary>
+    /// <param name="on">Whether autoplay is on.</param>
+    /// <param name="speed">Speed multiplier over real time (1 for the proof run's screenshots).</param>
     internal void ProofAutoplay(bool on = true, float speed = 1f)
     {
         _proofAutoplay = on;
@@ -34,30 +31,29 @@ public partial class ExploreScreen
         if (_battle is not null) _battle.LeaderAutoplay = on;
     }
 
-    /// <summary>Puts the pretend mouse over someone in the fight: the middle of their figure.</summary>
-    /// <param name="id">Their id in the fight: an origin id, a room npc's id, or a spawned foe's ("sea-wraith-1").</param>
+    /// <summary>Moves the fake mouse to the middle of a fighter's sprite.</summary>
+    /// <param name="id">Fighter id: an origin id, a room NPC id, or a spawned foe's ("sea-wraith-1").</param>
     internal void ProofAimAtFighter(string id)
     {
         if (FighterWalker(id) is { } walker) ProofAimAt(walker.Position - new Vector2(0f, walker.Size.Y / 2f));
     }
 
-    /// <summary>The nearest foe to the leader still standing, by id, or null.</summary>
+    /// <summary>Id of the living foe nearest the leader, or null.</summary>
     internal string ProofNearestFoe() => _battle?.Leader is Fighter leader ? NearestFoe(leader)?.Id : null;
 
-    /// <summary>Whether the leader has someone targeted.</summary>
+    /// <summary>Whether the leader has a target.</summary>
     internal bool ProofTargeted => _battle?.Leader?.Target is not null;
 
-    /// <summary>Shows or hides the log, as L would.</summary>
-    /// <param name="shown">Whether it shows.</param>
+    /// <summary>Shows or hides the combat log, like L.</summary>
     internal void ProofShowLog(bool shown) => _log.Shown = shown;
 
-    /// <summary>Puts the panel at the end away, as Enter would, once it's been up long enough.</summary>
+    /// <summary>Closes the end-of-fight panel like Enter, once it's been up long enough.</summary>
     internal void ProofContinue()
     {
         if (_result.Ready) DismissResult();
     }
 
-    /// <summary>How busy the fight looks this frame, for picking its shot: one for each figure mid-move, and one for each number in the air.</summary>
+    /// <summary>How busy the fight looks this frame, for picking a screenshot: one per fighter mid-move plus one per floating number.</summary>
     private int ProofBusy()
     {
         int busy = 0;

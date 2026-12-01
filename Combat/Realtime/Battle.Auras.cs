@@ -5,18 +5,18 @@ using LegendQuest.Rules;
 
 namespace LegendQuest.Combat.Realtime;
 
-/// <summary>Auras (11-combat.md §3.6 and §4.4): putting them on and refreshing them, their ticks and saves, using them up, cleansing, concentration, what the conditions mean, and adding up what everything on someone changes.</summary>
+/// <summary>Auras (11-combat.md §3.6 and §4.4): applying and refreshing, ticks and saves, using up, cleansing, concentration, condition effects, and summing stat mods.</summary>
 public sealed partial class Battle
 {
     /// <summary>How long a knockdown keeps someone on the ground.</summary>
     public const int KnockdownMs = 1500;
 
-    /// <summary>How long temporary hit points last when nothing says.</summary>
+    /// <summary>Default duration for temporary HP.</summary>
     private const int DefaultShieldMs = 30000;
 
     // What's on someone.
 
-    /// <summary>Whether a condition is on someone.</summary>
+    /// <summary>True if a condition is on someone.</summary>
     public bool Has(Fighter f, ConditionId condition)
     {
         foreach (Aura aura in f.AuraList)
@@ -24,7 +24,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether someone is marked for the skills that care: the Marked condition, or an aura that counts as a mark (Hunter's Mark).</summary>
+    /// <summary>True if someone counts as marked: the Marked condition, or an aura that acts as a mark (Hunter's Mark).</summary>
     public bool IsMarked(Fighter f)
     {
         foreach (Aura aura in f.AuraList)
@@ -32,7 +32,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether someone is Restrained or Prone by a particular source's doing.</summary>
+    /// <summary>True if someone is Restrained or Prone because of a given source.</summary>
     private bool HeldBy(Fighter f, Fighter source)
     {
         foreach (Aura aura in f.AuraList)
@@ -40,7 +40,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>The first aura with a condition on someone, or null.</summary>
+    /// <summary>The first aura with this condition on someone, or null.</summary>
     internal Aura First(Fighter f, ConditionId condition)
     {
         foreach (Aura aura in f.AuraList)
@@ -48,13 +48,13 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Whether someone can act at all: not out, not Stunned or Frozen, not vanished.</summary>
+    /// <summary>True if someone can act: not out, not Stunned or Frozen, not vanished.</summary>
     public bool CanAct(Fighter f) => f.IsStanding && !f.Vanished && !Has(f, ConditionId.Stunned) && !Has(f, ConditionId.Frozen);
 
-    /// <summary>Whether someone can walk: they can act, nothing roots them (Restrained, Prone), and they aren't mid-move, casting, or helping someone up.</summary>
+    /// <summary>True if someone can walk: they can act, aren't rooted (Restrained, Prone), and aren't mid-move, casting or helping someone up.</summary>
     public bool CanMove(Fighter f) => CanAct(f) && f.Action is null && f.Helping is null && !Has(f, ConditionId.Restrained) && !Has(f, ConditionId.Prone);
 
-    /// <summary>Whether an aura definition changes a stat.</summary>
+    /// <summary>True if an aura definition changes a stat.</summary>
     private static bool HasMod(AuraDefinition aura, Stat stat)
     {
         foreach (StatMod mod in aura.Mods)
@@ -62,7 +62,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether someone is immune to a condition.</summary>
+    /// <summary>True if someone is immune to a condition.</summary>
     internal bool Immune(Fighter f, ConditionId condition)
     {
         foreach ((StatMod mod, Fighter _) in Mods(f, Stat.Immune))
@@ -70,7 +70,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Every mod on someone for a stat: from their passives, their auras (once a stack), and their allies' passives that reach them; with who it comes from.</summary>
+    /// <summary>Every mod on someone for a stat, with its source: their passives, their auras (once per stack), and allies' passives that reach them.</summary>
     internal IEnumerable<(StatMod Mod, Fighter From)> Mods(Fighter f, Stat stat)
     {
         foreach (SkillDefinition passive in f.PassiveSkills)
@@ -98,11 +98,11 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether a mod counts in a moment.</summary>
+    /// <summary>True if a mod applies in this context.</summary>
     /// <param name="mod">The mod.</param>
-    /// <param name="f">Who carries it.</param>
-    /// <param name="context">The moment.</param>
-    /// <param name="from">Whose it is (the passive's owner, the aura's source), for the mods that care.</param>
+    /// <param name="f">Who has it.</param>
+    /// <param name="context">The context.</param>
+    /// <param name="from">Its source (the passive's owner or aura's source), for mods that care.</param>
     internal bool Counts(StatMod mod, Fighter f, in ModContext context, Fighter from = null)
     {
         if (mod.Type is DamageType type && context.Type is DamageType asked && type != asked && mod.Stat is Stat.Resist or Stat.Vulnerable) return false;
@@ -127,7 +127,7 @@ public sealed partial class Battle
         };
     }
 
-    /// <summary>What every mod for a stat adds up to on someone in a moment (an Of ability's modifier, the mod's source's, counted in).</summary>
+    /// <summary>Total of all mods for a stat on someone in this context, including ability-modifier mods from their source.</summary>
     internal double Sum(Fighter f, Stat stat, in ModContext context)
     {
         double total = 0;
@@ -140,7 +140,7 @@ public sealed partial class Battle
         return total;
     }
 
-    /// <summary>Whether any mod for a stat counts on someone in a moment.</summary>
+    /// <summary>True if any mod for a stat applies to someone in this context.</summary>
     internal bool Any(Fighter f, Stat stat, in ModContext context)
     {
         foreach ((StatMod mod, Fighter from) in Mods(f, stat))
@@ -148,7 +148,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Rolls every die a stat's mods add (Bless's 1d4) on someone in a moment.</summary>
+    /// <summary>Rolls every die a stat's mods add (Bless's 1d4).</summary>
     internal int RollMods(Fighter f, Stat stat, in ModContext context)
     {
         int total = 0;
@@ -157,10 +157,10 @@ public sealed partial class Battle
         return total;
     }
 
-    // Putting them on.
+    // Applying.
 
-    /// <summary>Puts an aura on someone: refreshes it (or adds a stack) if the same source's is on them already. A condition they're immune to doesn't go on.</summary>
-    /// <returns>The aura on them, or null if it didn't go on.</returns>
+    /// <summary>Applies an aura. If the same source's aura is already on them it refreshes (or stacks). Does nothing for a condition they're immune to.</summary>
+    /// <returns>The aura on them, or null if it didn't apply.</returns>
     internal Aura ApplyAura(Fighter t, AuraDefinition definition, Fighter source, SkillDefinition skill, int dc, int amount = 0)
     {
         if (t.IsDead || t.HasLeft || !t.Present) return null;
@@ -200,8 +200,8 @@ public sealed partial class Battle
         };
         if (skill?.Concentration == true && source is not null)
         {
-            // One concentration at a time (§3.6): another skill ends the last, and so does the same one cast
-            // again on someone new; a cast that catches several at once (this tick) keeps them all.
+            // One concentration at a time (§3.6). A different skill ends the old one, and so does the same
+            // skill on a new target. One cast hitting several targets in the same tick keeps them all.
             if (source.Concentrating is not null && source.Concentrating != skill) EndConcentration(source);
             else if (source.Concentrating == skill)
                 foreach (Fighter other in _fighters)
@@ -221,11 +221,11 @@ public sealed partial class Battle
         return aura;
     }
 
-    /// <summary>Whether a condition takes someone's control from them, for the passives that answer it (Choose It Yourself).</summary>
+    /// <summary>True if a condition takes away control, for passives that answer it (Choose It Yourself).</summary>
     private static bool Controls(ConditionId condition) => condition is ConditionId.Stunned or ConditionId.Frozen or ConditionId.Restrained or ConditionId.Prone
         or ConditionId.Charmed or ConditionId.Frightened or ConditionId.Blinded;
 
-    /// <summary>Runs the OnAllyControlled procs of someone's side (Choose It Yourself, once a fight) on a control condition a foe has just put on them.</summary>
+    /// <summary>Runs the side's OnAllyControlled procs (Choose It Yourself, once a fight) when a foe puts a control condition on an ally.</summary>
     private void AllyControlled(Fighter t, Aura aura, Fighter source)
     {
         foreach (Fighter ally in _fighters)
@@ -242,7 +242,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>What a condition does the moment it goes on: a Stun or a freeze stops a cast, a knockdown puts them on the ground, a taunt turns them, a root stops a walk.</summary>
+    /// <summary>Immediate condition effects: Stun or freeze stops a cast, knockdown drops them, taunt turns them, root stops walking.</summary>
     private void OnCondition(Fighter t, Aura aura, Fighter source)
     {
         switch (aura.Definition.Condition)
@@ -275,7 +275,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Takes an aura off, saying why; a knockdown's ending is getting up, and a concentration aura's source stops concentrating if it was their last.</summary>
+    /// <summary>Removes an aura with a reason. Removing a knockdown means getting up. A concentration source stops concentrating when its last aura goes.</summary>
     internal void RemoveAura(Fighter t, Aura aura, string why)
     {
         if (aura.Gone) return;
@@ -289,7 +289,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Runs someone's auras: the ones whose time is up come off, and the ones that tick do (damage, healing, or a save to end it).</summary>
+    /// <summary>Updates someone's auras: expired ones come off and ticking ones tick (damage, healing, or a save to end).</summary>
     private void TickAuras(Fighter t)
     {
         for (int i = 0; i < t.AuraList.Count; i++)
@@ -308,7 +308,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>One tick of an aura: its damage or healing (per stack, which can't crit, be dodged or blocked, and counts for Wild Focus), or its save.</summary>
+    /// <summary>One aura tick: damage or healing per stack (no crit, dodge or block, counts for Wild Focus), or its save.</summary>
     private void TickAura(Fighter t, Aura aura)
     {
         AuraDefinition definition = aura.Definition;
@@ -334,7 +334,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Uses up whatever on someone goes on a kind of use (Inspired on an attack roll, Marked on the next attack at them, a free skill on the next skill): a charge, and the aura when they're gone.</summary>
+    /// <summary>Uses up auras consumed by a kind of use (Inspired on an attack roll, Marked on the next attack, a free skill on the next skill). Removes a charge, and the aura when none are left.</summary>
     internal void UseUp(Fighter t, AuraUse use, Func<Aura, bool> only = null)
     {
         foreach (Aura aura in t.AuraList)
@@ -348,7 +348,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Takes harmful auras off someone: those with the named conditions, or all of them that can be cleansed.</summary>
+    /// <summary>Removes harmful auras: those with the listed conditions, or all cleansable ones.</summary>
     internal void Cleanse(Fighter t, IReadOnlyList<ConditionId> conditions)
     {
         foreach (Aura aura in t.AuraList)
@@ -359,7 +359,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether a list has a condition.</summary>
+    /// <summary>True if a list has a condition.</summary>
     private static bool Contains(IReadOnlyList<ConditionId> list, ConditionId id)
     {
         foreach (ConditionId each in list)
@@ -367,7 +367,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Ends someone's concentration: every aura it holds up comes off.</summary>
+    /// <summary>Ends someone's concentration and removes every aura it holds up.</summary>
     internal void EndConcentration(Fighter source)
     {
         if (source.Concentrating is null) return;
@@ -378,7 +378,7 @@ public sealed partial class Battle
                 if (!aura.Gone && aura.Concentration && aura.Source == source && aura.Skill == skill) RemoveAura(f, aura, "concentration broken");
     }
 
-    /// <summary>Puts temporary hit points on someone, as a shield aura; a bigger shield of the same kind replaces a smaller one.</summary>
+    /// <summary>Gives temporary HP as a shield aura. A bigger shield of the same kind replaces a smaller one.</summary>
     internal void Shield(Fighter t, int amount, AuraDefinition definition, Fighter source, SkillDefinition skill)
     {
         if (amount <= 0) return;
@@ -387,24 +387,24 @@ public sealed partial class Battle
     }
 }
 
-/// <summary>The moment a stat is asked about: against whom, by what kind of blow, of what damage.</summary>
+/// <summary>Context for a stat check: against whom, what kind of hit, and what damage type.</summary>
 internal readonly struct ModContext
 {
-    /// <summary>The other fighter: the target of an attack, or the attacker.</summary>
+    /// <summary>The other fighter: the attack's target, or the attacker.</summary>
     public Fighter Other { get; init; }
 
-    /// <summary>Whether it's a melee blow.</summary>
+    /// <summary>True for a melee hit.</summary>
     public bool Melee { get; init; }
 
-    /// <summary>Whether it's a ranged blow.</summary>
+    /// <summary>True for a ranged hit.</summary>
     public bool Ranged { get; init; }
 
-    /// <summary>Whether it's a spell (anything not a weapon blow).</summary>
+    /// <summary>True for a spell (anything that isn't a weapon hit).</summary>
     public bool Spell { get; init; }
 
     /// <summary>The damage type, or null.</summary>
     public DamageType? Type { get; init; }
 
-    /// <summary>Whether it's one of the user's own class skills.</summary>
+    /// <summary>True if it's one of the user's own class skills.</summary>
     public bool ClassSkill { get; init; }
 }

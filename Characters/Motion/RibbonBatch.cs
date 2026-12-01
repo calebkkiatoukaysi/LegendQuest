@@ -5,17 +5,15 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Characters.Motion;
 
 /// <summary>
-/// Strips of light drawn as triangles, additively: the ribbon a weapon leaves behind it, a bolt's
-/// streak, a beam. Begin with the camera's matrix, add quads and strips in world pixels, End.
+/// Additive strips of light drawn as triangles: weapon trails, bolt streaks, beams. Call Begin with
+/// the camera matrix, add quads and strips in world pixels, then End.
 /// </summary>
 /// <remarks>
-/// SpriteBatch only draws rectangles, and a ribbon is a band that bends with the swing, so these go
-/// through DrawUserPrimitives with a BasicEffect that colours each corner. Colours are premultiplied
-/// (a colour times its strength), drawn with Blends.PremultipliedAdditive, so a ribbon lights what's
-/// under it and two crossing get brighter, the way the sparks do. Everything's gathered between Begin
-/// and End and drawn in one call, so a room full of swings is one draw. Something that should darken
-/// as well as light, like a ground marker on a bright floor, is drawn with BlendState.AlphaBlend
-/// instead (Begin's blend), its colours still premultiplied.
+/// SpriteBatch only draws rectangles and a trail needs to bend, so this uses DrawUserPrimitives
+/// with a BasicEffect and per-vertex colors. Colors are premultiplied and drawn with
+/// Blends.PremultipliedAdditive, so overlapping trails get brighter like the sparks do. Everything
+/// between Begin and End is one draw call. For things that should also darken, like a ground marker
+/// on a bright floor, pass BlendState.AlphaBlend to Begin (colors still premultiplied).
 /// </remarks>
 public sealed class RibbonBatch : IDisposable
 {
@@ -26,16 +24,16 @@ public sealed class RibbonBatch : IDisposable
     private bool _begun;
     private BlendState _blend;
 
-    /// <summary>A batch for a device.</summary>
+    /// <summary>Creates a batch for a device.</summary>
     public RibbonBatch(GraphicsDevice device)
     {
         _device = device;
         _effect = new BasicEffect(device) { VertexColorEnabled = true, TextureEnabled = false, LightingEnabled = false };
     }
 
-    /// <summary>Starts gathering, in world pixels through a matrix (the camera's, the shake included).</summary>
-    /// <param name="world">The matrix from world pixels to the screen.</param>
-    /// <param name="blend">How it's laid over what's there: added (Blends.PremultipliedAdditive) unless it says.</param>
+    /// <summary>Starts collecting, in world pixels.</summary>
+    /// <param name="world">Matrix from world pixels to the screen (the camera's, including shake).</param>
+    /// <param name="blend">Blend state. Defaults to Blends.PremultipliedAdditive.</param>
     public void Begin(Matrix world, BlendState blend = null)
     {
         _blend = blend ?? Blends.PremultipliedAdditive;
@@ -47,7 +45,7 @@ public sealed class RibbonBatch : IDisposable
         _begun = true;
     }
 
-    /// <summary>Adds a four-cornered piece: a to b along one edge, d to c along the other, each corner its own colour (premultiplied).</summary>
+    /// <summary>Adds a quad: a to b on one edge, d to c on the other, with a premultiplied color per corner.</summary>
     public void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color ca, Color cb, Color cc, Color cd)
     {
         if (!_begun) return;
@@ -56,7 +54,7 @@ public sealed class RibbonBatch : IDisposable
         Put(a, ca); Put(c, cc); Put(d, cd);
     }
 
-    /// <summary>Adds a triangle, each corner its own colour (premultiplied).</summary>
+    /// <summary>Adds a triangle with a premultiplied color per corner.</summary>
     public void Triangle(Vector2 a, Vector2 b, Vector2 c, Color ca, Color cb, Color cc)
     {
         if (!_begun) return;
@@ -64,12 +62,12 @@ public sealed class RibbonBatch : IDisposable
         Put(a, ca); Put(b, cb); Put(c, cc);
     }
 
-    /// <summary>Adds a straight band from one point to another, a width across, bright down its middle and fading to nothing at its edges.</summary>
-    /// <param name="from">Where it starts, in world pixels.</param>
-    /// <param name="to">Where it ends.</param>
-    /// <param name="width">How wide, in world pixels.</param>
-    /// <param name="start">Its colour at the start (premultiplied).</param>
-    /// <param name="end">Its colour at the end.</param>
+    /// <summary>Adds a straight band between two points, bright in the middle and fading out at the edges.</summary>
+    /// <param name="from">Start, in world pixels.</param>
+    /// <param name="to">End.</param>
+    /// <param name="width">Width, in world pixels.</param>
+    /// <param name="start">Color at the start (premultiplied).</param>
+    /// <param name="end">Color at the end.</param>
     public void Band(Vector2 from, Vector2 to, float width, Color start, Color end)
     {
         Vector2 along = to - from;
@@ -79,15 +77,15 @@ public sealed class RibbonBatch : IDisposable
         Quad(from, to, to - across, from - across, start, end, Color.Transparent, Color.Transparent);
     }
 
-    /// <summary>Adds a disc as a fan of triangles: bright in the middle and fading to its rim, or a ring if it has a hole.</summary>
-    /// <param name="centre">Its middle, in world pixels.</param>
-    /// <param name="radii">How wide and deep it is (a ring on the floor is flattened).</param>
-    /// <param name="inner">The colour at the middle, or at the hole's edge (premultiplied).</param>
-    /// <param name="outer">The colour at the rim.</param>
-    /// <param name="hole">How much of it is hole, 0 to 1.</param>
-    /// <param name="segments">How many pieces round.</param>
-    /// <param name="from">Where round it starts, in radians (for a part of one).</param>
-    /// <param name="sweep">How far round it goes, in radians.</param>
+    /// <summary>Adds a disc as a triangle fan, bright in the middle and fading to the rim, or a ring if it has a hole.</summary>
+    /// <param name="centre">Center, in world pixels.</param>
+    /// <param name="radii">Horizontal and vertical radius (floor rings are flattened).</param>
+    /// <param name="inner">Color at the center or at the hole's edge (premultiplied).</param>
+    /// <param name="outer">Color at the rim.</param>
+    /// <param name="hole">Hole size, 0 to 1.</param>
+    /// <param name="segments">Number of segments.</param>
+    /// <param name="from">Start angle in radians, for a partial disc.</param>
+    /// <param name="sweep">Sweep angle in radians.</param>
     public void Disc(Vector2 centre, Vector2 radii, Color inner, Color outer, float hole = 0f, int segments = 24, float from = 0f, float sweep = MathHelper.TwoPi)
     {
         for (int i = 0; i < segments; i++)
@@ -101,7 +99,7 @@ public sealed class RibbonBatch : IDisposable
         }
     }
 
-    /// <summary>An ellipse with a one-pixel soft fringe on both sides of its rim.</summary>
+    /// <summary>An ellipse with a one-pixel soft edge on both sides of its rim.</summary>
     public void SoftRing(Vector2 centre, Vector2 radii, Color colour, float hole = 0.93f, int segments = 128)
     {
         Vector2 fringe = new(1.25f, 1.25f);
@@ -120,7 +118,7 @@ public sealed class RibbonBatch : IDisposable
         }
     }
 
-    /// <summary>Draws everything gathered since Begin, additively or as Begin said.</summary>
+    /// <summary>Draws everything collected since Begin.</summary>
     public void End()
     {
         _begun = false;
@@ -136,7 +134,7 @@ public sealed class RibbonBatch : IDisposable
         _count = 0;
     }
 
-    /// <summary>Lets go of the effect.</summary>
+    /// <summary>Disposes the effect.</summary>
     public void Dispose() => _effect.Dispose();
 
     private void Room(int more)

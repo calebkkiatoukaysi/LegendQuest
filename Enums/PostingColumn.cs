@@ -1,16 +1,16 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Which column of the quest board a contract's pinned in.
+/// Which quest board column a contract is pinned in.
 /// </summary>
 public enum PostingColumn
 {
-    /// <summary>The left: monsters.</summary>
+    /// <summary>Left: monsters.</summary>
     Monsters,
 
-    /// <summary>The middle: bandits.</summary>
+    /// <summary>Middle: bandits.</summary>
     Bandits,
 
-    /// <summary>The right: lost and found.</summary>
+    /// <summary>Right: lost and found.</summary>
     LostAndFound,
 }

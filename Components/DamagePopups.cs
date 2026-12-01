@@ -6,150 +6,138 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LegendQuest.Components;
 
-/// <summary>What a number or word popping up over someone in a fight is, which says its colour, size and how it moves.</summary>
+/// <summary>Type of combat popup. Sets its color, size and motion.</summary>
 public enum PopupKind
 {
-    /// <summary>Damage dealt by your side: white.</summary>
+    /// <summary>Damage dealt by the party: white.</summary>
     Dealt,
 
-    /// <summary>A critical: gold, bigger, popping in from larger and bouncing once.</summary>
+    /// <summary>A crit: gold, bigger, pops in large and bounces once.</summary>
     Critical,
 
-    /// <summary>Damage your side takes: red.</summary>
+    /// <summary>Damage taken by the party: red.</summary>
     Taken,
 
-    /// <summary>Healing: green with a "+", rising slower.</summary>
+    /// <summary>Healing: green with a "+", rises slower.</summary>
     Heal,
 
-    /// <summary>A tick of damage or healing over time: smaller, in the element's tint.</summary>
+    /// <summary>A damage or healing over time tick: smaller, in the element's color.</summary>
     Tick,
 
     /// <summary>MISS, DODGE or BLOCK: grey, smaller, no pop.</summary>
     Avoided,
 
-    /// <summary>Any other word or number, in the colour it's given (the old screen's calls).</summary>
+    /// <summary>Any other text or number, in a given color (used by the old screen).</summary>
     Other,
 }
 
 /// <summary>
-/// The numbers and words that pop up over someone in a fight: damage, healing, MISS, DODGE, BLOCK,
-/// CRITICAL, a condition going on, a death save.
+/// Floating combat text over characters: damage, healing, MISS, DODGE, BLOCK, CRITICAL,
+/// conditions and death saves.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Each one is pinned to a point on the map, so it stays over its owner however the camera moves,
-/// and follows its owner if they move (when the screen says where they are), so it isn't left
-/// behind over whoever steps in where they were; it's drawn on the screen at the screen's own size
-/// so it's always crisp. It pops (in big and settling), rises as it eases, and fades out at the
-/// end. Numbers are in the big Spectral digits of spectral-number; words in the UI font. The
-/// colours follow the convention players know: white for damage dealt, gold and bigger with a
-/// bounce for a critical, red for damage taken, green with a "+" for healing, grey words for what
-/// missed, and smaller numbers in the element's tint for ticks over time. Several over one person
-/// alternate a little left and right. Over one person at most MostPerTarget are up at once (given
-/// by who they are): past that a new number is added into the newest one of its kind instead, which
-/// pops again with the sum. Numbers can be turned off in the options (Shown); the words still come
-/// up.
+/// Each popup is pinned to a world point and follows its owner if they move. It's drawn in screen
+/// space at native size so it stays crisp. It pops in, rises while easing out, and fades at the end.
+/// Numbers use spectral-number, words use the UI font. Colors follow the usual convention: white for
+/// damage dealt, gold and bigger for crits, red for damage taken, green with "+" for heals, grey for
+/// misses, and smaller tinted numbers for ticks. At most MostPerTarget show over one character; past
+/// that, new numbers are added into the newest one of the same kind. Numbers can be turned off in
+/// the options (Shown), but words always show.
 /// </para>
 /// <para>
-/// None is drawn over another. Each holds a box on the screen as big as it's drawn (the pop and a
-/// critical's bounce in it, with room round it), and is drawn inside that box. A new one takes the
-/// nearest free place to the top of its owner's nameplate (or head): up first, then aside, never
-/// below where it starts, and not nearer anyone else's nameplate than its own; further off only if
-/// there's no room near at all (a banner's across it). Once up, one keeps its place, rising with
-/// the rest; the older ones are seen to first each frame, so a new one never pushes an old one
-/// about. If what the screen says to keep off (the HUD's frames, the nameplates, the banner, the
-/// barks) or the screen's edge comes over it, it's nudged clear a few pixels a frame. With no room
-/// near, one that's only just come up is moved at once (or, a number with nowhere at all, added
-/// into a running total of the same kind over the same owner, which pops again with the sum); one
-/// that's been up long enough to be read, or a word with nowhere, fades out quickly where it is, as
-/// moved far it would read as another. One not yet up that has no room waits for some, and so does
-/// a callout (a word popped up with Word: a skill's name, INTERRUPTED, TAUNTED) while Holding (a
-/// banner's across the middle of the screen); either is dropped if it's waited too long to mean
-/// anything. A pop grows only into room nobody else holds; with none it's drawn at its settled
-/// size.
+/// Popups never overlap. Each one reserves a screen box as big as it's drawn (including the pop and
+/// crit bounce, plus padding). A new popup takes the nearest free spot above its owner's nameplate:
+/// up first, then sideways, never below its start, and not closer to someone else's nameplate than
+/// its own. Older popups are placed first each frame so a new one never pushes an old one. If the
+/// HUD, a nameplate, a banner, a bark or the screen edge covers one, it gets nudged a few pixels per
+/// frame. If there's no room nearby, a brand-new popup is moved (or merged into a running total);
+/// one that's been up long enough to be read fades out quickly instead, since moving it far would
+/// look like a new number. Popups with no room, and callouts (from Word) while Holding is set, wait,
+/// and are dropped if they wait too long. The pop only grows into free space.
 /// </para>
 /// </remarks>
 public class DamagePopups
 {
-    /// <summary>How long a number and a word stay up, in seconds.</summary>
+    /// <summary>Lifetime of a number and of a word, in seconds.</summary>
     private const float NumberSeconds = 1.15f;
     private const float WordSeconds = 1.05f;
 
-    /// <summary>How far one rises over its life, in screen pixels, and how much slower healing rises.</summary>
+    /// <summary>Total rise in screen pixels, and the multiplier for heals.</summary>
     private const float Rise = 48f;
     private const float HealRise = 0.7f;
 
-    /// <summary>How long the pop takes to settle, and how much bigger it starts.</summary>
+    /// <summary>Pop settle time, and how much bigger it starts.</summary>
     private const float PopSeconds = 0.14f;
     private const float PopOvershoot = 0.45f;
 
-    /// <summary>A critical's pop: how much bigger it starts, how long it takes to come down with a back ease, then its one bounce, how high in screen pixels and how long.</summary>
+    /// <summary>Crit pop: start scale and ease time, then the bounce height (screen pixels) and duration.</summary>
     private const float CriticalStart = 1.6f;
     private const float CriticalPopSeconds = 0.12f;
     private const float BounceHeight = 9f;
     private const float BounceSeconds = 0.22f;
 
-    /// <summary>How much longer a running total stays up after another number's added into it, in seconds.</summary>
+    /// <summary>Extra seconds a running total stays up after a number is added to it.</summary>
     private const float MergedSeconds = 0.8f;
 
-    /// <summary>How far through its life one starts to fade.</summary>
+    /// <summary>Fraction of its life before it starts fading.</summary>
     private const float FadeFrom = 0.65f;
 
-    /// <summary>How big a number, a critical's number, a tick, a callout and a word for what missed are drawn, against their fonts' own size.</summary>
+    /// <summary>Draw scales for numbers, crits, ticks, callouts and miss words, relative to their fonts.</summary>
     private const float NumberScale = 0.62f;
     private const float CriticalScale = 0.9f;
     private const float TickScale = 0.5f;
     private const float WordScale = 0.58f;
     private const float AvoidedScale = 0.56f;
 
-    /// <summary>How far left or right of the middle each one over someone sits, by turns, in screen pixels.</summary>
+    /// <summary>Horizontal offset for alternating popups over one character, in screen pixels.</summary>
     private const float Fan = 12f;
 
-    /// <summary>How far over the top of its owner's nameplate the foot of one's letters starts, in screen pixels.</summary>
+    /// <summary>Gap between the nameplate top and the popup's baseline, in screen pixels.</summary>
     private const float OverPlate = 6f;
 
-    /// <summary>How far one may be moved up from where it would rise to, to make room, and aside each way, and the steps tried up and aside, in screen pixels. Down it may go only as far as it's risen, so never under where it starts.</summary>
+    /// <summary>Max distance up and sideways a popup can move to make room, and the search steps, in screen pixels. It can only move down as far as it has risen.</summary>
     private const int MostClimb = 96;
     private const int MostAside = 96;
     private const int Step = 4;
     private const int AsideStep = 8;
 
-    /// <summary>How far one may go up and aside when there's no room within the usual reach (a banner's across it), before a number's added into a total or one waits, in screen pixels.</summary>
+    /// <summary>Wider search range for when there's no room nearby (like under a banner), in screen pixels.</summary>
     private const int WideClimb = 240;
     private const int WideAside = 192;
 
-    /// <summary>What a pixel of moving aside and of moving down costs against a pixel of moving up, so one goes up before it goes aside, and aside before it goes down; and what a pixel of moving from where it was last frame costs, so one that's up stays put.</summary>
+    /// <summary>Move costs relative to moving up one pixel, so it prefers up, then sideways, then down. StayCost keeps placed popups from moving.</summary>
     private const float AsideCost = 2f;
     private const float DownCost = 4f;
     private const float StayCost = 5f;
 
-    /// <summary>The room kept clear either side of each one (wide, so two side by side never read as one number) and over and under it, and between one and the screen's edge, in screen pixels.</summary>
+    /// <summary>Padding beside, above and below each popup, and from the screen edge, in screen pixels. Wide sideways so two numbers never read as one.</summary>
     private const int RoomAcross = 8;
     private const int RoomUp = 3;
     private const int Edge = 4;
 
-    /// <summary>How fast one that's up is nudged clear of what comes over it, in screen pixels a second, the least and most it's nudged in a frame, and the step of the nudges tried.</summary>
+    /// <summary>Nudge speed (screen pixels per second), min and max nudge per frame, and nudge step.</summary>
     private const float NudgeSpeed = 960f;
     private const int LeastNudge = 2;
     private const int MostNudge = 20;
     private const int NudgeStep = 2;
 
-    /// <summary>How long one that has to give way takes to fade out where it is, in seconds; and how long one's been up before it's taken to have been read, so it gives way rather than being moved far (moved, it would read as another).</summary>
+    /// <summary>Fade-out time when a popup gives way, and how long it must be up before it fades instead of moving.</summary>
     private const float YieldSeconds = 0.25f;
     private const float ReadSeconds = 0.35f;
 
-    /// <summary>The longest one waits to come up (a callout for a banner to go, or any for room) before it's dropped, in seconds.</summary>
+    /// <summary>Max wait before a popup that hasn't shown yet is dropped, in seconds.</summary>
     private const float MostWait = 2.5f;
 
-    /// <summary>The most up over one person at once; any more are added into one already up.</summary>
+    /// <summary>Max popups over one character. Extra numbers are merged into one already up.</summary>
     public const int MostPerTarget = 6;
 
-    /// <summary>How far down and right the shadow sits, at a number's size.</summary>
+    /// <summary>Shadow offset at number size.</summary>
     private static readonly Vector2 ShadowOffset = new(3f, 3f);
 
     private static readonly Color ShadowColour = Palette.LabelShadow;
 
-    /// <summary>The colours: damage dealt, a critical, damage taken, healing, and a word for what missed.</summary>
+    /// <summary>Colors for damage dealt, crits, damage taken, healing and misses.</summary>
     public static readonly Color DealtColour = new(250, 248, 240);
     public static readonly Color CriticalColour = new(255, 204, 64);
     public static readonly Color TakenColour = new(240, 64, 52);
@@ -159,35 +147,35 @@ public class DamagePopups
     private readonly List<Popup> _popups = new();
     private readonly Dictionary<string, int> _fans = new();
 
-    /// <summary>The popups in the order they pick their places, and those placed so far this frame with the boxes they hold; kept to save making them every frame.</summary>
+    /// <summary>Reused lists for placement order, popups placed this frame and their boxes.</summary>
     private readonly List<Popup> _order = new();
     private readonly List<Popup> _placed = new();
     private readonly List<Rectangle> _taken = new();
 
-    /// <summary>The moves tried for a new one (or one with no room near), cheapest first, out to the wide reach: one list trying its right before its left, one its left first. Made once, as they're the same every time.</summary>
+    /// <summary>Candidate moves out to the wide range, cheapest first. One list tries right first, the other left. Built once.</summary>
     private static readonly Point[] RightFirst = Moves(true);
     private static readonly Point[] LeftFirst = Moves(false);
 
-    /// <summary>How long since they were last drawn, in seconds, for how far one's nudged.</summary>
+    /// <summary>Seconds since the last draw, for nudge distance.</summary>
     private float _sinceDrawn;
 
-    /// <summary>How many have come up, for telling apart two that came up on the same frame.</summary>
+    /// <summary>Counter to order popups that appear on the same frame.</summary>
     private int _serial;
 
     private SpriteFont _numbers;
     private SpriteFont _words;
 
-    /// <summary>The two fonts' glyphs, for how far down the line each letter's ink goes; kept, as asking the font makes a copy.</summary>
+    /// <summary>Cached glyphs for both fonts, to measure ink height. GetGlyphs makes a copy, so it's cached.</summary>
     private Dictionary<char, SpriteFont.Glyph> _numberGlyphs;
     private Dictionary<char, SpriteFont.Glyph> _wordGlyphs;
 
-    /// <summary>Whether numbers come up (the options' damage numbers); words always do.</summary>
+    /// <summary>Whether numbers show (the damage numbers option). Words always show.</summary>
     public bool Shown { get; set; } = true;
 
-    /// <summary>Whether callouts wait: set while a banner's across the middle of the screen (a fight's start, a boss's phase), so a word doesn't come up behind it.</summary>
+    /// <summary>Holds callouts while a banner is across the screen (fight start, boss phase) so they don't show behind it.</summary>
     public bool Holding { get; set; }
 
-    /// <summary>One popup: whose it is (for the most at once) and whose nameplate it goes over, when it came up, where it's pinned, what it says, its kind and colour, whether it's in the number font, its size, how long it's been up and since it last popped, how long it lasts and how long it rises, how far across it's fanned, the amount a number carries, whether it's a callout (held while Holding) and how long it's waited to come up, whether it's up, how far it's been moved to make room and the box it held last frame, whether it's been let near someone else's nameplate (there was nowhere else), how long it's been fading out if it's had to give way, how far over its point it started (kept, so a nameplate growing a chevron or a telegraph nudges it rather than lifting it at once), and how far its point is from where its owner stands, to follow them.</summary>
+    /// <summary>One popup and its placement state.</summary>
     private sealed class Popup
     {
         public string Owner;
@@ -218,7 +206,6 @@ public class DamagePopups
     }
 
     /// <summary>Loads the two fonts.</summary>
-    /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content)
     {
         _numbers = content.Load<SpriteFont>("spectral-number");
@@ -227,24 +214,23 @@ public class DamagePopups
         _wordGlyphs = _words.GetGlyphs();
     }
 
-    /// <summary>Pops up a callout, a word or two: a skill's name, INTERRUPTED, TAUNTED, DOWN!. It waits while Holding.</summary>
-    /// <param name="anchor">The point it's over, in world pixels.</param>
-    /// <param name="text">What it says, in capitals.</param>
-    /// <param name="colour">Its colour.</param>
-    /// <param name="over">Whose nameplate it goes over (their id in the fight), or null to go over the point alone.</param>
+    /// <summary>Shows a callout like a skill name, INTERRUPTED, TAUNTED or DOWN!. Waits while Holding.</summary>
+    /// <param name="anchor">World point it shows over, in world pixels.</param>
+    /// <param name="text">The text, in capitals.</param>
+    /// <param name="colour">Text color.</param>
+    /// <param name="over">Id of the character whose nameplate it goes over, or null.</param>
     public void Word(Vector2 anchor, string text, Color colour, string over = null) =>
         Add(null, over, anchor, text, 0, PopupKind.Other, colour, false, WordScale, WordSeconds, true);
 
-    /// <summary>How wide and tall a word popped up with Word is when it starts, in screen pixels, for keeping it on the screen and off the HUD.</summary>
-    /// <param name="text">What it says.</param>
+    /// <summary>Starting size of a Word callout in screen pixels, for keeping it on screen and off the HUD.</summary>
     public Vector2 WordSize(string text) => _words is null ? Vector2.Zero : _words.MeasureString(text) * WordScale;
 
-    /// <summary>Pops up damage over someone: white for damage your side deals, red for damage it takes, a critical gold (or a deeper red), bigger and bouncing.</summary>
-    /// <param name="owner">Who it's over (their id in the fight), for the most at once and their nameplate; null for no limit.</param>
-    /// <param name="anchor">The point it's over, in world pixels: the top of their head.</param>
-    /// <param name="amount">How much.</param>
-    /// <param name="critical">Whether it was a critical.</param>
-    /// <param name="taken">Whether it's damage to your side.</param>
+    /// <summary>Shows a damage number: white for damage dealt, red for damage taken, crits gold (or deeper red), bigger and bouncing.</summary>
+    /// <param name="owner">Character id, for the per-target limit and nameplate. Null for no limit.</param>
+    /// <param name="anchor">Top of their head, in world pixels.</param>
+    /// <param name="amount">Damage amount.</param>
+    /// <param name="critical">Whether it was a crit.</param>
+    /// <param name="taken">Whether the party took it.</param>
     public void Damage(string owner, Vector2 anchor, int amount, bool critical, bool taken)
     {
         if (!Shown) return;
@@ -253,21 +239,18 @@ public class DamagePopups
         Add(owner, owner, anchor, "", amount, kind, colour, true, critical ? CriticalScale : NumberScale, NumberSeconds, false);
     }
 
-    /// <summary>Pops up healing over someone: green with a "+", rising slower.</summary>
-    /// <param name="owner">Who it's over.</param>
-    /// <param name="anchor">The point it's over, in world pixels.</param>
-    /// <param name="amount">How much.</param>
+    /// <summary>Shows healing: green with a "+", rising slower.</summary>
     public void Heal(string owner, Vector2 anchor, int amount)
     {
         if (!Shown) return;
         Add(owner, owner, anchor, "+", amount, PopupKind.Heal, HealColour, true, NumberScale, NumberSeconds, false);
     }
 
-    /// <summary>Pops up a tick of damage or healing over time: smaller, in the element's tint (or green for healing).</summary>
-    /// <param name="owner">Who it's over.</param>
-    /// <param name="anchor">The point it's over, in world pixels.</param>
-    /// <param name="amount">How much.</param>
-    /// <param name="tint">The element's colour (CombatEffects.ColourOf).</param>
+    /// <summary>Shows a damage or healing over time tick: smaller, in the element's color (green for healing).</summary>
+    /// <param name="owner">Character id.</param>
+    /// <param name="anchor">World point, in world pixels.</param>
+    /// <param name="amount">Tick amount.</param>
+    /// <param name="tint">Element color (CombatEffects.ColourOf).</param>
     /// <param name="heal">Whether it's healing.</param>
     public void Tick(string owner, Vector2 anchor, int amount, Color tint, bool heal = false)
     {
@@ -275,15 +258,11 @@ public class DamagePopups
         Add(owner, owner, anchor, heal ? "+" : "", amount, PopupKind.Tick, heal ? HealColour : tint, true, TickScale, NumberSeconds * 0.9f, false);
     }
 
-    /// <summary>Pops up MISS, DODGE or BLOCK over someone, in grey, small, without a pop.</summary>
-    /// <param name="owner">Who it's over.</param>
-    /// <param name="anchor">The point it's over, in world pixels.</param>
-    /// <param name="word">The word, in capitals.</param>
+    /// <summary>Shows MISS, DODGE or BLOCK in small grey text with no pop.</summary>
     public void Avoided(string owner, Vector2 anchor, string word) =>
         Add(owner, owner, anchor, word, 0, PopupKind.Avoided, AvoidedColour, false, AvoidedScale, WordSeconds, false);
 
-    /// <summary>How many are up over someone now.</summary>
-    /// <param name="owner">Who.</param>
+    /// <summary>Number of popups over a character right now.</summary>
     public int CountOver(string owner)
     {
         int count = 0;
@@ -292,7 +271,7 @@ public class DamagePopups
         return count;
     }
 
-    /// <summary>Runs every popup's clock and lets the finished ones go; one that isn't up yet (a callout held while Holding, or one with no room) keeps waiting, its clock still, and goes if it's waited too long.</summary>
+    /// <summary>Advances popup timers and removes finished ones. Popups not shown yet wait, and are dropped after MostWait.</summary>
     /// <param name="seconds">Seconds since the last update.</param>
     public void Update(float seconds)
     {
@@ -313,28 +292,28 @@ public class DamagePopups
         }
     }
 
-    /// <summary>Takes every popup down, when the fight's over.</summary>
+    /// <summary>Removes all popups, for the end of a fight.</summary>
     public void Clear()
     {
         _popups.Clear();
         _fans.Clear();
     }
 
-    /// <summary>Draws every popup over its point, rising and fading, each in a place of its own.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
-    /// <param name="toScreen">Where a point on the map is on the screen: the camera's ToScreen.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
-    /// <param name="keepOff">What none may be drawn on, in screen pixels (the HUD's frames, the nameplates, a banner, the barks), or null.</param>
-    /// <param name="plates">Everyone's nameplate on the screen, by their id, or null: one's own start over theirs, and none settles nearer someone else's than its own.</param>
-    /// <param name="whereIs">Where someone stands on the map now, by their id, or null if they're gone; or null for every one to stay where it was pinned.</param>
+    /// <summary>Draws every popup, rising and fading, each in its own space.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <param name="toScreen">World to screen conversion (the camera's ToScreen).</param>
+    /// <param name="alpha">Screen fade.</param>
+    /// <param name="keepOff">Screen areas popups must avoid (HUD frames, nameplates, banners, barks), or null.</param>
+    /// <param name="plates">Nameplates on screen by character id, or null. Popups start over their owner's and stay closer to it than any other.</param>
+    /// <param name="whereIs">Current position of a character by id (null if gone), or null to keep popups where they were pinned.</param>
     public void Draw(SpriteBatch spriteBatch, Func<Vector2, Vector2> toScreen, float alpha, IReadOnlyList<Rectangle> keepOff = null, IReadOnlyList<(string Id, Rectangle Box)> plates = null,
         Func<string, Vector2?> whereIs = null)
     {
         int nudge = Math.Clamp((int)MathF.Ceiling(NudgeSpeed * _sinceDrawn / NudgeStep) * NudgeStep, LeastNudge, MostNudge);
         _sinceDrawn = 0f;
 
-        // The ones already up are seen to first, oldest first, so each keeps its place and a new one
-        // never pushes one that's been read; then the new ones, in the order they came.
+        // Placed popups go first, oldest first, so they keep their spots and new ones never push them.
+        // Then new ones, in the order they were added.
         _order.Clear();
         foreach (Popup popup in _popups)
             if (popup.Placed || !popup.Callout || !Holding) _order.Add(popup);
@@ -359,14 +338,14 @@ public class DamagePopups
             if (popup.Lift is float lift) start -= lift;
             else if (PlateOf(plates, popup.Over) is Rectangle own) start = MathF.Min(start, own.Top - OverPlate);
 
-            // It rises over the life it came up with, so a total that's added to stays where it is.
+            // Rise is based on the original lifetime, so a merged total doesn't jump.
             float risen = MathF.Min(1f, popup.Clock / popup.RiseLife);
             float eased = 1f - (1f - risen) * (1f - risen);
             float climbed = Rise * eased * (popup.Kind == PopupKind.Heal ? HealRise : 1f);
-            float foot = start - climbed; // where the foot of its letters is
+            float foot = start - climbed; // baseline of the text
             float centre = anchor.X + popup.Across;
 
-            // Its box is as big as it'll be drawn from now on: the pop that's left and the bounce to come.
+            // The box covers the full drawn size from now on: any remaining pop and the bounce still to come.
             Rectangle full = BoxAt(centre, foot, size * MathF.Max(1f, Pop(popup)), HopToCome(popup));
             Rectangle settled = BoxAt(centre, foot, size, 0f);
             var place = new Placing
@@ -379,8 +358,8 @@ public class DamagePopups
             bool popped = true, searched = false;
             if (popup.Placed && popup.Yielding < 0f)
             {
-                // It stays put if it can, else it's nudged; its pop grows only into room nobody holds.
-                // Someone walking up doesn't move it, nor does being out past the usual reach: it's been read where it is.
+                // Stay put if possible, else nudge. The pop only grows into free space.
+                // Placed popups use the wide range and ignore nameplates, since they've already been read there.
                 move = Nudge(full, popup.Moved, nudge, place with { Astray = true, Wide = true });
                 if (move is null && full != settled)
                 {
@@ -406,8 +385,7 @@ public class DamagePopups
                 if (move is null) continue;
             }
 
-            // One giving way stays still in the box it held last frame, which the others have kept
-            // off, neither rising nor following, and fades out there.
+            // A popup giving way stays in last frame's box (the others avoided it) and fades out there.
             Rectangle box = move is Point to ? Offset(popped ? full : settled, to) : popup.Box;
             if (move is Point moved)
             {
@@ -436,7 +414,7 @@ public class DamagePopups
         }
     }
 
-    /// <summary>What a popup's place has to keep to: the screen, what's kept off, everyone's nameplates, whose its own is and where it starts, how far down it may go (as far as it's risen), where in the order the ones still to be placed begin, whether it may go near someone else's nameplate, and whether it may go out to the wide reach.</summary>
+    /// <summary>Placement rules for a popup: screen bounds, areas to avoid, nameplates, its owner and start, how far down it can go, where unplaced popups start in the order, and whether it can go near other nameplates or use the wide range.</summary>
     private readonly record struct Placing
     {
         public Rectangle Screen { get; init; }
@@ -450,12 +428,12 @@ public class DamagePopups
         public bool Wide { get; init; }
     }
 
-    /// <summary>The box one holds with the foot of its letters at a point: as wide as it's set and as tall as its ink, the bounce to come over it, and the room kept round it (enough for the shadow).</summary>
+    /// <summary>The box a popup reserves with its baseline at a point: text width, ink height, bounce, and padding (enough for the shadow).</summary>
     private static Rectangle BoxAt(float centre, float foot, Vector2 size, float hop) =>
         new((int)MathF.Floor(centre - size.X / 2f) - RoomAcross, (int)MathF.Floor(foot - size.Y - hop) - RoomUp,
             (int)MathF.Ceiling(size.X) + RoomAcross * 2, (int)MathF.Ceiling(size.Y + hop) + RoomUp * 2);
 
-    /// <summary>How far down a line of a font the ink of some text starts and ends, at the font's own size: the box is held round the ink rather than the whole line, which has room over and under the letters.</summary>
+    /// <summary>Top and bottom of the ink for some text at the font's native size. The box wraps the ink, not the full line height.</summary>
     private static (float Top, float Foot) Ink(Dictionary<char, SpriteFont.Glyph> glyphs, SpriteFont font, string text)
     {
         float top = float.MaxValue, foot = float.MinValue;
@@ -469,13 +447,12 @@ public class DamagePopups
         return top <= foot ? (top, foot) : (0f, font.LineSpacing);
     }
 
-    /// <summary>A box moved.</summary>
+    /// <summary>Offsets a box.</summary>
     private static Rectangle Offset(Rectangle box, Point move) => new(box.X + move.X, box.Y + move.Y, box.Width, box.Height);
 
     /// <summary>
-    /// Where one that's up goes this frame: where it was if that's still free, or else the cheapest
-    /// free place within a nudge of it, counting what it costs to move from where it was; null if
-    /// there's none that near.
+    /// Where a placed popup goes this frame: where it was if still free, else the cheapest free spot
+    /// within the nudge range. Null if there's none.
     /// </summary>
     private Point? Nudge(Rectangle own, Point last, int reach, in Placing place)
     {
@@ -494,7 +471,7 @@ public class DamagePopups
         return best;
     }
 
-    /// <summary>The cheapest free place for one from where it would be: up first, then aside (its fan's side first), and down only as far as it's risen; null if there's none within reach (the usual or the wide).</summary>
+    /// <summary>Cheapest free spot from the starting point: up, then sideways (fan side first), down only as far as it has risen. Null if none in range.</summary>
     private Point? Search(Rectangle own, bool rightFirst, in Placing place)
     {
         foreach (Point move in rightFirst ? RightFirst : LeftFirst)
@@ -502,7 +479,7 @@ public class DamagePopups
         return null;
     }
 
-    /// <summary>Whether one's box moved so is free: in reach (the usual or the wide), on the screen, off what's kept off, off what's been placed this frame and what the ones still to be placed held last frame, and (unless it may) no nearer anyone else's nameplate than its own.</summary>
+    /// <summary>Whether a moved box is free: in range, on screen, off avoided areas and other popups, and (unless Astray) not closer to another nameplate than its own.</summary>
     private bool Fits(Rectangle own, Point move, in Placing place)
     {
         if (move.Y > place.Drop || move.Y < -(place.Wide ? WideClimb : MostClimb) || Math.Abs(move.X) > (place.Wide ? WideAside : MostAside)) return false;
@@ -513,7 +490,7 @@ public class DamagePopups
         return place.Astray || !Near(box, place);
     }
 
-    /// <summary>Whether a box sits nearer someone else's nameplate than where its own one starts, so it would be read as theirs.</summary>
+    /// <summary>Whether a box is closer to another character's nameplate than to its own start, so it would look like theirs.</summary>
     private static bool Near(Rectangle box, in Placing place)
     {
         if (place.Plates is null) return false;
@@ -524,7 +501,7 @@ public class DamagePopups
         return false;
     }
 
-    /// <summary>Someone's nameplate on the screen, or null if they've none.</summary>
+    /// <summary>A character's nameplate on screen, or null.</summary>
     private static Rectangle? PlateOf(IReadOnlyList<(string Id, Rectangle Box)> plates, string id)
     {
         if (plates is null || id is null) return null;
@@ -534,9 +511,8 @@ public class DamagePopups
     }
 
     /// <summary>
-    /// Adds a number with no room into a running total placed already this frame over the same owner,
-    /// of the same kind, colour and sign (the newest such), which pops again with the sum, and takes it
-    /// away. False if it isn't such a number or there's no such total.
+    /// Merges a number with no room into the newest matching total placed this frame (same owner, kind,
+    /// color and sign), which pops again with the sum. Returns false if there's nothing to merge into.
     /// </summary>
     private bool MergeInto(Popup popup)
     {
@@ -554,10 +530,10 @@ public class DamagePopups
         return true;
     }
 
-    /// <summary>What a move costs against where one would be: a pixel up 1, aside AsideCost, down DownCost.</summary>
+    /// <summary>Cost of a move: 1 per pixel up, AsideCost per pixel sideways, DownCost per pixel down.</summary>
     private static float Cost(int dx, int dy) => Math.Abs(dx) * AsideCost + (dy < 0 ? -dy : dy * DownCost);
 
-    /// <summary>Every move a new one may make out to the wide reach, cheapest first, one side tried before the other where two cost the same.</summary>
+    /// <summary>All moves out to the wide range, sorted by cost. Ties try one side first.</summary>
     private static Point[] Moves(bool rightFirst)
     {
         var moves = new List<(float Cost, int Index, Point Move)>();
@@ -573,7 +549,7 @@ public class DamagePopups
         return sorted;
     }
 
-    /// <summary>Whether a box overlaps any of some others.</summary>
+    /// <summary>Whether a box overlaps any of the others.</summary>
     private static bool Hits(Rectangle box, IReadOnlyList<Rectangle> others)
     {
         for (int i = 0; i < others.Count; i++)
@@ -581,7 +557,7 @@ public class DamagePopups
         return false;
     }
 
-    /// <summary>How much bigger than its size one is drawn now: a quick pop that settles; a critical's starts bigger and comes down with a back ease; a word for a miss doesn't pop.</summary>
+    /// <summary>Current pop scale: a quick pop that settles, a bigger back-eased one for crits, none for misses.</summary>
     private static float Pop(Popup popup)
     {
         switch (popup.Kind)
@@ -601,11 +577,11 @@ public class DamagePopups
         }
     }
 
-    /// <summary>A critical's one bounce after its pop: up and back down, in screen pixels.</summary>
+    /// <summary>The crit bounce after its pop: up and back down, in screen pixels.</summary>
     private static float Bounce(float clock) =>
         clock <= 0f || clock >= BounceSeconds ? 0f : BounceHeight * MathF.Sin(MathF.PI * clock / BounceSeconds);
 
-    /// <summary>The highest a critical's bounce has still to lift it, in screen pixels: all of it until the top, then where it is on the way down.</summary>
+    /// <summary>The highest the crit bounce will still lift it, in screen pixels: the full height until the peak, then its current height.</summary>
     private static float HopToCome(Popup popup)
     {
         if (popup.Kind != PopupKind.Critical) return 0f;
@@ -614,11 +590,9 @@ public class DamagePopups
     }
 
     /// <summary>
-    /// Adds one, fanned left or right by turns over its owner (Draw finds it a place of its own); or, if
-    /// its owner has the most up already, adds a number into the newest of its kind over them (or the
-    /// newest number at all), which pops again with the sum where it is and stays up a little longer.
-    /// A critical is never added into another nor anything into it: it keeps its own gold, and the
-    /// oldest over them that isn't one makes room for it, as for a word.
+    /// Adds a popup, alternating left and right over its owner (Draw finds it a spot). If the owner is
+    /// at the limit, a number is merged into the newest one of its kind (or any number). Crits are
+    /// never merged; the oldest non-crit popup is removed to make room instead, same as for a word.
     /// </summary>
     private void Add(string owner, string over, Vector2 anchor, string sign, int amount, PopupKind kind, Color colour, bool number, float scale, float life, bool callout)
     {
@@ -640,7 +614,7 @@ public class DamagePopups
                 into.Life = MathF.Max(into.Life, into.Clock + MergedSeconds);
                 return;
             }
-            // Nothing to add it into: the oldest over them makes room, a critical last.
+            // Nothing to merge into, so the oldest popup goes. Crits go last.
             int oldest = -1;
             for (int i = 0; i < _popups.Count && oldest < 0; i++)
                 if (_popups[i].Owner == owner && _popups[i].Kind != PopupKind.Critical) oldest = i;

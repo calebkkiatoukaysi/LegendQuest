@@ -14,30 +14,28 @@ using CastView = LegendQuest.Components.Realtime.CastView;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The fight as the HUD shows it: a HudView built from the engine's state every frame (Story/11-combat.md
-/// §1): your frame, the party's rows, your target's frame with its cast bar and auras, the boss's wide
-/// frame while one's in the fight, the hotbar from your bar with its sweeps, and a nameplate over
-/// everyone else.
+/// Builds the HudView from the engine state every frame (Story/11-combat.md §1): your frame, party
+/// rows, the target frame with cast bar and auras, the boss frame, the hotbar with cooldown sweeps,
+/// and nameplates for everyone else.
 /// </summary>
 /// <remarks>
-/// The HUD's views (Components/Realtime/Views) never see the engine: every time here is the engine's
-/// milliseconds as seconds, and every share 0 to 1. Your swing is drawn while your auto attack is on
-/// and there's a foe to swing at. A foe's nameplate carries its telegraph while it winds up or casts,
-/// filling to the moment its blow lands. The hotbar's slots that your rank hasn't opened show the
-/// rank that opens them; the potion slot counts the healing potions in the bag.
+/// The HUD views (Components/Realtime/Views) never see the engine. Times are converted from engine ms
+/// to seconds and fractions are 0 to 1. Your swing timer shows while auto attack is on and there's a
+/// foe. A foe's nameplate shows its telegraph filling up to when the hit lands. Locked hotbar slots
+/// show the rank that unlocks them; the potion slot counts healing potions in the bag.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How far down a figure's box its head is, as a share of the box: an imported figure's box has room over its head.</summary>
+    /// <summary>How far down a sprite's box the head is, as a fraction. Imported sprites have room above the head.</summary>
     private const float HeadRoom = 0.12f;
 
-    /// <summary>The HUD as it was built this frame.</summary>
+    /// <summary>The HUD built this frame.</summary>
     private HudView _hudView;
 
-    /// <summary>The engine's time as seconds.</summary>
+    /// <summary>Engine ms to seconds.</summary>
     private static float Seconds(int ms) => ms / 1000f;
 
-    /// <summary>Builds everything the HUD shows this frame from the fight.</summary>
+    /// <summary>Builds this frame's HUD from the fight.</summary>
     private HudView BuildHudView()
     {
         Fighter leader = _battle.Leader;
@@ -57,8 +55,8 @@ public partial class ExploreScreen
             var thresholds = new List<float>();
             for (int i = 1; i < phases.Shares.Count; i++) thresholds.Add((float)phases.Shares[i]);
             boss = new BossView(HudOf(fighter), null, phases.Current, thresholds, phases.Name?.ToUpperInvariant());
-            // The boss frame already shows its health, cast and auras, so a target frame of the same
-            // boss under it would only say it all again; an add you've targeted keeps its own.
+            // The boss frame already shows the boss's health, cast and auras, so skip a duplicate
+            // target frame. A targeted add keeps its own.
             if (framed == fighter) framed = null;
             break;
         }
@@ -81,9 +79,9 @@ public partial class ExploreScreen
         return new HudView(player, party, framed is null ? null : HudOf(framed), boss, slots, sigil, Plates(leader, aimed));
     }
 
-    /// <summary>Someone as the frames show them.</summary>
-    /// <param name="fighter">Who.</param>
-    /// <param name="isPlayer">Whether it's your own frame, which draws your swing.</param>
+    /// <summary>A fighter as the frames show them.</summary>
+    /// <param name="fighter">The fighter.</param>
+    /// <param name="isPlayer">Whether it's your own frame, which shows your swing timer.</param>
     private FighterHudView HudOf(Fighter fighter, bool isPlayer = false)
     {
         WalkerSprite walker = FighterWalker(fighter.Id);
@@ -109,8 +107,8 @@ public partial class ExploreScreen
             fighter == _battle.Leader?.Target, fighter.IsDead || fighter.HasLeft);
     }
 
-    /// <summary>What someone is, under their name: "LEVEL 3 SWORDHAND  ·  RANK 2" for one of the party, a guest's class, or a foe's kind.</summary>
-    /// <remarks>The level and rank are the member's as they stand, not the fighter's from the start of the fight, so a rank won at the end shows under the victory panel too.</remarks>
+    /// <summary>The line under a name: "LEVEL 3 SWORDHAND  ·  RANK 2" for party members, a guest's class, or a foe's kind.</summary>
+    /// <remarks>Uses the member's current level and rank, so a rank earned at the end shows on the victory panel.</remarks>
     private static string LineOf(Fighter fighter)
     {
         if (fighter.Member is PartyMember member)
@@ -123,7 +121,7 @@ public partial class ExploreScreen
         return "FOE";
     }
 
-    /// <summary>What someone's casting or winding up, for a cast bar, or null.</summary>
+    /// <summary>What a fighter is casting or winding up, for the cast bar, or null.</summary>
     private CastView CastOf(Fighter fighter)
     {
         if (fighter.Casting is not Combat.Realtime.CastView cast) return null;
@@ -132,7 +130,7 @@ public partial class ExploreScreen
         return new CastView(cast.Name.ToUpperInvariant(), cast.SkillId, through, Seconds(Math.Max(0, cast.ImpactMs - _battle.NowMs)), cast.Interruptible);
     }
 
-    /// <summary>One slot of your bar as the hotbar draws it.</summary>
+    /// <summary>One hotbar slot.</summary>
     private SlotView SlotOf(Fighter leader, Combat.Realtime.BarSlot slot)
     {
         SkillDefinition skill = slot.Skill;
@@ -150,11 +148,11 @@ public partial class ExploreScreen
             Detail: DetailOf(slot), Text: skill.Description);
     }
 
-    /// <summary>An empty slot: nothing in the kit goes there.</summary>
+    /// <summary>An empty hotbar slot.</summary>
     private static SlotView EmptySlot(int key) =>
         new(null, key.ToString(CultureInfo.InvariantCulture), "Empty", 0, 0f, 0f, 0f, 0f, false, "Nothing in the kit goes here", true, true, 0f, 0f, Locked: "—");
 
-    /// <summary>A slot card's line of numbers: the Focus, the cooldown and the reach.</summary>
+    /// <summary>A slot card's numbers line: Focus cost, cooldown and range.</summary>
     private static string DetailOf(Combat.Realtime.BarSlot slot)
     {
         var parts = new List<string>();
@@ -165,7 +163,7 @@ public partial class ExploreScreen
         return string.Join("  ·  ", parts);
     }
 
-    /// <summary>How many healing potions of every kind are in the bag.</summary>
+    /// <summary>Total healing potions in the bag.</summary>
     private int HealingPotions()
     {
         int count = 0;
@@ -182,7 +180,7 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>Everyone's nameplate but yours, back to front: their name, health, telegraph, and the ring and marker for your target.</summary>
+    /// <summary>Nameplates for everyone but you, back to front: name, health, telegraph, and the target ring and marker.</summary>
     private List<NameplateView> Plates(Fighter leader, Fighter aimed)
     {
         var plates = new List<NameplateView>();
@@ -214,13 +212,12 @@ public partial class ExploreScreen
         return Unheaped(plates);
     }
 
-    /// <summary>How far apart two nameplates are kept, up and down, in screen pixels.</summary>
+    /// <summary>Vertical gap kept between nameplates, in screen pixels.</summary>
     private const int PlateGap = 2;
 
     /// <summary>
-    /// The plates lifted clear of each other: from the front of the floor back, each one that would
-    /// sit on a plate nearer the front goes up over it, so a crowd's names stack rather than run into
-    /// each other. The ring under the target stays at its feet.
+    /// Moves overlapping nameplates apart. Going from front to back, a plate that would overlap one in
+    /// front of it moves up above it, so crowded names stack. The target ring stays at the feet.
     /// </summary>
     /// <param name="plates">The plates, back to front.</param>
     private List<NameplateView> Unheaped(List<NameplateView> plates)
@@ -242,7 +239,7 @@ public partial class ExploreScreen
         return plates;
     }
 
-    /// <summary>What a nameplate covers on the screen: as wide as its name (or its bar), from the top of its telegraph or name down to its head.</summary>
+    /// <summary>Screen area a nameplate covers: as wide as its name or bar, from the top of its telegraph or name down to the head.</summary>
     private Rectangle PlateBox(NameplateView plate)
     {
         float wide = MathF.Max(_hud.Kit.Small.MeasureString(plate.Name).X, PlateBarRoom) + PlateGap * 2;
@@ -250,6 +247,6 @@ public partial class ExploreScreen
         return new Rectangle((int)(plate.Head.X - wide / 2f), (int)top, (int)wide, (int)MathF.Max(1f, plate.Head.Y - top));
     }
 
-    /// <summary>The widest a nameplate's bar is, in screen pixels, for a short name's box.</summary>
+    /// <summary>Width of a nameplate's bar in screen pixels, used for short names' boxes.</summary>
     private const float PlateBarRoom = 80f;
 }

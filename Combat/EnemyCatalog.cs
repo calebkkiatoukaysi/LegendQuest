@@ -9,38 +9,33 @@ using LegendQuest.Story;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// Every foe's stat block, by id: the story's enemies so far.
+/// Every foe's stat block, by id.
 /// </summary>
 /// <remarks>
-/// Written in the SRD 5.1's shape and built to the encounters rather than lifted from it: a level-1
-/// party is fragile, and two of these fights are the duo alone, so the early ones are a step under
-/// the SRD's bandits and wolves. Each one's numbers are worked out against CombatSimulator's targets
-/// (README, "Combat"): what the party does to it a round against its hit points, and what it does
-/// to them against theirs. Looks are Creatures where one's drawn, otherwise the Cast's. Each drops
-/// its own LootTableCatalog table, by the same id.
+/// Shaped like SRD 5.1 stat blocks but built for these encounters. A level-1 party is fragile and
+/// two fights are the duo alone, so early foes are a bit weaker than the SRD's bandits and wolves.
+/// Numbers are tuned against CombatSimulator's targets (README, "Combat"): the party's damage per
+/// round against the foe's HP, and the foe's damage against theirs. Looks come from Creatures if
+/// drawn, otherwise the Cast. Each drops its own LootTableCatalog table with the same id.
 ///
-/// In real time (11-combat.md §5.1) each also has an auto attack's swing (2.5 s, 2.0 s for the quick
-/// beasts, 3.0 s for the big ones), its Multiattack struck as a combo on the one swing, and its
-/// telegraphed moves by SkillCatalog id (SkillCatalog.Foes.cs). A boss's phases (§5.2) are on its
-/// stat block. Three real-time levers set how each one plays against a party whose hit points stay as
-/// on the sheet: HpScale (its hit points as a multiple of its hit dice's average), DamageScale (the
-/// share of what its blows roll that they do) and HitShift (what it adds to its attack rolls; +10
-/// unless set, so blows land surer and lighter and armour counts for less against a stream of swings).
-/// The README's "Tuning" says what each was set to and why. The turn-based engine reads none of the
-/// real-time fields.
+/// In real time (11-combat.md §5.1) each foe also has an auto attack swing (2.5 s, 2.0 s for quick
+/// beasts, 3.0 s for big ones), Multiattack as a combo on one swing, and telegraphed moves by
+/// SkillCatalog id (SkillCatalog.Foes.cs). Boss phases (§5.2) are on the stat block. Three
+/// real-time levers set the difficulty: HpScale (HP as a multiple of average hit dice),
+/// DamageScale (share of rolled damage dealt) and HitShift (added to attack rolls, +10 by default,
+/// so hits land more often but lighter and armor matters less). The README's "Tuning" section
+/// explains each value. The turn-based engine ignores the real-time fields.
 /// </remarks>
 public static class EnemyCatalog
 {
     private static readonly EnemyDefinition[] Table =
     {
-        // P-05, the tutorial: three of them over the rail, slow and weak, so the duo can learn on them.
-        // Each takes two hits to put down (13 hit points, past almost any single level-1 hit), so you
-        // and the Soul-Bound both get to hit the same one and the Soul-Link fills, twice, before the
-        // last of them; and their grasp only chills (1d2), so going down while you learn takes a lot
-        // of bad luck. In real time they swing every 3 s at +4 (not the usual quick 2 s at +10) and have
-        // 8 times their hit dice: at the usual numbers three of them on a 12 hit point Shadowstep or Skald
-        // put it down every few seconds, and a Skald and a Wildcaller together lost the tutorial three
-        // times in four.
+        // P-05, the tutorial: three slow, weak wraiths to learn on. Each takes two hits (13 HP, more
+        // than almost any level-1 hit), so both of you hit the same one and the Soul-Link fills twice
+        // before the last. Their grasp only does 1d2, so going down takes a lot of bad luck. In real
+        // time they swing every 3 s at +4 (not 2 s at +10) with 8x their hit dice. At normal numbers
+        // three of them downed a 12 HP Shadowstep or Skald every few seconds, and a Skald and Wildcaller
+        // lost the tutorial 3 times in 4.
         new()
         {
             Id = "sea-wraith", Name = "Sea-wraith", Creature = "sea-wraith", ArmourClass = 10, HitDice = Dice("3d8"), Speed = 7.5f,
@@ -50,9 +45,9 @@ public static class EnemyCatalog
             AttackMs = 3000, Weapon = WeaponKind.Unarmed, Undead = true, HpScale = 8f, HitShift = 4,
         },
 
-        // A1-C1-01: the Red Gulls shaking Tomas down, and their bosun. Still a brawl with cudgels, but in
-        // rows the Soul-Bound can step back behind you, so the thugs take a couple of hits each (2d6+2)
-        // and swing a little better (+2), and Grell's hook and cutlass (+5) are what can put you down.
+        // A1-C1-01: the Red Gulls shaking down Tomas, and their bosun. Still a cudgel brawl, but the
+        // Soul-Bound can step back behind you, so thugs take a couple of hits each (2d6+2) and hit a bit
+        // better (+2). Grell's hook and cutlass (+5) are the real danger.
         new()
         {
             Id = "red-gull-thug", Name = "Red Gull Thug", Cast = "red-gull", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
@@ -75,10 +70,10 @@ public static class EnemyCatalog
             Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
         },
 
-        // The side quests' foes (SideQuests): the whelps up the culvert into the Flagon's cellar, a litter
-        // with the rot in their eyes and a nip worse than a summoned pup's; and the charcoal-burners of
-        // Fernhollow on the Mirewood road, hatchets and a woodaxe, as hard as the Red Gulls and no harder,
-        // since they're open from Act 1's first chapter.
+        // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot
+        // in their eyes and a nip worse than a summoned pup's; and Fernhollow's charcoal-burners on the
+        // Mirewood road with hatchets and a woodaxe. They're no harder than the Red Gulls since they're
+        // open from Act 1 chapter 1.
         new()
         {
             Id = "black-eyed-whelp", Name = "Black-eyed Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 12f,
@@ -105,8 +100,8 @@ public static class EnemyCatalog
             Weapon = WeaponKind.OneHand, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
         },
 
-        // A1-C2: the Mirewood's wolves, black smoke leaking from their eyes. A pack against a level-2
-        // party: a few hits each (3d6+3) and a real bite (+4, 1d6), with Pack Tactics and Trip.
+        // A1-C2: the Mirewood wolves, with black smoke leaking from their eyes. A pack for a level-2
+        // party: a few hits each (3d6+3), a real bite (+4, 1d6), Pack Tactics and Trip.
         new()
         {
             Id = "gloomfang", Name = "Gloomfang Wolf", Creature = "gloomfang", ArmourClass = 11, HitDice = Dice("3d6+3"), Speed = 12f,
@@ -117,8 +112,8 @@ public static class EnemyCatalog
             AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, DamageScale = 0.25f, HpScale = 7f,
         },
 
-        // The Thornmother's whelps, called out of the brush in her second phase: half-grown, a nip
-        // rather than a bite, and nothing to loot.
+        // The Thornmother's whelps, called in during her second phase. Half-grown, a nip instead of a
+        // bite, and no loot.
         new()
         {
             Id = "gloomfang-whelp", Name = "Gloomfang Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6"), Speed = 12f,
@@ -129,12 +124,11 @@ public static class EnemyCatalog
             AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, HpScale = 3f, Beast = true, DamageScale = 0.18f, HitShift = 0,
         },
 
-        // A1-C2-02's boss: the she-bear the crystal took, two attacks a turn and thorns through her hide.
-        // What makes her a boss is how long she stands and what she does to you while she does: hit
-        // points and a thorn-hard hide a round or two past what her attacks alone would need, and a
-        // swipe that knocks you flat (Trip), so her second attack comes with advantage and you're
-        // getting up instead of hitting back. None of it is more damage in one blow: in rows she bites
-        // less surely than she did on the grid (+5), and lasts longer behind a harder hide.
+        // A1-C2-02's boss: the she-bear taken by the crystal, with two attacks a turn and thorns in her
+        // hide. She's a boss because she lasts a round or two longer than her attacks alone would need,
+        // and her Trip knocks you down so her second attack has advantage and you spend time getting up.
+        // She doesn't hit harder per blow. In rows she hits less reliably than on the grid (+5) but has
+        // a tougher hide.
         new()
         {
             Id = "thornmother", Name = "The Thornmother", Creature = "thornmother", ArmourClass = 15, HitDice = Dice("12d10+24"), Speed = 9f,
@@ -162,9 +156,9 @@ public static class EnemyCatalog
             },
         },
 
-        // A1-C3-02: Doomward's dead, come for Thornbridge. The footmen are the weight of the raid (and
-        // the courier's escort in the guard wave): hard to put down (4d8+4) and heavy rusted blades
-        // (1d10+1), so they're what the front row has to hold. The hexers shoot from the back.
+        // A1-C3-02: Doomward's dead attacking Thornbridge. Footmen are the bulk of the raid (and the
+        // courier's escort in the guard wave): tough (4d8+4) with heavy rusted blades (1d10+1), so the
+        // front row has to hold them. Hexers shoot from the back.
         new()
         {
             Id = "hollowed-footman", Name = "Hollowed Footman", Creature = "hollowed-footman", ArmourClass = 13, HitDice = Dice("4d8+4"), Speed = 9f,
@@ -187,10 +181,10 @@ public static class EnemyCatalog
             Weapon = WeaponKind.Staff, Undead = true, AutoSkill = "foe-ashen-bolt", Skills = new[] { "foe-hex" }, HpScale = 7f, DamageScale = 0.48f, HitShift = -2,
         },
 
-        // A1-C4-02: the Hollowed who tunnelled into the vault, and the one who leads them. The sappers
-        // are diggers, not soldiers (+3 with a pick), so five against four of them isn't a massacre of
-        // whoever's in leather; what makes them dangerous is how much digging they've survived (4d8+4)
-        // and the blasting powder they throw over the front row (AbilityCatalog's Blasting Charge).
+        // A1-C4-02: the Hollowed who tunneled into the vault, and their leader. Sappers are diggers, not
+        // soldiers (+3 with a pick), so five of them against four isn't a massacre of anyone in leather.
+        // They're dangerous because they're tough (4d8+4) and throw blasting powder over the front row
+        // (Blasting Charge).
         new()
         {
             Id = "hollowed-sapper", Name = "Hollowed Sapper", Creature = "hollowed-sapper", ArmourClass = 12, HitDice = Dice("4d8+4"), Speed = 9f,
@@ -214,7 +208,7 @@ public static class EnemyCatalog
             Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 2,
         },
 
-        // The vault's guardians: stone and gold, slow, and very hard to put down.
+        // The vault guardians: stone and gold, slow, and very tough.
         new()
         {
             Id = "vault-construct", Name = "Vault Construct", Creature = "vault-construct", ArmourClass = 15, HitDice = Dice("5d10+10"), Speed = 6f,
@@ -225,11 +219,10 @@ public static class EnemyCatalog
             AttackMs = EnemyDefinition.BigSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" },
         },
 
-        // A1-C4-02's duel: Kael, quick and slippery, a rapier, a dagger and a feint a turn, smoke and
-        // decoys. He gives up when he's hurt enough (EncounterCatalog's YieldsAt), so his hit points
-        // are only how long the duel lasts, and no body's searched. One duellist against four in rows
-        // only ever reaches whoever holds the front, so he's the best blade in Act 1 (+8, a 2d8+3
-        // rapier) and lasts (16d8+16) until he's cut through your shield and can reach the rest.
+        // A1-C4-02's duel: Kael, quick and slippery, with a rapier, a dagger, a feint each turn, smoke
+        // and decoys. He gives up when hurt enough (YieldsAt), so his HP only sets how long the duel
+        // lasts, and there's no loot. One duelist against four in rows only reaches the front, so he's
+        // the best blade in Act 1 (+8, 2d8+3 rapier) and tough (16d8+16) until he gets past your front line.
         new()
         {
             Id = "kael-duel", Name = "Kael", Cast = "kael", ArmourClass = 15, HitDice = Dice("16d8+16"), Speed = 10.5f,
@@ -249,12 +242,12 @@ public static class EnemyCatalog
             },
         },
 
-        // Not foes: the allies two class skills call in (11-combat.md §5.4's Summoned), who fight on the
-        // party's side under the party AI for the rest of the fight. Their hit points and blows are
-        // on the party's scale, not the foes' real-time one (HpScale and DamageScale near 1), so a
-        // summon stands about as long as a member of the party and hits about as hard. Nothing to loot.
+        // Not foes: allies summoned by two class skills (11-combat.md §5.4's Summoned). They fight for
+        // the party under the party AI for the rest of the fight. Their HP and damage are on the party's
+        // scale (HpScale and DamageScale near 1), so a summon lasts and hits about like a party member.
+        // No loot.
 
-        // The Watchblade's Whistle for the Watch: one of the City Watch at a run, cudgel and shield.
+        // The Watchblade's Whistle for the Watch: a City Watch guard with cudgel and shield.
         new()
         {
             Id = "watchman", Name = "Watchman", Cast = "watch", ArmourClass = 15, HitDice = Dice("4d8+4"), Speed = 9f,
@@ -263,9 +256,9 @@ public static class EnemyCatalog
             Weapon = WeaponKind.OneHand, HpScale = 1.4f, DamageScale = 1f,
         },
 
-        // trial-watch (10-classes.md §4.3): one of Hale's sergeants in the yard, two rounds with a
-        // cudgel against whoever's learning the Watchblade, alone and at rank 1. Nonlethal; built like
-        // the Red Gulls, with more to hit and a harder swing, so Hold the Line and Arrest matter.
+        // trial-watch (10-classes.md §4.3): one of Hale's sergeants in the yard, fought alone at rank 1
+        // with a cudgel. Nonlethal. Built like the Red Gulls but tougher and hitting harder, so Hold the
+        // Line and Arrest matter.
         new()
         {
             Id = "watch-sergeant", Name = "Watch Sergeant", Cast = "watch", ArmourClass = 13, HitDice = Dice("3d8+3"), Speed = 9f,
@@ -281,7 +274,7 @@ public static class EnemyCatalog
             Weapon = WeaponKind.OneHand, DamageScale = 0.2f, HitShift = 8, HpScale = 2.2f,
         },
 
-        // The Gilded Knight's Call the Order: a knight of the Gilded Chapterhouse in full plate.
+        // The Gilded Knight's Call the Order: a Gilded Chapterhouse knight in full plate.
         new()
         {
             Id = "gilded-order-knight", Name = "Knight of the Order", Cast = "royal-guard", ArmourClass = 18, HitDice = Dice("6d8+12"), Speed = 9f,
@@ -293,8 +286,8 @@ public static class EnemyCatalog
 
     private static readonly Dictionary<string, EnemyDefinition> ById = new();
 
-    /// <summary>Indexes the table and checks every stat block.</summary>
-    /// <remarks>Throws on purpose, so a stat block that can't fight, or that names a look or an ability that isn't there, shows up when the game starts.</remarks>
+    /// <summary>Builds the lookup and checks every stat block.</summary>
+    /// <remarks>Throws on purpose, so a stat block that can't fight, or names a missing look or ability, shows up at launch.</remarks>
     static EnemyCatalog()
     {
         foreach (EnemyDefinition row in Table)
@@ -304,21 +297,19 @@ public static class EnemyCatalog
         }
     }
 
-    /// <summary>Every stat block, in the table's order.</summary>
+    /// <summary>Every stat block, in table order.</summary>
     public static IEnumerable<EnemyDefinition> All => Table;
 
-    /// <summary>Whether there's an enemy with this id.</summary>
-    /// <param name="id">Which.</param>
+    /// <summary>True if an enemy with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One stat block.</summary>
-    /// <param name="id">Which. It has to exist.</param>
+    /// <summary>One stat block. The id must exist.</summary>
     public static EnemyDefinition Get(string id) => ById[id];
 
-    /// <summary>Shorthand for the table.</summary>
+    /// <summary>Shorthand for parsing dice in the table.</summary>
     private static DiceExpression Dice(string text) => DiceExpression.Parse(text);
 
-    /// <summary>Checks one stat block, and throws with what's wrong if it can't fight.</summary>
+    /// <summary>Checks one stat block and throws with the problem if it can't fight.</summary>
     private static void Check(EnemyDefinition row)
     {
         string name = $"Enemy {row.Id}";

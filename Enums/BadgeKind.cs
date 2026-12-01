@@ -1,15 +1,15 @@
 namespace LegendQuest;
 
 /// <summary>
-/// The badge floating over a door, or beside a name, that says what's there (12-rooms §2.2). Zone
-/// files name them in lower case with a hyphen, so StairUp is stair-up.
+/// The badge over a door or next to a name that shows what's there (12-rooms §2.2). Zone files
+/// use lower-case hyphenated names, so StairUp is stair-up.
 /// </summary>
 public enum BadgeKind
 {
     /// <summary>A coin purse: somewhere to buy things.</summary>
     Shop,
 
-    /// <summary>An anvil: a smith or an armourer.</summary>
+    /// <summary>An anvil: a smith or armorer.</summary>
     Anvil,
 
     /// <summary>A bottle: an alchemist or an apothecary.</summary>
@@ -33,10 +33,10 @@ public enum BadgeKind
     /// <summary>A crown: the palace.</summary>
     Crown,
 
-    /// <summary>A plain door: a home, or anywhere else you can go in. Only shown on hover or with Alt.</summary>
+    /// <summary>A plain door: a home or any other place you can enter. Only shown on hover or with Alt.</summary>
     Door,
 
-    /// <summary>A gate, an arch or a great door into somewhere big.</summary>
+    /// <summary>A gate, arch or big door into a large place.</summary>
     Gate,
 
     /// <summary>A stair up.</summary>

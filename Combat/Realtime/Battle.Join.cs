@@ -7,22 +7,22 @@ using LegendQuest.Rules;
 
 namespace LegendQuest.Combat.Realtime;
 
-/// <summary>Who's in a fight: fighters made from party members and from stat blocks, their numbers, their bars, and where they stand.</summary>
+/// <summary>Setting up fighters from party members and stat blocks: their numbers, bars and positions.</summary>
 public sealed partial class Battle
 {
-    /// <summary>World pixels a second for each metre of 5e speed: 9 m walks 72 px a second, about a figure and a half.</summary>
+    /// <summary>World pixels per second for each meter of 5e speed. 9 m walks 72 px/s, about a figure and a half.</summary>
     public const float PixelsPerMetre = 8f;
 
     /// <summary>How much further a big foe's body reaches than its feet.</summary>
     public const float BigSize = 14f;
 
-    /// <summary>The Focus a foe starts on.</summary>
+    /// <summary>Starting Focus for foes.</summary>
     public const int FoeStartFocus = 40;
 
-    /// <summary>The Focus the Tempo model starts every fight on (11-combat.md §4.1).</summary>
+    /// <summary>Starting Focus every fight for the Tempo model (11-combat.md §4.1).</summary>
     public const int TempoStartFocus = 80;
 
-    /// <summary>Adds someone from a setup.</summary>
+    /// <summary>Adds a fighter from a setup.</summary>
     private void Join(CombatantSetup setup, ref int partyPlace)
     {
         FighterKind kind = setup.Side == Side.Foes ? FighterKind.Foe : setup.Guest ? FighterKind.Guest : FighterKind.Member;
@@ -46,7 +46,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Brings someone who wasn't there into the fight, walking in from a point to where they'll stand.</summary>
+    /// <summary>Brings a new fighter into the fight, walking in from one point to another.</summary>
     internal void Arrive(Fighter f, Vector2 from, Vector2 to)
     {
         f.Present = true;
@@ -57,7 +57,7 @@ public sealed partial class Battle
         Emit(new BattleEvent { Kind = BattleEventKind.Joined, ActorId = f.Id, Position = f.Position, Text = $"{f.Name} joins the fight." });
     }
 
-    /// <summary>A fighter from a party member (or a companion guest): their sheet, their weapon, their class's kit at their rank.</summary>
+    /// <summary>A fighter from a party member (or companion guest): their sheet, weapon, and class kit at their rank.</summary>
     private Fighter FromMember(PartyMember member, string id, Side side, FighterKind kind, int index)
     {
         string name = string.IsNullOrWhiteSpace(member.Name) ? Origins.NameOf(member.Id) : member.Name;
@@ -100,7 +100,7 @@ public sealed partial class Battle
         return f;
     }
 
-    /// <summary>A fighter from a stat block: a foe, a stat-block guest, a summon. Foes take the difficulty's hit points and rolls; guests and summons don't.</summary>
+    /// <summary>A fighter from a stat block (foe, stat block guest, summon). Foes get the difficulty's HP and roll changes; guests and summons don't.</summary>
     internal Fighter FromStatBlock(EnemyDefinition enemy, string id, Side side, FighterKind kind, int index)
     {
         var f = new Fighter(id, enemy.Name, side, kind, index)
@@ -148,10 +148,10 @@ public sealed partial class Battle
         return f;
     }
 
-    /// <summary>How long a foe waits before its move's first use: a third of its cooldown (at most 6 s), and up to a second more so a pack doesn't move as one.</summary>
+    /// <summary>Delay before a foe's first use of a move: a third of its cooldown (max 6 s), plus up to 1 s so a pack doesn't act in sync.</summary>
     private int FirstUseMs(SkillDefinition skill) => Math.Min(6000, skill.CooldownMs / 3) + (int)_rng.Below(1000);
 
-    /// <summary>A stat block called into the fight partway (a wave, a boss's whelps, a summon), standing at a point and walking to another.</summary>
+    /// <summary>A stat block added mid-fight (a wave, a boss's whelps, a summon), walking from one point to another.</summary>
     internal Fighter Spawn(string enemyId, string id, Side side, FighterKind kind, Vector2 from, Vector2 to)
     {
         Fighter f = FromStatBlock(EnemyCatalog.Get(enemyId), id, side, kind, _fighters.Count);
@@ -161,7 +161,7 @@ public sealed partial class Battle
         return f;
     }
 
-    /// <summary>Puts a class kit's skills on a fighter's bar as far as their rank goes: the auto and skill 1, skill 2 from rank 2, skill 3 from 3, the ultimate from 5; the passives from 4 and 10.</summary>
+    /// <summary>Fills a fighter's bar from a class kit up to their rank: auto and skill 1, skill 2 at rank 2, skill 3 at 3, ultimate at 5, passives at 4 and 10.</summary>
     internal static void SetBar(Fighter f, ClassKit kit)
     {
         f.BarSkills.Clear();
@@ -176,7 +176,7 @@ public sealed partial class Battle
         if (f.Rank >= ClassRanks.Opens(ClassRanks.LastPassiveRank)) f.PassiveSkills.Add(kit.Passive2);
     }
 
-    /// <summary>How much of someone's AC their Dexterity gives: all of it with no armour or light armour, up to the armour's MaxDex otherwise, never below 0.</summary>
+    /// <summary>How much of the DEX modifier counts toward AC: all with no or light armor, capped at the armor's MaxDex otherwise, never below 0.</summary>
     private static int DexShare(PartyMember member)
     {
         int dexterity = member.Scores.Modifier(Ability.Dexterity);
@@ -189,7 +189,7 @@ public sealed partial class Battle
         return Math.Max(0, share);
     }
 
-    /// <summary>Runs every fighter's fight-start procs (a first skill that costs nothing).</summary>
+    /// <summary>Runs a fighter's fight-start procs (like a free first skill).</summary>
     private void StartProcs(Fighter f)
     {
         foreach (SkillDefinition passive in f.PassiveSkills)

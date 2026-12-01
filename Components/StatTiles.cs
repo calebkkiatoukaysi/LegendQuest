@@ -5,23 +5,22 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// A small tile with one number on it: its name over it, the number big, and a line under it if
-/// there's more to say, like a score's modifier. The inventory's HP, AC and speed are these, and so
-/// are the character sheet's six scores.
+/// A small tile showing one stat: a label on top, the number in big text, and an optional line
+/// under it (like a modifier). Used for the inventory's HP, AC and speed, and the character
+/// sheet's six ability scores.
 /// </summary>
 /// <remarks>
-/// Cut from the forms' panel at the party cards' size, like the tutorial's card, so it sits on the
-/// big panel as a plate of its own. The tile goes in a point sampled batch and its words in a linear
-/// one after.
+/// Uses the forms' panel at the party card size, like the tutorial card, so it looks like its own
+/// plate on the big panel. Tiles draw in a point-sampled batch and text in a linear one after.
 /// </remarks>
 public class StatTiles
 {
-    /// <summary>The panel a tile's cut from, as PartyStrip cuts its cards: the frame, its corner, and a size down from the forms.</summary>
+    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
     private const int PanelFrame = 32;
     private const int PanelCorner = 12;
     private const float PanelScale = 2f;
 
-    /// <summary>How far down the tile the name starts, and how far the number and the line under it sit up into the row above, in screen pixels: the fonts' line spacing has room under the letters that a tile doesn't want.</summary>
+    /// <summary>Label top offset, and how far the number and the under line are pulled up, in screen pixels. The fonts' line spacing has extra space below the letters.</summary>
     private const float NameTop = 8f;
     private const float NumberTuck = 6f;
     private const float UnderTuck = 10f;
@@ -30,14 +29,13 @@ public class StatTiles
     private SpriteFont _font;
     private SpriteFont _detailFont;
 
-    /// <summary>How tall a tile with a name and a number is.</summary>
+    /// <summary>Height of a tile with a label and a number.</summary>
     public int Height => (int)(NameTop * 2f + _detailFont.LineSpacing + _font.LineSpacing - NumberTuck);
 
-    /// <summary>How tall a tile with a line under its number as well is.</summary>
+    /// <summary>Height of a tile with an under line too.</summary>
     public int TallHeight => Height + (int)(_detailFont.LineSpacing - UnderTuck);
 
     /// <summary>Loads the panel and both fonts.</summary>
-    /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content)
     {
         _panel = content.Load<Texture2D>("panel");
@@ -45,21 +43,21 @@ public class StatTiles
         _detailFont = content.Load<SpriteFont>("spectral-detail");
     }
 
-    /// <summary>Draws a tile. Goes in a point sampled batch, before DrawWords.</summary>
+    /// <summary>Draws a tile. Use a point-sampled batch, before DrawWords.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>
-    /// <param name="tile">Where, in screen pixels.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <param name="tile">Tile area, in screen pixels.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawTile(SpriteBatch spriteBatch, Rectangle tile, float alpha) =>
         NineSlice.Draw(spriteBatch, _panel, tile, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * alpha, Layers.PanelPlate);
 
-    /// <summary>Writes a tile's name, its number, and the line under that, centred on it. Goes in a linear sampled batch, after DrawTile.</summary>
+    /// <summary>Draws a tile's label, number and under line, centered. Use a linear-sampled batch, after DrawTile.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>
-    /// <param name="tile">Where, the same as DrawTile had.</param>
-    /// <param name="name">What it is, small, like "AC".</param>
-    /// <param name="number">The number, big.</param>
-    /// <param name="under">A line under the number, or null.</param>
-    /// <param name="underColour">The line's colour.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <param name="tile">Same area passed to DrawTile.</param>
+    /// <param name="name">Small label, like "AC".</param>
+    /// <param name="number">The big number.</param>
+    /// <param name="under">Line under the number, or null.</param>
+    /// <param name="underColour">Under line color.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawWords(SpriteBatch spriteBatch, Rectangle tile, string name, string number, string under, Color underColour, float alpha)
     {
         float y = tile.Top + NameTop;

@@ -9,64 +9,63 @@ namespace LegendQuest.Dialogue.Scripts;
 /// Brannock Ironvein at the Rusty Anvil.
 /// </summary>
 /// <remarks>
-/// A1-C4-01 to A1-C4-05 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1;
-/// this class keeps their flags by name, and the scenes 04 leaves as built: the messenger who finds you after
-/// Thornbridge (A1-C4-00), and what the King, the Princess, the Chancellor, the royal guards and the
-/// Anvil's barkeep say when you talk to them again. The vault is three conversations round two
-/// fights: Kael, then his duel (EncounterCatalog's a1-c4-02-kael, which he gives up at 30%); the
-/// sappers breaking in and the truce, then the sappers with Kael beside you; and the Sunheart handed
-/// over, the coin, and Kael joining. The party's full by now, so Kael and Brannock go to wait at the
-/// Gilded Flagon when they join. Mira is always in the party in the booth and the vault (nobody's
-/// waiting yet to swap with her); at court she may be waiting at the Flagon, and she comes up to
-/// speak anyway.
+/// A1-C4-01 to A1-C4-05 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1.
+/// This class holds their flag names and the scenes 04 leaves to the build: the messenger who finds
+/// you after Thornbridge (A1-C4-00), and the follow-up lines for the King, the Princess, the
+/// Chancellor, the royal guards and the Anvil's barkeep. The vault is three conversations around two
+/// fights: Kael, then his duel (EncounterCatalog's a1-c4-02-kael, he yields at 30%); the sappers
+/// break in and a truce, then the sappers with Kael on your side; then the Sunheart, the coin, and
+/// Kael joining. The party is full by now, so Kael and Brannock wait at the Gilded Flagon when they
+/// join. Mira is always in the party in the booth and vault (nobody is waiting to swap with her yet).
+/// At court she may be at the Flagon, but she still comes up to speak.
 /// </remarks>
 public static class Act1Chapter4
 {
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>The messenger's found you and pointed you at the Flagon.</summary>
+    /// <summary>The messenger found you and sent you to the Flagon.</summary>
     public const string MessengerMet = "a1-c4-00";
 
-    /// <summary>Elara's asked for the Sunheart: the vault door in the terrace wall opens.</summary>
+    /// <summary>Elara asked for the Sunheart. Opens the vault door in the terrace wall.</summary>
     public const string SummonsDone = "a1-c4-01";
 
-    /// <summary>The Hollowed sappers have broken into the vault and Kael's called a truce: the sappers appear.</summary>
+    /// <summary>The Hollowed sappers broke into the vault and Kael called a truce. The sappers appear.</summary>
     public const string KaelTruce = "kael-truce";
 
-    /// <summary>The sappers are beaten: they leave the vault.</summary>
+    /// <summary>The sappers are beaten. They leave the vault.</summary>
     public const string SappersBeaten = "sappers-beaten";
 
-    /// <summary>The flag A1-C4-02 sets when you flirt with Kael. His romance reads it.</summary>
+    /// <summary>Set in A1-C4-02 when you flirt with Kael. Read by his romance.</summary>
     public const string KaelFlirt = "kael-flirt-1";
 
-    /// <summary>The flag A1-C4-02 sets when Kael describes the buyer who paid in Doomward coin. A1-C7-03 reads it.</summary>
+    /// <summary>Set in A1-C4-02 when Kael describes the buyer who paid in Doomward coin. Read by A1-C7-03.</summary>
     public const string SpySeed = "spy-seed-1";
 
-    /// <summary>Kael's joined: he leaves the relic shelf.</summary>
+    /// <summary>Kael joined. He leaves the relic shelf.</summary>
     public const string KaelRecruited = "kael-recruited";
 
-    /// <summary>The vault's done and the Sunheart's yours to carry: the palace door opens.</summary>
+    /// <summary>The vault is done and you carry the Sunheart. Opens the palace door.</summary>
     public const string VaultDone = "a1-c4-02";
 
-    /// <summary>The flag A1-C4-03 sets when you back the Soul-Bound in front of the King.</summary>
+    /// <summary>Set in A1-C4-03 when you back the Soul-Bound in front of the King.</summary>
     public const string BackedSbCourt = "mc-backed-sb-court";
 
-    /// <summary>The audience is over: Crane waits in the great hall, and the Rusty Anvil's door opens.</summary>
+    /// <summary>The audience is over. Crane waits in the great hall and the Rusty Anvil's door opens.</summary>
     public const string AudienceDone = "a1-c4-03";
 
-    /// <summary>The flag A1-C4-04 sets: Crane has the Soul-Bound's ear. A1-C7-03 reads it.</summary>
+    /// <summary>Set in A1-C4-04: Crane has the Soul-Bound's ear. Read by A1-C7-03.</summary>
     public const string CraneContact = "crane-contact";
 
-    /// <summary>Crane's said his piece in the great hall: he leaves it.</summary>
+    /// <summary>Crane said his piece in the great hall. He leaves it.</summary>
     public const string CraneDone = "a1-c4-04";
 
-    /// <summary>The flag A1-C4-05 sets when Brannock hears the Soul-Bound talk like a warlord. Act 3's tracker reads it.</summary>
+    /// <summary>Set in A1-C4-05 when Brannock hears the Soul-Bound talk like a warlord. Read by Act 3's tracker.</summary>
     public const string BrannockWary = "brannock-wary-sb";
 
-    /// <summary>Brannock's joined: he leaves the Anvil's corner table.</summary>
+    /// <summary>Brannock joined. He leaves the Anvil's corner table.</summary>
     public const string BrannockRecruited = "brannock-recruited";
 
-    /// <summary>The chapter's over: the caravan for Greywatch leaves at dawn.</summary>
+    /// <summary>The chapter is over. The caravan for Greywatch leaves at dawn.</summary>
     public const string ChapterDone = "a1-c4";
 
     /// <summary>A1-C4-00: a messenger in royal livery finds you in the street and sends you to the Flagon's back booth.</summary>
@@ -101,7 +100,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>The messenger while you've still not been to the booth.</summary>
+    /// <summary>The messenger, if you haven't gone to the booth yet.</summary>
     public static readonly DialogueScript MessengerWaiting = new()
     {
         Id = "a1-c4-00-after",
@@ -114,7 +113,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>King Leon once the audience is over.</summary>
+    /// <summary>King Leon after the audience.</summary>
     public static readonly DialogueScript LeonAfter = new()
     {
         Id = "a1-c4-leon",
@@ -126,7 +125,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>Princess Elara once the audience is over, with the Sunheart in her hands.</summary>
+    /// <summary>Princess Elara after the audience, holding the Sunheart.</summary>
     public static readonly DialogueScript ElaraAfter = new()
     {
         Id = "a1-c4-elara",
@@ -138,7 +137,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>The Lord Chancellor back in the throne room once he's had his word with the Soul-Bound.</summary>
+    /// <summary>The Lord Chancellor back in the throne room after his talk with the Soul-Bound.</summary>
     public static readonly DialogueScript CraneAfter = new()
     {
         Id = "a1-c4-crane",
@@ -161,7 +160,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>The royal guard on the Princess's side of the throne: her own, who never knows where she is.</summary>
+    /// <summary>The royal guard on the Princess's side of the throne. Her own guard, who never knows where she is.</summary>
     public static readonly DialogueScript ElaraGuard = new()
     {
         Id = "a1-c4-guard-1",
@@ -172,7 +171,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>The Rusty Anvil's barkeep, before Brannock's gone.</summary>
+    /// <summary>The Rusty Anvil's barkeep, before Brannock leaves.</summary>
     public static readonly DialogueScript Barkeep = new()
     {
         Id = "a1-c4-barkeep",
@@ -184,7 +183,7 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>The barkeep once Brannock's gone.</summary>
+    /// <summary>The barkeep after Brannock leaves.</summary>
     public static readonly DialogueScript BarkeepAfter = new()
     {
         Id = "a1-c4-barkeep-after",

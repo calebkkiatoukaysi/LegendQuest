@@ -7,34 +7,31 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// A party member's numbers for a fight, worked out from their class, scores and what they're
-/// wearing: AC, speed, saves, spellcasting, and how each hand attacks.
+/// A party member's fight numbers from their class, scores and gear: AC, speed, saves,
+/// spellcasting, and each hand's attack.
 /// </summary>
 /// <remarks>
-/// 5e's rules from the SRD 5.1. Armour's AC is the Rules' ArmourClass; the Defence fighting style is
-/// added here because it's a class feature, not the armour's. Heavy armour you aren't strong enough
-/// for costs 3 m of movement, and armour you aren't trained in puts disadvantage on attacks and
-/// Strength and Dexterity saves and stops spells (spec 6.5). Training is the class's own Proficient,
-/// so a magic weapon counts as the one it's a finer version of.
+/// Uses 5e rules from the SRD 5.1. Armor AC comes from Rules' ArmourClass. The Defence fighting
+/// style is added here since it's a class feature. Heavy armor without enough Strength costs 3 m
+/// of movement. Untrained armor gives disadvantage on attacks and STR/DEX saves and blocks spells
+/// (spec 6.5). Magic weapons count as their base weapon for training.
 /// </remarks>
 public static class CombatStats
 {
-    /// <summary>What heavy armour costs someone too weak for it, in metres (ten feet).</summary>
+    /// <summary>Movement lost in heavy armor without enough Strength, in meters (10 ft).</summary>
     public const float HeavyArmourPenalty = 3f;
 
-    /// <summary>What an unarmed strike does before Strength: 1, the SRD's.</summary>
+    /// <summary>Unarmed strike damage before Strength (1, per the SRD).</summary>
     private const int UnarmedDamage = 1;
 
-    /// <summary>What the Defence fighting style adds to AC in armour.</summary>
+    /// <summary>AC bonus from the Defence fighting style while wearing armor.</summary>
     private const int DefenceBonus = 1;
 
 
-    /// <summary>The short name of an ability, the way the log and the dice show it: STR, DEX.</summary>
-    /// <param name="ability">The ability.</param>
+    /// <summary>Short ability name for the log and dice (STR, DEX).</summary>
     public static string Abbreviation(Ability ability) => ability.ToString()[..3].ToUpperInvariant();
 
-    /// <summary>Their armour class: the armour's, plus Defence if their class has it (the Swordhand and the classes built on it) and they're wearing armour.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>AC from armor, plus Defence if their class has it (Swordhand and its classes) and they wear armor.</summary>
     public static int ArmourClassOf(PartyMember member)
     {
         int ac = ArmourClass.Of(member);
@@ -42,8 +39,7 @@ public static class CombatStats
         return defence && member.WornIn(EquipmentSlot.Body) is { Armour: not ArmourCategory.None } ? ac + DefenceBonus : ac;
     }
 
-    /// <summary>How far they can move in a turn, in metres: the class's speed, plus anything worn that adds to it, less heavy armour's cost.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>Movement per turn in meters: class speed plus gear bonuses, minus the heavy armor penalty.</summary>
     public static float SpeedOf(PartyMember member)
     {
         float speed = ClassCatalog.Get(member.Class).Speed;
@@ -54,8 +50,7 @@ public static class CombatStats
         return MathF.Max(0f, speed);
     }
 
-    /// <summary>Whether they're wearing armour, or carrying a shield, their class isn't trained in.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>True if they wear armor or a shield their class isn't trained in.</summary>
     public static bool ArmourUntrained(PartyMember member)
     {
         ClassDefinition kind = ClassCatalog.Get(member.Class);
@@ -64,8 +59,7 @@ public static class CombatStats
         return false;
     }
 
-    /// <summary>What everything they're wearing adds to their spell attacks (the circlet of focus).</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>Spell attack bonus from gear (the circlet of focus).</summary>
     public static int SpellAttackBonus(PartyMember member)
     {
         int bonus = 0;
@@ -73,15 +67,11 @@ public static class CombatStats
         return bonus;
     }
 
-    /// <summary>What they add to a saving throw: the modifier, and proficiency if their class has the save.</summary>
-    /// <param name="member">Who.</param>
-    /// <param name="ability">Which save.</param>
+    /// <summary>Saving throw bonus: the modifier, plus proficiency if their class has the save.</summary>
     public static int SaveBonus(PartyMember member, Ability ability) =>
         member.Scores.Modifier(ability) + (Proficient(member.Class, ability) ? LevelTable.Proficiency(member.Level) : 0);
 
-    /// <summary>Whether a class is proficient in a saving throw: one of the two its ClassDefinition gives it (the SRD's, for the base classes).</summary>
-    /// <param name="id">The class.</param>
-    /// <param name="ability">Which save.</param>
+    /// <summary>True if a class is proficient in a save (one of the two from its ClassDefinition).</summary>
     public static bool Proficient(ClassId id, Ability ability)
     {
         foreach (Ability save in ClassCatalog.Get(id).Saves)
@@ -89,15 +79,14 @@ public static class CombatStats
         return false;
     }
 
-    /// <summary>The ability their class casts with, or null if it doesn't.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>Their class's casting ability, or null if it doesn't cast.</summary>
     public static Ability? CastingAbility(PartyMember member) => ClassCatalog.Get(member.Class).CastingAbility;
 
-    /// <summary>How they attack with what's in a hand, or null if it isn't a weapon.</summary>
+    /// <summary>The attack for what's in a hand, or null if it isn't a weapon.</summary>
     /// <remarks>
-    /// Finesse uses the better of Strength and Dexterity, ranged uses Dexterity, everything else
-    /// Strength. A versatile weapon does its bigger die with the other hand empty. The off hand adds no
-    /// ability modifier to its damage unless the modifier is negative, as in 5e.
+    /// Finesse uses the better of STR and DEX, ranged uses DEX, the rest STR. Versatile weapons use
+    /// the bigger die with the other hand empty. Off-hand damage gets no ability modifier unless
+    /// it's negative, as in 5e.
     /// </remarks>
     /// <param name="member">Who.</param>
     /// <param name="slot">MainHand or OffHand.</param>
@@ -121,9 +110,9 @@ public static class CombatStats
             item.DamageType, item.ExtraDamage, item.ExtraDamageType, AttackProfile.ReachOf(item.Properties), item.Properties);
     }
 
-    /// <summary>A fist, for anyone with nothing better in reach: 1 + Strength bludgeoning, and everyone's proficient.</summary>
-    /// <param name="scores">Whose scores.</param>
-    /// <param name="level">Their level, for their proficiency.</param>
+    /// <summary>A fist, for anyone with no weapon: 1 + STR bludgeoning, and everyone's proficient.</summary>
+    /// <param name="scores">Their ability scores.</param>
+    /// <param name="level">Their level, for proficiency.</param>
     public static AttackProfile Unarmed(AbilityScores scores, int level = 1)
     {
         int strength = scores.Modifier(Ability.Strength);
@@ -133,13 +122,12 @@ public static class CombatStats
             DiceExpression.None, DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None);
     }
 
-    /// <summary>One of a foe's attacks, as a profile.</summary>
-    /// <param name="attack">The attack from its stat block.</param>
+    /// <summary>A foe's stat block attack as a profile.</summary>
     public static AttackProfile Of(EnemyAttack attack) =>
         new(attack.Name, attack.Bonus, attack.Damage, attack.DamageType,
             DiceExpression.None, attack.DamageType, attack.Reach, attack.Properties);
 
-    /// <summary>The damage bonus from anything worn that isn't a weapon (gauntlets of might), which every weapon hit gets.</summary>
+    /// <summary>Damage bonus from non-weapon gear (gauntlets of might), added to every weapon hit.</summary>
     private static int WornDamageBonus(PartyMember member)
     {
         int bonus = 0;

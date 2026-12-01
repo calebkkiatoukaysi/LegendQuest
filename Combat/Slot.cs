@@ -3,35 +3,34 @@ using System;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// One place to stand in a fight: a side, a row, and a lane across it.
+/// A place to stand in a fight: a side, a row, and a lane.
 /// </summary>
 /// <remarks>
-/// Lanes count from 0 at the left. The numbers are 11-combat.md §1's: the party's front row is 1 to
-/// 3 and its back row 4 to 6, the foes' front 1 to 4 and back 5 to 8, so a lane's back slot is a
-/// row's width on from its front one (your 1 is in front of your 4, a foe's 1 in front of its 5).
+/// Lanes count from 0 on the left. Numbers follow 11-combat.md §1: the party's front row is 1-3 and
+/// back row 4-6; the foes' front is 1-4 and back 5-8. So a lane's back slot is one row width after
+/// its front slot (your 1 is in front of your 4, a foe's 1 in front of its 5).
 /// </remarks>
-/// <param name="Side">Whose side it's on.</param>
-/// <param name="Row">Which row.</param>
-/// <param name="Lane">Which lane, from 0 at the left.</param>
+/// <param name="Side">Its side.</param>
+/// <param name="Row">Its row.</param>
+/// <param name="Lane">Its lane, from 0 on the left.</param>
 public readonly record struct Slot(Side Side, Row Row, int Lane)
 {
-    /// <summary>How many lanes the party's side has: three to a row, six slots, five of the party and a guest.</summary>
+    /// <summary>Lanes on the party's side: three per row, six slots (five party members and a guest).</summary>
     public const int PartyLanes = 3;
 
-    /// <summary>How many lanes the foes' side has: four to a row, eight slots.</summary>
+    /// <summary>Lanes on the foes' side: four per row, eight slots.</summary>
     public const int FoeLanes = 4;
 
-    /// <summary>Its number the way the story writes it, from 1: the front row left to right, then the back.</summary>
+    /// <summary>Its number as the story writes it, from 1: the front row left to right, then the back.</summary>
     public int Number => Lane + 1 + (Row == Row.Back ? LanesOf(Side) : 0);
 
     /// <summary>How many lanes a side has.</summary>
-    /// <param name="side">Which side.</param>
     public static int LanesOf(Side side) => side == Side.Party ? PartyLanes : FoeLanes;
 
-    /// <summary>The slot with a number on a side, the way the story writes it.</summary>
-    /// <remarks>Throws if the side hasn't a slot with that number.</remarks>
-    /// <param name="side">Which side.</param>
-    /// <param name="number">From 1: 1 to 6 for the party, 1 to 8 for the foes.</param>
+    /// <summary>The slot with a given story number on a side.</summary>
+    /// <remarks>Throws if the side has no slot with that number.</remarks>
+    /// <param name="side">The side.</param>
+    /// <param name="number">From 1: 1-6 for the party, 1-8 for the foes.</param>
     public static Slot Of(Side side, int number)
     {
         int lanes = LanesOf(side);

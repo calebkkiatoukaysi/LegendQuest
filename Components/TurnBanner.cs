@@ -6,41 +6,41 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The banner across the middle of the screen when a fight starts and when a turn changes hands:
-/// YOUR TURN, or whose it is, with a line under it.
+/// The banner across the middle of the screen when a fight starts or the turn changes: YOUR TURN,
+/// or whose turn it is, with a line under it.
 /// </summary>
 /// <remarks>
-/// A dark band on the soft smudge with a thin gold rule above and below, in gold for one of yours and
-/// ember for a foe's. It slides in, holds long enough to read, and fades, without stopping anything:
-/// the fight carries on under it. A new one cuts short the one that's up.
+/// A dark band on the soft backing with thin rules above and below, gold for the party and orange
+/// for enemies. It slides in, holds long enough to read, and fades, without pausing anything: the
+/// fight keeps going under it. A new one replaces the current one.
 /// </remarks>
 public class TurnBanner
 {
-    /// <summary>How long it takes to come in, how long it holds, and how long it takes to go, in seconds.</summary>
+    /// <summary>Slide-in, hold and fade-out times, in seconds.</summary>
     private const float InSeconds = 0.18f;
     private const float HoldSeconds = 0.75f;
     private const float OutSeconds = 0.3f;
 
-    /// <summary>How far it slides in from, in screen pixels.</summary>
+    /// <summary>Slide-in distance, in screen pixels.</summary>
     private const float Slide = 36f;
 
-    /// <summary>Where the middle of the banner is, down the screen, in screen pixels: over the fight, under the turn order.</summary>
+    /// <summary>Vertical center of the banner, in screen pixels: over the fight, under the turn order.</summary>
     private const float MiddleY = 360f;
 
-    /// <summary>How big the title is drawn, against the UI font's own size.</summary>
+    /// <summary>Title scale relative to the UI font.</summary>
     private const float TitleScale = 1.35f;
 
-    /// <summary>How far the smudge reaches past the words, and how far the rules are from them, in screen pixels.</summary>
+    /// <summary>How far the backing extends past the text, and the gap and thickness of the rules, in screen pixels.</summary>
     private static readonly Vector2 Spread = new(120f, 18f);
     private const float RuleGap = 10f;
     private const int RuleThickness = 2;
 
-    /// <summary>How long a rule is, against the words.</summary>
+    /// <summary>Rule length relative to the text width.</summary>
     private const float RuleShare = 1.2f;
 
     private static readonly Color BackingColour = new Color(48, 42, 108) * 0.88f;
 
-    /// <summary>How bright the gold rules are, against the heading.</summary>
+    /// <summary>Rule brightness relative to the heading.</summary>
     private const float RuleStrength = 0.8f;
 
     private SpriteFont _title;
@@ -53,9 +53,9 @@ public class TurnBanner
     private Color _colour;
     private float _clock = float.MaxValue;
 
-    /// <summary>Loads the fonts and the glow the smudge is made from.</summary>
+    /// <summary>Loads the fonts and the glow texture for the backing.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the rules: the screen manager's BlankTexture.</param>
+    /// <param name="pixel">One white pixel for the rules (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
         _title = content.Load<SpriteFont>("spectral-ui");
@@ -64,10 +64,10 @@ public class TurnBanner
         _pixel = pixel;
     }
 
-    /// <summary>Puts a banner up, in place of whatever's up.</summary>
-    /// <param name="heading">The big words, in capitals.</param>
-    /// <param name="line">The line under them, or null.</param>
-    /// <param name="colour">The heading's and the rules' colour.</param>
+    /// <summary>Shows a banner, replacing the current one.</summary>
+    /// <param name="heading">Main text, in capitals.</param>
+    /// <param name="line">Line under it, or null.</param>
+    /// <param name="colour">Color of the heading and rules.</param>
     public void Show(string heading, string line, Color colour)
     {
         _heading = heading;
@@ -76,12 +76,12 @@ public class TurnBanner
         _clock = 0f;
     }
 
-    /// <summary>How much longer the banner that's up stays, in seconds, or 0 if none is.</summary>
+    /// <summary>Seconds left on the current banner, or 0 if none.</summary>
     public float Left => _heading is null || _clock == float.MaxValue ? 0f : MathF.Max(0f, InSeconds + HoldSeconds + OutSeconds - _clock);
 
     /// <summary>
-    /// What the banner that's up covers on the screen, its smudge and rules and the whole of its
-    /// slide in, or null if none is; for the numbers and words over the fight to keep off.
+    /// Screen area the current banner covers (backing, rules and slide), or null if none. Used so
+    /// popups over the fight can stay clear of it.
     /// </summary>
     public Rectangle? Area
     {
@@ -96,7 +96,7 @@ public class TurnBanner
         }
     }
 
-    /// <summary>How wide and tall the heading and the line under it are together, in screen pixels.</summary>
+    /// <summary>Combined width and height of the heading and the line under it, in screen pixels.</summary>
     private (float Width, float Height) Measure()
     {
         Vector2 headingSize = _title.MeasureString(_heading) * TitleScale;
@@ -104,7 +104,7 @@ public class TurnBanner
         return (MathF.Max(headingSize.X, lineSize.X), headingSize.Y + lineSize.Y);
     }
 
-    /// <summary>How much of the banner is showing now, 0 to 1, as it comes in and goes; 0 if none is up.</summary>
+    /// <summary>How visible the banner is now, 0 to 1, including fades. 0 if none is up.</summary>
     public float Showing
     {
         get
@@ -115,19 +115,18 @@ public class TurnBanner
         }
     }
 
-    /// <summary>Takes the banner down at once.</summary>
+    /// <summary>Hides the banner immediately.</summary>
     public void Clear() => _clock = float.MaxValue;
 
-    /// <summary>Runs the banner's clock.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the banner's timer.</summary>
     public void Update(GameTime gameTime)
     {
         if (_clock < float.MaxValue) _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
-    /// <summary>Draws the banner if one's up.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, linear-sampled, deferred.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws the banner if one is up.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <param name="alpha">Screen fade.</param>
     public void Draw(SpriteBatch spriteBatch, float alpha)
     {
         float length = InSeconds + HoldSeconds + OutSeconds;

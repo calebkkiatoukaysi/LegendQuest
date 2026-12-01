@@ -1,7 +1,7 @@
 namespace LegendQuest;
 
 /// <summary>
-/// What an effect in a conversation does to the game.
+/// What a conversation effect does to the game.
 /// </summary>
 public enum EffectKind
 {
@@ -11,69 +11,69 @@ public enum EffectKind
     /// <summary>Clears a flag.</summary>
     ClearFlag,
 
-    /// <summary>Adds to a meter (or takes away, with a negative amount), kept inside its range.</summary>
+    /// <summary>Adds to a meter (negative to subtract), clamped to its range.</summary>
     AddMeter,
 
     /// <summary>Sets a meter to a number.</summary>
     SetMeter,
 
-    /// <summary>Hands over gold.</summary>
+    /// <summary>Gives gold.</summary>
     Gold,
 
-    /// <summary>Hands over a key item.</summary>
+    /// <summary>Gives a key item.</summary>
     GiveItem,
 
     /// <summary>Takes a key item away.</summary>
     TakeItem,
 
-    /// <summary>Changes what you're to do next.</summary>
+    /// <summary>Changes the current objective.</summary>
     Objective,
 
-    /// <summary>Someone joins the party, or waits at camp if it's full. Someone already waiting comes along once there's room.</summary>
+    /// <summary>Someone joins the party, or waits at camp if it's full. Someone already waiting joins once there's room.</summary>
     Recruit,
 
-    /// <summary>Someone waiting at camp takes a companion's place in the party, and the companion waits in their seat: the id is "waiting member", both origin ids. The camp's offer does it, and so can a script.</summary>
+    /// <summary>Someone waiting at camp swaps places with a party companion. The id is "waiting member", both origin ids. Used by the camp's offer and by scripts.</summary>
     Swap,
 
-    /// <summary>Picks the voice you talk in.</summary>
+    /// <summary>Sets the voice you talk in.</summary>
     Voice,
 
-    /// <summary>Takes the party to another map once the conversation's over: the id is "map spawn".</summary>
+    /// <summary>Travels to another map when the conversation ends. The id is "map spawn".</summary>
     Travel,
 
-    /// <summary>Opens a shop once the conversation's over: the id is the shop's, in ShopCatalog.</summary>
+    /// <summary>Opens a shop when the conversation ends. The id is the shop's ShopCatalog id.</summary>
     Shop,
 
-    /// <summary>Starts a fight once the conversation's over, on the map it's on: the id is the encounter's, in EncounterCatalog.</summary>
+    /// <summary>Starts a fight on the current map when the conversation ends. The id is the encounter's EncounterCatalog id.</summary>
     Fight,
 
-    /// <summary>A long rest for everyone, in the party and waiting at camp: hit points full. The id is the kind of rest.</summary>
+    /// <summary>A long rest for everyone in the party and at camp: full HP. The id is the rest kind.</summary>
     Rest,
 
-    /// <summary>Someone goes away for a while, out of the party or the camp: kept in the save, but nobody can pick them, talk to them or take them into a fight until they're back.</summary>
+    /// <summary>Someone leaves the party or camp for a while. They stay in the save, but can't be picked, talked to or taken into a fight until they're back.</summary>
     Leave,
 
-    /// <summary>Someone who went away comes back, into the party even if it's full.</summary>
+    /// <summary>Someone who left comes back, into the party even if it's full.</summary>
     Rejoin,
 
-    /// <summary>Experience for everyone, in the party, at camp and away (xp +n): the amount's how much, and Leveling takes them up the levels it reaches.</summary>
+    /// <summary>Experience for everyone, in the party, at camp and away (xp +n). Leveling handles any level-ups.</summary>
     Experience,
 
-    /// <summary>A support in the fight that's going stops acting (support-off): the id is the support's. Only in a fight's interlude.</summary>
+    /// <summary>A support in the current fight stops acting (support-off). The id is the support's. Only in a fight interlude.</summary>
     SupportOff,
 
-    /// <summary>More foes join the fight that's going (fight-add): the id is their EnemyCatalog id and the amount how many. Only in a fight's interlude.</summary>
+    /// <summary>More foes join the current fight (fight-add). The id is their EnemyCatalog id, the amount is how many. Only in a fight interlude.</summary>
     FightAdd,
 
-    /// <summary>A guest joins the party's side of the fight that's going (fight-guest): the id is an origin or an EnemyCatalog id. Only in a fight's interlude.</summary>
+    /// <summary>A guest joins the party's side in the current fight (fight-guest). The id is an origin or EnemyCatalog id. Only in a fight interlude.</summary>
     FightGuest,
 
-    /// <summary>Puts something from the item catalogue in the bag (loot): the id is its ItemCatalog id and the amount how many.</summary>
+    /// <summary>Adds an item to the bag (loot). The id is its ItemCatalog id, the amount is how many.</summary>
     Loot,
 
-    /// <summary>The class trainer's screen opens once the talking's done (train): the id is the trainer's, in TrainerCatalog.</summary>
+    /// <summary>Opens the class trainer's screen when the conversation ends (train). The id is the trainer's TrainerCatalog id.</summary>
     Train,
 
-    /// <summary>Class points to the equipped class of whoever you're controlling (cp +n): the amount's how many.</summary>
+    /// <summary>Gives class points to the equipped class of the character you control (cp +n).</summary>
     ClassPoints,
 }

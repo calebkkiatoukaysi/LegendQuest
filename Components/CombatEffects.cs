@@ -9,37 +9,37 @@ using LegendQuest.Particles;
 
 namespace LegendQuest.Components;
 
-/// <summary>The school of an effect: a weapon's plain steel, or the element a spell's made of. Each has its own colour, burst, projectile and sound.</summary>
+/// <summary>The element of an effect: plain physical, or a spell element. Each has its own color, burst, projectile and sound.</summary>
 public enum Element
 {
-    /// <summary>Steel, wood and fists: sparks and the arc of the blow.</summary>
+    /// <summary>Weapons and fists: sparks and a swing arc.</summary>
     Physical,
 
-    /// <summary>Embers rising and a lick of flame.</summary>
+    /// <summary>Rising embers and flame.</summary>
     Fire,
 
-    /// <summary>Splinters of ice and a cold puff.</summary>
+    /// <summary>Ice shards and a cold puff.</summary>
     Frost,
 
-    /// <summary>Forked light.</summary>
+    /// <summary>Forked lightning.</summary>
     Lightning,
 
-    /// <summary>Rays and falling gold.</summary>
+    /// <summary>Light rays and falling gold.</summary>
     Radiant,
 
-    /// <summary>Dark wisps sinking, and a sickly light.</summary>
+    /// <summary>Dark wisps and a sickly light.</summary>
     Necrotic,
 
     /// <summary>A clean shockwave.</summary>
     Force,
 
-    /// <summary>Ripples of rose light.</summary>
+    /// <summary>Pink ripples.</summary>
     Psychic,
 
     /// <summary>Leaves and green light.</summary>
     Nature,
 
-    /// <summary>A heavy ring and dust off the floor.</summary>
+    /// <summary>A heavy ring and dust.</summary>
     Thunder,
 
     /// <summary>Bubbles and green drops.</summary>
@@ -49,10 +49,10 @@ public enum Element
     Blood,
 }
 
-/// <summary>What a ground marker covers.</summary>
+/// <summary>Shape of a ground marker.</summary>
 public enum MarkerShape
 {
-    /// <summary>A circle round a point.</summary>
+    /// <summary>A circle around a point.</summary>
     Ring,
 
     /// <summary>A band from one point toward another.</summary>
@@ -63,65 +63,57 @@ public enum MarkerShape
 }
 
 /// <summary>
-/// What a fight throws about on the map: sparks off a blow and the arc it cuts, a spell's burst in
-/// its school's colours, the bolts and arrows in flight with their trails, beams, the markers that
-/// fill on the floor before a big attack lands, dust off a body landing, motes off one dying, and the
-/// shake of a hit.
+/// Combat visual effects on the map: hit sparks and slash arcs, spell bursts, projectiles and trails,
+/// beams, ground markers for big attacks, dust, death motes and screen shake.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The Black Box's TableScreen.Effects as a component of its own, since a fight on a map has more
-/// going on than a table. Everything here is in world pixels and goes through the camera. The old
-/// sparks and motes (a particle system a colour, made the first time it's wanted) are kept for the
-/// turn-based screen's calls. What flies from hud.png is that sheet's art, pointing right with its
-/// middle at the frame's middle, turned to the way it's going and animated through its frames; a
-/// flask goes up and over in an arc, everything else straight.
+/// Started as The Black Box's TableScreen.Effects, moved into its own component. Everything is in
+/// world pixels and drawn through the camera. The old sparks and motes (one particle system per color,
+/// made on first use) are kept for the turn-based screen. Projectiles from hud.png point right, are
+/// rotated to their heading and animated; a flask is lobbed in an arc, everything else flies straight.
 /// </para>
 /// <para>
-/// The real-time fight's effects are drawn from shapes made in code (Particles/EffectTextures), so
-/// they're all LegendQuest's own: one pool of particles (Particles/EffectParticles) for every school's
-/// burst, and bands of light (Characters/Motion/RibbonBatch) for trails, beams, forked lightning and
-/// the ground markers. Impact puts sparks out along the swing, the arc of the blow (a crescent for a
-/// blade, a flare and a ring for a blunt blow, a streak for a thrust) and, for a spell, its burst.
-/// Projectile flies a school's bolt with a ribbon behind it and bursts where it lands. Mark puts a
-/// marker on the floor that fills from its middle over its wind-up and flashes as it resolves (the
-/// moment the blow lands); stepping out of it before then is the point. Draw them in this order: the
-/// markers (DrawGround) after the room's floor and before the people; then DrawParticles and
-/// DrawFlying after the people.
+/// The real-time effects are drawn from shapes made in code (Particles/EffectTextures): one particle
+/// pool (Particles/EffectParticles) for all bursts, and ribbons (Characters/Motion/RibbonBatch) for
+/// trails, beams, lightning and ground markers. Mark puts down a marker that fills over the wind-up
+/// and flashes when the attack lands, so players can step out of it.
+/// Draw order: DrawGround after the floor and before characters, then DrawParticles and DrawFlying
+/// after characters.
 /// </para>
 /// </remarks>
 public partial class CombatEffects
 {
-    /// <summary>How many clouds of one colour of motes can be in the air at once.</summary>
+    /// <summary>Max mote clouds of one color at a time.</summary>
     private const int CloudsPerColour = 10;
 
-    /// <summary>How long each frame of something flying is up, in seconds.</summary>
+    /// <summary>Seconds per frame of a flying hud.png piece.</summary>
     private const float FlightFrameSeconds = 0.06f;
 
-    /// <summary>How high a lobbed flask goes at the top of its arc, as a share of how far it's going, and the least and most that comes to in world pixels.</summary>
+    /// <summary>Lob height as a fraction of distance, clamped to a min and max in world pixels.</summary>
     private const float ArcShare = 0.35f;
     private const float ArcLeast = 10f;
     private const float ArcMost = 36f;
 
-    /// <summary>How often something flying drops a mote behind it, in seconds, and the little area a mote starts in, in world pixels.</summary>
+    /// <summary>Seconds between trail motes, and the size of the area they spawn in, in world pixels.</summary>
     private const float TrailSeconds = 0.035f;
     private const int TrailArea = 3;
 
-    /// <summary>The hud.png piece that's lobbed rather than flown straight.</summary>
+    /// <summary>The hud.png piece that gets lobbed instead of flying straight.</summary>
     private const string Lobbed = "flask";
 
-    /// <summary>A bolt's ribbon: how many of its last places it keeps, and how wide it is at the head, in world pixels.</summary>
+    /// <summary>Bolt trail length (in positions) and head width (in world pixels).</summary>
     private const int BoltTrail = 10;
     private const float BoltWidth = 5f;
 
-    /// <summary>A ground marker's flash as it resolves, and its fade after, in seconds.</summary>
+    /// <summary>Ground marker flash and fade-out times, in seconds.</summary>
     private const float MarkerFlash = 0.06f;
     private const float MarkerFade = 0.3f;
 
-    /// <summary>How deep the floor is drawn against how wide, for a ring on it: 1 draws it as the engine measures it, a true circle in world pixels.</summary>
+    /// <summary>Vertical squash for rings on the floor. 1 draws a true circle in world pixels.</summary>
     public static float FloorDepth { get; set; } = 1f;
 
-    /// <summary>The warning colour of a foe's ground marker.</summary>
+    /// <summary>Color of an enemy's ground marker.</summary>
     public static readonly Color Warning = new(255, 84, 40);
 
     private readonly ScreenShake _shake = new();
@@ -142,7 +134,7 @@ public partial class CombatEffects
     private EffectTextures _textures;
     private RibbonBatch _ribbons;
 
-    /// <summary>One thing from hud.png in the air.</summary>
+    /// <summary>A hud.png piece in flight.</summary>
     private sealed class Flight
     {
         public string Piece;
@@ -152,7 +144,7 @@ public partial class CombatEffects
         public float TrailClock;
     }
 
-    /// <summary>A school's bolt in the air: where from and to, how long, how far along, its arc, the places it's been, whether it bursts when it lands, and its emitter's clock.</summary>
+    /// <summary>An element bolt in flight, with its trail positions.</summary>
     private sealed class Bolt
     {
         public Element Element;
@@ -162,7 +154,7 @@ public partial class CombatEffects
         public readonly List<Vector2> Trail = new();
     }
 
-    /// <summary>A beam: from, to, how long and how far through.</summary>
+    /// <summary>A beam between two points.</summary>
     private sealed class Beam
     {
         public Element Element;
@@ -170,7 +162,7 @@ public partial class CombatEffects
         public float Seconds, Clock, Emit;
     }
 
-    /// <summary>A fork of lightning: its points, its colour, how long it lasts and how long it's been.</summary>
+    /// <summary>A lightning fork.</summary>
     private sealed class Fork
     {
         public Vector2[] Points;
@@ -178,7 +170,7 @@ public partial class CombatEffects
         public float Life, Clock, Width;
     }
 
-    /// <summary>A charge gathering in a hand: where the hand is, its colour, how long it grows and how long it's been.</summary>
+    /// <summary>A glow building in a hand.</summary>
     private sealed class Charge
     {
         public Func<Vector2> Where;
@@ -187,7 +179,7 @@ public partial class CombatEffects
         public float Seconds, Clock, Emit;
     }
 
-    /// <summary>A ground marker: its shape and where, its colour, how long it fills and how far it's got, and when it resolved.</summary>
+    /// <summary>A ground marker that fills over time, then resolves.</summary>
     private sealed class Marker
     {
         public int Id;
@@ -199,14 +191,13 @@ public partial class CombatEffects
         public float Resolved = -1f;
     }
 
-    /// <summary>The shake's matrix, to multiply after the camera's.</summary>
+    /// <summary>The shake matrix, applied after the camera's.</summary>
     public Matrix Shake => _shake.Transform;
 
-    /// <summary>The shake itself, for its strength (the options' setting) and the kicks by cause.</summary>
+    /// <summary>The screen shake, for its strength setting and triggering kicks.</summary>
     public ScreenShake Shaker => _shake;
 
-    /// <summary>Loads hud.png, which the things that fly are cut from, keeps the content manager to load each colour's particles with, and makes the effects' own shapes.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads hud.png, keeps the content manager for the mote systems, and creates the effect textures.</summary>
     public void LoadContent(ContentManager content)
     {
         _content = content;
@@ -219,10 +210,10 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>The ribbon batch the effects draw with, for the figures' weapon trails too (WalkerSprite.DrawTrail).</summary>
+    /// <summary>The ribbon batch, also used for weapon trails (WalkerSprite.DrawTrail).</summary>
     public RibbonBatch Ribbons => _ribbons;
 
-    /// <summary>An element's colour: what its bursts, bolts and tint are.</summary>
+    /// <summary>An element's color.</summary>
     public static Color ColourOf(Element element) => element switch
     {
         Element.Fire => new Color(255, 128, 36),
@@ -239,7 +230,7 @@ public partial class CombatEffects
         _ => new Color(255, 214, 150),
     };
 
-    /// <summary>The element a kind of damage looks like: steel for slashing, piercing and bludgeoning, frost for cold, nature for acid, else its own.</summary>
+    /// <summary>Maps a damage type to an element. Slashing, piercing and bludgeoning are Physical, cold is Frost, acid is Nature.</summary>
     public static Element ElementOf(DamageType kind) => kind switch
     {
         DamageType.Fire => Element.Fire,
@@ -255,7 +246,7 @@ public partial class CombatEffects
         _ => Element.Physical,
     };
 
-    /// <summary>The element a school's name means ("fire", "frost", "cold", "lightning", "radiant", "necrotic", "force", "psychic", "nature", "thunder", "poison", "blood"), or Physical for anything else.</summary>
+    /// <summary>Maps a school name like "fire" or "cold" to an element. Anything unknown is Physical.</summary>
     public static Element ElementOf(string school) => school?.ToLowerInvariant() switch
     {
         "fire" => Element.Fire,
@@ -272,11 +263,11 @@ public partial class CombatEffects
         _ => Element.Physical,
     };
 
-    /// <summary>Lets a cloud of motes go.</summary>
-    /// <param name="centre">The middle of where they start, in world pixels.</param>
-    /// <param name="size">How big an area they start in, in world pixels.</param>
-    /// <param name="colour">Their colour.</param>
-    /// <param name="falling">Whether they drift down (light falling on someone) rather than up.</param>
+    /// <summary>Releases a cloud of motes.</summary>
+    /// <param name="centre">Center of the spawn area, in world pixels.</param>
+    /// <param name="size">Spawn area size, in world pixels.</param>
+    /// <param name="colour">Mote color.</param>
+    /// <param name="falling">Whether they drift down instead of up.</param>
     public void Motes(Vector2 centre, Point size, Color colour, bool falling)
     {
         if (!_motes.TryGetValue(colour, out MoteParticleSystem system))
@@ -288,12 +279,12 @@ public partial class CombatEffects
         system.Release(new Rectangle((int)(centre.X - size.X / 2f), (int)(centre.Y - size.Y / 2f), Math.Max(1, size.X), Math.Max(1, size.Y)), falling);
     }
 
-    /// <summary>Sends something from hud.png flying (an arrow, a fire bolt, a flask).</summary>
-    /// <param name="piece">What, by its hud.png piece.</param>
-    /// <param name="from">Where it leaves, in world pixels.</param>
-    /// <param name="to">Where it lands.</param>
-    /// <param name="seconds">How long it takes.</param>
-    /// <param name="trail">The colour of the motes it leaves behind, or null for none (an arrow).</param>
+    /// <summary>Launches a hud.png piece (an arrow, a fire bolt, a flask).</summary>
+    /// <param name="piece">hud.png piece name.</param>
+    /// <param name="from">Start, in world pixels.</param>
+    /// <param name="to">End.</param>
+    /// <param name="seconds">Flight time.</param>
+    /// <param name="trail">Trail mote color, or null for none (arrows).</param>
     public void Launch(string piece, Vector2 from, Vector2 to, float seconds, Color? trail)
     {
         float arc = piece == Lobbed ? MathHelper.Clamp(Vector2.Distance(from, to) * ArcShare, ArcLeast, ArcMost) : 0f;
@@ -301,16 +292,15 @@ public partial class CombatEffects
     }
 
     /// <summary>
-    /// A blow landing: hot streaks out along the swing (and gold ones too on a critical), the arc of
-    /// the blow (a crescent along the swing for a blade, a flare and a ring for a blunt blow, a streak
-    /// for a thrust), and for a spell its school's burst.
+    /// A hit landing: sparks along the swing (gold too on a crit), a swing shape (crescent for a blade,
+    /// ring for blunt, streak for a thrust), and an element burst for spells.
     /// </summary>
-    /// <param name="where">The contact point, in world pixels: the weapon's tip, or the target's chest.</param>
-    /// <param name="swing">Which way the blow was going (WalkerSprite.SwingDirection, or from the attacker to the target).</param>
-    /// <param name="element">Its school: Physical for a weapon.</param>
-    /// <param name="critical">Whether it was a critical: more of everything, and gold.</param>
-    /// <param name="heavy">Whether it was a heavy skill: bigger.</param>
-    /// <param name="blow">For a weapon, how it lands: "slash", "blunt" or "thrust".</param>
+    /// <param name="where">Contact point in world pixels: the weapon tip or the target's chest.</param>
+    /// <param name="swing">Swing direction (WalkerSprite.SwingDirection, or attacker to target).</param>
+    /// <param name="element">Element. Physical for weapons.</param>
+    /// <param name="critical">Crit: more sparks, and gold.</param>
+    /// <param name="heavy">Heavy skill: bigger.</param>
+    /// <param name="blow">Weapon hit type: "slash", "blunt" or "thrust".</param>
     public void Impact(Vector2 where, Vector2 swing, Element element, bool critical = false, bool heavy = false, string blow = "slash")
     {
         if (_textures is null) return;
@@ -319,7 +309,7 @@ public partial class CombatEffects
         float big = (heavy ? 1.35f : 1f) * (critical ? 1.25f : 1f);
         Color colour = ColourOf(element);
 
-        // The white of the impact itself.
+        // White flash at the hit point.
         Pop(EffectShape.Star, where, 0f, 10f * big, 26f * big, Color.White, 0.1f, angle + MathHelper.PiOver4 * 0.5f);
         if (element == Element.Physical)
         {
@@ -337,7 +327,7 @@ public partial class CombatEffects
             }
         }
 
-        // Streaks out along the swing, fanned, white hot cooling to the colour.
+        // Sparks fanned along the swing, cooling from white to the color.
         Color hot = element == Element.Physical ? new Color(255, 200, 120) : colour;
         int count = (critical ? 16 : 10) + (heavy ? 4 : 0);
         for (int i = 0; i < count; i++)
@@ -373,11 +363,11 @@ public partial class CombatEffects
         if (element != Element.Physical) Burst(where, element, big * 0.8f, dir);
     }
 
-    /// <summary>A school's burst at a point: what a spell looks like landing.</summary>
-    /// <param name="where">The middle, in world pixels.</param>
-    /// <param name="element">The school.</param>
-    /// <param name="size">How big, 1 for a single target.</param>
-    /// <param name="toward">Which way it was going, for the bursts that follow through; zero for none.</param>
+    /// <summary>An element's burst at a point, like a spell landing.</summary>
+    /// <param name="where">Center, in world pixels.</param>
+    /// <param name="element">Element.</param>
+    /// <param name="size">Scale, 1 for a single target.</param>
+    /// <param name="toward">Travel direction, or zero for none.</param>
     public void Burst(Vector2 where, Element element, float size = 1f, Vector2 toward = default)
     {
         if (_textures is null) return;
@@ -450,18 +440,18 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>Sends a school's bolt flying from one point to another, its ribbon behind it and its motes falling off it; it bursts where it lands (unless told not to).</summary>
-    /// <param name="element">The school.</param>
-    /// <param name="from">Where it leaves, in world pixels: the caster's hand (WalkerSprite.BonePosition("hand_near")).</param>
-    /// <param name="to">Where it lands: the target's chest.</param>
-    /// <param name="seconds">How long it takes; the blow's damage lands with it.</param>
-    /// <param name="arc">How high it arcs at the middle, in world pixels: 0 for straight, more for a lob.</param>
-    /// <param name="bursts">Whether it bursts in its school's way when it lands.</param>
+    /// <summary>Fires an element bolt with a trail. It bursts on arrival unless told not to.</summary>
+    /// <param name="element">Element.</param>
+    /// <param name="from">Start in world pixels, usually the caster's hand (WalkerSprite.BonePosition("hand_near")).</param>
+    /// <param name="to">Target's chest.</param>
+    /// <param name="seconds">Flight time. Damage lands when it arrives.</param>
+    /// <param name="arc">Arc height at the middle, in world pixels. 0 is straight.</param>
+    /// <param name="bursts">Whether it bursts on arrival.</param>
     public void Projectile(Element element, Vector2 from, Vector2 to, float seconds, float arc = 0f, bool bursts = true)
     {
         if (element == Element.Lightning)
         {
-            // Lightning doesn't fly: it forks across at once, and the burst comes as it lands.
+            // Lightning doesn't travel. It forks across instantly and bursts right away.
             ForkLine(from, to, ColourOf(element), MathF.Max(0.12f, seconds), 2.4f);
             if (bursts) Burst(to, element);
             return;
@@ -469,18 +459,18 @@ public partial class CombatEffects
         _bolts.Add(new Bolt { Element = element, From = from, To = to, Seconds = MathF.Max(seconds, 0.02f), Arc = arc, Bursts = bursts });
     }
 
-    /// <summary>A beam from one point to another for a time: a core of white in a band of the school's colour, flickering, with sparks off its end.</summary>
+    /// <summary>A flickering beam between two points, white core with an element-colored band and sparks at the end.</summary>
     public void BeamFrom(Element element, Vector2 from, Vector2 to, float seconds) =>
         _beams.Add(new Beam { Element = element, From = from, To = to, Seconds = MathF.Max(seconds, 0.05f) });
 
-    /// <summary>A charge gathering in a hand through a wind-up: a glow that grows, and specks drawn in to it.</summary>
-    /// <param name="where">Where the hand is, asked each frame (WalkerSprite.BonePosition("hand_near")).</param>
-    /// <param name="element">The school.</param>
-    /// <param name="seconds">How long it gathers before it goes.</param>
+    /// <summary>A glow building in a hand during a wind-up, with specks pulled into it.</summary>
+    /// <param name="where">Hand position, read each frame (WalkerSprite.BonePosition("hand_near")).</param>
+    /// <param name="element">Element.</param>
+    /// <param name="seconds">How long it builds.</param>
     public void ChargeIn(Func<Vector2> where, Element element, float seconds) =>
         _charges.Add(new Charge { Where = where, Element = element, Seconds = MathF.Max(seconds, 0.05f) });
 
-    /// <summary>A glint: a four-pointed flare that pops and goes in a fifth of a second, on a weapon at the start of a telegraph.</summary>
+    /// <summary>A quick four-point flare (0.2 s), on a weapon at the start of a telegraph.</summary>
     public void Glint(Vector2 where, Color? colour = null)
     {
         if (_textures is null) return;
@@ -488,9 +478,9 @@ public partial class CombatEffects
         Pop(EffectShape.Dot, where, 0f, 6f, 12f, colour ?? new Color(255, 240, 200), 0.16f);
     }
 
-    /// <summary>Dust kicked up where a body lands (a knockdown, a death), spreading low either side of it.</summary>
-    /// <param name="feet">Where on the floor, in world pixels.</param>
-    /// <param name="size">How big, 1 for a person.</param>
+    /// <summary>Dust kicked up where a body hits the floor (knockdown, death).</summary>
+    /// <param name="feet">Position on the floor, in world pixels.</param>
+    /// <param name="size">Scale, 1 for a person.</param>
     public void Dust(Vector2 feet, float size = 1f)
     {
         if (_textures is null) return;
@@ -510,10 +500,10 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>A body fading away in motes: many small lights rising and swaying off the area it covered.</summary>
-    /// <param name="centre">The middle of the body, in world pixels.</param>
-    /// <param name="size">How big the body is, in world pixels.</param>
-    /// <param name="colour">Their colour: a pale grey-violet for a foe.</param>
+    /// <summary>A body fading out into rising motes.</summary>
+    /// <param name="centre">Body center, in world pixels.</param>
+    /// <param name="size">Body size, in world pixels.</param>
+    /// <param name="colour">Mote color. Pale grey-violet for enemies.</param>
     public void DeathMotes(Vector2 centre, Vector2 size, Color colour)
     {
         if (_textures is null) return;
@@ -532,7 +522,7 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>Healing rising off someone: green motes and a soft swell of light.</summary>
+    /// <summary>Green motes and a soft glow rising off someone being healed.</summary>
     public void HealGlow(Vector2 centre, float size = 1f)
     {
         if (_textures is null) return;
@@ -551,16 +541,16 @@ public partial class CombatEffects
             });
     }
 
-    /// <summary>Puts a ground marker down: a ring round a point, a band toward another, or a wedge, that fills from its middle over its wind-up. It resolves (flashes) when it's full, or when Resolve says.</summary>
-    /// <param name="shape">Its shape.</param>
-    /// <param name="at">Its middle (a ring) or where it starts (a line, a cone), on the floor, in world pixels.</param>
-    /// <param name="toward">For a line or a cone, a point it goes toward; ignored for a ring.</param>
-    /// <param name="size">A ring's radius, a line's length, a cone's reach, in world pixels.</param>
-    /// <param name="seconds">How long it takes to fill.</param>
-    /// <param name="width">A line's width, in world pixels.</param>
-    /// <param name="halfAngle">A cone's half angle, in radians.</param>
-    /// <param name="colour">Its colour: the warning orange-red unless it's given one.</param>
-    /// <returns>Its id, for Resolve or Cancel.</returns>
+    /// <summary>Places a ground marker (ring, line or cone) that fills over its wind-up. It resolves (flashes) when full, or when Resolve is called.</summary>
+    /// <param name="shape">Marker shape.</param>
+    /// <param name="at">Center (ring) or start point (line, cone), in world pixels.</param>
+    /// <param name="toward">Direction point for a line or cone. Ignored for a ring.</param>
+    /// <param name="size">Ring radius, line length or cone reach, in world pixels.</param>
+    /// <param name="seconds">Fill time.</param>
+    /// <param name="width">Line width, in world pixels.</param>
+    /// <param name="halfAngle">Cone half angle, in radians.</param>
+    /// <param name="colour">Marker color. Defaults to Warning.</param>
+    /// <returns>Marker id, for Resolve or Cancel.</returns>
     public int Mark(MarkerShape shape, Vector2 at, Vector2 toward, float size, float seconds, float width = 24f, float halfAngle = MathHelper.Pi / 3f, Color? colour = null)
     {
         int id = _nextMarker++;
@@ -572,17 +562,17 @@ public partial class CombatEffects
         return id;
     }
 
-    /// <summary>Resolves a marker now (the blow's landed): it flashes and fades.</summary>
+    /// <summary>Resolves a marker now (the attack landed). It flashes and fades.</summary>
     public void Resolve(int id)
     {
         foreach (Marker marker in _markers)
             if (marker.Id == id && marker.Resolved < 0f) marker.Resolved = 0f;
     }
 
-    /// <summary>Takes a marker away without it resolving (the wind-up was interrupted).</summary>
+    /// <summary>Removes a marker without resolving it (the wind-up was interrupted).</summary>
     public void Cancel(int id) => _markers.RemoveAll(marker => marker.Id == id);
 
-    /// <summary>Moves the particles and what's flying on, drops the trails, and lets the shake settle.</summary>
+    /// <summary>Updates particles, projectiles, trails, markers and the shake.</summary>
     /// <param name="seconds">Seconds since the last update.</param>
     public void Update(float seconds)
     {
@@ -676,8 +666,8 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>Draws the ground markers, laid on the floor. Outside any batch, after the room's floor and before the people.</summary>
-    /// <param name="world">The camera's matrix, the shake included.</param>
+    /// <summary>Draws the ground markers and floor waves. Call outside any batch, after the floor and before characters.</summary>
+    /// <param name="world">Camera matrix, shake included.</param>
     public void DrawGround(Matrix world)
     {
         if (_ribbons is null || _markers.Count + _waves.Count == 0) return;
@@ -687,9 +677,9 @@ public partial class CombatEffects
         _ribbons.End();
     }
 
-    /// <summary>Draws the sparks, the bursts, the bolts, the beams and the motes: the matter laid over, then the light added. Outside any batch, after the people.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to draw with, between batches.</param>
-    /// <param name="world">The camera's matrix, the shake included.</param>
+    /// <summary>Draws particles, bolts, beams and motes (solid particles first, then additive light). Call outside any batch, after characters.</summary>
+    /// <param name="spriteBatch">SpriteBatch to draw with. Must not be in a batch.</param>
+    /// <param name="world">Camera matrix, shake included.</param>
     public void DrawParticles(SpriteBatch spriteBatch, Matrix world)
     {
         foreach (MoteParticleSystem system in _motes.Values) system.Draw(spriteBatch, world);
@@ -724,8 +714,8 @@ public partial class CombatEffects
         spriteBatch.End();
     }
 
-    /// <summary>Draws whatever from hud.png is flying, turned the way it's going.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in world space, point-sampled, deferred.</param>
+    /// <summary>Draws flying hud.png pieces, rotated to their heading.</summary>
+    /// <param name="spriteBatch">World-space, point-sampled, deferred batch.</param>
     public void DrawFlying(SpriteBatch spriteBatch)
     {
         foreach (Flight flight in _flying)
@@ -742,7 +732,7 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>Lets go of everything at once, when the fight's over.</summary>
+    /// <summary>Clears all effects, for the end of a fight.</summary>
     public void Clear()
     {
         _flying.Clear();
@@ -755,21 +745,21 @@ public partial class CombatEffects
         _particles.Clear();
     }
 
-    /// <summary>Where something from hud.png is now: along the straight line, and up its arc if it's lobbed.</summary>
+    /// <summary>Current position of a hud.png piece, including its lob arc.</summary>
     private static Vector2 Where(Flight flight)
     {
         float t = MathHelper.Clamp(flight.Clock / flight.Seconds, 0f, 1f);
         return Vector2.Lerp(flight.From, flight.To, t) - new Vector2(0f, flight.Arc * 4f * t * (1f - t));
     }
 
-    /// <summary>Where a bolt is now.</summary>
+    /// <summary>Current position of a bolt.</summary>
     private static Vector2 Where(Bolt bolt)
     {
         float t = MathHelper.Clamp(bolt.Clock / bolt.Seconds, 0f, 1f);
         return Vector2.Lerp(bolt.From, bolt.To, t) - new Vector2(0f, bolt.Arc * 4f * t * (1f - t));
     }
 
-    /// <summary>A sprite that grows and fades where it is: an impact's flare, a ring going out, a ray.</summary>
+    /// <summary>A sprite that grows and fades in place: a flare, an expanding ring, a ray.</summary>
     private void Pop(EffectShape shape, Vector2 where, float angle, float from, float to, Color colour, float life, float spinning = 0f, float delay = 0f) =>
         _particles.Add(new EffectParticle
         {
@@ -777,7 +767,7 @@ public partial class CombatEffects
             Shape = shape, Rotation = angle, Spin = spinning, Delay = delay,
         });
 
-    /// <summary>One particle thrown out of a point in any direction at a speed between two, pulled by gravity, with drag, growing or shrinking, cooling from one colour to another.</summary>
+    /// <summary>Spawns one particle in a random direction with the given speed range, gravity, drag, size and colors.</summary>
     private void Spray(Vector2 where, EffectShape shape, float least, float most, Vector2 gravity, float drag, float size0, float size1, float lifeLeast, float lifeMost,
         Color colour0, Color colour1, bool spin = false, bool matter = false, float strength = 1f, float stretch = 0f)
     {
@@ -795,7 +785,7 @@ public partial class CombatEffects
         });
     }
 
-    /// <summary>What a bolt sheds as it flies: embers, frost, wisps, leaves, drops.</summary>
+    /// <summary>Particles a bolt drops as it flies (embers, wisps, leaves, drops).</summary>
     private void Shed(Vector2 at, Element element)
     {
         Color c = ColourOf(element);
@@ -820,7 +810,7 @@ public partial class CombatEffects
         }
     }
 
-    /// <summary>A fork of lightning between two points: a jagged line, flickering, with a branch or two.</summary>
+    /// <summary>Adds a jagged lightning line between two points.</summary>
     private void ForkLine(Vector2 from, Vector2 to, Color colour, float life, float width)
     {
         const int Segments = 9;
@@ -874,7 +864,7 @@ public partial class CombatEffects
     private void DrawFork(Fork fork)
     {
         float u = fork.Clock / fork.Life;
-        // On, off and on again: lightning flickers.
+        // Lightning flickers on and off.
         float on = u < 0.3f || u > 0.45f && u < 0.75f ? 1f - u * 0.6f : 0.15f;
         for (int i = 1; i < fork.Points.Length; i++)
         {
@@ -893,13 +883,13 @@ public partial class CombatEffects
             fade = marker.Resolved < MarkerFlash ? 1f : 1f - (marker.Resolved - MarkerFlash) / MarkerFade;
             fill = 1f;
         }
-        // Laid over the floor rather than added to it, so it reads on grass and sand alike: a faint
-        // wash of its colour, the part filled so far stronger, and a bright rim; white as it resolves.
+        // Alpha-blended rather than additive so it shows on any floor: a faint fill,
+        // a stronger filled part, and a bright rim. Goes white when it resolves.
         Color edge = Color.Lerp(marker.Colour, Color.White, 0.25f + 0.75f * flash) * (0.9f * fade);
         Color inside = Color.Lerp(marker.Colour, Color.White, flash) * ((0.16f + 0.2f * flash) * fade);
         Color filled = Color.Lerp(marker.Colour, Color.White, flash) * ((0.34f + 0.16f * flash) * fade);
         var depth = new Vector2(1f, FloorDepth);
-        // The rim pulses while it's filling, faster as it nears full.
+        // The rim pulses while filling, faster as it nears full.
         float pulse = marker.Resolved >= 0f ? 1f : 0.75f + 0.25f * MathF.Sin(marker.Clock * (8f + 16f * fill));
         edge *= pulse;
 

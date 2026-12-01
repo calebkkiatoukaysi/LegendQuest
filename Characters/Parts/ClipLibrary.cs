@@ -7,53 +7,56 @@ using Microsoft.Xna.Framework;
 
 namespace LegendQuest.Characters;
 
-/// <summary>How a clip goes from one key to the next.</summary>
+/// <summary>How a clip interpolates from one key to the next.</summary>
 /// <remarks>
-/// A clip has one for every key that doesn't say otherwise (its "ease"), and a key can name its own as
-/// a third item ([t, v, "back"]), which governs the stretch from that key to the next. The maths is
-/// tools/rig/clips.py's, the same to the fourth decimal place: with u how far through the stretch, 0
-/// to 1, the value is v0 + (v1 - v0) * f(u).
+/// A clip has a default ("ease"), and a key can set its own as a third item ([t, v, "back"]) for
+/// the stretch to the next key. The math matches tools/rig/clips.py to four decimal places: with
+/// u from 0 to 1 through the stretch, the value is v0 + (v1 - v0) * f(u).
 /// </remarks>
 public enum ClipEase
 {
-    /// <summary>A cubic through the keys that never overshoots them: at rest at a key where a channel turns back or holds, moving on through one it carries on past. Its slopes are worked out over the whole track.</summary>
+    /// <summary>A cubic through the keys that never overshoots. Stops at a key where the channel turns back or holds, passes through otherwise. Slopes are computed over the whole track.</summary>
     Smooth,
 
-    /// <summary>Eased in and out of every key with a sine, stopping at each.</summary>
+    /// <summary>Sine ease in and out, stopping at every key.</summary>
     Sine,
 
-    /// <summary>Straight from each key to the next: f = u.</summary>
+    /// <summary>Linear: f = u.</summary>
     Linear,
 
-    /// <summary>Starting slow and getting faster into the next key: f = u².</summary>
+    /// <summary>Ease in, speeding up: f = u².</summary>
     In,
 
-    /// <summary>Starting fast and slowing into the next key: f = 1 - (1 - u)².</summary>
+    /// <summary>Ease out, slowing down: f = 1 - (1 - u)².</summary>
     Out,
 
-    /// <summary>Fast out, past the next key and back to it (ease-out with overshoot, the standard 1.70158): the follow-through after a blow.</summary>
+    /// <summary>Ease out with overshoot (the standard 1.70158). Used for follow-through after a hit.</summary>
     Back,
 
-    /// <summary>Stepped: the key's value held until the next key, which it jumps to.</summary>
+    /// <summary>Stepped: holds the key's value until the next key.</summary>
     Hold,
 }
 
-/// <summary>Something a clip says happens at a time into it: a blow landing ("hit"), a shot let go ("release"), a foot down ("step"), the body hitting the floor ("land"), and the rest of the contract's list; with what it's about, if anything (the bone a shot leaves from, an effect's id).</summary>
-/// <param name="Time">When, in seconds into the clip.</param>
-/// <param name="Name">What happens.</param>
-/// <param name="Arg">What it's about, or null.</param>
+/// <summary>
+/// Something that happens at a time in a clip: a hit landing ("hit"), a shot fired ("release"), a
+/// footstep ("step"), the body hitting the floor ("land"), etc., with an optional argument (the
+/// bone a shot leaves from, an effect id).
+/// </summary>
+/// <param name="Time">Seconds into the clip.</param>
+/// <param name="Name">Event name.</param>
+/// <param name="Arg">Argument, or null.</param>
 public readonly record struct ClipEvent(float Time, string Name, string Arg)
 {
-    /// <summary>The impact: the frame a blow lands. A flurry has several.</summary>
+    /// <summary>The frame a hit lands. A flurry has several.</summary>
     public const string Hit = "hit";
 
-    /// <summary>A projectile, a beam or a thrown thing leaves (Arg the bone, hand_near if none).</summary>
+    /// <summary>A projectile, beam or thrown thing leaves (Arg is the bone, hand_near if none).</summary>
     public const string Release = "release";
 
     /// <summary>A held warning pose starts.</summary>
     public const string Telegraph = "telegraph";
 
-    /// <summary>The earliest the clip may be cut by the next action.</summary>
+    /// <summary>Earliest point the next action can cut the clip.</summary>
     public const string Recover = "recover";
 
     /// <summary>The body hits the floor.</summary>
@@ -62,52 +65,49 @@ public readonly record struct ClipEvent(float Time, string Name, string Arg)
     /// <summary>A foot lands.</summary>
     public const string Step = "step";
 
-    /// <summary>A purely visual effect, Arg its id.</summary>
+    /// <summary>A visual-only effect. Arg is its id.</summary>
     public const string Fx = "fx";
 }
 
-/// <summary>A stretch of a clip when what it names (the weapon) smears and leaves a ribbon behind it: the fastest frames of a swing.</summary>
-/// <param name="Start">From when, in seconds into the clip.</param>
-/// <param name="End">Until when.</param>
+/// <summary>A window where the weapon leaves a trail: the fastest frames of a swing.</summary>
+/// <param name="Start">Start, in seconds into the clip.</param>
+/// <param name="End">End, in seconds.</param>
 /// <param name="What">What trails: "weapon".</param>
 public readonly record struct ClipTrail(float Start, float End, string What);
 
 /// <summary>
-/// One clip of the figures' animation (tools/rig/clips.py): how long it is, whether it loops, and
-/// each bone's keys and how it eases between them; what it brings in front of the chest (a far arm
-/// across the body), if anything; and for one that moves the figure along, how fast its planted feet
-/// are left behind and when each lands. A fighting move also says when its blow lands and whatever
-/// else happens in it (Events), how quickly it blends in (Blend), and when its weapon smears
-/// (Trails).
+/// One animation clip (from tools/rig/clips.py): length, looping, each bone's keys and easing,
+/// bones drawn in front of the chest, and for moving clips the foot speed and step times. Fighting
+/// moves also have Events (hit timing etc.), Blend time and weapon Trails.
 /// </summary>
-/// <param name="Name">Its name.</param>
-/// <param name="Length">How long it is, in seconds.</param>
-/// <param name="Loop">Whether it starts again when it ends; one that doesn't holds its last pose.</param>
-/// <param name="Ease">How it goes from one key to the next, where a key doesn't say.</param>
-/// <param name="Tracks">Its keys, each bone's channels.</param>
-/// <param name="Front">The bones it draws in front of the chest, by name; empty for none.</param>
-/// <param name="Speed">How fast its planted feet are left behind, in the clips' units a second; 0 for a clip that doesn't go anywhere.</param>
-/// <param name="Steps">When each foot lands, in seconds into it; empty for none.</param>
-/// <param name="Swaps">The pieces it draws another picture of, and from when: a bone's piece swapped for its "bone.part" (RigComposer's variants); empty for none.</param>
+/// <param name="Name">Clip name.</param>
+/// <param name="Length">Length, in seconds.</param>
+/// <param name="Loop">Whether it loops. A non-looping clip holds its last pose.</param>
+/// <param name="Ease">Default easing for keys that don't set their own.</param>
+/// <param name="Tracks">The keys for each bone's channels.</param>
+/// <param name="Front">Bones drawn in front of the chest. Empty for none.</param>
+/// <param name="Speed">How fast planted feet move back, in clip units per second. 0 for clips that don't move.</param>
+/// <param name="Steps">Footstep times in seconds. Empty for none.</param>
+/// <param name="Swaps">Piece swaps and when they start: a bone's piece replaced by its "bone.part" variant (RigComposer). Empty for none.</param>
 public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, IReadOnlyList<ClipTrack> Tracks, IReadOnlyList<string> Front,
     float Speed, IReadOnlyList<float> Steps, IReadOnlyList<ClipSwap> Swaps)
 {
-    /// <summary>How long a clip takes to blend in from whatever was showing when it doesn't say, in seconds.</summary>
+    /// <summary>Default blend-in time, in seconds.</summary>
     public const float DefaultBlend = 0.12f;
 
-    /// <summary>Everything that happens in it, in time order (the steps among them); empty for none.</summary>
+    /// <summary>All events in time order (including steps). Empty for none.</summary>
     public IReadOnlyList<ClipEvent> Events { get; init; } = Array.Empty<ClipEvent>();
 
-    /// <summary>How long it takes to blend in from whatever was showing, in seconds: 0.12 unless it says (a strike or a flinch 0.03 to 0.05, so it snaps).</summary>
+    /// <summary>Blend-in time in seconds. 0.12 by default; strikes and flinches use 0.03 to 0.05 so they snap.</summary>
     public float Blend { get; init; } = DefaultBlend;
 
-    /// <summary>When its weapon smears and trails a ribbon; empty for never.</summary>
+    /// <summary>When the weapon leaves a trail. Empty for never.</summary>
     public IReadOnlyList<ClipTrail> Trails { get; init; } = Array.Empty<ClipTrail>();
 
-    /// <summary>Windows in which bones draw immediately before the head, preserving their order.</summary>
+    /// <summary>Time windows where bones are drawn just before the head, keeping their order.</summary>
     public IReadOnlyList<ClipBehind> Behind { get; init; } = Array.Empty<ClipBehind>();
 
-    /// <summary>Specific layers drawn immediately before the head, such as a cloak swept forward.</summary>
+    /// <summary>Layers drawn just before the head, such as a cloak swept forward.</summary>
     public IReadOnlyList<string> BeforeHead { get; init; } = Array.Empty<string>();
 
     /// <summary>Whether a bone goes behind the head at this clip time.</summary>
@@ -120,16 +120,15 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
     }
 
     /// <summary>
-    /// Whether it's an action of the figure's own (an auto attack, a skill, a foe's move, a telegraph,
-    /// a strike): its "hit" events are its blows landing. A reaction (hurt, block, knockdown, die)
-    /// marks its own contact frame with "hit" too, the frame it's struck, which isn't a blow of its own.
+    /// Whether it's the figure's own action (auto attack, skill, foe move, telegraph, strike), so its
+    /// "hit" events are its own hits landing. Reactions (hurt, block, knockdown, die) also use "hit"
+    /// for the frame they get struck, which isn't their own hit.
     /// </summary>
     public bool IsAction => Starts("auto-") || Starts("skill-") || Starts("foe-") || Starts("telegraph") || Starts("strike") || Starts("soul-link-strike");
 
     private bool Starts(string prefix) => Name.StartsWith(prefix, StringComparison.Ordinal);
 
-    /// <summary>The time of its first event of a name ("hit", "release"), or null if it hasn't one.</summary>
-    /// <param name="name">The event's name.</param>
+    /// <summary>Time of the first event with a name ("hit", "release"), or null if none.</summary>
     public float? FirstEvent(string name)
     {
         for (int i = 0; i < Events.Count; i++)
@@ -137,8 +136,7 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
         return null;
     }
 
-    /// <summary>Whether its weapon is trailing at a time into it (inside one of its Trails).</summary>
-    /// <param name="time">Seconds into it.</param>
+    /// <summary>Whether the weapon is trailing at a time (inside one of the Trails).</summary>
     public bool Trailing(float time)
     {
         for (int i = 0; i < Trails.Count; i++)
@@ -147,13 +145,13 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
     }
 
     /// <summary>
-    /// Every event that happens between two times into it, in order: after <paramref name="from"/>,
-    /// up to and including <paramref name="to"/>. A clip that loops goes round: from later to earlier
-    /// means it went past its end and started again, and the events either side of the join count.
+    /// Calls <paramref name="each"/> for every event after <paramref name="from"/> up to and including
+    /// <paramref name="to"/>, in order. For a looping clip, going from later to earlier means it
+    /// wrapped, and events on both sides of the wrap count.
     /// </summary>
-    /// <param name="from">Where it was, in seconds into it (less than nothing to include an event at 0).</param>
-    /// <param name="to">Where it is now.</param>
-    /// <param name="each">What to do with each.</param>
+    /// <param name="from">Previous time in seconds (negative to include an event at 0).</param>
+    /// <param name="to">Current time.</param>
+    /// <param name="each">Callback for each event.</param>
     public void Crossed(float from, float to, Action<ClipEvent> each)
     {
         if (Events.Count == 0 || from == to) return;
@@ -165,9 +163,7 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
         }
     }
 
-    /// <summary>The other picture a bone's piece is drawn as at a time into it (its last swap by then), or null for its own.</summary>
-    /// <param name="bone">The bone.</param>
-    /// <param name="time">Seconds into it.</param>
+    /// <summary>The swapped picture for a bone's piece at a time (its last swap by then), or null for its own.</summary>
     public string PartOf(string bone, float time)
     {
         string part = null;
@@ -176,9 +172,9 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
         return part;
     }
 
-    /// <summary>Every bone's pose at a time into it, held at its ends: what it doesn't move, at rest.</summary>
-    /// <param name="time">Seconds into it.</param>
-    /// <param name="into">Each bone's pose, by its place in the skeleton, filled in.</param>
+    /// <summary>Every bone's pose at a time, clamped to the ends. Bones the clip doesn't move stay at rest.</summary>
+    /// <param name="time">Seconds into the clip.</param>
+    /// <param name="into">Filled with each bone's pose, by skeleton index.</param>
     public void Sample(float time, BonePose[] into)
     {
         Array.Fill(into, BonePose.Rest);
@@ -198,44 +194,43 @@ public sealed record Clip(string Name, float Length, bool Loop, ClipEase Ease, I
     }
 }
 
-/// <summary>What a track of a clip moves: a bone's turn, its offset across or down, or its stretch.</summary>
+/// <summary>What a clip track moves: rotation, x or y offset, or scale.</summary>
 public enum ClipChannel
 {
-    /// <summary>The turn, in degrees clockwise.</summary>
+    /// <summary>Rotation, in degrees clockwise.</summary>
     Rot,
 
-    /// <summary>The offset across, in the clips' units.</summary>
+    /// <summary>X offset, in clip units.</summary>
     X,
 
-    /// <summary>The offset down, in the clips' units.</summary>
+    /// <summary>Y offset (down), in clip units.</summary>
     Y,
 
-    /// <summary>How much wider its piece is, and how much further across its children's joints are.</summary>
+    /// <summary>Horizontal scale of its piece, and how much further across its children's joints are.</summary>
     Sx,
 
-    /// <summary>How much taller its piece is, and how much further down its children's joints are.</summary>
+    /// <summary>Vertical scale of its piece, and how much further down its children's joints are.</summary>
     Sy,
 }
 
-/// <summary>One bone's keys in one channel of a clip, and each key's slope for easing smoothly through it.</summary>
-/// <param name="Bone">The bone, by its place in the skeleton.</param>
+/// <summary>One bone's keys for one channel of a clip, plus each key's slope for smooth easing.</summary>
+/// <param name="Bone">Bone index in the skeleton.</param>
 /// <param name="Channel">What it moves.</param>
-/// <param name="Times">Each key's time, in seconds, in order.</param>
-/// <param name="Values">Each key's value.</param>
-/// <param name="Slopes">Each key's slope, a second, for ClipEase.Smooth (Slope works them out).</param>
+/// <param name="Times">Key times in seconds, in order.</param>
+/// <param name="Values">Key values.</param>
+/// <param name="Slopes">Key slopes per second, for ClipEase.Smooth (computed by Slope).</param>
 public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, float[] Values, float[] Slopes)
 {
-    /// <summary>The overshoot of ClipEase.Back: the standard constant, which carries about a tenth past the key.</summary>
+    /// <summary>Overshoot constant for ClipEase.Back. Goes about 10% past the key.</summary>
     public const double BackOvershoot = 1.70158;
 
-    /// <summary>Each key's own ease, for the stretch from it to the next: null where a key doesn't name one (the clip's goes), or null altogether.</summary>
+    /// <summary>Per-key ease for the stretch to the next key. Null entries (or a null array) use the clip's.</summary>
     public ClipEase?[] Eases { get; init; }
 
     /// <summary>
-    /// The keys' times and values as clips.json gives them, to double precision, and the slopes
-    /// worked out from those; or null to go by Times, Values and Slopes. A fast stretch turns a
-    /// hundred degrees in a few hundredths of a second, so a key time rounded to a float can move it
-    /// by most of the ten-thousandth tools/rig/clips.py and this have to agree to.
+    /// Key times and values from clips.json at double precision, with slopes computed from them, or
+    /// null to use Times, Values and Slopes. A fast swing turns 100 degrees in a few hundredths of a
+    /// second, so rounding a key time to float can throw off the 4-decimal match with tools/rig/clips.py.
     /// </summary>
     public double[] ExactTimes { get; init; }
 
@@ -245,9 +240,9 @@ public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, flo
     /// <inheritdoc cref="ExactTimes"/>
     public double[] ExactSlopes { get; init; }
 
-    /// <summary>Its value at a time: held before its first key and after its last, eased between, each stretch as its first key says or else as the clip does.</summary>
+    /// <summary>The value at a time: held before the first key and after the last, eased in between by each key's ease or the clip's.</summary>
     /// <param name="time">Seconds into the clip.</param>
-    /// <param name="ease">The clip's ease, for a key that doesn't name its own.</param>
+    /// <param name="ease">The clip's ease, for keys without their own.</param>
     public float At(float time, ClipEase ease)
     {
         if (ExactTimes is not null) return At(time, ease, ExactTimes, ExactValues, ExactSlopes);
@@ -298,7 +293,7 @@ public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, flo
         }
     }
 
-    /// <summary>Slope, to double precision.</summary>
+    /// <summary>Slope, at double precision.</summary>
     public static double[] Slope(double[] times, double[] values, bool loop)
     {
         int n = times.Length;
@@ -313,7 +308,7 @@ public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, flo
         return m;
     }
 
-    /// <summary>An ease by the name clips.json gives it, or null for one it doesn't know (the clip's then goes).</summary>
+    /// <summary>An ease by its clips.json name, or null if unknown (the clip's default is used).</summary>
     /// <param name="name">"smooth", "sine", "linear", "in", "out", "back" or "hold".</param>
     public static ClipEase? EaseNamed(string name) => name switch
     {
@@ -329,9 +324,9 @@ public sealed record ClipTrack(int Bone, ClipChannel Channel, float[] Times, flo
 }
 
 /// <summary>
-/// Every clip the figures play, from Content/Characters/Parts/clips.json (tools/rig/clips.py writes
-/// it, tools/import_parts.py copies it there), by name or by any of its other names, and which clip
-/// each fighting move plays for each kind of weapon.
+/// Every animation clip, loaded from Content/Characters/Parts/clips.json (written by
+/// tools/rig/clips.py, copied by tools/import_parts.py). Looks clips up by name or alias, and maps
+/// each fighting move to a clip per weapon kind.
 /// </summary>
 public static class ClipLibrary
 {
@@ -339,8 +334,8 @@ public static class ClipLibrary
     private static readonly Dictionary<string, string> Aliases = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, Dictionary<string, string>> Combat = new(StringComparer.Ordinal);
 
-    /// <summary>Reads the clips for a skeleton, dropping any bone it hasn't (a hair's own bone, say). Nothing's there if the file isn't.</summary>
-    /// <param name="path">Where clips.json is.</param>
+    /// <summary>Reads the clips for a skeleton, dropping bones it doesn't have (like a hair bone). Loads nothing if the file is missing.</summary>
+    /// <param name="path">Path to clips.json.</param>
     /// <param name="skeleton">The skeleton they play on.</param>
     public static void Load(string path, Skeleton skeleton)
     {
@@ -370,10 +365,10 @@ public static class ClipLibrary
         }
     }
 
-    /// <summary>Every clip's own name (not its other names), in no particular order.</summary>
+    /// <summary>Every clip's main name (not aliases), in no order.</summary>
     public static IEnumerable<string> Names => Clips.Keys;
 
-    /// <summary>A clip by its name or another name for it.</summary>
+    /// <summary>Gets a clip by name or alias.</summary>
     public static bool TryGet(string name, out Clip clip)
     {
         clip = null;
@@ -381,9 +376,9 @@ public static class ClipLibrary
         return Clips.TryGetValue(name, out clip) || Aliases.TryGetValue(name, out string real) && Clips.TryGetValue(real, out clip);
     }
 
-    /// <summary>A clip by its name or another name for it, the one worked out for a base's own proportions ("jog@base-female") if there is one.</summary>
-    /// <param name="name">The clip's name, or another name for it.</param>
-    /// <param name="onBase">The base the figure's built on, or null.</param>
+    /// <summary>Gets a clip by name or alias, preferring the version made for a base's proportions ("jog@base-female") if there is one.</summary>
+    /// <param name="name">Clip name or alias.</param>
+    /// <param name="onBase">The figure's base, or null.</param>
     /// <param name="clip">The clip.</param>
     public static bool TryGet(string name, string onBase, out Clip clip)
     {
@@ -395,10 +390,13 @@ public static class ClipLibrary
     /// <summary>A clip by name, or null.</summary>
     public static Clip Get(string name) => TryGet(name, out Clip clip) ? clip : null;
 
-    /// <summary>A clip by name, the base's own if there is one, or null.</summary>
+    /// <summary>A clip by name, the base's own version if there is one, or null.</summary>
     public static Clip Get(string name, string onBase) => TryGet(name, onBase, out Clip clip) ? clip : null;
 
-    /// <summary>The clip a fighting move (windup, strike, cast, ...) plays for a kind of weapon (one-hand, two-hand, polearm, dagger, unarmed, hook, staff, bow, crossbow), or its only one, or null.</summary>
+    /// <summary>
+    /// The clip a fighting move (windup, strike, cast, ...) uses for a weapon kind (one-hand, two-hand,
+    /// polearm, dagger, unarmed, hook, staff, bow, crossbow), or its only clip, or null.
+    /// </summary>
     public static Clip ForMove(string move, string weapon)
     {
         if (!Combat.TryGetValue(move, out Dictionary<string, string> byClass)) return null;
@@ -406,9 +404,9 @@ public static class ClipLibrary
         return byClass.Count > 0 ? Get(byClass.Values.First()) : null;
     }
 
-    /// <summary>The name of the auto attack a kind of weapon swings for the nth blow of a run: auto-one-hand-1, -2, -3, then round again.</summary>
-    /// <param name="weapon">The kind of weapon (WalkerSprite.WeaponKind); null for unarmed.</param>
-    /// <param name="swing">Which blow of the run, from 0.</param>
+    /// <summary>Auto attack clip name for the nth hit of a combo: auto-one-hand-1, -2, -3, then repeats.</summary>
+    /// <param name="weapon">Weapon kind (WalkerSprite.WeaponKind), or null for unarmed.</param>
+    /// <param name="swing">Which hit of the combo, from 0.</param>
     public static string AutoName(string weapon, int swing) => $"auto-{weapon ?? "unarmed"}-{(swing % 3 + 3) % 3 + 1}";
 
     private static Clip Read(string name, JsonElement json, Skeleton skeleton)
@@ -454,7 +452,7 @@ public static class ClipLibrary
         string[] front = json.TryGetProperty("front", out JsonElement f) && f.ValueKind == JsonValueKind.Array ? f.EnumerateArray().Select(b => b.GetString()).ToArray() : Array.Empty<string>();
         float speed = json.TryGetProperty("speed", out JsonElement sp) && sp.ValueKind == JsonValueKind.Number ? sp.GetSingle() : 0f;
 
-        // Events: [t, name] or [t, name, arg]. Steps are the "step" ones, as they always were.
+        // Events: [t, name] or [t, name, arg]. Steps are the "step" events.
         var events = new List<ClipEvent>();
         if (json.TryGetProperty("events", out JsonElement evs) && evs.ValueKind == JsonValueKind.Array)
         {
@@ -505,32 +503,31 @@ public static class ClipLibrary
     }
 }
 
-/// <summary>A clip drawing a bone's piece as another picture of it from a time on.</summary>
-/// <param name="Time">From when, in seconds into the clip.</param>
+/// <summary>A clip swapping a bone's piece for another picture from a time on.</summary>
+/// <param name="Time">Start time, in seconds into the clip.</param>
 /// <param name="Bone">The bone whose piece it is.</param>
-/// <param name="Part">Which other picture: the piece "bone.part".</param>
+/// <param name="Part">The other picture: the piece "bone.part".</param>
 public readonly record struct ClipSwap(float Time, string Bone, string Part);
 
 /// <summary>A time window that draws its bones before the head.</summary>
 public sealed record ClipBehind(float Start, float End, IReadOnlyList<string> Bones);
 
 /// <summary>
-/// A figure's clip playing: how far into it, how fast, and the pose it's blending from, so going
-/// from one clip to another (walking to standing, a wind-up to its strike) eases over the new clip's
-/// Blend rather than jumping.
+/// Plays a clip on a figure: time, speed, and the pose it's blending from, so switching clips
+/// (walk to idle, wind-up to strike) eases over the new clip's Blend instead of snapping.
 /// </summary>
 public sealed class ClipPlayer
 {
-    /// <summary>How long a change of clip takes to blend when the clip doesn't say, in seconds.</summary>
+    /// <summary>Default blend time for a clip change, in seconds.</summary>
     public const float Blend = Clip.DefaultBlend;
 
     private readonly BonePose[] _from, _sampled;
     private float _time, _speed = 1f, _blend = 1f, _blendLength = Blend;
 
-    /// <summary>How long the clip has been playing, in seconds of the figure's own clock: what the blend is measured by once it's over.</summary>
+    /// <summary>How long the clip has been playing, in seconds on the figure's clock. The blend is measured by this.</summary>
     private float _since;
 
-    /// <summary>A player for a skeleton's bones, at rest.</summary>
+    /// <summary>Creates a player for a skeleton, at rest.</summary>
     public ClipPlayer(Skeleton skeleton)
     {
         Pose = new BonePose[skeleton.Count];
@@ -539,25 +536,28 @@ public sealed class ClipPlayer
         Array.Fill(Pose, BonePose.Rest);
     }
 
-    /// <summary>The clip playing, or null for the rest pose.</summary>
+    /// <summary>The current clip, or null for the rest pose.</summary>
     public Clip Clip { get; private set; }
 
-    /// <summary>Every bone's pose now.</summary>
+    /// <summary>Every bone's current pose.</summary>
     public BonePose[] Pose { get; }
 
-    /// <summary>Whether a clip that doesn't loop has come to its end (it holds its last pose).</summary>
+    /// <summary>Whether a non-looping clip has reached its end (it holds the last pose).</summary>
     public bool Finished => Clip is { Loop: false } && _time >= Clip.Length;
 
     /// <summary>Seconds into the clip.</summary>
     public float Time => _time;
 
-    /// <summary>How far the blend into the clip has got, 0 to 1, smoothed: 1 once it's the clip alone.</summary>
+    /// <summary>Blend progress from 0 to 1, smoothed. 1 once only the clip is showing.</summary>
     public float Blended => _blend * _blend * (3f - 2f * _blend);
 
-    /// <summary>Plays a clip from its start, blending from the pose showing over the clip's own Blend; the clip that's playing just changes speed, unless it's to start again.</summary>
+    /// <summary>
+    /// Plays a clip from the start, blending from the current pose over the clip's Blend. If the clip
+    /// is already playing only its speed changes, unless restart is set.
+    /// </summary>
     /// <param name="clip">The clip.</param>
-    /// <param name="speed">How fast, against its own time.</param>
-    /// <param name="restart">Whether to start it again if it's the one playing: a second blow of the same swing, a second flinch.</param>
+    /// <param name="speed">Playback speed.</param>
+    /// <param name="restart">Whether to restart it if it's already playing (a second hit of the same swing, a second flinch).</param>
     /// <returns>Whether it started from the beginning.</returns>
     public bool Play(Clip clip, float speed = 1f, bool restart = false)
     {
@@ -573,8 +573,8 @@ public sealed class ClipPlayer
         return true;
     }
 
-    /// <summary>Moves the clip on.</summary>
-    /// <param name="seconds">How long since the last update: 0 while the figure's held in a hit-stop.</param>
+    /// <summary>Advances the clip.</summary>
+    /// <param name="seconds">Time since the last update. 0 during hit-stop.</param>
     public void Update(float seconds)
     {
         if (Clip is null) return;
@@ -586,9 +586,9 @@ public sealed class ClipPlayer
         Refresh();
     }
 
-    /// <summary>The pose at another time into the clip playing, with the blend as it was or will be then: for sampling a swing between frames (a ribbon's points).</summary>
+    /// <summary>The pose at another time in the current clip, with the blend as of then. Used to sample a swing between frames (trail points).</summary>
     /// <param name="time">Seconds into the clip, near Time.</param>
-    /// <param name="into">Each bone's pose, filled in.</param>
+    /// <param name="into">Filled with each bone's pose.</param>
     public void PoseAt(float time, BonePose[] into)
     {
         if (Clip is null)
@@ -604,18 +604,18 @@ public sealed class ClipPlayer
         for (int i = 0; i < into.Length; i++) into[i] = BonePose.Lerp(_from[i], into[i], t);
     }
 
-    /// <summary>How far the blend into the clip had got at an earlier time into it, 0 to 1 before smoothing: 1 once it was the clip alone. Unlike PoseAt's, it's right long after the blend is over.</summary>
+    /// <summary>Raw blend progress (0 to 1) at an earlier time in the clip. Unlike PoseAt's, it stays right long after the blend ends.</summary>
     /// <param name="time">Seconds into the clip, at or before Time.</param>
     private float BlendAt(float time) =>
         Clip is null || _blendLength <= 0f || _speed <= 0f ? 1f : MathHelper.Clamp((_since - (_time - time) / _speed) / _blendLength, 0f, 1f);
 
-    /// <summary>Whether the pose at an earlier time into the clip playing is the clip's alone, the blend from the pose before over by then.</summary>
+    /// <summary>Whether the blend from the previous pose was done by an earlier time in the clip.</summary>
     /// <param name="time">Seconds into the clip, at or before Time.</param>
     public bool SettledAt(float time) => BlendAt(time) >= 1f;
 
-    /// <summary>The pose at an earlier time into the clip playing, with the blend as it was then: for a figure drawn in steps (the pixel look's twelve poses a second).</summary>
+    /// <summary>The pose at an earlier time in the clip with the blend as of then. Used for stepped drawing (the pixel look's 12 poses per second).</summary>
     /// <param name="time">Seconds into the clip, at or before Time.</param>
-    /// <param name="into">Each bone's pose, filled in.</param>
+    /// <param name="into">Filled with each bone's pose.</param>
     public void PoseStepped(float time, BonePose[] into)
     {
         if (Clip is null)

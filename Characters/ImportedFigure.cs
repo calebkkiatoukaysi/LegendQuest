@@ -7,70 +7,65 @@ using LegendQuest.World;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// One imported picture made ready to draw: the figure at the size it stands in a room, where its
-/// feet are in that, how big it stands and the shadow under it, and its face cut out for a portrait
-/// of whatever size is asked for.
+/// An imported picture ready to draw: the figure at room size, its feet, its size and shadow,
+/// and its face cut out for portraits of any size.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Made from the picture's pixels, premultiplied, at the size the file has (a standard adult
-/// ImportedArt.FileHeight tall), so anything that puts a figure together itself can make one the
-/// same way. The room's copy is shrunk once, here, to the size it stands on the canvas (a standard
-/// adult ImportedArt.RoomHeight tall), so the room's point-sampled batch draws it a texel to a
-/// canvas pixel, crisp, with the feet on a whole texel. Shrinking averages the area each new pixel
-/// covers, and growing blends the nearest two, both on premultiplied colour so the edges don't
-/// darken.
+/// Built from premultiplied pixels at file size (a standard adult is ImportedArt.FileHeight tall).
+/// The room copy is shrunk once to canvas size (ImportedArt.RoomHeight) so the point-sampled batch
+/// draws one texel per canvas pixel, with the feet on a whole texel. Shrinking averages areas and
+/// growing blends the two nearest pixels, both premultiplied so edges don't darken.
 /// </para>
 /// <para>
-/// A portrait is a box round the middle of the head box, its longer side times FaceReach tall and
-/// starting FaceLift of that side above it, as wide as the well it's for is shaped. Each size is
-/// made the first time it's asked for and kept, so it's drawn a texel to a pixel too.
-/// tools/import_character.py's preview cuts the same box.
+/// A portrait is a box around the middle of the head box, FaceReach times its longer side tall,
+/// starting FaceLift above it, with the shape of the well it's for. Each size is made once and
+/// cached. tools/import_character.py's preview cuts the same box.
 /// </para>
 /// </remarks>
 public sealed class ImportedFigure
 {
-    /// <summary>How many world pixels a texel of Picture is: a canvas pixel in a room.</summary>
+    /// <summary>World pixels per texel of Picture (one canvas pixel in a room).</summary>
     public const float Texel = 1f / ZoneCatalog.RoomScale;
 
-    /// <summary>How tall the portrait's box is against the head box's longer side, and how far over the head box it starts.</summary>
+    /// <summary>Portrait box height relative to the head box's longer side, and how far above the head box it starts.</summary>
     private const float FaceReach = 1.4f;
     private const float FaceLift = 0.1f;
 
-    /// <summary>How covered a pixel of the pixel-art portrait has to be to be drawn, out of 255; the rest are left clear.</summary>
+    /// <summary>Minimum alpha (out of 255) for a pixel to be drawn in the pixel-art portrait.</summary>
     private const int PixelSolid = 128;
 
-    /// <summary>The widest a portrait's box is kept for, against its height. A wider well gets transparent sides.</summary>
+    /// <summary>Widest portrait box ratio. Wider wells get transparent sides.</summary>
     private const float WidestFace = 1.5f;
 
-    /// <summary>A person's shadow: how wide against their height, and how deep against its width (03-art-overhaul.md §2.4, 60 by 18 under a figure 196 tall).</summary>
+    /// <summary>Person shadow: width relative to height, and depth relative to width (03-art-overhaul.md §2.4, 60 by 18 for a 196-tall figure).</summary>
     private const float PersonShadow = 60f / 196f;
     private const float PersonShadowDepth = 0.3f;
 
-    /// <summary>A creature's shadow: how wide against its length, and how deep against its width.</summary>
+    /// <summary>Creature shadow: width relative to length, and depth relative to width.</summary>
     private const float CreatureShadow = 0.85f;
     private const float CreatureShadowDepth = 0.22f;
 
     private readonly GraphicsDevice _device;
     private readonly Dictionary<Point, Texture2D> _portraits = new();
 
-    /// <summary>The part of the picture round the head that's kept for the portraits, and where it is on the picture.</summary>
+    /// <summary>The area around the head kept for portraits, and where it sits on the picture.</summary>
     private readonly Color[] _face;
     private Texture2D _pixelPortrait;
     private readonly Rectangle _faceArea;
 
-    /// <summary>The middle of the head box across, the top of the portrait's box, and the head box's longer side, in the picture's pixels.</summary>
+    /// <summary>Head box center x, portrait box top, and head box longer side, in picture pixels.</summary>
     private readonly float _faceMiddle;
     private readonly float _faceTop;
     private readonly float _headSide;
 
-    /// <summary>Makes a figure ready to draw from its picture.</summary>
-    /// <param name="device">The device to make the textures on.</param>
-    /// <param name="info">Its size, feet, head box and kind.</param>
+    /// <summary>Builds a figure from its picture.</summary>
+    /// <param name="device">Graphics device for the textures.</param>
+    /// <param name="info">Size, feet, head box and kind.</param>
     /// <param name="pixels">The picture, premultiplied, info.Size big, row by row.</param>
-    /// <param name="fileHeight">How tall a standard adult is in the picture's pixels: ImportedArt.FileHeight for an imported picture, the parts' own for one put together from them.</param>
-    /// <param name="hasBody">Whether it has a body to stand in a room with. One put together from parts before its armor's made has only a face to give the portraits.</param>
-    /// <param name="onBase">For a figure from parts, the base it's built on (base-male, base-female), so it plays the clips worked out for its own proportions.</param>
+    /// <param name="fileHeight">Standard adult height in picture pixels: ImportedArt.FileHeight for imports, the parts' own for a figure built from parts.</param>
+    /// <param name="hasBody">Whether it has a body for rooms. A parts figure without armor art only has a face for portraits.</param>
+    /// <param name="onBase">For a parts figure, the base it's built on (base-male, base-female), so it uses the clips for those proportions.</param>
     public ImportedFigure(GraphicsDevice device, ImportedArtInfo info, Color[] pixels, float fileHeight = ImportedArt.FileHeight, bool hasBody = true,
         IReadOnlyList<RigComposer.Layer> layers = null, IReadOnlyDictionary<string, Vector2> joints = null, float rigPx = 0f,
         string onBase = null, PixelRig pixel = null)
@@ -100,8 +95,8 @@ public sealed class ImportedFigure
         for (int y = 0; y < _faceArea.Height; y++)
             Array.Copy(pixels, (_faceArea.Y + y) * width + _faceArea.X, _face, y * _faceArea.Width, _faceArea.Width);
 
-        // Each piece is shrunk on the whole picture's canvas, as the picture is, so they line up to the
-        // pixel, then trimmed to what's on it.
+        // Each piece is shrunk on the full canvas like the whole picture so they line up,
+        // then trimmed.
         var rig = new List<Piece>();
         if (layers is not null)
         {
@@ -130,11 +125,9 @@ public sealed class ImportedFigure
     }
 
     /// <summary>
-    /// Adds a piece for each of the pixel kit's that the painting hasn't (a cape, a helm's own hand,
-    /// a weapon that was never painted), in its place back to front, so the pixel look poses it and
-    /// everything that asks about the figure's pieces (whether it holds a weapon, where the blade's
-    /// tip is, whether a cape swings) hears about it. Its picture is the kit's piece at the rooms'
-    /// size, placed against the painting's joint as the kit's is against its own.
+    /// Adds a piece for each pixel kit part the painting doesn't have (cape, helm hand, a weapon that
+    /// was never painted) in draw order, so posing and piece queries (holds a weapon, blade tip, cape
+    /// swing) see it. Placed against the painting's joint the same way the kit places it.
     /// </summary>
     private static void AddKitPieces(GraphicsDevice device, List<Piece> rig, PixelRig pixel, Dictionary<string, Vector2> joints)
     {
@@ -164,7 +157,7 @@ public sealed class ImportedFigure
             texture.SetData(picture);
             Vector2 offset = joint + (new Vector2(cells.Left, cells.Top) / sub - kitJoint) * scale;
 
-            // Before the first of the painting's pieces that's drawn after it.
+            // Before the first painted piece drawn after it.
             int at = rig.Count;
             for (int i = 0; i < rig.Count && at == rig.Count; i++)
             {
@@ -178,14 +171,9 @@ public sealed class ImportedFigure
     }
 
     /// <summary>
-    /// How big a picture is once it's shrunk to the size it stands in a room, and where its feet are
-    /// on that, on a whole pixel. The pixel look's grid (PixelArt.Convert) is laid from the same feet,
-    /// so both looks stand on the same spot.
+    /// Size of a picture after shrinking to room size, and its feet on a whole pixel. PixelArt.Convert
+    /// lays its grid from the same feet so both looks stand on the same spot.
     /// </summary>
-    /// <param name="width">The picture's width.</param>
-    /// <param name="height">The picture's height.</param>
-    /// <param name="fileHeight">How tall a standard adult is in the picture's pixels.</param>
-    /// <param name="feet">Where the feet are on the picture.</param>
     internal static (Point Size, Vector2 Feet) RoomFrame(int width, int height, float fileHeight, Vector2 feet)
     {
         float shrink = ImportedArt.RoomHeight / fileHeight;
@@ -193,31 +181,31 @@ public sealed class ImportedFigure
         return (new Point(roomWidth, roomHeight), new Vector2(MathF.Round(feet.X * roomWidth / width), MathF.Round(feet.Y * roomHeight / height)));
     }
 
-    /// <summary>The figure as pixel art, for the pixel look (ArtSettings): its palette and its pieces on the art-pixel grid; null if it wasn't converted.</summary>
+    /// <summary>The figure as pixel art for the pixel look (ArtSettings), or null if it wasn't converted.</summary>
     public PixelRig Pixel { get; }
 
-    /// <summary>One piece of a figure at the rooms' size: which it is and the bone it moves with; its picture, trimmed; where its top left is on the whole picture; and its bone's joint, on the whole picture.</summary>
-    /// <param name="Key">Which piece: a bone's name, or RigComposer's Cape, Weapon or Offhand.</param>
+    /// <summary>One piece of a figure at room size.</summary>
+    /// <param name="Key">Which piece: a bone name, or RigComposer's Cape, Weapon or Offhand.</param>
     /// <param name="Bone">The bone it moves with.</param>
-    /// <param name="Picture">Its picture.</param>
-    /// <param name="Offset">Where its top left is on the whole picture.</param>
-    /// <param name="Pivot">Its bone's joint, on the whole picture: what it turns about.</param>
-    /// <param name="PixelOnly">Whether it's a piece only the pixel kit has: the painted look doesn't draw it or count it.</param>
+    /// <param name="Picture">Its trimmed picture.</param>
+    /// <param name="Offset">Its top left on the whole picture.</param>
+    /// <param name="Pivot">Its bone's joint on the whole picture, which it rotates around.</param>
+    /// <param name="PixelOnly">Only the pixel kit has it. The painted look doesn't draw or count it.</param>
     public sealed record Piece(string Key, string Bone, Texture2D Picture, Vector2 Offset, Vector2 Pivot, bool PixelOnly = false);
 
-    /// <summary>For a figure from parts, every bone's joint on the whole picture, by the bone's name; null for a whole picture.</summary>
+    /// <summary>For a parts figure, each bone's joint on the whole picture. Null for a whole picture.</summary>
     public IReadOnlyDictionary<string, Vector2> Joints { get; }
 
-    /// <summary>For a figure from parts, how many of the picture's pixels one of the clips' units is.</summary>
+    /// <summary>For a parts figure, picture pixels per clip unit.</summary>
     public float RigPx { get; }
 
-    /// <summary>For a figure from parts, the base it's built on (base-male, base-female); null for a whole picture.</summary>
+    /// <summary>For a parts figure, the base it's built on (base-male, base-female). Null for a whole picture.</summary>
     public string Base { get; }
 
-    /// <summary>The pieces it moves in, back to front, for a figure put together from parts; none for a whole picture, which moves as one.</summary>
+    /// <summary>Pieces back to front for a parts figure. Empty for a whole picture, which moves as one.</summary>
     public IReadOnlyList<Piece> Rig { get; }
 
-    /// <summary>Lets go of its pictures: the whole one, its pieces' and its portraits. Only for one made for a while, like a menu's (PartCatalog.Large); the rooms' are kept for the game.</summary>
+    /// <summary>Frees its textures. Only for temporary figures like menu ones (PartCatalog.Large); room figures last the whole game.</summary>
     public void Dispose()
     {
         Picture.Dispose();
@@ -227,7 +215,7 @@ public sealed class ImportedFigure
         _portraits.Clear();
     }
 
-    /// <summary>The box round what isn't clear in a picture; empty if it's all clear.</summary>
+    /// <summary>Bounding box of the non-transparent pixels. Empty if it's all clear.</summary>
     private static Rectangle Trimmed(Color[] pixels, int width, int height)
     {
         int x0 = width, y0 = height, x1 = -1, y1 = -1;
@@ -245,26 +233,26 @@ public sealed class ImportedFigure
         return x1 < 0 ? Rectangle.Empty : new Rectangle(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
     }
 
-    /// <summary>The figure as it stands in a room, a texel to a canvas pixel, facing right.</summary>
+    /// <summary>The figure at room size, one texel per canvas pixel, facing right.</summary>
     public Texture2D Picture { get; }
 
-    /// <summary>Whether it has a body to stand in a room with. Without one, only the portraits use it, and the room draws whoever it is as they were.</summary>
+    /// <summary>Whether it has a body for rooms. If not, only portraits use it and the room keeps the old look.</summary>
     public bool HasBody { get; }
 
-    /// <summary>Where the feet are in Picture, on a whole texel: across, and down to the bottom of the soles.</summary>
+    /// <summary>Feet position in Picture on a whole texel: x, and y at the bottom of the soles.</summary>
     public Vector2 Feet { get; }
 
-    /// <summary>How big the figure stands: how wide, and how tall up from the feet, in world pixels.</summary>
+    /// <summary>Figure size: width, and height up from the feet, in world pixels.</summary>
     public Vector2 Size { get; }
 
-    /// <summary>How wide and deep the shadow under the feet is, in world pixels.</summary>
+    /// <summary>Shadow width and depth, in world pixels.</summary>
     public Vector2 Shadow { get; }
 
-    /// <summary>The face for a portrait's well of a size: the box round the head, shaped like the well, at the well's size. Made the first time and kept.</summary>
+    /// <summary>The face for a portrait well of a given size. Made once and cached.</summary>
     /// <param name="size">The well's size, in pixels.</param>
     public Texture2D Portrait(Point size)
     {
-        // The player's and the Soul-Bound's portrait put together from the new portrait parts, if theirs are there.
+        // The player's and Soul-Bound's portrait built from the new portrait parts, if they exist.
         if (PlayerPortraits.Bust(this, size) is Texture2D composed) return composed;
         if (_portraits.TryGetValue(size, out Texture2D portrait)) return portrait;
         portrait = new Texture2D(_device, size.X, size.Y);
@@ -274,12 +262,11 @@ public sealed class ImportedFigure
     }
 
     /// <summary>
-    /// The face as pixel art, for a conversation's well beside the painted pixel portraits
-    /// (PortraitKit): the same box at `grid` pixels square, each pixel either solid or clear (no soft
-    /// edge), and an outline round it in the UI's plum (Palette.Plum), so it's drawn at a whole number of screen
-    /// pixels to each like theirs. Made the first time and kept.
+    /// The face as pixel art for conversation wells next to the painted pixel portraits (PortraitKit):
+    /// same box, `grid` pixels square, each pixel solid or clear, with a plum outline (Palette.Plum).
+    /// Made once and cached.
     /// </summary>
-    /// <param name="grid">How many pixels square: PortraitKit.Grid.</param>
+    /// <param name="grid">Size in pixels: PortraitKit.Grid.</param>
     public Texture2D PixelPortrait(int grid)
     {
         if (_pixelPortrait is not null && _pixelPortrait.Width == grid) return _pixelPortrait;
@@ -289,7 +276,7 @@ public sealed class ImportedFigure
         {
             Color c = face[i];
             solid[i] = c.A >= PixelSolid;
-            // Premultiplied in, so a solid pixel's colour is what it was over its own coverage.
+            // Undo the premultiply so a solid pixel gets its full color.
             face[i] = solid[i] ? new Color(c.R * 255 / c.A, c.G * 255 / c.A, c.B * 255 / c.A, 255) : Color.Transparent;
         }
         for (int y = 0; y < grid; y++)
@@ -308,7 +295,7 @@ public sealed class ImportedFigure
         return _pixelPortrait;
     }
 
-    /// <summary>The face's box shaped like a well of a size, at that size, premultiplied.</summary>
+    /// <summary>The face box shaped and sized like a well, premultiplied.</summary>
     private Color[] Face(Point size)
     {
         float tall = _headSide * FaceReach, wide = tall * size.X / size.Y;
@@ -326,16 +313,15 @@ public sealed class ImportedFigure
     }
 
     /// <summary>
-    /// A portrait cut straight from a picture put together from parts, without making a figure of it:
-    /// the same box Portrait cuts, round the head box, `size` big. For the menus' thumbnails
-    /// (PartCatalog.ThumbnailWhenReady).
+    /// A portrait cut straight from a parts picture without building a figure. Same box as Portrait.
+    /// Used for menu thumbnails (PartCatalog.ThumbnailWhenReady).
     /// </summary>
-    /// <param name="device">The device to make the texture on.</param>
+    /// <param name="device">Graphics device for the texture.</param>
     /// <param name="pixels">The picture, premultiplied, row by row.</param>
-    /// <param name="width">Its width.</param>
-    /// <param name="height">Its height.</param>
-    /// <param name="head">The head box on it.</param>
-    /// <param name="size">The portrait's size.</param>
+    /// <param name="width">Picture width.</param>
+    /// <param name="height">Picture height.</param>
+    /// <param name="head">The head box.</param>
+    /// <param name="size">Portrait size.</param>
     internal static Texture2D PortraitOf(GraphicsDevice device, Color[] pixels, int width, int height, Rectangle head, Point size)
     {
         float side = Math.Max(head.Width, head.Height);
@@ -358,7 +344,7 @@ public sealed class ImportedFigure
         return portrait;
     }
 
-    /// <summary>A premultiplied picture at a new size, across and then down: each new pixel the average of the area it covers where it's shrinking, or a blend of the nearest two where it's growing.</summary>
+    /// <summary>Resizes a premultiplied picture, horizontally then vertically. Shrinking averages the covered area, growing blends the two nearest pixels.</summary>
     internal static Color[] Scaled(Color[] pixels, int width, int height, int toWidth, int toHeight)
     {
         (int First, float[] Weights)[] across = Taps(width, toWidth), down = Taps(height, toHeight);
@@ -409,7 +395,7 @@ public sealed class ImportedFigure
         return scaled;
     }
 
-    /// <summary>Which pixels each new one takes from a row (or a column) going from one length to another, starting where, and how much of each.</summary>
+    /// <summary>For resizing a row or column: which source pixels each new pixel uses, starting where, and with what weights.</summary>
     private static (int First, float[] Weights)[] Taps(int from, int to)
     {
         var taps = new (int First, float[] Weights)[to];

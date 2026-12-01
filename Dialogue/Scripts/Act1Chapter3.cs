@@ -4,43 +4,43 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// Act 1, Chapter 3, "Ashes at Thornbridge": the refugees shut out at the east gate and Sergeant
-/// Brisk's orders, Mira Ashgrove at the healer's station, her remedies for the sick, the Hollowed
-/// raid, and Mira joining.
+/// Act 1, Chapter 3, "Ashes at Thornbridge": refugees shut out at the east gate and Sergeant Brisk's
+/// orders, Mira Ashgrove at the healer's station, her remedies for the sick, the Hollowed raid, and
+/// Mira joining.
 /// </summary>
 /// <remarks>
-/// A1-C3-01 and A1-C3-02 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1;
-/// this class keeps their flags by name, and the scenes 04 leaves as built: the three sick refugees Mira's
-/// remedies go to, and what Brisk, Hedda and her daughter say when you talk to them again. Mira
-/// tells her story about Maleficio either straight away or once the remedies are handed out, so both
-/// of her scripts end on the same lines (Maleficio); the last of them sounds the horns and sets
-/// mira-supplies-done, which brings the Hollowed out of the treeline, and walking up to them starts
-/// the raid: a few lines, then the fight (EncounterCatalog's a1-c3-02-raid, with Mira beside you and
-/// the Soul-Bound's bark when the second wave comes), and winning it plays the rest.
+/// A1-C3-01 and A1-C3-02 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1.
+/// This class holds their flag names and the scenes 04 leaves to the build: the three sick refugees
+/// who get Mira's remedies, and the follow-up lines for Brisk, Hedda and her daughter. Mira tells
+/// her Maleficio story either right away or after the remedies are handed out, so both scripts end
+/// on the same lines (Maleficio). The last one sounds the horns and sets mira-supplies-done, which
+/// brings the Hollowed out of the treeline. Walking up to them starts the raid: a few lines, then
+/// the fight (EncounterCatalog's a1-c3-02-raid, with Mira beside you and the Soul-Bound's bark on
+/// the second wave), and winning plays the rest.
 /// </remarks>
 public static class Act1Chapter3
 {
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>All three remedies are handed out: Mira's waiting to hear.</summary>
+    /// <summary>All three remedies are handed out. Mira is waiting to hear.</summary>
     private const string SuppliesDelivered = "supplies-delivered";
 
-    /// <summary>Brisk's said his piece about the raid.</summary>
+    /// <summary>Brisk has said his piece about the raid.</summary>
     private const string BriskAshamed = "brisk-ashamed";
 
-    /// <summary>The gate scene's over: Mira's at the healer's station.</summary>
+    /// <summary>The gate scene is over. Mira is at the healer's station.</summary>
     public const string GateDone = "a1-c3-01";
 
-    /// <summary>The flag A1-C3-01 sets when you talk Brisk into letting the sick through the gate.</summary>
+    /// <summary>Set in A1-C3-01 when you talk Brisk into letting the sick through the gate.</summary>
     public const string BriskPersuaded = "brisk-persuaded";
 
-    /// <summary>The flag A1-C3-01 sets when the Soul-Bound shoves Brisk and a sword comes out.</summary>
+    /// <summary>Set in A1-C3-01 when the Soul-Bound shoves Brisk and a sword comes out.</summary>
     public const string BriskShoved = "brisk-shoved";
 
-    /// <summary>The flag A1-C3-02 sets when you flirt with Mira. Her romance reads it.</summary>
+    /// <summary>Set in A1-C3-02 when you flirt with Mira. Read by her romance.</summary>
     public const string MiraFlirt = "mira-flirt-1";
 
-    /// <summary>You offered to help Mira first: her remedies are yours to hand out.</summary>
+    /// <summary>You offered to help Mira first, so you hand out her remedies.</summary>
     public const string Supplies = "mira-supplies";
 
     /// <summary>The old farmer has his remedy.</summary>
@@ -52,23 +52,23 @@ public static class Act1Chapter3
     /// <summary>The glassblower has her salve.</summary>
     public const string SuppliesThree = "supplies-3";
 
-    /// <summary>Mira's told her story and the horns have sounded: the Hollowed are at the treeline.</summary>
+    /// <summary>Mira told her story and the horns sounded. The Hollowed are at the treeline.</summary>
     public const string SuppliesDone = "mira-supplies-done";
 
-    /// <summary>The Hollowed raid is beaten: they leave the treeline.</summary>
+    /// <summary>The Hollowed raid is beaten. They leave the treeline.</summary>
     public const string RaidBeaten = "hollowed-raid-beaten";
 
-    /// <summary>The flag A1-C3-02 sets when the Soul-Bound speaks to the camp and it cheers their name. A1-C6-04 and Act 3's coup read it.</summary>
+    /// <summary>Set in A1-C3-02 when the Soul-Bound speaks to the camp and it cheers their name. Read by A1-C6-04 and Act 3's coup.</summary>
     public const string CrowdLoved = "sb-crowd-loved";
 
-    /// <summary>Mira's joined: she leaves the healer's station.</summary>
+    /// <summary>Mira joined. She leaves the healer's station.</summary>
     public const string MiraRecruited = "mira-recruited";
 
-    /// <summary>The chapter's over.</summary>
+    /// <summary>The chapter is over.</summary>
     public const string ChapterDone = "a1-c3";
 
-    /// <summary>Brisk at the gate before the raid, as it went between you.</summary>
-    /// <remarks>Ahead of Townspeople's Brisk in the catalogue, so it wins.</remarks>
+    /// <summary>Brisk at the gate before the raid, depending on how things went with him.</summary>
+    /// <remarks>Listed before Townspeople's Brisk in the catalog, so it wins.</remarks>
     public static readonly DialogueScript BriskCamp = new()
     {
         Id = "a1-c3-brisk",
@@ -96,8 +96,8 @@ public static class Act1Chapter3
         },
     };
 
-    /// <summary>Brisk after the raid: what he watched from the wall, and the dog that didn't wait for orders.</summary>
-    /// <remarks>Ahead of Townspeople's Brisk in the catalogue, so it wins. Once it's said, he's back to his old lines.</remarks>
+    /// <summary>Brisk after the raid: what he saw from the wall, and the dog that didn't wait for orders.</summary>
+    /// <remarks>Listed before Townspeople's Brisk in the catalog, so it wins. Once it's played he goes back to his old lines.</remarks>
     public static readonly DialogueScript BriskAfterRaid = new()
     {
         Id = "a1-c3-brisk-after",
@@ -294,7 +294,7 @@ public static class Act1Chapter3
         },
     };
 
-    /// <summary>The old farmer once he's had his remedy.</summary>
+    /// <summary>The old farmer after his remedy.</summary>
     public static readonly DialogueScript SickOneAfter = new()
     {
         Id = "a1-c3-02-supplies-1-after",
@@ -303,7 +303,7 @@ public static class Act1Chapter3
         Nodes = new DialogueNode[] { new() { Speaker = "refugee-1", Line = "Bless that girl. And bless you, while I'm at it." } },
     };
 
-    /// <summary>The boy once he's had his willowbark.</summary>
+    /// <summary>The boy after his willowbark.</summary>
     public static readonly DialogueScript SickTwoAfter = new()
     {
         Id = "a1-c3-02-supplies-2-after",
@@ -312,7 +312,7 @@ public static class Act1Chapter3
         Nodes = new DialogueNode[] { new() { Speaker = "refugee-2", Line = "Still tastes like a tree. Still drinking it." } },
     };
 
-    /// <summary>The glassblower once she's had her salve.</summary>
+    /// <summary>The glassblower after her salve.</summary>
     public static readonly DialogueScript SickThreeAfter = new()
     {
         Id = "a1-c3-02-supplies-3-after",
@@ -321,7 +321,7 @@ public static class Act1Chapter3
         Nodes = new DialogueNode[] { new() { Speaker = "refugee-3", Line = "I can feel my fingers again. All ten. I counted." } },
     };
 
-    /// <summary>A1-C3-02, once the remedies are handed out: Mira sits down at last and tells you.</summary>
+    /// <summary>A1-C3-02 after the remedies are handed out: Mira finally sits down and tells you.</summary>
     public static readonly DialogueScript MiraStory = new()
     {
         Id = "a1-c3-02-story",
@@ -340,7 +340,7 @@ public static class Act1Chapter3
             Maleficio()),
     };
 
-    /// <summary>Mira once the horns have gone, if you talk to her instead of going.</summary>
+    /// <summary>Mira after the horns, if you talk to her instead of going.</summary>
     public static readonly DialogueScript MiraReady = new()
     {
         Id = "a1-c3-02-ready",
@@ -353,7 +353,7 @@ public static class Act1Chapter3
         },
     };
 
-    /// <summary>A1-C3-02's raid up to the fight: the Hollowed at the treeline, and Mira coming up beside you.</summary>
+    /// <summary>A1-C3-02's raid up to the fight: the Hollowed at the treeline, and Mira stepping up beside you.</summary>
     public static readonly DialogueScript Raid = new()
     {
         Id = "a1-c3-02-raid",
@@ -372,11 +372,11 @@ public static class Act1Chapter3
         },
     };
 
-    /// <summary>The heart of A1-C3-02, shared by both ways you hear it: Mira on Maleficio, the Soul-Bound's slip, and the horns.</summary>
+    /// <summary>The core of A1-C3-02, shared by both paths: Mira on Maleficio, the Soul-Bound's slip, and the horns.</summary>
     /// <remarks>
-    /// Story/04's #before lines, word for word, so the errands way hears what the meeting's "Before
-    /// what?" does. Starts on the line called before, which that option goes to. Its last line brings
-    /// the Hollowed out.
+    /// Story/04's #before lines word for word, so the errands path hears what the meeting's "Before
+    /// what?" option leads to. Starts on the line with id before, which that option targets. Its last
+    /// line brings the Hollowed out.
     /// </remarks>
     private static DialogueNode[] Maleficio() => new DialogueNode[]
     {
@@ -394,9 +394,9 @@ public static class Act1Chapter3
         },
     };
 
-    /// <summary>The line a remedy script ends on when it was the last of the three: back to Mira.</summary>
+    /// <summary>The line a remedy script ends on if it was the last of the three: back to Mira.</summary>
     /// <param name="other">One of the other two remedies' flags.</param>
-    /// <param name="another">The other.</param>
+    /// <param name="another">The other one.</param>
     private static DialogueNode LastRemedy(string other, string another) => new()
     {
         Speaker = SoulBound, Line = "That's the last of them. Back to Mira.",
@@ -404,7 +404,7 @@ public static class Act1Chapter3
         Effects = new[] { DialogueEffect.Set(SuppliesDelivered), DialogueEffect.Objective("Go back to Mira at the healer's station") },
     };
 
-    /// <summary>Two runs of lines as one script's: the first, then the second.</summary>
+    /// <summary>Joins two runs of lines into one: the first, then the second.</summary>
     private static DialogueNode[] Join(DialogueNode[] first, DialogueNode[] second)
     {
         var joined = new DialogueNode[first.Length + second.Length];

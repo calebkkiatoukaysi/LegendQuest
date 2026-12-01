@@ -5,37 +5,37 @@ using LegendQuest.Save;
 
 namespace LegendQuest.Story;
 
-/// <summary>Where a quest is for a game: not heard of, under way on one of its steps, or finished.</summary>
+/// <summary>Where a quest stands: unknown, active, or done.</summary>
 public enum QuestState
 {
-    /// <summary>Nobody's told you about it yet.</summary>
+    /// <summary>You haven't heard about it yet.</summary>
     Unknown,
 
     /// <summary>You've heard the hook and it isn't finished.</summary>
     Active,
 
-    /// <summary>It's finished.</summary>
+    /// <summary>Finished.</summary>
     Done,
 }
 
-/// <summary>A quest as it stands in a game: its state, the step it's on (from 0), and what to do next.</summary>
-/// <param name="State">Not heard of, under way, or done.</param>
-/// <param name="Step">Which step it's on, from 0, while it's under way; -1 before it starts; the step count once it's done.</param>
-/// <param name="Objective">What to do next, or how it ended once it's done.</param>
+/// <summary>A quest's current progress: its state, its step (from 0), and what to do next.</summary>
+/// <param name="State">Unknown, active, or done.</param>
+/// <param name="Step">Current step from 0 while active, -1 before it starts, the step count once done.</param>
+/// <param name="Objective">What to do next, or how it ended once done.</param>
 public readonly record struct QuestProgress(QuestState State, int Step, string Objective);
 
 /// <summary>
-/// The side quests, for the journal: the four the townsfolk have hooks for (SideQuests has their
-/// scripts) and the main story's chapter and objective, all worked out from the game's flags.
+/// Quests for the journal: the four side quests the townsfolk give (scripts in SideQuests) and the
+/// main story's chapter and objective, all worked out from the game's flags.
 /// </summary>
 /// <remarks>
-/// Nothing here is saved on its own: a quest's step is the last of its steps whose flag is set, so
-/// the journal is always what the story's flags say, in a loaded game as much as a played one.
-/// Throws at startup if a quest's malformed.
+/// Nothing here is saved separately. A quest's step is the last step whose flag is set, so the
+/// journal always matches the flags, whether the game was loaded or played. Throws at startup if
+/// a quest is malformed.
 /// </remarks>
 public static class Quests
 {
-    /// <summary>The main story's chapters, each from the flag that starts it, latest last.</summary>
+    /// <summary>Main story chapters with the flag that starts each, latest last.</summary>
     private static readonly (string Flag, string Title)[] Chapters =
     {
         (Prologue.Done, "Act 1, Chapter 1: Saltwind Welcome"),
@@ -116,8 +116,8 @@ public static class Quests
 
     private static readonly Dictionary<string, Quest> ById = new();
 
-    /// <summary>Indexes the table and checks it.</summary>
-    /// <remarks>Throws on purpose: a quest with no steps or a flag missing would only show up when the journal's opened.</remarks>
+    /// <summary>Builds the lookup and checks it.</summary>
+    /// <remarks>Throws on purpose. A quest with no steps or a missing flag would otherwise only show up when the journal opens.</remarks>
     static Quests()
     {
         foreach (Quest quest in Table)
@@ -134,9 +134,7 @@ public static class Quests
     /// <summary>Every side quest, in the journal's order.</summary>
     public static IReadOnlyList<Quest> All => Table;
 
-    /// <summary>Where a quest is with these flags set.</summary>
-    /// <param name="quest">The quest.</param>
-    /// <param name="flags">The game's flags.</param>
+    /// <summary>A quest's progress with these flags set.</summary>
     public static QuestProgress Progress(Quest quest, ISet<string> flags)
     {
         if (flags.Contains(quest.Done))
@@ -157,8 +155,7 @@ public static class Quests
         return step < 0 ? new QuestProgress(QuestState.Unknown, -1, null) : new QuestProgress(QuestState.Active, step, quest.Steps[step].Objective);
     }
 
-    /// <summary>The main story's chapter, by the latest chapter flag that's set, or the Prologue before any.</summary>
-    /// <param name="flags">The game's flags.</param>
+    /// <summary>The main story's chapter, from the latest chapter flag set, or the Prologue if none.</summary>
     public static string Chapter(ISet<string> flags)
     {
         string chapter = "The Prologue";
@@ -167,12 +164,11 @@ public static class Quests
         return chapter;
     }
 
-    /// <summary>What the main story wants of you next: the game's objective, or a nudge when there isn't one.</summary>
-    /// <param name="game">The game.</param>
+    /// <summary>The main story's next objective, or a hint if there isn't one.</summary>
     public static string MainObjective(SaveData game) =>
         string.IsNullOrWhiteSpace(game.Objective) ? "Follow the story; talk to whoever has a red or gold \"!\"" : game.Objective;
 
-    /// <summary>A quest's place in the journal as one number, for noticing a change: -1 not heard of, the step while it's under way, and past the last step once it's done.</summary>
+    /// <summary>A quest's progress as one number, for spotting changes: -1 unknown, the step while active, past the last step when done.</summary>
     public static int Stage(Quest quest, ISet<string> flags)
     {
         QuestProgress progress = Progress(quest, flags);

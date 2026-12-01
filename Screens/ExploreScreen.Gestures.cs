@@ -6,21 +6,20 @@ using LegendQuest.Dialogue;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Someone in the room saying their line moves with it: the gesture its face calls for, played on
-/// their figure as the line comes up (tools/rig/clips.py's talking()).
+/// Talking gestures: when an NPC in the room says a line, their sprite plays the gesture for the
+/// line's expression (talking() in tools/rig/clips.py).
 /// </summary>
 /// <remarks>
-/// A plain line goes round a hand that talks, a nod and a still moment, so a long talk isn't all
-/// hands; a glad one opens both hands, a laugh shakes the shoulders, a smirk shrugs, a sad or tired
-/// one sighs, a worried or afraid one pulls the hands in to the chest, an angry or disgusted one
-/// shakes a fist, and a shock starts back. A cold line is said quite still. Nobody walking, lying
-/// down, already moving, or posed by one of the line's own cues gestures over it, and only a figure
-/// from parts gestures at all (a picture off a sheet has no hands to talk with). Each gesture starts
-/// and ends at rest and goes back to the idle when it's done.
+/// Plain lines cycle through a talking hand, a nod and standing still, so long talks aren't all hands.
+/// Happy opens both hands, laugh shakes the shoulders, smirk shrugs, sad or tired sighs, worried or
+/// afraid pulls the hands to the chest, angry or disgusted shakes a fist, and shock steps back. Cold
+/// lines get no gesture. Nobody gestures while walking, lying down, already moving, or posed by the
+/// line's cues, and only part-built sprites gesture (sheet sprites have no separate hands). Each
+/// gesture starts and ends at rest and goes back to idle.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>The gesture for each face; a plain line's go round PlainGestures.</summary>
+    /// <summary>Gesture per expression. Plain lines cycle through PlainGestures.</summary>
     private static readonly Dictionary<string, string> FaceGestures = new()
     {
         [Expressions.Smile] = "talk-open",
@@ -36,10 +35,10 @@ public partial class ExploreScreen
         [Expressions.Shock] = "gasp",
     };
 
-    /// <summary>What a plain line's speaker does, in turn: talks with a hand, nods, stands still.</summary>
+    /// <summary>Gestures for plain lines, in turn: talk, nod, talk, stand still.</summary>
     private static readonly string[] PlainGestures = { "talk", "nod", "talk", null };
 
-    /// <summary>How many plain lines have been said with a gesture, for which comes next.</summary>
+    /// <summary>How many plain lines have gestured, to pick the next one.</summary>
     private int _plainLines;
 
     /// <inheritdoc/>
@@ -60,21 +59,21 @@ public partial class ExploreScreen
         if (FxLog) System.Console.Error.WriteLine($"gesture: {clip} on {speaker} ({expression ?? Expressions.Neutral})");
     }
 
-    /// <summary>How long one of the party stands still before they fidget, at the least, and how much longer at random.</summary>
+    /// <summary>Minimum time a party member stands still before fidgeting, plus a random extra, in seconds.</summary>
     private const float FidgetAfter = 6f, FidgetSpread = 6f;
 
-    /// <summary>The small things the party do standing about: a stretch, the weight rocked across, a look up, a scratch of the head.</summary>
+    /// <summary>Idle fidgets for the party: shrug, look up, stretch, scratch the head.</summary>
     private static readonly string[] PartyFidgets = { "fidget-shrug-off", "fidget-look", "fidget-stretch", "fidget-scratch" };
 
-    /// <summary>How long each of the party has stood still, and when they'll next fidget.</summary>
+    /// <summary>How long each party member has stood still, and when they'll fidget next.</summary>
     private readonly Dictionary<WalkerSprite, (float Still, float Next)> _stillFor = new();
 
-    /// <summary>The party's own dice for fidgets, apart from the room's, so a fidget never changes anything else.</summary>
+    /// <summary>Separate RNG for fidgets so they never affect anything else.</summary>
     private readonly System.Random _fidgetDice = new(29);
 
     private int _nextFidget;
 
-    /// <summary>Each of the party who's stood still a while does some small thing a body does, now and then, each on their own clock.</summary>
+    /// <summary>Party members who've stood still a while fidget now and then, each on their own timer.</summary>
     private void FidgetParty(GameTime gameTime)
     {
         float seconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -94,16 +93,14 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// While a conversation's up the room itself is paused, so only those a cue is walking were moving:
-    /// everyone else stood frozen mid-breath, and a gesture or a cue's clip never got past its first
-    /// frame. The stage's clock keeps the rest of the room's figures going too: breathing, the clips the
-    /// cues and the lines play, the party and the townsfolk alike (but not their strolling and glancing,
-    /// which wait for the room).
+    /// The room is paused during a conversation, so only sprites moved by a cue were animating and
+    /// gestures never got past their first frame. This uses the stage's clock to keep all sprites
+    /// animating (breathing, cue clips, line gestures), but not wandering or glancing, which wait for the room.
     /// </summary>
-    /// <param name="time">The stage's frame.</param>
+    /// <param name="time">The stage's frame time.</param>
     private void KeepFiguresAlive(GameTime time)
     {
-        // While the room's running it moves them itself (a conversation going away hands it back).
+        // When the room is running it animates them itself.
         if (IsActive) return;
         foreach (WalkerSprite walker in _walkers)
             if (!_cueWalks.ContainsKey(walker)) walker.Update(time);

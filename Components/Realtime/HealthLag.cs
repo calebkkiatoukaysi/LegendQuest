@@ -4,23 +4,23 @@ using System.Collections.Generic;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The pale stretch at the end of a health bar that shows what was just lost: it holds a moment
-/// after a hit, then drains down to the health, so a big hit reads as big.
+/// The pale section at the end of a health bar showing damage just taken. It holds briefly after a
+/// hit, then drains down to the current health, so big hits look big.
 /// </summary>
-/// <remarks>Kept per person, by id, by each component that draws a health bar, and asked once a frame for each.</remarks>
+/// <remarks>Tracked per character id by each component that draws a health bar, and stepped once per frame.</remarks>
 public class HealthLag
 {
-    /// <summary>How long the lag holds after a hit before it drains, and how fast it drains, a share of the bar a second.</summary>
+    /// <summary>Hold time after a hit, and drain rate (fraction of the bar per second).</summary>
     private const float HoldSeconds = 0.4f;
     private const float DrainRate = 0.7f;
 
-    /// <summary>Each person's lag: where it ends, how much longer it holds, and their health last frame.</summary>
+    /// <summary>Per-character lag: its end, hold time left, and last frame's health.</summary>
     private readonly Dictionary<string, (float Shown, float Hold, float Last)> _lags = new(StringComparer.Ordinal);
 
-    /// <summary>Where someone's lag is this frame: never under their health, holding after each hit and then catching up.</summary>
-    /// <param name="id">Who.</param>
-    /// <param name="share">Their health now, 0 to 1.</param>
-    /// <param name="seconds">How long the frame was.</param>
+    /// <summary>Updates a character's lag for this frame. Never below their health; holds after each hit, then catches up.</summary>
+    /// <param name="id">Character id.</param>
+    /// <param name="share">Current health, 0 to 1.</param>
+    /// <param name="seconds">Frame time, in seconds.</param>
     /// <returns>The lag's end, 0 to 1.</returns>
     public float Step(string id, float share, float seconds)
     {
@@ -39,12 +39,12 @@ public class HealthLag
         return lag.Shown;
     }
 
-    /// <summary>Sets someone's lag outright, for a picture of a hit just taken.</summary>
-    /// <param name="id">Who.</param>
-    /// <param name="shown">Where the lag ends, 0 to 1.</param>
-    /// <param name="share">Their health now, 0 to 1.</param>
+    /// <summary>Sets a character's lag directly, for a screenshot of a hit just taken.</summary>
+    /// <param name="id">Character id.</param>
+    /// <param name="shown">Lag end, 0 to 1.</param>
+    /// <param name="share">Current health, 0 to 1.</param>
     public void Set(string id, float shown, float share) => _lags[id ?? string.Empty] = (shown, HoldSeconds * 100f, share);
 
-    /// <summary>Forgets everyone, for a new fight.</summary>
+    /// <summary>Clears all lags, for a new fight.</summary>
     public void Clear() => _lags.Clear();
 }

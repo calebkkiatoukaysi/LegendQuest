@@ -17,24 +17,22 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Popup. A conversation: the scene dims, whoever's speaking has their face and name on the panel,
-/// the line types out, and a question's options are numbered under it.
+/// Conversation popup: the scene dims, the speaker's portrait and name show on the panel, the line
+/// types out, and a question's options are numbered under it.
 /// </summary>
 /// <remarks>
-/// It only shows what DialogueRunner says; the runner has the rules. A check opens the dice over it
-/// and the next line waits till they're put away. A painting can sit behind a line, with the panel
-/// kept as small as the words let it so the painting shows, a card line is big in the middle of
-/// the screen, and a chapter's line is its card, the same one the ship coming in ends on. If a
-/// painting has the two of you in it, you and the Soul-Bound are baked when it opens and handed to
-/// the painting. A voice is heard and not seen: whoever it is has their face on the panel, tinted
-/// violet and faded, and no name over the line. Approval, gold, items, whoever joins, whoever goes
-/// to wait at camp and whoever goes away come up as toasts, and everything the runner did goes out
-/// through Happened as it happens, so the map under it can catch up (someone leaving, someone
-/// joining). Nothing under it moves while it's up, unless a line's stage cues move it: a
-/// CutsceneDirector plays each line's cues on the stage under it (the map) before the line shows,
-/// and the script's closing cues once the last line's put away. While they play the panel's down,
-/// and Escape or a click skips them. The fade they bring is drawn here, over the painting and under
-/// the panel.
+/// It only displays what DialogueRunner says; the runner has the rules. A check opens the dice overlay
+/// and the next line waits until it closes. A line can have a painting behind it, with the panel kept
+/// as small as the text allows so the painting shows. Card lines show big in the middle of the screen,
+/// and chapter lines show the chapter card (the same one the ship arrival ends on). If a painting has
+/// you and the Soul-Bound in it, your sprites are baked when it opens and passed to the painting. A
+/// voice is heard, not seen: their portrait is tinted violet and faded, with no name. Approval, gold,
+/// items, joining, going to camp and leaving show as toasts, and everything the runner does is raised
+/// through Happened so the map underneath can update (someone leaving or joining). Nothing underneath
+/// moves while it's open unless a line's stage cues move it: a CutsceneDirector plays each line's cues
+/// on the map before the line shows, and the script's closing cues after the last line. While cues
+/// play the panel is hidden, and Escape or a click skips them. Their fade is drawn here, over the
+/// painting and under the panel.
 /// </remarks>
 public class DialogueScreen : GameScreen
 {
@@ -42,54 +40,54 @@ public class DialogueScreen : GameScreen
     private const string LastHint = "ENTER  ·  DONE";
     private const string ChooseHint = "1-4 OR CLICK  ·  CHOOSE";
 
-    /// <summary>Where the panel goes: across the bottom, as tall as what's on it.</summary>
+    /// <summary>Panel position: across the bottom, as tall as its contents.</summary>
     private const int PanelLeft = 170;
     private const int PanelWidth = 1260;
     private const int PanelBottom = 870;
     private const int Inset = 30;
 
-    /// <summary>The face's well: a pixel portrait's 96 art pixels three times over (docs/pixel-art-brief.md §1), and the frame round it.</summary>
+    /// <summary>The portrait well: a 96 art pixel pixel portrait at 3x (docs/pixel-art-brief.md §1), and its frame.</summary>
     private const int PortraitSize = PortraitKit.Grid * 3;
     private const int PortraitFrame = 14;
 
-    /// <summary>Where the words start, past the face, and how wide they wrap.</summary>
+    /// <summary>Where the text starts (past the portrait) and its wrap width.</summary>
     private const int TextLeft = Inset + PortraitSize + PortraitFrame + 26;
     private const int TextWidth = PanelWidth - TextLeft - Inset;
 
-    /// <summary>An option's row: how tall, how far its words start past the number and the icon, and the icon's size on screen.</summary>
+    /// <summary>Option row layout: height, text offset past the number and icon, and icon size on screen.</summary>
     private const int OptionRow = 36;
     private const int OptionIndent = 70;
     private const int IconSize = 24;
 
-    /// <summary>The face on a sheet: the head and shoulders of the frame facing down.</summary>
+    /// <summary>The face crop on a sheet: head and shoulders of the down-facing frame.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
 
-    /// <summary>The icons beside options, in dialogue-icons.png: 12 art pixels square, in this order.</summary>
+    /// <summary>Option icons in dialogue-icons.png: 12 art pixels square, in this order.</summary>
     private const int IconCell = 12;
     private enum Icon { Die, Heart, Lock, Honorable, Pragmatic, Witty }
 
-    /// <summary>How dark the scene goes behind the panel, and behind a card.</summary>
+    /// <summary>How dark the scene gets behind the panel, and behind a card.</summary>
     private static readonly Color Veil = new Color(44, 30, 82) * 0.3f;
     private static readonly Color CardVeil = new Color(36, 24, 70) * 0.84f;
 
-    /// <summary>A card's words: the short ones are drawn in the title's face, the long ones wrap in the UI face.</summary>
+    /// <summary>Card text: short ones use the title font, long ones wrap in the UI font.</summary>
     private const int ShortCard = 26;
     private const int CardWidth = 1100;
 
-    /// <summary>How far up from the bottom of the screen the hint under a card goes.</summary>
+    /// <summary>Height of the hint under a card above the bottom of the screen.</summary>
     private const float CardHintRise = 60f;
 
-    /// <summary>What a voice's face is drawn with: the violet of force in a fight, at 70%, so it's someone heard and not there.</summary>
+    /// <summary>Tint for a voice's portrait: the force violet from combat, at 70%, so they read as heard but not present.</summary>
     private static readonly Color VoiceTint = new Color(178, 142, 255) * 0.7f;
 
-    /// <summary>The bar a question on a clock drains, and its colour.</summary>
+    /// <summary>The timer bar for a timed question, and its color.</summary>
     private const int ClockHeight = 6;
     private static readonly Color ClockColor = new(222, 182, 98);
 
-    /// <summary>How long a painting takes to fade in or out behind the lines.</summary>
+    /// <summary>Fade time for a painting behind the lines.</summary>
     private const float PaintingFade = 0.6f;
 
-    /// <summary>Letters a second at each text speed. Instant shows the whole line.</summary>
+    /// <summary>Letters per second for each text speed. Instant shows the whole line.</summary>
     private static readonly Dictionary<TextSpeed, float> LettersPerSecond = new()
     {
         [TextSpeed.Slow] = 28f,
@@ -137,23 +135,23 @@ public class DialogueScreen : GameScreen
     private string _travel;
     private CutsceneDirector _director;
 
-    /// <summary>Whether the line the runner's on is up, its cues done; whether its cues have started (they wait behind the dice); and whether the closing cues are playing.</summary>
+    /// <summary>Whether the current line is showing (its cues done), whether its cues have started (they wait behind the dice), and whether the closing cues are playing.</summary>
     private bool _lineUp;
     private bool _staged;
     private bool _closing;
 
-    /// <summary>Raised once the conversation's over, as the screen goes, with where it sends the party ("map spawn"), or null.</summary>
+    /// <summary>Raised when the conversation ends and the screen closes, with where it sends the party ("map spawn"), or null.</summary>
     public event Action<string> Finished;
 
-    /// <summary>Raised for everything the conversation does, as it does it.</summary>
+    /// <summary>Raised for everything the conversation does, as it happens.</summary>
     public event Action<DialogueEvent> Happened;
 
-    /// <summary>Gets a conversation ready to play against a game.</summary>
-    /// <param name="script">What gets said.</param>
+    /// <summary>Sets up a conversation to play against a game.</summary>
+    /// <param name="script">The conversation.</param>
     /// <param name="game">The game it changes.</param>
-    /// <param name="speaker">Who a speaker id is: their name, the sheet their face comes off, and the imported picture whose head is their face instead, or null.</param>
-    /// <param name="random">Where the dice come from.</param>
-    /// <param name="stage">Where its stage cues play: the map it's over, or null for none (the creation screen's), where only the fades, the waits and the sounds do anything.</param>
+    /// <param name="speaker">Looks up a speaker id: name, portrait sheet, and imported sprite (whose head is used instead), or null.</param>
+    /// <param name="random">The RNG for dice.</param>
+    /// <param name="stage">Where stage cues play: the map underneath, or null for none (creation screen scripts), where only fades, waits and sounds do anything.</param>
     public DialogueScreen(DialogueScript script, SaveData game, Func<string, (string Name, Texture2D Sheet, ImportedFigure Art)> speaker, Random random, ICutsceneStage stage = null)
     {
         _game = game;
@@ -166,7 +164,7 @@ public class DialogueScreen : GameScreen
         TransitionOffTime = FadeTime;
     }
 
-    /// <summary>Loads the panel, the fonts, the icons, the chapter's card and the paintings (with the two of you, if you're in one), and starts the first line's cues.</summary>
+    /// <summary>Loads the panel, fonts, icons, chapter card and paintings (with you two baked in if needed), and starts the first line's cues.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -189,7 +187,7 @@ public class DialogueScreen : GameScreen
         _paintingAlpha = _painting is null ? 0f : 1f;
     }
 
-    /// <summary>Unloads everything, the board's pixel and the painting's silhouettes.</summary>
+    /// <summary>Unloads everything, including the board's pixel texture and the painting silhouettes.</summary>
     public override void Unload()
     {
         _board.Unload();
@@ -197,9 +195,7 @@ public class DialogueScreen : GameScreen
         _content?.Unload();
     }
 
-    /// <summary>Shows the rest of a line, goes on, or picks an option: by key, by number, or by the mouse. While the cues play, Escape or a click skips them.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Shows the rest of a line, continues, or picks an option, by key, number or mouse. While cues play, Escape or a click skips them.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_waiting) return;
@@ -244,9 +240,9 @@ public class DialogueScreen : GameScreen
         else if (_next.Occurred(input)) Choose(_selected);
     }
 
-    /// <summary>Plays the cues, types the line out once they're done, runs a question's clock, fades the painting, and runs the toasts.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
+    /// <summary>Plays the cues, types the line once they're done, runs a timed question's clock, fades the painting, and updates toasts.</summary>
+    /// <param name="gameTime">Frame time.</param>
+    /// <param name="otherScreenHasFocus">Whether a screen above has input focus.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
@@ -277,8 +273,7 @@ public class DialogueScreen : GameScreen
         Settle();
     }
 
-    /// <summary>Draws the painting or the veil, the board, the cues' fade, then the card (or the chapter's card) or the panel with the face, the name, the line and the options, then the toasts. Only the first three while the cues play.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the painting or veil, the board, the cue fade, then the card (or chapter card) or the panel with portrait, name, line and options, then toasts. Only the first three while cues play.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -305,13 +300,12 @@ public class DialogueScreen : GameScreen
             spriteBatch.End();
         }
 
-        // The cues' fade covers all of that, and goes with the screen as it closes, not before.
+        // The cue fade covers all of that, and fades with the screen as it closes, not before.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (_director.Blackout > 0f)
             spriteBatch.Draw(ScreenManager.BlankTexture, screen, Color.Black * (_director.Blackout * (IsExiting ? alpha : 1f)));
 
-        // While the dice are up the panel waits behind them with nothing on it, so it isn't drawn at
-        // all, and nor is it while the cues play.
+        // While the dice are up, or while cues play, the panel would be empty, so it isn't drawn.
         Rectangle panel = PanelBounds(node);
         if (!card && shown)
         {
@@ -330,7 +324,7 @@ public class DialogueScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>For the proof run: the same as pressing Enter, which shows the rest of a line, goes on, or picks the option that's selected. Like Enter, it does nothing while the cues play.</summary>
+    /// <summary>For the proof run: same as Enter, which shows the rest of a line, continues, or picks the selected option. Does nothing while cues play, like Enter.</summary>
     internal void ProofAdvance()
     {
         if (_waiting || !_lineUp) return;
@@ -339,25 +333,25 @@ public class DialogueScreen : GameScreen
         else Choose(_selected);
     }
 
-    /// <summary>For the proof run: the same as Escape while the cues play, which puts them at their end and brings the line up.</summary>
+    /// <summary>For the proof run: same as Escape while cues play, which jumps them to their end and shows the line.</summary>
     internal void ProofSkip()
     {
         if (!_waiting && !_lineUp) Skip();
     }
 
-    /// <summary>For the proof run: whether it's waiting on an option to be picked, with the question typed out.</summary>
+    /// <summary>For the proof run: whether it's waiting for an option to be picked, with the question fully typed.</summary>
     internal bool ProofAsking => !_waiting && _lineUp && _options.Count > 0 && _shown >= Length();
 
-    /// <summary>For the proof run: the line that's up, so a shot can wait for the right one, or null while its cues play.</summary>
+    /// <summary>For the proof run: the current line, so a screenshot can wait for the right one. Null while its cues play.</summary>
     internal DialogueNode ProofLine => _lineUp ? _runner.Current : null;
 
-    /// <summary>For the proof run: finishes typing the line, and nothing else, so a shot shows all of it.</summary>
+    /// <summary>For the proof run: finishes typing the line and nothing else, so a screenshot shows all of it.</summary>
     internal void ProofFinishLine()
     {
         if (_lineUp) _shown = Math.Max(_shown, Length());
     }
 
-    /// <summary>For the proof run: picks an option by its place on the panel, from 0, once the line's typed.</summary>
+    /// <summary>For the proof run: picks an option by its index on the panel (from 0) once the line is typed.</summary>
     internal void ProofChoose(int index)
     {
         if (_waiting || !_lineUp) return;
@@ -365,7 +359,7 @@ public class DialogueScreen : GameScreen
         if (index < _options.Count) Choose(index);
     }
 
-    /// <summary>Goes on past a line that isn't a question.</summary>
+    /// <summary>Continues past a line that isn't a question.</summary>
     private void Continue()
     {
         _audio.Play(Sfx.MenuMove);
@@ -373,7 +367,7 @@ public class DialogueScreen : GameScreen
         Settle();
     }
 
-    /// <summary>Picks an option, if it's open.</summary>
+    /// <summary>Picks an option, if it's available.</summary>
     private void Choose(int index)
     {
         if (index < 0 || index >= _options.Count) return;
@@ -388,15 +382,15 @@ public class DialogueScreen : GameScreen
         Settle();
     }
 
-    /// <summary>Moves the selection between the options, wrapping round.</summary>
+    /// <summary>Moves the selection between options, wrapping around.</summary>
     private void Move(int step)
     {
         _selected = (_selected + step + _options.Count) % _options.Count;
         _audio.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Catches up with the runner: plays out what it did, then starts its line's cues, or the closing's if it's over.</summary>
-    /// <remarks>A check puts the dice up first, and the cues and the line wait behind them. The line's said, and what it does happens, as it comes up after its cues.</remarks>
+    /// <summary>Syncs with the runner: handles what it did, then starts its line's cues, or the closing cues if it's over.</summary>
+    /// <remarks>A check shows the dice first, and the cues and line wait behind them. The line is said and its effects happen when it comes up after its cues.</remarks>
     private void Settle()
     {
         foreach (DialogueEvent happened in _runner.Drain()) Cue(happened);
@@ -415,7 +409,7 @@ public class DialogueScreen : GameScreen
         Stage();
     }
 
-    /// <summary>Starts the line's cues, unless the dice are up or they've started already, and shows the line if there's nothing to wait for.</summary>
+    /// <summary>Starts the line's cues unless the dice are up or they already started, and shows the line if there's nothing to wait for.</summary>
     private void Stage()
     {
         if (_waiting || _staged || _runner.IsOver) return;
@@ -425,7 +419,7 @@ public class DialogueScreen : GameScreen
         CatchUp();
     }
 
-    /// <summary>Once the cues are done: the line's said and comes up, with its painting, its sound and its options; or the screen closes after the closing's.</summary>
+    /// <summary>Once the cues are done: the line is said and shown with its painting, sound and options; or the screen closes after the closing cues.</summary>
     private void CatchUp()
     {
         if (_director.Playing) return;
@@ -452,14 +446,14 @@ public class DialogueScreen : GameScreen
         if (node.Sound is Sfx sound) _audio.Play(sound);
     }
 
-    /// <summary>Puts the cues that are playing at their end, which brings the line up.</summary>
+    /// <summary>Jumps the playing cues to their end, which shows the line.</summary>
     private void Skip()
     {
         _director.Skip();
         CatchUp();
     }
 
-    /// <summary>The last line's put away: the closing cues, then the screen closes. Not while the dice are up; they call this as they go.</summary>
+    /// <summary>After the last line: plays the closing cues, then closes the screen. Not while the dice are up; they call this when they close.</summary>
     private void Finish()
     {
         if (_waiting || _closing) return;
@@ -469,7 +463,7 @@ public class DialogueScreen : GameScreen
         CatchUp();
     }
 
-    /// <summary>A backdrop cue has come: the line's painting goes up now. Under a full fade it's up at once, since there's nothing to see it fade in.</summary>
+    /// <summary>A backdrop cue: shows the line's painting now. Under a full fade it appears instantly, since there's nothing to see.</summary>
     private void ShowBackdrop()
     {
         _painting = _runner.Current?.Painting;
@@ -477,7 +471,7 @@ public class DialogueScreen : GameScreen
         if (_director.Blackout >= 1f) _paintingAlpha = _painting is null ? 0f : 1f;
     }
 
-    /// <summary>Which line a node is, for the log: its id, or where it is in the script.</summary>
+    /// <summary>A node's label for the log: its id, or its position in the script.</summary>
     private string Where(DialogueNode node)
     {
         if (node.Id is not null) return node.Id;
@@ -486,7 +480,7 @@ public class DialogueScreen : GameScreen
         return "line " + at;
     }
 
-    /// <summary>Turns one thing the runner did into a toast, a sound, or the dice, and passes it on.</summary>
+    /// <summary>Turns a runner event into a toast, a sound, or the dice, and passes it on.</summary>
     private void Cue(DialogueEvent happened)
     {
         switch (happened.Kind)
@@ -552,11 +546,11 @@ public class DialogueScreen : GameScreen
         Happened?.Invoke(happened);
     }
 
-    /// <summary>What someone who's just joined, gone to wait or gone away is called: their own name if they're in the party, the camp or away, or their origin's if they're somehow in none of them.</summary>
+    /// <summary>Name for someone who just joined, went to camp or left: their own name if they're in the party, camp or away list, otherwise their origin's.</summary>
     private string NameOf(string id) =>
         (_game.Member(id) ?? _game.Camp.Find(waiting => waiting.Id == id) ?? _game.Away.Find(gone => gone.Id == id))?.Name ?? Origins.NameOf(id);
 
-    /// <summary>Closes the screen and says where the party's to go, once the stage has let go of what the scene put up.</summary>
+    /// <summary>Closes the screen and reports where the party goes, once the stage has released what the scene added.</summary>
     private void Close()
     {
         if (IsExiting) return;
@@ -565,7 +559,7 @@ public class DialogueScreen : GameScreen
         Finished?.Invoke(_travel);
     }
 
-    /// <summary>Whether any line of this conversation shows a painting the two of you are in.</summary>
+    /// <summary>Whether any line in this conversation shows a painting with you two in it.</summary>
     private bool ShowsFigures()
     {
         foreach (DialogueNode node in _runner.Script.Nodes)
@@ -573,7 +567,7 @@ public class DialogueScreen : GameScreen
         return false;
     }
 
-    /// <summary>Bakes you and the Soul-Bound off the paperdoll and hands your sheets to the paintings for your silhouettes. The sheets go once they have.</summary>
+    /// <summary>Bakes you and the Soul-Bound from the paperdoll and gives the sheets to the paintings for your silhouettes. The sheets are released after.</summary>
     private void BakeFigures()
     {
         PartyMember soulBound = _game.Member(Origins.SoulBound);
@@ -585,7 +579,7 @@ public class DialogueScreen : GameScreen
         _paintings.SetFigures(you, them);
     }
 
-    /// <summary>The first option that can be picked, or 0.</summary>
+    /// <summary>The first available option, or 0.</summary>
     private int FirstOpen()
     {
         for (int i = 0; i < _options.Count; i++)
@@ -593,8 +587,8 @@ public class DialogueScreen : GameScreen
         return 0;
     }
 
-    /// <summary>The panel: as tall as the name, the line and the options need, from the bottom of the screen up.</summary>
-    /// <remarks>Without a painting there's always room for three rows of words, so it doesn't jump about from line to line. Over a painting or the quest board it's only as tall as the line, so as much of what's behind shows as can.</remarks>
+    /// <summary>The panel rectangle: tall enough for the name, line and options, from the bottom of the screen up.</summary>
+    /// <remarks>Without a painting there's always room for three rows of text, so it doesn't jump around between lines. Over a painting or the quest board it's only as tall as the line, so as much of the background shows as possible.</remarks>
     private Rectangle PanelBounds(DialogueNode node)
     {
         int rows = node.Painting is null && !node.Board ? Math.Max(3, _wrapped.Count) : Math.Max(1, _wrapped.Count);
@@ -606,9 +600,9 @@ public class DialogueScreen : GameScreen
     }
 
     /// <summary>
-    /// The speaker's face, in its frame, on the left of the panel: their pixel portrait at the line's
-    /// expression, bobbing while the words type out (PortraitKit), or for someone without one their
-    /// picture's face made into pixel art the same way, or the bust off their sheet. A voice's is tinted.
+    /// Draws the speaker's portrait in its frame on the left of the panel: their pixel portrait at the
+    /// line's expression, bobbing while text types (PortraitKit); for someone without one, their sprite's
+    /// face pixelated the same way, or the bust from their sheet. Voices are tinted.
     /// </summary>
     private void DrawPortrait(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
@@ -622,7 +616,7 @@ public class DialogueScreen : GameScreen
         if (_portraits.Draw(spriteBatch, voice ?? node.Speaker, node.Expression, face, _shown < Length(), tint * alpha)) return;
 
         (_, Texture2D sheet, ImportedFigure art) = _speaker(node.Speaker);
-        // The player and the Soul-Bound: their portrait put together from the new portrait parts, if theirs are there.
+        // The player and the Soul-Bound: their portrait built from the new portrait parts, if they exist.
         if (PeopleArt.MemberOf(art) is PartyMember member && PlayerPortraits.For(member) is (Texture2D composed, string[] rows))
         {
             _portraits.Draw(spriteBatch, node.Speaker, composed, rows, node.Expression, face, _shown < Length(), tint * alpha);
@@ -632,7 +626,7 @@ public class DialogueScreen : GameScreen
         else if (sheet is not null) spriteBatch.Draw(sheet, face, Bust, tint * alpha);
     }
 
-    /// <summary>The icon beside each option that has one: a die for a check, a heart for a flirt, the voice for a voice's, a lock for the rest that need something.</summary>
+    /// <summary>Draws the icon next to each option that has one: a die for a check, a heart for flirting, the voice icon for a voice, a lock for other requirements.</summary>
     private void DrawIcons(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
         if (_shown < Length()) return;
@@ -645,7 +639,7 @@ public class DialogueScreen : GameScreen
         }
     }
 
-    /// <summary>A question on a clock: the bar draining along the top of the panel.</summary>
+    /// <summary>A timed question: the timer bar draining along the top of the panel.</summary>
     private void DrawClock(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
         if (node.Seconds <= 0f || _options.Count == 0 || _shown < Length()) return;
@@ -654,7 +648,7 @@ public class DialogueScreen : GameScreen
         spriteBatch.Draw(ScreenManager.BlankTexture, bar, ClockColor * alpha);
     }
 
-    /// <summary>The speaker's name (none for a voice) and how they say it, the line as far as it's typed, the options once it's done, and the hint.</summary>
+    /// <summary>Draws the speaker's name (none for a voice) and delivery, the line as far as it's typed, the options once it's done, and the hint.</summary>
     private void DrawWords(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
         bool narrator = node.Speaker == Speakers.Narrator;
@@ -706,7 +700,7 @@ public class DialogueScreen : GameScreen
             Palette.Note * alpha, Palette.FormShadow * alpha, rightAligned: true);
     }
 
-    /// <summary>A card: the line big in the middle of the screen.</summary>
+    /// <summary>Draws a card: the line big in the middle of the screen.</summary>
     private void DrawCard(SpriteBatch spriteBatch, float alpha)
     {
         string text = TextTokens.Fill(_shownNode.Line, _game);
@@ -727,36 +721,36 @@ public class DialogueScreen : GameScreen
         DrawCardHint(spriteBatch, alpha);
     }
 
-    /// <summary>A chapter's card: the act over the chapter's name, on its smudge in the middle of the screen.</summary>
+    /// <summary>Draws a chapter card: the act over the chapter name, on its smudge in the middle of the screen.</summary>
     private void DrawChapter(SpriteBatch spriteBatch, float alpha)
     {
         _chapterCard.Draw(spriteBatch, TextTokens.Fill(_shownNode.Line, _game), _game.Meter(Meters.Act), alpha);
         DrawCardHint(spriteBatch, alpha);
     }
 
-    /// <summary>The hint under a card, across the bottom of the screen: the key to go on, or that it's the end.</summary>
+    /// <summary>Draws the hint under a card at the bottom of the screen: the key to continue, or that it's the end.</summary>
     private void DrawCardHint(SpriteBatch spriteBatch, float alpha) =>
         Text.DrawCentered(spriteBatch, _detailFont, NextIsLast() ? LastHint : NextHint, LegendQuestGame.ScreenHeight - CardHintRise,
             Palette.Note * alpha, Palette.Shadow * alpha);
 
-    /// <summary>Whether a line is shown as a card, big in the middle of the screen with no panel: a card, or a chapter's card.</summary>
+    /// <summary>Whether a line shows as a card (big in the middle, no panel): a card or a chapter card.</summary>
     private static bool IsCard(DialogueNode node) => node.Speaker is Speakers.Card or Speakers.Chapter;
 
-    /// <summary>How far down the panel the line starts: under the speaker's name, or right at the top for the narrator over a painting, who has no name to make room for.</summary>
+    /// <summary>Y offset of the line in the panel: below the speaker's name, or at the top for the narrator over a painting, who has no name.</summary>
     private int LineTop(DialogueNode node)
     {
         bool named = node.Speaker != Speakers.Narrator || node.Painting is null;
         return Inset - 4 + (named ? _detailFont.LineSpacing + 8 : 0);
     }
 
-    /// <summary>How far into the panel the words and the options start: past the face, or near the edge for the narrator, who has none.</summary>
+    /// <summary>X offset of the text and options in the panel: past the portrait, or near the edge for the narrator, who has none.</summary>
     private static int WordsLeft(DialogueNode node) => node.Speaker == Speakers.Narrator ? Inset * 2 : TextLeft;
 
-    /// <summary>Where the options start on the panel: under the line.</summary>
+    /// <summary>Y where the options start on the panel: below the line.</summary>
     private int OptionTop(Rectangle panel, DialogueNode node) =>
         panel.Top + LineTop(node) + Math.Max(1, _wrapped.Count) * _font.LineSpacing + 12;
 
-    /// <summary>Which option the mouse is over, or -1.</summary>
+    /// <summary>The option under the mouse, or -1.</summary>
     private int OptionAt(Point mouse)
     {
         if (_shownNode is null || _options.Count == 0) return -1;
@@ -767,7 +761,7 @@ public class DialogueScreen : GameScreen
         return -1;
     }
 
-    /// <summary>The icon an option gets, or null for none.</summary>
+    /// <summary>An option's icon, or null for none.</summary>
     private static Icon? IconFor(ShownOption shown)
     {
         DialogueOption option = shown.Option;
@@ -786,7 +780,7 @@ public class DialogueScreen : GameScreen
         return option.Conditions.Count > 0 ? Icon.Lock : null;
     }
 
-    /// <summary>Whether going on from this line ends the conversation, so the hint can say DONE.</summary>
+    /// <summary>Whether continuing from this line ends the conversation, so the hint can say DONE.</summary>
     private bool NextIsLast()
     {
         DialogueNode node = _runner.Current;
@@ -795,7 +789,7 @@ public class DialogueScreen : GameScreen
         return node.Next is null && _runner.Script.Nodes[^1] == node;
     }
 
-    /// <summary>How many letters the whole line is, with the gaps where it wraps.</summary>
+    /// <summary>The line's total letter count, including wrap breaks.</summary>
     private int Length()
     {
         int length = -1;

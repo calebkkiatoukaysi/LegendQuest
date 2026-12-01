@@ -10,68 +10,68 @@ using LegendQuest.Particles;
 namespace LegendQuest.World;
 
 /// <summary>
-/// The little things moving in a room (12-rooms §3.2): clouds drifting across the sky, gulls,
-/// chimney smoke, flags, glints on water, falling leaves, motes, ash, and candle flames with their
-/// glow, all painted to match the rooms by tools/rooms/paint_life.py into Content/Rooms/Life.
+/// Small moving things in a room (12-rooms §3.2): drifting clouds, gulls, chimney smoke, flags,
+/// water glints, falling leaves, motes, ash, and candle flames with their glow. All painted to match
+/// the rooms by tools/rooms/paint_life.py into Content/Rooms/Life.
 /// </summary>
 /// <remarks>
 /// Each of the room's life lines is a box. Clouds drift in the sky layer at its parallax; gulls,
-/// flags and candles are drawn into the mid layer's batch; the particles go behind the people
-/// (smoke, glints) or in front of them (motes, leaves, ash). The particle systems were tuned for the
-/// title, which is in screen pixels, so they run in screen pixels here too: the boxes are scaled up
-/// by RoomScale for them, and their batch scaled back down; a room repaints them with its own
-/// pictures (ParticleSystem.Repaint), painted PaintedParticles times the size of the title's. Every
-/// painted picture here is drawn at the size its sheet says, one texel to a screen pixel.
+/// flags and candles draw in the mid layer's batch; particles go behind people (smoke, glints) or
+/// in front (motes, leaves, ash). The particle systems were tuned for the title in screen pixels, so
+/// they run in screen pixels here too: boxes are scaled up by RoomScale for them and their batch is
+/// scaled back down. A room swaps in its own images (ParticleSystem.Repaint), painted
+/// PaintedParticles times the title's size. Every painted image here is drawn at its sheet's size,
+/// one texel per screen pixel.
 /// </remarks>
 internal sealed class LifeLoops
 {
-    /// <summary>Where the painted pictures are.</summary>
+    /// <summary>Folder for the painted images.</summary>
     private const string Life = "Rooms/Life/";
 
-    /// <summary>A cloud in world pixels, and how many different ones Rooms/Life/clouds has side by side.</summary>
+    /// <summary>Cloud width in world pixels, and how many different clouds Rooms/Life/clouds has side by side.</summary>
     private const int CloudWidth = 132, CloudCells = 6;
 
-    /// <summary>A gull's picture across, in world pixels; Rooms/Life/gull is its wings up, level and down side by side, in pixel art (tools/pixel/life_sprites.py).</summary>
+    /// <summary>Gull image width in world pixels. Rooms/Life/gull has wings up, level and down side by side, in pixel art (tools/pixel/life_sprites.py).</summary>
     private const float GullWidth = 16f;
     private const int GullFrames = 3;
 
-    /// <summary>The frames a wingbeat goes through: up, level, down, level.</summary>
+    /// <summary>Wingbeat frame order: up, level, down, level.</summary>
     private static readonly int[] GullBeat = { 0, 1, 2, 1 };
 
-    /// <summary>A flag's cloth across, in world pixels, Rooms/Life/flag's frames of it waving, how long each is up, and the pole's thickness.</summary>
+    /// <summary>Flag cloth width in world pixels, time per Rooms/Life/flag waving frame, and pole thickness.</summary>
     private const float FlagWidth = 16f, FlagFrameTime = 0.11f, PoleWidth = 1.5f;
     private const int FlagFrames = 8;
 
-    /// <summary>Where the pole's top is in a flag's frame, in world pixels from its top left.</summary>
+    /// <summary>Pole top in a flag frame, in world pixels from its top left.</summary>
     private static readonly Vector2 FlagTop = new(1.5f, 2f);
 
     /// <summary>How many times bigger the painted particles are than the title's.</summary>
     private const float PaintedParticles = 4f;
 
-    /// <summary>How many clouds drift in each box, and how fast, in world pixels a second.</summary>
+    /// <summary>Clouds per box, and their speed in world pixels per second.</summary>
     private const int CloudsPerBox = 2;
     private const float CloudSpeedMin = 1.5f, CloudSpeedMax = 4f;
 
-    /// <summary>A gull to so many world pixels of its box, how fast they glide, how far and how often they bob, and how long a wingbeat is.</summary>
+    /// <summary>Gulls: one per this many world pixels of box, glide speed range, bob height and rate, and wingbeat time.</summary>
     private const float GullSpacing = 90f, GullSpeedMin = 9f, GullSpeedMax = 17f, GullBob = 3f, GullBobRate = 0.8f, WingBeat = 0.13f;
 
-    /// <summary>A flag to so many world pixels of its box.</summary>
+    /// <summary>One flag per this many world pixels of box.</summary>
     private const float FlagSpacing = 80f;
 
-    /// <summary>A candle to so many world pixels of its box, and how big its flame is.</summary>
+    /// <summary>One candle per this many world pixels of box, and flame scale.</summary>
     private const float CandleSpacing = 50f, CandleScale = 0.5f;
 
-    /// <summary>How far a candle's glow reaches, in world pixels, and its colour.</summary>
+    /// <summary>Candle glow reach in world pixels, and its color.</summary>
     private const float CandleGlow = 14f;
     private static readonly Color CandleGlowColor = new Color(255, 180, 100) * 0.45f;
 
-    /// <summary>How often each kind of particle is let go from its box, in seconds.</summary>
+    /// <summary>Seconds between particle releases for each kind.</summary>
     private static readonly Dictionary<string, float> Every = new()
     {
         ["smoke"] = 0.45f, ["shimmer"] = 0.25f, ["leaves"] = 0.7f, ["motes"] = 0.6f, ["ash"] = 0.35f,
     };
 
-    /// <summary>How many puffs of each kind can be in the air at once, per box.</summary>
+    /// <summary>Max puffs of each kind in the air at once, per box.</summary>
     private const int PuffsInTheAir = 4;
 
     private static readonly Color SmokeColor = new Color(200, 196, 214) * 0.35f;
@@ -92,7 +92,7 @@ internal sealed class LifeLoops
     private Texture2D _cloudSheet, _gullSheet, _flagSheet, _pole;
     private float _clock;
 
-    /// <summary>Sets up a room's life from its life lines: where each cloud, gull, flag and candle starts, seeded on where its box is so a room's always the same.</summary>
+    /// <summary>Sets up a room's life from its life lines. Start positions are seeded from each box's position so a room always looks the same.</summary>
     /// <param name="room">The room.</param>
     public LifeLoops(RoomDefinition room)
     {
@@ -145,7 +145,7 @@ internal sealed class LifeLoops
         _leaves?.Repaint(Life + "leaf", PaintedParticles);
     }
 
-    /// <summary>Loads the clouds, gulls, flags, the candles' flames and the particles' pictures.</summary>
+    /// <summary>Loads the cloud, gull, flag, candle flame and particle images.</summary>
     /// <param name="content">The room's content manager.</param>
     public void LoadContent(ContentManager content)
     {
@@ -164,7 +164,7 @@ internal sealed class LifeLoops
         _leaves?.LoadContent(content);
     }
 
-    /// <summary>Moves everything on: the clouds drift, the gulls glide and wrap round their box, the candles flicker, and each box lets its particles go when it's due.</summary>
+    /// <summary>Advances everything: clouds drift, gulls glide and wrap around their box, candles flicker, and boxes release particles when due.</summary>
     /// <param name="gameTime">The frame's timing.</param>
     public void Update(GameTime gameTime)
     {
@@ -206,10 +206,10 @@ internal sealed class LifeLoops
         _leaves?.Update(gameTime);
     }
 
-    /// <summary>Draws the drifting clouds into the sky's batch, against the sky layer's left edge.</summary>
+    /// <summary>Draws the drifting clouds in the sky's batch, relative to the sky layer's left edge.</summary>
     /// <param name="spriteBatch">The sky's batch, begun in world space.</param>
-    /// <param name="skyLeft">Where the sky layer's left edge is in the world.</param>
-    /// <param name="tint">The room's light colour.</param>
+    /// <param name="skyLeft">The sky layer's left edge in the world.</param>
+    /// <param name="tint">The room's light color.</param>
     public void DrawSky(SpriteBatch spriteBatch, float skyLeft, Color tint)
     {
         if (_cloudSheet is null) return;
@@ -220,9 +220,9 @@ internal sealed class LifeLoops
                 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Draws the gulls, the flags and the candles' flames into the mid layer's batch.</summary>
+    /// <summary>Draws gulls, flags and candle flames in the mid layer's batch.</summary>
     /// <param name="spriteBatch">The mid layer's batch, begun in world space.</param>
-    /// <param name="tint">The room's light colour.</param>
+    /// <param name="tint">The room's light color.</param>
     public void DrawMid(SpriteBatch spriteBatch, Color tint)
     {
         if (_gullSheet is not null)
@@ -257,9 +257,9 @@ internal sealed class LifeLoops
         foreach (TorchSprite candle in _candles) candle.Draw(spriteBatch, 0f);
     }
 
-    /// <summary>Draws the particles that are behind the people: smoke and the glints on water.</summary>
+    /// <summary>Draws the particles behind people: smoke and water glints.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
-    /// <param name="world">The camera's world to screen matrix.</param>
+    /// <param name="world">The camera's world-to-screen matrix.</param>
     public void DrawBehind(SpriteBatch spriteBatch, Matrix world)
     {
         Matrix screen = ScreenSpace(world);
@@ -267,9 +267,9 @@ internal sealed class LifeLoops
         _shimmer?.Draw(spriteBatch, screen);
     }
 
-    /// <summary>Draws the particles that drift in front of everyone: motes, leaves and ash.</summary>
+    /// <summary>Draws the particles in front of everyone: motes, leaves and ash.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
-    /// <param name="world">The camera's world to screen matrix.</param>
+    /// <param name="world">The camera's world-to-screen matrix.</param>
     public void DrawFront(SpriteBatch spriteBatch, Matrix world)
     {
         Matrix screen = ScreenSpace(world);
@@ -278,14 +278,14 @@ internal sealed class LifeLoops
         _ash?.Draw(spriteBatch, screen);
     }
 
-    /// <summary>Draws the candles' glow, additive, over the dark.</summary>
+    /// <summary>Draws the candle glow, additive, over the darkness.</summary>
     /// <param name="spriteBatch">An additive batch, begun in world space.</param>
     public void DrawLight(SpriteBatch spriteBatch)
     {
         foreach (TorchSprite candle in _candles) candle.DrawGlow(spriteBatch, CandleGlow, CandleGlowColor);
     }
 
-    /// <summary>Lets a box's particles go: smoke from its bottom edge, leaves and ash from its top, the rest anywhere in it.</summary>
+    /// <summary>Releases a box's particles: smoke from the bottom edge, leaves and ash from the top, the rest anywhere inside.</summary>
     private void Release(string kind, Rectangle area)
     {
         var top = new Rectangle(area.X, area.Y, area.Width, Math.Min(area.Height, 16));
@@ -300,7 +300,7 @@ internal sealed class LifeLoops
         }
     }
 
-    /// <summary>The batch matrix the particles draw with: screen pixels scaled back down into the world, then the camera.</summary>
+    /// <summary>The particle batch matrix: screen pixels scaled down to world, then the camera.</summary>
     private static Matrix ScreenSpace(Matrix world) => Matrix.CreateScale(1f / ZoneCatalog.RoomScale) * world;
 
     private static float Next(Random random, float min, float max) => min + (float)random.NextDouble() * (max - min);

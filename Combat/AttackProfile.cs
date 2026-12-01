@@ -3,29 +3,26 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// One way someone can attack, worked out once: a party member's weapon with their modifiers in it,
-/// or one of a foe's attacks.
+/// One way to attack, worked out once: a party member's weapon with their modifiers, or a foe's attack.
 /// </summary>
-/// <param name="Name">What it's called: the weapon's name, or the attack's.</param>
+/// <param name="Name">The weapon's or attack's name.</param>
 /// <param name="Bonus">Everything added to the d20.</param>
-
-/// <param name="Damage">The damage on a hit, flat bonuses and all.</param>
-/// <param name="DamageType">The kind of damage it does.</param>
-/// <param name="Extra">Extra damage a magic weapon does on top (the ember dagger's fire), or None.</param>
-/// <param name="ExtraType">The kind of the extra damage.</param>
-/// <param name="Reach">Which rows it reaches: Ranged for a ranged weapon, Reach for a reach weapon, Melee for the rest.</param>
-/// <param name="Properties">The weapon's properties: Finesse and Ranged matter to the rules here.</param>
+/// <param name="Damage">Damage on a hit, flat bonuses included.</param>
+/// <param name="DamageType">The damage type.</param>
+/// <param name="Extra">Extra damage from a magic weapon (the ember dagger's fire), or None.</param>
+/// <param name="ExtraType">The extra damage's type.</param>
+/// <param name="Reach">Ranged, Reach or Melee.</param>
+/// <param name="Properties">The weapon's properties. Finesse and Ranged matter here.</param>
 public sealed record AttackProfile(string Name, int Bonus, DiceExpression Damage,
     DamageType DamageType, DiceExpression Extra, DamageType ExtraType, Reach Reach, WeaponProperty Properties)
 {
-    /// <summary>Whether it's a ranged attack: Prone works the other way against it, and nobody makes an opportunity attack with it.</summary>
+    /// <summary>True for ranged attacks. Prone works the other way against them, and they don't provoke opportunity attacks.</summary>
     public bool Ranged => (Properties & WeaponProperty.Ranged) != 0;
 
-    /// <summary>The damage it does on average, extra included, for the AI.</summary>
+    /// <summary>Average damage including the extra, for the AI.</summary>
     public double AverageDamage => Damage.Average + (Extra.IsNone ? 0.0 : Extra.Average);
 
     /// <summary>The reach a weapon's properties give it.</summary>
-    /// <param name="properties">The weapon's properties.</param>
     public static Reach ReachOf(WeaponProperty properties) =>
         (properties & WeaponProperty.Ranged) != 0 ? Reach.Ranged : (properties & WeaponProperty.Reach) != 0 ? Reach.Reach : Reach.Melee;
 }

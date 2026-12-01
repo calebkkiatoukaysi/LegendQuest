@@ -3,11 +3,11 @@ using LegendQuest.Combat.Realtime;
 
 namespace LegendQuest.Combat;
 
-/// <summary>Act 2's five advanced classes, Act 3's Crownsworn and the Hourwarden after it (10-classes.md §3.2 to §3.4), converted to real time by 11-combat.md §4.2 and §4.3.</summary>
-/// <remarks>As SkillCatalog.ActOne.cs. The Hourwarden's kit is provisional, as its table says.</remarks>
+/// <summary>Kits for Act 2's five advanced classes, Act 3's Crownsworn, and the Hourwarden (10-classes.md §3.2 to §3.4), converted to real time per 11-combat.md §4.2 and §4.3.</summary>
+/// <remarks>Same as SkillCatalog.ActOne.cs. The Hourwarden's kit is provisional, as its table says.</remarks>
 public static partial class SkillCatalog
 {
-    /// <summary>The later advanced classes' rows: the Gilded Knight to the Hourwarden.</summary>
+    /// <summary>Rows for the later advanced classes, Gilded Knight through Hourwarden.</summary>
     private static IEnumerable<SkillDefinition> LaterClasses()
     {
         // Gilded Knight (Sir Corwin): sun paladin, Bulwark.
@@ -282,7 +282,7 @@ public static partial class SkillCatalog
             Mods = new[] { new StatMod(Stat.SanctuaryHeal, Dice: D("1d6")) }, Description = "Allies under your Sanctuary heal 1d6 whenever they're attacked.",
         };
 
-        // Crownsworn (Elara): commander and duellist, Momentum.
+        // Crownsworn (Elara): commander and duelist, Momentum.
         yield return new()
         {
             Id = "crownsworn-riposte-strike", Name = "Riposte Strike", Class = ClassId.Crownsworn, Kind = SkillKind.Auto, Weapon = true,

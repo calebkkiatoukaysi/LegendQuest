@@ -6,13 +6,12 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Keys for testing, in debug builds only: F9 puts whoever you're controlling in the next class (all
-/// twenty-five, the advanced ones too, in ClassId's order), dressed in its kit, and F10 gives them the
-/// class points for its next rank, so a class's skills can be tried in a fight without playing to them.
+/// Debug-build test keys. F9 switches the controlled character to the next class (all 25, in ClassId
+/// order) and dresses them in its kit. F10 gives them the class points for the next rank.
+/// Used to try class skills in a fight without playing up to them.
 /// </summary>
 /// <remarks>
-/// A release build has neither: HandleDebugInput is then a method that does nothing. What they do is
-/// saved like anything else, so they're for a scratch game, not one being played.
+/// In release builds HandleDebugInput does nothing. The changes get saved, so use a scratch game.
 /// </remarks>
 public partial class ExploreScreen
 {
@@ -20,9 +19,7 @@ public partial class ExploreScreen
     private readonly InputAction _debugClass = new(Array.Empty<Buttons>(), new[] { Keys.F9 }, true);
     private readonly InputAction _debugRank = new(Array.Empty<Buttons>(), new[] { Keys.F10 }, true);
 
-    /// <summary>F9 and F10: the next class, or the next rank in this one, for whoever you're controlling, with a line to say so.</summary>
-    /// <param name="input">The input this frame.</param>
-    /// <returns>True if one was pressed.</returns>
+    /// <summary>F9 and F10 handling for the controlled character. Shows a line saying what changed. Returns true if one was pressed.</summary>
     private bool HandleDebugInput(InputState input)
     {
         PartyMember member = _game.LeaderMember;
@@ -47,7 +44,7 @@ public partial class ExploreScreen
         return false;
     }
 #else
-    /// <summary>Nothing, in a release build.</summary>
+    /// <summary>Does nothing in release builds.</summary>
     private bool HandleDebugInput(InputState input) => false;
 #endif
 }

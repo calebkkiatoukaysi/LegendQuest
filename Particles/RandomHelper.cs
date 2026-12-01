@@ -4,21 +4,21 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Particles;
 
 /// <summary>
-/// Random numbers for the particles. The tutorial's helper, cut down to what the particles use.
+/// Random numbers for particles. A cut-down version of the tutorial's helper.
 /// </summary>
-/// <remarks>It has its own Random so the particles never take a number the rules would have used. The rules get a seeded one of their own.</remarks>
+/// <remarks>Uses its own Random so particles never use up numbers from the rules' seeded one.</remarks>
 public static class RandomHelper
 {
     private static readonly Random Generator = new();
 
-    /// <summary>A whole number from min up to but not including max.</summary>
+    /// <summary>A whole number from min up to (not including) max.</summary>
     public static int Next(int minValue, int maxValue) => Generator.Next(minValue, maxValue);
 
     /// <summary>A float between min and max.</summary>
     public static float NextFloat(float minValue, float maxValue) =>
         minValue + (float)Generator.NextDouble() * (maxValue - minValue);
 
-    /// <summary>A point somewhere inside a rectangle.</summary>
+    /// <summary>A random point inside a rectangle.</summary>
     public static Vector2 RandomPosition(Rectangle bounds) => new(
         NextFloat(bounds.Left, bounds.Right),
         NextFloat(bounds.Top, bounds.Bottom));

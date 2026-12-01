@@ -7,60 +7,58 @@ using LegendQuest.Combat;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// What the player's frame and the target's share: an enamel panel in a marble-and-gold rim, a face in a
-/// portrait frame at one end, the name and what they are, the health bar with its lag and its
-/// numbers, and the aura row under the panel.
+/// Shared base for the player and target frames: a panel with a portrait at one end, the name and
+/// subtitle, a health bar with damage lag and numbers, and the aura row under the panel.
 /// </summary>
 /// <remarks>
-/// The player's (PlayerFrame) has the face on the left and the Focus bar under the health; the
-/// target's (TargetFrame) has it on the right, the armour class by the name and the cast bar under
-/// the health. Downed, the health bar greys and says DOWN, and the three death saves come up in
-/// place of the bar under it. Temporary hit points sit on the end of the health as a pale shield,
-/// and their number after the health's.
+/// The player frame (PlayerFrame) has the face on the left and the Focus bar under health. The
+/// target frame (TargetFrame) has it on the right, AC by the name, and the cast bar under health.
+/// When downed, the health bar goes grey and says DOWN, and the three death saves replace the bar
+/// under it. Temp HP shows as a pale shield at the end of the health bar, with its number after the HP.
 /// </remarks>
 public abstract class FighterFrame
 {
-    /// <summary>How tall the panel is, how far in its insides are, and the room between its parts, in screen pixels.</summary>
+    /// <summary>Panel height, inner inset and spacing between parts, in screen pixels.</summary>
     public const int Height = 100;
     protected const int Inset = 11;
     protected const int Spacing = 4;
 
-    /// <summary>How much the portrait frame is blown up.</summary>
+    /// <summary>Portrait frame scale.</summary>
     private const float PortraitScale = 2f;
 
-    /// <summary>How far down the panel the name and the line under it start, in screen pixels.</summary>
+    /// <summary>Top offsets of the name and the subtitle line, in screen pixels.</summary>
     private const int NameDrop = 2;
     private const int LineDrop = 34;
 
-    /// <summary>The health bar's height and the bar under it, in screen pixels.</summary>
+    /// <summary>Heights of the health bar and the bar under it, in screen pixels.</summary>
     protected const int HealthHeight = 18;
     protected const int UnderHeight = 12;
 
-    /// <summary>How far under the panel the aura row starts, and how many auras to a row.</summary>
+    /// <summary>Gap below the panel to the aura row, and auras per row.</summary>
     private const int AuraDrop = 6;
     protected const int AurasPerRow = 10;
 
-    /// <summary>What a downed bar says.</summary>
+    /// <summary>Text on a downed health bar.</summary>
     private const string Down = "DOWN";
 
-    /// <summary>The death saves' sockets: how big, and the room between.</summary>
+    /// <summary>Gap between death save sockets.</summary>
     private const int SaveGap = 3;
 
-    /// <summary>A downed fighter's health bar: grey, full, with DOWN on it.</summary>
+    /// <summary>Health bar color when downed: grey and full, with DOWN on it.</summary>
     private static readonly Color DownBar = new(64, 58, 66);
 
     private readonly HealthLag _lag = new();
 
-    /// <summary>Where the panel is on screen.</summary>
+    /// <summary>Panel rectangle on screen.</summary>
     public abstract Rectangle Bounds { get; }
 
-    /// <summary>Whether the face is at the right end rather than the left.</summary>
+    /// <summary>Whether the face is on the right end instead of the left.</summary>
     protected abstract bool FaceRight { get; }
 
-    /// <summary>The portrait frame's piece on hud.png.</summary>
+    /// <summary>The portrait frame's hud.png piece.</summary>
     protected abstract string PortraitPiece(FighterHudView fighter);
 
-    /// <summary>Where the portrait frame is.</summary>
+    /// <summary>Portrait frame rectangle.</summary>
     protected Rectangle PortraitFrame
     {
         get
@@ -72,7 +70,7 @@ public abstract class FighterFrame
         }
     }
 
-    /// <summary>Where the words and bars go: the panel past the portrait.</summary>
+    /// <summary>Area for the text and bars: the panel minus the portrait.</summary>
     protected Rectangle Body
     {
         get
@@ -84,39 +82,33 @@ public abstract class FighterFrame
         }
     }
 
-    /// <summary>Where the health bar is: over the bar under it, at the panel's foot.</summary>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Health bar rectangle: above the under bar, at the bottom of the panel.</summary>
     protected Rectangle HealthBar(HudKit kit)
     {
         Rectangle body = Body;
         return new Rectangle(body.X, Bounds.Bottom - Inset - UnderHeight - Spacing - HealthHeight, body.Width, HealthHeight);
     }
 
-    /// <summary>The top of the line under the name.</summary>
+    /// <summary>Top of the subtitle line under the name.</summary>
     protected int LineTop => Bounds.Y + LineDrop;
 
-    /// <summary>Where the bar under the health is: the Focus, the cast, or the death saves.</summary>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Rectangle of the bar under the health: Focus, cast, or death saves.</summary>
     protected Rectangle UnderBar(HudKit kit)
     {
         Rectangle health = HealthBar(kit);
         return new Rectangle(health.X, health.Bottom + Spacing, health.Width, UnderHeight);
     }
 
-    /// <summary>Where the aura row starts: under the panel, at the face's end.</summary>
+    /// <summary>Where the aura row starts: under the panel, on the face's side.</summary>
     public Point AurasAt => new(FaceRight ? Bounds.Right : Bounds.X, Bounds.Bottom + AuraDrop);
 
-    /// <summary>The bottom of the aura row under the frame, timers included: where whatever goes under it can start.</summary>
-    /// <param name="fighter">Whose frame.</param>
+    /// <summary>Bottom of the aura row under the frame, timers included. Whatever goes below starts here.</summary>
     public int AurasBottom(FighterHudView fighter) => AurasAt.Y + AuraRow.Height(fighter?.Auras?.Count ?? 0, AurasPerRow, true);
 
-    /// <summary>What the aura row under the frame covers on the screen, timers included, or an empty rectangle for none.</summary>
-    /// <param name="fighter">Whose frame.</param>
+    /// <summary>Screen area of the aura row under the frame, timers included, or an empty rectangle for none.</summary>
     public Rectangle AuraArea(FighterHudView fighter) => AuraRow.Area(fighter?.Auras?.Count ?? 0, AurasAt, AurasPerRow, true, FaceRight);
 
-    /// <summary>Which of someone's auras the mouse is on, or null.</summary>
-    /// <param name="mouse">Where the mouse is, in screen pixels.</param>
-    /// <param name="fighter">Whose frame.</param>
+    /// <summary>The aura under the mouse, or null.</summary>
     public AuraView AuraAt(Point mouse, FighterHudView fighter)
     {
         if (fighter?.Auras is null) return null;
@@ -124,20 +116,20 @@ public abstract class FighterFrame
         return i >= 0 ? fighter.Auras[i] : null;
     }
 
-    /// <summary>Forgets the health lags, for a new fight.</summary>
+    /// <summary>Clears the health lags, for a new fight.</summary>
     public void Reset() => _lag.Clear();
 
-    /// <summary>Sets someone's health lag outright, for a picture of a hit just taken.</summary>
-    /// <param name="id">Who.</param>
-    /// <param name="was">Their health before the hit, 0 to 1.</param>
-    /// <param name="share">Their health now.</param>
+    /// <summary>Sets a health lag directly, for a screenshot of a hit just taken.</summary>
+    /// <param name="id">Character id.</param>
+    /// <param name="was">Health before the hit, 0 to 1.</param>
+    /// <param name="share">Health now, 0 to 1.</param>
     public void ShowHit(string id, float was, float share) => _lag.Set(id, was, share);
 
-    /// <summary>Draws the panel, the face, the bars and the aura row. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="fighter">Whose frame, or null for none.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the panel, face, bars and aura row. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="fighter">The fighter, or null for none.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)
     {
         if (fighter is null) return;
@@ -156,11 +148,11 @@ public abstract class FighterFrame
         AuraRow.DrawArt(spriteBatch, kit, fighter.Auras, AurasAt, AurasPerRow, true, alpha, FaceRight);
     }
 
-    /// <summary>Writes the name, what they are, the numbers on the bars and the auras' timers. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="fighter">Whose frame, or null for none.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the name, subtitle, bar numbers and aura timers. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="fighter">The fighter, or null for none.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)
     {
         if (fighter is null) return;
@@ -188,19 +180,19 @@ public abstract class FighterFrame
         AuraRow.DrawWords(spriteBatch, kit, fighter.Auras, AurasAt, AurasPerRow, true, alpha, FaceRight);
     }
 
-    /// <summary>Draws the bar under the health: the player's Focus, the target's cast.</summary>
+    /// <summary>Draws the bar under health: Focus for the player, cast for the target.</summary>
     protected abstract void DrawUnder(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha);
 
-    /// <summary>Writes the numbers on the bar under the health.</summary>
+    /// <summary>Draws the numbers on the bar under health.</summary>
     protected abstract void DrawUnderWords(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha);
 
-    /// <summary>Writes anything at the far end of the name's row (the target's armour class).</summary>
+    /// <summary>Draws anything at the far end of the name row (the target's AC).</summary>
     protected virtual void DrawAside(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha) { }
 
-    /// <summary>How wide whatever's at the far end of the name's row is, so the line under the name keeps clear of it.</summary>
+    /// <summary>Width of whatever's at the far end of the name row, so the subtitle doesn't overlap it.</summary>
     protected virtual float AsideWidth(HudKit kit, FighterHudView fighter) => 0f;
 
-    /// <summary>The health bar: its lag, its fill, temporary hit points over its end, grey when down.</summary>
+    /// <summary>Draws the health bar: lag, fill, temp HP at the end, grey when down.</summary>
     private void DrawHealth(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)
     {
         Rectangle bar = HealthBar(kit);
@@ -218,7 +210,7 @@ public abstract class FighterFrame
         }
     }
 
-    /// <summary>The three death saves made and failed, as hud.png's sockets, where the bar under the health goes.</summary>
+    /// <summary>Draws the three death save successes and failures as hud.png sockets, in place of the under bar.</summary>
     private void DrawDeathSaves(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)
     {
         Rectangle under = UnderBar(kit);

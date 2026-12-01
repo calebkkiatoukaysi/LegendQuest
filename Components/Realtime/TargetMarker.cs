@@ -5,39 +5,39 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// What marks your target in the room: a soft target ellipse under its feet, red for a foe
-/// and gold for an ally, and a small chevron bobbing over its nameplate.
+/// Target markers in the world: a soft ellipse under the target's feet (red for enemies, gold for
+/// allies) and a small chevron bobbing over its nameplate.
 /// </summary>
 /// <remarks>
-/// The ring goes under the figures (DrawRing, with the world's other ground marks, before the
-/// figures are drawn), the chevron over everything (DrawChevron, with the nameplates). Both are in
-/// screen space: the screen hands over where the feet and the top of the plate are.
+/// The ring draws under the characters (DrawRing, with other ground marks, before the characters)
+/// and the chevron on top (DrawChevron, with the nameplates). Both are in screen space, using the
+/// feet and plate positions from the screen.
 /// </remarks>
 public static class TargetMarker
 {
-    /// <summary>The smallest target ellipse, in screen pixels.</summary>
+    /// <summary>Minimum ellipse width, in screen pixels.</summary>
     private const float RingWidth = 64f;
 
-    /// <summary>How wide the ring is against the figure, at least.</summary>
+    /// <summary>Minimum ellipse width relative to the figure's width.</summary>
     private const float RingWiden = 1.15f;
 
-    /// <summary>The chevron: how wide, how tall, how far over the plate, and how far and fast it bobs.</summary>
+    /// <summary>Chevron width, height, gap above the plate, and bob distance and speed.</summary>
     private const int ChevronWidth = 14;
     private const int ChevronHeight = 8;
     private const int ChevronLift = 6;
     private const float BobReach = 3f;
     private const float BobRate = 1.6f;
 
-    /// <summary>How far over the top of the plate the chevron reaches at the top of its bob, in screen pixels, for what's drawn over the room to keep clear of.</summary>
+    /// <summary>How far above the plate top the chevron reaches at the top of its bob, in screen pixels, so other overlays can stay clear.</summary>
     public const int ChevronRoom = ChevronLift + ChevronHeight + (int)BobReach + 1;
 
-    /// <summary>Draws the ring under someone's feet in a linearly sampled batch, before the figures.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linearly sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="feet">Where their feet are, in screen pixels.</param>
-    /// <param name="width">How wide they are, in screen pixels.</param>
-    /// <param name="foe">Whether they're a foe.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the ellipse under the target's feet. Use a linear-sampled batch, before the characters.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="feet">Feet position, in screen pixels.</param>
+    /// <param name="width">Figure width, in screen pixels.</param>
+    /// <param name="foe">Whether it's an enemy.</param>
+    /// <param name="alpha">Opacity.</param>
     public static void DrawRing(SpriteBatch spriteBatch, HudKit kit, Vector2 feet, float width, bool foe, float alpha)
     {
         float wide = MathF.Max(RingWidth, width * RingWiden), high = wide * .42f;
@@ -47,12 +47,12 @@ public static class TargetMarker
             new Vector2(wide / kit.TargetRing.Width, high / kit.TargetRing.Height), SpriteEffects.None, 0f);
     }
 
-    /// <summary>Draws the chevron over the target's plate, pointing down at it. Goes in a point sampled batch, after the plates.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="over">The middle of the top of the plate, in screen pixels.</param>
-    /// <param name="foe">Whether it's a foe: red, or gold for an ally.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the chevron above the target's plate, pointing down. Use a point-sampled batch, after the plates.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="over">Top center of the plate, in screen pixels.</param>
+    /// <param name="foe">Whether it's an enemy (red) or an ally (gold).</param>
+    /// <param name="alpha">Opacity.</param>
     public static void DrawChevron(SpriteBatch spriteBatch, HudKit kit, Vector2 over, bool foe, float alpha)
     {
         float bob = MathF.Round(BobReach * (0.5f + 0.5f * MathF.Sin(kit.Clock * BobRate * MathHelper.TwoPi)));

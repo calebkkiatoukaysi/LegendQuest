@@ -4,56 +4,56 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The four side quests behind the townsfolk's hooks (Townspeople): Maud's ring in the harbour mud,
-/// the black-eyed "rats" in the Gilded Flagon's cellar, Osric's stolen ledger, and the highwaymen
-/// on the Mirewood road.
+/// The four side quests behind the townsfolk hooks (Townspeople): Maud's ring in the harbor mud, the
+/// black-eyed "rats" in the Gilded Flagon's cellar, Osric's stolen ledger, and the highwaymen on the
+/// Mirewood road.
 /// </summary>
 /// <remarks>
-/// Mine, written round the story's bible, and all open from Act 1's first chapter, since their hooks
-/// are: none of them reads or sets a main-quest flag, so they can be done in any order around the
-/// chapters, and whoever's in the party by then has something to say. Each starts at its hook's flag
-/// (Townspeople), and Quests has its steps for the journal. The fights are the existing foes: Red Gull
-/// thugs in the docks warehouse, gloomfang whelps up the canal culvert into the cellar (Pip's "rats"),
-/// and three charcoal-burners from Fernhollow turned highwaymen, drawn the party's way. The
-/// people a quest comes back to have their thanks ahead of their old lines in DialogueCatalog, so
-/// they win while they can start.
+/// My own writing, based on the story bible. All are open from Act 1 Chapter 1 since their hooks
+/// are. None read or set a main quest flag, so they can be done in any order between chapters, and
+/// whoever is in the party has something to say. Each starts at its hook flag (Townspeople), and
+/// Quests has its steps for the journal. The fights reuse existing foes: Red Gull thugs in the docks
+/// warehouse, gloomfang whelps coming up the canal culvert into the cellar (Pip's "rats"), and three
+/// Fernhollow charcoal-burners turned highwaymen, drawn like the party. The people a quest returns to
+/// have their thank-you scripts before their old lines in DialogueCatalog, so those win while they
+/// can start.
 /// </remarks>
 public static class SideQuests
 {
     private const string You = Origins.You;
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>SQ-Widow: you've searched the mud by the jetty posts, and found a mudlark's holes.</summary>
+    /// <summary>SQ-Widow: you searched the mud by the jetty posts and found a mudlark's holes.</summary>
     public const string WidowSearched = "sq-widow-searched";
 
-    /// <summary>SQ-Widow: Maud told you what's engraved inside the ring (her hook's INSIGHT).</summary>
+    /// <summary>SQ-Widow: Maud told you what's engraved inside the ring (her hook's INSIGHT check).</summary>
     public const string WidowEngraving = "sq-widow-engraving";
 
-    /// <summary>SQ-Widow: the harbour brat's handed the ring over.</summary>
+    /// <summary>SQ-Widow: the harbor kid handed the ring over.</summary>
     public const string WidowRing = "sq-widow-ring";
 
-    /// <summary>SQ-Widow: you wouldn't take Maud's money.</summary>
+    /// <summary>SQ-Widow: you refused Maud's money.</summary>
     public const string WidowRefused = "sq-widow-refused";
 
-    /// <summary>SQ-Widow is done: Maud has her ring.</summary>
+    /// <summary>SQ-Widow is done. Maud has her ring.</summary>
     public const string WidowDone = "sq-widow-done";
 
-    /// <summary>SQ-Cellar: the third whelp's gone, driven off down the culvert before the fight or beaten in it (the cellar's whelp-3 stands unless it's set).</summary>
+    /// <summary>SQ-Cellar: the third whelp is gone, chased down the culvert before the fight or beaten in it (the cellar's whelp-3 stays unless this is set).</summary>
     public const string CellarScared = "sq-cellar-scared";
 
-    /// <summary>SQ-Cellar: the whelps are beaten (the fight's victory).</summary>
+    /// <summary>SQ-Cellar: the whelps are beaten (set by the fight's victory).</summary>
     public const string CellarCleared = "sq-cellar-cleared";
 
-    /// <summary>SQ-Cellar: the Red Gulls' purse is going back to the harbour.</summary>
+    /// <summary>SQ-Cellar: the Red Gulls' purse is going back to the harbor.</summary>
     public const string CellarCoinsBack = "sq-cellar-coins-back";
 
-    /// <summary>SQ-Cellar is done: Pip's paid you.</summary>
+    /// <summary>SQ-Cellar is done. Pip paid you.</summary>
     public const string CellarDone = "sq-cellar-done";
 
-    /// <summary>SQ-Ledger: Wren's told you the ledger went to the docks warehouse.</summary>
+    /// <summary>SQ-Ledger: Wren told you the ledger went to the docks warehouse.</summary>
     public const string LedgerLead = "sq-ledger-lead";
 
-    /// <summary>SQ-Ledger: the Red Gulls in the warehouse are beaten (the fight's victory).</summary>
+    /// <summary>SQ-Ledger: the Red Gulls in the warehouse are beaten (set by the fight's victory).</summary>
     public const string LedgerGullsBeaten = "sq-ledger-gulls-beaten";
 
     /// <summary>SQ-Ledger: you have the ledger.</summary>
@@ -62,43 +62,43 @@ public static class SideQuests
     /// <summary>SQ-Ledger: you opened it.</summary>
     public const string LedgerRead = "sq-ledger-read";
 
-    /// <summary>SQ-Ledger is done: Osric has it back.</summary>
+    /// <summary>SQ-Ledger is done. Osric has it back.</summary>
     public const string LedgerDone = "sq-ledger-done";
 
-    /// <summary>SQ-Tollroad: Brisk told the gate you're friends of the Watch (his hook's PERSUADE).</summary>
+    /// <summary>SQ-Tollroad: Brisk told the gate you're friends of the Watch (his hook's PERSUADE check).</summary>
     public const string TollroadFriends = "sq-tollroad-friends";
 
-    /// <summary>SQ-Tollroad: you saw the highwaymen's hands were charcoal-burners'.</summary>
+    /// <summary>SQ-Tollroad: you noticed the highwaymen have charcoal-burners' hands.</summary>
     public const string TollroadBurners = "sq-tollroad-burners";
 
-    /// <summary>SQ-Tollroad: the highwaymen are beaten (the fight's victory).</summary>
+    /// <summary>SQ-Tollroad: the highwaymen are beaten (set by the fight's victory).</summary>
     public const string TollroadBeaten = "sq-tollroad-beaten";
 
     /// <summary>SQ-Tollroad: you let them go home.</summary>
     public const string TollroadSpared = "sq-tollroad-spared";
 
-    /// <summary>SQ-Tollroad: the road's clear one way or the other, and the carter's cargo is back.</summary>
+    /// <summary>SQ-Tollroad: the road is clear one way or another, and the carter has his cargo back.</summary>
     public const string TollroadSettled = "sq-tollroad-settled";
 
-    /// <summary>SQ-Tollroad is done: Brisk's paid you.</summary>
+    /// <summary>SQ-Tollroad is done. Brisk paid you.</summary>
     public const string TollroadDone = "sq-tollroad-done";
 
-    /// <summary>SQ-Tollroad: the carter's thanked you for his cart.</summary>
+    /// <summary>SQ-Tollroad: the carter thanked you for his cart.</summary>
     public const string CarterThanked = "sq-tollroad-carter";
 
-    /// <summary>Sister Hesper's told you about Maud at the bells.</summary>
+    /// <summary>Sister Hesper told you about Maud and the bells.</summary>
     private const string HesperHeard = "sq-widow-hesper";
 
-    /// <summary>Netty's told you what came of the Red Gulls' purse.</summary>
+    /// <summary>Netty told you what happened to the Red Gulls' purse.</summary>
     private const string NettyHeard = "sq-cellar-netty";
 
-    /// <summary>The key item SQ-Widow is about.</summary>
+    /// <summary>The key item for SQ-Widow.</summary>
     public const string Ring = "edric-ring";
 
-    /// <summary>The key item SQ-Ledger is about.</summary>
+    /// <summary>The key item for SQ-Ledger.</summary>
     public const string Book = "osric-ledger";
 
-    /// <summary>The fights, by their ids in EncounterCatalog.</summary>
+    /// <summary>The fights, by EncounterCatalog id.</summary>
     public const string WhelpsFight = "sq-cellar-whelps";
     public const string FewWhelpsFight = "sq-cellar-whelps-few";
     public const string GullsFight = "sq-ledger-gulls";
@@ -108,7 +108,7 @@ public static class SideQuests
     // SQ-Widow: the bellringer's widow.
     // ------------------------------------------------------------------------------------------
 
-    /// <summary>The mud by the jetty posts at low water, from the trigger there once Maud's told you.</summary>
+    /// <summary>The mud by the jetty posts at low tide, from the trigger there once Maud has told you.</summary>
     public static readonly DialogueScript WidowPosts = new()
     {
         Id = "sq-widow-posts",
@@ -149,7 +149,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>The harbour brat, once you know he's been digging by the posts.</summary>
+    /// <summary>The harbor kid, once you know he's been digging by the posts.</summary>
     public static readonly DialogueScript WidowBrat = new()
     {
         Id = "sq-widow-brat",
@@ -214,8 +214,8 @@ public static class SideQuests
         },
     };
 
-    /// <summary>Maud, with her ring back: Edric's medal, and what she'd pay you.</summary>
-    /// <remarks>Ahead of Townspeople's WidowWaiting in the catalogue, so it wins.</remarks>
+    /// <summary>Maud with her ring back: Edric's medal, and what she'd pay you.</summary>
+    /// <remarks>Listed before Townspeople's WidowWaiting in the catalog, so it wins.</remarks>
     public static readonly DialogueScript WidowReturn = new()
     {
         Id = "sq-widow-return",
@@ -272,8 +272,8 @@ public static class SideQuests
         Nodes = new DialogueNode[] { new() { Speaker = "maud", Line = "I've a mind to go up the tower and ring the bells myself. Badly. He'd laugh." } },
     };
 
-    /// <summary>Sister Hesper, once Maud has her ring: what Maud did with the noon bell.</summary>
-    /// <remarks>Ahead of Townspeople's Hesper in the catalogue, so it wins once, whether you've met her or not.</remarks>
+    /// <summary>Sister Hesper once Maud has her ring: what Maud did with the noon bell.</summary>
+    /// <remarks>Listed before Townspeople's Hesper in the catalog, so it wins once, whether you've met her or not.</remarks>
     public static readonly DialogueScript WidowHesper = new()
     {
         Id = "sq-widow-hesper",
@@ -292,7 +292,7 @@ public static class SideQuests
     // SQ-Cellar: rats in the Flagon.
     // ------------------------------------------------------------------------------------------
 
-    /// <summary>The dark at the bottom of the cellar stair, from the trigger there once Pip's told you: the "rats", and what to do about them.</summary>
+    /// <summary>The dark at the bottom of the cellar stairs, from the trigger there once Pip has told you: the "rats", and what to do about them.</summary>
     public static readonly DialogueScript CellarDark = new()
     {
         Id = "sq-cellar-dark",
@@ -338,7 +338,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>After the whelps: the grate they came in by, and what the Red Gulls left behind it.</summary>
+    /// <summary>After the whelps: the grate they came through, and what the Red Gulls left behind it.</summary>
     public static readonly DialogueScript CellarWhelpsAfter = new()
     {
         Id = "sq-cellar-whelps-after",
@@ -382,8 +382,8 @@ public static class SideQuests
         },
     };
 
-    /// <summary>Pip, once the cellar's clear: the board's pay and the potions from behind the bar.</summary>
-    /// <remarks>Ahead of Townspeople's CellarAfter in the catalogue, so it wins.</remarks>
+    /// <summary>Pip once the cellar is clear: the board's pay and the potions from behind the bar.</summary>
+    /// <remarks>Listed before Townspeople's CellarAfter in the catalog, so it wins.</remarks>
     public static readonly DialogueScript CellarReturn = new()
     {
         Id = "sq-cellar-return",
@@ -437,8 +437,8 @@ public static class SideQuests
         Nodes = new DialogueNode[] { new() { Speaker = "pip", Line = "Cellar's barred. I still go down the stairs backwards. Just in case." } },
     };
 
-    /// <summary>Netty, once the Red Gulls' purse has gone back to the harbour.</summary>
-    /// <remarks>Ahead of Townspeople's Netty in the catalogue, so it wins once.</remarks>
+    /// <summary>Netty once the Red Gulls' purse has gone back to the harbor.</summary>
+    /// <remarks>Listed before Townspeople's Netty in the catalog, so it wins once.</remarks>
     public static readonly DialogueScript CellarNetty = new()
     {
         Id = "sq-cellar-netty",
@@ -458,7 +458,7 @@ public static class SideQuests
     // ------------------------------------------------------------------------------------------
 
     /// <summary>Wren in the market, who knows every boy in a red scarf.</summary>
-    /// <remarks>Ahead of Townspeople's Wren in the catalogue, so it wins once Osric's told you, whether you've met her or not.</remarks>
+    /// <remarks>Listed before Townspeople's Wren in the catalog, so it wins once Osric has told you, whether you've met her or not.</remarks>
     public static readonly DialogueScript LedgerWren = new()
     {
         Id = "sq-ledger-wren",
@@ -508,7 +508,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>The tally clerk in the docks warehouse, sitting on the ledger, and two Red Gulls minding him.</summary>
+    /// <summary>The tally clerk in the docks warehouse, sitting on the ledger, with two Red Gulls watching him.</summary>
     public static readonly DialogueScript LedgerClerk = new()
     {
         Id = "sq-ledger-clerk",
@@ -567,7 +567,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>After the Red Gulls in the warehouse: the clerk hands the ledger over, and whether you open it.</summary>
+    /// <summary>After the Red Gulls in the warehouse: the clerk hands over the ledger, and whether you open it.</summary>
     public static readonly DialogueScript LedgerGullsAfter = new()
     {
         Id = "sq-ledger-gulls-after",
@@ -589,8 +589,8 @@ public static class SideQuests
         },
     };
 
-    /// <summary>Osric, with his ledger back.</summary>
-    /// <remarks>Ahead of Townspeople's LedgerAfter in the catalogue, so it wins.</remarks>
+    /// <summary>Osric with his ledger back.</summary>
+    /// <remarks>Listed before Townspeople's LedgerAfter in the catalog, so it wins.</remarks>
     public static readonly DialogueScript LedgerReturn = new()
     {
         Id = "sq-ledger-return",
@@ -646,7 +646,7 @@ public static class SideQuests
     // SQ-Tollroad: the tollroad bandits.
     // ------------------------------------------------------------------------------------------
 
-    /// <summary>The highwaymen's camp at the fork, from the trigger there once Brisk's told you: the toll, and who they really are.</summary>
+    /// <summary>The highwaymen's camp at the fork, from the trigger there once Brisk has told you: the toll, and who they really are.</summary>
     public static readonly DialogueScript TollroadCamp = new()
     {
         Id = "sq-tollroad-camp",
@@ -731,7 +731,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>After the fight at the camp: Hob yields, and what happens to him.</summary>
+    /// <summary>After the fight at the camp: Hob gives up, and what happens to him.</summary>
     public static readonly DialogueScript TollroadAfterFight = new()
     {
         Id = "sq-tollroad-bandits-after",
@@ -768,8 +768,8 @@ public static class SideQuests
         },
     };
 
-    /// <summary>Brisk, once the road's clear: the Watch pays, for once.</summary>
-    /// <remarks>Ahead of every other Brisk script in the catalogue, so it wins wherever he is.</remarks>
+    /// <summary>Brisk once the road is clear: the Watch pays, for once.</summary>
+    /// <remarks>Listed before every other Brisk script in the catalog, so it wins wherever he is.</remarks>
     public static readonly DialogueScript TollroadReturn = new()
     {
         Id = "sq-tollroad-return",
@@ -821,7 +821,7 @@ public static class SideQuests
         },
     };
 
-    /// <summary>The two options over the ledger's clasp: open it, or don't.</summary>
+    /// <summary>The two options at the ledger's clasp: open it or don't.</summary>
     private static DialogueOption[] Opening(string read, string shut) => new DialogueOption[]
     {
         new() { Text = "(Open it.)", Next = read, Effects = new[] { DialogueEffect.Set(LedgerRead) } },

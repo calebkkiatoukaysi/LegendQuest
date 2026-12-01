@@ -3,16 +3,17 @@ using LegendQuest;
 using LegendQuest.Combat;
 using LegendQuest.Combat.Realtime;
 
-// Three dev switches. --simulate <encounter-id> [runs] [story|balanced|tactician] fights an encounter
-// headless on the real-time engine with the AI on both sides, prints how it went against its targets,
-// and quits without ever opening a window, exiting 1 if anything failed (--simulate all fights every
-// one, --simulate classes puts each class in your place, --simulate selftest checks the engine itself,
-// trace:<encounter-id> prints one run and skill:<skill-id> one skill's scripted fight; Balanced if no difficulty's named, and Tactician's verdicts are only for information). --proof <dir> plays
-// through the screens, saves a picture of each one into <dir>, and quits;
-// --proof <dir> <part> stops after that part of the run (a ProofStage, like Docks). Anything else
-// starts the game. --validate reads every zone and checks every conversation, shop and loot table and
-// every imported character's picture, the way the game does as it starts, and quits: it prints what's
-// wrong and exits 1, or exits 0.
+// Dev switches:
+// --simulate <encounter-id> [runs] [story|balanced|tactician] runs a fight headless with AI on both
+//   sides, prints the results against its targets and exits 1 if anything failed. No window opens.
+//   "all" runs every fight, "classes" tries each class as you, "selftest" checks the engine,
+//   trace:<encounter-id> prints one run, skill:<skill-id> runs one skill's scripted fight.
+//   Default difficulty is Balanced. Tactician results are for information only.
+// --proof <dir> [part] plays through the screens, saves a picture of each into <dir> and quits.
+//   With a part (a ProofStage, like Docks) it stops after that part.
+// --validate checks every zone, conversation, shop, loot table and imported character picture the
+//   same way the game does at startup, prints problems, and exits 1 if there are any.
+// Anything else starts the game.
 if (args.Length > 1 && args[0] == "--simulate")
 {
     int runs = BattleSimulator.DefaultRuns;
@@ -50,8 +51,8 @@ if (args.Length > 0 && args[0] == "--validate")
     return;
 }
 
-// --tour <dir> is the proof run through the making of your character only, clicking through every
-// face, hair, swatch and extra on the creation screen and saving a picture of each.
+// --tour <dir> is the proof run for character creation only. It clicks through every face, hair,
+// swatch and extra and saves a picture of each.
 bool tour = args.Length > 1 && args[0] == "--tour";
 bool proof = tour || args.Length > 1 && args[0] == "--proof";
 using var game = new LegendQuestGame

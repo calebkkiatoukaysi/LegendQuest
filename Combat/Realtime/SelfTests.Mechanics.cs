@@ -8,13 +8,13 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The self-test's checks of the advanced kits' own kinds of effect: each is set up in a scripted
-/// fight and must do what its row says, not just fire. The every-skill check shows each skill does
+/// Self-test checks for the advanced kits' special effect kinds. Each is set up in a scripted fight
+/// and must do what its row says, not just fire. The every-skill check shows each skill does
 /// something; these show the unusual ones do the right thing.
 /// </summary>
 internal static partial class SelfTests
 {
-    /// <summary>A long enough wait for a control effect's span, in the checks that hold foes on someone.</summary>
+    /// <summary>A wait long enough to cover a control effect, for checks that hold foes on someone.</summary>
     private const int HoldMs = 30000;
 
     /// <summary>The checks, by name.</summary>
@@ -43,7 +43,7 @@ internal static partial class SelfTests
         ("Staying Behind: once a fight, 1 hit point instead of 0", StayingBehind),
     };
 
-    /// <summary>Runs every mechanics check and prints a line each.</summary>
+    /// <summary>Runs every mechanics check and prints a line for each.</summary>
     public static bool Mechanics()
     {
         Console.WriteLine();
@@ -68,7 +68,7 @@ internal static partial class SelfTests
 
     // Helpers.
 
-    /// <summary>Steps a fight for a while (or to its end), doing something before each step, and gives back everything that happened.</summary>
+    /// <summary>Steps a fight for a while (or until it ends), running an action before each step, and returns all events.</summary>
     private static List<BattleEvent> Run(Battle battle, int ms, Action each = null)
     {
         var seen = new List<BattleEvent>();
@@ -81,35 +81,35 @@ internal static partial class SelfTests
         return seen;
     }
 
-    /// <summary>Orders a skill used and steps the fight for a while.</summary>
+    /// <summary>Orders a skill and steps the fight for a while.</summary>
     private static List<BattleEvent> Use(Battle battle, Fighter me, string skill, Fighter target, int ms)
     {
         battle.Command(BattleCommand.Use(me.Id, skill, target?.Id));
         return Run(battle, ms);
     }
 
-    /// <summary>The foes of a scripted fight, in their order.</summary>
+    /// <summary>The scripted fight's foes, in order.</summary>
     private static List<Fighter> Foes(Battle battle) => battle.Fighters.Where(f => f.Side == Side.Foes).ToList();
 
-    /// <summary>Puts someone just in front of another, within melee reach.</summary>
+    /// <summary>Places someone just in front of another, within melee reach.</summary>
     private static void Beside(Fighter who, Fighter of, float side = 0f) =>
         who.Position = of.Position + new Vector2(of.Facing * (Ranges.Melee * 0.6f + of.Size + who.Size), side);
 
-    /// <summary>Holds a foe on someone: it's Taunted by them for 30 s.</summary>
+    /// <summary>Keeps a foe on someone by Taunting it for 30 s.</summary>
     private static void HoldOn(Battle battle, Fighter foe, Fighter on)
     {
         battle.ApplyAura(foe, new AuraDefinition { Id = "taunted", Name = "Taunted", Condition = ConditionId.Taunted, DurationMs = HoldMs }, on, null, 0);
         foe.Target = on;
     }
 
-    /// <summary>Whether an event is an attack's outcome on someone.</summary>
+    /// <summary>True if an event is an attack result on someone.</summary>
     private static bool Outcome(BattleEvent e) =>
         e.Kind is BattleEventKind.Damaged or BattleEventKind.Absorbed or BattleEventKind.Missed or BattleEventKind.Dodged or BattleEventKind.Blocked;
 
-    /// <summary>The live aura of an id on someone, or null.</summary>
+    /// <summary>The active aura with this id on someone, or null.</summary>
     private static Aura Live(Fighter f, string id) => f.Auras.FirstOrDefault(a => a.Id == id && !a.Gone);
 
-    /// <summary>The scripted fight's foes with a hexer at their head, for the checks that need a foe that casts at range.</summary>
+    /// <summary>Scripted fight foes led by a hexer, for checks that need a foe casting at range.</summary>
     private static EncounterDefinition HexerFight(bool nonlethal = false) => new()
     {
         Id = "selftest-hexer", Name = "Self-test", ExpectedLevel = 5, Nonlethal = nonlethal,
@@ -120,7 +120,7 @@ internal static partial class SelfTests
         },
     };
 
-    // The checks: each returns null if it did what it says, else what went wrong.
+    // The checks. Each returns null if it worked, or else what went wrong.
 
     private static string BroadsideOutdoors()
     {
@@ -284,7 +284,7 @@ internal static partial class SelfTests
     {
         var (battle, me, friend, _) = Scripted(ClassId.Glasswright, HexerFight());
         Fighter hexer = Foes(battle)[0];
-        // The ally is held still so they don't run at the hexer and stop its cast; the first hold is shaken off by your Choose It Yourself, so it's put on twice.
+        // The ally is held still so they don't run at the hexer and interrupt its cast. Choose It Yourself shakes off the first hold, so it's applied twice.
         var still = new AuraDefinition { Id = "held-still", Name = "Stunned", Condition = ConditionId.Stunned, DurationMs = 6000 };
         battle.ApplyAura(friend, still, hexer, null, 0);
         battle.ApplyAura(friend, still, hexer, null, 0);

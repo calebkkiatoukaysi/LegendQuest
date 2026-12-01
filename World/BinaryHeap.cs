@@ -3,29 +3,28 @@ using System.Collections.Generic;
 namespace LegendQuest.World;
 
 /// <summary>
-/// A min-heap: things go in with a priority, and the lowest comes out first. A*'s open list.
+/// A min-heap: items go in with a priority and the lowest comes out first. Used as A*'s open list.
 /// </summary>
 /// <remarks>
-/// A binary heap in a list, the textbook way: each entry's children are at 2i + 1 and 2i + 2, and an
-/// entry is never bigger than its children. Pushing and popping both take one walk up or down the
-/// tree. Not from a course tutorial.
+/// A standard binary heap in a list: children of i are at 2i + 1 and 2i + 2, and an entry is never
+/// bigger than its children. Push and pop each walk up or down the tree once. Not from a course tutorial.
 /// </remarks>
-/// <typeparam name="T">What's being kept.</typeparam>
+/// <typeparam name="T">The item type.</typeparam>
 public class BinaryHeap<T>
 {
     private readonly List<(T Item, float Priority)> _entries = new();
 
-    /// <summary>How many things are in it.</summary>
+    /// <summary>Number of items.</summary>
     public int Count => _entries.Count;
 
-    /// <summary>Puts something in.</summary>
-    /// <param name="item">The thing.</param>
-    /// <param name="priority">Its priority. Lower comes out first.</param>
+    /// <summary>Adds an item.</summary>
+    /// <param name="item">The item.</param>
+    /// <param name="priority">Lower comes out first.</param>
     public void Push(T item, float priority)
     {
         _entries.Add((item, priority));
 
-        // Up the tree until its parent is no bigger than it.
+        // Sift up until the parent isn't bigger.
         int i = _entries.Count - 1;
         while (i > 0)
         {
@@ -36,8 +35,8 @@ public class BinaryHeap<T>
         }
     }
 
-    /// <summary>Takes out the thing with the lowest priority.</summary>
-    /// <returns>The thing. Check Count first.</returns>
+    /// <summary>Removes the item with the lowest priority.</summary>
+    /// <returns>The item. Check Count first.</returns>
     public T Pop()
     {
         T top = _entries[0].Item;
@@ -46,7 +45,7 @@ public class BinaryHeap<T>
         _entries[0] = _entries[last];
         _entries.RemoveAt(last);
 
-        // Down the tree, swapping with the smaller child, until neither child is smaller.
+        // Sift down, swapping with the smaller child, until neither child is smaller.
         int i = 0;
         while (true)
         {

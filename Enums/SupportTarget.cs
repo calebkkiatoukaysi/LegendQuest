@@ -1,21 +1,21 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Who a support's ability lands on at the end of a round.
+/// Who a support's ability hits at the end of a round.
 /// </summary>
-/// <remarks>New ones go on the end.</remarks>
+/// <remarks>Add new ones at the end.</remarks>
 public enum SupportTarget
 {
-    /// <summary>Nobody: a figure there for the story's sake, with no ability (Sera at the crystal).</summary>
+    /// <summary>Nobody: a story-only figure with no ability (Sera at the crystal).</summary>
     None,
 
-    /// <summary>One standing foe, picked at random.</summary>
+    /// <summary>One random standing foe.</summary>
     RandomFoe,
 
-    /// <summary>The foe the ability names, while it stands.</summary>
+    /// <summary>The foe the ability names, while it's standing.</summary>
     Foe,
 
-    /// <summary>Everyone in one of the foes' rows.</summary>
+    /// <summary>Everyone in one foe row.</summary>
     FoeRow,
 
     /// <summary>Every standing foe.</summary>

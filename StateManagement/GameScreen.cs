@@ -13,7 +13,7 @@ namespace LegendQuest.StateManagement;
 public abstract class GameScreen
 {
     /// <summary>Whether this screen is a popup.</summary>
-    /// <remarks>A popup doesn't make the screen under it transition off, so that one stays drawn. (That's how the pause menu sits over the map.)</remarks>
+    /// <remarks>A popup doesn't make the screen under it transition off, so that one stays drawn. That's how the pause menu sits over the map.</remarks>
     public bool IsPopup { get; protected set; }
 
     /// <summary>How long the screen takes to transition on.</summary>
@@ -22,7 +22,7 @@ public abstract class GameScreen
     /// <summary>How long the screen takes to transition off.</summary>
     protected TimeSpan TransitionOffTime { get; set; } = TimeSpan.Zero;
 
-    /// <summary>Where the screen is in its transition, 0 is fully on and 1 is fully off.</summary>
+    /// <summary>Where the screen is in its transition. 0 is fully on and 1 is fully off.</summary>
     protected float TransitionPosition { get; set; } = 1;
 
     /// <summary>The alpha for the transition. 1 when fully on, 0 when fully off.</summary>
@@ -31,11 +31,11 @@ public abstract class GameScreen
     /// <summary>The current state of the screen.</summary>
     public ScreenState ScreenState { get; set; } = ScreenState.TransitionOn;
 
-    /// <summary>Whether the screen is leaving for good and not just covered.</summary>
-    /// <remarks>If this is set the screen takes itself off the manager once it finishes transitioning off.</remarks>
+    /// <summary>Whether the screen is leaving for good, not just covered.</summary>
+    /// <remarks>If set, the screen removes itself from the manager once it finishes transitioning off.</remarks>
     public bool IsExiting { get; protected internal set; }
 
-    /// <summary>Whether this is the screen taking input right now.</summary>
+    /// <summary>Whether this screen is taking input right now.</summary>
     public bool IsActive => !_otherScreenHasFocus && (
         ScreenState == ScreenState.TransitionOn ||
         ScreenState == ScreenState.Active);
@@ -64,7 +64,7 @@ public abstract class GameScreen
 
         if (IsExiting)
         {
-            // Leaving for good, so transition off and then take it off the stack.
+            // Leaving for good, so transition off and then remove it from the stack.
             ScreenState = ScreenState.TransitionOff;
 
             if (!UpdateTransitionPosition(gameTime, TransitionOffTime, 1))
@@ -86,15 +86,15 @@ public abstract class GameScreen
         }
     }
 
-    /// <summary>Moves TransitionPosition along by however much time passed.</summary>
+    /// <summary>Moves TransitionPosition along by the elapsed time.</summary>
     /// <remarks>
-    /// The textbook version checks >= 0 here on the way off, which is always true, so my fade outs
-    /// were ending on the first frame. Changed it to >= 1 (same fix as in The Black Box).
+    /// The textbook version checks >= 0 here when transitioning off, which is always true, so my fade
+    /// outs ended on the first frame. Changed it to >= 1 (same fix as in The Black Box).
     /// </remarks>
     /// <param name="gameTime">The game time.</param>
     /// <param name="time">How long the whole transition takes.</param>
     /// <param name="direction">-1 to transition on, 1 to transition off.</param>
-    /// <returns>True while it's still transitioning, false once it's done.</returns>
+    /// <returns>True while still transitioning, false once done.</returns>
     private bool UpdateTransitionPosition(GameTime gameTime, TimeSpan time, int direction)
     {
         float transitionDelta = time == TimeSpan.Zero
@@ -121,7 +121,7 @@ public abstract class GameScreen
     /// <param name="gameTime">The game time.</param>
     public virtual void Draw(GameTime gameTime) { }
 
-    /// <summary>Tells the screen to leave, after it transitions off.</summary>
+    /// <summary>Tells the screen to exit after it transitions off.</summary>
     public void ExitScreen()
     {
         if (TransitionOffTime == TimeSpan.Zero)

@@ -1,17 +1,16 @@
 namespace LegendQuest.Combat.Realtime;
 
-/// <summary>Handing the leader to the party's AI: for the proof run, which plays every story fight through on its own.</summary>
+/// <summary>Lets the party AI control the leader, for the proof run that plays every story fight by itself.</summary>
 /// <remarks>
-/// With it on, the brains think for the leader as they do for everyone else on the party's side (Think
-/// skips only the fighter the player drives), and the screen stops sending the leader's commands. It
-/// changes nothing else: the same seed and the same commands still play the same fight.
+/// When on, the AI thinks for the leader like everyone else on the party's side (Think only skips
+/// the player-controlled fighter), and the screen stops sending the leader's commands. Nothing else
+/// changes: the same seed and commands still give the same fight.
 /// </remarks>
 public sealed partial class Battle
 {
-    /// <summary>Whether the party's AI drives the leader too, as it does in the simulator.</summary>
+    /// <summary>True if the party AI also controls the leader, like in the simulator.</summary>
     public bool LeaderAutoplay { get; set; }
 
-    /// <summary>Whether a fighter is the player's to drive now: the leader, while autoplay is off.</summary>
-    /// <param name="f">The fighter.</param>
+    /// <summary>True if the player controls this fighter right now: the leader, while autoplay is off.</summary>
     private bool DrivenByPlayer(Fighter f) => f == Leader && !LeaderAutoplay;
 }

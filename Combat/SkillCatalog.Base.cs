@@ -3,21 +3,20 @@ using LegendQuest.Combat.Realtime;
 
 namespace LegendQuest.Combat;
 
-/// <summary>The eight base classes' kits (10-classes.md §2), converted to real time by 11-combat.md §4.2 and §4.3.</summary>
+/// <summary>Kits for the eight base classes (10-classes.md §2), converted to real time per 11-combat.md §4.2 and §4.3.</summary>
 /// <remarks>
-/// Each line of a table is one row here, in the table's order. Where the table says something only
-/// turns could say, the row says what it is in seconds: "until your next turn" is 3 s, "3 turns" 9 s,
-/// "once a turn" an internal cooldown of 3 s, "Shift for free" a 60 px dash, "the back row" a 40 px
-/// knockback, "pulled to the front" a pull to melee reach. Riposte is a B in the table but arms like a
-/// reaction (11-combat.md §4.2 names it with them). Durations of temporary hit points, which 5e lets
-/// last, are 30 s here so nothing lasts past a long fight.
+/// One row per table line, in table order. Where the table talks in turns, the row uses seconds:
+/// "until your next turn" is 3 s, "3 turns" is 9 s, "once a turn" is a 3 s internal cooldown,
+/// "Shift for free" is a 60 px dash, "the back row" is a 40 px knockback, and "pulled to the front"
+/// is a pull to melee reach. Riposte is a B in the table but arms like a reaction (11-combat.md §4.2
+/// lists it with them). Temporary HP lasts 30 s here, unlike 5e, so nothing outlasts a long fight.
 /// </remarks>
 public static partial class SkillCatalog
 {
-    /// <summary>How long a shield of temporary hit points lasts.</summary>
+    /// <summary>How long a temporary HP shield lasts.</summary>
     private const int ShieldMs = 30000;
 
-    /// <summary>The base classes' rows.</summary>
+    /// <summary>Rows for the base classes.</summary>
     private static IEnumerable<SkillDefinition> BaseClasses()
     {
         // Swordhand (fighter): front-line damage, Momentum.
@@ -436,7 +435,7 @@ public static partial class SkillCatalog
             Description = "Allies have advantage on saves against Frightened and Charmed.",
         };
 
-        // The bear's own skills, for Wild Shape's bar. Not the druid's kit: no class.
+        // The bear form's own skills, for Wild Shape's bar. Not part of the druid's kit, so no class.
         yield return new()
         {
             Id = "druid-bear-claws", Name = "Claws", Kind = SkillKind.Auto, Range = SkillRange.Melee, Motion = "auto-unarmed-1",
@@ -449,13 +448,13 @@ public static partial class SkillCatalog
         };
     }
 
-    /// <summary>The base classes' forms.</summary>
+    /// <summary>Forms for the base classes.</summary>
     private static IEnumerable<FormDefinition> BaseForms()
     {
         yield return new FormDefinition("bear", "Bear", "druid-bear-claws", new[] { "druid-bear-maul" }, WeaponKind.Unarmed, WeaponKinds.SwingMs);
     }
 
-    /// <summary>What everyone shares: a foe's plain attack, and the duo's Soul-Link Strike.</summary>
+    /// <summary>Shared skills: a foe's plain attack, and the duo's Soul-Link Strike.</summary>
     private static IEnumerable<SkillDefinition> Shared()
     {
         yield return new()

@@ -11,23 +11,22 @@ using LegendQuest.StateManagement;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's Sprites part (--proof dir Sprites): contact sheets of the cast's figures in both
-/// looks, so the pixel art can be judged by eye against the painting it was made from.
+/// Sprites part of the proof run (--proof dir Sprites): contact sheets of the cast in both art
+/// styles, so the pixel art can be compared by eye with the painting it came from.
 /// </summary>
 /// <remarks>
-/// It starts straight away, like the Moves part, and doesn't put everyone together first: only the
-/// figures on the sheets are made. pixel/lineup.png is the main cast at the size they stand in a
-/// room, standing painted, then as pixel art standing, walking and striking. pixel/(id).png is one
-/// of them four times as big as an art pixel is in a room: painted and pixel side by side, then the
-/// pixel figure walking, jogging, ready, winding up, striking, hurt and down. Each figure is really
-/// posed by its clip (a WalkerSprite stepped to the time), so a sheet shows what the game draws.
+/// Starts right away like the Moves part and only builds the figures on the sheets.
+/// pixel/lineup.png is the main cast at room size: painted standing, then pixel standing, walking
+/// and striking. pixel/(id).png is one character at 4x: painted and pixel side by side, then the
+/// pixel figure walking, jogging, ready, winding up, striking, hurt and down. Each figure is posed
+/// by its real clip (a WalkerSprite stepped to the time), so the sheet shows what the game draws.
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>The screen the Sprites part films.</summary>
+    /// <summary>The screen the Sprites part captures.</summary>
     private SpritesProof _spritesProof;
 
-    /// <summary>One frame of the Sprites part: puts its screen up the first time, then names each sheet to save, until they're done.</summary>
+    /// <summary>One frame of the Sprites part: opens its screen the first time, then returns each sheet to save until done.</summary>
     private string ProofSprites()
     {
         if (_spritesProof is null)
@@ -42,29 +41,29 @@ public partial class LegendQuestGame
         return shot is null ? null : Path.Combine("pixel", shot);
     }
 
-    /// <summary>The sheets, one a few frames, each a grid of figures posed by their clips.</summary>
+    /// <summary>The sheets, one every few frames, each a grid of figures posed by their clips.</summary>
     private sealed class SpritesProof : GameScreen
     {
-        /// <summary>Who's on the sheets: the two player bases, the Soul-Bound, the companions and the opening's cast, two foes and three townsfolk.</summary>
+        /// <summary>Who's on the sheets: both player bases, the Soul-Bound, the companions, the opening cast, two foes and three townsfolk.</summary>
         private static readonly string[] Cast =
         {
             "you-male", "you-female", "soulbound", "brannock", "sera", "mira", "kael", "corra", "tomas", "grell",
             "hollowed-footman", "bandit", "smith", "flower-seller", "pip",
         };
 
-        /// <summary>The second lineup: the City Watch and its captain, and the docks' and Questeria's townsfolk.</summary>
+        /// <summary>The second lineup: the City Watch and its captain, and the docks and Questeria townsfolk.</summary>
         private static readonly string[] Town =
         {
             "watch", "hale", "brisk", "lookout", "odelle", "red-gull", "fennick", "hedda", "refugee-child", "netty", "maud", "osric", "lark", "ilsa", "wren",
         };
 
-        /// <summary>The paper behind the figures: a room's middle tone and a darker one, so the outlines are judged against what they'll stand on.</summary>
+        /// <summary>Background behind the figures: a room's mid tone and a darker one, to judge outlines against.</summary>
         private static readonly Color Paper = new(132, 150, 128), PaperDark = new(84, 96, 104);
 
-        /// <summary>How many frames a sheet is up before its picture is taken.</summary>
+        /// <summary>Frames a sheet is shown before its picture is taken.</summary>
         private const int Settle = 3;
 
-        /// <summary>One figure on a sheet: who, in which look, in which clip (null for standing) how far in, and where its feet are, in world pixels.</summary>
+        /// <summary>One figure on a sheet: who, which style, which clip (null for standing), how far in, and feet position in world pixels.</summary>
         private sealed record Cell(string Id, ArtLook Look, string Clip, float Time, Vector2 Feet, string Label)
         {
             public WalkerSprite Walker;
@@ -76,7 +75,7 @@ public partial class LegendQuestGame
         private Texture2D _pixel;
         private int _sheet = -1, _frame;
 
-        /// <summary>Whether every sheet's been filmed.</summary>
+        /// <summary>Whether every sheet has been captured.</summary>
         public bool Done { get; private set; }
 
         public override void Activate()
@@ -96,10 +95,10 @@ public partial class LegendQuestGame
             _content?.Unload();
         }
 
-        /// <summary>Lays the sheets out.</summary>
+        /// <summary>Lays out the sheets.</summary>
         private void Plan()
         {
-            // The lineup, at the size they stand in a room.
+            // The lineup, at room size.
             const int zoom = 4;
             var lineup = new List<Cell>();
             float column = ScreenWidth / (float)Cast.Length / zoom, row = ScreenHeight / 4f / zoom;
@@ -113,7 +112,7 @@ public partial class LegendQuestGame
             }
             _sheets.Add(("lineup", zoom, lineup));
 
-            // The Watch and the townsfolk, the same way.
+            // The Watch and the townsfolk, same layout.
             var town = new List<Cell>();
             column = ScreenWidth / (float)Town.Length / zoom;
             for (int i = 0; i < Town.Length; i++)
@@ -126,7 +125,7 @@ public partial class LegendQuestGame
             }
             _sheets.Add(("town", zoom, town));
 
-            // Each of them close up.
+            // Each character close up.
             foreach (string id in new[] { "watch", "hale" }.Concat(Cast))
             {
                 const int close = 8;
@@ -148,7 +147,7 @@ public partial class LegendQuestGame
             }
         }
 
-        /// <summary>Moves on a frame, and names the sheet to save once it's settled.</summary>
+        /// <summary>Advances a frame, and returns the sheet name to save once it's settled.</summary>
         public string Step()
         {
             if (Done) return null;
@@ -167,7 +166,7 @@ public partial class LegendQuestGame
             return _frame == Settle ? _sheets[_sheet].Name + ".png" : null;
         }
 
-        /// <summary>Makes a cell's figure and steps its clip to the cell's time.</summary>
+        /// <summary>Builds a cell's figure and steps its clip to the cell's time.</summary>
         private void Pose(Cell cell)
         {
             var walker = new WalkerSprite { Art = ImportedArt.Get(cell.Id), Facing = Direction.Right, Position = cell.Feet };

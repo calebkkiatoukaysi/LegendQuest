@@ -10,16 +10,16 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The three volumes, the text speed, the difficulty, the tutorial's tips, how a fight shows its blows
-/// (the screen's shake, the hit flashes, the damage numbers) and full screen, on a form over whatever
-/// opened it. Left and right change one.
+/// The options form: three volumes, text speed, difficulty, tutorial tips, combat display (screen
+/// shake, hit flashes, damage numbers) and full screen, shown over whatever opened it. Left and right
+/// change a value.
 /// </summary>
 /// <remarks>
-/// You hear a volume change right away since AudioManager reads the settings every frame. The file
-/// only gets written when the form closes, not on every press. Same as The Black Box, plus the
-/// text speed for the dialogue, and the difficulty (Story, Balanced, Tactician), which can't be
-/// changed in the middle of a fight: opened from the pause menu in one, its row says so. The fight's
-/// three (Story/11-combat.md §7.3) take effect at once, in a fight too.
+/// Volume changes are heard right away since AudioManager reads the settings every frame. The file is
+/// only written when the form closes, not on every press. Same as The Black Box, plus dialogue text
+/// speed and difficulty (Story, Balanced, Tactician). Difficulty can't be changed mid-fight; if opened
+/// from the pause menu in a fight, its row says so. The three combat settings (Story/11-combat.md §7.3)
+/// apply immediately, even in a fight.
 /// </remarks>
 public class OptionsScreen : MenuScreen
 {
@@ -39,7 +39,7 @@ public class OptionsScreen : MenuScreen
     private const string LookLabel = "ART STYLE";
     private const string BackLabel = "BACK";
 
-    /// <summary>How much one press moves a volume.</summary>
+    /// <summary>Volume change per press.</summary>
     private const float VolumeStep = 0.1f;
 
     private const int PanelWidth = 760;
@@ -67,11 +67,11 @@ public class OptionsScreen : MenuScreen
     private Rectangle _panelBounds;
     private float _noteY;
 
-    /// <summary>Whether the difficulty's held where it is, because a fight's on.</summary>
+    /// <summary>Whether difficulty is locked because a fight is on.</summary>
     private readonly bool _lockDifficulty;
 
     /// <summary>Builds the eleven adjustable entries and BACK.</summary>
-    /// <param name="lockDifficulty">Whether a fight's on, so the difficulty can't be changed.</param>
+    /// <param name="lockDifficulty">Whether a fight is on, so difficulty can't change.</param>
     public OptionsScreen(bool lockDifficulty = false)
     {
         _lockDifficulty = lockDifficulty;
@@ -119,7 +119,7 @@ public class OptionsScreen : MenuScreen
         MenuEntries.Add(back);
     }
 
-    /// <summary>Loads the form and lays it out in the middle of the screen.</summary>
+    /// <summary>Loads the form and centers it on screen.</summary>
     public override void Activate()
     {
         base.Activate();
@@ -133,15 +133,14 @@ public class OptionsScreen : MenuScreen
         LayOut();
     }
 
-    /// <summary>Escape is the same as BACK.</summary>
+    /// <summary>Escape works like BACK.</summary>
     protected override void OnCancel()
     {
         Audio.Play(Sfx.MenuBack);
         Close();
     }
 
-    /// <summary>Draws the veil, the panel, the heading and the note, then the entries.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, panel, heading and note, then the entries.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -162,9 +161,9 @@ public class OptionsScreen : MenuScreen
         base.Draw(gameTime);
     }
 
-    /// <summary>Moves one volume by a step and puts the new number on its plate.</summary>
+    /// <summary>Changes a volume by one step and updates its label.</summary>
     /// <param name="set">Writes the new value back to the settings.</param>
-    /// <param name="value">The value now.</param>
+    /// <param name="value">The current value.</param>
     /// <param name="step">-1 or 1.</param>
     private void ChangeVolume(Action<float> set, float value, int step)
     {
@@ -174,7 +173,7 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Steps the text speed along, wrapping round at either end.</summary>
+    /// <summary>Cycles the text speed, wrapping at either end.</summary>
     /// <param name="step">-1 or 1.</param>
     private void ChangeTextSpeed(int step)
     {
@@ -184,7 +183,7 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Steps the difficulty along, wrapping round at either end; nothing while a fight's on.</summary>
+    /// <summary>Cycles the difficulty, wrapping at either end. Does nothing during a fight.</summary>
     /// <param name="step">-1 or 1.</param>
     private void ChangeDifficulty(int step)
     {
@@ -196,14 +195,14 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Switches the tutorial's tips on or off. A tip that's up goes as soon as you're back on the map.</summary>
+    /// <summary>Turns tutorial tips on or off. A showing tip closes once you're back on the map.</summary>
     private void ToggleTips()
     {
         Audio.Settings.TutorialTips = !Audio.Settings.TutorialTips;
         Relabel();
     }
 
-    /// <summary>Steps the screen's shake in a fight along (full, reduced, off), wrapping round at either end.</summary>
+    /// <summary>Cycles combat screen shake (full, reduced, off), wrapping at either end.</summary>
     /// <param name="step">-1 or 1.</param>
     private void ChangeShake(int step)
     {
@@ -213,21 +212,21 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Switches the white flash on a fighter who's hit on or off.</summary>
+    /// <summary>Turns the white hit flash on or off.</summary>
     private void ToggleFlashes()
     {
         Audio.Settings.HitFlashes = !Audio.Settings.HitFlashes;
         Relabel();
     }
 
-    /// <summary>Switches the numbers over fighters in a fight on or off.</summary>
+    /// <summary>Turns combat damage numbers on or off.</summary>
     private void ToggleNumbers()
     {
         Audio.Settings.DamageNumbers = !Audio.Settings.DamageNumbers;
         Relabel();
     }
 
-    /// <summary>Switches between full screen and a window, straight away.</summary>
+    /// <summary>Switches between full screen and windowed, immediately.</summary>
     private void ToggleFullScreen()
     {
         ScreenCanvas canvas = ScreenManager.Game.Services.GetService<ScreenCanvas>();
@@ -236,7 +235,7 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Switches the world between pixel art and the painted figures, straight away.</summary>
+    /// <summary>Switches the world between pixel art and painted sprites, immediately.</summary>
     private void ToggleLook()
     {
         Audio.Settings.Look = Audio.Settings.Look == ArtLook.Pixel ? ArtLook.Painted : ArtLook.Pixel;
@@ -244,7 +243,7 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Writes each value onto its plate.</summary>
+    /// <summary>Updates every entry's label with its value.</summary>
     private void Relabel()
     {
         Settings settings = Audio.Settings;
@@ -262,7 +261,7 @@ public class OptionsScreen : MenuScreen
         _look.Text = Row(LookLabel, settings.Look == ArtLook.Pixel ? "PIXEL ART" : "PAINTED");
     }
 
-    /// <summary>A plate's label: the name, then the value between the arrows.</summary>
+    /// <summary>An entry label: the name, then the value between arrows.</summary>
     private static string Row(string name, string value) => name + "   <  " + value + "  >";
 
     /// <summary>A volume as a whole percent.</summary>
@@ -276,7 +275,7 @@ public class OptionsScreen : MenuScreen
         ExitScreen();
     }
 
-    /// <summary>Sizes the panel to fit the heading, the entries and the note, and centres it.</summary>
+    /// <summary>Sizes the panel to fit the heading, entries and note, and centers it.</summary>
     private void LayOut()
     {
         float entries = -EntryGap;

@@ -10,70 +10,66 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's talk that isn't a conversation: the banter a trigger starts, said a line at a
-/// time over people's heads while you keep walking, the townsfolk saying things by themselves, and
-/// laying out every line over anyone's head so none of them sits on another.
+/// Overhead talk on the zone screen that isn't a conversation: trigger banter shown one line at a time
+/// while you keep walking, ambient townsfolk chatter, and laying out all overhead lines so they don't overlap.
 /// </summary>
 /// <remarks>
-/// One banter plays at a time. Another that starts while it's going waits for it, and if one's
-/// already waiting, the new one's dropped; three at once was too much to read anyway. A line whose
-/// speaker isn't here (a companion who isn't in the party, someone who's gone home) is skipped.
-/// A conversation or a menu over the room holds the line that's up, and it starts again after, so
-/// nothing gets said while you couldn't read it. If the conversation changed the flags so the banter
-/// can't play any more (the Red Gulls beaten while the two of you were still talking about them),
-/// the rest of it would be wrong, so it stops there. The party's roaming banters need no trigger:
-/// once you've been walking a while with nothing said, the first one whose flags are right and whose
-/// speakers are all in the party plays, once a game.
+/// One banter plays at a time. A new one waits for the current one; if one is already waiting, the new
+/// one is dropped (three at once was too much to read). Lines whose speaker isn't present are skipped.
+/// A conversation or menu over the room pauses the current line and restarts it after. If the
+/// conversation changed the flags so the banter no longer applies (e.g. the Red Gulls got beaten
+/// mid-banter), it stops. Party roaming banters need no trigger: after walking a while in silence, the
+/// first one whose flags match and whose speakers are all in the party plays, once per game.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How long a banter line stays up, plus a bit for every letter, how long it takes to come and go, and the pause before the next one.</summary>
+    /// <summary>Banter line timing: base time on screen, extra per letter, fade time, and the pause before the next line.</summary>
     private const float BanterLineSeconds = 2.2f;
     private const float BanterSecondsPerLetter = 0.05f;
     private const float BanterFadeInSeconds = 0.15f;
     private const float BanterFadeOutSeconds = 0.4f;
     private const float BanterGapSeconds = 0.35f;
 
-    /// <summary>How long before a trigger that goes off more than once can start its banter again, in seconds of play.</summary>
+    /// <summary>Cooldown before a repeatable trigger can start its banter again, in seconds of play.</summary>
     private const float BarkCooldownSeconds = 45f;
 
-    /// <summary>How long you have to walk with nothing said before the party strikes up a banter of its own, in seconds.</summary>
+    /// <summary>Seconds of walking in silence before the party starts a roaming banter.</summary>
     private const float RoamQuietSeconds = 35f;
 
-    /// <summary>What goes in front of a roaming banter's id in the save's list of things that have happened, so it plays once a game.</summary>
+    /// <summary>Prefix for a roaming banter's id in the save's list of seen events, so it plays once per game.</summary>
     private const string RoamedPrefix = "party/";
 
-    /// <summary>How long you've been walking with nothing said, in seconds.</summary>
+    /// <summary>Seconds walked in silence.</summary>
     private float _roamQuiet;
 
-    /// <summary>How near you someone has to be to say something by themselves, in art pixels (five old tiles), and how many can be at it at once.</summary>
+    /// <summary>Range for ambient chatter, in art pixels (five old tiles), and how many can chatter at once.</summary>
     private const float ChatterReach = 80f;
     private const int MostChattering = 2;
 
-    /// <summary>The widest a line over someone's head gets before it wraps, in screen pixels.</summary>
+    /// <summary>Max width of an overhead line before it wraps, in screen pixels.</summary>
     private const float BubbleWidth = 380f;
 
-    /// <summary>The room left between two things over people's heads when one moves up out of the other's way, in screen pixels.</summary>
+    /// <summary>Gap between overhead items when one moves out of another's way, in screen pixels.</summary>
     private const int BubbleGap = 2;
 
-    /// <summary>How far the smudge behind what someone's saying reaches past it, across and up and down.</summary>
+    /// <summary>How far the dark smudge behind an overhead line extends past it, horizontally and vertically.</summary>
     private static readonly Vector2 LineSpread = new(14f, 10f);
     private static readonly Color LineBacking = new Color(48, 42, 108) * 0.88f;
 
-    /// <summary>The banter playing, which of its lines is up, how long it's been up and how long it stays, and what it says with its tokens filled.</summary>
+    /// <summary>The current banter, its current line, time shown and duration, and its text with tokens filled in.</summary>
     private Banter _banter;
     private int _banterLine;
     private float _banterClock;
     private float _banterLength;
     private string _banterText;
 
-    /// <summary>The banter waiting for the one playing to finish, or null.</summary>
+    /// <summary>The banter waiting for the current one to finish, or null.</summary>
     private Banter _banterNext;
 
-    /// <summary>When each trigger that goes off more than once last started its banter, in seconds of play, for the cooldown.</summary>
+    /// <summary>When each repeatable trigger last started its banter, in seconds of play, for the cooldown.</summary>
     private readonly Dictionary<string, double> _barked = new();
 
-    /// <summary>Whether a trigger's banter can start now: its flags are right, and if the trigger goes off more than once, it's been long enough since it last started it.</summary>
+    /// <summary>Whether a trigger's banter can start: flags match, and for repeatable triggers the cooldown is over.</summary>
     /// <param name="trigger">A trigger with bark= set.</param>
     private bool CanBark(MapTrigger trigger)
     {
@@ -81,8 +77,8 @@ public partial class ExploreScreen
         return trigger.Once || !_barked.TryGetValue(trigger.Id, out double last) || _game.PlaytimeSeconds - last >= BarkCooldownSeconds;
     }
 
-    /// <summary>Starts a trigger's banter, or sets it waiting if one's playing. If one's waiting already, this one's dropped.</summary>
-    /// <param name="trigger">A trigger with bark= set, whose banter can play.</param>
+    /// <summary>Starts a trigger's banter, or queues it if one is playing. Dropped if one is already queued.</summary>
+    /// <param name="trigger">A trigger with bark= set whose banter can play.</param>
     private void Bark(MapTrigger trigger)
     {
         if (_banter is not null && _banterNext is not null) return;
@@ -100,8 +96,7 @@ public partial class ExploreScreen
         NextBanterLine();
     }
 
-    /// <summary>Counts the quiet while you walk, and once it's been long enough, starts the first of the party's roaming banters that can play, hasn't, and has everyone it needs.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Counts silence while walking, and after long enough starts the first unplayed roaming banter whose speakers are all in the party.</summary>
     private void Roam(GameTime gameTime)
     {
         if (_banter is not null || _talking)
@@ -135,8 +130,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Runs the banter's clock, and moves it on to its next line once the one that's up has had its time and the pause after it.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Runs the banter timer and moves to the next line once the current one and its pause are done.</summary>
     private void UpdateBanter(GameTime gameTime)
     {
         if (_banter is null) return;
@@ -152,13 +146,13 @@ public partial class ExploreScreen
         if (_banterClock >= _banterLength + BanterGapSeconds) NextBanterLine();
     }
 
-    /// <summary>Puts the banter line that's up back to its start, while a conversation or a menu is over the room, so it's all there to read after.</summary>
+    /// <summary>Restarts the current banter line while a conversation or menu covers the room, so it can be read after.</summary>
     private void HoldBanter()
     {
         if (_banterClock < _banterLength) _banterClock = 0f;
     }
 
-    /// <summary>Moves the banter on to its next line whose speaker's here, and on to the banter waiting once it runs out, if that one can still play.</summary>
+    /// <summary>Moves to the next banter line whose speaker is present, then to the queued banter when this one runs out, if it can still play.</summary>
     private void NextBanterLine()
     {
         while (_banter is not null)
@@ -180,17 +174,17 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Who's saying the banter's line right now, and whether they're in the party.</summary>
-    /// <returns>Them, or null between lines, when there's no banter, or if they've gone since the line started.</returns>
+    /// <summary>Who is saying the current banter line, and whether they're in the party.</summary>
+    /// <returns>Null between lines, with no banter, or if the speaker left mid-line.</returns>
     private (WalkerSprite Walker, bool Party)? BanterSpeaking()
     {
         if (_banter is null || _banterClock >= _banterLength) return null;
         return FindSpeaker(_banter.Lines[_banterLine].Speaker);
     }
 
-    /// <summary>Someone a banter line can come from: one of the party by their id (you, the Soul-Bound, a companion), or someone in the room by theirs.</summary>
+    /// <summary>Finds a banter speaker: a party member by id (you, the Soul-Bound, a companion) or a room NPC by id.</summary>
     /// <param name="id">The line's speaker.</param>
-    /// <returns>Their figure and whether they're in the party, or null if they aren't here.</returns>
+    /// <returns>Their sprite and whether they're in the party, or null if not present.</returns>
     private (WalkerSprite Walker, bool Party)? FindSpeaker(string id)
     {
         for (int i = 0; i < _game.Party.Count; i++)
@@ -200,15 +194,15 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Whether someone's saying the banter's line right now.</summary>
+    /// <summary>Whether a sprite is saying the current banter line.</summary>
     private bool SayingBanter(WalkerSprite walker) => BanterSpeaking() is { } speaking && speaking.Walker == walker;
 
-    /// <summary>How much of the banter's line is showing, 0 to 1, so it fades in and out.</summary>
+    /// <summary>Current banter line opacity, 0 to 1, for fading in and out.</summary>
     private float BanterAlpha() =>
         MathHelper.Clamp(MathF.Min(_banterClock / BanterFadeInSeconds, (_banterLength - _banterClock) / BanterFadeOutSeconds), 0f, 1f);
 
-    /// <summary>Lets anyone near you who's kept quiet long enough say something by themselves, so long as there aren't two at it already and nobody's in a conversation.</summary>
-    /// <remarks>Not whoever you're next to, since their name and the key to talk go over their head, and not anyone who's in the middle of a banter.</remarks>
+    /// <summary>Lets nearby NPCs who've been quiet long enough say an ambient line, as long as fewer than two are already talking and no conversation is open.</summary>
+    /// <remarks>Skips the NPC you're next to (their name and talk key are over their head) and anyone in a banter.</remarks>
     private void Chatter()
     {
         int chattering = 0;
@@ -231,9 +225,9 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Works out where everything over people's heads goes this frame, so none of it sits on anything else: the prompt stays where it is, the lines people are saying go over that, and the markers over them.</summary>
-    /// <param name="bubbles">Filled with each line's room on screen, its rows, its colour and how much of it is showing.</param>
-    /// <param name="marks">Filled with each marker on the screen: its room, which marker, and where its bob's up to.</param>
+    /// <summary>Lays out everything above heads this frame so nothing overlaps: the prompt stays put, speech goes above it, markers above that.</summary>
+    /// <param name="bubbles">Filled with each line's screen area, rows, color and opacity.</param>
+    /// <param name="marks">Filled with each marker's screen area, kind and bob phase.</param>
     private void LayOutOverheads(List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles,
         List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
     {
@@ -243,9 +237,9 @@ public partial class ExploreScreen
         PlaceMarkers(taken, marks);
     }
 
-    /// <summary>Works out where each line over someone's head goes: what the townsfolk are saying and the banter's line, the lowest on the screen first, each moved up out of the way of anything already there.</summary>
-    /// <param name="taken">What's already over people's heads, on screen. Each line's room is added to it.</param>
-    /// <param name="bubbles">Filled with each line's room on screen, its rows, its colour and how much of it is showing.</param>
+    /// <summary>Places each overhead line (chatter and banter), lowest on screen first, each moved up out of the way of what's already there.</summary>
+    /// <param name="taken">Screen areas already used above heads. Each line's area gets added.</param>
+    /// <param name="bubbles">Filled with each line's screen area, rows, color and opacity.</param>
     private void PlaceBubbles(List<Rectangle> taken, List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles)
     {
         var said = new List<(Vector2 Head, string Text, Color Colour, float Shown)>();
@@ -254,7 +248,7 @@ public partial class ExploreScreen
         if (BanterSpeaking() is { } speaking)
             said.Add((HeadOnScreen(speaking.Walker), _banterText, speaking.Party ? Palette.Torch : Palette.Bone, BanterAlpha()));
 
-        // Whoever's lowest on the screen is in front, so they keep their place and the ones behind make way.
+        // The lowest speaker on screen is in front, so they keep their spot and the others move.
         said.Sort((a, b) => b.Head.Y.CompareTo(a.Head.Y));
 
         foreach ((Vector2 head, string text, Color colour, float shown) in said)
@@ -268,23 +262,23 @@ public partial class ExploreScreen
 
             var box = new Rectangle((int)(head.X - width / 2f - LineSpread.X), (int)(head.Y - PromptGap - height - LineSpread.Y),
                 (int)(width + LineSpread.X * 2f), (int)(height + LineSpread.Y * 2f));
-            // Kept off the very edge of the screen, the same distance in as the heading.
+            // Keep it off the screen edge, same margin as the heading.
             box.X = Math.Clamp(box.X, (int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width);
-            // One that's had to move up so far it'd be under the heading's band isn't said at all: it
-            // couldn't be read there, and it's only ever chatter that gets pushed that far.
+            // A line pushed up into the heading's band is dropped, since it can't be read there.
+            // Only chatter ever gets pushed that far.
             Rectangle placed = MakeRoom(box, taken);
             if (placed.Top < BandSolid) continue;
             bubbles.Add((placed, rows, colour, shown));
         }
     }
 
-    /// <summary>Moves a box up the screen past anything already there that it would sit on, then marks its room taken.</summary>
-    /// <param name="box">Where it would go, in screen pixels.</param>
-    /// <param name="taken">What's already there.</param>
-    /// <returns>Where it goes.</returns>
+    /// <summary>Moves a box up past anything it overlaps, then marks its area as taken.</summary>
+    /// <param name="box">Starting position, in screen pixels.</param>
+    /// <param name="taken">Areas already used.</param>
+    /// <returns>The final position.</returns>
     private static Rectangle MakeRoom(Rectangle box, List<Rectangle> taken)
     {
-        // Every move puts it over one of the others, so it can't take more moves than there are of them.
+        // Each move puts it above one of the others, so it can't take more moves than there are boxes.
         for (int moves = 0; moves < taken.Count; moves++)
         {
             Rectangle? under = null;
@@ -299,10 +293,10 @@ public partial class ExploreScreen
         return box;
     }
 
-    /// <summary>Writes each line over someone's head on its smudge, fading in and out. Party lines are in torchlight, the colour a speaker's name is in a conversation.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled, back to front.</param>
-    /// <param name="bubbles">Where each goes, from LayOutOverheads.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws each overhead line on its smudge, fading in and out. Party lines use the torchlight color, same as speaker names in conversations.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch, back to front.</param>
+    /// <param name="bubbles">Layout from LayOutOverheads.</param>
+    /// <param name="alpha">Screen fade.</param>
     private void DrawBubbles(SpriteBatch spriteBatch, List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles, float alpha)
     {
         foreach ((Rectangle box, List<string> rows, Color colour, float shown) in bubbles)
@@ -317,7 +311,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Whether a point is on the screen.</summary>
+    /// <summary>Whether a point is on screen.</summary>
     private static bool OnScreen(Vector2 point) =>
         point.X >= 0f && point.Y >= 0f && point.X < LegendQuestGame.ScreenWidth && point.Y < LegendQuestGame.ScreenHeight;
 }

@@ -10,47 +10,46 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's part of the proof run: the voyage, the arrival at the harbour and the Red Gulls,
-/// Questeria and the innkeeper's work, the road, fast travel both ways, the barrow, then out through
-/// the pause menu. Act 1's later chapters are ExploreScreen.ProofChapters, and the beats and their
-/// helpers ExploreScreen.ProofBeats.
+/// The zone screen's part of the proof run: the voyage, arriving at the harbour and the Red Gulls,
+/// Questeria and the innkeeper's job, the road, fast travel both ways, the barrow, then quitting through
+/// the pause menu. Act 1's later chapters are in ExploreScreen.ProofChapters, and the beat helpers in
+/// ExploreScreen.ProofBeats.
 /// </summary>
 /// <remarks>
-/// Every visit to a zone is its own stage, and each is a queue of beats. Movement goes in through the
-/// same code the keyboard uses (ReadMovement), using things and talking through the same code the E
-/// key does, Alt through the same flag it sets, and the mouse is a pretend one in InputState that the
-/// screen reads like the real one, so the shots actually test the floor, the paths, the triggers, the
-/// doors, the ways out, the room changes and the rules. I only teleport between scenes to keep the run
-/// short, like the lobby's schedule in The Black Box. Act 1's card after landing is shot on its own
-/// clock.
+/// Each zone visit is its own stage, and each is a queue of beats. Movement goes through the same code
+/// as the keyboard (ReadMovement), using and talking through the same code as E, Alt through the same
+/// flag, and the mouse is a fake one in InputState that the screen reads like the real one. So the
+/// screenshots really test the floor, paths, triggers, doors, exits, room changes and rules. I only
+/// teleport between scenes to keep the run short, like the lobby's schedule in The Black Box. Act 1's
+/// title card after landing is screenshotted on its own clock.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How many frames a zone gets to fade in before the first beat.</summary>
+    /// <summary>Frames a zone gets to fade in before the first beat.</summary>
     private const int Settled = 50;
 
-    /// <summary>How often a conversation gets a press while the proof run's reading it, and how long a line's held for its shot.</summary>
+    /// <summary>How often the proof run presses through a conversation, and how long a line is held for its screenshot, in frames.</summary>
     private const int ProofReadEvery = 6;
     private const int ProofHoldFrames = 20;
 
-    /// <summary>The choices still to make at this visit's questions, the clock the presses go by, the shots taken, the shot a line's being held for, and how long it's been held.</summary>
+    /// <summary>Choices left to make in this visit's conversations, the press timer, screenshots taken, the screenshot a line is held for, and how long it's been held.</summary>
     private readonly Queue<int> _proofChoices = new();
     private readonly HashSet<string> _proofShots = new();
     private int _proofTalkClock;
     private string _proofHolding;
     private int _proofHoldClock;
 
-    /// <summary>A direction to walk in instead of reading the keyboard, while the proof run is driving.</summary>
+    /// <summary>A direction to walk instead of reading the keyboard, while the proof run is driving.</summary>
     private Vector2? _proofMove;
 
-    /// <summary>A point in the room the pretend mouse stays over, whatever the camera does, and whether its button is down this frame.</summary>
+    /// <summary>A room point the fake mouse stays over regardless of the camera, and whether its button is down this frame.</summary>
     private Vector2? _proofAim;
     private bool _proofPress;
 
-    /// <summary>Sets up whatever this frame needs, and returns a file name if this frame should be saved.</summary>
-    /// <param name="frame">Which drawn frame this is, counted from the zone's first.</param>
-    /// <param name="stage">Which part of the run it is, which says which visit to this zone it is.</param>
-    /// <returns>The file the frame should be written to, or null.</returns>
+    /// <summary>Sets up this frame and returns a file name if this frame should be saved.</summary>
+    /// <param name="frame">Drawn frame number, counted from the zone's first.</param>
+    /// <param name="stage">The run stage, which says which visit to this zone it is.</param>
+    /// <returns>The file to write the frame to, or null.</returns>
     internal string ProofStep(int frame, ProofStage stage)
     {
         // A click is the button down for one frame and up the next.
@@ -61,7 +60,7 @@ public partial class ExploreScreen
         }
         _proofPress = false;
 
-        // A fight has the run to itself while it's on, whatever part of the run it is.
+        // A fight takes over the run while it's on, whatever the stage.
         if (ProofInFight) return FightStep();
 
         return stage switch
@@ -78,10 +77,10 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>The deck at night, with the red "!" at the bow: a walk up to it along the deck, then the Prologue's voyage read through (answering MAYBE THIS ONE'S DIFFERENT, then I'LL BE RIGHT THERE), the sea-wraiths, the fight, and Questeria at dawn, until the voyage ends at the harbour.</summary>
+    /// <summary>The deck at night with the red "!" at the bow: walk up to it, then read through the Prologue voyage (answering MAYBE THIS ONE'S DIFFERENT, then I'LL BE RIGHT THERE), the sea-wraiths, the fight, and Questeria at dawn, until the voyage ends at the harbour.</summary>
     private IEnumerable<ProofBeat> VoyageBeats() => Seq(
         Shot("voyage.png"),
-        // The party struck in each fighting pose, held, for the pieces' own motion on the deck.
+        // The party held in each combat pose, to check the parts' motion on the deck.
         Do(() => ProofPose(WalkerPose.WindUp)), Wait(ProofPoseFrames), Shot("rig-windup.png"),
         Do(() => ProofPose(WalkerPose.Strike)), Wait(ProofPoseFrames), Shot("rig-strike.png"),
         Do(() => ProofPose(WalkerPose.Cast)), Wait(ProofPoseFrames), Shot("rig-cast.png"),
@@ -92,10 +91,10 @@ public partial class ExploreScreen
         Walk(-ProofToTheBow),
         ReadUntil(() => false, (Asked, "voyage-choice.png"), ("lookout", "voyage-wraiths.png"), ("odelle", "voyage-dawn.png")));
 
-    /// <summary>How long a held pose settles before its shot, in frames.</summary>
+    /// <summary>Frames a held pose settles before its screenshot.</summary>
     private const int ProofPoseFrames = 24;
 
-    /// <summary>Strikes a pose with everyone in the party and holds it; None lets it go.</summary>
+    /// <summary>Puts the whole party in a pose and holds it. None releases it.</summary>
     private void ProofPose(WalkerPose pose)
     {
         foreach (WalkerSprite walker in _walkers)
@@ -105,20 +104,20 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>How far along the deck from the start the bow's "!" is, at most, in art pixels: the walk stops when the voyage starts.</summary>
+    /// <summary>Max walk distance along the deck to the bow's "!", in art pixels. The walk stops when the voyage starts.</summary>
     private const float ProofToTheBow = 160f;
 
     /// <summary>
-    /// The harbour: landing on the quay and Act 1's card, on the card's own clock; then the red
-    /// "!" over the Red Gulls, a rest (R) to get back what the sea-wraiths took, as a player would
-    /// before walking into a fight, and a walk east into them (talked down, with the dice, and Grell let
-    /// off), the fight, Captain Hale, and on through the fish market and up into the city.
+    /// The harbour: landing on the quay and Act 1's card (on the card's own clock), then the red "!" over
+    /// the Red Gulls, a rest (R) to heal from the sea-wraith fight like a player would, a walk east into
+    /// them (talked down on the dice, Grell let off), the fight, Captain Hale, then on through the fish
+    /// market and up into the city.
     /// </summary>
     private IEnumerable<ProofBeat> DocksBeats()
     {
-        // The card's shot is a beat only while it's up after landing; loaded from the autosave
-        // after a lost fight there's no card, so it's a beat that does nothing instead, and the
-        // visit has as many beats either way (ProofResumeAt counts them to pick up where it was).
+        // The card screenshot is only a real beat while the card is up after landing. Loading the autosave
+        // after a lost fight has no card, so it's a no-op beat instead and the beat count stays the same
+        // (ProofResumeAt counts beats to resume).
         var beats = new List<object>();
         if (_arriving == Arriving.None)
         {
@@ -144,16 +143,16 @@ public partial class ExploreScreen
             Out("city"));
     }
 
-    /// <summary>How many shots of landing the docks' visit takes.</summary>
+    /// <summary>Number of landing screenshots the docks visit takes.</summary>
     private const int ProofArrivalShots = 1;
 
-    /// <summary>How far east the walk into the Red Gulls goes at most, in art pixels: the conversation stops it once it's in their trigger.</summary>
+    /// <summary>Max walk distance east into the Red Gulls, in art pixels. The conversation stops it once you're in their trigger.</summary>
     private const float ProofIntoTheGulls = 120f;
 
-    /// <summary>A shot of landing, once its part has run so long, or as soon as it's past that part.</summary>
+    /// <summary>A landing screenshot once its part has run long enough, or right away if it's already past that part.</summary>
     /// <param name="part">The part of the arrival.</param>
-    /// <param name="seconds">How far into it, on its own clock.</param>
-    /// <param name="shot">The shot.</param>
+    /// <param name="seconds">Time into that part, on its own clock.</param>
+    /// <param name="shot">The screenshot.</param>
     private ProofBeat ArrivalShot(Arriving part, float seconds, string shot)
     {
         bool past() => _arriving == Arriving.None || _arriving > part || _arriving == part && _arrivalClock >= seconds;
@@ -161,13 +160,12 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// Questeria, in off the harbour, room by room. The gate plaza: the Soul-Bound in the street, and
-    /// the label at its east end. The festival square: the townsfolk about it a few seconds apart, the
-    /// path round the fountain and a click to walk it, the elder, a point above the floor with no way
-    /// there, Tab and a card, the mouse on the city gate, Alt held, the stair up to the Sunspire Steps
-    /// and back down, and the waypoint crystal. The Lantern Market: the camera along it, Fennick and
-    /// the quest board, you off on your own, the Flagon's badge with its "!", the zone map and a jump
-    /// back to the square from it, then in through the Gilded Flagon's door.
+    /// Questeria, room by room. The gate plaza: the Soul-Bound in the street and the label at the east end.
+    /// The festival square: townsfolk a few seconds apart, the path around the fountain and clicking to walk
+    /// it, the elder, an unreachable point above the floor, Tab and a card, the mouse on the city gate, Alt
+    /// held, the stairs up to the Sunspire Steps and back, and the waypoint crystal. The Lantern Market: the
+    /// camera following, Fennick and the quest board, walking alone, the Flagon's badge with its "!", the
+    /// zone map and a jump back to the square, then in through the Gilded Flagon's door.
     /// </summary>
     private IEnumerable<ProofBeat> QuesteriaBeats() => Seq(
         Shot("questeria.png"),
@@ -178,14 +176,14 @@ public partial class ExploreScreen
         Shot("questeria-edge-label.png"),
         Out("gate-plaza-east"),
 
-        // The square, then the same view a few seconds later: the ones who wander have moved.
+        // The square, then the same view a few seconds later: the wanderers have moved.
         GoToSpawn("start"),
         Wait(30),
         Shot("questeria-plaza.png"),
         Wait(210),
         Shot("questeria-plaza-later.png"),
 
-        // West of the fountain, the mouse on the far side of it: the path goes round. Click, and walk it.
+        // West of the fountain with the mouse on the far side: the path goes around. Click and walk it.
         Do(() => ProofPlace(Fountain() - new Vector2(FountainRadii().X + ProofRoundTheFountain, 0f), Direction.Right)),
         Do(() => ProofAimAt(Fountain() + new Vector2(FountainRadii().X + ProofRoundTheFountain, 0f))),
         Wait(25),
@@ -196,7 +194,7 @@ public partial class ExploreScreen
         Wait(95),
         Shot("questeria-path-end.png"),
 
-        // A few steps from the carter, the mouse on them, then a click: you walk up and they speak.
+        // A few steps from the carter, mouse on them, click: you walk up and they talk.
         Do(ProofLetGo),
         Do(() => ProofPlace(ProofNpc("carter").Walker.Position + ProofOffTheElder, Direction.Right)),
         Hover("carter"),
@@ -206,12 +204,12 @@ public partial class ExploreScreen
         Wait(74),
         Shot("questeria-talk.png"),
 
-        // The mouse up over the painting, where there's no door: there's no way there.
+        // Mouse up over the painting where there's no door: no path.
         Do(() => ProofAimAt(NoWayFrom(Leader.Position))),
         Wait(15),
         Shot("questeria-no-way.png"),
 
-        // Tab to the Soul-Bound; the camera eases over. Then a click on your card takes you back.
+        // Tab to the Soul-Bound; the camera eases over. Then clicking your card switches back.
         Do(ProofLetGo),
         Do(() => SelectLeader((_game.Leader + 1) % _walkers.Count)),
         Wait(24),
@@ -220,7 +218,7 @@ public partial class ExploreScreen
         Wait(22),
         Shot("questeria-card.png"),
 
-        // Near the city gate, the mouse on it: its outline, its plaque and the door cursor. Then Alt.
+        // Near the city gate with the mouse on it: outline, plaque and door cursor. Then Alt.
         Do(() => ProofPlace(FindDoor("road").Foot + ProofOffTheGate, Direction.Right)),
         Hover("road"),
         Wait(20),
@@ -231,7 +229,7 @@ public partial class ExploreScreen
         Shot("questeria-alt.png"),
         ShowAll(false),
 
-        // The stair up: its chevrons and label under the mouse, then a click walks up it, and back down.
+        // The stairs up: chevrons and label under the mouse, then a click walks up, and back down.
         Do(() => ProofPlace(new Vector2(FindExit("festival-square-up").X + ProofOffTheStair, Leader.Position.Y), Direction.Left)),
         Hover("festival-square-up"),
         Wait(20),
@@ -243,8 +241,8 @@ public partial class ExploreScreen
         Out("sunspire-steps-down"),
         WaitRoom("festival-square"),
 
-        // Beside the waypoint crystal, close enough that its name and E come up over it. Using it
-        // finds it, and opens the zone map's world to travel; closed again.
+        // Next to the waypoint crystal, close enough for its name and E to show. Using it registers
+        // it and opens the zone map's world view; then it's closed.
         NextTo("crystal"),
         Wait(23),
         Shot("questeria-waypoint.png"),
@@ -256,7 +254,7 @@ public partial class ExploreScreen
         Wait(12),
         Out("festival-square-east"),
 
-        // Along the market, the camera after you; Fennick at the board, his lines, the Mirewood's contract.
+        // Along the market with the camera following; Fennick at the board, his lines, the Mirewood contract.
         Do(() => ProofPlace(ProofMarketFrom, Direction.Right)),
         Walk(ProofMarketWalk),
         Shot("questeria-market-scroll.png"),
@@ -264,14 +262,14 @@ public partial class ExploreScreen
         Read(("fennick", "questeria-board.png")),
         Shot("questeria-task.png"),
 
-        // Off on your own along the market: the Soul-Bound finds their way after you.
+        // Walking off alone along the market: the Soul-Bound pathfinds after you.
         Do(() => ProofPlaceAlone(Leader.Position + ProofAlone, Direction.Right)),
         Wait(98),
         Shot("questeria-catch-up.png"),
         Wait(100),
         Shot("questeria-caught-up.png"),
 
-        // The Flagon's tankard, with the innkeeper's "!" over it; the zone map, and a jump to the square.
+        // The Flagon's tankard badge with the innkeeper's "!"; the zone map, and a jump to the square.
         Do(() => ProofPlace(FindDoor("flagon").Foot + ProofOffTheFlagon, Direction.Left)),
         Wait(20),
         Shot("questeria-badges.png"),
@@ -281,10 +279,10 @@ public partial class ExploreScreen
         Wait(20),
         Shot("zone-map-jump.png"),
 
-        // Then back to the market, and in through the Gilded Flagon's door.
+        // Then back to the market and in through the Gilded Flagon's door.
         Out("flagon"));
 
-    /// <summary>The Questeria visit's distances, in art pixels: how far east the walk into the Soul-Bound's trigger goes at most, how far past the fountain's ends the path round it starts and ends, where the walk along the market starts and how far it goes, and how far you go off on your own.</summary>
+    /// <summary>Questeria visit distances in art pixels: max walk into the Soul-Bound's trigger, how far past the fountain's ends the path starts and ends, the market walk's start and length, and the solo walk distance.</summary>
     private const float ProofIntoTheSoulBound = 80f;
     private const float ProofRoundTheFountain = 16f;
     private const float ProofOffTheStair = 50f;
@@ -292,35 +290,35 @@ public partial class ExploreScreen
     private static readonly Vector2 ProofMarketFrom = new(300f, 192f);
     private static readonly Vector2 ProofAlone = new(220f, 0f);
 
-    /// <summary>Where you stand for the mouse on the elder, the city gate and the Flagon's badge, from the elder's feet and the doors' feet, in art pixels.</summary>
+    /// <summary>Where you stand to point at the elder, the city gate and the Flagon's badge, relative to their feet, in art pixels.</summary>
     private static readonly Vector2 ProofOffTheElder = new(-40f, 6f);
     private static readonly Vector2 ProofOffTheGate = new(-60f, 40f);
     private static readonly Vector2 ProofOffTheFlagon = new(60f, 42f);
 
-    /// <summary>Where the pretend mouse goes for there being no way: up over the painting, well to one side of you, where there's no door, way out, person or thing.</summary>
+    /// <summary>Where the fake mouse goes for the no-path test: up over the painting, well off to one side, away from any door, exit, NPC or object.</summary>
     private Vector2 NoWayFrom(Vector2 you)
     {
         float x = MathF.Max(ProofNoWayIn, you.X - ProofNoWayAside);
         return new Vector2(x, _room.BackEdgeAt(x) - ProofNoWayUp);
     }
 
-    /// <summary>How far in from the end, to one side of you and up over the floor's back edge the no-way point is, in art pixels.</summary>
+    /// <summary>No-path point offsets in art pixels: in from the room's end, to the side of you, and above the floor's back edge.</summary>
     private const float ProofNoWayIn = 60f;
     private const float ProofNoWayAside = 140f;
     private const float ProofNoWayUp = 60f;
 
-    /// <summary>The middle of the festival square's fountain, and how far it reaches across and in depth: the room's one ellipse.</summary>
+    /// <summary>Center and radii of the festival square's fountain, the room's only ellipse.</summary>
     private Vector2 Fountain() => _room.Blocks[0].Centre;
     private Vector2 FountainRadii() => _room.Blocks[0].Radii;
 
-    /// <summary>Inside the Gilded Flagon: the tavern, the keeper's errand taken, and back out through the door.</summary>
+    /// <summary>Inside the Gilded Flagon: the tavern, taking the keeper's job, and back out the door.</summary>
     private IEnumerable<ProofBeat> FlagonBeats() => Seq(
         Shot("flagon.png"),
         TalkTo("innkeeper"),
         Read(("innkeeper", "flagon-innkeeper.png")),
         Out("door"));
 
-    /// <summary>The old road: a walk in, the trigger in the farmland, then at the fork the chest, the sign, the zone map, the waypoint and the world, and fast travel back to Questeria.</summary>
+    /// <summary>The old road: walk in, the farmland trigger, then at the fork the chest, the sign, the zone map, the waypoint and world map, and fast travel back to Questeria.</summary>
     private IEnumerable<ProofBeat> RoadBeats() => Seq(
         Shot("road.png"),
         Walk(ProofRoadWalk),
@@ -347,10 +345,10 @@ public partial class ExploreScreen
         Shot("map-world-travel.png"),
         Do(() => ProofMap().ProofTravel("questeria")));
 
-    /// <summary>How far the walk in along the road goes, in art pixels: a little under a second of it.</summary>
+    /// <summary>Walk distance into the road, in art pixels: a bit under a second.</summary>
     private const float ProofRoadWalk = 37f;
 
-    /// <summary>The barrow: the steps in from the daylight, the dark further in, the cold, the hall, the locked tomb door, the stone door that won't move, the lever and the door it works, the side room's chest, the zone map, a torch, and paused, then out to the title.</summary>
+    /// <summary>The barrow: the steps in from daylight, darkness further in, the cold, the hall, the locked tomb door, the stuck stone door, the lever and the door it opens, the side room chest, the zone map, a torch, pausing, then quitting to title.</summary>
     private IEnumerable<ProofBeat> BarrowBeats() => Seq(
         Shot("barrow.png"),
         Walk(ProofIntoTheDark),
@@ -373,7 +371,7 @@ public partial class ExploreScreen
         Wait(20),
         Shot("barrow-lever.png"),
 
-        // Back at the stone door, open now, once the line from trying it has gone. Then through it to the chest.
+        // Back at the stone door, now open, once the line from trying it is gone. Then through to the chest.
         AtDoor("side"),
         Wait(40),
         Shot("barrow-gate-open.png"),
@@ -387,7 +385,7 @@ public partial class ExploreScreen
         CloseMap(),
         Wait(12),
 
-        // Right under a torch, then paused, and QUIT TO TITLE.
+        // Right under a torch, then pause and QUIT TO TITLE.
         Do(UnderATorch),
         Wait(22),
         Shot("barrow-torch.png"),
@@ -400,21 +398,21 @@ public partial class ExploreScreen
                 if (screen is PauseMenuScreen pause) pause.ProofQuitToTitle();
         }));
 
-    /// <summary>How far along the barrow's steps the walk into the dark goes, in art pixels.</summary>
+    /// <summary>Walk distance into the dark along the barrow's steps, in art pixels.</summary>
     private const float ProofIntoTheDark = 110f;
 
-    /// <summary>Stands you on the floor right under the first torch in the room.</summary>
+    /// <summary>Places you on the floor right under the room's first torch.</summary>
     private void UnderATorch()
     {
         PropSprite torch = _props.Find(prop => prop.Definition.Light is not null);
         ProofPlace(_walk.NearestOnFloor(new Vector2(torch.Foot.X, _room.BackEdgeAt(torch.Foot.X) + ProofUnderTheTorch)), Direction.Right);
     }
 
-    /// <summary>How far onto the floor from its back edge you stand under a torch, in art pixels.</summary>
+    /// <summary>How far onto the floor from the back edge you stand under a torch, in art pixels.</summary>
     private const float ProofUnderTheTorch = 10f;
 
-    /// <summary>A visit's beats in order, from single beats and runs of them.</summary>
-    /// <param name="parts">Each a ProofBeat, or a run of them.</param>
+    /// <summary>Flattens beats and beat lists into one ordered sequence.</summary>
+    /// <param name="parts">Each a ProofBeat or a list of them.</param>
     private static IEnumerable<ProofBeat> Seq(params object[] parts)
     {
         foreach (object part in parts)
@@ -424,10 +422,10 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Waits till a room of the zone's in and faded in, without asking for it: for a way out you've set walking into.</summary>
+    /// <summary>Waits until a zone room is loaded and faded in, without requesting it. Used after walking into an exit.</summary>
     private ProofBeat WaitRoom(string room) => WaitFor(() => _room.Id == room && _roomChange is null && _roomFade <= 0f);
 
-    /// <summary>Clicks one of the party's cards with the pretend mouse: on it, down, and up.</summary>
+    /// <summary>Clicks a party card with the fake mouse: move, press, release.</summary>
     private IEnumerable<ProofBeat> ClickCard(int index)
     {
         yield return Do(() => ScreenManager.Input.ProofMouse(ProofCard(index), false));
@@ -442,7 +440,7 @@ public partial class ExploreScreen
         foreach (int choice in choices) _proofChoices.Enqueue(choice);
     }
 
-    /// <summary>Reads on whatever conversation's up, a press every few frames: the rest of a line, the next line, the next of the choices at a question, and the dice rolled and put away.</summary>
+    /// <summary>Presses through the open conversation every few frames: finish the line, next line, the next queued choice at a question, and roll and close the dice.</summary>
     private void ProofTalk()
     {
         if (_proofHolding is not null || ++_proofTalkClock % ProofReadEvery != 0) return;
@@ -458,10 +456,10 @@ public partial class ExploreScreen
         else talk.ProofAdvance();
     }
 
-    /// <summary>Whether a shot hasn't been taken yet this run, marking it taken.</summary>
+    /// <summary>Returns true the first time a screenshot is asked for in this run, and marks it taken.</summary>
     private bool ProofOnce(string shot) => _proofShots.Add(shot);
 
-    /// <summary>For a shot of a line: finishes typing it the first time it's seen, and says to take the shot a few frames later, once.</summary>
+    /// <summary>For a screenshot of a line: finishes typing it the first time, and says to take the screenshot a few frames later, once.</summary>
     private bool ProofHold(DialogueScreen talk, string shot)
     {
         if (_proofHolding != shot)
@@ -478,7 +476,7 @@ public partial class ExploreScreen
         return ProofOnce(shot);
     }
 
-    /// <summary>The conversation that's up over this screen, or null.</summary>
+    /// <summary>The conversation open over this screen, or null.</summary>
     private DialogueScreen ProofDialogue()
     {
         foreach (GameScreen screen in ScreenManager.GetScreens())
@@ -486,7 +484,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>The dice that are up over this screen, or null.</summary>
+    /// <summary>The dice overlay open over this screen, or null.</summary>
     private DiceRollOverlay ProofDice()
     {
         foreach (GameScreen screen in ScreenManager.GetScreens())
@@ -494,34 +492,34 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Somewhere the pretend mouse can be that's off the window, so nothing's under it.</summary>
+    /// <summary>An off-window mouse position, so nothing is under it.</summary>
     private static readonly Point OffScreen = new(-1, -1);
 
-    /// <summary>Uses whatever's in reach, the same as pressing E. Does nothing if nothing is, which the next shot shows.</summary>
+    /// <summary>Uses whatever is in range, same as E. Does nothing if nothing is, which the next screenshot will show.</summary>
     private void ProofUse() => UseNearest();
 
-    /// <summary>Keeps the pretend mouse over a point in the room from the next frame on.</summary>
+    /// <summary>Keeps the fake mouse over a room point from the next frame on.</summary>
     /// <param name="world">The point, in world pixels.</param>
     private void ProofAimAt(Vector2 world) => _proofAim = world;
 
-    /// <summary>Clicks where the pretend mouse is aimed: the button goes down next frame and comes up the one after.</summary>
+    /// <summary>Clicks at the fake mouse: button down next frame, up the frame after.</summary>
     private void ProofClick() => _proofPress = true;
 
-    /// <summary>Takes the pretend mouse off the window.</summary>
+    /// <summary>Moves the fake mouse off the window.</summary>
     private void ProofLetGo()
     {
         _proofAim = null;
         ScreenManager.Input.ProofMouse(OffScreen, false);
     }
 
-    /// <summary>Someone in the room, by their id in the zone file (or their origin id, waiting at camp).</summary>
-    /// <exception cref="InvalidOperationException">If they aren't here, which means a beat names someone the room hasn't got, or who isn't there with the flags as they are.</exception>
+    /// <summary>A room NPC by zone file id (or origin id for campers).</summary>
+    /// <exception cref="InvalidOperationException">If they aren't here, meaning a beat names someone the room doesn't have, or who isn't present with the current flags.</exception>
     private Npc ProofNpc(string id) => _npcs.Find(npc => npc.Definition.Id == id) ?? throw Missing("person", id);
 
-    /// <summary>The middle of one of the party's cards, on screen.</summary>
+    /// <summary>Center of a party card, on screen.</summary>
     private Point ProofCard(int index) => _strip.ProofCard(index, _game.Leader);
 
-    /// <summary>The zone map that's up over this one, or null.</summary>
+    /// <summary>The zone map open over this screen, or null.</summary>
     private ZoneMapScreen ProofMap()
     {
         foreach (GameScreen screen in ScreenManager.GetScreens())
@@ -529,9 +527,9 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Puts you somewhere in the room, facing a way, with the camera straight on you and the others behind you.</summary>
-    /// <param name="feet">Where, in world pixels.</param>
-    /// <param name="facing">Which way to face.</param>
+    /// <summary>Places you in the room facing a direction, with the camera snapped to you and the party behind you.</summary>
+    /// <param name="feet">Position, in world pixels.</param>
+    /// <param name="facing">Direction to face.</param>
     private void ProofPlace(Vector2 feet, Direction facing)
     {
         ProofPlaceAlone(feet, facing);
@@ -539,9 +537,9 @@ public partial class ExploreScreen
         SeedTrail();
     }
 
-    /// <summary>Puts just you somewhere in the room, and leaves the others where they are to find their own way to you.</summary>
-    /// <param name="feet">Where, in world pixels.</param>
-    /// <param name="facing">Which way to face.</param>
+    /// <summary>Places only you in the room, leaving the others to pathfind to you.</summary>
+    /// <param name="feet">Position, in world pixels.</param>
+    /// <param name="facing">Direction to face.</param>
     private void ProofPlaceAlone(Vector2 feet, Direction facing)
     {
         Halt();

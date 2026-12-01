@@ -5,23 +5,22 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Story;
 
 /// <summary>
-/// The paintings behind the story's big moments: each one's layers, back to front, how much each
-/// sways, and what the game moves over them.
+/// The paintings behind big story moments: each one's layers back to front, how much each sways,
+/// and what the game animates over them.
 /// </summary>
 /// <remarks>
-/// Layered like the title: every layer's the title's canvas, 416x277 art pixels at 4x, and the
-/// whole picture sways slowly with each layer moving its own share, so it reads as near and far.
-/// Each layer is Content/Paintings/(id)-(layer).png, built by tools/generate_paintings.py out of
-/// my title pictures, and the places here are on that canvas, so they have to match it: where the
-/// lantern post's arm ends, where the headland's top is flat, where the lake is. The conversation's
-/// panel covers the bottom of the screen, so what matters in each is above row 176.
+/// Layered like the title: every layer uses the title's canvas (416x277 art pixels at 4x), and the
+/// picture sways slowly with each layer moving its own amount for depth. Layers are
+/// Content/Paintings/(id)-(layer).png, built by tools/generate_paintings.py from my title pictures.
+/// Positions here are on that canvas and must match it (the lantern post's arm, the flat top of the
+/// headland, the lake). The dialogue panel covers the bottom, so the important parts are above row 176.
 /// </remarks>
 public static class Paintings
 {
     private static readonly Dictionary<string, Painting> Table = new()
     {
-        // P-03: the pier in the storm where you met, the boat over, a child running for the end of
-        // the pier. Rain, lightning out to sea on the right, and the lantern swinging on its arm.
+        // P-03: the pier in the storm where you met, a boat capsized, a child running for the end of the
+        // pier. Rain, lightning out at sea on the right, and the lantern swinging.
         ["pier-memory"] = new()
         {
             Layers = new[] { ("sky", 0.05f), ("sea", 0.35f), ("pier", 1f) },
@@ -31,8 +30,8 @@ public static class Paintings
             LanternLayer = "pier",
         },
 
-        // P-03: the two of you at sixteen on the headland, under a red moon, your hands clasped
-        // and the Soul-Bond's mark glowing where they meet. The moon glints on the lake below.
+        // P-03: the two of you at sixteen on the headland under a red moon, hands clasped, with the
+        // Soul-Bond mark glowing where they meet. The moon glints on the lake below.
         ["red-moon"] = new()
         {
             Layers = new[] { ("sky", 0.05f), ("moon", 0.1f), ("shore", 0.35f), ("headland", 1f) },
@@ -48,7 +47,7 @@ public static class Paintings
             GlintColour = new Color(255, 150, 120),
         },
 
-        // P-05: Questeria on its hill at dawn, from the ship's rail, the sun just up behind the
+        // P-05: Questeria on its hill at dawn, seen from the ship's rail, the sun just up behind the
         // mountains and the lake glinting under the bridge.
         ["questeria-dawn"] = new()
         {
@@ -61,7 +60,7 @@ public static class Paintings
     };
 
     /// <summary>Checks the table.</summary>
-    /// <remarks>Throws on purpose, so a mistake shows up when the game starts: something put on a layer the painting doesn't have, figures that aren't the two of you, or a mark with nobody to glow between.</remarks>
+    /// <remarks>Throws on purpose so mistakes show up at startup: something on a layer the painting doesn't have, the wrong number of figures, or a mark with no figures.</remarks>
     static Paintings()
     {
         foreach ((string id, Painting painting) in Table)
@@ -74,16 +73,14 @@ public static class Paintings
         }
     }
 
-    /// <summary>Whether there's a painting called this.</summary>
-    /// <param name="id">What a script calls it.</param>
+    /// <summary>Whether a painting with this id exists.</summary>
     public static bool Exists(string id) => id is not null && Table.ContainsKey(id);
 
-    /// <summary>A painting.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets a painting by id. The id must exist.</summary>
     public static Painting Get(string id) =>
         Table.TryGetValue(id, out var painting) ? painting : throw new InvalidOperationException($"There's no painting called {id}.");
 
-    /// <summary>Every painting's id, for loading them all.</summary>
+    /// <summary>Every painting id, for loading them all.</summary>
     public static IEnumerable<string> All => Table.Keys;
 
     /// <summary>Throws if a painting puts something on a layer it doesn't have.</summary>

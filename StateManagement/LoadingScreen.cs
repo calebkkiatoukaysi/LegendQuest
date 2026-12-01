@@ -9,16 +9,16 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.StateManagement;
 
 /// <summary>
-/// Goes between two sets of screens. Every screen on the stack leaves, and once they've all
-/// transitioned off the next screens get added.
+/// Switches between two sets of screens. Every screen on the stack exits, and once they've all
+/// transitioned off, the new screens are added.
 /// </summary>
 /// <remarks>
-/// Same as the sample except the "Loading..." text is optional and my own, so going from one map
-/// to the next can put a line on the black screen in between (same as the door in The Black Box).
+/// Same as the sample, except the "Loading..." text is optional and set by me, so moving between
+/// maps can show a line on the black screen (like the door in The Black Box).
 /// </remarks>
 public class LoadingScreen : GameScreen
 {
-    /// <summary>How long the line takes to fade in, and how long it stays up before the next screens come in.</summary>
+    /// <summary>How long the line takes to fade in, and how long it stays before the next screens load.</summary>
     private const float LineFadeSeconds = 0.6f;
     private const float LineHoldSeconds = 1.4f;
 
@@ -62,7 +62,7 @@ public class LoadingScreen : GameScreen
     /// <summary>Unloads the font.</summary>
     public override void Unload() => _content?.Unload();
 
-    /// <summary>Once everything else is gone (and the line has been up long enough) it swaps in the next screens.</summary>
+    /// <summary>Once every other screen is gone (and the line has shown long enough), adds the next screens.</summary>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
@@ -85,12 +85,12 @@ public class LoadingScreen : GameScreen
             if (screen is not null) ScreenManager.AddScreen(screen);
         }
 
-        // Loading can take a second and the fixed timestep would try to catch up all at once, so tell it not to.
+        // Loading can take a second and the fixed timestep would try to catch up all at once, so reset it.
         ScreenManager.Game.ResetElapsedTime();
     }
 
     /// <summary>Checks if it's the only screen left, and draws the line if there is one.</summary>
-    /// <remarks>Checked in Draw like the sample does, so the last frame of the old screens' fade gets drawn first.</remarks>
+    /// <remarks>Checked in Draw like the sample, so the old screens' last fade frame gets drawn first.</remarks>
     /// <param name="gameTime">The frame's timing.</param>
     public override void Draw(GameTime gameTime)
     {

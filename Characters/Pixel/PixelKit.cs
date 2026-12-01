@@ -9,67 +9,66 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The pixel kit: the characters' parts as native pixel art, drawn on the art-pixel grid by
-/// tools/pixel/kit (docs/pixel-kit.md) rather than converted from the paintings. The pixel look
-/// puts a figure together from these wherever a part has them, and from the converted painting
-/// (PixelArt.Convert) for whatever doesn't yet.
+/// The pixel kit: character parts as native pixel art, drawn on the art-pixel grid by
+/// tools/pixel/kit (docs/pixel-kit.md) instead of converted from the paintings. The pixel look
+/// builds a figure from these where a part has them, and from the converted painting
+/// (PixelArt.Convert) for the rest.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A part is drawn once for each build it's worn on: a base and a Morph rounded to the steps the
-/// creation screen moves in (BuildKey), since pixel art can't be stretched. What's on the head is
-/// drawn for a head size and what's held for a hand size instead. Every piece of every part of a
-/// build is on one grid about the same joints, so any armour, helm and weapon line up in any pose.
+/// A part is drawn once per build it's worn on: a base plus a Morph rounded to the creation
+/// screen's steps (BuildKey), since pixel art can't be stretched. Headwear is drawn per head size
+/// and held items per hand size instead. All pieces of a build share one grid around the same
+/// joints, so any armor, helm and weapon line up in any pose.
 /// </para>
 /// <para>
-/// A pixel is "this material, this tone". A material is a ramp of eight colours (line, deep,
-/// shadow, base, light, shine, and the outline beside its dark and its lit tones), and may have a
-/// role: skin, hair, eyes, or a dye channel (base, trim). Colouring a figure swaps a whole ramp for
-/// the swatch picked (palette.json has one for every swatch, in each material's style), so a dye is
-/// exact and nothing drifts.
+/// A pixel is a material plus a tone. A material is a ramp of eight colors (line, deep, shadow,
+/// base, light, shine, and the outline next to its dark and lit tones) and can have a role: skin,
+/// hair, eyes, or a dye channel (base, trim). Coloring a figure swaps a whole ramp for the chosen
+/// swatch (palette.json has one per swatch in each material's style), so dyes are exact.
 /// </para>
 /// <para>
-/// The packs (Content/Characters/Kit/*.kit) are read once as the game starts: the six bytes
-/// "LQKIT1", a length and that much JSON (each part's slot, anchor, materials and, for each
-/// variant, where each piece's pixels are and where it goes), then a length and the pixels,
-/// deflated. tools/pixel/kit/build.py writes them and says the same.
+/// The packs (Content/Characters/Kit/*.kit) are read once at startup: the six bytes "LQKIT1", a
+/// length and that much JSON (each part's slot, anchor, materials, and for each variant where each
+/// piece's pixels are and where it goes), then a length and the deflated pixels.
+/// tools/pixel/kit/build.py writes them and documents the same format.
 /// </para>
 /// </remarks>
 public static class PixelKit
 {
-    /// <summary>Where the packs are, under Content.</summary>
+    /// <summary>Folder of the packs, under Content.</summary>
     public const string Folder = "Characters/Kit";
 
-    /// <summary>The steps a build's height and width are rounded to, in hundredths: the creation screen's own. tools/pixel/kit/rig.py's snap does the same sum.</summary>
+    /// <summary>Steps a build's height and width are rounded to, in hundredths, same as the creation screen. snap in tools/pixel/kit/rig.py does the same math.</summary>
     public const int HeightStep = 2, WidthStep = 4;
 
-    /// <summary>The tones of a ramp, in order.</summary>
+    /// <summary>Ramp tone indexes.</summary>
     private const int Line = 0, Light = 4, Outline = 6, Rim = 7, Tones = 8;
 
-    /// <summary>The bits of a pack's pixel: its tone plus one, its material, and whether it's kept through the poser's tidying.</summary>
+    /// <summary>Bit layout of a pack pixel: tone plus one, material, and whether the poser's tidying keeps it.</summary>
     private const int ToneBits = 7, MaterialShift = 3, MaterialBits = 15, KeepBit = 128;
 
-    /// <summary>One of a part's materials: its ramp as drawn, its role (skin, hair, eyes, base, trim) or null, and its style, which picks the dye's ramp.</summary>
+    /// <summary>One of a part's materials: its drawn ramp, its role (skin, hair, eyes, base, trim) or null, and its style, which picks the dye ramp.</summary>
     private sealed record Material(Color[] Ramp, string Role, string Style);
 
-    /// <summary>Where one piece of a part is in its pack's pixels, its size, and where its top left goes from its part's anchor, in art pixels.</summary>
+    /// <summary>Where a piece of a part is in its pack's pixels, its size, and its top left relative to the part's anchor, in art pixels.</summary>
     private readonly record struct Cut(int Offset, int Width, int Height, int Left, int Top);
 
-    /// <summary>A part: its slot, the anchor its pieces are placed from, whether it's a shield (drawn over its fist), its materials, its pack's pixels, and its pieces for each variant.</summary>
+    /// <summary>A part: slot, anchor its pieces are placed from, whether it's a shield (drawn over the fist), materials, pack pixels, and pieces per variant.</summary>
     private sealed record Part(string Id, PartSlot Slot, string Anchor, bool Shield, Material[] Materials, byte[] Pixels, Dictionary<string, Dictionary<string, Cut>> Variants);
 
-    /// <summary>A build's skeleton on the art-pixel grid: each bone's joint and each anchor, in art pixels from the feet.</summary>
+    /// <summary>A build's skeleton on the art-pixel grid: each bone joint and anchor, in art pixels from the feet.</summary>
     private sealed record Figure(Dictionary<string, Vector2> Joints, Dictionary<string, Point> Anchors);
 
     private static readonly Dictionary<string, Part> Parts = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, Figure> Figures = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, Dictionary<uint, Color[]>> Swatch = new(StringComparer.Ordinal);
 
-    /// <summary>Whether there's a kit at all.</summary>
+    /// <summary>Whether any kit is loaded.</summary>
     public static bool Ready => Figures.Count > 0;
 
-    /// <summary>Reads the packs and the palette in the built game. With none, the pixel look converts the paintings as it did.</summary>
-    /// <remarks>Throws on a pack it can't read, naming it, so a bad build of the kit stops the game as it starts.</remarks>
+    /// <summary>Reads the packs and palette. With none, the pixel look converts the paintings like before.</summary>
+    /// <remarks>Throws on a pack it can't read, naming it, so a bad kit build fails at startup.</remarks>
     public static void LoadAll()
     {
         Parts.Clear();
@@ -93,7 +92,7 @@ public static class PixelKit
         }
     }
 
-    /// <summary>What's wrong with the kit as it was read, or null: a part in no slot, a piece off its pack's pixels, a pixel of a material its part hasn't.</summary>
+    /// <summary>What's wrong with the loaded kit, or null: a part with no slot, a piece outside its pack's pixels, or a pixel using a material its part doesn't have.</summary>
     public static string Problem()
     {
         foreach (Part part in Parts.Values)
@@ -199,8 +198,7 @@ public static class PixelKit
         }
     }
 
-    /// <summary>A morph rounded to the build steps: what a figure in the pixel look is drawn as.</summary>
-    /// <param name="morph">The morph.</param>
+    /// <summary>A morph rounded to the build steps. This is what a pixel look figure is drawn as.</summary>
     public static Morph Snap(Morph morph)
     {
         (int height, int width) = Steps(morph);
@@ -213,7 +211,7 @@ public static class PixelKit
         return ((height + HeightStep / 2) / HeightStep * HeightStep, (width + WidthStep / 2) / WidthStep * WidthStep);
     }
 
-    /// <summary>The three names a part's variant for a build can go by: the build itself, its head size on its base, and its hand size.</summary>
+    /// <summary>The three names a part's variant for a build can use: the build itself, its head size on its base, and its hand size.</summary>
     private static (string Build, string Head, string Held) Keys(string onBase, Morph morph)
     {
         (int height, int width) = Steps(morph);
@@ -222,11 +220,10 @@ public static class PixelKit
         return (string.Create(CultureInfo.InvariantCulture, $"{letter}/{height:000}x{width:000}"), letter + "/" + size, size);
     }
 
-    /// <summary>Whether the kit has a part at all, in any variant.</summary>
-    /// <param name="id">The part's id.</param>
+    /// <summary>Whether the kit has a part in any variant.</summary>
     public static bool Has(string id) => id is not null && Parts.ContainsKey(id);
 
-    /// <summary>Whether the kit has a part drawn for a base and a morph.</summary>
+    /// <summary>Whether the kit has a part drawn for a base and morph.</summary>
     /// <param name="id">The part's id.</param>
     /// <param name="onBase">The base.</param>
     /// <param name="morph">The morph.</param>
@@ -235,21 +232,21 @@ public static class PixelKit
     private static Dictionary<string, Cut> Pieces(Part part, (string Build, string Head, string Held) keys) =>
         part.Variants.TryGetValue(keys.Build, out Dictionary<string, Cut> pieces) || part.Variants.TryGetValue(keys.Head, out pieces) || part.Variants.TryGetValue(keys.Held, out pieces) ? pieces : null;
 
-    /// <summary>One layer of a piece being put together: a part's cut of it and where it goes, or the converted painting's.</summary>
+    /// <summary>One layer of a piece being built: a part's cut and its position, or the converted painting's.</summary>
     private readonly record struct Lay(Part Part, Cut Cut, Point At, Color[][] Ramps, bool OnSkin);
 
     /// <summary>
-    /// A figure put together from the kit: the parts named, each in its build's variant, coloured,
-    /// with the converted painting of whatever the kit hasn't laid over them piece by piece. Null if
-    /// the kit hasn't this build's joints (no body drawn for it).
+    /// Builds a figure from the kit: the named parts in this build's variant, colored, with the
+    /// converted painting drawn over them piece by piece for whatever the kit lacks. Null if the kit
+    /// doesn't have this build's joints (no body drawn for it).
     /// </summary>
     /// <param name="onBase">The base.</param>
-    /// <param name="morph">The figure's morph; it's drawn on the build nearest it.</param>
-    /// <param name="ids">The parts to draw from the kit; any it hasn't for this build are left out.</param>
-    /// <param name="tints">The colours picked.</param>
-    /// <param name="converted">The rest of the figure, converted from the painting, on the same build; or null for none.</param>
-    /// <param name="skeleton">The skeleton, for the order the pieces are drawn in.</param>
-    /// <param name="paintedShield">Whether what the converted painting holds in the far hand is a shield.</param>
+    /// <param name="morph">The figure's morph. It's drawn on the nearest build.</param>
+    /// <param name="ids">Parts to draw from the kit. Any missing for this build are skipped.</param>
+    /// <param name="tints">The chosen colors.</param>
+    /// <param name="converted">The rest of the figure converted from the painting on the same build, or null.</param>
+    /// <param name="skeleton">The skeleton, for piece draw order.</param>
+    /// <param name="paintedShield">Whether the converted painting's far hand item is a shield.</param>
     public static PixelRig Assemble(string onBase, Morph morph, IEnumerable<string> ids, Tints tints, PixelRig converted, Skeleton skeleton, bool paintedShield)
     {
         (string Build, string Head, string Held) keys = Keys(onBase, morph);
@@ -302,7 +299,7 @@ public static class PixelKit
         };
     }
 
-    /// <summary>One piece put together on the sub-cell grid: the kit's layers in slot order, each art pixel a block of sub-cells, then the converted painting's over them.</summary>
+    /// <summary>Builds one piece on the sub-cell grid: the kit's layers in slot order (each art pixel a block of sub-cells), then the converted painting on top.</summary>
     private static PixelPiece Piece(List<Lay> own, PixelPiece painted, int[] remap, PaletteMaker palette)
     {
         const int sub = PixelRig.Sub;
@@ -342,7 +339,7 @@ public static class PixelKit
                         if (pixel == 0) continue;
                         int material = (pixel >> MaterialShift) & MaterialBits, tone = (pixel & ToneBits) - 1;
                         int left = lay.At.X * sub - x0 + x * sub, top = lay.At.Y * sub - y0 + y * sub;
-                        // A mark on the skin (freckles, a scar) shows only where what's under it is skin.
+                        // A skin mark (freckles, a scar) only shows over skin.
                         if (lay.OnSkin && !skin[top * width + left]) continue;
                         Color[] ramp = lay.Ramps[material];
                         byte cell = (byte)palette.Number(ramp[tone], tone >= Light ? ramp[Rim] : ramp[Outline], ramp[Line]);
@@ -377,12 +374,12 @@ public static class PixelKit
         return new PixelPiece(x0, y0, width, height, cells);
     }
 
-    /// <summary>A part's ramps as this figure wears them: those with a role swapped for the swatch picked, the rest as drawn.</summary>
+    /// <summary>A part's ramps as this figure wears them: ones with a role swapped for the chosen swatch, the rest as drawn.</summary>
     private static Color[][] Coloured(Part part, Tints tints)
     {
         var ramps = new Color[part.Materials.Length][];
         bool hair = part.Slot == PartSlot.Helm && part.Id.StartsWith("hair-", StringComparison.Ordinal);
-        // What's held is never dyed, like the painting's.
+        // Held items are never dyed, same as the painting.
         bool dyed = part.Slot is PartSlot.Armor or PartSlot.Cape || part.Slot == PartSlot.Helm && !hair;
         for (int i = 0; i < ramps.Length; i++)
         {
@@ -403,7 +400,7 @@ public static class PixelKit
         return ramps;
     }
 
-    /// <summary>The ramp for a colour: its own swatch's, or the nearest swatch's for a colour that isn't one.</summary>
+    /// <summary>The ramp for a color: its own swatch's, or the nearest swatch's if it isn't one.</summary>
     private static Color[] Nearest(Dictionary<uint, Color[]> swatches, Color colour)
     {
         if (swatches.TryGetValue((uint)(colour.R << 16 | colour.G << 8 | colour.B), out Color[] ramp)) return ramp;
@@ -421,7 +418,7 @@ public static class PixelKit
         return ramp;
     }
 
-    /// <summary>A figure's palette as it's put together: each colour once, with the outline drawn beside it and the line drawn on it where another limb crosses.</summary>
+    /// <summary>Builds a figure's palette: each color once, with its outline color and the line color used where another limb crosses it.</summary>
     private sealed class PaletteMaker
     {
         private readonly Dictionary<(uint, uint), int> _numbers = new();
@@ -432,7 +429,7 @@ public static class PixelKit
 
         public List<Color> Shades { get; } = new() { Color.Transparent };
 
-        /// <summary>The number of a colour with an outline, added if it's new. Past the most a figure can have, the nearest there is.</summary>
+        /// <summary>The index of a color and outline, added if new. Past the max palette size, the nearest existing one.</summary>
         public int Number(Color colour, Color outline, Color shade)
         {
             (uint, uint) key = (colour.PackedValue, outline.PackedValue);
@@ -459,7 +456,7 @@ public static class PixelKit
             return _numbers[key] = Colours.Count - 1;
         }
 
-        /// <summary>Takes a converted figure's palette in, and gives each of its numbers' new number.</summary>
+        /// <summary>Merges a converted figure's palette in and returns the new index for each of its old ones.</summary>
         public int[] Take(PixelRig rig)
         {
             var remap = new int[rig.Colours.Length];

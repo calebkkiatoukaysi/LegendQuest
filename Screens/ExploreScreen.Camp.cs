@@ -8,40 +8,37 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's camp: whoever's waiting for a place in the party, standing at the room's camp
-/// seats, and taking the place of someone in the party when you ask them to.
+/// The camp on the zone screen: companions not in the party stand at the room's camp seats and can
+/// swap into the party when you talk to them.
 /// </summary>
 /// <remarks>
-/// They're people in the room like anyone else (an Npc each, dressed off their own look), so they
-/// stand, glance round, face you, and get a marker the same way. Talking to one plays their own
-/// conversation if they've one that can start; if not, they offer to take the place of one of the
-/// companions with you, or to come along if there's room. You and the Soul-Bound are never offered:
-/// the story's about the two of you. The offer is a conversation built there and then, so the swap
-/// goes through DialogueRunner like anything else a conversation does, and the room catches up when
-/// it hears.
+/// They're normal room NPCs, so they idle, face you and get markers like anyone else. Talking to one
+/// plays their own conversation if one can start; otherwise they offer to swap with a companion or
+/// join if there's room. The player and the Soul-Bound are never offered, since the story is about
+/// them. The offer is a conversation built on the spot, so the swap goes through DialogueRunner.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>What someone waiting says when there's no room for them unless someone else waits instead, and when there's room.</summary>
+    /// <summary>What a camper says when offering: one line for a full party, one for when there's room.</summary>
     private const string OfferLine = "Need me out there? Say whose place I'm taking.";
     private const string RoomLine = "There's room for one more out there. Say the word.";
 
-    /// <summary>The options under it: to take someone's place (with their name in it), to come along, and not now.</summary>
+    /// <summary>Offer options: take someone's place (with their name), come along, and not now.</summary>
     private const string TakePlace = "Take {0}'s place";
     private const string ComeAlong = "Come with us";
     private const string NotNow = "Not now";
 
-    /// <summary>What they say once they're in, so the toasts saying who's in and who's waiting are up long enough to read, and the line's id.</summary>
+    /// <summary>What they say after joining (so the join toasts stay up long enough to read), and its line id.</summary>
     private const string JoinedLine = "Right behind you.";
     private const string Joined = "joined";
 
-    /// <summary>What an offer's called: this, then who's making it. It's never in DialogueCatalog, so it can't clash with anything there.</summary>
+    /// <summary>Id prefix for an offer, followed by the camper's id. Never in DialogueCatalog, so no clashes.</summary>
     private const string OfferId = "camp-";
 
-    /// <summary>Whoever's waiting at camp who has a place to stand in this room, in the camp's order.</summary>
+    /// <summary>Campers with a seat in this room, in camp order.</summary>
     private readonly List<Npc> _campers = new();
 
-    /// <summary>Stands whoever's waiting at camp at this room's camp seats, the first of them at the first, as many as there are seats for, dressed. Anyone already standing there is put away first.</summary>
+    /// <summary>Places campers at this room's camp seats in order, as many as fit, dressed. Clears anyone already seated first.</summary>
     private void SeatCampers()
     {
         foreach (Npc camper in _campers) _everyNpc.Remove(camper);
@@ -60,13 +57,11 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>What someone waiting at camp says when they've no conversation of their own to have: they'll come along if there's room, take the place of any companion with you, or wait.</summary>
+    /// <summary>The offer conversation for a camper with no conversation of their own: join, swap with a companion, or wait.</summary>
     /// <remarks>
-    /// With the party full there are at least two companions to offer, and with room there's coming
-    /// along, so it's never fewer than two options with not now; and you're never offered, so it's
-    /// never more than four.
+    /// A full party has at least two companions to swap with, and with room there's "come along", so there
+    /// are always 2 to 4 options including "not now".
     /// </remarks>
-    /// <param name="waiting">Who, by their origin id.</param>
     private DialogueScript CampOffer(string waiting)
     {
         bool room = _game.Party.Count < Origins.PartySize;
@@ -97,7 +92,7 @@ public partial class ExploreScreen
             },
         };
 
-        // Indexes its lines, which the runner needs, and checks it's sound like every other script.
+        // Indexes the lines for the runner and checks the script like any other.
         offer.Validate();
         return offer;
     }

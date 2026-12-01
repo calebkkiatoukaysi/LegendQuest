@@ -6,19 +6,18 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// Something that has to be true for a line to be said or an option to be open: a flag, a meter or
-/// two, your voice, who's in the party, your class, the act, what's in the bag, or any one of
-/// several of those.
+/// Something that must be true for a line to play or an option to be available: a flag, a meter or
+/// two, your voice, who's in the party, your class, the act, a key item, or any one of several.
 /// </summary>
-/// <param name="Kind">What it looks at.</param>
-/// <param name="Id">The flag, meter, voice, party member, class or key item it's about, by name. For a comparison, the meter that has to be over the other.</param>
-/// <param name="Amount">The number a meter or the act is checked against, or for a comparison how far over the other meter it has to be: 1 for over, 0 for at or over. Unused otherwise.</param>
+/// <param name="Kind">What it checks.</param>
+/// <param name="Id">The flag, meter, voice, party member, class or key item, by name. For a comparison, the meter that has to be higher.</param>
+/// <param name="Amount">The number a meter or the act is checked against. For a comparison, 1 for greater than, 0 for greater or equal. Unused otherwise.</param>
 public readonly record struct DialogueCondition(ConditionKind Kind, string Id, int Amount = 0)
 {
-    /// <summary>For a comparison, the meter Id is checked against. Null otherwise.</summary>
+    /// <summary>For a comparison, the meter Id is compared to. Null otherwise.</summary>
     public string Against { get; init; }
 
-    /// <summary>For AnyOf, the conditions it needs one of. Null otherwise.</summary>
+    /// <summary>For AnyOf, the conditions where one must be true. Null otherwise.</summary>
     public DialogueCondition[] Children { get; init; }
 
     /// <summary>A flag is set.</summary>
@@ -27,36 +26,36 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
     /// <summary>A flag isn't set.</summary>
     public static DialogueCondition Not(string flag) => new(ConditionKind.NotFlag, flag);
 
-    /// <summary>A meter is at this or over it.</summary>
+    /// <summary>A meter is at least this.</summary>
     public static DialogueCondition AtLeast(string meter, int amount) => new(ConditionKind.MeterAtLeast, meter, amount);
 
-    /// <summary>A meter is under this.</summary>
+    /// <summary>A meter is below this.</summary>
     public static DialogueCondition Below(string meter, int amount) => new(ConditionKind.MeterBelow, meter, amount);
 
-    /// <summary>Someone's in the party (not waiting at camp, and not away).</summary>
+    /// <summary>Someone is in the party (not at camp and not away).</summary>
     public static DialogueCondition With(string origin) => new(ConditionKind.InParty, origin);
 
-    /// <summary>Someone isn't in the party: waiting at camp, away, or not recruited at all.</summary>
+    /// <summary>Someone isn't in the party: at camp, away, or never recruited.</summary>
     public static DialogueCondition Without(string origin) => new(ConditionKind.NotInParty, origin);
 
-    /// <summary>You talk in this voice.</summary>
+    /// <summary>You speak in this voice.</summary>
     public static DialogueCondition Speaks(Voice voice) => new(ConditionKind.Voice, voice.ToString());
 
     /// <summary>You're this class.</summary>
     public static DialogueCondition IsClass(ClassId id) => new(ConditionKind.Class, id.ToString());
 
-    /// <summary>The story's in this act, as the act meter has it: the act's card sets it.</summary>
+    /// <summary>The story is in this act, according to the act meter (set by each act's card).</summary>
     public static DialogueCondition InAct(int act) => new(ConditionKind.Act, Meters.Act, act);
 
-    /// <summary>A key item's in the bag.</summary>
+    /// <summary>You have a key item.</summary>
     public static DialogueCondition Has(string item) => new(ConditionKind.HasItem, item);
 
-    /// <summary>A key item isn't in the bag.</summary>
+    /// <summary>You don't have a key item.</summary>
     public static DialogueCondition Lacks(string item) => new(ConditionKind.LacksItem, item);
 
-    /// <summary>One meter is over another ("a>b") or at it or over it ("a>=b"), the way Kael's loyalty to the Soul-Bound is weighed against his to you.</summary>
-    /// <remarks>Read once, here. Anything that isn't one meter, the sign and another meter is kept whole as the Id with nothing to compare against, so Problem names it when the game starts.</remarks>
-    /// <param name="comparison">Two meters' ids with &gt; or &gt;= between them, and no spaces.</param>
+    /// <summary>One meter is greater than another ("a>b") or greater or equal ("a>=b"), like Kael's loyalty to the Soul-Bound against his loyalty to you.</summary>
+    /// <remarks>Parsed here once. Anything that isn't meter, sign, meter is kept whole as the Id with nothing to compare, so Problem reports it at startup.</remarks>
+    /// <param name="comparison">Two meter ids with &gt; or &gt;= between them, no spaces.</param>
     public static DialogueCondition Compare(string comparison)
     {
         int sign = comparison?.IndexOf('>') ?? -1;
@@ -67,14 +66,13 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         return new(ConditionKind.MeterCompare, comparison[..sign], orEqual ? 0 : 1) { Against = right };
     }
 
-    /// <summary>There's at least this much gold in the purse, for an option that costs some.</summary>
+    /// <summary>You have at least this much gold, for an option that costs some.</summary>
     public static DialogueCondition HasGold(int amount) => new(ConditionKind.GoldAtLeast, "gold", amount);
 
-    /// <summary>Any one of these is true. An option locked behind it says what the first one needs.</summary>
+    /// <summary>Any one of these is true. A locked option using it shows what the first one needs.</summary>
     public static DialogueCondition AnyOf(params DialogueCondition[] conditions) => new(ConditionKind.AnyOf, null) { Children = conditions };
 
-    /// <summary>Whether it's true in a game.</summary>
-    /// <param name="game">The game.</param>
+    /// <summary>Whether it's true in this game.</summary>
     public bool Holds(SaveData game) => Kind switch
     {
         ConditionKind.Flag => game.Flags.Contains(Id),
@@ -95,7 +93,7 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
     };
 
     /// <summary>What a greyed-out option says it needs, in capitals.</summary>
-    /// <remarks>A comparison only says it's locked: the meters it weighs are the hidden ones.</remarks>
+    /// <remarks>A comparison just says it's locked, since those meters are hidden.</remarks>
     public string Reason => Kind switch
     {
         ConditionKind.Voice or ConditionKind.Class => Id.ToUpperInvariant(),
@@ -107,8 +105,8 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         _ => "LOCKED",
     };
 
-    /// <summary>What's wrong with it, or null if it's well formed.</summary>
-    /// <remarks>AnyOf has no Id of its own, so it's looked at before anything else is.</remarks>
+    /// <summary>What's wrong with it, or null if it's valid.</summary>
+    /// <remarks>AnyOf has no Id, so it's checked first.</remarks>
     public string Problem() => Kind switch
     {
         ConditionKind.AnyOf => ChildProblem(),
@@ -134,7 +132,7 @@ public readonly record struct DialogueCondition(ConditionKind Kind, string Id, i
         return false;
     }
 
-    /// <summary>What's wrong with an AnyOf: that it has nothing to choose from, or the first fault in what it does have.</summary>
+    /// <summary>What's wrong with an AnyOf: it's empty, or the first problem among its conditions.</summary>
     private string ChildProblem()
     {
         if (Children is null || Children.Length == 0) return "is any of nothing";

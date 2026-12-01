@@ -4,33 +4,32 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The capital's people who'll stop and talk: the harbour's, the Lantern Market's, the temple's and
-/// the palace terrace's, and the hooks for the four side quests on the board.
+/// Townspeople in the capital you can talk to (harbor, Lantern Market, temple, palace terrace),
+/// and the hooks for the four side quests on the board.
 /// </summary>
 /// <remarks>
-/// Only Old Tomas and Sergeant Brisk are the story's; the rest are mine, written round its bible (the
-/// Watch sent east, the Mirewood going wrong, the Princess riding out on her own). The side quests
-/// (SQ-Cellar, SQ-Ledger, SQ-Tollroad and SQ-Widow) start here: hearing one sets the flag its quest
-/// starts on (SideQuests has the rest of each), and none of them touches what you're to do next,
-/// which stays the main quest's. Each
-/// person has a conversation that sets a flag, then something shorter to say once it has. The hooks
-/// get the quest marker over their heads until you've heard them out.
+/// Only Old Tomas and Sergeant Brisk come from the story. The rest are my own, based on the story
+/// bible (the Watch sent east, the Mirewood going bad, the Princess riding out alone). The side
+/// quests (SQ-Cellar, SQ-Ledger, SQ-Tollroad, SQ-Widow) start here: hearing one sets its start flag
+/// (SideQuests has the rest). None of them change the main objective. Each person has a
+/// conversation that sets a flag, then a shorter line after. Quest givers show the quest marker
+/// until you've heard them out.
 /// </remarks>
 public static class Townspeople
 {
     private const string You = Origins.You;
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>SQ-Cellar's hook: Pip's told you about the black-eyed rats in the Flagon's cellar.</summary>
+    /// <summary>SQ-Cellar hook: Pip told you about the black-eyed rats in the Flagon's cellar.</summary>
     public const string CellarHeard = "sq-cellar-heard";
 
-    /// <summary>SQ-Ledger's hook: Osric's told you about his stolen ledger.</summary>
+    /// <summary>SQ-Ledger hook: Osric told you about his stolen ledger.</summary>
     public const string LedgerHeard = "sq-ledger-heard";
 
-    /// <summary>SQ-Tollroad's hook: Sergeant Brisk's told you about the highwaymen on the Mirewood road.</summary>
+    /// <summary>SQ-Tollroad hook: Sergeant Brisk told you about the highwaymen on the Mirewood road.</summary>
     public const string TollroadHeard = "sq-tollroad-heard";
 
-    /// <summary>SQ-Widow's hook: Maud's told you about her ring in the harbour shallows.</summary>
+    /// <summary>SQ-Widow hook: Maud told you about her ring in the harbor shallows.</summary>
     public const string WidowHeard = "sq-widow-heard";
 
     private const string TomasMet = "met-tomas";
@@ -80,7 +79,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Old Tomas after that.</summary>
+    /// <summary>Old Tomas after the first talk.</summary>
     public static readonly DialogueScript TomasAfter = new()
     {
         Id = "tomas-after",
@@ -133,7 +132,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Netty after that.</summary>
+    /// <summary>Netty after the first talk.</summary>
     public static readonly DialogueScript NettyAfter = new()
     {
         Id = "netty-after",
@@ -142,7 +141,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "netty", Line = "Still here, still mending. Mind the hooks." } },
     };
 
-    /// <summary>SQ-Widow's hook: Maud, the bellringer's widow, on the jetty, and the ring she lost in the shallows.</summary>
+    /// <summary>SQ-Widow hook: Maud, the bellringer's widow, on the jetty, and the ring she lost in the shallows.</summary>
     public static readonly DialogueScript Widow = new()
     {
         Id = "sq-widow",
@@ -191,7 +190,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Maud, still waiting on the ring.</summary>
+    /// <summary>Maud, still waiting for the ring.</summary>
     public static readonly DialogueScript WidowWaiting = new()
     {
         Id = "sq-widow-waiting",
@@ -200,7 +199,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "maud", Line = "Any luck? It's by the jetty posts, I'm sure of it. I come down every morning." } },
     };
 
-    /// <summary>SQ-Cellar's hook: Pip, the Flagon's potboy, and the rats in the cellar with eyes black as ink.</summary>
+    /// <summary>SQ-Cellar hook: Pip, the Flagon's potboy, and the rats in the cellar with ink-black eyes.</summary>
     public static readonly DialogueScript Cellar = new()
     {
         Id = "sq-cellar",
@@ -253,7 +252,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Pip after that.</summary>
+    /// <summary>Pip after the first talk.</summary>
     public static readonly DialogueScript CellarAfter = new()
     {
         Id = "sq-cellar-after",
@@ -262,7 +261,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "pip", Line = "Big boot. I mean it. And don't tell the boss I told you." } },
     };
 
-    /// <summary>SQ-Ledger's hook: Osric Penhallow, a cloth merchant in the Lantern Market, and his stolen ledger.</summary>
+    /// <summary>SQ-Ledger hook: Osric Penhallow, a cloth merchant in the Lantern Market, and his stolen ledger.</summary>
     public static readonly DialogueScript Ledger = new()
     {
         Id = "sq-ledger",
@@ -317,7 +316,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Osric after that.</summary>
+    /// <summary>Osric after the first talk.</summary>
     public static readonly DialogueScript LedgerAfter = new()
     {
         Id = "sq-ledger-after",
@@ -326,7 +325,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "osric", Line = "Green book, brass corners. Unopened. Did I say unopened?" } },
     };
 
-    /// <summary>SQ-Tollroad's hook: Sergeant Brisk at the city gate, the highwaymen on the Mirewood road, and nobody to send.</summary>
+    /// <summary>SQ-Tollroad hook: Sergeant Brisk at the city gate, the highwaymen on the Mirewood road, and nobody to send.</summary>
     public static readonly DialogueScript Tollroad = new()
     {
         Id = "sq-tollroad",
@@ -379,7 +378,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Brisk after that.</summary>
+    /// <summary>Brisk after the first talk.</summary>
     public static readonly DialogueScript TollroadAfter = new()
     {
         Id = "sq-tollroad-after",
@@ -388,7 +387,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "brisk", Line = "Still no men. Still got the dog. Mind the road." } },
     };
 
-    /// <summary>Wren, a Low Ring pickpocket in the market, who tries your belt.</summary>
+    /// <summary>Wren, a Low Ring pickpocket in the market, who tries for your belt.</summary>
     public static readonly DialogueScript Wren = new()
     {
         Id = "wren-pocket",
@@ -459,7 +458,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Wren after that.</summary>
+    /// <summary>Wren after the first talk.</summary>
     public static readonly DialogueScript WrenAfter = new()
     {
         Id = "wren-after",
@@ -531,7 +530,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Lark once you're off to the Mirewood.</summary>
+    /// <summary>Lark once you're heading to the Mirewood.</summary>
     public static readonly DialogueScript LarkMirewood = new()
     {
         Id = "lark-mirewood",
@@ -540,7 +539,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "lark", Line = "Off to the Mirewood? Wonderful. Tragic songs pay better. No offence." } },
     };
 
-    /// <summary>Lark before that, after her verse.</summary>
+    /// <summary>Lark after her verse, before the Mirewood.</summary>
     public static readonly DialogueScript LarkAfter = new()
     {
         Id = "lark-after",
@@ -550,7 +549,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "lark", Line = "Still waiting on that second verse. Do something dramatic." } },
     };
 
-    /// <summary>Ilsa Fenwright, an apprentice of the Arcanum Spire with an armful of scrolls for the guildhall.</summary>
+    /// <summary>Ilsa Fenwright, an Arcanum Spire apprentice carrying scrolls to the guildhall.</summary>
     public static readonly DialogueScript Ilsa = new()
     {
         Id = "ilsa-spire",
@@ -593,7 +592,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Ilsa after that.</summary>
+    /// <summary>Ilsa after the first talk.</summary>
     public static readonly DialogueScript IlsaAfter = new()
     {
         Id = "ilsa-after",
@@ -602,7 +601,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "ilsa", Line = "Still haven't dropped one. The day's young." } },
     };
 
-    /// <summary>Tamsin, a ranger of the Lodge that posted the Mirewood contract, on what's wrong in there.</summary>
+    /// <summary>Tamsin, a ranger from the Lodge that posted the Mirewood contract, on what's wrong in there.</summary>
     public static readonly DialogueScript Tamsin = new()
     {
         Id = "tamsin-lodge",
@@ -653,7 +652,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Tamsin after that.</summary>
+    /// <summary>Tamsin after the first talk.</summary>
     public static readonly DialogueScript TamsinAfter = new()
     {
         Id = "tamsin-after",
@@ -662,7 +661,7 @@ public static class Townspeople
         Nodes = new DialogueNode[] { new() { Speaker = "tamsin", Line = "Stay on the paths. If the birds go quiet, so do you." } },
     };
 
-    /// <summary>Guardsman Oswin on the palace terrace: the King up in the Sunspire Keep, and the Princess who keeps riding out.</summary>
+    /// <summary>Guardsman Oswin on the palace terrace: the King up in Sunspire Keep, and the Princess who keeps riding out.</summary>
     public static readonly DialogueScript Oswin = new()
     {
         Id = "oswin-terrace",
@@ -707,7 +706,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Oswin after that.</summary>
+    /// <summary>Oswin after the first talk.</summary>
     public static readonly DialogueScript OswinAfter = new()
     {
         Id = "oswin-after",
@@ -769,7 +768,7 @@ public static class Townspeople
         },
     };
 
-    /// <summary>Hesper after that.</summary>
+    /// <summary>Hesper after the first talk.</summary>
     public static readonly DialogueScript HesperAfter = new()
     {
         Id = "hesper-after",

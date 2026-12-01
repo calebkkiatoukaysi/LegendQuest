@@ -5,33 +5,33 @@ using System.Text.RegularExpressions;
 namespace LegendQuest.Rules;
 
 /// <summary>
-/// Some dice and a number to add to them, written 5e's way: 2d6+3, 1d8, 1d10-1, or a flat 3. Parsed
-/// once out of its text, then rolled as often as it's needed.
+/// Dice plus a bonus in 5e notation: 2d6+3, 1d8, 1d10-1, or a flat 3. Parsed once from text, then
+/// rolled as often as needed.
 /// </summary>
 /// <remarks>
-/// From the SRD 5.1. A critical hit rolls the dice twice over and adds the bonus once, the way 5e
-/// doubles a crit's damage dice and nothing else. The default is None, no dice and nothing added, so
-/// an item with no extra damage just leaves it unset. Parse throws on anything that isn't dice, and
-/// the tables that use it parse in their static constructors, so a typo shows up when the game starts.
+/// From the SRD 5.1. A crit rolls the dice twice and adds the bonus once, like 5e doubles only a
+/// crit's damage dice. The default is None (no dice, no bonus), so an item with no extra damage
+/// leaves it unset. Parse throws on anything that isn't dice, and the tables parse in their static
+/// constructors, so a typo shows up at startup.
 /// </remarks>
-/// <param name="Count">How many dice.</param>
-/// <param name="Sides">How many sides each one has.</param>
-/// <param name="Bonus">What's added to them, or taken off if it's below zero.</param>
+/// <param name="Count">Number of dice.</param>
+/// <param name="Sides">Sides per die.</param>
+/// <param name="Bonus">Added to the roll, or subtracted if negative.</param>
 public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
 {
-    /// <summary>The most dice one can roll before a critical doubles them. More than this is a typo.</summary>
+    /// <summary>Max dice before a crit doubles them. More than this is a typo.</summary>
     private const int MostDice = 40;
 
-    /// <summary>The fewest sides a die can have: a d2, which is a coin.</summary>
+    /// <summary>Fewest sides a die can have: a d2 (a coin).</summary>
     private const int FewestSides = 2;
 
-    /// <summary>The most sides a die can have: a d100.</summary>
+    /// <summary>Most sides a die can have: a d100.</summary>
     private const int MostSides = 100;
 
-    /// <summary>The most that can be added or taken off.</summary>
+    /// <summary>Largest bonus or penalty.</summary>
     private const int BiggestBonus = 99;
 
-    /// <summary>Dice with an optional bonus (2d6+3), or just a number (3, -1). Spaces come out before it's matched.</summary>
+    /// <summary>Dice with an optional bonus (2d6+3), or just a number (3, -1). Spaces are removed before matching.</summary>
     private static readonly Regex Notation = new(
         @"^(?:(?<count>\d+)d(?<sides>\d+)(?<bonus>[+-]\d+)?|(?<flat>-?\d+))$",
         RegexOptions.CultureInvariant);
@@ -39,16 +39,16 @@ public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
     /// <summary>No dice and nothing added.</summary>
     public static DiceExpression None => default;
 
-    /// <summary>Whether it's None. A flat number isn't: it has something added.</summary>
+    /// <summary>Whether it's None. A flat number isn't, since it has a bonus.</summary>
     public bool IsNone => this == None;
 
-    /// <summary>What it rolls on average: half of one more than the sides, for each die, plus the bonus.</summary>
+    /// <summary>Average roll: (sides + 1) / 2 per die, plus the bonus.</summary>
     public double Average => Count * (Sides + 1) / 2.0 + Bonus;
 
-    /// <summary>Reads dice out of their text.</summary>
-    /// <param name="text">Like 2d6+3, 1d8, 1d10-1 or 3. Upper or lower case, with spaces or without.</param>
+    /// <summary>Parses dice from text.</summary>
+    /// <param name="text">Like 2d6+3, 1d8, 1d10-1 or 3. Any case, with or without spaces.</param>
     /// <returns>The dice.</returns>
-    /// <exception cref="FormatException">If it isn't dice, or it's dice nobody would roll: a d1, fifty of them, +500.</exception>
+    /// <exception cref="FormatException">If it isn't dice, or is unreasonable dice: a d1, fifty dice, +500.</exception>
     public static DiceExpression Parse(string text)
     {
         Match match = Notation.Match((text ?? string.Empty).Replace(" ", string.Empty).ToLowerInvariant());
@@ -71,8 +71,8 @@ public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
     }
 
     /// <summary>Rolls it.</summary>
-    /// <param name="random">Where the dice come from.</param>
-    /// <param name="critical">Whether it's a critical hit's damage, which rolls twice the dice and adds the bonus once.</param>
+    /// <param name="random">Source of the dice.</param>
+    /// <param name="critical">Whether it's crit damage, which rolls twice the dice and adds the bonus once.</param>
     /// <returns>The total.</returns>
     public RollResult Roll(Random random, bool critical = false)
     {
@@ -95,9 +95,9 @@ public readonly record struct DiceExpression(int Count, int Sides, int Bonus)
         };
     }
 
-    /// <summary>One number out of the text.</summary>
-    /// <param name="text">All of it, for the message.</param>
-    /// <param name="digits">The number, with its sign if it has one.</param>
+    /// <summary>Parses one number from the text.</summary>
+    /// <param name="text">The full text, for the error message.</param>
+    /// <param name="digits">The number, with its sign if any.</param>
     private static int Number(string text, string digits) =>
         int.TryParse(digits, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int value)
             ? value

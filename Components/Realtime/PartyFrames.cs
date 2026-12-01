@@ -8,58 +8,56 @@ using LegendQuest.Combat;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The party's rows under your frame (11-combat.md §1): one small row each for everyone fighting
-/// beside you, with their face, name, hit points and Focus, a down marker and their death saves,
-/// and their auras beside the row.
+/// Party frames under the player frame (11-combat.md §1): a small row for each ally with face,
+/// name, HP and Focus, downed state and death saves, and their auras to the side.
 /// </summary>
 /// <remarks>
-/// Clicking a row targets them (for a heal), so At says which row the mouse is on. The row of
-/// whoever's your target has a gold edge. Downed, the face greys, the health bar says DOWN and the
-/// death saves take the Focus bar's place; out of the fight, the whole row dims. The auras beside a
-/// row have no timers, to keep the rows short; pointing at one brings up its card with its time.
+/// Clicking a row targets that ally (for heals), so At returns the row under the mouse. The
+/// targeted ally's row has a gold edge. When downed, the face greys, the health bar says DOWN, and
+/// death saves replace the Focus bar. When out of the fight, the whole row dims. Auras beside a row
+/// have no timers to keep rows short; hovering one shows its tooltip with the time.
 /// </remarks>
 public class PartyFrames
 {
-    /// <summary>Where the rows are, how big each is and the room between them, in screen pixels.</summary>
+    /// <summary>Row position, size and gap, in screen pixels.</summary>
     public const int Left = PlayerFrame.Left;
     public const int Width = 262;
     public const int RowHeight = 60;
     public const int RowGap = 6;
 
-    /// <summary>How far in a row's insides are, and the face's frame round its well, in screen pixels.</summary>
+    /// <summary>Row inset and face frame thickness, in screen pixels.</summary>
     private const int Inset = 4;
     private const int FaceEdge = 2;
 
-    /// <summary>How much a face is blown up.</summary>
+    /// <summary>Face scale.</summary>
     private const float FaceScale = 2f;
 
-    /// <summary>The bars: the health's height, the Focus bar's, and the room between.</summary>
+    /// <summary>Health bar height, Focus bar height, and the gap between.</summary>
     private const int HealthHeight = 14;
     private const int FocusHeight = 6;
     private const int BarGap = 3;
 
-    /// <summary>How many auras go beside a row, and the room between the row and them.</summary>
+    /// <summary>Max auras beside a row, and the gap between the row and them.</summary>
     private const int AurasBeside = 5;
     private const int AuraGap = 6;
 
-    /// <summary>How dim the row of someone out of the fight is.</summary>
+    /// <summary>Opacity of a row for someone out of the fight.</summary>
     private const float OutDim = 0.5f;
 
-    /// <summary>The faces' frames: the party's blue, and gold for your target.</summary>
+    /// <summary>Face frame color. The targeted ally's uses Palette.Gold instead.</summary>
     private static readonly Color FaceFrame = new(246, 198, 96);
 
-    /// <summary>A downed row's health bar: grey, full, with DOWN on it.</summary>
+    /// <summary>Health bar color when downed: grey and full, with DOWN on it.</summary>
     private static readonly Color DownBar = new(64, 58, 66);
 
     private const string Down = "DOWN";
 
     private readonly HealthLag _lag = new();
 
-    /// <summary>The top of the first row, in screen pixels: under your frame and its aura row. The screen sets it each frame from how many auras you have.</summary>
+    /// <summary>Top of the first row, in screen pixels: under the player frame and its auras. The HUD sets this each frame based on the aura count.</summary>
     public int Top { get; set; } = PlayerFrame.Top + FighterFrame.Height + 52;
 
-    /// <summary>Where each row is.</summary>
-    /// <param name="count">How many rows.</param>
+    /// <summary>Row rectangles.</summary>
     public Rectangle[] Rows(int count)
     {
         var rows = new Rectangle[count];
@@ -67,9 +65,7 @@ public class PartyFrames
         return rows;
     }
 
-    /// <summary>Which row the mouse is on, or -1.</summary>
-    /// <param name="mouse">Where the mouse is, in screen pixels.</param>
-    /// <param name="count">How many rows.</param>
+    /// <summary>The row under the mouse, or -1.</summary>
     public int At(Point mouse, int count)
     {
         Rectangle[] rows = Rows(count);
@@ -78,9 +74,7 @@ public class PartyFrames
         return -1;
     }
 
-    /// <summary>Which aura beside a row the mouse is on, or null.</summary>
-    /// <param name="mouse">Where the mouse is.</param>
-    /// <param name="party">The rows' people.</param>
+    /// <summary>The aura beside a row that the mouse is over, or null.</summary>
     public AuraView AuraAt(Point mouse, IReadOnlyList<FighterHudView> party)
     {
         Rectangle[] rows = Rows(party.Count);
@@ -93,8 +87,7 @@ public class PartyFrames
         return null;
     }
 
-    /// <summary>What the auras beside each row cover on the screen, timers and all, for a row that has any.</summary>
-    /// <param name="party">The rows' people.</param>
+    /// <summary>Screen areas covered by the auras beside each row, for rows that have any.</summary>
     public IEnumerable<Rectangle> AuraAreas(IReadOnlyList<FighterHudView> party)
     {
         Rectangle[] rows = Rows(party.Count);
@@ -105,11 +98,11 @@ public class PartyFrames
         }
     }
 
-    /// <summary>Draws each row: its panel, face, bars or death saves, and the auras beside it. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="party">Everyone in the party but you, in the order the rows go.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws each row: panel, face, bars or death saves, and auras. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="party">Party members other than the player, in row order.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<FighterHudView> party, float alpha)
     {
         Rectangle[] rows = Rows(party.Count);
@@ -150,11 +143,11 @@ public class PartyFrames
         }
     }
 
-    /// <summary>Writes each row's name, its hit points or DOWN, and its auras' stacks. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
-    /// <param name="party">Everyone in the party but you.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws each row's name, HP or DOWN, and aura stacks. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="party">Party members other than the player.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<FighterHudView> party, float alpha)
     {
         Rectangle[] rows = Rows(party.Count);
@@ -172,7 +165,7 @@ public class PartyFrames
         }
     }
 
-    /// <summary>Forgets the health lags, for a new fight.</summary>
+    /// <summary>Clears the health lags, for a new fight.</summary>
     public void Reset() => _lag.Clear();
 
     /// <summary>The auras that fit beside a row.</summary>
@@ -185,14 +178,14 @@ public class PartyFrames
         return shown;
     }
 
-    /// <summary>Where a row's face goes: its bust, twice its size, at the row's left.</summary>
+    /// <summary>Face rectangle: the bust at 2x on the left of the row.</summary>
     private static Rectangle FaceWell(Rectangle row)
     {
         int w = (int)(CombatArt.Bust.Width * FaceScale), h = (int)(CombatArt.Bust.Height * FaceScale);
         return new Rectangle(row.X + Inset + FaceEdge, row.Y + (row.Height - h) / 2, w, h);
     }
 
-    /// <summary>Where a row's health bar is: under its name, right of the face.</summary>
+    /// <summary>Health bar rectangle: under the name, right of the face.</summary>
     private static Rectangle HealthBar(HudKit kit, Rectangle row)
     {
         Rectangle face = FaceWell(row);
@@ -201,13 +194,13 @@ public class PartyFrames
         return new Rectangle(left, top, row.Right - Inset - 4 - left, HealthHeight);
     }
 
-    /// <summary>Where a row's Focus bar is: under its health.</summary>
+    /// <summary>Focus bar rectangle: under the health bar.</summary>
     private static Rectangle FocusBar(Rectangle health) => new(health.X, health.Bottom + BarGap, health.Width, FocusHeight);
 
     /// <summary>Where the auras beside a row start.</summary>
     private static Point AurasAt(Rectangle row) => new(row.Right + AuraGap, row.Y + (row.Height - AuraRow.Box) / 2);
 
-    /// <summary>The death saves, small, where the Focus bar goes.</summary>
+    /// <summary>Draws small death save pips in place of the Focus bar.</summary>
     private static void DrawDeathSaves(SpriteBatch spriteBatch, HudKit kit, FighterHudView member, Rectangle focus, float alpha)
     {
         const int pip = 6, gap = 3;

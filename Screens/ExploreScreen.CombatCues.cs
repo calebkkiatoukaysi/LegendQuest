@@ -18,81 +18,78 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// What each thing that happens in a fight looks and sounds like, played on whoever it happens to
-/// the moment it happens: the clips, the markers on the floor, what flies, the impacts, the numbers,
-/// the shake, the sounds and the log's line.
+/// The visuals and sounds for each fight event, played on whoever it happens to when it happens:
+/// clips, floor markers, projectiles, impacts, numbers, screen shake, sounds and the log line.
 /// </summary>
 /// <remarks>
 /// <para>
-/// There's no queue of beats: every fighter's figure plays its own clips (Story/11-combat.md §8), so
-/// four people can be mid-swing at once. A move starts its clip when the engine starts it
-/// (ActionStarted) and the engine has timed its blow to the clip's impact, so the hit that follows
-/// is played on that frame: the hit-stop on both, the white flash, the squash and the knock
-/// (WalkerSprite.TakeHit), sparks where the weapon meets the body, the weapon's or the school's
-/// sound with the critical's over it, the number, and a shake only for a heavy skill, a critical, a
-/// kill, a big blow on you, or a boss's slam (never an auto attack). A swing's whoosh starts just
-/// before its blow, by its family's lead (CombatSounds.SwingLeadMs). A foe's telegraph holds its
-/// wind-up with a glint and a marker on the floor that fills until the blow and resolves on it.
+/// There's no queue of animations: each fighter's sprite plays its own clips (Story/11-combat.md §8),
+/// so four people can be mid-swing at once. A move's clip starts when the engine starts it
+/// (ActionStarted), and the engine times the hit to the clip's impact frame, so the hit plays on that
+/// frame: hit-stop on both, white flash, squash and knockback (WalkerSprite.TakeHit), sparks at the
+/// contact point, the weapon or school sound with the crit sound on top, the number, and screen shake
+/// only for heavy skills, crits, kills, big hits on you, or boss slams (never auto attacks). A swing's
+/// whoosh starts just before the hit, by its family's lead time (CombatSounds.SwingLeadMs). A foe's
+/// telegraph holds its wind-up with a glint and a floor marker that fills until the hit.
 /// </para>
 /// <para>
-/// A reaction clip (a flinch, a block, a knockdown, a death) carries a "hit" of its own, the frame
-/// it's struck on: only an action's "hit" is a blow (Clip.IsAction), and the screen takes blows from
-/// the engine's events, not the clips, so the clip events it listens to are the landings (dust) and
-/// the effects named in the clips (fx). A flinch isn't played on someone mid-move, so a blow taken
-/// while swinging doesn't cut the swing short; the flash, squash and knock still show it.
+/// Reaction clips (flinch, block, knockdown, death) have their own "hit" event, but only an action's
+/// "hit" is an attack (Clip.IsAction). Hits come from engine events, not clips, so the only clip events
+/// used here are landings (dust) and named effects (fx). Flinches aren't played on someone mid-move, so
+/// a hit taken while swinging doesn't cut the swing short; the flash, squash and knockback still show.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How far a dodge sidesteps, in world pixels, and how long it takes there and back.</summary>
+    /// <summary>Dodge sidestep distance in world pixels, and its duration there and back.</summary>
     private const float DodgeDistance = 4f;
     private const float DodgeSeconds = 0.3f;
 
-    /// <summary>How long a block's hit-stop holds both, in frames.</summary>
+    /// <summary>Hit-stop length for a block, on both fighters, in frames.</summary>
     private const int BlockFrames = 3;
 
-    /// <summary>How much of a blow, as a share of the most health someone has, is a big one on you: it shakes the screen.</summary>
+    /// <summary>A hit on you bigger than this fraction of max HP shakes the screen.</summary>
     private const float BigHitShare = 0.2f;
 
-    /// <summary>How long a fallen foe lies before it fades in motes, and how long the fade takes.</summary>
+    /// <summary>How long a dead foe lies there before fading out in motes, and how long the fade takes.</summary>
     private const float LieSeconds = 0.5f;
     private const float FadeOutSeconds = 0.6f;
 
-    /// <summary>How faint one of the party who's fallen for the rest of the fight is drawn, on the floor.</summary>
+    /// <summary>Opacity of a party member who's out for the rest of the fight, lying on the floor.</summary>
     private const float FallenOpacity = 0.6f;
 
-    /// <summary>How long a line said mid-fight stays over the speaker's head, plus a bit for every letter.</summary>
+    /// <summary>How long a mid-fight bark stays up, plus extra per letter.</summary>
     private const float BarkSeconds = 2.4f;
     private const float BarkSecondsPerLetter = 0.05f;
 
-    /// <summary>How long a support's arrow or stone takes to reach its foe, and how far over the feet the chest is, as a share of the figure.</summary>
+    /// <summary>Flight time of a support's arrow or stone, and chest height as a fraction of the sprite.</summary>
     private const float SupportFlightSeconds = 0.18f;
     private const float ChestShare = 0.55f;
 
-    /// <summary>How far over someone's head the numbers start, in world pixels.</summary>
+    /// <summary>How far above the head the numbers start, in world pixels.</summary>
     private const float NumbersRise = 4f;
 
-    /// <summary>How loud a support's shot and a foe's buff are against the rest.</summary>
+    /// <summary>Volume of support shots and foe buffs relative to everything else.</summary>
     private const float QuietVolume = 0.6f;
 
-    /// <summary>The colour a foe fades away in, and the smoke a vanishing fighter goes in.</summary>
+    /// <summary>The color a foe fades out in, and the smoke a vanishing fighter leaves.</summary>
     private static readonly Color Fading = new(190, 170, 220);
     private static readonly Color Smoke = new(150, 150, 160);
 
-    /// <summary>The markers on the floor still filling, by the fighter whose telegraph or cast they are, to resolve or cancel.</summary>
+    /// <summary>Floor markers still filling, by the fighter whose telegraph or cast they belong to, so they can resolve or cancel.</summary>
     private readonly Dictionary<string, int> _cueMarks = new();
 
-    /// <summary>Whether the win's been shown: a swing or an arrow still timed to sound after it (a blow that will never land) stays quiet.</summary>
+    /// <summary>Whether the win has been shown. Swings or arrows timed after it (hits that will never land) stay silent.</summary>
     private bool _wonCued;
 
-    /// <summary>The keys of your bar's slots on a cooldown long enough to chime for when it ends, as of the last frame.</summary>
+    /// <summary>Hotbar slot keys on a cooldown long enough to chime when it ends, as of last frame.</summary>
     private readonly HashSet<string> _cooling = new(StringComparer.Ordinal);
 
-    /// <summary>The shortest cooldown worth a chime when it ends, in seconds: a 3 s filler would chime all fight.</summary>
+    /// <summary>Shortest cooldown that chimes when it ends, in seconds. A 3 s filler would chime all fight.</summary>
     private const float ChimeLeastSeconds = 5f;
 
-    /// <summary>A soft chime the moment one of your bar's longer cooldowns comes off, so you know it's back without looking.</summary>
-    /// <param name="view">The HUD as it's about to be drawn.</param>
+    /// <summary>Plays a soft chime when one of your longer cooldowns ends, so you know it's ready without looking.</summary>
+    /// <param name="view">The HUD about to be drawn.</param>
     private void ChimeReady(HudView view)
     {
         if (view?.Slots is null) return;
@@ -107,8 +104,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Plays one thing the engine did, on whoever it happened to, and writes its log line.</summary>
-    /// <param name="happened">The event.</param>
+    /// <summary>Plays one engine event on whoever it happened to, and writes its log line.</summary>
     private void Cue(BattleEvent happened)
     {
         Fighter actor = FighterOf(happened.ActorId);
@@ -280,9 +276,9 @@ public partial class ExploreScreen
         if (happened.Text is not null && Logged(happened.Kind)) Say(happened.Text, actor);
     }
 
-    // The moves.
+    // Moves.
 
-    /// <summary>A move starting: its clip on the mover, facing whoever it's aimed at; the swing's whoosh timed to peak on the blow; for a spell the school's cast and the glow in the hand until it leaves.</summary>
+    /// <summary>A move starting: its clip on the mover, facing the target; the whoosh timed to peak on the hit; for spells, the school's cast sound and a hand glow until it's released.</summary>
     private void CueAction(BattleEvent happened, Fighter actor, WalkerSprite by, WalkerSprite on, SkillDefinition skill)
     {
         if (by is null || actor is null) return;
@@ -306,7 +302,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // A heal, a buff or the potion swings nothing: their own cues have their sounds.
+        // Heals, buffs and potions don't swing; their own cues have the sounds.
         if (!weapon && !Strikes(skill)) return;
         string family = FamilyOf(actor);
         if (family is "bow" or "crossbow") return;
@@ -316,7 +312,7 @@ public partial class ExploreScreen
         AtShown(happened.ImpactMs - lead, () => { if (!_wonCued) Play(swing, swinger); });
     }
 
-    /// <summary>A foe winding up a big move: its held coil (the clip names it), a glint, the warning sound, and the marker on the floor filling until the blow lands, if it's aimed at a piece of the floor.</summary>
+    /// <summary>A foe winding up a big move: its held wind-up pose (named in the clip), a glint, the warning sound, and a floor marker filling until the hit if it targets an area.</summary>
     private void CueTelegraph(BattleEvent happened, Fighter actor, WalkerSprite by)
     {
         if (by is null || actor is null) return;
@@ -326,7 +322,7 @@ public partial class ExploreScreen
         if (happened.Area is BattleArea area && MarkFor(area, happened.DurationMs / 1000f) is int mark) _cueMarks[actor.Id] = mark;
     }
 
-    /// <summary>A cast with a cast time starting: the caster's channel, the school's cast sound, the glow in the hand, and a marker for one aimed at the floor.</summary>
+    /// <summary>A cast with a cast time starting: the channel pose, the school's cast sound, the hand glow, and a marker for floor-targeted casts.</summary>
     private void CueCast(BattleEvent happened, Fighter actor, WalkerSprite by, SkillDefinition skill)
     {
         if (by is null || actor is null) return;
@@ -340,7 +336,7 @@ public partial class ExploreScreen
             _cueMarks[actor.Id] = mark;
     }
 
-    /// <summary>A cast or a wind-up stopped: back to the ready stance, its marker gone, and the word over them.</summary>
+    /// <summary>A cast or wind-up interrupted: back to combat stance, its marker removed, and the word over them.</summary>
     private void CueInterrupted(BattleEvent happened, WalkerSprite by)
     {
         if (happened.ActorId is string id && _cueMarks.Remove(id, out int mark)) _effects.Cancel(mark);
@@ -349,7 +345,7 @@ public partial class ExploreScreen
         by.StopMove();
     }
 
-    /// <summary>The marker on the floor for a piece of it a blow will land on, filling over the wind-up: a ring, a line or a cone, in the warning's colour. Null for the whole room.</summary>
+    /// <summary>The floor marker for an area attack, filling over the wind-up: a ring, line or cone in the warning color. Null for the whole room.</summary>
     private int? MarkFor(BattleArea area, float seconds)
     {
         Vector2 at = ToScreen(area.Center), to = ToScreen(area.To);
@@ -362,12 +358,12 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Something leaving the hand: an arrow or a bolt, a bolt of a school, or a beam of lightning, timed to land on the tick the engine lands it; a bow's shot sounds as it goes.</summary>
+    /// <summary>A projectile: an arrow, bolt, school bolt or lightning beam, timed to land on the engine's tick. Bow shots play their sound on release.</summary>
     private void CueProjectile(BattleEvent happened, Fighter actor, WalkerSprite by, WalkerSprite on, SkillDefinition skill)
     {
         float seconds = MathF.Max(0.02f, (happened.ImpactMs - happened.AtMs) / 1000f);
         Vector2 from = by?.BonePosition("hand_near") ?? ToScreen(happened.Position) - new Vector2(0f, 20f);
-        // An area's bolt (a Fireball) flies to the middle of where the engine aims it, not at one of its victims.
+        // An area bolt (Fireball) flies to the center of the targeted area, not at one of the victims.
         bool area = AreaBolt(skill) && happened.Area is not null;
         Vector2 to = on is not null && !area ? ChestOf(on) : ToScreen(happened.Area?.To ?? happened.Position) - new Vector2(0f, 12f);
         DamageType type = happened.DamageType;
@@ -384,7 +380,7 @@ public partial class ExploreScreen
         Element element = CombatEffects.ElementOf(type);
         if (area)
         {
-            // It goes off as a whole: a burst the size of the area where it lands, and the area's kick.
+            // It explodes as a whole: a burst the size of the area, plus the area's knockback.
             _effects.Projectile(element, from, to, seconds, 0f, bursts: false);
             AtShown(happened.ImpactMs, () =>
             {
@@ -397,23 +393,21 @@ public partial class ExploreScreen
         else _effects.Projectile(element, from, to, seconds, skill?.Id.Contains("blasting") == true ? 26f : 0f, bursts: true);
     }
 
-    /// <summary>How much bigger than a bolt's own an area bolt's burst is (the Moves proof stages Fireball at it).</summary>
+    /// <summary>Burst size multiplier for an area bolt over a normal bolt (the Moves proof stage tests Fireball at this).</summary>
     private const float AreaBurstSize = 2.2f;
 
-    /// <summary>Whether a skill's bolt goes off over an area (a Fireball), rather than on the one it's thrown at.</summary>
+    /// <summary>Whether a skill's bolt explodes over an area (Fireball) instead of on its target.</summary>
     private static bool AreaBolt(SkillDefinition skill) =>
         skill?.Projectile is not null && skill.Area is AreaShape.AllFoes or AreaShape.Ring or AreaShape.Row or AreaShape.Line or AreaShape.Neighbours or AreaShape.Front;
 
-    // The blows.
+    // Hits.
 
     /// <summary>
-    /// Damage landing, on the tick the engine landed it (the clip's impact frame): the hit-stop,
-    /// flash, squash and knock, sparks at the contact point (in the damage's colour for a foe's chill
-    /// or fiery touch) or the school's burst, the sound with the critical's over it, the number, the
-    /// flinch (unless they're mid-move), and the shake its cause earns. Only a skill's spell washes
-    /// its target in the school's colour; an auto attack's never does, or a foe whose every touch is
-    /// cold would leave you pale the whole fight. A tick of something over time is only its small
-    /// tinted number.
+    /// Damage landing on the engine's tick (the clip's impact frame): hit-stop, flash, squash and knockback,
+    /// sparks at the contact point (in the damage color for a foe's cold or fire touch) or the school burst,
+    /// the sound with the crit sound on top, the number, a flinch (unless mid-move), and any screen shake.
+    /// Only skill spells tint the target in the school color; auto attacks never do, or a foe with a cold
+    /// touch would keep you pale all fight. Damage-over-time ticks only show a small tinted number.
     /// </summary>
     private void CueDamage(BattleEvent happened, Fighter actor, Fighter target, WalkerSprite by, WalkerSprite on, SkillDefinition skill)
     {
@@ -432,7 +426,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // A blow from a support has no clip to land on: it lands with its arrow.
+        // Support hits have no clip, so they land with the arrow.
         if (actor is null && _supportShot.Remove(target.Id, out float lands) && lands > _shownMs)
         {
             AtShown(lands, () => Land(happened, null, target, null, on, skill, numbers, taken));
@@ -441,13 +435,13 @@ public partial class ExploreScreen
         Land(happened, actor, target, by, on, skill, numbers, taken);
     }
 
-    /// <summary>One blow landing on someone: everything CueDamage says, at once.</summary>
+    /// <summary>One hit landing: everything in CueDamage at once.</summary>
     private void Land(BattleEvent happened, Fighter actor, Fighter target, WalkerSprite by, WalkerSprite on, SkillDefinition skill, Vector2 numbers, bool taken)
     {
         HitFlags flags = happened.Flags;
         bool critical = flags.HasFlag(HitFlags.Crit), kill = flags.HasFlag(HitFlags.Kill), auto = flags.HasFlag(HitFlags.Auto);
         bool heavy = !auto && (flags.HasFlag(HitFlags.Big) || skill is not null && skill.Id != SkillCatalog.FoeAttack);
-        // A class whose magic has its own sound (SchoolOf: nature, blood) lands with it, whatever it hurts with.
+        // Classes whose magic has its own sound (SchoolOf: nature, blood) use it whatever the damage type.
         string own = SchoolOf(skill) is string mine && mine is "nature" or "blood" ? mine : null;
         string school = own ?? CombatSounds.SchoolOf(happened.DamageType);
         bool magic = school is not null && (skill is null || !skill.Weapon);
@@ -460,7 +454,7 @@ public partial class ExploreScreen
         if (toward.X == 0f) toward = Vector2.UnitX;
         if (magic && skill?.Projectile is not null && !AreaBolt(skill))
         {
-            // Its bolt bursts where it lands (CueProjectile); an area's bursts in the middle, and on each it catches here.
+            // The bolt bursts where it lands (CueProjectile); an area bolt bursts in the middle and on each target here.
         }
         else if (spell)
         {
@@ -491,7 +485,7 @@ public partial class ExploreScreen
             _effects.Shaker.Kick(cause, critical, _camera.ToScreen(ChestOf(on)), heavy || critical || kill ? toward : Vector2.Zero);
     }
 
-    /// <summary>What shakes the screen for a blow, or null: never an auto attack; a kill, a boss's heavy blow, a big blow on you, a heavy skill, an area spell, a spell, or a critical on its own.</summary>
+    /// <summary>What shakes the screen for a hit, or null. Never auto attacks; otherwise a kill, a boss heavy hit, a big hit on you, a heavy skill, an area spell, a spell, or a crit.</summary>
     private ShakeCause? Shake(BattleEvent happened, Fighter actor, Fighter target, bool auto, bool heavy, bool spell)
     {
         if (auto) return null;
@@ -505,7 +499,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>A blow that didn't land: the dodge or the block on the one it was aimed at (unless they're mid-move), a sidestep or a clash, the word, and its sound.</summary>
+    /// <summary>A missed attack: dodge or block on the target (unless mid-move), a sidestep or clash, the word, and its sound.</summary>
     private void CueAvoided(BattleEvent happened, WalkerSprite by, WalkerSprite on)
     {
         if (on is null) return;
@@ -539,7 +533,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Healing landing: the green number (a tick's smaller), the glow, a green wash, and the sound.</summary>
+    /// <summary>Healing: green number (smaller for ticks), a glow, a green tint, and the sound.</summary>
     private void CueHealed(BattleEvent happened, Fighter target, WalkerSprite on)
     {
         if (on is null || target is null || happened.Amount <= 0) return;
@@ -556,7 +550,7 @@ public partial class ExploreScreen
         Play(SoundKeys.Heal, on);
     }
 
-    /// <summary>An aura going on: the HUD shows it; on the figure only a small glow, gold for a blessing and the school's for a curse, and a sound when it's yours or on you.</summary>
+    /// <summary>An aura applied. The HUD shows it; the sprite just gets a small glow (gold for buffs, school color for curses), and a sound if it's yours or on you.</summary>
     private void CueAura(BattleEvent happened, Fighter actor, Fighter target, WalkerSprite on)
     {
         if (on is null || target is null) return;
@@ -570,9 +564,9 @@ public partial class ExploreScreen
         if (actor == _battle.Leader || target == _battle.Leader) Play(good ? SoundKeys.Buff : SoundKeys.Debuff, on, QuietVolume);
     }
 
-    // Life and death.
+    // Downed, revived and dying.
 
-    /// <summary>One of the party going down: they fall and stay on the floor rolling their saves, with the word, the sound, and a shake if it's you.</summary>
+    /// <summary>A party member downed: they fall and stay down rolling death saves, with the word, the sound, and a shake if it's you.</summary>
     private void CueDowned(Fighter target, WalkerSprite on)
     {
         if (on is null || target is null) return;
@@ -581,11 +575,11 @@ public partial class ExploreScreen
         FallsAt(on, collapse);
         Callout(on, _encounter.Nonlethal ? "KNOCKED OUT" : "DOWN!", Palette.Ember);
         if (target == _battle.Leader) _effects.Shaker.Kick(ShakeCause.Downed, false, _camera.ToScreen(on.Position));
-        // The lesson's about helping a friend up, so it pulses on them; not while it's you on the floor.
+        // The lesson is about reviving an ally, so it pulses on them. Not when it's you who's down.
         if (target.Side == Side.Party && target != _battle.Leader && !_encounter.Nonlethal) Lesson(TutorialCatalog.CombatDowned, target.Id);
     }
 
-    /// <summary>The thud of a body meeting the floor, on the clip's land, if it has one.</summary>
+    /// <summary>The thud of a body hitting the floor, on the clip's land event if it has one.</summary>
     private void FallsAt(WalkerSprite on, Clip fall)
     {
         if (fall?.FirstEvent("land") is not float land) return;
@@ -593,7 +587,7 @@ public partial class ExploreScreen
         AtShown(_shownMs + land * 1000f, () => Play(SoundKeys.BodyFall, body));
     }
 
-    /// <summary>Someone back on their feet: the get-up, the glow and the word, and a note to say so after a fight that's over.</summary>
+    /// <summary>A fighter revived: the get-up clip, a glow and the word, and a note for after the fight if it's over.</summary>
     private void CueRevived(BattleEvent happened, Fighter target, WalkerSprite on)
     {
         if (on is null || target is null) return;
@@ -604,7 +598,7 @@ public partial class ExploreScreen
         Callout(on, "BACK UP", DamagePopups.HealColour);
     }
 
-    /// <summary>Someone dying: a foe's death clip, a held beat on the floor, then a fade in motes; one of the party who's fallen for the rest of the fight stays on the floor, faint.</summary>
+    /// <summary>A fighter dying: a foe plays its death clip, lies there a moment, then fades in motes. A party member out for the rest of the fight stays on the floor, faded.</summary>
     private void CueDied(Fighter target, WalkerSprite on)
     {
         if (on is null || target is null) return;
@@ -629,7 +623,7 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>A guest beaten down, or a foe who yields, stepping out of the fight: the word over them and a fade, unhurt for the story.</summary>
+    /// <summary>A beaten guest or a yielding foe leaving the fight: the word over them and a fade. Unhurt, for the story.</summary>
     private void CueFellBack(Fighter actor, WalkerSprite by)
     {
         if (by is null || actor is null) return;
@@ -638,7 +632,7 @@ public partial class ExploreScreen
         FadeTo(by, actor.Side == Side.Foes ? 0.85f : 0f, FadeOutSeconds);
     }
 
-    /// <summary>Someone joining partway through (a wave, a summon, a guest, a foe out of the smoke): their figure, faded in or walking in from where the engine has them, motes, and the word.</summary>
+    /// <summary>A fighter joining mid-fight (a wave, summon, guest, or foe from smoke): their sprite fades in or walks in from the engine's position, with motes and the word.</summary>
     private void CueJoined(BattleEvent happened, Fighter actor)
     {
         if (actor is null) return;
@@ -650,7 +644,7 @@ public partial class ExploreScreen
         else if (actor.Side == Side.Party) Callout(walker, "JOINS THE FIGHT", Palette.Gold);
     }
 
-    /// <summary>A boss changing phase: its name across the screen, a white flash and a squash, the boss's own sound and a slam of a shake.</summary>
+    /// <summary>A boss phase change: its name banner, a white flash and squash, the boss sound and a big shake.</summary>
     private void CuePhase(BattleEvent happened, Fighter actor, WalkerSprite by)
     {
         if (actor is null) return;
@@ -664,7 +658,10 @@ public partial class ExploreScreen
         _effects.Shaker.Kick(ShakeCause.BossSlam, false, _camera.ToScreen(ChestOf(by)));
     }
 
-    /// <summary>A line shouted mid-fight: a line in the barks' lane under the frames at the top (PlaceBarks), and the log; one said by nobody (a wave's) goes under the banner. A line waits while a banner's up (a boss's phase and its roar come together), so the two don't come at once.</summary>
+    /// <summary>
+    /// A mid-fight bark: a line in the bark lane under the top frames (PlaceBarks), and the log. Lines with
+    /// no speaker (a wave's) go under the banner. Lines wait while a banner is up so they don't overlap.
+    /// </summary>
     private void CueBark(BattleEvent happened, Fighter actor, WalkerSprite by)
     {
         if (happened.Text is null) return;
@@ -678,7 +675,7 @@ public partial class ExploreScreen
         _barks.Add((by, line, -_banner.Left, BarkSeconds + line.Length * BarkSecondsPerLetter));
     }
 
-    /// <summary>The Soul-Link charging: gold round the two of you, a soft chime, the word, and the tip about it the first time.</summary>
+    /// <summary>The Soul-Link charging: gold around you both, a soft chime, the word, and its tip the first time.</summary>
     private void CueCharge(BattleEvent happened, WalkerSprite by)
     {
         foreach (string duo in new[] { Origins.You, Origins.SoulBound })
@@ -689,7 +686,7 @@ public partial class ExploreScreen
         if (full) Lesson(TutorialCatalog.CombatSoulLink);
     }
 
-    /// <summary>The fight's won: everyone of the party still standing strikes their victory pose, and the last blow's accent.</summary>
+    /// <summary>The fight is won: standing party members play their victory pose, plus the last hit's accent.</summary>
     private void CueVictory()
     {
         _wonCued = true;
@@ -705,15 +702,15 @@ public partial class ExploreScreen
 
     // Helpers.
 
-    /// <summary>Whether a kind of event writes its line in the log: not the walking, the threat or the Focus, which would drown everything else.</summary>
+    /// <summary>Whether an event kind gets a log line. Not movement, threat or Focus, which would flood the log.</summary>
     private static bool Logged(BattleEventKind kind) => kind is not (BattleEventKind.Moved or BattleEventKind.ThreatTargetChanged or BattleEventKind.FocusChanged
         or BattleEventKind.AuraTicked or BattleEventKind.AuraRefreshed or BattleEventKind.Denied or BattleEventKind.FightLost);
 
-    /// <summary>A skill by its id, or null for none or an id the catalog hasn't got (a help, a support).</summary>
+    /// <summary>A skill by id, or null for none or an id not in the catalog (a help action, a support).</summary>
     private static SkillDefinition SkillOf(string id) => id is not null && SkillCatalog.Exists(id) ? SkillCatalog.Get(id) : null;
 
-    /// <summary>The spell school a skill's cast and impact sound like (CombatSounds.Schools), or null for a weapon's blow, a heal or a buff.</summary>
-    /// <remarks>The damage type picks it, but a few classes' magic has its own sound whatever it hurts with: a Wildcaller's thorns and a Hivekeeper's bees are nature, a Hemomancer's spells blood.</remarks>
+    /// <summary>The spell school a skill's cast and impact sound like (CombatSounds.Schools), or null for weapon hits, heals and buffs.</summary>
+    /// <remarks>Normally the damage type decides, but some classes' magic has its own sound: Wildcaller thorns and Hivekeeper bees are nature, Hemomancer spells are blood.</remarks>
     private static string SchoolOf(SkillDefinition skill)
     {
         if (skill is null || skill.Weapon) return null;
@@ -733,10 +730,10 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Whether a move that isn't a weapon's strikes someone (a Shield Bash, a kick, a thrown thing), so swings; a heal, a buff or the potion doesn't.</summary>
+    /// <summary>Whether a non-weapon move hits someone (Shield Bash, a kick, a thrown item), so it swings. Heals, buffs and potions don't.</summary>
     private static bool Strikes(SkillDefinition skill) => skill is not null && skill.Effects.Any(effect => effect.Kind is EffectType.Damage or EffectType.Throw);
 
-    /// <summary>The weapon family someone's blows sound like: a beast's claws or teeth, a party member's weapon in hand, or their weapon kind's.</summary>
+    /// <summary>The weapon sound family for a fighter: a beast's claws or teeth, a party member's held weapon, or their weapon kind.</summary>
     private static string FamilyOf(Fighter fighter)
     {
         if (fighter.Form is not null) return "claw";
@@ -746,7 +743,7 @@ public partial class ExploreScreen
         return CombatSounds.FamilyOfKind(WeaponKinds.Clip(fighter.WeaponKind));
     }
 
-    /// <summary>How a weapon's blow lands, for its sparks: a cut, a thrust or a blow.</summary>
+    /// <summary>How a weapon hit lands, for its sparks: slash, thrust or blunt.</summary>
     private static string BlowOf(Fighter actor, DamageType type) => type switch
     {
         DamageType.Piercing => "thrust",
@@ -754,20 +751,20 @@ public partial class ExploreScreen
         _ => actor?.WeaponKind is WeaponKind.Polearm or WeaponKind.Dagger ? "thrust" : "slash",
     };
 
-    /// <summary>Whether someone's on the ground (knocked down), so a flinch would stand them up.</summary>
+    /// <summary>Whether a fighter is knocked down, so a flinch would stand them up.</summary>
     private bool Prone(Fighter fighter) => _battle.Has(fighter, ConditionId.Prone);
 
-    /// <summary>Plays a combat sound, panned by where it happens on the screen.</summary>
+    /// <summary>Plays a combat sound, panned by its screen position.</summary>
     private void Play(string key, WalkerSprite where, float volume = 1f)
     {
         float pan = where is null ? 0f : MathHelper.Clamp((_camera.ToScreen(where.Position).X / LegendQuestGame.ScreenWidth - 0.5f) * 1.2f, -0.8f, 0.8f);
         _audio.PlayCombat(key, pan, volume);
     }
 
-    /// <summary>Where someone's numbers and words start: a little over their head.</summary>
+    /// <summary>Where a fighter's numbers and words start: a little above the head.</summary>
     private static Vector2 NumbersAt(WalkerSprite walker) => HeadOf(walker) - new Vector2(0f, NumbersRise);
 
-    /// <summary>Pops up a callout over someone: over their nameplate, kept off everyone else's, and waiting while the banner's up (DamagePopups.Word).</summary>
+    /// <summary>Shows a callout over a fighter: above their nameplate, kept off others, and waiting while the banner is up (DamagePopups.Word).</summary>
     private void Callout(WalkerSprite walker, string text, Color colour)
     {
         string id = null;
@@ -776,16 +773,16 @@ public partial class ExploreScreen
         _popups.Word(NumbersAt(walker), text, colour, id);
     }
 
-    /// <summary>Where someone's chest is: where blows land and motes rise from.</summary>
+    /// <summary>A sprite's chest position: where hits land and motes rise from.</summary>
     private static Vector2 ChestOf(WalkerSprite walker) => walker.Position - new Vector2(0f, walker.Size.Y * ChestShare);
 
-    /// <summary>Writes a line in the log, in the colour of whoever did it: bone for yours, soft red for a foe's, gold for the fight's own.</summary>
+    /// <summary>Writes a log line colored by who did it: bone for yours, soft red for foes, gold for the fight itself.</summary>
     private void Say(string line, Fighter actor) => _log.Add(line, LineColour(actor));
 
-    /// <summary>The colour a line's written in, by whose it is.</summary>
+    /// <summary>Log line color by who did it.</summary>
     private static Color LineColour(Fighter actor) => actor is null ? Palette.Gold : actor.Side == Side.Foes ? CombatStyle.FoeLine : Palette.Bone;
 
-    /// <summary>The combat sounds the cues play by name (CombatSounds has the families and the schools).</summary>
+    /// <summary>Combat sound names used by the cues (CombatSounds has the families and schools).</summary>
     private static class SoundKeys
     {
         public const string Crit = "crit", Block = "block", Dodge = "dodge", Miss = "miss", Heal = "heal", Buff = "buff", Debuff = "debuff";

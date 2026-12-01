@@ -12,41 +12,41 @@ using LegendQuest.Story;
 namespace LegendQuest.World;
 
 /// <summary>
-/// Reads a zone file out of Content/Zones and turns it into a ZoneDefinition, checking everything on the way.
+/// Reads a zone file from Content/Zones into a ZoneDefinition, checking everything along the way.
 /// </summary>
 /// <remarks>
-/// The tile maps' loader grown into side-on rooms (the maps are tools/rooms/legacy now, the
-/// converter's input). The format's in tools/rooms/zonefile.py, which the room tools read it with
-/// and the converter writes it with, and in 12-rooms §4: a [zone] header, then a [room id] section
-/// a room, each its settings and then its objects. The file's in canvas pixels, and everything it
-/// says is divided by ZoneCatalog.RoomScale once, here, so the rooms come out in world pixels.
-/// Every line gets trimmed, and anything wrong throws with the file and the line, as the maps'
-/// loader did, and ZoneCatalog reads every zone at startup, so a mistake shows up right away.
+/// The old tile map loader extended to side-on rooms (the maps are now tools/rooms/legacy, the
+/// converter's input). The format is in tools/rooms/zonefile.py, which the room tools read and the
+/// converter writes, and in 12-rooms §4: a [zone] header, then a [room id] section per room, each
+/// with its settings then its objects. The file is in canvas pixels, and everything is divided by
+/// ZoneCatalog.RoomScale once, here, so rooms come out in world pixels. Every line is trimmed, and
+/// anything wrong throws with the file and line like the old map loader did. ZoneCatalog reads
+/// every zone at startup, so mistakes show up right away.
 /// </remarks>
 public static class ZoneLoader
 {
     /// <summary>Where Content.mgcb copies the zone files, relative to the game.</summary>
     private const string Folder = "Content/Zones/";
 
-    /// <summary>The spawn every zone needs, where the party arrives when nothing says otherwise.</summary>
+    /// <summary>The spawn every zone needs. The party arrives here when nothing else is specified.</summary>
     public const string StartSpawn = "start";
 
-    /// <summary>How tall every room is, in canvas pixels.</summary>
+    /// <summary>Room height in canvas pixels.</summary>
     private const int CanvasHeight = 900;
 
-    /// <summary>One tile of the strip, in canvas pixels: 16 art pixels at 4x.</summary>
+    /// <summary>Tile strip tile size in canvas pixels: 16 art pixels at 4x.</summary>
     private const int CanvasTile = 64;
 
-    /// <summary>The narrowest and widest a room can be, in canvas pixels: one screen to three.</summary>
+    /// <summary>Min and max room width in canvas pixels: one to three screens.</summary>
     private const int NarrowestRoom = 1600, WidestRoom = 4800;
 
-    /// <summary>How wide a fight stands when the room doesn't say, in canvas pixels: the middle screen.</summary>
+    /// <summary>Default fight area width in canvas pixels when the room doesn't say: the middle screen.</summary>
     private const float DefaultFight = 1600f;
 
-    /// <summary>A tile strip's empty cell, which only detail rows may have.</summary>
+    /// <summary>An empty tile strip cell. Only detail rows can have it.</summary>
     private const char Empty = '.';
 
-    /// <summary>Starts a comment, outside double quotes.</summary>
+    /// <summary>Starts a comment when outside double quotes.</summary>
     private const char Comment = ';';
 
     private static readonly string[] ZoneSettings = { "id", "name", "world", "music", "region", "danger" };
@@ -60,9 +60,9 @@ public static class ZoneLoader
     private static readonly string[] LifeKinds = { "gulls", "clouds", "smoke", "flag", "shimmer", "leaves", "motes", "ash", "candle" };
 
     /// <summary>Reads and checks one zone.</summary>
-    /// <param name="id">The zone, which is also its file name without the .txt.</param>
-    /// <returns>The zone. An exit or door into another zone doesn't know its room yet: ZoneCatalog fills that in.</returns>
-    /// <exception cref="InvalidOperationException">If the file is wrong in any way. The message says where.</exception>
+    /// <param name="id">The zone id, which is also its file name without .txt.</param>
+    /// <returns>The zone. Exits and doors into other zones don't know their room yet; ZoneCatalog fills that in.</returns>
+    /// <exception cref="InvalidOperationException">If anything in the file is wrong. The message says where.</exception>
     public static ZoneDefinition Load(string id)
     {
         string text;
@@ -73,8 +73,7 @@ public static class ZoneLoader
         return new ZoneReader(id).Read(text);
     }
 
-    /// <summary>The name a badge has in a zone file: its own in lower case, with a hyphen between words (StairUp is stair-up).</summary>
-    /// <param name="badge">The badge.</param>
+    /// <summary>A badge's zone file name: lower case with hyphens between words (StairUp is stair-up).</summary>
     private static string BadgeName(BadgeKind badge)
     {
         string name = badge.ToString();
@@ -89,23 +88,23 @@ public static class ZoneLoader
 
     /// <summary>An error about one line of a zone file.</summary>
     /// <param name="file">The file, as Zones/docks.txt.</param>
-    /// <param name="line">The line, counting from 1.</param>
+    /// <param name="line">Line number, from 1.</param>
     /// <param name="message">What's wrong.</param>
     internal static InvalidOperationException Fail(string file, int line, string message) => new($"{file} line {line}: {message}.");
 
-    /// <summary>An error about a zone file as a whole, or a room in it.</summary>
+    /// <summary>An error about a whole zone file, or a room in it.</summary>
     internal static InvalidOperationException Fail(string where, string message) => new($"{where}: {message}.");
 
-    /// <summary>Where an exit or a door goes, as the file says it: a place and a spawn, back, or locked.</summary>
+    /// <summary>An exit or door destination as written in the file: a place and spawn, back, or locked.</summary>
     private sealed record Target(string Place, string Spawn, bool Back, bool Locked);
 
-    /// <summary>An exit read off its line, before the zone's rooms are all known.</summary>
+    /// <summary>An exit read from its line, before all the zone's rooms are known.</summary>
     private sealed record ExitLine(int Line, string Id, ExitSide Side, float X, Target To, string Label, string Why, bool Travel, MapPresence Presence);
 
-    /// <summary>A door read off its line, before the room's floor and the zone's rooms are known.</summary>
+    /// <summary>A door read from its line, before the room's floor and the zone's rooms are known.</summary>
     private sealed record DoorLine(int Line, string Id, float X, Target To, BadgeKind Badge, string Name, string Why, Vector2 Size, MapPresence Presence);
 
-    /// <summary>One zone file being read, line by line.</summary>
+    /// <summary>Reads one zone file, line by line.</summary>
     private sealed class ZoneReader
     {
         private readonly string _id;
@@ -150,7 +149,7 @@ public static class ZoneLoader
             return Build();
         }
 
-        /// <summary>A [zone] or [room id] line.</summary>
+        /// <summary>Handles a [zone] or [room id] line.</summary>
         private void Section(int line, string text)
         {
             if (text[^1] != ']') throw Fail(_file, line, "a section name has no closing ]");
@@ -174,7 +173,7 @@ public static class ZoneLoader
             _rooms.Add(_room);
         }
 
-        /// <summary>A key = value line in [zone].</summary>
+        /// <summary>Handles a key = value line in [zone].</summary>
         private void Setting(ZoneLine line)
         {
             if (line.Body is null || line.Head.Count != 1) throw line.Fail("a [zone] line is key = value");
@@ -207,41 +206,41 @@ public static class ZoneLoader
             }
         }
 
-        /// <summary>Checks [zone] set what every zone needs, before the first room.</summary>
+        /// <summary>Checks [zone] set everything a zone needs, before the first room.</summary>
         private void CheckZoneSettings()
         {
             foreach (string key in RequiredZoneSettings)
                 if (!_settings.ContainsKey(key)) throw Fail(_file, $"[zone] doesn't set {key}");
         }
 
-        /// <summary>Notes an id, which has to be unique in the zone. Spawns have their own names, kept apart.</summary>
+        /// <summary>Registers an id, which must be unique in the zone. Spawns have their own separate names.</summary>
         public void Claim(ZoneLine line, string id)
         {
             line.ReadWord(id, "an id");
             if (!_ids.TryAdd(id, line.Line)) throw line.Fail($"there's already something called {id} in this zone (line {_ids[id]})");
         }
 
-        /// <summary>Notes a spawn's name, which has to be unique in the zone.</summary>
+        /// <summary>Registers a spawn name, which must be unique in the zone.</summary>
         public void ClaimSpawn(ZoneLine line, string name)
         {
             line.ReadWord(name, "a spawn's name");
             if (!_spawns.TryAdd(name, line.Line)) throw line.Fail($"there's already a spawn called {name} in this zone (line {_spawns[name]})");
         }
 
-        /// <summary>Notes the zone's waypoint. There can be one, since the world map picks a waypoint by its zone.</summary>
+        /// <summary>Registers the zone's waypoint. Only one is allowed, since the world map picks a waypoint by zone.</summary>
         public void ClaimWaypoint(ZoneLine line)
         {
             if (_waypointLine != 0) throw line.Fail($"there's already a waypoint in this zone (line {_waypointLine})");
             _waypointLine = line.Line;
         }
 
-        /// <summary>The zone's file, as the errors call it.</summary>
+        /// <summary>The zone's file name, as used in errors.</summary>
         public string File => _file;
 
-        /// <summary>The zone's id, for its rooms' default paint.</summary>
+        /// <summary>The zone id, for its rooms' default paint path.</summary>
         public string Id => _id;
 
-        /// <summary>Puts the zone together: its rooms, with their exits and doors pointed at a room of theirs or another zone.</summary>
+        /// <summary>Builds the zone: its rooms, with exits and doors pointed at one of its rooms or another zone.</summary>
         private ZoneDefinition Build()
         {
             var rooms = new List<RoomDefinition>();
@@ -295,7 +294,7 @@ public static class ZoneLoader
             };
         }
 
-        /// <summary>Where a way out goes: a room of this zone (looked for first), another zone (whose room ZoneCatalog finds), back, or nowhere.</summary>
+        /// <summary>Where an exit leads: a room in this zone (checked first), another zone (ZoneCatalog finds the room), back, or nowhere.</summary>
         private (string Zone, string Room, string Spawn) Resolve(int line, Target to)
         {
             if (to.Locked) return (null, null, null);
@@ -309,7 +308,7 @@ public static class ZoneLoader
         }
     }
 
-    /// <summary>One room being read: its settings first, then its objects.</summary>
+    /// <summary>Reads one room: settings first, then objects.</summary>
     private sealed class RoomReader
     {
         private readonly ZoneReader _zone;
@@ -359,7 +358,7 @@ public static class ZoneLoader
 
         private string Where => $"{_zone.File}: room {Id}";
 
-        /// <summary>A line in the room's section: a setting or an object.</summary>
+        /// <summary>A line in the room section: a setting or an object.</summary>
         public void Line(ZoneLine line)
         {
             if (Array.IndexOf(RoomSettings, line.Key) >= 0)
@@ -371,7 +370,7 @@ public static class ZoneLoader
             else throw line.Fail($"a room has no setting or object called {line.Key}");
         }
 
-        /// <summary>The room's width, which a position needs to be checked against, so it has to come first.</summary>
+        /// <summary>The room width, needed to check positions, so it has to come first.</summary>
         private int NeedWidth(ZoneLine line, string what) => _width != 0 ? _width : throw line.Fail($"width has to come before {what}");
 
         private void CheckX(ZoneLine line, float x, string what = "x")
@@ -500,7 +499,7 @@ public static class ZoneLoader
             }
         }
 
-        /// <summary>The floor's points, x y pairs between commas, checked to be a simple polygon in the room.</summary>
+        /// <summary>The floor's points (x y pairs separated by commas), checked to be a simple polygon inside the room.</summary>
         private List<Vector2> ReadFloor(ZoneLine line, string value)
         {
             int width = NeedWidth(line, "the floor");
@@ -519,7 +518,7 @@ public static class ZoneLoader
             return points;
         }
 
-        /// <summary>A row of the tile strip, one character a tile, every one of them in the legend.</summary>
+        /// <summary>A tile strip row, one character per tile, each in the legend.</summary>
         private void ReadRow(ZoneLine line, string key, string value)
         {
             int cells = NeedWidth(line, $"a {key}") / CanvasTile;
@@ -575,7 +574,7 @@ public static class ZoneLoader
                     return;
             }
 
-            // Everything else is <kind> <id> = ..., though a light's id can be left out.
+            // Everything else is kind id = ..., though a light's id is optional.
             if (kind == "light" ? line.Head.Count > 2 : line.Head.Count != 2)
                 throw line.Fail(kind == "light" ? "a light is light [id] = x y reach [strength]" : $"a {kind} line is {kind} <id> = ...");
             string id = line.Head.Count > 1 ? line.Head[1] : null;
@@ -645,7 +644,7 @@ public static class ZoneLoader
             _life.Add(new RoomLife(kind, new BoundingRectangle(W(box[0]), W(box[1]), W(box[2] - box[0]), W(box[3] - box[1]))));
         }
 
-        /// <summary>Where a way out goes: room spawn, zone spawn, back or locked.</summary>
+        /// <summary>Where an exit leads: room spawn, zone spawn, back or locked.</summary>
         private static Target ReadTarget(ZoneLine line, string text)
         {
             string[] words = text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
@@ -727,7 +726,7 @@ public static class ZoneLoader
             DoorLines.Add(door);
         }
 
-        /// <summary>How big a door's box is when its line doesn't say, by its badge, in world pixels: a gate or the palace's door 300 canvas pixels square, a stair 160 by 120, anything else 120 by 200.</summary>
+        /// <summary>Default door box size by badge when its line doesn't say, in world pixels: a gate or the palace door is 300 canvas pixels square, a stair 160 by 120, anything else 120 by 200.</summary>
         private static Vector2 DefaultSize(BadgeKind badge) => badge switch
         {
             BadgeKind.Gate or BadgeKind.Crown => W(300f, 300f),
@@ -768,7 +767,7 @@ public static class ZoneLoader
             _lights.Add(new MapLight(W(x, y), W(reach), strength, id));
         }
 
-        /// <summary>Someone standing in the room: one of the cast, someone off a sheet or a look, or a creature, as the tile maps had them.</summary>
+        /// <summary>Someone standing in the room: a cast member, a sheet or look person, or a creature, like on the old maps.</summary>
         private MapNpc ReadNpc(ZoneLine line, string id, Vector2 feet, float canvasX)
         {
             string castId = line.Text("cast"), sheet = line.Text("sheet"), seed = line.Text("look"), creatureId = line.Text("creature");
@@ -845,7 +844,7 @@ public static class ZoneLoader
             return new MapNpc(id, name, feet, facing, sheet, castId, look, creatureId, lines, talk, W(wander), presence, aboard, walks, badge);
         }
 
-        /// <summary>A chest, sign, lever or waypoint, which looks like the prop of its kind unless look says otherwise.</summary>
+        /// <summary>A chest, sign, lever or waypoint. Looks like its kind's prop unless look says otherwise.</summary>
         private MapInteractable ReadThing(ZoneLine line, string kindName, string id, Vector2 feet)
         {
             var kind = Enum.Parse<InteractableKind>(kindName, ignoreCase: true);
@@ -908,7 +907,7 @@ public static class ZoneLoader
             };
         }
 
-        /// <summary>Checks the room has everything it needs, and builds it. Its exits and doors come once the zone's rooms are all read.</summary>
+        /// <summary>Checks the room has everything it needs and builds it. Its exits and doors are added once all the zone's rooms are read.</summary>
         public void Finish()
         {
             if (_width == 0) throw Fail(Where, "it doesn't set width");
@@ -989,10 +988,10 @@ public static class ZoneLoader
         }
     }
 
-    /// <summary>Checks a floor is a polygon the walking can trust: three points or more, with area, none repeated, and no two edges crossing.</summary>
+    /// <summary>Checks a floor is a polygon the walking code can trust: three or more points, nonzero area, no repeats, and no crossing edges.</summary>
     private static class Polygon
     {
-        /// <summary>What's wrong with the polygon, or null if it's a simple one.</summary>
+        /// <summary>What's wrong with the polygon, or null if it's simple.</summary>
         public static string Problem(List<Vector2> points)
         {
             int n = points.Count;
@@ -1023,14 +1022,14 @@ public static class ZoneLoader
             return null;
         }
 
-        /// <summary>Which side of a to b the point c is: above 0 to the left, below 0 to the right, 0 on the line.</summary>
+        /// <summary>Which side of a-to-b the point c is on: positive is left, negative is right, 0 is on the line.</summary>
         private static float Turn(Vector2 a, Vector2 b, Vector2 c) => (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
 
-        /// <summary>Whether c lies on the segment a to b, given it's on the line through them.</summary>
+        /// <summary>Whether c is on segment a-b, given it's on the line through them.</summary>
         private static bool Within(Vector2 a, Vector2 b, Vector2 c) =>
             c.X >= MathF.Min(a.X, b.X) && c.X <= MathF.Max(a.X, b.X) && c.Y >= MathF.Min(a.Y, b.Y) && c.Y <= MathF.Max(a.Y, b.Y);
 
-        /// <summary>Whether the segments a to b and c to d touch or cross.</summary>
+        /// <summary>Whether segments a-b and c-d touch or cross.</summary>
         private static bool Cross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
         {
             float t1 = Turn(a, b, c), t2 = Turn(a, b, d), t3 = Turn(c, d, a), t4 = Turn(c, d, b);

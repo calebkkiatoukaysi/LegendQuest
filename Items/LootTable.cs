@@ -4,40 +4,38 @@ using System.Collections.Generic;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// What a foe or a fight can give up: some gold between two numbers, anything it always has, and a
-/// few weighted draws.
+/// What a foe or fight can drop: gold in a range, guaranteed items, and a few weighted draws.
 /// </summary>
 /// <remarks>
-/// Each draw picks one of Drops with a chance in proportion to its weight, and a drop of Nothing is
-/// a draw that finds nothing, which is how a Hollowed only sometimes has a shard on it. It takes its
-/// Random, so a seeded one gives the same loot every time.
+/// Each draw picks one of Drops weighted by chance. A Nothing drop is an empty draw, which is how a
+/// Hollowed only sometimes has a shard. Takes a Random, so a seeded one gives the same loot every time.
 /// </remarks>
 public sealed class LootTable
 {
-    /// <summary>A drop that's no item at all: weight it to make the others rarer.</summary>
+    /// <summary>An empty drop. Give it weight to make the others rarer.</summary>
     public const string Nothing = null;
 
-    /// <summary>What the encounters and the enemies call it.</summary>
+    /// <summary>Id used by encounters and enemies.</summary>
     public required string Id { get; init; }
 
-    /// <summary>What a draw can find, each with its weight: one weighted 3 comes up three times as often as one weighted 1.</summary>
+    /// <summary>Possible draws with weights. Weight 3 comes up three times as often as weight 1.</summary>
     public IReadOnlyList<(string Item, int Weight)> Drops { get; init; } = Array.Empty<(string, int)>();
 
-    /// <summary>How many draws it makes from Drops.</summary>
+    /// <summary>How many draws from Drops.</summary>
     public int Rolls { get; init; }
 
-    /// <summary>The least gold it gives.</summary>
+    /// <summary>Minimum gold.</summary>
     public int GoldMin { get; init; }
 
-    /// <summary>The most gold it gives.</summary>
+    /// <summary>Maximum gold.</summary>
     public int GoldMax { get; init; }
 
-    /// <summary>Items it always gives, by id, on top of the draws: a boss's prize.</summary>
+    /// <summary>Items always given on top of the draws, by id. Like a boss's prize.</summary>
     public IReadOnlyList<string> Always { get; init; } = Array.Empty<string>();
 
-    /// <summary>Rolls for what it gives up.</summary>
-    /// <param name="random">Where the rolls come from.</param>
-    /// <returns>The gold, then Always and whatever the draws found, in that order.</returns>
+    /// <summary>Rolls the loot.</summary>
+    /// <param name="random">Source of the rolls.</param>
+    /// <returns>The gold, then Always and the drawn items, in that order.</returns>
     public LootResult Roll(Random random)
     {
         int totalWeight = 0;

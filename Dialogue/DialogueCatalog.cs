@@ -10,16 +10,16 @@ using LegendQuest.World;
 namespace LegendQuest.Dialogue;
 
 /// <summary>
-/// Every conversation in the game, by id, and who on a map has which.
+/// Every conversation in the game by id, and which map characters have which.
 /// </summary>
 /// <remarks>
-/// Checked all at once when the game starts, after the maps, so a typo in any script stops the
-/// game right there instead of halfway through a scene, and a script that sends you to a map or a
-/// spawn that isn't there, or has a line said by nobody the game knows, is caught too. Talking to
-/// someone plays their first script in this list that can start, so a later one for the same person
-/// goes after the earlier ones. The list is the hand-written table, in its order, then every
-/// generated script the table doesn't already hold, in the story files' order; one compiled to
-/// replace a hand-written script goes in the table at that script's place, so the order holds.
+/// All checked at startup after the maps, so a typo in any script stops the game right there
+/// instead of mid-scene. Also catches scripts that send you to a missing map or spawn, or have a
+/// line from a speaker the game doesn't know. Talking to someone plays their first script in this
+/// list that can start, so later ones for the same person come after earlier ones. The list is the
+/// hand-written table in order, then every generated script not already in it, in story file
+/// order. A compiled script that replaces a hand-written one takes its place in the table, so the
+/// order holds.
 /// </remarks>
 public static class DialogueCatalog
 {
@@ -34,12 +34,11 @@ public static class DialogueCatalog
         StoryPrologueAct1.A1_C1_01_Gulls_After,
         StoryPrologueAct1.A1_C1_02,
 
-        // Brisk's pay for the tollroad, ahead of his chapter lines so it wins wherever he's standing.
+        // Brisk's tollroad payment, before his chapter lines so it wins wherever he's standing.
         SideQuests.TollroadReturn,
 
-        // The later chapters' lines for people who already had some, ahead of their old ones so
-        // they win while they can start: Fennick's pay, Tamsin and Lark once you're back from the
-        // Mirewood, and Brisk out at Thornbridge.
+        // Later chapter lines for people who already had some, before their old ones so they win while
+        // they can start: Fennick's payment, Tamsin and Lark after the Mirewood, and Brisk at Thornbridge.
         Act1Chapter2.FennickPays,
         Act1Chapter2.FennickAfterPay,
         Act1Chapter2.TamsinBack,
@@ -49,7 +48,7 @@ public static class DialogueCatalog
         Act1Chapter3.BriskCamp,
         Act1Chapter3.BriskAfterRaid,
 
-        // The class trainers (10-classes.md §5.2), ahead of their old lines so they win once they teach.
+        // The class trainers (10-classes.md section 5.2), before their old lines so they win once they teach.
         Trainers.Hale,
         Trainers.HaleAgain,
         Trainers.WatchTrialAfter,
@@ -108,7 +107,7 @@ public static class DialogueCatalog
         Townspeople.Hesper,
         Townspeople.HesperAfter,
 
-        // The side quests' scenes: the ones a trigger or a fight starts, and the people only a quest gives lines to.
+        // Side quest scenes: ones a trigger or fight starts, and people who only have quest lines.
         SideQuests.WidowPosts,
         SideQuests.WidowBrat,
         SideQuests.CellarDark,
@@ -183,7 +182,7 @@ public static class DialogueCatalog
         Companions.KaelKnights,
         Companions.BrannockJoined,
 
-        // The companions' classes (10-classes.md §5.3), after all their other talks.
+        // The companions' classes (10-classes.md section 5.3), after all their other talks.
         Trainers.Brannock,
         Trainers.BrannockAgain,
         Trainers.Mira,
@@ -192,13 +191,13 @@ public static class DialogueCatalog
         Trainers.KaelAgain,
     };
 
-    /// <summary>Every script, in the order talking to someone looks through them: Table, then the generated scripts it doesn't hold.</summary>
+    /// <summary>Every script, in the order talking to someone checks them: Table, then the generated scripts not in it.</summary>
     private static readonly IReadOnlyList<DialogueScript> Registered = Register();
 
     private static readonly Dictionary<string, DialogueScript> ById = new();
 
-    /// <summary>Indexes every script by id, so the maps can check the ones they name while they're read.</summary>
-    /// <remarks>Throws on purpose if two have the same id, or if one's missing: a field read before the class that holds it had set it.</remarks>
+    /// <summary>Indexes every script by id so maps can check the ones they name while loading.</summary>
+    /// <remarks>Throws on purpose if two share an id, or one is missing (a field read before its class had set it).</remarks>
     static DialogueCatalog()
     {
         foreach (DialogueScript script in Registered)
@@ -208,13 +207,12 @@ public static class DialogueCatalog
         }
     }
 
-    /// <summary>Checks every script can be played as written, that everyone who says a line is someone, that every cue can play where its script happens, and that every change to a fight is in one of its interludes.</summary>
+    /// <summary>Checks every script can be played, every speaker exists, every cue can play where its script happens, and every fight change is in one of that fight's interludes.</summary>
     /// <remarks>
-    /// Throws on purpose. Call it after ZoneCatalog.LoadAll, since it checks where a Travel goes and
-    /// who's in the zones (which have every spawn and everyone their old maps had). A cue that can't
-    /// play (its words wrong, a spawn its zone hasn't got, someone who can't be there) throws in a
-    /// debug build, with every such cue in the message, and in a release build goes in the error log
-    /// instead, and CutsceneDirector skips it when it comes.
+    /// Throws on purpose. Call after ZoneCatalog.LoadAll, since it checks Travel targets and who's in
+    /// the zones (which have every spawn and person their old maps had). A cue that can't play (bad
+    /// words, a missing spawn, someone who can't be there) throws in a debug build with every such cue
+    /// in the message. In a release build it goes to the error log and CutsceneDirector skips it.
     /// </remarks>
     public static void ValidateAll()
     {
@@ -232,13 +230,13 @@ public static class DialogueCatalog
         Report(faults);
     }
 
-    /// <summary>A script by id.</summary>
+    /// <summary>Gets a script by id.</summary>
     /// <param name="id">Its id.</param>
-    /// <returns>The script, or null if there's none called that.</returns>
+    /// <returns>The script, or null if there's none with that id.</returns>
     public static DialogueScript Get(string id) => ById.GetValueOrDefault(id ?? string.Empty);
 
-    /// <summary>What someone on a map has to say with these flags set: their first script that can start, or null.</summary>
-    /// <param name="npcId">Who, by their id on the map.</param>
+    /// <summary>A map character's first script that can start with these flags set, or null.</summary>
+    /// <param name="npcId">Their id on the map.</param>
     /// <param name="flags">The game's flags.</param>
     public static DialogueScript For(string npcId, ISet<string> flags)
     {
@@ -247,8 +245,8 @@ public static class DialogueCatalog
         return null;
     }
 
-    /// <summary>Whether someone on a map has any conversation at all, whatever the flags.</summary>
-    /// <param name="npcId">Who, by their id on the map.</param>
+    /// <summary>Whether a map character has any conversation at all, ignoring flags.</summary>
+    /// <param name="npcId">Their id on the map.</param>
     public static bool Any(string npcId)
     {
         foreach (DialogueScript script in Registered)
@@ -256,8 +254,8 @@ public static class DialogueCatalog
         return false;
     }
 
-    /// <summary>The table, then every generated script that isn't in it already, each in its own order.</summary>
-    /// <remarks>By reference, not by id: a generated script slotted into the table is the same one, and a hand-written one with a generated one's id is two scripts called the same, which the index throws on.</remarks>
+    /// <summary>The table, then every generated script not already in it, each in its own order.</summary>
+    /// <remarks>Compared by reference, not id. A generated script placed in the table is the same object, and a hand-written one with a generated one's id is a duplicate, which the index throws on.</remarks>
     private static DialogueScript[] Register()
     {
         var registered = new List<DialogueScript>(Table);
@@ -267,7 +265,7 @@ public static class DialogueCatalog
         return registered.ToArray();
     }
 
-    /// <summary>The id of everyone a zone puts down, and the cast id of any of them who's one of the cast.</summary>
+    /// <summary>The id of everyone a zone places, plus the cast id of any who are cast members.</summary>
     private static HashSet<string> PeopleInZones()
     {
         var people = new HashSet<string>();
@@ -285,8 +283,8 @@ public static class DialogueCatalog
         return people;
     }
 
-    /// <summary>Throws if a line's said by nobody the game knows: not an origin, the cast, one of Speakers, someone in a zone, or the voice of an origin or one of the cast.</summary>
-    /// <remarks>Without it a typo in a speaker plays as a blank face with the id for a name.</remarks>
+    /// <summary>Throws if a line's speaker is unknown: not an origin, a cast member, one of Speakers, someone in a zone, or the voice of an origin or cast member.</summary>
+    /// <remarks>Without this a speaker typo shows as a blank face with the id as the name.</remarks>
     private static void CheckSpeakers(DialogueScript script, HashSet<string> onMaps)
     {
         for (int i = 0; i < script.Nodes.Count; i++)
@@ -302,8 +300,8 @@ public static class DialogueCatalog
         }
     }
 
-    /// <summary>Notes every cue in a script that can't play: its words, and if the script's in a zone, the spawns and the people they name.</summary>
-    /// <remarks>A script that isn't in a zone (the creation screen's) only has its words checked. There's nobody on its stage, so what a cue does to the people on one does nothing there.</remarks>
+    /// <summary>Records every cue in a script that can't play: its words, and if the script is in a zone, the spawns and people it names.</summary>
+    /// <remarks>A script outside a zone (the creation screen's) only gets its words checked. There's nobody on its stage, so cues on people do nothing there.</remarks>
     private static void CheckStaging(DialogueScript script, List<string> faults)
     {
         Staging stage = null;
@@ -330,7 +328,7 @@ public static class DialogueCatalog
         Check("the closing", script.Closing);
     }
 
-    /// <summary>Throws with every cue that can't play, in a debug build; writes each to the error log in a release one.</summary>
+    /// <summary>Throws with every cue that can't play in a debug build, or writes each to the error log in release.</summary>
     private static void Report(List<string> faults)
     {
         if (faults.Count == 0) return;
@@ -341,7 +339,7 @@ public static class DialogueCatalog
 #endif
     }
 
-    /// <summary>Every effect in a script, its lines' and its options'.</summary>
+    /// <summary>Every effect in a script, from its lines and options.</summary>
     private static List<DialogueEffect> EffectsIn(DialogueScript script)
     {
         var effects = new List<DialogueEffect>();
@@ -353,7 +351,7 @@ public static class DialogueCatalog
         return effects;
     }
 
-    /// <summary>Every script that's some fight's interlude, by its id, with the fights it's an interlude in.</summary>
+    /// <summary>Every script that's an interlude in some fight, by id, with the fights it's an interlude in.</summary>
     private static Dictionary<string, List<EncounterDefinition>> Interludes()
     {
         var interludes = new Dictionary<string, List<EncounterDefinition>>();
@@ -369,7 +367,7 @@ public static class DialogueCatalog
         return interludes;
     }
 
-    /// <summary>Throws if a script changes a fight (support-off, fight-add, fight-guest) and isn't the interlude of a wave in one, or stands down a support that a fight it's an interlude in hasn't got.</summary>
+    /// <summary>Throws if a script changes a fight (support-off, fight-add, fight-guest) but isn't an interlude of a wave in one, or turns off a support that fight doesn't have.</summary>
     /// <remarks>What fight-add and fight-guest bring in is checked with the effect itself (DialogueEffect.Problem).</remarks>
     private static void CheckFightOrders(DialogueScript script, Dictionary<string, List<EncounterDefinition>> interludes)
     {
@@ -390,7 +388,7 @@ public static class DialogueCatalog
         }
     }
 
-    /// <summary>Throws if a script travels somewhere that isn't a zone, or onto a spawn it hasn't got.</summary>
+    /// <summary>Throws if a script travels to a zone or spawn that doesn't exist.</summary>
     private static void CheckTravel(DialogueScript script)
     {
         foreach (DialogueEffect effect in EffectsIn(script))
@@ -406,18 +404,17 @@ public static class DialogueCatalog
     }
 
     /// <summary>
-    /// Who and what can be in a script's zone, for checking its cues one after another: everyone the
-    /// zone's rooms put down, by their id and their cast id, their props and the things in them, and
-    /// whoever the cues so far have brought on.
+    /// Who and what can be in a script's zone, for checking its cues in order: everyone the zone's rooms
+    /// place (by id and cast id), their props and what's in them, and anyone earlier cues brought on.
     /// </summary>
     /// <remarks>
-    /// Someone can be there if they're the party or both of you, one of the origins (you, the
-    /// Soul-Bound, or a companion who might be in the party), anyone the zone puts down whether
-    /// they're there yet or not, or someone an earlier place or echo cue brought on: one of the cast
-    /// or the creatures, or their copies (place guard x4 brings on guard-1 to guard-4). A group's
-    /// name is everyone with that id or cast id and its copies, and so is its plural (royal-guards is
-    /// every royal-guard). It goes in the script's order, not the order it's played in, so a cue on
-    /// one branch sees whoever the cues above it on any branch brought on.
+    /// Someone can be there if they're the party or both, an origin (you, the Soul-Bound, or a
+    /// companion who might be in the party), anyone the zone places whether they've appeared yet or
+    /// not, or someone an earlier place or echo cue brought on (a cast member, a creature, or their
+    /// copies: place guard x4 brings on guard-1 to guard-4). A group name covers everyone with that id
+    /// or cast id and their copies, and so does its plural (royal-guards is every royal-guard). It goes
+    /// in script order, not play order, so a cue on one branch sees anyone brought on above it on any
+    /// branch.
     /// </remarks>
     private sealed class Staging
     {
@@ -428,7 +425,7 @@ public static class DialogueCatalog
         private readonly HashSet<string> _groups = new();
         private readonly HashSet<string> _held = new();
 
-        /// <summary>Starts from what the zone's rooms put down.</summary>
+        /// <summary>Starts with what the zone's rooms place.</summary>
         public Staging(ZoneDefinition zone)
         {
             _zone = zone;
@@ -448,7 +445,7 @@ public static class DialogueCatalog
             }
         }
 
-        /// <summary>Why a cue can't play in the zone, or null if it can. Whoever a place or an echo brings on, and whatever a hold puts in someone's hand, are kept for the cues after it.</summary>
+        /// <summary>Why a cue can't play in the zone, or null if it can. Remembers who a place or echo brings on and what a hold puts in someone's hand, for later cues.</summary>
         public string Problem(StageDirection cue)
         {
             switch (cue.Verb)
@@ -508,13 +505,13 @@ public static class DialogueCatalog
             }
         }
 
-        /// <summary>Whether someone with this id can be in the zone: the party, both of you, an origin, anyone it puts down, anyone brought on, a group, or a group's plural.</summary>
+        /// <summary>Whether someone with this id can be in the zone: the party, both, an origin, anyone placed or brought on, a group, or a group's plural.</summary>
         private bool IsActor(string id) =>
             id is StageDirection.Party or StageDirection.Both || Origins.Exists(id) || _people.Contains(id) || _brought.Contains(id)
             || _groups.Contains(id) || id.EndsWith('s') && (_people.Contains(id[..^1]) || _groups.Contains(id[..^1]));
 
-        /// <summary>Makes sure someone's on: anyone who can be there already is, and one of the cast or the creatures is brought on. Copies, numbered from 1, are brought on either way.</summary>
-        /// <returns>False if they can't be there and aren't someone who can be brought on.</returns>
+        /// <summary>Makes sure someone is on stage: anyone who can be there already is, and a cast member or creature gets brought on. Numbered copies (from 1) are brought on either way.</summary>
+        /// <returns>False if they can't be there and can't be brought on.</returns>
         private bool Bring(string id, int copies)
         {
             bool drawn = Cast.Get(id) is CastMember cast && (cast.Look is not null || cast.Sheet is not null) || Creatures.Get(id) is not null;
@@ -530,7 +527,7 @@ public static class DialogueCatalog
             return true;
         }
 
-        /// <summary>What's wrong with a swap: whoever it's on has to be one of the cast with that look (by their own id or the one the map gives them), or else it's an item, whose other pictures Legacy doesn't draw.</summary>
+        /// <summary>What's wrong with a swap: the target must be a cast member with that look (by their own id or map id), or an item, whose other pictures Legacy doesn't draw.</summary>
         private string Swap(StageDirection cue)
         {
             if (KeyItems.Exists(cue.Actor) || _held.Contains(cue.Actor)) return null;
@@ -545,17 +542,17 @@ public static class DialogueCatalog
             return Cast.Get(castId)?.LookCalled(cue.Look) is not null ? null : $"changes {cue.Actor} to a look, {cue.Look}, that they haven't got in the cast";
         }
 
-        /// <summary>Null if someone can be on the map, or why not.</summary>
+        /// <summary>Null if someone can be on the map, otherwise why not.</summary>
         private string Someone(string id) => IsActor(id) ? null : Nobody(id);
 
-        /// <summary>Why a cue naming someone who can't be there can't play.</summary>
+        /// <summary>The error for a cue naming someone who can't be there.</summary>
         private string Nobody(string id) =>
             $"names {id}, who can't be in {_zone.Id}: not the party, an origin, anyone the zone puts down, or one of the cast or the creatures a cue's brought on";
 
-        /// <summary>Why a cue naming something that isn't there can't play.</summary>
+        /// <summary>The error for a cue naming something that isn't there.</summary>
         private string Nothing(string id) => $"names {id}, which isn't anyone who can be in {_zone.Id} or a prop or a thing in it";
 
-        /// <summary>Null if a zone has a spawn by that name, or why not.</summary>
+        /// <summary>Null if the zone has a spawn with that name, otherwise why not.</summary>
         private static string Spawn(string zone, string spawn) =>
             ZoneCatalog.TryResolve(zone, spawn, out _, out _) ? null : $"names the spawn {spawn}, which {zone} hasn't got";
     }

@@ -11,70 +11,67 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The fight's lessons (Story/11-combat.md §7.2), one at a time at the moment each is for: targeting,
-/// the auto attack, your first skill, the cooldowns and the global cooldown, Focus and your class's
-/// way of filling it, the potion, a foe's telegraph, the Soul-Link; and the allies, going down,
-/// walking and the win. Each holds the fight while its card's up, with a gold pulse on what it's about.
+/// Combat tutorial lessons (Story/11-combat.md §7.2), shown one at a time when they're relevant:
+/// targeting, auto attack, first skill, cooldowns and the GCD, Focus and how your class gains it,
+/// potions, telegraphs, the Soul-Link, plus allies, going down, moving and winning. Each one pauses
+/// the fight while its card is up and puts a gold pulse on what it's about.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The tutorial fight at sea teaches them in that order, each when its moment comes and the last has
-/// come and gone: a foe to pick while you've none; the swing once you have; the skill once your
-/// first blow's landed; the cooldowns just after the skill goes off; Focus a moment later, or as soon
-/// as a skill's too dear; the potion the first time you're hurt, or a while after; the telegraph on a
-/// foe's first wind-up, the Soul-Link the first time the sigil fills. Any other fight brings the same
-/// tips the first time their moment comes in it, once a game, like every tip. A lesson whose card
-/// holds the fight (TutorialTip.HoldsFight) still lets the keys and the mouse through, so doing what
-/// it teaches (clicking a foe, pressing 2) puts it away and the fight goes on; so does GOT IT.
+/// The tutorial fight at sea teaches them in that order, each after the previous one is done: pick a
+/// target, then swing, then a skill after your first hit, cooldowns right after the skill, Focus a bit
+/// later (or when a skill costs too much), the potion when you're first hurt, telegraphs on a foe's
+/// first wind-up, and the Soul-Link when the sigil first fills. Other fights show the same tips the
+/// first time they come up, once per game. A card that pauses the fight (TutorialTip.HoldsFight)
+/// still lets input through, so doing what it says (clicking a foe, pressing 2) closes it, as does GOT IT.
 /// </para>
 /// <para>
-/// The proof run keeps tips quiet, but in the tutorial fight it puts its first three lessons up
-/// itself (ProofLessons), takes their shots and does what each says, as a player would
-/// (ExploreScreen.ProofFights).
+/// Tips are silenced in the proof run, but in the tutorial fight it shows the first three lessons
+/// itself (ProofLessons), screenshots them and follows them like a player (ExploreScreen.ProofFights).
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How long after your first skill goes off the cooldowns lesson comes, so the sweep's on the bar; and after that, how long before Focus comes if no skill's too dear by then. Milliseconds of the fight.</summary>
+    /// <summary>Delay after your first skill before the cooldowns lesson (so the sweep is on the bar), then the delay before Focus if no skill is too expensive by then. Fight ms.</summary>
     private const int CooldownLessonAfterMs = 400, FocusLessonAfterMs = 2500;
 
-    /// <summary>How hurt you have to be for the potion lesson, as a share of your hit points, and how long after Focus it comes anyway.</summary>
+    /// <summary>HP fraction that triggers the potion lesson, and how long after Focus it comes anyway.</summary>
     private const float PotionLessonHurt = 0.6f;
     private const int PotionLessonAfterMs = 8000;
 
-    /// <summary>How long after you've a target the skill lesson comes if no swing of yours has landed yet, and how long into a fight the tip about walking waits. Milliseconds.</summary>
+    /// <summary>Delay after targeting before the skill lesson if no swing has landed, and how long into a fight the movement tip waits. In ms.</summary>
     private const int SkillLessonAfterMs = 3000, MoveLessonAfterMs = 12000;
 
-    /// <summary>The lessons the proof run puts up itself in the tutorial fight, in order.</summary>
+    /// <summary>Lessons the proof run shows itself in the tutorial fight, in order.</summary>
     private static readonly string[] ProofLessons = { TutorialCatalog.CombatTarget, TutorialCatalog.CombatAttack, TutorialCatalog.CombatAbility };
 
-    /// <summary>The gold pulse round what a lesson's about: how wide its edge is, how far its glow spreads, and how fast it breathes.</summary>
+    /// <summary>The gold lesson pulse: edge width, glow spread and pulse speed.</summary>
     private const int PulseEdge = 3, PulseSpread = 10;
     private const float PulseRate = 1.6f;
 
-    /// <summary>The lessons done in this fight.</summary>
+    /// <summary>Lessons done in this fight.</summary>
     private readonly HashSet<string> _learned = new();
 
-    /// <summary>The last lesson put in line, so the next waits until it's come up and gone; and the fight's moment it was.</summary>
+    /// <summary>The last lesson queued (the next waits until it has shown and closed), and the fight time it was queued.</summary>
     private string _lessonAsked;
     private float _lessonAskedMs;
 
-    /// <summary>The moments the lessons wait for: when you first had a foe targeted, whether a swing of yours has landed, when your first skill went off (-1 before), and who the lesson that's up is about (a foe winding up, a friend down).</summary>
+    /// <summary>What the lessons wait for: when you first targeted a foe, whether a swing has landed, when your first skill went off (-1 before), and who the current lesson is about (a foe winding up, an ally down).</summary>
     private float _targetedMs = -1f;
     private bool _swingLanded;
     private float _skillMs = -1f;
     private string _lessonAbout;
 
-    /// <summary>Whether the last lesson asked for is still to come up, or is up.</summary>
+    /// <summary>Whether the last queued lesson is still waiting or showing.</summary>
     private bool LessonWaiting => _lessonAsked is string id && (!_tutorials.Seen(id) || _tutorials.Current?.Id == id);
 
-    /// <summary>Whether the proof run's putting the tutorial fight's first lessons up itself.</summary>
+    /// <summary>Whether the proof run is showing the tutorial fight's first lessons itself.</summary>
     private bool ProofLessonsOn => ProofSeed is not null && _encounter is { Tutorial: true };
 
-    /// <summary>Whether the lesson that's up holds the fight.</summary>
+    /// <summary>Whether the current lesson pauses the fight.</summary>
     private bool LessonHolds => _tutorials.Current is { HoldsFight: true };
 
-    /// <summary>Starts the lessons for a fight: nothing done yet, your class's way of filling Focus for its lesson, the tip about fights first, and the one about allies if it has any.</summary>
+    /// <summary>Resets lessons for a new fight, sets your class's Focus text, and queues the fight tip and the allies tip if there are allies.</summary>
     private void BeginLessons()
     {
         _learned.Clear();
@@ -88,7 +85,7 @@ public partial class ExploreScreen
         if (_encounter.Guests.Count > 0 || _encounter.Supports.Count > 0) Lesson(TutorialCatalog.CombatAllies);
     }
 
-    /// <summary>How a class fills its Focus, in a sentence for the lesson (10-classes.md §1.2).</summary>
+    /// <summary>One sentence on how a class gains Focus, for the lesson (10-classes.md §1.2).</summary>
     private static string FocusWay(FocusModel model) => model switch
     {
         FocusModel.Momentum => "Yours fills as your blows land, and more on a critical.",
@@ -103,10 +100,10 @@ public partial class ExploreScreen
         _ => "Each class fills it its own way.",
     };
 
-    /// <summary>Puts a lesson in line, if it's not been seen and isn't done. In the tutorial fight under the proof run, its first lessons go up through the run's own door, since tips are quiet there.</summary>
-    /// <param name="tipId">The tip, by its id in TutorialCatalog.</param>
-    /// <param name="about">Who it's about, for its pulse: a foe winding up, a friend who's down; or null.</param>
-    /// <returns>True if it was put in line.</returns>
+    /// <summary>Queues a lesson if it hasn't been seen or done. In the proof run's tutorial fight the first lessons go through the run's own path, since tips are silenced there.</summary>
+    /// <param name="tipId">Tip id in TutorialCatalog.</param>
+    /// <param name="about">Who the pulse is on (a foe winding up, an ally who's down), or null.</param>
+    /// <returns>True if it was queued.</returns>
     private bool Lesson(string tipId, string about = null)
     {
         if (_learned.Contains(tipId) || _tutorials.Seen(tipId)) return false;
@@ -118,15 +115,14 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Says a lesson's been done: its tip goes if it's up and never comes if it isn't.</summary>
-    /// <param name="tipId">The tip, by its id in TutorialCatalog.</param>
+    /// <summary>Marks a lesson done: closes its tip if showing, and stops it from ever showing.</summary>
     private void Learn(string tipId)
     {
         if (!_learned.Add(tipId)) return;
         TutorialDone(tipId);
     }
 
-    /// <summary>Puts in line the lesson the fight's at, once the last has come and gone, in the tutorial's order.</summary>
+    /// <summary>Queues the next lesson for where the fight is, once the last one is done, in tutorial order.</summary>
     private void GuideFight()
     {
         if (!(TutorialsOn || ProofLessonsOn) || LessonWaiting || _battle.Leader is not Fighter leader || leader.IsOut) return;
@@ -154,7 +150,7 @@ public partial class ExploreScreen
         if (_battle.NowMs >= MoveLessonAfterMs && _tutorials.Seen(TutorialCatalog.CombatPotion)) Lesson(TutorialCatalog.CombatMove);
     }
 
-    /// <summary>The moments in what the engine did: your first swing landing and your first skill (for the lessons that wait on them), and the lessons an event is the moment for (a foe's first wind-up, your first potion).</summary>
+    /// <summary>Watches engine events for lesson triggers: your first hit and first skill, a foe's first wind-up, your first potion.</summary>
     private void NoticeForLessons(BattleEvent happened)
     {
         Fighter actor = FighterOf(happened.ActorId);
@@ -176,9 +172,9 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>The gold pulse round what the lesson that's up is about: the foe to click, slot 1 and the swing, slot 2, the skills' sweeps, the Focus bar, the potion, the foe winding up, the sigil, a friend who's down. Goes in a point sampled batch over the HUD's art.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space.</param>
-    /// <param name="alpha">How faded in the screen is.</param>
+    /// <summary>Draws the gold pulse around what the current lesson is about (a foe, hotbar slots, cooldown sweeps, the Focus bar, the potion, the sigil, a downed ally). Goes in a point-sampled batch over the HUD art.</summary>
+    /// <param name="spriteBatch">Screen-space batch.</param>
+    /// <param name="alpha">Screen fade.</param>
     private void DrawLessonPulse(SpriteBatch spriteBatch, float alpha)
     {
         if (_tutorials.Current is not { HoldsFight: true } tip || !_tutorialPanel.Showing || _battle?.Leader is not Fighter leader) return;
@@ -226,8 +222,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Where someone in the fight's figure is on the screen, or null if they're not drawn.</summary>
-    /// <param name="id">Their id in the fight.</param>
+    /// <summary>A fighter's sprite rectangle on screen, or null if not drawn.</summary>
     private Rectangle? FigureOnScreen(string id)
     {
         if (FighterWalker(id) is not WalkerSprite walker) return null;

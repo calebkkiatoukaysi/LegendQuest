@@ -6,65 +6,61 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// A boss's wide frame across the top (11-combat.md §1, §5.2): its name and title, a pip for each
-/// phase, its health the width of the frame with a tick where each phase begins, its cast bar under
-/// it and its auras.
+/// The wide boss frame at the top of the screen (11-combat.md §1, §5.2): name and title, a pip per
+/// phase, a full-width health bar with a tick at each phase threshold, the cast bar under it, and
+/// its auras.
 /// </summary>
 /// <remarks>
-/// The pips are diamonds: the phases behind it dark red, the one it's in gold and breathing, the
-/// ones to come hollow. The phase's name ("ENRAGED") goes before them. The health bar has the
-/// lag the other frames have, the share left as a percentage in its middle and the hit points at
-/// its right. The cast bar goes under the frame, centred, as wide as a third of the screen, so a
-/// boss's big wind-up is the thing to see.
+/// Pips are diamonds: past phases dark red, the current one gold and pulsing, future ones hollow.
+/// The phase name ("ENRAGED") goes before them. The health bar has the same damage lag as the other
+/// frames, with the percent in the middle and the HP on the right. The cast bar is centered under
+/// the frame and a third of the screen wide, so a boss's big wind-up is easy to see.
 /// </remarks>
 public class BossFrame
 {
-    /// <summary>Where the frame is and how big, in screen pixels.</summary>
+    /// <summary>Frame width, top and height, in screen pixels.</summary>
     public const int Width = 760;
     public const int Top = 12;
     public const int Height = 72;
 
-    /// <summary>How far in its insides are, the health bar's height, and the room under it for the cast.</summary>
+    /// <summary>Inner inset, health bar height, and the cast bar's size and gap below the frame.</summary>
     private const int Inset = 12;
     private const int HealthHeight = 20;
     private const int CastWidth = 420;
     private const int CastHeight = 22;
     private const int CastDrop = 8;
 
-    /// <summary>The phase pips: how big, the room between, and how fast the current one breathes.</summary>
+    /// <summary>Phase pip size, gap between pips, and pulse rate of the current one.</summary>
     private const int Pip = 12;
     private const int PipGap = 8;
     private const float BreatheRate = 1.2f;
 
-    /// <summary>How many auras to a row under the frame.</summary>
+    /// <summary>Auras per row under the frame.</summary>
     private const int AurasPerRow = 8;
 
-    /// <summary>The pips' colours: done, the one it's in, to come.</summary>
+    /// <summary>Pip colors: done, current, upcoming.</summary>
     private static readonly Color PipDone = new(120, 30, 36);
     private static readonly Color PipNow = new(255, 214, 110);
     private static readonly Color PipToCome = new(40, 36, 56);
 
     private readonly HealthLag _lag = new();
 
-    /// <summary>Where the frame is on screen.</summary>
+    /// <summary>Frame rectangle on screen.</summary>
     public static Rectangle Bounds => new((LegendQuestGame.ScreenWidth - Width) / 2, Top, Width, Height);
 
-    /// <summary>Where the cast bar goes: under the frame, centred.</summary>
+    /// <summary>Cast bar area: centered under the frame.</summary>
     public static Rectangle CastArea => new((LegendQuestGame.ScreenWidth - CastWidth) / 2, Top + Height + CastDrop, CastWidth, CastHeight);
 
-    /// <summary>The bottom of everything the frame draws under itself: the cast bar's room.</summary>
+    /// <summary>Bottom of everything the frame draws below itself (the cast bar).</summary>
     public static int Bottom => CastArea.Bottom;
 
-    /// <summary>Where its aura row starts: under the frame at its left.</summary>
+    /// <summary>Where the aura row starts: under the frame on the left.</summary>
     public static Point AurasAt => new(Bounds.X, Bounds.Bottom + CastDrop);
 
-    /// <summary>What the boss's aura row covers on the screen, timers included, or an empty rectangle for none.</summary>
-    /// <param name="boss">The boss.</param>
+    /// <summary>Screen area of the boss's aura row, timers included, or an empty rectangle for none.</summary>
     public static Rectangle AuraArea(BossView boss) => AuraRow.Area(boss?.Fighter.Auras?.Count ?? 0, AurasAt, AurasPerRow, true);
 
-    /// <summary>Which of the boss's auras the mouse is on, or null.</summary>
-    /// <param name="mouse">Where the mouse is.</param>
-    /// <param name="boss">The boss.</param>
+    /// <summary>The boss aura under the mouse, or null.</summary>
     public static AuraView AuraAt(Point mouse, BossView boss)
     {
         if (boss?.Fighter.Auras is null) return null;
@@ -72,11 +68,11 @@ public class BossFrame
         return i >= 0 ? boss.Fighter.Auras[i] : null;
     }
 
-    /// <summary>Draws the panel, the pips, the health bar with its ticks, the cast bar and the auras. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Draws the panel, pips, health bar with ticks, cast bar and auras. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
     /// <param name="boss">The boss, or null for none.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, BossView boss, float alpha)
     {
         if (boss is null) return;
@@ -113,11 +109,11 @@ public class BossFrame
         AuraRow.DrawArt(spriteBatch, kit, fighter.Auras, AurasAt, AurasPerRow, true, alpha);
     }
 
-    /// <summary>Writes the name, the title, the phase, the health's share and hit points, the cast and the auras' timers. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Draws the name, title, phase, health percent and HP, cast text and aura timers. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
     /// <param name="boss">The boss, or null for none.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudKit kit, BossView boss, float alpha)
     {
         if (boss is null) return;
@@ -146,16 +142,16 @@ public class BossFrame
         AuraRow.DrawWords(spriteBatch, kit, fighter.Auras, AurasAt, AurasPerRow, true, alpha);
     }
 
-    /// <summary>Forgets the health lag, for a new fight.</summary>
+    /// <summary>Clears the health lag, for a new fight.</summary>
     public void Reset() => _lag.Clear();
 
-    /// <summary>Sets the health lag outright, for a picture of a hit just taken.</summary>
-    /// <param name="id">The boss's id.</param>
-    /// <param name="was">Its health before the hit, 0 to 1.</param>
-    /// <param name="share">Its health now.</param>
+    /// <summary>Sets the health lag directly, for a screenshot of a hit just taken.</summary>
+    /// <param name="id">Boss id.</param>
+    /// <param name="was">Health before the hit, 0 to 1.</param>
+    /// <param name="share">Health now, 0 to 1.</param>
     public void ShowHit(string id, float was, float share) => _lag.Set(id, was, share);
 
-    /// <summary>Where the health bar is: the frame's width, along its bottom.</summary>
+    /// <summary>Health bar rectangle: full frame width, along the bottom.</summary>
     private static Rectangle HealthBar
     {
         get
@@ -165,7 +161,7 @@ public class BossFrame
         }
     }
 
-    /// <summary>Where a phase's pip is: in a row at the right of the name's line.</summary>
+    /// <summary>Center of a phase pip. Pips sit in a row at the right of the name line.</summary>
     private static Vector2 PipCentre(int index, int count)
     {
         Rectangle b = Bounds;
@@ -173,7 +169,7 @@ public class BossFrame
         return new Vector2(right - (count - 1 - index) * (Pip + PipGap), b.Y + Inset + Pip / 2f + 2f);
     }
 
-    /// <summary>A diamond: a square turned a quarter round, `size` across its points.</summary>
+    /// <summary>Draws a diamond (a square rotated 45 degrees), `size` across its points.</summary>
     private static void Diamond(SpriteBatch spriteBatch, HudKit kit, Vector2 centre, int size, Color colour)
     {
         float side = size / MathF.Sqrt(2f);

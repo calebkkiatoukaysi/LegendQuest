@@ -4,45 +4,46 @@ using System.Text.Json.Serialization;
 namespace LegendQuest.Save;
 
 /// <summary>
-/// The settings that aren't part of a game: the three volumes, full screen or not, how fast text types out, whether the tutorial's tips come up, how hard the fights are, and how much a fight shakes, flashes and shows its numbers.
+/// Settings that aren't part of a saved game: volumes, full screen, text speed, tutorial tips,
+/// difficulty, and fight effects (shake, flashes, damage numbers).
 /// </summary>
-/// <remarks>Not in the save slots on purpose. Turning the music down shouldn't depend on which game you loaded, and the difficulty's changeable any time outside a fight (build plan §10).</remarks>
+/// <remarks>Kept out of the save slots on purpose. Volume shouldn't depend on which game you loaded, and difficulty can change any time outside a fight (build plan section 10).</remarks>
 public class Settings
 {
-    /// <summary>Everything. Gets multiplied into the other two.</summary>
+    /// <summary>Master volume. Multiplied into the other two.</summary>
     public float MasterVolume { get; set; } = 0.8f;
 
-    /// <summary>The songs.</summary>
+    /// <summary>Music volume.</summary>
     public float MusicVolume { get; set; } = 0.7f;
 
-    /// <summary>Every sound effect.</summary>
+    /// <summary>Sound effect volume.</summary>
     public float SfxVolume { get; set; } = 0.9f;
 
-    /// <summary>Whether the game takes up the whole screen. F11 switches it too.</summary>
+    /// <summary>Whether the game is full screen. F11 also toggles it.</summary>
     public bool FullScreen { get; set; }
 
-    /// <summary>How fast dialogue types out, by name.</summary>
+    /// <summary>Text speed for dialogue, by name.</summary>
     public string TextSpeed { get; set; } = nameof(LegendQuest.TextSpeed.Normal);
 
-    /// <summary>Whether the tutorial's tips come up as you play. On to start with; a file from before there were tips doesn't have it, and gets it on.</summary>
+    /// <summary>Whether tutorial tips show while you play. On by default, including for older files without it.</summary>
     public bool TutorialTips { get; set; } = true;
 
-    /// <summary>How hard the fights are, by name. Balanced to start with; a file from before there was a choice doesn't have it, and gets Balanced.</summary>
+    /// <summary>Fight difficulty, by name. Balanced by default, including for older files without it.</summary>
     public string Difficulty { get; set; } = nameof(LegendQuest.Difficulty.Balanced);
 
-    /// <summary>How hard the screen shakes in a fight, by name (ShakeStrength): Full to start with; Reduced is a third as much, Off none. A file from before there was a choice doesn't have it, and gets Full.</summary>
+    /// <summary>Screen shake strength in fights, by name (ShakeStrength). Full by default; Reduced is a third, Off is none. Older files get Full.</summary>
     public string ScreenShake { get; set; } = nameof(LegendQuest.Components.ShakeStrength.Full);
 
-    /// <summary>Whether someone hit in a fight flashes white. On to start with; off for anyone the flashing bothers.</summary>
+    /// <summary>Whether people flash white when hit. On by default; can be turned off if the flashing bothers you.</summary>
     public bool HitFlashes { get; set; } = true;
 
-    /// <summary>Whether the damage and healing numbers pop up over people in a fight. On to start with.</summary>
+    /// <summary>Whether damage and healing numbers pop up in fights. On by default.</summary>
     public bool DamageNumbers { get; set; } = true;
 
-    /// <summary>Which look the world is drawn in, by name (ArtLook): Pixel to start with; Painted is the smooth figures the game was first drawn with. A file from before there was a choice doesn't have it, and gets Pixel.</summary>
+    /// <summary>The art style, by name (ArtLook). Pixel by default; Painted is the original smooth figures. Older files get Pixel.</summary>
     public string ArtLook { get; set; } = ArtSettings.Default.ToString();
 
-    /// <summary>ArtLook as the enum, or the default if the file has something it doesn't recognise. Setting it sets ArtLook by name.</summary>
+    /// <summary>ArtLook as the enum, or the default if the value isn't recognized. Setting it updates ArtLook.</summary>
     [JsonIgnore]
     public ArtLook Look
     {
@@ -50,7 +51,7 @@ public class Settings
         set => ArtLook = value.ToString();
     }
 
-    /// <summary>ScreenShake as the enum, or Full if the file has something it doesn't recognise. Setting it sets ScreenShake by name.</summary>
+    /// <summary>ScreenShake as the enum, or Full if the value isn't recognized. Setting it updates ScreenShake.</summary>
     [JsonIgnore]
     public LegendQuest.Components.ShakeStrength Shake
     {
@@ -58,12 +59,12 @@ public class Settings
         set => ScreenShake = value.ToString();
     }
 
-    /// <summary>TextSpeed as the enum, or Normal if the file has something it doesn't recognise.</summary>
+    /// <summary>TextSpeed as the enum, or Normal if the value isn't recognized.</summary>
     [JsonIgnore]
     public TextSpeed Typing =>
         Enum.TryParse(TextSpeed, out TextSpeed speed) && Enum.IsDefined(speed) ? speed : LegendQuest.TextSpeed.Normal;
 
-    /// <summary>Difficulty as the enum, or Balanced if the file has something it doesn't recognise. Setting it sets Difficulty by name.</summary>
+    /// <summary>Difficulty as the enum, or Balanced if the value isn't recognized. Setting it updates Difficulty.</summary>
     [JsonIgnore]
     public Difficulty Mode
     {
@@ -71,8 +72,8 @@ public class Settings
         set => Difficulty = value.ToString();
     }
 
-    /// <summary>Clamps every volume to 0 to 1, in case the file got edited by hand.</summary>
-    /// <returns>This, so it can be chained.</returns>
+    /// <summary>Clamps every volume to 0-1 in case the file was edited by hand.</summary>
+    /// <returns>This, for chaining.</returns>
     public Settings Clamped()
     {
         MasterVolume = Math.Clamp(MasterVolume, 0f, 1f);

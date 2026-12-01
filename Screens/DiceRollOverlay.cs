@@ -11,14 +11,14 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Popup. A check on screen: the d20 with the DC over it and every modifier listed, a press to
-/// roll it, the tumble, then the natural roll, the total, and SUCCESS or FAILURE.
+/// Popup that shows a skill check: the d20 with the DC above it and every modifier listed, a press to
+/// roll, the tumble, then the natural roll, the total, and SUCCESS or FAILURE.
 /// </summary>
 /// <remarks>
-/// The rules rolled it already (AbilityCheck); this only shows it, so a check comes out the same
-/// whether it's watched or not, the way the Black Box's table showed what the round engine said.
-/// The die is a real 3D one (DiceTable, DieModel), thrown on the panel and landing with the rolled
-/// number on top. With advantage the second die is thrown beside the first and the lower one fades.
+/// The rules already rolled it (AbilityCheck); this only displays it, so a check comes out the same
+/// whether it's shown or not, the way the Black Box's table showed what the round engine decided.
+/// The die is real 3D (DiceTable, DieModel), thrown onto the panel and landing with the rolled number
+/// on top. With advantage a second die is thrown next to the first and the lower one fades.
 /// </remarks>
 public class DiceRollOverlay : GameScreen
 {
@@ -28,19 +28,19 @@ public class DiceRollOverlay : GameScreen
     private const string SuccessWord = "SUCCESS";
     private const string FailureWord = "FAILURE";
 
-    /// <summary>The panel in the middle, where the dice come to rest on it, and the part of it they can be anywhere in while they're thrown.</summary>
+    /// <summary>The center panel, where the dice come to rest on it, and the area they can move in while thrown.</summary>
     private static readonly Rectangle PanelBounds = new(500, 130, 600, 650);
     private static readonly Vector2 DieCentre = new(800f, 390f);
     private static readonly Rectangle DiceArea = new(560, 215, 480, 340);
 
-    /// <summary>How far apart the two dice are with advantage, and the room between the bottom of a die and the modifiers under it.</summary>
+    /// <summary>Gap between the two dice with advantage, and the space between a die's bottom and the modifiers below.</summary>
     private const float PairGap = 92f;
     private const float UnderDie = 26f;
 
-    /// <summary>How long the throw lasts, from the press to the dice at rest.</summary>
+    /// <summary>Throw duration, from the press until the dice stop.</summary>
     private const float TumbleSeconds = 0.9f;
 
-    /// <summary>When the proof run's shot of the dice in the air is taken, in seconds into the throw: near the top of the first hop.</summary>
+    /// <summary>When the proof run screenshots the dice in the air, in seconds into the throw: near the top of the first bounce.</summary>
     private const float ProofThrowShot = 0.12f;
 
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
@@ -57,10 +57,10 @@ public class DiceRollOverlay : GameScreen
     private bool _rolled;
     private bool _landed;
 
-    /// <summary>Raised as it closes, once the result's been seen.</summary>
+    /// <summary>Raised when it closes, after the result has been seen.</summary>
     public event Action Closed;
 
-    /// <summary>Gets a check ready to show.</summary>
+    /// <summary>Sets up a check to show.</summary>
     /// <param name="result">The check, already rolled.</param>
     public DiceRollOverlay(CheckResult result)
     {
@@ -71,7 +71,7 @@ public class DiceRollOverlay : GameScreen
         TransitionOffTime = FadeTime;
     }
 
-    /// <summary>Loads the panel and the fonts, and builds the dice.</summary>
+    /// <summary>Loads the panel and fonts, and builds the dice.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -82,25 +82,20 @@ public class DiceRollOverlay : GameScreen
         _table.LoadContent(_content, ScreenManager.GraphicsDevice);
     }
 
-    /// <summary>Unloads the panel and the dice.</summary>
+    /// <summary>Unloads the panel and dice.</summary>
     public override void Unload()
     {
         _content?.Unload();
         _table.Dispose();
     }
 
-    /// <summary>A press rolls, and once it's landed, a press goes on.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>A press rolls; after landing, a press continues.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_press.Occurred(input) || input.IsNewLeftClick) Press();
     }
 
-    /// <summary>Turns the dice, throws them, and lands them.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
-    /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
+    /// <summary>Spins, throws and lands the dice.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
@@ -111,14 +106,13 @@ public class DiceRollOverlay : GameScreen
         _audio.Play(_result.Success ? Sfx.CheckPass : Sfx.CheckFail);
     }
 
-    /// <summary>Draws the veil, the panel, the dice, the label and the DC, the modifiers, and once it's landed, the total and the verdict.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil, panel, dice, label and DC, the modifiers, and after landing the total and result.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
 
-        // The dice go on their own target first, before anything's begun on the canvas.
+        // Render the dice to their own target first, before anything starts on the canvas.
         _table.Render(ScreenManager.GraphicsDevice);
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
@@ -160,16 +154,16 @@ public class DiceRollOverlay : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>For the proof run: whether the dice have landed, so a shot can show them.</summary>
+    /// <summary>For the proof run: whether the dice have landed, for a screenshot.</summary>
     internal bool ProofLanded => _landed;
 
-    /// <summary>For the proof run: whether the dice are in the air, near the top of their first hop, for a shot of them tumbling.</summary>
+    /// <summary>For the proof run: whether the dice are in the air near the top of the first bounce, for a screenshot.</summary>
     internal bool ProofThrown => _rolled && !_landed && _table.Thrown >= ProofThrowShot;
 
-    /// <summary>For the proof run: the same as a press.</summary>
+    /// <summary>For the proof run: same as a press.</summary>
     internal void ProofPress() => Press();
 
-    /// <summary>Rolls, or goes on once it's landed. A press while it tumbles does nothing.</summary>
+    /// <summary>Rolls, or continues once landed. Pressing while the dice tumble does nothing.</summary>
     private void Press()
     {
         if (IsExiting) return;
@@ -187,7 +181,7 @@ public class DiceRollOverlay : GameScreen
         Closed?.Invoke();
     }
 
-    /// <summary>Where each die is, what it rolled, and whether it's the one that counts.</summary>
+    /// <summary>Each die's position, its roll, and whether it's the one that counts.</summary>
     private DiceTable.Die[] Dice()
     {
         if (_result.Rolls.Count == 1) return new[] { new DiceTable.Die(DieCentre, _result.Rolls[0], true) };
@@ -201,6 +195,6 @@ public class DiceRollOverlay : GameScreen
         };
     }
 
-    /// <summary>A number with its sign, the way modifiers are written: +2, -1, +0.</summary>
+    /// <summary>A number with its sign, like modifiers: +2, -1, +0.</summary>
     private static string Signed(int amount) => amount < 0 ? amount.ToString() : "+" + amount;
 }

@@ -10,79 +10,77 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The proof run's beats: a visit to a zone written as what happens in order (walk into this, talk
-/// to them, read it through answering these, go out that way) rather than on a clock, and the
-/// helpers that find what a beat names in the zone.
+/// Proof run beats: a zone visit written as a sequence of steps (walk into this, talk to them, read
+/// through picking these answers, leave that way) instead of on a timer, plus helpers that find what
+/// a beat names in the zone.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A visit is mostly conversations, walks and room changes, and how long each takes depends on its
-/// lines, the answers picked and the fades, so every visit is a queue of beats, each finishing when
-/// what it waits on has happened. Everything still goes in the way a player's would: triggers and
-/// ways out go off through the same check that walking into them does, talking and using are the E
-/// key's code (unless something nearer would take the E, when it's the same call E would have made),
-/// walking is the movement keys' code, and the mouse is the pretend one the screen reads like the
-/// real one.
+/// Visits are mostly conversations, walks and room changes, and how long each takes depends on the
+/// lines, choices and fades. So each visit is a queue of beats, each finishing when what it waits for
+/// has happened. Everything still goes through the player's code: triggers and exits fire through the
+/// same check as walking into them, talking and using go through E's code (or the same call E would
+/// make if something closer would take the E), walking uses the movement key code, and the mouse is the
+/// fake one the screen reads like the real one.
 /// </para>
 /// <para>
-/// People, triggers, doors, ways out, things and spawns are found by their ids in the zone file, so
-/// moving one doesn't break the run. The helpers are zone-scoped: if what a beat names is in another
-/// room of the zone, it changes room first, through the same fade a player gets, and waits for it.
-/// The run stands you in a trigger or a way out at the first clear spot from the side you're on, so
-/// a prop inside it doesn't stop it, beside someone to talk to them, at a door's foot to go through
-/// it, and in reach of a thing to use it.
+/// NPCs, triggers, doors, exits, objects and spawns are found by their zone file ids, so moving one
+/// doesn't break the run. Helpers work across the zone: if a beat names something in another room, it
+/// changes room first with the normal fade and waits. The run places you in a trigger or exit at the
+/// first clear spot from your side (so a prop inside doesn't block it), beside an NPC to talk, at a
+/// door's base to go through, and in range of an object to use it.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>The longest a visit to a zone can run before the run gives up on it and moves on: a little under two minutes, well past the longest. Every visit ends sooner, by leaving the zone.</summary>
+    /// <summary>Max frames a zone visit runs before the run gives up and moves on: a bit under two minutes, well past the longest. Every visit normally ends sooner by leaving the zone.</summary>
     internal const int ProofVisitEnd = Settled + 6000;
 
-    /// <summary>How many frames in a row there has to be no conversation and no dice up before a reading beat counts it over. Long enough for a scene that starts straight after another to get going.</summary>
+    /// <summary>Frames in a row with no conversation or dice before a reading beat counts it as over. Long enough for a scene that starts right after another to begin.</summary>
     private const int ProofQuietFrames = 40;
 
-    /// <summary>How finely an area's searched for a clear spot to stand in, in art pixels.</summary>
+    /// <summary>Search step for finding a clear spot in an area, in art pixels.</summary>
     private const float FootholdStep = 2f;
 
-    /// <summary>How far to one side of someone you stand to talk to them, in art pixels: well inside TalkReach, and clear of their feet.</summary>
+    /// <summary>How far to the side of an NPC you stand to talk, in art pixels: well inside TalkReach and clear of their feet.</summary>
     private const float TalkSide = 12f;
 
-    /// <summary>The spots to try round a thing's foot for using it, nearest the front first, in art pixels.</summary>
+    /// <summary>Spots to try around an object's base for using it, front first, in art pixels.</summary>
     private static readonly Vector2[] UseOffsets = { new(0f, 8f), new(-14f, 4f), new(14f, 4f), new(0f, 14f), new(-18f, 10f), new(18f, 10f) };
 
-    /// <summary>How long a walking beat can get nowhere before it stops, in frames.</summary>
+    /// <summary>Frames a walking beat can make no progress before it stops.</summary>
     private const int ProofStuckFrames = 20;
 
-    /// <summary>How long a waiting beat waits for what it waits on before it gives up and lets the run carry on, in frames.</summary>
+    /// <summary>Frames a waiting beat waits before giving up and letting the run continue.</summary>
     private const int ProofWaitFrames = 600;
 
-    /// <summary>What a reading beat holds for as a shot when it means the first question, the dice in the air, or the dice landing, rather than a line by someone.</summary>
+    /// <summary>Hold marker for a reading beat meaning the first question, dice in the air, or dice landing, instead of someone's line.</summary>
     private const string Asked = "?";
     private const string Thrown = "~";
     private const string Rolled = "#";
 
-    /// <summary>What a beat did on a frame: whether it's finished, and the shot to take on that frame, if any.</summary>
+    /// <summary>A beat's result for a frame: whether it's finished, and the screenshot to take, if any.</summary>
     private readonly record struct ProofTick(bool Done, string Shot = null);
 
-    /// <summary>One beat of a visit, called once a frame until it says it's done.</summary>
+    /// <summary>One beat of a visit, called once per frame until it's done.</summary>
     private delegate ProofTick ProofBeat();
 
-    /// <summary>The beats still to play on this visit, built the first frame they're needed.</summary>
+    /// <summary>Remaining beats for this visit, built the first frame they're needed.</summary>
     private Queue<ProofBeat> _proofBeats;
 
-    /// <summary>How many of this visit's beats are done, so a fight lost partway through it can pick the visit up again after the reload instead of starting it over in the wrong room.</summary>
+    /// <summary>Beats done this visit, so a lost fight can resume the visit after reloading instead of restarting it in the wrong room.</summary>
     internal static int ProofBeatsDone;
 
-    /// <summary>How many beats the next visit skips as already done: set when a lost fight's save is loaded, spent when the visit's beats are built.</summary>
+    /// <summary>Beats the next visit skips as done. Set when a lost fight's save loads, used when the visit's beats are built.</summary>
     internal static int ProofResumeAt;
 
-    /// <summary>Whether the run's holding Alt down.</summary>
+    /// <summary>Whether the run is holding Alt.</summary>
     private bool _proofAlt;
 
-    /// <summary>Plays a visit's beats in order, a frame at a time.</summary>
-    /// <param name="frame">Which drawn frame of the visit this is.</param>
-    /// <param name="beats">Builds the visit's beats, the first time they're needed.</param>
-    /// <returns>The file the frame should be written to, or null.</returns>
+    /// <summary>Plays a visit's beats in order, one frame at a time.</summary>
+    /// <param name="frame">Drawn frame number within the visit.</param>
+    /// <param name="beats">Builds the visit's beats the first time they're needed.</param>
+    /// <returns>The file to write the frame to, or null.</returns>
     private string Beats(int frame, Func<IEnumerable<ProofBeat>> beats)
     {
         if (frame < Settled) return null;
@@ -92,8 +90,8 @@ public partial class ExploreScreen
             _proofBeats = new Queue<ProofBeat>(beats());
             ProofBeatsDone = 0;
 
-            // Back from a lost fight: what came before it has happened, and the save it loaded is
-            // from just before the fight, so the visit carries on from the beat that was playing.
+            // Back from a lost fight: earlier beats already happened and the save is from just before the
+            // fight, so skip ahead to the beat that was playing.
             for (; ProofResumeAt > 0 && _proofBeats.Count > 0; ProofResumeAt--, ProofBeatsDone++) _proofBeats.Dequeue();
             ProofResumeAt = 0;
         }
@@ -112,39 +110,39 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Takes a shot of the screen as it is.</summary>
+    /// <summary>Takes a screenshot as is.</summary>
     private static ProofBeat Shot(string name) => () => new ProofTick(true, name);
 
-    /// <summary>Does something, once.</summary>
+    /// <summary>Runs an action once.</summary>
     private static ProofBeat Do(Action action) => () =>
     {
         action();
         return new ProofTick(true);
     };
 
-    /// <summary>Lets some frames go by.</summary>
+    /// <summary>Waits some frames.</summary>
     private static ProofBeat Wait(int frames)
     {
         int left = frames;
         return () => new ProofTick(--left <= 0);
     }
 
-    /// <summary>Waits until something's so, or ProofWaitFrames, whichever's first.</summary>
+    /// <summary>Waits until a condition is true, or ProofWaitFrames, whichever comes first.</summary>
     private static ProofBeat WaitFor(Func<bool> condition)
     {
         int left = ProofWaitFrames;
         return () => new ProofTick(condition() || --left <= 0);
     }
 
-    /// <summary>Sets the answers to the next questions, in order. Any question after them gets its first option.</summary>
+    /// <summary>Sets the answers for the next questions, in order. Any question after those gets its first option.</summary>
     private ProofBeat Answer(params int[] choices) => Do(() => ProofChoices(choices));
 
-    /// <summary>Reads whatever conversations come up through to the end, answering the questions with the answers set, and holding on the first line each named speaker says for a shot.</summary>
-    /// <param name="holds">Who to hold on (a speaker id, Asked for the first question, Thrown for the dice in the air, Rolled for them landing) and the shot to take.</param>
+    /// <summary>Reads through any conversations to the end, answering with the set choices, and holding on each named speaker's first line for a screenshot.</summary>
+    /// <param name="holds">Who to hold on (a speaker id, Asked for the first question, Thrown for dice in the air, Rolled for dice landing) and the screenshot to take.</param>
     private ProofBeat Read(params (string Speaker, string Shot)[] holds) => ReadUntil(() => true, holds);
 
-    /// <summary>Reads conversations the way Read does, but only counts it over once something's so as well: for a scene that a fight comes in the middle of, or that never ends but by leaving.</summary>
-    /// <param name="over">What has to be so for the reading to be over, as well as nothing being up.</param>
+    /// <summary>Like Read, but only finishes once a condition is also true. For a scene with a fight in the middle, or one that only ends by leaving.</summary>
+    /// <param name="over">Condition that must also be true, besides nothing being open.</param>
     /// <param name="holds">Who to hold on, as for Read.</param>
     private ProofBeat ReadUntil(Func<bool> over, params (string Speaker, string Shot)[] holds)
     {
@@ -172,9 +170,8 @@ public partial class ExploreScreen
                 }
                 if (talk is null) continue;
 
-                // A hold, once it's started, carries on to its shot whatever the line's become:
-                // finishing a line that's a question turns it into the question, and nothing reads
-                // on while a hold's waiting.
+                // Once a hold starts it goes on to its screenshot whatever the line becomes: finishing a
+                // question line turns it into the question, and nothing advances while a hold is waiting.
                 if (speaker == Asked)
                 {
                     if (_proofHolding is null && talk.ProofAsking && ProofOnce(shot)) return new ProofTick(false, shot);
@@ -190,11 +187,11 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Stops walking, wherever the party's got to.</summary>
+    /// <summary>Stops walking wherever the party is.</summary>
     private ProofBeat Stop() => Do(() => _proofMove = Vector2.Zero);
 
-    /// <summary>Walks along the room with the movement keys, as far as it says (left if it's less than nothing), and stops there, or where something's in the way, or when a conversation starts.</summary>
-    /// <param name="dx">How far, in art pixels.</param>
+    /// <summary>Walks along the room with the movement keys (left if negative), stopping at the distance, at an obstacle, or when a conversation starts.</summary>
+    /// <param name="dx">Distance, in art pixels.</param>
     private ProofBeat Walk(float dx)
     {
         float? from = null;
@@ -213,17 +210,17 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Holds Alt down, or lets it go.</summary>
+    /// <summary>Holds or releases Alt.</summary>
     private ProofBeat ShowAll(bool on) => Do(() => _proofAlt = on);
 
-    /// <summary>Changes room, if what an id names is in another room of the zone, and waits till the new room's in.</summary>
-    /// <param name="id">Anyone, any trigger, door, way out, thing or spawn in the zone, by id. Anyone the zone doesn't put down (someone waiting at camp) is taken to be in this room.</param>
+    /// <summary>Changes room if the id is in another room of the zone, and waits for the new room.</summary>
+    /// <param name="id">Any NPC, trigger, door, exit, object or spawn in the zone. Anyone the zone doesn't place (a camper) is assumed to be in this room.</param>
     private IEnumerable<ProofBeat> To(string id)
     {
         if (RoomOf(id) is string room) yield return InRoom(room);
     }
 
-    /// <summary>Changes to a room of the zone, arriving on its first spawn, unless you're in it; then waits till it's faded in.</summary>
+    /// <summary>Changes to a zone room, arriving at its first spawn, unless you're already in it; then waits for the fade.</summary>
     private ProofBeat InRoom(string room)
     {
         bool asked = false;
@@ -239,7 +236,7 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Which room of the zone an id is in, or null if it's not one the zone file puts down.</summary>
+    /// <summary>Which zone room an id is in, or null if the zone file doesn't place it.</summary>
     private string RoomOf(string id)
     {
         foreach (RoomDefinition room in _zone.Rooms)
@@ -254,7 +251,7 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Goes to a spawn of the zone: into its room, and onto it, facing the way it faces.</summary>
+    /// <summary>Goes to a zone spawn: its room, then onto it, facing its direction.</summary>
     private IEnumerable<ProofBeat> GoToSpawn(string spawn)
     {
         foreach (ProofBeat beat in To(spawn)) yield return beat;
@@ -265,8 +262,8 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Walks up to someone in the zone and talks to them: stood beside them, facing them, then E.</summary>
-    /// <param name="id">Their id in the zone file, or their origin id if they're waiting at camp.</param>
+    /// <summary>Walks up to an NPC and talks to them: beside them, facing them, then E.</summary>
+    /// <param name="id">Their zone file id, or origin id if they're a camper.</param>
     private IEnumerable<ProofBeat> TalkTo(string id)
     {
         foreach (ProofBeat beat in To(id)) yield return beat;
@@ -289,7 +286,7 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Walks up to one of the party and talks to them: you beside them, facing them, then E.</summary>
+    /// <summary>Walks up to a party member and talks to them: beside them, facing them, then E.</summary>
     /// <param name="id">Their origin id.</param>
     private IEnumerable<ProofBeat> TalkToFollower(string id)
     {
@@ -312,8 +309,8 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Steps into a trigger in the zone, the way it's crossed on foot from the side you're on. Being in it is what sets it off, on the next frame; arriving in the room already standing in it (on a spawn inside it) counts as having walked out of it first.</summary>
-    /// <param name="id">The trigger's id in the zone file.</param>
+    /// <summary>Steps into a trigger from your side, the way walking would. Being in it fires it next frame. Arriving in a room already inside it (on a spawn) counts as having walked out first.</summary>
+    /// <param name="id">The trigger's zone file id.</param>
     private IEnumerable<ProofBeat> Into(string id)
     {
         foreach (ProofBeat beat in To(id)) yield return beat;
@@ -324,8 +321,8 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Goes out of the room by a way out or a door in the zone: stood in the way out's strip, which takes it on the next frame, or at the door's foot, then E. Then waits for the room it goes to, if it's one of this zone's; a locked one only says why.</summary>
-    /// <param name="id">The way out's or the door's id in the zone file.</param>
+    /// <summary>Leaves the room by an exit or door: stands in the exit strip (taken next frame), or at the door's base and presses E. Then waits for the new room if it's in this zone. A locked door just says why.</summary>
+    /// <param name="id">The exit's or door's zone file id.</param>
     private IEnumerable<ProofBeat> Out(string id)
     {
         foreach (ProofBeat beat in To(id)) yield return beat;
@@ -352,7 +349,7 @@ public partial class ExploreScreen
         yield return WaitFor(() => IsExiting || _roomChange is null && _roomFade <= 0f);
     }
 
-    /// <summary>Whether an id is a door's in any room of the zone, rather than a way out's. Asked as the beats are built, before any room's changed.</summary>
+    /// <summary>Whether an id is a door in any room of the zone, not an exit. Checked while building beats, before any room change.</summary>
     private bool DoorInZone(string id)
     {
         foreach (RoomDefinition room in _zone.Rooms)
@@ -361,8 +358,8 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>Stands at the foot of a door in the zone, facing it, without going through.</summary>
-    /// <param name="id">The door's id in the zone file.</param>
+    /// <summary>Stands at a door's base facing it, without going through.</summary>
+    /// <param name="id">The door's zone file id.</param>
     private IEnumerable<ProofBeat> AtDoor(string id)
     {
         foreach (ProofBeat beat in To(id)) yield return beat;
@@ -373,8 +370,8 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Walks up to a thing in the zone and uses it: in reach of it, facing it, then E.</summary>
-    /// <param name="id">The thing's id in the zone file.</param>
+    /// <summary>Walks up to an object and uses it: in range, facing it, then E.</summary>
+    /// <param name="id">The object's zone file id.</param>
     private IEnumerable<ProofBeat> UseThing(string id)
     {
         foreach (ProofBeat beat in NextTo(id)) yield return beat;
@@ -391,8 +388,8 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Stands in reach of a thing in the zone, facing it, without using it: the first spot round its foot that's clear and in reach.</summary>
-    /// <param name="id">The thing's id in the zone file.</param>
+    /// <summary>Stands in range of an object facing it, without using it: the first clear in-range spot around its base.</summary>
+    /// <param name="id">The object's zone file id.</param>
     private IEnumerable<ProofBeat> NextTo(string id)
     {
         foreach (ProofBeat beat in To(id)) yield return beat;
@@ -411,11 +408,11 @@ public partial class ExploreScreen
         });
     }
 
-    /// <summary>Keeps the pretend mouse on someone, a door, a way out's chevrons or a thing in this room, by id.</summary>
-    /// <param name="id">Its id in the zone file, or the origin id of someone waiting at camp.</param>
+    /// <summary>Keeps the fake mouse on an NPC, door, exit chevrons or object in this room, by id.</summary>
+    /// <param name="id">Its zone file id, or a camper's origin id.</param>
     private ProofBeat Hover(string id) => Do(() => ProofAimAt(PointOf(id)));
 
-    /// <summary>Opens the zone map, and waits for it to come in.</summary>
+    /// <summary>Opens the zone map and waits for it to slide in.</summary>
     private IEnumerable<ProofBeat> ZoneMap()
     {
         yield return Do(() => OpenMap(null));
@@ -423,19 +420,19 @@ public partial class ExploreScreen
         yield return Wait(ProofScreenComesIn);
     }
 
-    /// <summary>Jumps to a room from the zone map that's up, and waits till it's faded in.</summary>
+    /// <summary>Jumps to a room from the open zone map and waits for the fade.</summary>
     private IEnumerable<ProofBeat> Jump(string room)
     {
         yield return Do(() => ProofMap().ProofJump(room));
         yield return InRoom(room);
     }
 
-    /// <summary>Closes the zone map that's up.</summary>
+    /// <summary>Closes the open zone map.</summary>
     private ProofBeat CloseMap() => Do(() => ProofMap()?.ExitScreen());
 
-    /// <summary>Walks up to a waypoint in the zone, uses it, and fast travels from the zone map's world that opens.</summary>
-    /// <param name="waypoint">The waypoint's id in the zone file.</param>
-    /// <param name="zone">The zone to travel to.</param>
+    /// <summary>Walks to a waypoint in the zone, uses it, and fast travels from the world map it opens.</summary>
+    /// <param name="waypoint">The waypoint's zone file id.</param>
+    /// <param name="zone">The destination zone.</param>
     private IEnumerable<ProofBeat> TravelFrom(string waypoint, string zone)
     {
         foreach (ProofBeat beat in UseThing(waypoint)) yield return beat;
@@ -444,10 +441,10 @@ public partial class ExploreScreen
         yield return Do(() => ProofMap().ProofTravel(zone));
     }
 
-    /// <summary>Goes straight to a spawn in another zone, the way the run skips a walk that would only be walking.</summary>
+    /// <summary>Goes straight to a spawn in another zone. Used to skip walks that are just walking.</summary>
     private ProofBeat Teleport(string zone, string spawn) => Do(() => GoTo(zone, spawn));
 
-    /// <summary>Stands the party in an area at the first clear spot in it from the side you're on, looking along it a step at a time, from the middle of the floor's depth outwards. The middle of the area on the floor if there's nowhere clear.</summary>
+    /// <summary>Places the party at the first clear spot in an area from your side, scanning a step at a time from the middle of the floor's depth outward. Falls back to the area's center on the floor if nothing is clear.</summary>
     private void StandIn(BoundingRectangle area)
     {
         bool fromLeft = Leader.Position.X <= area.X + area.Width / 2f;
@@ -475,7 +472,7 @@ public partial class ExploreScreen
         _proofMove = Vector2.Zero;
     }
 
-    /// <summary>Where the pretend mouse goes to point at something in this room, by id: someone's chest, a door's middle, a way out's chevrons, or the middle of a thing's picture.</summary>
+    /// <summary>Where the fake mouse points for an id in this room: an NPC's chest, a door's center, an exit's chevrons, or the center of an object's sprite.</summary>
     private Vector2 PointOf(string id)
     {
         if (_npcs.Find(npc => npc.Definition.Id == id) is Npc npc) return npc.Walker.Position - new Vector2(0f, npc.Walker.Size.Y / 2f);
@@ -491,32 +488,32 @@ public partial class ExploreScreen
         };
     }
 
-    /// <summary>Where the pretend mouse points at a way out's chevrons: this far in from the end, and this far onto (or, for a stair, over) the back of the floor, in art pixels.</summary>
+    /// <summary>Where the fake mouse points at exit chevrons: inset from the end, and onto (or for stairs, above) the back of the floor, in art pixels.</summary>
     private const float ProofChevronIn = 16f;
     private const float ProofChevronUp = 12f;
 
-    /// <summary>How far up a thing's picture the pretend mouse points, in art pixels.</summary>
+    /// <summary>How far up an object's sprite the fake mouse points, in art pixels.</summary>
     private const float ProofThingHeight = 10f;
 
-    /// <summary>How long a screen opened over the room gets to come in before anything's done with it or it's shot, in frames.</summary>
+    /// <summary>Frames a menu opened over the room gets to slide in before it's used or screenshotted.</summary>
     private const int ProofScreenComesIn = 24;
 
     /// <summary>A trigger in this room, by id.</summary>
-    /// <exception cref="InvalidOperationException">If there isn't one, which means a beat names a trigger the zone file doesn't have.</exception>
+    /// <exception cref="InvalidOperationException">If there isn't one, meaning a beat names a trigger the zone file doesn't have.</exception>
     private MapTrigger Trigger(string id) =>
         _room.Triggers.FirstOrDefault(trigger => trigger.Id == id) ?? throw Missing("trigger", id);
 
-    /// <summary>A way out of this room, by id.</summary>
+    /// <summary>An exit from this room, by id.</summary>
     private RoomExit FindExit(string id) =>
         _room.Exits.FirstOrDefault(exit => exit.Id == id) ?? throw Missing("way out", id);
 
-    /// <summary>A door in this room, by id, or null if it hasn't one by that id.</summary>
+    /// <summary>A door in this room by id, or null.</summary>
     private RoomDoor FindDoor(string id) => _room.Doors.FirstOrDefault(door => door.Id == id);
 
-    /// <summary>A thing in this room, by id, or null if it hasn't one by that id.</summary>
+    /// <summary>An object in this room by id, or null.</summary>
     private MapInteractable FindThing(string id) => _room.Things.FirstOrDefault(thing => thing.Id == id);
 
-    /// <summary>Why the run can't go on: a beat names something that isn't where it should be.</summary>
+    /// <summary>The error for a beat that names something that isn't where it should be.</summary>
     private InvalidOperationException Missing(string what, string id) =>
         new($"The proof run looked for the {what} {id} in {_zone.Id}/{_room.Id}, and it isn't there.");
 }

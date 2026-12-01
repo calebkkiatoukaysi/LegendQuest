@@ -6,31 +6,28 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The whole real-time HUD in one piece (11-combat.md §1, §7): your frame, the party's rows under
-/// it, the target's frame, the boss's, the hotbar with your cast and swing over it, the nameplates,
-/// the target's ring and marker, and the card for whatever the mouse is on, all drawn from a
-/// HudView.
+/// The full real-time HUD (11-combat.md §1, §7): player frame, party frames, target frame, boss
+/// frame, hotbar with cast and swing bars, nameplates, target ring and marker, and the hover
+/// tooltip. Everything is drawn from a HudView.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The fight screen builds a HudView from the battle each frame and hands it over: Update once a
-/// frame, then DrawRing in a point sampled batch before the figures (it's on the floor, under their
-/// feet), DrawArt in a point sampled batch after them, and DrawWords in a linear sampled batch
-/// last. Each piece can still be drawn on its own; this only lays them out together and keeps
-/// their clocks.
+/// The combat screen builds a HudView from the battle each frame and passes it in. Call Update once
+/// per frame, then DrawRing in a point-sampled batch before the characters (it's on the floor),
+/// DrawArt in a point-sampled batch after them, and DrawWords in a linear-sampled batch last. Each
+/// piece can still be drawn on its own; this class just lays them out together and keeps their timers.
 /// </para>
 /// <para>
-/// The layout follows the view: the party's rows start under however many rows of auras you have,
-/// and the target's frame drops under the boss's while there's a boss (the view leaves it out while
-/// the target is the boss, whose own frame already shows it). At says what the mouse is
-/// on, for clicks (a slot, the sigil, a party row) and for the card; the card is drawn by
-/// DrawWords, over a slot or the sigil, or by the mouse for an aura, and what the slot under the
-/// mouse would spend shows on your Focus bar.
+/// The layout depends on the view: party frames start under the player's aura rows, and the target
+/// frame moves under the boss frame when there's a boss (the view leaves the target out when it is
+/// the boss). At returns what the mouse is over (a slot, the sigil, a party row, an aura), for clicks
+/// and the tooltip. DrawWords draws the tooltip over a slot or the sigil, or by the mouse for an aura.
+/// The hovered slot's Focus cost is previewed on the Focus bar.
 /// </para>
 /// </remarks>
 public class CombatHud
 {
-    /// <summary>What the mouse can be on.</summary>
+    /// <summary>HUD parts the mouse can be over.</summary>
     public enum Part
     {
         None,
@@ -40,9 +37,9 @@ public class CombatHud
         Aura,
     }
 
-    /// <summary>What the mouse is on: which part, which of them (a slot 0 to 5, a party row from 0), and the aura when it's one.</summary>
+    /// <summary>What the mouse is over: the part, its index (slot 0 to 5, or party row), and the aura if it's one.</summary>
     /// <param name="On">Which part.</param>
-    /// <param name="Index">Which slot or row, or -1.</param>
+    /// <param name="Index">Slot or row index, or -1.</param>
     /// <param name="Aura">The aura, for Part.Aura.</param>
     public readonly record struct Spot(Part On, int Index, AuraView Aura)
     {
@@ -50,14 +47,14 @@ public class CombatHud
         public static readonly Spot Nothing = new(Part.None, -1, null);
     }
 
-    /// <summary>The room between your aura row and the party's first row, and under the boss's frame for the target's, in screen pixels.</summary>
+    /// <summary>Gap between the player's aura row and the first party frame, and between the boss frame and the target frame, in screen pixels.</summary>
     private const int PartyDrop = 6;
     private const int TargetDrop = 34;
 
-    /// <summary>The shared art, fonts and clock.</summary>
+    /// <summary>Shared art, fonts and clock.</summary>
     public HudKit Kit { get; } = new();
 
-    /// <summary>The pieces, for a screen that wants one on its own (a hit's lag, a slot's flash).</summary>
+    /// <summary>The individual pieces, for screens that need one directly (a hit's lag, a slot's flash).</summary>
     public PlayerFrame Player { get; } = new();
     public TargetFrame Target { get; } = new();
     public PartyFrames Party { get; } = new();
@@ -65,20 +62,20 @@ public class CombatHud
     public Hotbar Hotbar { get; } = new();
     public Nameplates Plates { get; } = new();
 
-    /// <summary>The card for whatever the mouse is on.</summary>
+    /// <summary>The hover tooltip.</summary>
     public CombatCard Card { get; } = new();
 
-    /// <summary>Loads the sheets, the icons' index, the fonts and the card.</summary>
+    /// <summary>Loads the sheets, icon index, fonts and tooltip.</summary>
     /// <param name="content">The content manager to load with.</param>
     /// <param name="device">The graphics device.</param>
-    /// <param name="pixel">One white pixel: the screen manager's BlankTexture.</param>
+    /// <param name="pixel">One white pixel (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, GraphicsDevice device, Texture2D pixel)
     {
         Kit.LoadContent(content, device, pixel);
         Card.LoadContent(content, pixel);
     }
 
-    /// <summary>Forgets the health lags and the hotbar's flashes, for a new fight.</summary>
+    /// <summary>Clears the health lags and hotbar flashes, for a new fight.</summary>
     public void Reset()
     {
         Player.Reset();
@@ -88,9 +85,9 @@ public class CombatHud
         Hotbar.Reset();
     }
 
-    /// <summary>Moves the clock, the hotbar's flashes and glints and the swing on, and lays the frames out for the view. Once a frame, before drawing.</summary>
+    /// <summary>Advances the clock, hotbar flashes and swing timer, and lays out the frames. Call once per frame, before drawing.</summary>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="view">What the HUD shows this frame.</param>
+    /// <param name="view">This frame's HUD data.</param>
     public void Update(GameTime gameTime, HudView view)
     {
         Kit.Update(gameTime);
@@ -98,9 +95,9 @@ public class CombatHud
         Arrange(view);
     }
 
-    /// <summary>What the mouse is on: a slot, the sigil, an aura on any frame or row, or a party row.</summary>
-    /// <param name="mouse">Where the mouse is, in screen pixels.</param>
-    /// <param name="view">What the HUD shows.</param>
+    /// <summary>What the mouse is over: a slot, the sigil, an aura, or a party row.</summary>
+    /// <param name="mouse">Mouse position, in screen pixels.</param>
+    /// <param name="view">HUD data.</param>
     public Spot At(Point mouse, HudView view)
     {
         Arrange(view);
@@ -118,21 +115,21 @@ public class CombatHud
         return row >= 0 ? new Spot(Part.PartyRow, row, null) : Spot.Nothing;
     }
 
-    /// <summary>Draws the ring under the target's feet. Goes in a point sampled batch in screen space, before the figures.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="view">What the HUD shows.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the ring under the target. Use a screen-space, point-sampled batch, before the characters.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="view">HUD data.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawRing(SpriteBatch spriteBatch, HudView view, float alpha)
     {
         NameplateView target = TargetPlate(view);
         if (target is not null) TargetMarker.DrawRing(spriteBatch, Kit, target.Feet, target.Width, target.Foe, alpha);
     }
 
-    /// <summary>Draws the nameplates, the marker over the target, the frames and the hotbar. Goes in a point sampled batch, after the figures.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="view">What the HUD shows.</param>
-    /// <param name="mouse">Where the mouse is, for the slot it lights and what it would spend, or null.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the nameplates, target marker, frames and hotbar. Use a point-sampled batch, after the characters.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="view">HUD data.</param>
+    /// <param name="mouse">Mouse position, for the hovered slot and its cost preview, or null.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudView view, Point? mouse, float alpha)
     {
         Spot spot = mouse is { } m ? At(m, view) : Spot.Nothing;
@@ -152,11 +149,11 @@ public class CombatHud
         Hotbar.DrawArt(spriteBatch, Kit, view.Slots, view.Sigil, view.Player?.Casting, view.Player?.Swing ?? -1f, hovered, alpha);
     }
 
-    /// <summary>Writes the names, numbers and timers, and draws the card for whatever the mouse is on. Goes in a linear sampled batch, after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="view">What the HUD shows.</param>
-    /// <param name="mouse">Where the mouse is, for the card, or null for none.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <summary>Draws the names, numbers and timers, and the tooltip for whatever the mouse is over. Use a linear-sampled batch, after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="view">HUD data.</param>
+    /// <param name="mouse">Mouse position for the tooltip, or null for none.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudView view, Point? mouse, float alpha)
     {
         if (view.Plates is not null) Plates.DrawWords(spriteBatch, Kit, view.Plates, alpha);
@@ -185,25 +182,25 @@ public class CombatHud
         }
     }
 
-    /// <summary>Lays the frames out for the view: the party under your auras, the target under the boss.</summary>
+    /// <summary>Lays out the frames: party under the player's auras, target under the boss.</summary>
     private void Arrange(HudView view)
     {
         Party.Top = Player.AurasBottom(view.Player) + PartyDrop;
         Target.Top = view.Boss is null ? TargetFrame.DefaultTop : BossFrame.Bottom + TargetDrop;
     }
 
-    /// <summary>The pieces of the screen the HUD covers for a view, which the mouse can't point through at the room: your frame with its auras, the party's rows, the boss's frame and cast bar, the target's frame, and the hotbar with the swing and cast strips over it.</summary>
-    /// <param name="view">What the HUD shows.</param>
+    /// <summary>Screen areas the HUD covers, which block mouse clicks into the world: player frame and auras, party frames, boss frame and cast bar, target frame, and the hotbar with its swing and cast bars.</summary>
+    /// <param name="view">HUD data.</param>
     public IEnumerable<Rectangle> Covered(HudView view) => Covered(view, false);
 
     /// <summary>
-    /// The pieces of the screen the HUD covers for a view, with the rows of auras beside the party's
-    /// rows and under the boss's and the target's frames if <paramref name="auras"/>: for what's drawn
-    /// over the room (a support's banner, the numbers and words, a bark) to keep clear of. The mouse
-    /// still points through the gaps in an aura row, so finding what it's on goes without them.
+    /// Screen areas the HUD covers. With <paramref name="auras"/>, also includes the aura rows beside
+    /// the party frames and under the boss and target frames. Used by things drawn over the world
+    /// (support banners, popups, barks) to stay clear. Mouse picking skips the aura rows, since the
+    /// mouse can click through the gaps in them.
     /// </summary>
-    /// <param name="view">What the HUD shows.</param>
-    /// <param name="auras">Whether to take in the aura rows.</param>
+    /// <param name="view">HUD data.</param>
+    /// <param name="auras">Whether to include the aura rows.</param>
     public IEnumerable<Rectangle> Covered(HudView view, bool auras)
     {
         Arrange(view);

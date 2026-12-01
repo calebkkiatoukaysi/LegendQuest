@@ -1,28 +1,27 @@
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The Prologue, "Two Names, One Oath": the title card, who drives you, the Soul-Bound remembered,
-/// the night on the Gull's Wager, the sea-wraiths, and Questeria at dawn.
+/// The Prologue, "Two Names, One Oath": title card, the ride, the Soul-Bound remembered, the night
+/// on the Gull's Wager, the sea-wraiths, and Questeria at dawn.
 /// </summary>
 /// <remarks>
-/// The scenes themselves are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1
-/// (tools/story/compile_scripts.py); this class keeps the flags they set, by name, for the maps, the
-/// fights and the code that read them. The voyage ends on the bell and the wraiths coming over the
-/// rail, and the fight they start is the guided one (EncounterCatalog's p-05-wraiths): it teaches
-/// moving, attacking, an ability, the Soul-Link and ending a turn. Winning it plays the dawn.
+/// The scenes are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1 by
+/// tools/story/compile_scripts.py. This class holds the flag names that maps, fights and code read.
+/// The wraith fight (EncounterCatalog's p-05-wraiths) is the guided one that teaches moving,
+/// attacking, abilities, the Soul-Link and ending a turn. Winning it plays the dawn scene.
 /// </remarks>
 public static class Prologue
 {
 
-    /// <summary>The flag P-04 sets when you warn the Soul-Bound about crowns. A1-C6-04 reads it.</summary>
+    /// <summary>Set in P-04 when you warn the Soul-Bound about crowns. Read by A1-C6-04.</summary>
     public const string SbWarned = "sb-warned-p";
 
-    /// <summary>The flag the end of the Prologue sets: you're coming into Questeria's harbour.</summary>
+    /// <summary>Set when the Prologue ends and you're arriving at Questeria's harbor.</summary>
     public const string Done = "prologue-done";
 
-    /// <summary>The flag the lookout's bell sets: the sea-wraiths are over the Gull's Wager's rail.</summary>
+    /// <summary>Set by the lookout's bell: the sea-wraiths are coming over the rail.</summary>
     public const string WraithsSighted = "wraiths-sighted";
 
-    /// <summary>The sea-wraiths are beaten: they're gone from the deck.</summary>
+    /// <summary>The sea-wraiths are beaten and gone from the deck.</summary>
     public const string WraithsBeaten = "wraiths-beaten";
 }

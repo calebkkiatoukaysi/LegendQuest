@@ -7,19 +7,17 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The colour presets from character-palettes.png, and the palette swap that recolours a baked
-/// sheet to someone's look.
+/// The color presets from character-palettes.png, and the palette swap that recolors a baked
+/// sheet to a look.
 /// </summary>
 /// <remarks>
-/// The Black Box's CharacterPalettes, with more parts to swap. generate_paperdoll.py cuts each part
-/// of the youth down to a few key shades and writes every preset to the palette PNG, one row each,
-/// the keys first in each block, so I read the colours from there instead of copying them in here
-/// and the two can't get out of step. The blocks are in the order the script writes them, and each
-/// is as long as its list in LookOptions.
+/// Based on CharacterPalettes from The Black Box, with more parts. generate_paperdoll.py writes
+/// every preset to the PNG, one row each, key shades first, so the colors are read from there and
+/// can't get out of sync. Blocks are in the script's order and match the LookOptions list lengths.
 /// </remarks>
 public class CharacterPalettes
 {
-    /// <summary>The blocks of rows, top to bottom, and how many presets each one has.</summary>
+    /// <summary>Row blocks from top to bottom, and how many presets each has.</summary>
     private static readonly int[] Blocks =
     {
         LookOptions.Skins.Count,
@@ -34,9 +32,8 @@ public class CharacterPalettes
 
     private Color[][][] _blocks;
 
-    /// <summary>Reads every preset out of character-palettes.png.</summary>
-    /// <remarks>Throws if the PNG doesn't have as many rows as there are presets. That means the script and LookOptions don't match, and I'd rather find out right away.</remarks>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Reads every preset from character-palettes.png.</summary>
+    /// <remarks>Throws if the PNG has the wrong number of rows, which means the script and LookOptions don't match.</remarks>
     public void LoadContent(ContentManager content)
     {
         Texture2D palettes = content.Load<Texture2D>("character-palettes");
@@ -54,20 +51,19 @@ public class CharacterPalettes
         for (int b = 0; b < Blocks.Length; b++) _blocks[b] = ReadBlock(pixels, palettes.Width, ref row, Blocks[b]);
     }
 
-    /// <summary>Recolours a baked sheet's pixels to a look, in place.</summary>
+    /// <summary>Recolors a baked sheet's pixels to a look, in place.</summary>
     /// <remarks>
-    /// Every key shade gets swapped for the same shade of the picked preset. It only runs when a look
-    /// is baked, not every frame, and a sheet is small so it's instant. (No shader needed, just
-    /// GetData and SetData like the sprite tutorials.)
+    /// Each key shade is swapped for the same shade of the chosen preset. Only runs when a look is
+    /// baked. Uses GetData and SetData like the sprite tutorials, no shader.
     /// </remarks>
-    /// <param name="pixels">The sheet, in its key colours.</param>
-    /// <param name="look">The presets to put on it. Out of range ones wrap round.</param>
+    /// <param name="pixels">The sheet in its key colors.</param>
+    /// <param name="look">The presets to apply. Out of range ones wrap around.</param>
     public void Recolour(Color[] pixels, CharacterLook look)
     {
         int[] picked =
         {
             look.Skin, look.HairColour, look.Eyes, look.Shirt, look.Vest, look.LegsColour,
-            // No cloak means the cape isn't drawn, so its keys never show; any preset will do.
+            // No cloak means the cape isn't drawn, so any preset works.
             Math.Max(0, look.Cloak - 1),
         };
 

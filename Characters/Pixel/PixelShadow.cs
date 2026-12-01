@@ -6,20 +6,20 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The shadow under a figure in the pixel look: a flat, hard-edged oval in deep plum, a texel to an
-/// art pixel, in place of the painted look's soft blob. One picture is kept for each size asked for.
+/// The shadow under a figure in the pixel look: a flat, hard-edged deep plum oval, one texel per
+/// art pixel, instead of the painted look's soft blob. One texture is cached per size.
 /// </summary>
 public static class PixelShadow
 {
-    /// <summary>The shadow's colour: the plum the game uses where black would go, see-through.</summary>
+    /// <summary>Shadow color: the game's plum used instead of black, semi-transparent.</summary>
     public static readonly Color Colour = new Color(30, 14, 50) * 0.42f;
 
     private static readonly Dictionary<Point, Texture2D> Kept = new();
 
-    /// <summary>An oval of a size, white, to be drawn in Colour.</summary>
-    /// <param name="device">The device to make it on.</param>
-    /// <param name="width">How wide, in art pixels.</param>
-    /// <param name="height">How tall, in art pixels.</param>
+    /// <summary>A white oval of a given size, to be drawn in Colour.</summary>
+    /// <param name="device">Graphics device.</param>
+    /// <param name="width">Width, in art pixels.</param>
+    /// <param name="height">Height, in art pixels.</param>
     public static Texture2D Of(GraphicsDevice device, int width, int height)
     {
         var size = new Point(Math.Clamp(width, 2, 256), Math.Clamp(height, 1, 128));

@@ -11,20 +11,19 @@ using LegendQuest.World;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The proof run's look at the real-time HUD, before the fight that will drive it is built: every
-/// component drawn from made-up views over a real room, with a party and foes standing in it, in
-/// one of a few states, and a contact sheet of every icon.
+/// A proof-run screen that previews the real-time HUD before the real fight code exists: every
+/// component drawn from fake data over a real room with the party and enemies in it, in a few
+/// states, plus a contact sheet of every icon.
 /// </summary>
 /// <remarks>
-/// Only the proof run opens it (LegendQuestGame.HudProof.cs, the Hud stage). It takes no input. The
-/// states are set pieces: a fight under way (a cooldown mid-sweep, an armed reaction, a skill there
-/// isn't Focus for, a foe winding up, the target casting), the same with a slot's card up, reaching
-/// too far (slots out of reach, the global cooldown over the bar, a press, your cast, a heal's
-/// target, a card over an aura), and a boss (its wide frame in its second phase,
-/// casting what can't be stopped, someone down with their death saves, the sigil lit, a slot
-/// catching its glint). The icon sheets are drawn twice their size with their ids under them.
-/// Everything goes through CombatHud, from a HudView built each frame the way the fight screen will
-/// build one, with a made-up mouse on a slot or an aura for the cards.
+/// Only the proof run opens it (LegendQuestGame.HudProof.cs, the Hud stage). It takes no input.
+/// The states are: a fight in progress (cooldown mid-sweep, armed reaction, a skill without enough
+/// Focus, an enemy winding up, the target casting), the same with a slot tooltip open, an
+/// out-of-range test (slots out of range, global cooldown, a press, the player's cast, a heal
+/// target, an aura tooltip), and a boss (phase 2 boss frame, an uninterruptible cast, someone down
+/// with death saves, the sigil lit, a slot glinting). Icon sheets are drawn at 2x with their ids.
+/// Everything goes through CombatHud, from a HudView built each frame like the combat screen will,
+/// with a fake mouse over a slot or aura for the tooltips.
 /// </remarks>
 public class HudPreviewScreen : GameScreen
 {
@@ -38,23 +37,23 @@ public class HudPreviewScreen : GameScreen
         Icons,
     }
 
-    /// <summary>The room the party stands in, and where in it.</summary>
+    /// <summary>The zone and room the party stands in, and the camera's x position.</summary>
     private const string Zone = "road", Room = "farmland";
     private const float CentreX = 1700f / ZoneCatalog.RoomScale;
 
-    /// <summary>Where everyone's feet are, in world pixels across from the middle of the screen and down the room.</summary>
+    /// <summary>Feet y positions for the front and back rows, in world pixels.</summary>
     private const float FrontFeet = 196f, BackFeet = 184f;
 
-    /// <summary>How far down a figure's box its head is: the imported figures' boxes have room over their heads.</summary>
+    /// <summary>Fraction of a figure's box above its head. Imported figures have space over their heads.</summary>
     private const float HeadRoom = 0.12f;
 
-    /// <summary>The contact sheet: how many icons to a row and to a page, and each cell's size.</summary>
+    /// <summary>Icon contact sheet: icons per row, rows per page, and cell size.</summary>
     private const int SheetColumns = 16;
     private const int SheetRows = 9;
     private const int CellWidth = 98;
     private const int CellHeight = 92;
 
-    /// <summary>How many auras to a row under a frame, as FighterFrame lays them out.</summary>
+    /// <summary>Auras per row under a frame, same as FighterFrame.</summary>
     private const int FrameAurasPerRow = 10;
 
     private readonly CombatHud _hud = new();
@@ -65,20 +64,20 @@ public class HudPreviewScreen : GameScreen
     private RoomScene _scene;
     private Color _tint = Color.White;
 
-    /// <summary>The state it's in.</summary>
+    /// <summary>Current state.</summary>
     public Shot State { get; private set; }
 
-    /// <summary>Which page of the icons' contact sheet it's on.</summary>
+    /// <summary>Current page of the icon contact sheet.</summary>
     public int Page { get; private set; }
 
-    /// <summary>How many pages the icons' contact sheet takes.</summary>
+    /// <summary>Number of pages in the icon contact sheet.</summary>
     public int Pages => (_hud.Kit.Icons.Ids.Count + SheetColumns * SheetRows - 1) / (SheetColumns * SheetRows);
 
     /// <summary>Opens on a state.</summary>
-    /// <param name="state">Which.</param>
+    /// <param name="state">The state.</param>
     public HudPreviewScreen(Shot state) => State = state;
 
-    /// <summary>Loads the HUD, the room and the people in it.</summary>
+    /// <summary>Loads the HUD, the room and the characters.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -94,12 +93,11 @@ public class HudPreviewScreen : GameScreen
     }
 
     /// <summary>
-    /// Checks the HUD's sums that a picture can't show: that each slot's middle hits that slot and the
-    /// gaps between hit none, that the aura rows and the party's rows hit what they draw, that the
-    /// timers write "12", "12s", "2.5" and "2m", that every font a timer's drawn in carries its
-    /// marks, and that the sweep's frames run from none to the whole circle.
+    /// Checks the HUD math that a screenshot can't show: slot centers hit their slots and the gaps hit
+    /// nothing, aura rows and party rows hit what they draw, timers format as "12", "12s", "2.5" and
+    /// "2m", every timer font has the needed characters, and sweep frames go from empty to full.
     /// </summary>
-    /// <returns>What's wrong, a line each; none if everything's right.</returns>
+    /// <returns>One line per problem; empty if everything passes.</returns>
     public List<string> Check()
     {
         var problems = new List<string>();
@@ -126,7 +124,7 @@ public class HudPreviewScreen : GameScreen
         Rectangle[] rows = _hud.Party.Rows(3);
         for (int i = 0; i < rows.Length; i++) Expect($"PartyFrames.At(row {i})", _hud.Party.At(rows[i].Center, 3), i);
 
-        // The whole HUD's hit-testing, on the fight's own view: a slot, the sigil, your third aura, a party row, the sky.
+        // Hit-testing the whole HUD on the fight view: a slot, the sigil, the third aura, a party row, empty sky.
         HudView view = View();
         Expect("CombatHud.At(slot 3)", _hud.At(slots[2].Center, view), new CombatHud.Spot(CombatHud.Part.Slot, 2, null));
         Expect("CombatHud.At(the sigil)", _hud.At(slots[Hotbar.SigilIndex].Center, view), new CombatHud.Spot(CombatHud.Part.Sigil, Hotbar.SigilIndex, null));
@@ -158,7 +156,7 @@ public class HudPreviewScreen : GameScreen
         return problems;
     }
 
-    /// <summary>Lets go of the room and the content.</summary>
+    /// <summary>Unloads the room and the content.</summary>
     public override void Unload()
     {
         _scene?.Unload();
@@ -166,9 +164,9 @@ public class HudPreviewScreen : GameScreen
         base.Unload();
     }
 
-    /// <summary>Changes the state, and who's standing in the room for it.</summary>
-    /// <param name="state">Which state.</param>
-    /// <param name="page">For the icons, which page.</param>
+    /// <summary>Changes the state and who's standing in the room.</summary>
+    /// <param name="state">The new state.</param>
+    /// <param name="page">Icon page, for the Icons state.</param>
     public void Show(Shot state, int page = 0)
     {
         State = state;
@@ -183,10 +181,10 @@ public class HudPreviewScreen : GameScreen
         if (state == Shot.Boss) _hud.Boss.ShowHit("thornmother", 0.58f, 0.52f);
     }
 
-    /// <summary>Catches the boss state's slot coming off its cooldown half way through its glint, for the frame before its picture.</summary>
+    /// <summary>Sets the boss state's slot halfway through its ready glint, for the frame before the screenshot.</summary>
     public void CatchGlint() => _hud.Hotbar.Ready(1, 0.45f);
 
-    /// <summary>Runs the room, the figures and the HUD's clocks.</summary>
+    /// <summary>Updates the room, the figures and the HUD timers.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, false);
@@ -195,7 +193,7 @@ public class HudPreviewScreen : GameScreen
         if (State != Shot.Icons) _hud.Update(gameTime, View());
     }
 
-    /// <summary>Draws the room and its people, then the HUD in the state it's in, or a page of the icons.</summary>
+    /// <summary>Draws the room and characters, then the HUD in its current state, or a page of icons.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -229,7 +227,7 @@ public class HudPreviewScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>Everything the HUD shows in the state it's in, as the fight screen will build it from the battle.</summary>
+    /// <summary>Builds the HUD data for the current state, the way the combat screen will from the battle.</summary>
     private HudView View()
     {
         FighterHudView you = You();
@@ -237,7 +235,7 @@ public class HudPreviewScreen : GameScreen
         return new HudView(you, Party(), Target(), Boss(), Slots(), Sigil(), Plates());
     }
 
-    /// <summary>Where the made-up mouse is: on slot 2 for its card, on your fourth aura while reaching, or nowhere.</summary>
+    /// <summary>Fake mouse position: on slot 2 for its tooltip, on the fourth aura in the reach state, or none.</summary>
     private Point? Mouse(HudView view) => State switch
     {
         Shot.Card => Hotbar.Slots()[1].Center,
@@ -245,7 +243,7 @@ public class HudPreviewScreen : GameScreen
         _ => null,
     };
 
-    /// <summary>A page of every icon, twice its size, with its id under it: skills, the bar's own and the foes' moves, then auras.</summary>
+    /// <summary>Draws a page of icons at 2x with their ids: skills, hotbar actions, enemy moves, then auras.</summary>
     private void DrawIcons(SpriteBatch spriteBatch)
     {
         HudKit kit = _hud.Kit;
@@ -273,7 +271,7 @@ public class HudPreviewScreen : GameScreen
             int cell = i - first;
             float x = left + cell % SheetColumns * CellWidth + CellWidth / 2f;
             float y = top + cell / SheetColumns * CellHeight + 50;
-            // Two lines: the class (or the first word), then the rest.
+            // Two lines: the class (or first word), then the rest.
             string id = ids[i];
             int dash = id.IndexOf('-');
             if (dash > 0 && id[..dash] is "lodge" or "ember" or "gilded") dash = id.IndexOf('-', dash + 1);
@@ -286,10 +284,10 @@ public class HudPreviewScreen : GameScreen
     }
 
     // ----------------------------------------------------------------------------------------- //
-    // Who's in the room
+    // Characters in the room
     // ----------------------------------------------------------------------------------------- //
 
-    /// <summary>Puts the people for a state in the room: the party on the left, the foes (or the boss) on the right.</summary>
+    /// <summary>Places the characters for a state: party on the left, enemies (or the boss) on the right.</summary>
     private void Cast(Shot state)
     {
         _figures.Clear();
@@ -312,7 +310,7 @@ public class HudPreviewScreen : GameScreen
         }
     }
 
-    /// <summary>Stands someone in the room: their imported figure if they've one, else a creature's sheet.</summary>
+    /// <summary>Places a character: their imported figure if they have one, else a creature sheet.</summary>
     private void Stand(string id, string figure, float across, float feet, bool foe, Creature creature = null, bool down = false)
     {
         var walker = new WalkerSprite { Art = ImportedArt.Get(figure), Facing = foe ? Direction.Left : Direction.Right };
@@ -325,7 +323,7 @@ public class HudPreviewScreen : GameScreen
         _figures.Add((id, walker, foe));
     }
 
-    /// <summary>Everyone's nameplate, from where they stand, back to front.</summary>
+    /// <summary>Nameplates for everyone, from their positions, back to front.</summary>
     private List<NameplateView> Plates()
     {
         var plates = new List<NameplateView>();
@@ -355,10 +353,10 @@ public class HudPreviewScreen : GameScreen
     }
 
     // ----------------------------------------------------------------------------------------- //
-    // The made-up views
+    // Fake HUD data
     // ----------------------------------------------------------------------------------------- //
 
-    /// <summary>Someone's face: their imported figure, else their creature's sheet.</summary>
+    /// <summary>A character's face: their imported figure, else their creature sheet.</summary>
     private PortraitView Face(string id)
     {
         foreach ((string who, WalkerSprite walker, _) in _figures)
@@ -367,7 +365,7 @@ public class HudPreviewScreen : GameScreen
         return art is not null ? new PortraitView(null, WalkerShape.Person, art) : PortraitView.None;
     }
 
-    /// <summary>You: a Swordhand in a fight, or an Arcanist reaching too far.</summary>
+    /// <summary>The player: a Swordhand in a fight, or an Arcanist in the reach state.</summary>
     private FighterHudView You()
     {
         bool arcanist = State == Shot.Reach;
@@ -411,7 +409,7 @@ public class HudPreviewScreen : GameScreen
         };
     }
 
-    /// <summary>The target: a footman casting, Sera for a heal, or a whelp under the boss.</summary>
+    /// <summary>The target: a casting footman, Sera for a heal, or a whelp in the boss state.</summary>
     private FighterHudView Target()
     {
         if (State == Shot.Reach) return Party()[0];
@@ -444,10 +442,10 @@ public class HudPreviewScreen : GameScreen
         return new BossView(mother, "Mother of the Quarry", 2, new[] { 0.66f, 0.33f }, "PHASE 2");
     }
 
-    /// <summary>Your swing, a little different in each state.</summary>
+    /// <summary>Swing progress, a little different per state.</summary>
     private float Swing() => State switch { Shot.Fight or Shot.Card => 0.42f, Shot.Reach => -1f, _ => 0.85f };
 
-    /// <summary>Your cast, while reaching: a Fire Bolt half done.</summary>
+    /// <summary>The player's cast in the reach state: a Fire Bolt half done.</summary>
     private CastView YourCast() => State == Shot.Reach ? new CastView("Fire Bolt", "wizard-fire-bolt", 0.55f, 0.6f, true) : null;
 
     /// <summary>The Soul-Link sigil.</summary>
@@ -458,7 +456,7 @@ public class HudPreviewScreen : GameScreen
         _ => new SoulLinkView(1, 2, false, false, 0f),
     };
 
-    /// <summary>The bar's six slots for the state.</summary>
+    /// <summary>The six hotbar slots for the current state.</summary>
     private IReadOnlyList<SlotView> Slots()
     {
         if (State == Shot.Reach)

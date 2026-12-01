@@ -13,46 +13,45 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's mouse: what it's over, the tooltip and the cursor for that, the path you'd
-/// take if you clicked, and walking it when you do.
+/// Mouse handling on the zone screen: what's under the cursor, the tooltip and cursor for it, the path
+/// preview, and walking the path on click.
 /// </summary>
 /// <remarks>
-/// Clicking the floor walks there by A*. Clicking someone, something or a door out of reach walks
-/// you into reach first, then talks to them, uses it or goes through, the same as E would; clicking
-/// a way out's chevrons walks you into it. Above the floor there's only the painting, so a click
-/// there that isn't on a door or a way out goes nowhere. The keys always take over from a path.
-/// Hovering a party card, a person, a thing, a door or the floor each give their own cursor (the
-/// indicators outline the doorway). Clicking one of the party takes control of them, unless they've
-/// something to say to you, when it talks to them instead and the cursor and the tooltip say so.
+/// Clicking the floor walks there with A*. Clicking an NPC, object or door out of range walks you into
+/// range first, then talks, uses or goes through, same as E. Clicking an exit's chevrons walks into it.
+/// Above the floor is just the painted background, so clicks there do nothing unless on a door or exit.
+/// Keyboard movement always cancels a path. Party cards, NPCs, objects, doors and the floor each have
+/// their own cursor. Clicking a party member switches to them, unless they have something to say, in
+/// which case you talk to them and the cursor and tooltip show that.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How close to a point on a path you have to get before heading for the next one, in art pixels.</summary>
+    /// <summary>How close to a path point you get before heading to the next, in art pixels.</summary>
     private const float ArriveDistance = 2f;
 
-    /// <summary>How long you can push along a path without getting anywhere before giving up on it.</summary>
+    /// <summary>How long you can be stuck on a path before giving up.</summary>
     private const float PathStuckSeconds = 0.4f;
 
-    /// <summary>How much short of something's reach to aim for, so you end up inside it and not on the edge.</summary>
+    /// <summary>How far inside something's reach to aim, so you end up inside it, not on the edge.</summary>
     private const float ReachMargin = 2f;
 
-    /// <summary>How close to the spot in front of a door you have to get to go through it, in art pixels.</summary>
+    /// <summary>How close to the spot in front of a door you need to be to go through, in art pixels.</summary>
     private const float DoorReach = 6f;
 
-    /// <summary>How far out from the wall something hung on it is used from, in art pixels.</summary>
+    /// <summary>How far out from the wall wall-mounted things are used from, in art pixels.</summary>
     private const float WallStep = 8f;
 
-    /// <summary>The dots of the path you'd walk, how far apart they are in art pixels.</summary>
+    /// <summary>Spacing between path preview dots, in art pixels.</summary>
     private const float PathDotSpacing = 6f;
 
-    /// <summary>One mark on map-marks.png, in art pixels. Has to match MARK in tools/generate_ui.py.</summary>
+    /// <summary>Size of one mark in map-marks.png, in art pixels. Must match MARK in tools/generate_ui.py.</summary>
     private const int MarkSize = 12;
 
-    /// <summary>The soft pool of light under whatever the mouse is on: its size in art pixels, and its colour.</summary>
+    /// <summary>The soft light under whatever the mouse is over: size in art pixels, and color.</summary>
     private static readonly Vector2 HighlightSize = new(28f, 10f);
     private static readonly Color HighlightColor = new Color(255, 226, 170) * 0.35f;
 
-    /// <summary>What goes on the end of the tooltip for one of the party who's something to say to you.</summary>
+    /// <summary>Tooltip suffix for a party member who has something to say.</summary>
     private const string TalkTip = "  ·  Talk";
 
     private readonly Tooltip _tooltip = new();
@@ -61,27 +60,26 @@ public partial class ExploreScreen
     private CursorSprite _cursor;
     private Texture2D _marks;
 
-    /// <summary>The path you're walking, which point of it you're heading for, and how long you've been stuck.</summary>
+    /// <summary>The path being walked, the point you're heading to, and how long you've been stuck.</summary>
     private List<Vector2> _path;
     private int _pathStep;
     private float _pathStuck;
 
-    /// <summary>What to do when you get in reach of where you're walking to, if anything: where it is, how close is close enough, and the thing to do.</summary>
+    /// <summary>The action to run when you reach your destination, if any: where, how close counts, and what to do.</summary>
     private (Vector2 At, float Reach, Action Act)? _pending;
 
-    /// <summary>The path you'd walk if you clicked where the mouse is, and the path cells it was worked out for, so it only gets worked out again when one of them changes.</summary>
+    /// <summary>The path preview for the mouse position, and the path cells it was computed for, so it only recomputes when one changes.</summary>
     private List<Vector2> _preview;
     private (Point From, Point To)? _previewFor;
 
-    /// <summary>What the tooltip says this frame (null for no tooltip), where the mouse is on the screen and in the room, and where the pool of light goes.</summary>
+    /// <summary>This frame's tooltip text (null for none), the mouse in screen and world space, and where the highlight goes.</summary>
     private string _tipName;
     private string _tipDetail;
     private Point _mouse;
     private Vector2 _mouseWorld;
     private Vector2? _highlight;
 
-    /// <summary>Works out what the mouse is over, sets the cursor and the tooltip for it, and does whatever a click on it does.</summary>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Works out what the mouse is over, sets the cursor and tooltip, and handles clicks.</summary>
     private void HandlePointer(InputState input)
     {
         _tipName = null;
@@ -96,7 +94,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // A tip's card is in front of everything, and a click on it puts it away (HandleTutorialInput).
+        // The tip card is on top of everything; clicking it closes it (HandleTutorialInput).
         if (PointingAtTutorial())
         {
             _preview = null;
@@ -104,7 +102,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // The party's cards are in front of the room, so they come first.
+        // Party cards are in front of the room, so check them first.
         if (_strip.CardAt(_mouse, _walkers.Count, _game.Leader) is int card)
         {
             _preview = null;
@@ -121,7 +119,7 @@ public partial class ExploreScreen
             _preview = null;
             if (Hostile(npc))
             {
-                // Its red name says who it is; the hand says a click fights it.
+                // The red name shows who it is; the hand cursor means a click starts a fight.
                 _highlight = npc.Walker.Position;
                 _cursor.Shape = CursorShape.Use;
                 if (click) Engage(npc);
@@ -163,7 +161,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // A door's plaque names it and says why it's locked, so it has no tooltip.
+        // A door's plaque shows its name and why it's locked, so no tooltip.
         if (_indicators.DoorAt(_room, _game.Flags, world) is RoomDoor door)
         {
             _preview = null;
@@ -180,7 +178,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // Above the floor there's only the painting.
+        // Above the floor is just the painting.
         if (world.Y < _room.BackEdgeAt(world.X))
         {
             _preview = null;
@@ -188,7 +186,7 @@ public partial class ExploreScreen
             return;
         }
 
-        // The floor: the path there, worked out again only when you or the mouse move to another cell.
+        // The floor: the preview path, only recomputed when you or the mouse change cells.
         Point from = PathCell(Leader.Position), to = PathCell(world);
         if (_previewFor != (from, to))
         {
@@ -200,11 +198,11 @@ public partial class ExploreScreen
         if (click && _preview is not null) StartPath(_preview, null);
     }
 
-    /// <summary>Which of the room's path cells a point's in, to tell when the path preview needs working out again.</summary>
+    /// <summary>The path cell a point is in, to tell when the path preview needs recomputing.</summary>
     private static Point PathCell(Vector2 world) =>
         new((int)MathF.Floor(world.X / RoomWalker.Cell), (int)MathF.Floor(world.Y / RoomWalker.Cell));
 
-    /// <summary>The tooltip for someone in the party: their name, and their level, class and hit points.</summary>
+    /// <summary>Tooltip for a party member: name, level, class and HP.</summary>
     private void DescribeMember(int index)
     {
         PartyMember member = _game.Party[index];
@@ -213,10 +211,10 @@ public partial class ExploreScreen
             member.Level, ClassCatalog.Get(member.Class).Name, member.Hp, member.MaxHp);
     }
 
-    /// <summary>Uses something now if you're close enough, or walks into reach of it and uses it when you get there.</summary>
-    /// <param name="at">Where it is, in world pixels.</param>
-    /// <param name="reach">How close you have to be.</param>
-    /// <param name="act">What to do once you're there.</param>
+    /// <summary>Uses something now if in range, otherwise walks into range and uses it on arrival.</summary>
+    /// <param name="at">Its position, in world pixels.</param>
+    /// <param name="reach">How close you need to be.</param>
+    /// <param name="act">What to do once there.</param>
     private void Approach(Vector2 at, float reach, Action act)
     {
         if (Vector2.Distance(Leader.Position, at) <= reach)
@@ -230,7 +228,7 @@ public partial class ExploreScreen
         if (path is not null) StartPath(path, (at, reach, act));
     }
 
-    /// <summary>Sets you walking a path, and what to do at the end of it if anything.</summary>
+    /// <summary>Starts walking a path, with an optional action at the end.</summary>
     private void StartPath(List<Vector2> path, (Vector2 At, float Reach, Action Act)? pending)
     {
         _path = path;
@@ -239,16 +237,14 @@ public partial class ExploreScreen
         _pending = pending;
     }
 
-    /// <summary>Forgets the path you're on, and what was waiting at the end of it.</summary>
+    /// <summary>Clears the current path and its pending action.</summary>
     private void StopPath()
     {
         _path = null;
         _pending = null;
     }
 
-    /// <summary>Walks you along your path: does what's waiting the moment you're in reach of it, and gives up if you've been stuck.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <returns>True if you're walking a path.</returns>
+    /// <summary>Walks you along your path. Runs the pending action once in range, and gives up if stuck. Returns true while walking a path.</summary>
     private bool FollowPath(GameTime gameTime)
     {
         if (_path is null) return false;
@@ -274,7 +270,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>The person the mouse is over, the one in front if two overlap, or null.</summary>
+    /// <summary>The NPC under the mouse (the front one if they overlap), or null.</summary>
     private Npc NpcAt(Vector2 world)
     {
         Npc found = null;
@@ -283,7 +279,7 @@ public partial class ExploreScreen
         return found;
     }
 
-    /// <summary>Which of the party the mouse is over, the one in front if two overlap, or null.</summary>
+    /// <summary>The party member under the mouse (the front one if they overlap), or null.</summary>
     private int? MemberAt(Vector2 world)
     {
         int? found = null;
@@ -295,7 +291,7 @@ public partial class ExploreScreen
         return found;
     }
 
-    /// <summary>The thing the mouse is over, by its picture, the one in front if two overlap, or null.</summary>
+    /// <summary>The object under the mouse, by its sprite (the front one if they overlap), or null.</summary>
     private MapInteractable ThingAt(Vector2 world)
     {
         MapInteractable found = null;
@@ -308,7 +304,7 @@ public partial class ExploreScreen
         return found;
     }
 
-    /// <summary>Where you'd stand to use something: its foot, or for something on a wall, the floor below it.</summary>
+    /// <summary>Where you stand to use something: its base, or the floor below it for wall-mounted things.</summary>
     private static Vector2 UseSpot(MapInteractable thing) =>
         thing.Look.Placement == PropPlacement.Wall ? thing.Foot + new Vector2(0f, WallStep) : thing.Foot;
 
@@ -316,7 +312,7 @@ public partial class ExploreScreen
     private static bool Contains(BoundingRectangle box, Vector2 point) =>
         point.X >= box.Left && point.X <= box.Right && point.Y >= box.Top && point.Y <= box.Bottom;
 
-    /// <summary>The soft pool of light under whatever the mouse is on. Goes in the additive batch.</summary>
+    /// <summary>Draws the soft light under whatever the mouse is over. Goes in the additive batch.</summary>
     private void DrawHighlight(SpriteBatch spriteBatch)
     {
         if (_highlight is not Vector2 at) return;
@@ -325,7 +321,7 @@ public partial class ExploreScreen
         spriteBatch.Draw(_glow, area, HighlightColor);
     }
 
-    /// <summary>Dots along the path you'd walk if you clicked, and a ring where it ends. In world space.</summary>
+    /// <summary>Draws dots along the preview path and a ring at its end. In world space.</summary>
     private void DrawPathPreview(SpriteBatch spriteBatch)
     {
         if (_preview is null) return;
@@ -342,7 +338,7 @@ public partial class ExploreScreen
         DrawMark(spriteBatch, MapMark.Here, from);
     }
 
-    /// <summary>Draws one mark from map-marks.png at its own size, centred on a point in the world.</summary>
+    /// <summary>Draws one mark from map-marks.png at native size, centered on a world point.</summary>
     private void DrawMark(SpriteBatch spriteBatch, MapMark mark, Vector2 centre)
     {
         var source = new Rectangle((int)mark * MarkSize, 0, MarkSize, MarkSize);
@@ -350,7 +346,7 @@ public partial class ExploreScreen
             0f, new Vector2(MarkSize / 2f), 1f, SpriteEffects.None, 0f);
     }
 
-    /// <summary>The tooltip, if the mouse is over anything that has one.</summary>
+    /// <summary>Draws the tooltip, if the mouse is over something that has one.</summary>
     private void DrawTooltip(SpriteBatch spriteBatch, float alpha)
     {
         if (_tipName is null) return;

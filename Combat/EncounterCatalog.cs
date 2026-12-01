@@ -12,51 +12,46 @@ using LegendQuest.World;
 namespace LegendQuest.Combat;
 
 /// <summary>
-/// Every fight in the story so far, by the story's encounter id (Story/09-registry.md lists them all).
+/// Every fight in the story so far, by encounter id (Story/09-registry.md lists them).
 /// </summary>
 /// <remarks>
-/// The foes in a room already are its npcs (Content/Zones), and they walk from where the room has
-/// them standing to their slots: the wraiths over the Gull's Wager's rail once the bell's rung, the
-/// Red Gulls on the harbourside, the wolves at the Mirewood's edge, the Thornmother in her den, the
-/// Hollowed at Thornbridge's treeline, Kael on his shelf and the sappers beside him. Everyone else
-/// turns up in a slot on the foes' side: the guard wave down the quarry's passage, the second raid
-/// out of Thornbridge's trees, and the sapper chief up out of the hole. Slots are 11-combat.md §1's
-/// numbers, F(1) to F(4) the foes' front row and B(5) to B(8) its back, lane by lane. The allies are
-/// §4.1's: who stands in the party's rows as a guest, and who helps from behind them as a support.
-/// Each fight is started by the conversation before it (DialogueEffect.Fight), and winning it sets
-/// its flag, the one the story already reads, so the room changes, and then plays the conversation
-/// after it (Then), which is the rest of the scene. None of them can be lost and carried on from: a
-/// loss is the game over screen.
+/// Foes already in a room are its npcs (Content/Zones) and walk from where they stand to their
+/// slots. Everyone else appears in a slot on the foes' side (guard waves, the second raid, the
+/// sapper chief). Slots use 11-combat.md §1's numbers: F(1)-F(4) is the foes' front row and
+/// B(5)-B(8) the back. Allies follow §4.1: guests stand in the party's rows, supports help from
+/// behind. Each fight is started by the conversation before it (DialogueEffect.Fight). Winning
+/// sets its flag and plays the conversation after it (Then). None can be lost and continued;
+/// a loss goes to game over.
 ///
-/// In real time (11-combat.md §5.4 and §6.1) the rounds become seconds: a support acts every 6 s
-/// from its FromSeconds (or from (FromRound - 1) × 6 s), a wave walks in from the room's edge at its
-/// AtSeconds (sooner if the field's clear), a guest joins at its FromSeconds, and the guard wave is
-/// held for EndsAfterSeconds. The turn-based screen still reads the rounds, which stay as they were.
+/// In real time (11-combat.md §5.4 and §6.1) rounds become seconds. A support acts every 6 s from
+/// its FromSeconds (or (FromRound - 1) × 6 s), a wave walks in from the room's edge at AtSeconds
+/// (sooner if the field is clear), a guest joins at FromSeconds, and the guard wave lasts
+/// EndsAfterSeconds. The turn-based screen still uses rounds.
 /// </remarks>
 public static partial class EncounterCatalog
 {
-    /// <summary>The share of his hit points Kael calls the duel off at: the story's 30%.</summary>
+    /// <summary>Kael stops the duel at this share of his HP (30%, per the story).</summary>
     private const float KaelYields = 0.3f;
 
-    /// <summary>How long the den has to be held while Sera draws the rot out of the crystal, in rounds.</summary>
+    /// <summary>Rounds the den must be held while Sera draws the rot out of the crystal.</summary>
     private const int CrystalRounds = 5;
 
     /// <summary>The same in real time, in seconds (11-combat.md §6.1).</summary>
     private const int CrystalSeconds = 45;
 
-    /// <summary>The companions who help before they've joined, by origin id.</summary>
+    /// <summary>Companions who help before joining, by origin id.</summary>
     private const string Sera = "sera";
     private const string Mira = "mira";
     private const string Kael = "kael";
 
-    /// <summary>The flag the Lodge's wardens come on: Tamsin was told the Lodge sent you (A1-C2-01).</summary>
+    /// <summary>Flag that brings the Lodge's wardens: Tamsin was told the Lodge sent you (A1-C2-01).</summary>
     public const string LodgeTold = "lodge-told";
 
     private static readonly EncounterDefinition[] Table =
     {
-        // P-05: the tutorial. Three wraiths up over the port rail while the duo are at the bow: two in
-        // reach of the first swing and one behind them, so there's the front row to learn on and a
-        // back one to learn about. Odelle's crew are at the rail with boat-hooks, and it's their ship.
+        // P-05: the tutorial. Three wraiths climb over the port rail: two in reach of the first swing and
+        // one behind, so there's a front row to learn on and a back row to learn about. Odelle's crew
+        // help from the rail with boat-hooks.
         new()
         {
             Id = "p-05-wraiths", Name = "Sea-wraiths", Kind = EncounterKind.Tutorial, Victory = Prologue.WraithsBeaten, Then = "p-05-wraiths-after",
@@ -68,11 +63,10 @@ public static partial class EncounterCatalog
             },
         },
 
-        // A1-C1-01: the three thugs and Grell, round Tomas on the docks. A brawl with cudgels, so
-        // nobody dies in it: Grell's got to be on his knees after, begging, and nobody's soul-bound
-        // friend is beaten to death in their first hour ashore. Grell's at the front of his Gulls, and
-        // Tomas soon has had enough of them and gets his net out: from 4 s, one Gull every 5 s for 4 s,
-        // since four on two swamped every class but the Swordhand (an Arcanist won 60%, a Hexblade 54%).
+        // A1-C1-01: three thugs and Grell around Tomas on the docks. It's a nonlethal brawl with cudgels,
+        // since Grell has to be on his knees begging afterward. Grell is in the front. Tomas throws his
+        // net from 4 s, one Gull every 5 s for 4 s, because four on two was too hard for every class
+        // but the Swordhand (Arcanist won 60%, Hexblade 54%).
         new()
         {
             Id = "a1-c1-01-gulls", Name = "The Red Gulls", Victory = Act1Chapter1.GullsBeaten, Then = "a1-c1-01-gulls-after", Nonlethal = true,
@@ -90,9 +84,8 @@ public static partial class EncounterCatalog
             },
         },
 
-        // A1-C2-01: the pack at the Mirewood's edge. Sera's tracking the same pack from the treeline,
-        // and from the third round her arrows come out of it; the last one takes the last wolf, which
-        // is where the scene after picks up.
+        // A1-C2-01: the pack at the Mirewood's edge. Sera tracks the same pack and shoots from the
+        // treeline from round 3. Her last arrow takes the last wolf, which is where the next scene starts.
         new()
         {
             Id = "a1-c2-01-gloomfangs", Name = "Gloomfang Wolves", Victory = Act1Chapter2.GloomfangsBeaten, Then = "a1-c2-01-gloomfangs-after",
@@ -105,9 +98,9 @@ public static partial class EncounterCatalog
             },
         },
 
-        // A1-C2-02: the Thornmother in her den, across two slots. If Tamsin was told the Lodge sent
-        // you, its wardens are on the quarry lip with bows. The crystal's choice comes after, and one
-        // way through it is the guard wave.
+        // A1-C2-02: the Thornmother in her den, taking two slots. If Tamsin was told the Lodge sent you,
+        // the Lodge wardens shoot from the quarry lip. The crystal choice comes after; one option leads
+        // to the guard wave.
         new()
         {
             Id = "a1-c2-02-thornmother", Name = "The Thornmother", Kind = EncounterKind.Boss, Music = Track.Boss,
@@ -122,11 +115,9 @@ public static partial class EncounterCatalog
             },
         },
 
-        // A1-C2-02, the compromise: the two of you hold the den while Sera draws the rot out of the
-        // crystal (so she sits it out, at the crystal behind you, her ring filling as the rounds go),
-        // and what's left of the quarry's corrupted comes down the passage at you, a few at a time,
-        // the way the story's guard wave does: the pack, then the courier's dead escort, then a
-        // straggler. Last till she's done and it's won.
+        // A1-C2-02, the compromise: hold the den while Sera draws the rot out of the crystal. She sits
+        // out at the crystal with her progress ring filling. The quarry's corrupted come down the passage
+        // a few at a time (the pack, the courier's dead escort, then a straggler). Survive until she's done.
         new()
         {
             Id = "a1-c2-02-guard-wave", Name = "Guarding the Crystal", Victory = Act1Chapter2.CrystalGuarded, Then = "a1-c2-02-guard-wave-after",
@@ -140,9 +131,8 @@ public static partial class EncounterCatalog
             Supports = new[] { new EncounterSupport("sera-crystal", "Sera, at the crystal", Sera, null, Progress: true) },
         },
 
-        // A1-C3-02: the Hollowed out of the treeline at Thornbridge, more of them behind, and Mira
-        // fighting beside you from the back before she's joined. The Watch turns up late, as the Watch
-        // does: Brisk and two of his from the fourth round.
+        // A1-C3-02: the Hollowed come out of the treeline at Thornbridge, with more behind. Mira fights
+        // from the back before she's joined. The Watch arrives late: Brisk and two guards from round 4.
         new()
         {
             Id = "a1-c3-02-raid", Name = "The Raid on Thornbridge", Victory = Act1Chapter3.RaidBeaten, Then = "a1-c3-02-raid-after",
@@ -165,9 +155,8 @@ public static partial class EncounterCatalog
             },
         },
 
-        // A1-C4-02: Kael on his shelf. A duel: nobody's meant to die, and nobody helps. He calls it
-        // off when he's hurt enough, which brings the sappers up through the floor, and the truce leads
-        // straight into them.
+        // A1-C4-02: Kael's duel on his shelf. Nobody dies and nobody helps. He calls it off when he's hurt
+        // enough, which brings the sappers up through the floor right after the truce.
         new()
         {
             Id = "a1-c4-02-kael", Name = "Kael", Kind = EncounterKind.MiniBoss, Victory = Act1Chapter4.KaelTruce, Then = "a1-c4-02-kael-after",
@@ -175,8 +164,8 @@ public static partial class EncounterCatalog
             Foes = new[] { Npc("kael-duel", "kael", F(1)) },
         },
 
-        // A1-C4-02, after the truce: the sappers up through the floor, their chief behind them, and
-        // Kael at your shoulder.
+        // A1-C4-02, after the truce: the sappers come up through the floor with their chief behind them,
+        // and Kael fights with you.
         new()
         {
             Id = "a1-c4-02-sappers", Name = "The Sappers", LootTable = "old-crown-vault", Victory = Act1Chapter4.SappersBeaten, Then = "a1-c4-02-sappers-after",
@@ -188,10 +177,10 @@ public static partial class EncounterCatalog
             Guests = new[] { new EncounterGuest(Kael) },
         },
 
-        // The side quests (SideQuests), each open from Act 1's first chapter and tuned for it. SQ-Cellar:
-        // the whelps in the Flagon's cellar, all three, or two once the lamp's driven one off down the
-        // culvert. SQ-Ledger: the two Red Gulls minding the docks warehouse's clerk, a brawl like the
-        // harbour's. SQ-Tollroad: Hob and his charcoal-burners at the fork, who yield rather than die.
+        // Side quests (SideQuests), all open from Act 1 chapter 1 and tuned for it. SQ-Cellar: the whelps
+        // in the Flagon's cellar, three, or two if the lamp drove one off down the culvert. SQ-Ledger:
+        // two Red Gulls guarding the warehouse clerk, a brawl like the harbor one. SQ-Tollroad: Hob and
+        // his charcoal-burners at the fork, who yield instead of dying.
         new()
         {
             Id = SideQuests.WhelpsFight, Name = "Black-eyed Whelps", Victory = SideQuests.CellarCleared, Then = "sq-cellar-whelps-after", ExpectedLevel = 1,
@@ -212,9 +201,9 @@ public static partial class EncounterCatalog
             Id = SideQuests.BanditsFight, Name = "The Tollroad Bandits", Victory = SideQuests.TollroadBeaten, Then = "sq-tollroad-bandits-after", Nonlethal = true, ExpectedLevel = 1,
             Foes = new[] { Npc("highwayman-hob", "hob", F(1)), Npc("highwayman", "toll-1", F(2)), Npc("highwayman", "toll-2", F(3)) },
         },
-        // The Watchblade's trial (10-classes.md §4.3): two of Hale's sergeants, whoever's learning it
-        // alone at rank 1, nonlethal. Fought where Hale is, on the Harbourside, since the Watch House
-        // isn't built; losing it is a line from Hale and another go, never game over.
+        // Watchblade trial (10-classes.md §4.3): two of Hale's sergeants, fought alone at rank 1,
+        // nonlethal. It's on the Harbourside since the Watch House isn't built. Losing gets a line from
+        // Hale and another try, not game over.
         new()
         {
             Id = "trial-watch", Name = "Two Rounds with the Watch", Kind = EncounterKind.Trial, Victory = "trial-watch-done", Then = "trial-watch-after",
@@ -225,8 +214,8 @@ public static partial class EncounterCatalog
 
     private static readonly Dictionary<string, EncounterDefinition> ById = new();
 
-    /// <summary>Indexes the table and checks every encounter.</summary>
-    /// <remarks>Throws on purpose, so a fight that names a foe or a guest who isn't there, or that can't start, shows up when the game starts. Who's drawn for a support is checked once the zones are in (ValidateAfterZones).</remarks>
+    /// <summary>Builds the lookup and checks every encounter.</summary>
+    /// <remarks>Throws on purpose, so a fight with a missing foe or guest, or one that can't start, shows up at launch. Support figures are checked later in ValidateAfterZones.</remarks>
     static EncounterCatalog()
     {
         foreach (EncounterDefinition row in Table.Concat(FieldTable))
@@ -236,20 +225,16 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Every encounter, in the story's order.</summary>
+    /// <summary>Every encounter, in story order.</summary>
     public static IEnumerable<EncounterDefinition> All => Table;
 
-    /// <summary>Whether there's an encounter with this id.</summary>
-    /// <param name="id">Which.</param>
+    /// <summary>True if an encounter with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One encounter.</summary>
-    /// <param name="id">Which. It has to exist.</param>
+    /// <summary>One encounter. The id must exist.</summary>
     public static EncounterDefinition Get(string id) => ById[id];
 
-    /// <summary>Whether a fight has a foe by this name: its npc id, or its EnemyCatalog id, among the foes it starts with or any wave's.</summary>
-    /// <param name="encounter">The fight.</param>
-    /// <param name="foe">The name.</param>
+    /// <summary>True if a fight has a foe with this npc id or EnemyCatalog id, at the start or in any wave.</summary>
     public static bool HasFoe(EncounterDefinition encounter, string foe)
     {
         foreach (EncounterFoe each in encounter.Foes)
@@ -260,8 +245,8 @@ public static partial class EncounterCatalog
         return false;
     }
 
-    /// <summary>Every room a built fight's fought in: each room where all of a fight's foes from the map stand together, once, in the zones' order.</summary>
-    /// <remarks>Call it after ZoneCatalog.LoadAll. A fight with no foes on the map is fought where the scene before it plays, and every one of those so far follows a fight in the same room (the guard wave the Thornmother's), so that room's here already.</remarks>
+    /// <summary>Every room a built fight happens in: rooms where all of a fight's map foes stand together, once each, in zone order.</summary>
+    /// <remarks>Call after ZoneCatalog.LoadAll. A fight with no map foes happens where its scene plays, and so far each of those follows a fight in the same room, so the room is already listed.</remarks>
     public static IReadOnlyList<RoomDefinition> FightRooms()
     {
         var rooms = new List<RoomDefinition>();
@@ -290,8 +275,8 @@ public static partial class EncounterCatalog
         return rooms;
     }
 
-    /// <summary>Checks that everyone drawn for a support can be: someone a zone puts down (by their id or their cast id), one of the cast, an origin, an enemy, a creature, or a townsfolk sheet.</summary>
-    /// <remarks>Throws on purpose. Call it after ZoneCatalog.LoadAll, since a support's figure is often whoever's standing in the room already: Odelle on her deck, Tomas on the docks, Brisk at the gate.</remarks>
+    /// <summary>Checks every support figure exists: a zone npc (by id or cast id), a cast member, an origin, an enemy, a creature or a townsfolk sheet.</summary>
+    /// <remarks>Throws on purpose. Call after ZoneCatalog.LoadAll, since a support figure is often someone already in the room (Odelle, Tomas, Brisk).</remarks>
     public static void ValidateAfterZones()
     {
         var people = new HashSet<string>();
@@ -320,10 +305,10 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>A foe who's an npc in the room already, and walks to its slot.</summary>
+    /// <summary>A foe that's already a room npc and walks to its slot.</summary>
     private static EncounterFoe Npc(string enemy, string npc, Slot slot) => new(enemy, npc, slot);
 
-    /// <summary>A foe who turns up in its slot.</summary>
+    /// <summary>A foe that appears in its slot.</summary>
     private static EncounterFoe Spawn(string enemy, Slot slot) => new(enemy, null, slot);
 
     /// <summary>A slot in the foes' front row, 1 to 4 from the left.</summary>
@@ -334,10 +319,10 @@ public static partial class EncounterCatalog
     private static Slot B(int number) =>
         number is > Slot.FoeLanes and <= 2 * Slot.FoeLanes ? Slot.Of(Side.Foes, number) : throw new ArgumentOutOfRangeException(nameof(number), number, "The foes' back row is 5 to 8.");
 
-    /// <summary>A support's dice.</summary>
+    /// <summary>Parses a support's dice.</summary>
     private static DiceExpression Dice(string text) => DiceExpression.Parse(text);
 
-    /// <summary>Checks one encounter, and throws with what's wrong if it can't be fought.</summary>
+    /// <summary>Checks one encounter and throws with the problem if it can't be fought.</summary>
     private static void Check(EncounterDefinition row)
     {
         string name = $"Encounter {row.Id}";
@@ -368,7 +353,7 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Checks how a fight ends and the level it's tuned for: rounds and a health share that make sense, a foe of the fight's if the share watches one, and a level the table can find.</summary>
+    /// <summary>Checks the ending and tuned level: sensible rounds and health share, the watched foe is in the fight, and the level is in the table.</summary>
     private static void CheckEnding(string name, EncounterDefinition row)
     {
         if (row.EndsAfterRounds < 0) throw new InvalidOperationException($"{name} ends after {row.EndsAfterRounds} rounds.");
@@ -393,8 +378,8 @@ public static partial class EncounterCatalog
         LevelTable.Expected(row);
     }
 
-    /// <summary>Checks the foes: each one's stat block, npc or not, and slot on the foes' side; nobody's slot overlapping another's, a big foe's two included; and the waves, from round 2 in order, with nobody from the map in them.</summary>
-    /// <remarks>A wave's slots are only checked against each other, not the foes already there: someone may well be standing in one when it comes, and then the newcomer finds the nearest free one.</remarks>
+    /// <summary>Checks the foes: stat blocks and slots on the foes' side, no overlapping slots (big foes take two), and waves from round 2 in order with no map npcs.</summary>
+    /// <remarks>Wave slots are only checked against each other. Someone may already be standing in one when the wave comes; the newcomer then takes the nearest free slot.</remarks>
     private static void CheckFoes(string name, EncounterDefinition row)
     {
         var npcs = new HashSet<string>();
@@ -420,7 +405,7 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Checks one foe line: its stat block exists, and its slot's one of the foes' eight.</summary>
+    /// <summary>Checks one foe line: the stat block exists and the slot is one of the foes' eight.</summary>
     private static void CheckFoe(string name, EncounterFoe foe)
     {
         if (!EnemyCatalog.Exists(foe.Enemy)) throw new InvalidOperationException($"{name} has a {foe.Enemy}, which isn't in EnemyCatalog.");
@@ -429,7 +414,7 @@ public static partial class EncounterCatalog
             throw new InvalidOperationException($"{name}'s {foe.Enemy} stands in a slot the foes haven't got (row {foe.Slot.Row}, lane {foe.Slot.Lane}).");
     }
 
-    /// <summary>Checks a set of foes who stand together don't overlap, and that a big one's second slot is there.</summary>
+    /// <summary>Checks foes standing together don't overlap, and a big foe's second slot exists.</summary>
     private static void CheckSlots(string name, IReadOnlyList<EncounterFoe> foes)
     {
         var taken = new Dictionary<Slot, string>();
@@ -448,7 +433,7 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Checks the guests: each an origin or an enemy, neither of the two of you, only once, in a row, from round 1 on.</summary>
+    /// <summary>Checks the guests: each is an origin or enemy, not the hero or Soul-Bound, listed once, with a row, from round 1 on.</summary>
     private static void CheckGuests(string name, EncounterDefinition row)
     {
         var guests = new HashSet<string>();
@@ -464,7 +449,7 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Checks the supports: ids of their own, a name, rounds that make sense, an ability that does something to someone who's there, and a fight that ends after so many rounds for a progress ring to count.</summary>
+    /// <summary>Checks the supports: unique ids, a name, sensible rounds, an ability that affects someone present, and a timed ending if it shows a progress ring.</summary>
     private static void CheckSupports(string name, EncounterDefinition row)
     {
         var ids = new HashSet<string>();
@@ -484,7 +469,7 @@ public static partial class EncounterCatalog
         }
     }
 
-    /// <summary>Checks what a support does: words for its banner, someone to land on, and damage or a condition to land with.</summary>
+    /// <summary>Checks a support's ability: banner text, a target, and damage or a condition.</summary>
     private static void CheckAbility(string who, EncounterDefinition row, SupportAbility ability)
     {
         if (string.IsNullOrWhiteSpace(ability.Text)) throw new InvalidOperationException($"{who} has no words for its banner.");

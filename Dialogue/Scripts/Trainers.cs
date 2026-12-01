@@ -3,30 +3,30 @@ using LegendQuest.Characters;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The Act 1 class trainers' scenes (10-classes.md §5.2 and §5.3), and the Watchblade's trial's.
+/// Scenes for the Act 1 class trainers (10-classes.md sections 5.2 and 5.3) and the Watchblade trial.
 /// </summary>
 /// <remarks>
 /// <para>
 /// Each trainer has a first scene, marked as an event, whose last line opens their screen
-/// (DialogueEffect.Train) and sets a flag; after that, talking to them plays only that last line, the
-/// design's RepeatFrom. The lines are the design's, with a word changed where the place isn't built
-/// yet: Hale's yard is the Harbourside's boards, since there's no Watch House room. Ilsa's scene is
-/// new: there's no Arcanum Spire and no Thessaly yet, so the Guild Battlemage comes from the Spire's
-/// apprentice with the Archmage's leave, after the vault. Mags stands on the road at the fork, since
-/// there are no random encounters yet; her shop is a small one of her own.
+/// (DialogueEffect.Train) and sets a flag. After that, talking to them only plays that last line
+/// (the design's RepeatFrom). Lines are from the design, with a word changed where a place isn't
+/// built yet: Hale's yard is the Harbourside boards since there's no Watch House room. Ilsa's scene
+/// is new: there's no Arcanum Spire or Thessaly yet, so the Guild Battlemage comes from the Spire's
+/// apprentice with the Archmage's permission, after the vault. Mags stands at the fork in the road
+/// since there are no random encounters yet, and has a small shop of her own.
 /// </para>
 /// <para>
-/// The companions teach once they've joined and had their first talk (their personal quests and an
-/// affinity of 40 aren't reachable in Act 1 yet; TrainerCatalog says so too). Their scenes come after
-/// their other talks in DialogueCatalog, so those always win, and their repeat asks first, so talking
-/// to a companion doesn't always open a screen.
+/// Companions teach once they've joined and had their first talk (personal quests and affinity 40
+/// can't be reached in Act 1 yet, which TrainerCatalog also notes). Their scenes come after their
+/// other talks in DialogueCatalog so those always win, and their repeat asks first so talking to a
+/// companion doesn't always open a screen.
 /// </para>
 /// </remarks>
 public static class Trainers
 {
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>Each first scene's flag, set as its trainer's screen opens.</summary>
+    /// <summary>Each first scene's flag, set when its trainer's screen opens.</summary>
     public const string HaleTaught = "trainer-hale-met";
     public const string TomasTaught = "trainer-tomas-met";
     public const string OdelleTaught = "trainer-odelle-met";
@@ -37,7 +37,7 @@ public static class Trainers
     public const string MiraTaught = "mira-teach-done";
     public const string KaelTaught = "kael-teach-done";
 
-    /// <summary>Set when the Watchblade's trial is won (EncounterCatalog's trial-watch).</summary>
+    /// <summary>Set when the Watchblade trial is won (EncounterCatalog's trial-watch).</summary>
     public const string WatchTrialWon = "trial-watch-done";
 
     // Hale, on the Harbourside.
@@ -57,7 +57,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Hale after that: the price and the question again.</summary>
+    /// <summary>Hale after the first scene: the price and the question again.</summary>
     public static readonly DialogueScript HaleAgain = new()
     {
         Id = "train-hale-again",
@@ -66,7 +66,7 @@ public static class Trainers
         Nodes = new DialogueNode[] { HaleAsks() },
     };
 
-    /// <summary>Hale's price, the trial, and whether you'll start.</summary>
+    /// <summary>Hale's price, the trial, and whether you want to start.</summary>
     private static DialogueNode HaleAsks() => new()
     {
         Speaker = "hale", Line = "Hundred and fifty for the training, and you'll go two rounds on these boards with my sergeants. They won't hold back. They don't know how.",
@@ -78,7 +78,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>After the trial's won.</summary>
+    /// <summary>After the trial is won.</summary>
     public static readonly DialogueScript WatchTrialAfter = new()
     {
         Id = "trial-watch-after",
@@ -88,7 +88,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>After the trial's lost: nothing lost, and another go when you like.</summary>
+    /// <summary>After the trial is lost: nothing is lost, and you can try again any time.</summary>
     public static readonly DialogueScript WatchTrialLost = new()
     {
         Id = "trial-watch-lost",
@@ -115,7 +115,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Tomas after that.</summary>
+    /// <summary>Tomas after the first scene.</summary>
     public static readonly DialogueScript TomasAgain = new()
     {
         Id = "train-tomas-again",
@@ -145,7 +145,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Odelle after that.</summary>
+    /// <summary>Odelle after the first scene.</summary>
     public static readonly DialogueScript OdelleAgain = new()
     {
         Id = "train-odelle-again",
@@ -179,7 +179,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Tamsin after that.</summary>
+    /// <summary>Tamsin after the first scene.</summary>
     public static readonly DialogueScript TamsinAgain = new()
     {
         Id = "train-tamsin-again",
@@ -196,7 +196,7 @@ public static class Trainers
 
     // Ilsa, on the Sunspire steps, for the Guild.
 
-    /// <summary>Ilsa Fenwright after the vault, with the Archmage's leave to show you the Spire's first forms.</summary>
+    /// <summary>Ilsa Fenwright after the vault, with the Archmage's permission to teach you the Spire's first forms.</summary>
     public static readonly DialogueScript Ilsa = new()
     {
         Id = "train-ilsa",
@@ -213,7 +213,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Ilsa after that.</summary>
+    /// <summary>Ilsa after the first scene.</summary>
     public static readonly DialogueScript IlsaAgain = new()
     {
         Id = "train-ilsa-again",
@@ -230,7 +230,7 @@ public static class Trainers
 
     // Mags, on the road.
 
-    /// <summary>Pedlar Mags at the fork in the old road (08-random-encounters.md, enc-mags, Act 1's line).</summary>
+    /// <summary>Pedlar Mags at the fork in the old road (08-random-encounters.md, enc-mags, Act 1 line).</summary>
     public static readonly DialogueScript Mags = new()
     {
         Id = "mags-road",
@@ -249,7 +249,7 @@ public static class Trainers
         },
     };
 
-    /// <summary>Mags after that: the question again.</summary>
+    /// <summary>Mags after the first scene: the question again.</summary>
     public static readonly DialogueScript MagsAgain = new()
     {
         Id = "mags-road-again",
@@ -277,7 +277,7 @@ public static class Trainers
 
     // The companions.
 
-    /// <summary>Brannock, with his shield, once he's told you about the letters.</summary>
+    /// <summary>Brannock, with his shield, after he's told you about the letters.</summary>
     public static readonly DialogueScript Brannock = new()
     {
         Id = "brannock-teach",
@@ -296,11 +296,11 @@ public static class Trainers
         },
     };
 
-    /// <summary>Brannock after that.</summary>
+    /// <summary>Brannock after the first scene.</summary>
     public static readonly DialogueScript BrannockAgain = Again("brannock-teach-again", "brannock", BrannockTaught,
         "Feet under your shoulders. You've let them wander.", "Show me the stance again.");
 
-    /// <summary>Mira, once she's told you about the Index.</summary>
+    /// <summary>Mira, after she's told you about the Index.</summary>
     public static readonly DialogueScript Mira = new()
     {
         Id = "mira-teach",
@@ -319,11 +319,11 @@ public static class Trainers
         },
     };
 
-    /// <summary>Mira after that.</summary>
+    /// <summary>Mira after the first scene.</summary>
     public static readonly DialogueScript MiraAgain = Again("mira-teach-again", "mira", MiraTaught,
         "I've added three pages since. Two of them are about burns. One's an apology.", "Can I see the notes again?");
 
-    /// <summary>Kael, once he's told you about Mother Gannet.</summary>
+    /// <summary>Kael, after he's told you about Mother Gannet.</summary>
     public static readonly DialogueScript Kael = new()
     {
         Id = "kael-teach",
@@ -342,11 +342,11 @@ public static class Trainers
         },
     };
 
-    /// <summary>Kael after that.</summary>
+    /// <summary>Kael after the first scene.</summary>
     public static readonly DialogueScript KaelAgain = Again("kael-teach-again", "kael", KaelTaught,
         "You want another lesson? Check your pockets first. Go on.", "Teach me the rest.");
 
-    /// <summary>A companion's repeat: a line, then whether you want the lesson now.</summary>
+    /// <summary>A companion's repeat scene: a line, then whether you want the lesson now.</summary>
     private static DialogueScript Again(string id, string who, string taught, string line, string ask) => new()
     {
         Id = id,

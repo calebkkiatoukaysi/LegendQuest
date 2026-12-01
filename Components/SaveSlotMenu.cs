@@ -8,14 +8,14 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The save slots form: every slot, what is in it, and an ERASE button beside each one that has
+/// The save slots form: every slot, what's in it, and an ERASE button beside each one that has
 /// something to erase.
 /// </summary>
 /// <remarks>
-/// Adapted from The Black Box's. All the file stuff is in SaveSystem, this just draws what it gets
-/// back. What can be picked depends on why it was opened: a new game only goes in a numbered slot,
-/// and a full one asks before it gets started over. SaveSlotScreen puts it on the screen stack and
-/// handles the keyboard for it.
+/// Adapted from The Black Box's. All the file handling is in SaveSystem; this just draws what it
+/// returns. What can be picked depends on why it was opened: a new game only goes in a numbered
+/// slot, and a full slot asks before it's overwritten. SaveSlotScreen puts it on the screen stack
+/// and handles the keyboard.
 /// </remarks>
 public class SaveSlotMenu
 {
@@ -24,33 +24,33 @@ public class SaveSlotMenu
     private const string BackLabel = "BACK";
     private const string EraseLabel = "ERASE";
 
-    /// <summary>What the erase button says once it is waiting for the second click.</summary>
+    /// <summary>Erase button text while waiting for the second click.</summary>
     private const string ConfirmLabel = "SURE?";
 
-    /// <summary>What a full slot says while it waits for the second click that starts a new game over it.</summary>
+    /// <summary>Full slot text while waiting for the second click to start a new game over it.</summary>
     private const string ReplaceNote = "PICK IT AGAIN TO START OVER IT";
 
     private const int PanelWidth = 940;
     private const int SlotWidth = 620;
     private const int EraseWidth = 170;
 
-    /// <summary>How tall a slot's plate is.</summary>
-    /// <remarks>Spectral's lines are a lot taller than its letters, so at 84 the name sat on the top edge and the summary on the bottom one.</remarks>
+    /// <summary>Height of a slot button.</summary>
+    /// <remarks>Spectral's line height is much taller than its letters, so at 84 the name and summary touched the edges.</remarks>
     private const int SlotHeight = 100;
 
     /// <summary>Gap between a slot and its erase button.</summary>
     private const int EraseGap = 16;
 
-    /// <summary>Gap between one slot row and the next. Tighter than The Black Box's, since there are five rows now.</summary>
+    /// <summary>Gap between slot rows. Tighter than The Black Box's, since there are five rows now.</summary>
     private const int RowGap = 10;
 
-    /// <summary>Gap under the heading, and over the back button.</summary>
+    /// <summary>Gap under the heading, and above the back button.</summary>
     private const int HeadingGap = 22;
 
-    /// <summary>Gap between the back button and the line that reports what went wrong.</summary>
+    /// <summary>Gap between the back button and the error line.</summary>
     private const int StatusGap = 12;
 
-    /// <summary>The keyboard row for the back button, under the slots.</summary>
+    /// <summary>Keyboard row index for the back button, under the slots.</summary>
     private const int BackRow = SaveSystem.SlotCount;
 
     private readonly FormPanel _panel = new();
@@ -66,44 +66,42 @@ public class SaveSlotMenu
 
     private Rectangle _panelBounds;
 
-    /// <summary>Top of the line errors are reported on, worked out in LayOut.</summary>
+    /// <summary>Top of the error line, set in LayOut.</summary>
     private float _statusY;
 
-    /// <summary>Which slot's erase button is waiting for its second click, or -1 for none.</summary>
+    /// <summary>Slot whose erase button is waiting for a second click, or -1.</summary>
     private int _confirmingErase = -1;
 
-    /// <summary>Which full slot is waiting for its second click to have a new game started over it, or -1 for none.</summary>
+    /// <summary>Full slot waiting for a second click to start a new game over it, or -1.</summary>
     private int _confirmingReplace = -1;
 
-    /// <summary>What went wrong with the last thing the player asked for, or null.</summary>
+    /// <summary>Error from the last action, or null.</summary>
     private string _status;
 
-    /// <summary>Where the keyboard is: the row (a slot or the back button), and the column (the slot or its erase button).</summary>
+    /// <summary>Keyboard selection: the row (a slot or the back button) and column (slot or its erase button).</summary>
     private int _focusRow;
     private int _focusColumn;
 
-    /// <summary>Whether the form is on screen and taking input.</summary>
+    /// <summary>Whether the form is open and taking input.</summary>
     public bool IsOpen { get; private set; }
 
-    /// <summary>How far the form has faded in, 0 to 1.</summary>
+    /// <summary>Fade-in amount, 0 to 1.</summary>
     public float Opacity { get; set; } = 1f;
 
-    /// <summary>Raised when the player commits to a slot, with the game in it to load, or null for a new game (the creation screen makes and writes that).</summary>
+    /// <summary>Fires when the player picks a slot, with its save data to load, or null for a new game (the creation screen creates and saves it).</summary>
     public event Action<int, SaveData> SlotChosen;
 
-    /// <summary>Raised when the player backs out without choosing anything.</summary>
+    /// <summary>Fires when the player backs out without picking anything.</summary>
     public event Action Closed;
 
     /// <summary>Creates the form for one purpose.</summary>
-    /// <param name="purpose">Starting a new game or loading one.</param>
+    /// <param name="purpose">New game or load.</param>
     public SaveSlotMenu(SlotPurpose purpose)
     {
         _purpose = purpose;
     }
 
-    /// <summary>Loads the panel, the fonts, and every control on the form.</summary>
-    /// <param name="content">The ContentManager to load with.</param>
-    /// <param name="graphicsDevice">The device, for the one pixel the veil is made of.</param>
+    /// <summary>Loads the panel, fonts and every control.</summary>
     public void LoadContent(ContentManager content, GraphicsDevice graphicsDevice)
     {
         _panel.LoadContent(content, graphicsDevice);
@@ -134,8 +132,8 @@ public class SaveSlotMenu
         LayOut();
     }
 
-    /// <summary>Opens the form, reading what is on disk right now.</summary>
-    /// <remarks>Read here and not once at startup, so it shows the slots as they are after an erase.</remarks>
+    /// <summary>Opens the form, reading the slots from disk.</summary>
+    /// <remarks>Read here, not at startup, so it shows the current state after an erase.</remarks>
     public void Open()
     {
         Refresh();
@@ -145,7 +143,7 @@ public class SaveSlotMenu
         _status = null;
         IsOpen = true;
 
-        // Start on the first row there's anything to do with.
+        // Start on the first row with something to do.
         _focusRow = 0;
         _focusColumn = 0;
         SettleFocus();
@@ -156,7 +154,7 @@ public class SaveSlotMenu
         _backButton.Reset();
     }
 
-    /// <summary>Closes the form and tells whoever opened it.</summary>
+    /// <summary>Closes the form and fires Closed.</summary>
     public void Close()
     {
         if (!IsOpen) return;
@@ -165,9 +163,7 @@ public class SaveSlotMenu
         Closed?.Invoke();
     }
 
-    /// <summary>Updates every control on the form.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame, for the mouse.</param>
+    /// <summary>Updates every control.</summary>
     public void Update(GameTime gameTime, InputState input)
     {
         if (!IsOpen) return;
@@ -185,11 +181,11 @@ public class SaveSlotMenu
         _backButton.Update(gameTime, input);
     }
 
-    /// <summary>Moves the keyboard selection. Up and down go through the slots and BACK, left and right switch between a slot and its erase button.</summary>
-    /// <remarks>Rows with nothing to press on them get skipped, so the keyboard never lands on a dead plate.</remarks>
+    /// <summary>Moves the keyboard selection. Up and down go through the slots and BACK; left and right switch between a slot and its erase button.</summary>
+    /// <remarks>Rows with nothing to press are skipped.</remarks>
     /// <param name="rows">-1, 0 or 1.</param>
     /// <param name="columns">-1, 0 or 1.</param>
-    /// <returns>True if the place moved.</returns>
+    /// <returns>True if the selection moved.</returns>
     public bool Navigate(int rows, int columns)
     {
         int row = _focusRow;
@@ -201,7 +197,7 @@ public class SaveSlotMenu
             if (RowIsLive(row)) break;
         }
 
-        // Nothing live that way, so stay where it was.
+        // Nothing live in that direction, so stay put.
         if (!RowIsLive(row)) row = _focusRow;
 
         int column = row == BackRow ? 0 : Math.Clamp(_focusColumn + columns, 0, 1);
@@ -211,9 +207,9 @@ public class SaveSlotMenu
         return FocusOn(row, column);
     }
 
-    /// <summary>Moves the keyboard selection to whatever the mouse is over, so they never light up different plates.</summary>
-    /// <param name="mouse">Where the mouse is.</param>
-    /// <returns>True if the place moved.</returns>
+    /// <summary>Moves the keyboard selection to whatever the mouse is over, so the two never highlight different buttons.</summary>
+    /// <param name="mouse">Mouse position.</param>
+    /// <returns>True if the selection moved.</returns>
     public bool FollowMouse(Point mouse)
     {
         for (int i = 0; i < _slotButtons.Length; i++)
@@ -225,7 +221,7 @@ public class SaveSlotMenu
         return _backButton.Bounds.Contains(mouse) && FocusOn(BackRow, 0);
     }
 
-    /// <summary>Presses whatever the keyboard is on, same as clicking it.</summary>
+    /// <summary>Presses the selected button, same as clicking it.</summary>
     public void Press()
     {
         if (_focusRow == BackRow) _backButton.Activate();
@@ -233,8 +229,8 @@ public class SaveSlotMenu
         else _eraseButtons[_focusRow].Activate();
     }
 
-    /// <summary>For the proof run, since it can't press keys: puts the keyboard on a slot's ERASE and presses it.</summary>
-    /// <param name="slot">Which slot's erase button.</param>
+    /// <summary>For the proof run, which can't press keys: selects a slot's ERASE and presses it.</summary>
+    /// <param name="slot">Slot index.</param>
     internal void ProofErase(int slot)
     {
         FocusOn(slot, 1);
@@ -242,9 +238,9 @@ public class SaveSlotMenu
     }
 
     /// <summary>Draws the veil, the panel and everything on it. Call it in its own batch.</summary>
-    /// <remarks>It still draws when closed so it can fade out after you pick a slot. The screen decides when it's open.</remarks>
+    /// <remarks>Still draws when closed so it can fade out after a slot is picked. The screen decides when it's open.</remarks>
     /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="spriteBatch">The SpriteBatch to render with. Point-sampled.</param>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
     public void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
         _panel.DrawVeil(spriteBatch, Opacity);
@@ -266,7 +262,7 @@ public class SaveSlotMenu
         _backButton.Opacity = Opacity;
         _backButton.Draw(gameTime, spriteBatch);
 
-        // The status row is always kept in the layout, so an error doesn't shove the form around.
+        // The status row always has space in the layout, so an error doesn't shift the form.
         if (_status is not null)
         {
             Text.Draw(spriteBatch, _detailFont, _status, _panelBounds.Center.X, _statusY,
@@ -274,19 +270,17 @@ public class SaveSlotMenu
         }
     }
 
-    /// <summary>Whether a slot can be picked for what the form was opened for.</summary>
-    /// <param name="slot">The slot as it was read.</param>
+    /// <summary>Whether a slot can be picked for this form's purpose.</summary>
     private bool CanPick(SaveSlot slot) => _purpose switch
     {
         SlotPurpose.NewGame => slot.Index < SaveSystem.NumberedSlots && slot.State != SaveSlotState.Unreadable,
         _ => slot.HasGame,
     };
 
-    /// <summary>Whether a row has anything on it the keyboard can press.</summary>
-    /// <param name="row">A slot, or the back button's row.</param>
+    /// <summary>Whether a row has anything the keyboard can press.</summary>
     private bool RowIsLive(int row) => row == BackRow || _slotButtons[row].Enabled || _eraseButtons[row].Enabled;
 
-    /// <summary>Re-reads the slots and puts what they say onto the plates.</summary>
+    /// <summary>Re-reads the slots and updates the buttons.</summary>
     private void Refresh()
     {
         _slots = SaveSystem.ReadAll();
@@ -298,19 +292,19 @@ public class SaveSlotMenu
             _slotButtons[i].Label = slot.Name;
             _slotButtons[i].Sublabel = slot.Summary;
 
-            // Torchlight for a game to pick up, bone for an empty slot, and a dead plate for one that can't be picked.
+            // Torch color for a saved game, bone for an empty slot, and disabled if it can't be picked.
             _slotButtons[i].Accent = slot.HasGame ? Palette.Torch : Palette.Bone;
             _slotButtons[i].Enabled = CanPick(slot);
 
-            // An unreadable slot keeps its erase button. That's the only way to get the slot back.
+            // An unreadable slot keeps its erase button, since that's the only way to fix it.
             _eraseButtons[i].Enabled = slot.State != SaveSlotState.Empty;
             _eraseButtons[i].Label = EraseLabel;
             _eraseButtons[i].Reset();
         }
     }
 
-    /// <summary>Commits to a slot. A full one asks first when a new game is going in it.</summary>
-    /// <param name="slot">Which slot was clicked.</param>
+    /// <summary>Picks a slot. A full slot asks first when starting a new game.</summary>
+    /// <param name="slot">Slot index.</param>
     private void Choose(int slot)
     {
         bool confirmed = _confirmingReplace == slot;
@@ -333,15 +327,15 @@ public class SaveSlotMenu
             return;
         }
 
-        // A new game isn't written until there's someone in it: the creation screen writes it, and
-        // says so there if the slot can't be written.
+        // A new game isn't saved until a character exists. The creation screen saves it and reports
+        // there if the slot can't be written.
         IsOpen = false;
         SlotChosen?.Invoke(slot, null);
     }
 
-    /// <summary>Erases a slot, on the second click.</summary>
-    /// <remarks>The button turns into the "SURE?" question itself. Cheaper than a whole confirm form, and just as hard to do by accident.</remarks>
-    /// <param name="slot">Which slot's erase button was clicked.</param>
+    /// <summary>Erases a slot on the second click.</summary>
+    /// <remarks>The button itself changes to "SURE?". Simpler than a confirm form, and just as hard to hit by accident.</remarks>
+    /// <param name="slot">Slot index.</param>
     private void Erase(int slot)
     {
         bool confirmed = _confirmingErase == slot;
@@ -364,11 +358,11 @@ public class SaveSlotMenu
         _status = null;
         Refresh();
 
-        // The erase button is gone now that the slot is empty, so move the keyboard off it.
+        // The erase button is gone now that the slot is empty, so move the selection off it.
         SettleFocus();
     }
 
-    /// <summary>Puts the keyboard on something it can press: the same row if there's anything left on it, otherwise the next live row down.</summary>
+    /// <summary>Moves the selection to something pressable: the same row if possible, otherwise the next live row down.</summary>
     /// <remarks>BACK is always live, so going down always finds something.</remarks>
     private void SettleFocus()
     {
@@ -376,7 +370,7 @@ public class SaveSlotMenu
         else Navigate(1, 0);
     }
 
-    /// <summary>Takes back any half-confirmed erase or start-over, and puts their own words back.</summary>
+    /// <summary>Cancels any pending erase or overwrite and restores the button text.</summary>
     private void CancelConfirm()
     {
         if (_confirmingErase >= 0) _eraseButtons[_confirmingErase].Label = EraseLabel;
@@ -386,10 +380,10 @@ public class SaveSlotMenu
         _confirmingReplace = -1;
     }
 
-    /// <summary>Moves the keyboard selection to one plate.</summary>
-    /// <param name="row">A slot, or the back button's row.</param>
+    /// <summary>Moves the keyboard selection to one button.</summary>
+    /// <param name="row">A slot row, or the back button's row.</param>
     /// <param name="column">0 for the slot, 1 for its erase button.</param>
-    /// <returns>True if the place moved.</returns>
+    /// <returns>True if the selection moved.</returns>
     private bool FocusOn(int row, int column)
     {
         if (_focusRow == row && _focusColumn == column) return false;
@@ -399,8 +393,8 @@ public class SaveSlotMenu
         return true;
     }
 
-    /// <summary>Sizes the panel around its contents and places every control on it.</summary>
-    /// <remarks>Has to run after LoadContent, because the back button sizes itself to its label.</remarks>
+    /// <summary>Sizes the panel to its contents and places every control.</summary>
+    /// <remarks>Must run after LoadContent, because the back button sizes itself to its label.</remarks>
     private void LayOut()
     {
         int rows = _slotButtons.Length;
@@ -418,7 +412,7 @@ public class SaveSlotMenu
             PanelWidth,
             panelHeight);
 
-        // Each row is a slot plus its erase button, centred as a pair so the slots line up either way.
+        // Each row is a slot plus its erase button, centered as a pair.
         int rowWidth = SlotWidth + EraseGap + EraseWidth;
         int left = _panelBounds.Center.X - rowWidth / 2;
         int top = _panelBounds.Top + FormPanel.Padding + headingHeight + HeadingGap;

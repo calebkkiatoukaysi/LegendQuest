@@ -12,101 +12,98 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen as a conversation's stage: the stage cues done to the room and everyone in it, as
-/// a CutsceneDirector asks.
+/// The zone screen as a cutscene stage: runs stage cues on the room and its actors when a
+/// CutsceneDirector asks.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Who an actor id names is ICutsceneStage's rule, looked for in that order: the party (party,
-/// both, you, soulbound, a companion by their origin id), then whoever's in the room by their id,
-/// then a group, which is everyone standing as that one of the cast and every copy numbered after
-/// it (guard-1, guard-2), and then the same for the id without an s on the end, so royal-guards is
-/// every royal guard. Someone a place or an echo names who isn't here, but is one of the cast or the
-/// creatures, is brought on, dressed off their Cast entry or their creature's sheet, and stays for as
-/// long as the room's up, like anyone else put down in it.
+/// Actor ids are resolved by ICutsceneStage's rule, in this order: the party (party, both, you,
+/// soulbound, or a companion's origin id), then room NPCs by id, then a group (everyone playing that
+/// cast member plus numbered copies like guard-1, guard-2), then the same without a trailing s, so
+/// royal-guards means every royal guard. Someone a cue places or echoes who isn't here but is in the
+/// cast or creature list gets spawned, dressed from their Cast entry or creature sheet, and stays while
+/// the room is loaded.
 /// </para>
 /// <para>
-/// A spawn is any of the zone's, found with ZoneCatalog.TryResolve, and it's a spot here if it's in
-/// this room: exactly where the zone has it, turned the way it faces unless the cue says. The other
-/// spots look for somewhere the feet fit on the floor, nearest first: beside is a party's spacing to
-/// one side of whoever it is, before a little nearer than them, over a little deeper, on right where
-/// they stand, and the crowd the nearest free spot to you. A group or copies are spread a spacing
-/// apart round the spot. Walking goes along the paths the mouse uses, straight through anyone in the
-/// way, at a walk; a spot no path reaches is jumped to. Everyone faces left or right. A clip strikes
-/// the Legacy pose LegacyClips gives it, held through its line; downed is held till a clip gets them
-/// up. A glow is the glow texture over them, light added; an echo is them at half strength; a tint
-/// fades the room's own tint to the cue's; a shake is ScreenShake over everyone; the sigil goes up on
-/// the corner of the party's cards. Show and hide go over what the flags say for as long as the
-/// zone's up, for anyone and anything with an id: people, things, and the props the zone names. A
-/// travel-actor to another zone, or to a spawn in another room of this one, can't happen with the
-/// scene still in this room, so the party (you) goes when the conversation's over, the way a Travel
-/// effect goes, and anyone else is gone from here for the rest of the scene.
+/// A spawn can be any of the zone's (found with ZoneCatalog.TryResolve); it's only a valid spot if it's
+/// in this room, and actors face its direction unless the cue says otherwise. Other spots search for the
+/// nearest floor point where feet fit: beside is party spacing to one side, before is a bit nearer, over
+/// is a bit deeper, on is right where they stand, and crowd is the nearest free spot to you. Groups and
+/// copies spread out around the spot. Walks use the mouse's pathfinding, walking through anyone in the
+/// way; unreachable spots are teleported to. Everyone faces left or right. A clip plays the pose
+/// LegacyClips gives it, held through the line; downed is held until a clip gets them up. Glow is the
+/// glow texture drawn additively; echo is the actor at half opacity; tint fades the room tint to the
+/// cue's; shake is a ScreenShake over everything; the sigil shows in the corner of the party cards.
+/// Show and hide override the flags while the zone is loaded, for NPCs, objects and named props. A
+/// travel-actor to another zone, or to a spawn in another room, can't happen mid-scene, so the party
+/// goes when the conversation ends (like a Travel effect) and anyone else is removed for the rest of
+/// the scene.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen : ICutsceneStage
 {
-    /// <summary>How near the camera has to be to where a camera cue sent it to be there, in world pixels.</summary>
+    /// <summary>How close the camera must be to a camera cue's target to count as there, in world pixels.</summary>
     private const float CameraNear = 1f;
 
-    /// <summary>How much nearer than someone a before spot is, and deeper an over spot, in world pixels.</summary>
+    /// <summary>How much nearer a "before" spot is, and deeper an "over" spot, in world pixels.</summary>
     private const float SpotDepth = 12f;
 
-    /// <summary>How near a path a walk with no way to the spot itself will settle for, in world pixels.</summary>
+    /// <summary>How close to the target a walk with no full path will settle for, in world pixels.</summary>
     private const float WalkNear = 16f;
 
-    /// <summary>How strong an echo is drawn: build plan §5.3's 50%.</summary>
+    /// <summary>Echo opacity: 50%, from build plan §5.3.</summary>
     private const float EchoOpacity = 0.5f;
 
-    /// <summary>A glow: how much wider and taller than the figure, how strong at the bottom and top of its breath, and how fast it breathes, in radians a second.</summary>
+    /// <summary>Glow settings: size relative to the sprite, min and max strength of its pulse, and pulse speed in radians per second.</summary>
     private const float GlowWidth = 2.6f;
     private const float GlowHeight = 1.5f;
     private const float GlowLeast = 0.45f;
     private const float GlowMost = 0.65f;
     private const float GlowRate = 3f;
 
-    /// <summary>Who's walking by a cue, along which path, and which point of it they're heading for.</summary>
+    /// <summary>Actors walking because of a cue, their path, and the point they're heading to.</summary>
     private readonly Dictionary<WalkerSprite, (List<Vector2> Path, int Step)> _cueWalks = new();
 
-    /// <summary>Who's striking a clip's pose for their line, and who's down till a clip gets them up.</summary>
+    /// <summary>Actors holding a clip pose for their line, and actors held down until a clip gets them up.</summary>
     private readonly HashSet<WalkerSprite> _gestures = new();
     private readonly HashSet<WalkerSprite> _downed = new();
 
-    /// <summary>Who's glowing and in what, and who's an echo.</summary>
+    /// <summary>Glowing actors and their color, and actors drawn as echoes.</summary>
     private readonly Dictionary<WalkerSprite, Color> _glows = new();
     private readonly HashSet<WalkerSprite> _echoes = new();
 
-    /// <summary>Everyone the cues have brought on, and the ones an echo brought on, who go when the scene does.</summary>
+    /// <summary>Actors spawned by cues, and ones spawned by an echo, removed when the scene ends.</summary>
     private readonly List<Npc> _brought = new();
     private readonly List<Npc> _remembered = new();
 
-    /// <summary>What show and hide have put over the flags, by id in the zone, and the party's figures hidden for the scene.</summary>
+    /// <summary>Show and hide overrides on the flags, by zone id, and party sprites hidden for the scene.</summary>
     private readonly HashSet<string> _cueShown = new();
     private readonly HashSet<string> _cueHidden = new();
     private readonly HashSet<WalkerSprite> _hiddenWalkers = new();
 
-    /// <summary>The shake over the world a shake cue starts.</summary>
+    /// <summary>Screen shake started by a shake cue.</summary>
     private readonly ScreenShake _cueShake = new();
 
-    /// <summary>Where a camera cue's sent the camera, or null to follow you as usual.</summary>
+    /// <summary>Where a camera cue sent the camera, or null to follow you as usual.</summary>
     private Vector2? _cueCamera;
 
-    /// <summary>The tint the room's going from and to, how far it's got and how long it takes; and the glows' clock.</summary>
+    /// <summary>The room tint fade: from, to, progress and duration; plus the glow timer.</summary>
     private Color _tintFrom;
     private Color _tintTo;
     private float _tintClock;
     private float _tintLength;
     private float _glowClock;
 
-    /// <summary>Whether the sigil's up on the corner of the cards for the scene.</summary>
+    /// <summary>Whether the sigil is showing on the party cards for the scene.</summary>
     private bool _sigilUp;
 
-    /// <summary>Whether a cue's put any of the party somewhere, so the followers' trail starts again from where they are once it's over.</summary>
+    /// <summary>Whether a cue moved any party member, so the follow trail restarts from where they are afterwards.</summary>
     private bool _partyStaged;
 
-    /// <summary>Where a travel-actor sent the party, as "zone spawn", for when the conversation's over; or null.</summary>
+    /// <summary>Where a travel-actor sent the party, as "zone spawn", applied when the conversation ends; or null.</summary>
     private string _cueTravel;
 
-    /// <summary>The colour of the light in the room now: its own tint, or a tint cue's, or on the way between them.</summary>
+    /// <summary>The current room light color: its own tint, a tint cue's, or a blend between them.</summary>
     private Color WorldTint => Color.Lerp(_tintFrom, _tintTo, _tintLength <= 0f ? 1f : MathHelper.Clamp(_tintClock / _tintLength, 0f, 1f));
 
     /// <inheritdoc/>
@@ -220,7 +217,7 @@ public partial class ExploreScreen : ICutsceneStage
     public float Animate(string actor, string clip, string partner)
     {
         Vector2? toward = partner is not null && Figures(partner) is [var them, ..] ? them.Walker.Position : null;
-        // A figure from parts plays the clip itself; one off a sheet strikes the pose it's nearest.
+        // Part-built sprites play the clip; sheet sprites use the closest pose.
         float played = 0f;
         foreach ((_, WalkerSprite walker, _) in Figures(actor))
         {
@@ -475,27 +472,27 @@ public partial class ExploreScreen : ICutsceneStage
         SeedTrail();
     }
 
-    /// <summary>Lets a shake or a tint a scene started settle on the zone's own clock, once the scene that started it is over.</summary>
+    /// <summary>Lets a shake or tint from a finished scene settle on the zone's own clock.</summary>
     private void SettleStage(GameTime gameTime)
     {
         _cueShake.Update(gameTime);
         _tintClock += (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
-    /// <summary>A spawn of the zone's, if it's in this room: where a cue can put anyone.</summary>
+    /// <summary>A zone spawn if it's in this room: a place a cue can put anyone.</summary>
     /// <param name="name">The spawn's name.</param>
-    /// <returns>The spawn, or null if the zone hasn't one called that or it's in another room.</returns>
+    /// <returns>The spawn, or null if it doesn't exist or is in another room.</returns>
     private MapSpawn SpawnHere(string name) =>
         ZoneCatalog.TryResolve(_zone.Id, name, out RoomDefinition room, out MapSpawn spawn) && room == _room ? spawn : null;
 
-    /// <summary>Whether something's in the room by its id, there now or not: someone it puts down or a cue's brought on, one of the things in it, or a prop it names. What show and hide go over the flags for.</summary>
+    /// <summary>Whether an id exists in the room, present or not: a placed NPC, a cue-spawned actor, an object, or a named prop. These are what show and hide can override.</summary>
     private bool OnMap(string id) =>
         _everyNpc.Exists(npc => npc.Definition.Id == id) || _everyThing.Exists(each => each.Thing.Id == id) || _propIds.ContainsValue(id);
 
-    /// <summary>Whether something in the room's there now: what show and hide said, or else what the flags say.</summary>
+    /// <summary>Whether something in the room is present now: the show/hide override, otherwise the flags.</summary>
     private bool Present(string id, MapPresence presence) => !_cueHidden.Contains(id) && (_cueShown.Contains(id) || presence.Holds(_game.Flags));
 
-    /// <summary>Everyone an actor id names who's on the stage now, each with their key, their figure, and who they are if they're in the room rather than in the party.</summary>
+    /// <summary>Everyone on stage an actor id refers to, each with a key, their sprite, and their Npc if they're a room NPC rather than party.</summary>
     private List<(string Key, WalkerSprite Walker, Npc Npc)> Figures(string id)
     {
         var found = new List<(string Key, WalkerSprite Walker, Npc Npc)>();
@@ -526,7 +523,7 @@ public partial class ExploreScreen : ICutsceneStage
         return found;
     }
 
-    /// <summary>Adds everyone in the room who's in a group: standing as that one of the cast, or numbered after it.</summary>
+    /// <summary>Adds room NPCs in a group: those playing that cast member, or numbered after it.</summary>
     private void AddGroup(string id, List<(string Key, WalkerSprite Walker, Npc Npc)> found)
     {
         foreach (Npc npc in _npcs)
@@ -538,7 +535,7 @@ public partial class ExploreScreen : ICutsceneStage
         }
     }
 
-    /// <summary>Makes copies of someone round a spot, numbered from 1 after their id, bringing on any that aren't here yet.</summary>
+    /// <summary>Places numbered copies of an actor (from 1, after their id) around a spot, spawning any that don't exist yet.</summary>
     private bool PlaceCopies(string actor, CueSpot spot, CueFacing? facing, int copies)
     {
         if (!TryGetSpot(spot, out Vector2 at)) return false;
@@ -556,10 +553,10 @@ public partial class ExploreScreen : ICutsceneStage
         return true;
     }
 
-    /// <summary>Brings someone on who isn't here: one of the cast, dressed off their entry, or one of the creatures. They stand where you are till they're put somewhere.</summary>
-    /// <param name="id">What they'll be called on the stage.</param>
-    /// <param name="who">Who they are: a cast id or a creature's.</param>
-    /// <returns>Them, or null if who is neither.</returns>
+    /// <summary>Spawns someone who isn't here: a cast member dressed from their entry, or a creature. They appear at your position until placed.</summary>
+    /// <param name="id">Their stage id.</param>
+    /// <param name="who">A cast id or creature id.</param>
+    /// <returns>The NPC, or null if it's neither.</returns>
     private Npc Bring(string id, string who)
     {
         CastMember cast = Cast.Get(who) is CastMember member && (member.Look is not null || member.Sheet is not null) ? member : null;
@@ -575,7 +572,7 @@ public partial class ExploreScreen : ICutsceneStage
         return npc;
     }
 
-    /// <summary>Puts someone at a spot, turned a way if there is one, and stops them where they are.</summary>
+    /// <summary>Puts a sprite at a spot, facing a direction if given, and stops it there.</summary>
     private void Put(WalkerSprite walker, Vector2 at, Direction? way)
     {
         _cueWalks.Remove(walker);
@@ -585,7 +582,7 @@ public partial class ExploreScreen : ICutsceneStage
         if (_walkers.Contains(walker)) _partyStaged = true;
     }
 
-    /// <summary>Where a prop, a thing in the room or someone stands: someone first, then the thing by its id, then the prop the zone calls that, then the nearest prop to you of that kind.</summary>
+    /// <summary>Where something stands: an actor first, then an object by id, then a named prop, then the nearest prop of that kind to you.</summary>
     private bool TryGetFoot(string id, out Vector2 foot)
     {
         foot = Vector2.Zero;
@@ -618,7 +615,7 @@ public partial class ExploreScreen : ICutsceneStage
         return found;
     }
 
-    /// <summary>Spots for so many people round a point: the point itself for the first, then the nearest free spots on the floor a party's spacing apart, along the room before deeper or nearer.</summary>
+    /// <summary>Spots for a number of people around a point: the point itself first, then the nearest free spots at party spacing, along the room before deeper or nearer.</summary>
     private List<Vector2> Round(Vector2 at, int count)
     {
         var spots = new List<Vector2> { at };
@@ -626,16 +623,16 @@ public partial class ExploreScreen : ICutsceneStage
         return spots;
     }
 
-    /// <summary>The nearest spot to a point where feet fit, a party's spacing from every spot that's taken; the point itself if it's free, or if there's nowhere.</summary>
+    /// <summary>The nearest spot to a point where feet fit, at party spacing from every taken spot. The point itself if it's free or nothing is.</summary>
     /// <param name="near">The point, in world pixels.</param>
-    /// <param name="taken">Spots that are spoken for.</param>
+    /// <param name="taken">Spots already used.</param>
     private Vector2 FreeNear(Vector2 near, List<Vector2> taken)
     {
         if (Standable(near) && taken.TrueForAll(other => Vector2.Distance(other, near) >= Spacing)) return near;
         return _walk.SpotsNear(near, Spacing, 1, Direction.Down, taken)[0];
     }
 
-    /// <summary>Whether someone's feet would fit at a point: on the floor, clear of everything standing, and clear of everyone in the room and the party.</summary>
+    /// <summary>Whether feet fit at a point: on the floor, clear of props, and clear of room NPCs and the party.</summary>
     private bool Standable(Vector2 feet)
     {
         if (!_walk.Fits(feet)) return false;
@@ -648,10 +645,10 @@ public partial class ExploreScreen : ICutsceneStage
         return true;
     }
 
-    /// <summary>A cue's facing as a sheet's row.</summary>
+    /// <summary>A cue facing as a sheet row direction.</summary>
     private static Direction Turned(CueFacing way) => way == CueFacing.Left ? Direction.Left : Direction.Right;
 
-    /// <summary>The glows round whoever a light cue's lit, breathing. Goes in the additive batch, in world space.</summary>
+    /// <summary>Draws the pulsing glows around lit actors. Goes in the additive batch, in world space.</summary>
     private void DrawGlows(SpriteBatch spriteBatch)
     {
         float breathe = MathHelper.Lerp(GlowLeast, GlowMost, 0.5f + 0.5f * MathF.Sin(_glowClock * GlowRate));
@@ -666,7 +663,7 @@ public partial class ExploreScreen : ICutsceneStage
         }
     }
 
-    /// <summary>The sigil on the corner of the party's cards, while a scene has it up. Goes in a point sampled batch on the screen.</summary>
+    /// <summary>Draws the sigil on the party cards while a scene has it up. Goes in a point-sampled screen batch.</summary>
     private void DrawSigil(SpriteBatch spriteBatch, float alpha)
     {
         if (_sigilUp && _sigil.Marked) _sigil.DrawMark(spriteBatch, PartyStrip.Corner(SoulLinkSigil.Size), alpha);

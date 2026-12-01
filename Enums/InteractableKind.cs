@@ -1,22 +1,22 @@
 namespace LegendQuest;
 
 /// <summary>
-/// The kinds of thing on a map you can walk up to and use. Map files name them in [objects].
+/// Things on a map you can walk up to and use. Map files list them in [objects].
 /// </summary>
 public enum InteractableKind
 {
-    /// <summary>Opens once and gives up what's in it.</summary>
+    /// <summary>Opens once and gives its contents.</summary>
     Chest,
 
-    /// <summary>Opens and stays open, unless it's locked or something else works it.</summary>
+    /// <summary>Opens and stays open, unless it's locked or something else controls it.</summary>
     Door,
 
-    /// <summary>Pulled one way or the other, which sets or clears a flag other things read.</summary>
+    /// <summary>Pulled either way to set or clear a flag that other things read.</summary>
     Lever,
 
     /// <summary>Has something written on it.</summary>
     Sign,
 
-    /// <summary>A stone you can travel between, once you've found it.</summary>
+    /// <summary>A stone you can fast travel between once found.</summary>
     Waypoint,
 }

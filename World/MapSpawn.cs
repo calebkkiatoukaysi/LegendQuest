@@ -3,8 +3,8 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.World;
 
 /// <summary>
-/// Somewhere on a map the party can arrive: where the feet go, and which way to face.
+/// A spot on a map where the party can arrive, and which way they face.
 /// </summary>
-/// <param name="Feet">Where the feet go, in world pixels.</param>
-/// <param name="Facing">Which way to face on arriving. Into the map, usually.</param>
+/// <param name="Feet">Foot position in world pixels.</param>
+/// <param name="Facing">Facing on arrival. Usually into the map.</param>
 public sealed record MapSpawn(Vector2 Feet, Direction Facing);

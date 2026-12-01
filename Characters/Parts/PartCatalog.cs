@@ -11,45 +11,42 @@ using LegendQuest.Items;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The characters' parts made in ChatGPT, cut by tools/import_parts.py into atlas pages, and the
-/// recipes that put each character together from them at their base's sockets.
+/// Character parts made in ChatGPT and cut into atlas pages by tools/import_parts.py, plus the
+/// recipes that build each character from them on their base's sockets.
 /// </summary>
 /// <remarks>
 /// <para>
-/// LoadAll reads Content/Characters/Parts/parts.json as the game starts (so --validate checks it)
-/// and checks everything in it: that the importer and the game agree on the sockets, the slots and
-/// their order; that every page was built; that every part is on its page, on a base there is,
-/// hanging from its slot's socket; and that every recipe's morph makes sense and its parts are in the
-/// right slots and on one base. LoadContent cuts every part off its page, the way the tutorials cut
-/// sprites off a sheet, by its rectangle, and lets the pages go.
+/// LoadAll reads Content/Characters/Parts/parts.json at startup (so --validate checks it) and
+/// checks that the importer and the game agree on sockets, slots and order, that every page was
+/// built, that every part is on its page on a real base and hangs from its slot's socket, and that
+/// every recipe has a sensible morph with its parts in the right slots on one base. LoadContent
+/// cuts every part off its page by its rectangle, like the tutorials cut sprites from a sheet, then
+/// frees the pages.
 /// </para>
 /// <para>
-/// A character's figure is put together the first time it's asked for (RigComposer) and kept: an
-/// ImportedFigure like a whole picture's, so the rooms, the fights and the portraits draw it the
-/// same way. Until their armor's been made it has no body to stand in a room with (HasBody is
-/// false): the room draws them as they were, and only the portraits use the painted face. A recipe
-/// whose face hasn't been made yet makes nothing, and they keep the look they had.
+/// A character's figure is built the first time it's needed (RigComposer) and cached. It's an
+/// ImportedFigure like a whole picture, so rooms, fights and portraits draw it the same way. Until
+/// their armor exists it has no body (HasBody is false): the room draws the old look and only the
+/// portraits use the painted face. A recipe without a face yet makes nothing.
 /// </para>
 /// <para>
-/// The party wear what they've equipped (Dress): each item draws the part §7.1 of the prompt book
-/// gives it on their base, and a companion's starting kit draws their own pieces (§7.2). Changing
-/// what someone wears makes a new outfit, and a figure is put together once per outfit.
+/// Party members wear what they've equipped (Dress): each item draws the part from §7.1 of the
+/// prompt book on their base, and a companion's starting kit uses their own pieces (§7.2). Changing
+/// equipment makes a new outfit, and each outfit is built once.
 /// </para>
 /// </remarks>
 public static partial class PartCatalog
 {
-    /// <summary>Where the pages and parts.json are, under Content.</summary>
+    /// <summary>Folder of the pages and parts.json, under Content.</summary>
     public const string Folder = "Characters/Parts";
 
-    /// <summary>The layout of parts.json the game reads.</summary>
+    /// <summary>The parts.json layout version the game reads.</summary>
     public const int FileVersion = 6;
 
-    /// <summary>A base's fists in parts.json's hands: what's held in the near hand and the far one is drawn under them.</summary>
-
-    /// <summary>The recipes the player's figure is put together on, whichever face they pick: the one on that face's base.</summary>
+    /// <summary>The recipes the player's figure is built on, one per base. The one matching the face's base is used.</summary>
     private static readonly string[] PlayerTemplates = { "you-male", "you-female" };
 
-    /// <summary>The size of the bases' canvas the parts were cut from.</summary>
+    /// <summary>Size of the base canvas the parts were cut from.</summary>
     private static readonly int[] SourceCanvas = { 1024, 1536 };
 
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
@@ -58,24 +55,27 @@ public static partial class PartCatalog
     private static GraphicsDevice _device;
     private static readonly Dictionary<string, PartImage> Images = new(StringComparer.Ordinal);
 
-    /// <summary>A body's or an armor's pieces by its id, one image per bone; Images keeps the first, for its slot and base.</summary>
+    /// <summary>Body and armor pieces by id, one image per bone. Images keeps the first, for its slot and base.</summary>
     private static readonly Dictionary<string, List<PartImage>> PieceImages = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, ImportedFigure> Built = new(StringComparer.Ordinal);
 
-    /// <summary>What each item draws in each slot it can go in, by base: §7.1.</summary>
+    /// <summary>What each item draws in each slot it can go in, by base (§7.1).</summary>
     private static readonly Dictionary<(string Item, EquipmentSlot Slot), Dictionary<string, string>> Gear = new();
 
-    /// <summary>The party's own pieces for their starting kit, by recipe id, then by slot and item: §7.2. A null part draws nothing.</summary>
+    /// <summary>Party members' own pieces for their starting kit, by recipe id, then by slot and item (§7.2). A null part draws nothing.</summary>
     private static readonly Dictionary<string, Dictionary<(EquipmentSlot Slot, string Item), string>> Own = new(StringComparer.Ordinal);
 
-    /// <summary>The faces the creation screen offers you and the Soul-Bound, in order: the shared set's, the ten men's (face-m01 on) then the ten women's (face-f01 on), as many as are painted.</summary>
+    /// <summary>
+    /// Faces the creation screen offers you and the Soul-Bound, in order: the ten men's (face-m01 on)
+    /// then the ten women's (face-f01 on), as many as are painted.
+    /// </summary>
     public static IReadOnlyList<string> PlayerFaces { get; private set; } = Array.Empty<string>();
 
-    /// <summary>The hairs the creation screen offers, in order: the hair library's styles (hair-01 on), the man's copy of each (the woman's is chosen on her base).</summary>
+    /// <summary>Hairs the creation screen offers, in order: the library styles (hair-01 on), using the man's copy of each (the woman's is picked on her base).</summary>
     public static IReadOnlyList<string> PlayerHairs { get; private set; } = Array.Empty<string>();
 
-    /// <summary>Reads and checks parts.json in the built game. With no parts imported there's no file, and nobody's put together.</summary>
-    /// <remarks>Throws on the first fault, naming it, so a bad import stops the game as it starts.</remarks>
+    /// <summary>Reads and checks parts.json. With no parts imported there's no file and nothing gets built.</summary>
+    /// <remarks>Throws on the first problem, naming it, so a bad import fails at startup.</remarks>
     public static void LoadAll()
     {
         _file = null;
@@ -120,9 +120,9 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// The kinds of extra the creation screen offers a row each, in order: the kind, the row's label,
-    /// the parts' prefix, and which numbers of it are that kind (the jewellery is earrings, then what's
-    /// worn on the face, then the piercings), and whether only the man's base has them (beards).
+    /// Extra kinds the creation screen shows a row for, in order: kind, row label, part prefix, the
+    /// number range for that kind (jewelry is earrings, then face jewelry, then piercings), and whether
+    /// only the male base has them (beards).
     /// </summary>
     public static readonly (string Kind, string Label, string Prefix, int First, int Last, bool ManOnly)[] ExtraKinds =
     {
@@ -135,7 +135,7 @@ public static partial class PartCatalog
         ("horns", "HORNS", "horns-", 1, 6, false),
     };
 
-    /// <summary>The kind of extra a part is (ExtraKinds), or null if it isn't one: by its prefix and number, the woman's copy (-f) as the man's.</summary>
+    /// <summary>A part's extra kind (ExtraKinds) by prefix and number, or null if it isn't one. The woman's copy (-f) counts as the man's.</summary>
     public static string ExtraKind(string id)
     {
         if (id is null) return null;
@@ -146,7 +146,7 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>The painted extras of a kind the creation screen offers, in order: the man's copy of each (the woman's is chosen on her base).</summary>
+    /// <summary>Painted extras of a kind for the creation screen, in order, using the man's copy of each (the woman's is picked on her base).</summary>
     public static IReadOnlyList<string> PlayerExtras(string kind)
     {
         if (_file is null) return Array.Empty<string>();
@@ -155,7 +155,7 @@ public static partial class PartCatalog
             : Numbered(_file, prefix).Where(id => !id.EndsWith("-f", StringComparison.Ordinal) && ExtraKind(id) == kind).ToArray();
     }
 
-    /// <summary>A library hair's or an extra's name as its card has it ("THE BUZZ" is "BUZZ"), or null.</summary>
+    /// <summary>A library hair's or extra's display name ("THE BUZZ" becomes "BUZZ"), or null.</summary>
     public static string NameOf(string id) => id is not null && _file is not null && _file.Parts.TryGetValue(id, out PartsFile.PartEntry part)
         ? part.Name ?? (id switch
         {
@@ -169,7 +169,7 @@ public static partial class PartCatalog
             _ => null,
         }) : null;
 
-    /// <summary>Someone's extras: their recipe's, with each kind they've picked (CharacterLook.Extras) in its place, or none of it.</summary>
+    /// <summary>Someone's extras: their recipe's, with each kind they picked (CharacterLook.Extras) swapped in or removed.</summary>
     private static IReadOnlyList<string> Chosen(CharacterLook look, IReadOnlyList<string> recipe)
     {
         if (look.Extras is not { Count: > 0 } picked) return recipe;
@@ -179,18 +179,18 @@ public static partial class PartCatalog
         return extras;
     }
 
-    /// <summary>The primary copy of a shared hairstyle, including the new cast styles; OnBase selects its partner.</summary>
+    /// <summary>Whether a part is the primary copy of a shared hairstyle, including the new cast styles. OnBase picks its partner.</summary>
     public static bool IsLibrary(string id) =>
         id is { Length: 7 } && id.StartsWith("hair-", StringComparison.Ordinal) && char.IsDigit(id[5]) && char.IsDigit(id[6])
         || id is not null && id.StartsWith("hair-cast-", StringComparison.Ordinal) && !id.EndsWith("-f", StringComparison.Ordinal);
 
     /// <summary>
-    /// The copy of a part made for a base: the part itself if it's on that base, else its pair on it
-    /// (the library's hairs and extras are painted on both, the woman's copy the man's id and -f),
-    /// else the part itself, to be fitted (Fit).
+    /// The version of a part for a base: the part itself if it's on that base, else its pair (library
+    /// hairs and extras are painted on both, the woman's id is the man's plus -f), else the part
+    /// itself, to be fitted (Fit).
     /// </summary>
     /// <param name="id">The part.</param>
-    /// <param name="onBase">The base it's going on.</param>
+    /// <param name="onBase">The target base.</param>
     public static string OnBase(string id, string onBase)
     {
         if (id is null || _file is null || !_file.Parts.TryGetValue(id, out PartsFile.PartEntry part) || part.Base == onBase) return id;
@@ -198,19 +198,19 @@ public static partial class PartCatalog
         return _file.Parts.TryGetValue(pair, out PartsFile.PartEntry other) && other.Base == onBase ? pair : id;
     }
 
-    /// <summary>Whether a face is one of the shared set's: face-m or face-f and two digits.</summary>
+    /// <summary>Whether a face is from the shared set: face-m or face-f plus two digits.</summary>
     public static bool IsSetFace(string id) =>
         id is { Length: 8 } && id.StartsWith("face-", StringComparison.Ordinal) && (id[5] == 'm' || id[5] == 'f') && char.IsDigit(id[6]) && char.IsDigit(id[7]);
 
-    /// <summary>Every part whose id starts so, in order of the number after it, then the rest by name.</summary>
+    /// <summary>Every part with this prefix, sorted by the number after it, then the rest by name.</summary>
     private static string[] Numbered(PartsFile file, string prefix) =>
         file.Parts.Keys.Where(id => id.StartsWith(prefix, StringComparison.Ordinal))
             .OrderBy(id => int.TryParse(id[prefix.Length..], out int n) ? n : int.MaxValue).ThenBy(id => id, StringComparer.Ordinal).ToArray();
 
-    /// <summary>Cuts every part off its page, ready to put together. The pages are let go afterwards.</summary>
-    /// <remarks>Throws if a page isn't the size parts.json says: one was cut again and the other wasn't.</remarks>
-    /// <param name="services">The game's services, for a content manager of its own.</param>
-    /// <param name="device">The device the figures' textures are made on.</param>
+    /// <summary>Cuts every part off its page. The pages are freed afterwards.</summary>
+    /// <remarks>Throws if a page isn't the size parts.json says, meaning one was re-cut and the other wasn't.</remarks>
+    /// <param name="services">The game's services, for its own content manager.</param>
+    /// <param name="device">Graphics device for the figures' textures.</param>
     public static void LoadContent(IServiceProvider services, GraphicsDevice device)
     {
         _device = device;
@@ -260,26 +260,25 @@ public static partial class PartCatalog
         }
     }
 
-    /// <summary>Whether a part's been made and imported.</summary>
-    /// <param name="id">The part's id.</param>
+    /// <summary>Whether a part has been made and imported.</summary>
     public static bool Has(string id) => id is not null && _file is not null && _file.Parts.ContainsKey(id);
 
-    /// <summary>The figure a recipe puts together, or null if there's no such recipe or its face isn't made yet. It has a body to stand in a room with once its armor's made too.</summary>
-    /// <param name="id">The recipe's id: a character's, as Story/13-art-prompts.md §7 and the game both call them.</param>
+    /// <summary>The figure a recipe builds, or null if there's no such recipe or its face isn't made yet. It gets a body once its armor exists.</summary>
+    /// <param name="id">The recipe id, as Story/13-art-prompts.md §7 and the game both name it.</param>
     public static ImportedFigure Figure(string id) =>
         id is not null && _file is not null && _file.Recipes.TryGetValue(id, out PartsFile.RecipeEntry recipe) ? Build(Headed(Outfit.Of(id, recipe))) : null;
 
     /// <summary>
-    /// An outfit with something on its head: its own hair or helm if that's painted, else the hair
-    /// painted with its face (hair-x for face-x), so nobody's bald while their helm's still to make.
+    /// An outfit with something on its head: its own hair or helm if painted, else the hair painted
+    /// with its face (hair-x for face-x), so nobody is bald while their helm isn't made yet.
     /// </summary>
     private static Outfit Headed(Outfit outfit) => Has(outfit.Helm) ? outfit
         : outfit with { Helm = DefaultHair(outfit.Name, outfit.Face), KitHelm = PixelKit.Has(outfit.Helm) ? outfit.Helm : outfit.KitHelm };
 
     /// <summary>
-    /// The hair someone has when nothing painted is on their head: the one painted with their face if
-    /// there is one, else a style from the library chosen by who they are (the same every time), so
-    /// nobody's bald while their helm or hood is still to paint. Null with no face.
+    /// Hair to use when nothing painted is on the head: the face's own hair if there is one, else a
+    /// library style picked from who they are (same every time), so nobody is bald while their helm or
+    /// hood isn't painted. Null with no face.
     /// </summary>
     private static string DefaultHair(string who, string face)
     {
@@ -296,37 +295,34 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>What's on a party member's head before anything's worn there: their recipe's own piece if it's theirs (a companion's hood), else the hair painted with the face they picked.</summary>
+    /// <summary>A party member's head before anything is worn there: their recipe's own piece (a companion's hood), else the hair painted with their chosen face.</summary>
     private static string OwnHead(string id, PartsFile.RecipeEntry recipe, string face, Func<string, bool> has = null) =>
         id is not null && _file.Recipes.ContainsKey(id) && (has ?? Has)(recipe.Helm) && recipe.Face == face ? recipe.Helm
         : recipe.Helm is string helm && helm.StartsWith("hair-", StringComparison.Ordinal) && Has(helm) ? helm : DefaultHair(id, face);
 
     /// <summary>
-    /// A party member as they are now: the face they picked on their own recipe or the player's (as
-    /// ForMember), wearing what they've equipped. Each item draws its part from §7.1 on their base, or
-    /// their own piece from §7.2 if it's in their starting kit; body armour that isn't painted yet
-    /// leaves their clothes on, and anything else that isn't draws nothing. Null if they've no
-    /// painted face.
+    /// A party member as they are now: their chosen face on their own recipe or the player's (as in
+    /// ForMember), wearing what they've equipped. Items use their §7.1 part on their base, or their own
+    /// §7.2 piece if it's starting kit. Unpainted body armor leaves their clothes on, and anything else
+    /// unpainted draws nothing. Null if they have no painted face.
     /// </summary>
-    /// <param name="member">Who.</param>
     public static ImportedFigure Dress(PartyMember member) => OutfitOf(member) is Outfit outfit ? Build(outfit) : null;
 
-    /// <summary>What Dress puts a party member together from, or null if they've no painted face.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>The outfit Dress builds for a party member, or null if they have no painted face.</summary>
     public static Outfit OutfitOf(PartyMember member)
     {
         if (member?.Look?.Portrait is not string face || Pick(member.Id, face) is not (string name, PartsFile.RecipeEntry recipe)) return null;
         string onBase = FaceBase(face);
         Outfit outfit = Outfit.Of(name, recipe, face);
         string weapon = Wears(member, name, EquipmentSlot.MainHand, onBase, null);
-        // A bow's arrow or a kit's second tool is cosmetic when no off-hand item
-        // occupies that slot. It belongs only with its own original main-hand part.
+        // A bow's arrow or a kit's second tool is cosmetic when nothing is in the off hand.
+        // It only goes with its own original main-hand part.
         string paired = weapon == recipe.Weapon ? recipe.Offhand : null;
         string armor = Wears(member, name, EquipmentSlot.Body, onBase, outfit.Armor);
         string cape = member.Look.HideCape ? null : Wears(member, name, EquipmentSlot.Cloak, onBase, outfit.Cape);
         string helm = HeadOf(member, name, recipe, face, onBase);
         string offhand = Wears(member, name, EquipmentSlot.OffHand, onBase, paired);
-        // The same again with the pixel kit's parts counted as made, for the pixel look.
+        // Same again, counting the pixel kit's parts as made, for the pixel look.
         string kitWeapon = Wears(member, name, EquipmentSlot.MainHand, onBase, null, HasEither);
         return outfit with
         {
@@ -347,11 +343,10 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// What's on a party member's head, hair and helm being one slot: with the helm hidden, their
-    /// hair; else what they wear there (its part from §7.1, or their own piece for a starting item),
-    /// if it's painted; else, with nothing worn there, their recipe's own piece (a companion's hood),
-    /// if it's painted; else their hair. Their hair is the one they picked, or with none picked the
-    /// one painted with their face; empty for none.
+    /// A party member's head, where hair and helm share one slot. Helm hidden: their hair. Otherwise
+    /// what they wear there if painted (§7.1 part, or their own piece for starting kit). With nothing
+    /// worn, their recipe's own piece (a companion's hood) if painted. Otherwise their hair, which is
+    /// the one they picked or the face's own. Empty for bald.
     /// </summary>
     private static string HeadOf(PartyMember member, string recipe, PartsFile.RecipeEntry entry, string face, string onBase, Func<string, bool> has = null)
     {
@@ -360,18 +355,18 @@ public static partial class PartCatalog
         if (hair is not null && !hair.StartsWith("hair-", StringComparison.Ordinal)) hair = DefaultHair(member.Id, face);
         if (member.Look.HideHelm) return hair;
         if (member.Equipment.ContainsKey(EquipmentSlot.Head)) return Wears(member, recipe, EquipmentSlot.Head, onBase, null, has) ?? hair;
-        // A recipe's own piece is a hood or a helm. Its hair is only where their hair starts from
-        // (above): a hair picked on the creation screen, or none, is what they have.
+        // A recipe's own piece is a hood or helm. Its hair is only the starting point (above): a hair
+        // picked on the creation screen, or none, is what they have.
         return OwnHead(member.Id, entry, face, has) is string own && !own.StartsWith("hair-", StringComparison.Ordinal) && own != Outfit.HairOf(face) && has(own) ? own : hair;
     }
 
     /// <summary>
-    /// What one of someone's equipment slots draws: their own piece for a starting item, else the
-    /// item's part on their base, else what the recipe has there (their clothes, cape or helm) if the
-    /// slot's empty or the body armour isn't painted yet; else nothing.
+    /// What an equipment slot draws: their own piece for a starting item, else the item's part on
+    /// their base, else the recipe's part there (clothes, cape or helm) if the slot is empty or the
+    /// body armor isn't painted yet. Otherwise nothing.
     /// </summary>
     /// <param name="member">Who.</param>
-    /// <param name="recipe">The recipe they're on.</param>
+    /// <param name="recipe">Their recipe.</param>
     /// <param name="slot">The equipment slot.</param>
     /// <param name="onBase">Their base.</param>
     /// <param name="otherwise">The recipe's part in that slot, or null for the hands.</param>
@@ -384,7 +379,7 @@ public static partial class PartCatalog
         return Gear.TryGetValue((item, slot), out Dictionary<string, string> parts) && parts.GetValueOrDefault(onBase) is string part && has(part) ? part : fallback;
     }
 
-    /// <summary>Whether a recipe has its own piece for an item in a slot (§7.2), and which: a variant recipe (soulbound.champion) uses its character's.</summary>
+    /// <summary>Whether a recipe has its own piece for an item in a slot (§7.2), and which. A variant recipe (soulbound.champion) uses its character's.</summary>
     private static bool OwnPiece(string recipe, EquipmentSlot slot, string item, out string part)
     {
         part = null;
@@ -392,7 +387,7 @@ public static partial class PartCatalog
         return (Own.TryGetValue(recipe, out var rows) || Own.TryGetValue(character, out rows)) && rows.TryGetValue((slot, item), out part);
     }
 
-    /// <summary>The recipe a party member with a painted face goes on, and its id: their own if it's on that face's base, else the player's on it.</summary>
+    /// <summary>The recipe and its id for a party member with a painted face: their own if it's on the face's base, else the player's.</summary>
     private static (string Id, PartsFile.RecipeEntry Recipe)? Pick(string id, string face)
     {
         if (FaceBase(face) is not string onBase) return null;
@@ -406,7 +401,7 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>The base a face is on: its own if it's painted, else the base of a recipe that has it (they're the bare mannequin till it is); null for neither.</summary>
+    /// <summary>A face's base: its own if painted, else the base of a recipe that uses it (bare mannequin until painted). Null if neither.</summary>
     private static string FaceBase(string face)
     {
         if (_file is null || face is null) return null;
@@ -416,25 +411,25 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>A figure for the menus, much bigger than a room's: an outfit put together again, at a size where a standard adult's this tall.</summary>
+    /// <summary>A large menu figure: an outfit rebuilt at a size where a standard adult is this tall.</summary>
     /// <param name="Picture">The picture.</param>
-    /// <param name="Feet">Where the root (the ground between the feet) is on it.</param>
-    /// <param name="HasBody">Whether its armor's painted, so there's a body to show; otherwise just the face is.</param>
+    /// <param name="Feet">Position of the root (the ground between the feet) on it.</param>
+    /// <param name="HasBody">Whether its armor is painted so there's a body to show. Otherwise just the face.</param>
     public sealed record Standing(Texture2D Picture, Vector2 Feet, bool HasBody);
 
-    /// <summary>The last few Large figures asked for, by outfit and size, oldest first.</summary>
+    /// <summary>The last few Large figures, by outfit and size, oldest first.</summary>
     private static readonly List<(string Key, ImportedFigure Figure)> Larges = new();
 
-    /// <summary>How many Large figures are kept.</summary>
+    /// <summary>How many Large figures are cached.</summary>
     private const int KeptLarges = 6;
 
-    /// <summary>The last few Standing pictures asked for, by outfit and size, oldest first.</summary>
+    /// <summary>The last few Standing pictures, by outfit and size, oldest first.</summary>
     private static readonly List<(string Key, Standing Picture)> Pictures = new();
 
-    /// <summary>How many Standing pictures are kept.</summary>
+    /// <summary>How many Standing pictures are cached.</summary>
     private const int KeptPictures = 12;
 
-    /// <summary>A Standing picture made from an outfit's parts put together, kept with the last few.</summary>
+    /// <summary>Makes a Standing picture from a finished build and caches it with the last few.</summary>
     private static Standing KeepPicture(string key, int height, RigComposer.Result result, bool hasBody)
     {
         float scale = height / _file.StandardHeight;
@@ -452,30 +447,28 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// An outfit's parts put together at their own size: the picture, and whether it has a body.
-    /// Someone whose own armor isn't painted yet wears a stand-in on their base (StandIn: the
-    /// traveller's clothes, dyed their colours), so everyone with a painted face stands in the rooms
-    /// in the painted art rather than as they were. With `headOnly`, only what a portrait shows is put
-    /// together (the head, the torso and the upper arms, and what's on the head), for the menus'
-    /// thumbnails. Pure work on the parts' pixels, so it can run off the main thread.
+    /// Builds an outfit's parts at their own size: the picture, and whether it has a body. Someone
+    /// whose armor isn't painted wears a stand-in on their base (StandIn: traveller's clothes in their
+    /// colors), so everyone with a painted face shows up in the painted art. With `headOnly`, only what
+    /// a portrait shows is built (head, torso, upper arms and headwear) for menu thumbnails. Only works
+    /// on pixel arrays, so it can run off the main thread.
     /// </summary>
     private static (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? Composed(Outfit outfit, bool headOnly = false)
     {
         PartImage face = Part(outfit.Face), armor = Part(outfit.Armor);
-        // Till their face is painted, someone is the bare mannequin of their base.
+        // Until their face is painted, they're the bare mannequin of their base.
         string baseId = face?.Base ?? armor?.Base ?? outfit.Base;
         if (baseId is null || Skeleton.Current is null || !_file.Bases.TryGetValue(baseId, out PartsFile.BaseEntry b)) return null;
         if (armor is null || armor.Base != baseId) armor = StandIn(baseId) ?? armor;
-        // Everyone's head is the mannequin's, the face on it. The face and the armor are the body's own,
-        // so they're on its base (Check makes sure). A cape, a hair or helm (one slot) or a weapon can
-        // be on either: it hangs from its socket here and is scaled to fit (Fit).
+        // Everyone uses the mannequin's head with the face on it. The face and armor are part of the
+        // body, so they're on its base (Check makes sure). A cape, hair, helm or weapon can be on either
+        // base: it hangs from its socket here and is scaled to fit (Fit).
         var parts = new List<PartImage>(Drawn(Images[b.Body])) { Images[b.Bald] };
         if (face is not null) parts.Add(face);
         foreach (PartImage worn in new[] { armor, Part(outfit.Cape), Part(OnBase(outfit.Helm, baseId)), Part(outfit.Weapon), Part(outfit.Offhand) })
             if (worn is not null && (worn.Base == baseId || worn.Slot != PartSlot.Armor)) parts.AddRange(Drawn(worn));
-        // The beard, the earrings, the scars over the face; the ears and horns over the hair. Each is
-        // painted to its own head, so one with no copy on this base (a beard, on the woman) isn't worn:
-        // someone who picked a beard and then a woman's face has none.
+        // Beard, earrings and scars go over the face; ears and horns over the hair. Each is painted for
+        // its own head, so one with no copy on this base (a beard on the female base) isn't worn.
         foreach (string extra in outfit.Extras)
             if (Part(OnBase(extra, baseId)) is PartImage worn && worn.Base == baseId && worn.Slot is PartSlot.Facial or PartSlot.Marks) parts.Add(worn);
         if (headOnly) parts.RemoveAll(part => !InPortrait(part));
@@ -486,10 +479,10 @@ public static partial class PartCatalog
         return (result, face is null || armor is not null && armor.Base == baseId, b.RigPx, baseId);
     }
 
-    /// <summary>What a part is drawn as: its bones' pieces for a body or an armor, else itself.</summary>
+    /// <summary>How a part is drawn: its bone pieces for a body or armor, otherwise itself.</summary>
     private static IEnumerable<PartImage> Drawn(PartImage part) => PieceImages.TryGetValue(part.Id, out List<PartImage> pieces) ? pieces : new[] { part };
 
-    /// <summary>An outfit put together, kept by its Key: the one already made, or the one being made in the background (Prewarm) waited for, or made now.</summary>
+    /// <summary>A built outfit, cached by Key: the existing one, the background one (Prewarm) waited for, or a new build.</summary>
     private static ImportedFigure Build(Outfit outfit)
     {
         if (_device is null) return null;
@@ -499,8 +492,8 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// A figure put together, converted to pixel art for the pixel look (PixelArt): done with the
-    /// putting together, off the main thread when that is, and kept on the result for Keep.
+    /// A built figure converted to pixel art for the pixel look (PixelArt). Done alongside the build,
+    /// off the main thread when that is, and stored on the result for Keep.
     /// </summary>
     private static (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? WithPixel(Outfit outfit, (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? made)
     {
@@ -509,8 +502,8 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// A figure's pieces as pixel art, at the size it stands in a room: from the pixel kit where it has
-    /// the outfit's parts (KitRig), else the whole painting converted.
+    /// A figure's pieces as pixel art at room size: from the pixel kit where it has the outfit's parts
+    /// (KitRig), otherwise the whole painting converted.
     /// </summary>
     private static PixelRig Pixelled(Outfit outfit, RigComposer.Result result, string onBase)
     {
@@ -520,7 +513,7 @@ public static partial class PartCatalog
         return PixelArt.Convert(layers, result.Pixels, result.Width, result.Height, _file.StandardHeight, result.Root, result.Head);
     }
 
-    /// <summary>A figure made from an outfit's parts put together (or null for none), kept by its Key for the rooms.</summary>
+    /// <summary>Makes a figure from a finished build (or null) and caches it by Key for the rooms.</summary>
     private static ImportedFigure Keep(Outfit outfit, (RigComposer.Result Result, bool HasBody, float RigPx, string Base)? made)
     {
         string key = outfit.Key;
@@ -541,9 +534,9 @@ public static partial class PartCatalog
     }
 
     /// <summary>
-    /// How each part of a figure is coloured: the body and the armor's skin to the face's (or to the
-    /// skin picked, against the base's), the face's to the skin picked against its own; a face's hair
-    /// and eyes dyed, and what's worn dyed its Base and Trim.
+    /// How each part is colored: body and armor skin to match the face (or the chosen skin relative to
+    /// the base), the face's skin to the chosen skin relative to its own, the face's hair and eyes
+    /// dyed, and worn gear dyed its Base and Trim.
     /// </summary>
     private static Func<PartImage, Paint> PaintFor(Tints tints, PartImage face, PartsFile.BaseEntry b)
     {
@@ -558,24 +551,23 @@ public static partial class PartCatalog
             PartSlot.Armor => new Paint(body, tints.Base, tints.Trim),
             PartSlot.Cape or PartSlot.Helm => new Paint(Vector3.One, tints.Base, tints.Trim),
             PartSlot.Face => new Paint(faceSkin, tints.Hair, tints.Eyes),
-            // A beard and furred ears are the hair's colour; a scar, freckles or a Sylvan's ear the skin's; metal and horn as painted.
+            // Beards and furred ears use the hair color; scars, freckles and Sylvan ears use the skin; metal and horn stay as painted.
             PartSlot.Facial or PartSlot.Marks => new Paint(faceSkin, tints.Hair),
             _ => Paint.Plain,
         };
     }
 
-    /// <summary>The equipment slot parts.json names (body, cloak, head, mainhand, offhand), or null for one that draws nothing or isn't a slot.</summary>
+    /// <summary>The equipment slot for a parts.json slot name (body, cloak, head, mainhand, offhand), or null if it draws nothing.</summary>
     private static EquipmentSlot? GearSlot(string name) =>
         Enum.GetValues<EquipmentSlot>().Where(s => Outfit.SlotFor(s) is not null && s.ToString().ToLowerInvariant() == name).Select(s => (EquipmentSlot?)s).FirstOrDefault();
 
     /// <summary>
-    /// How much to scale a part painted on one base so it fits another, measured off the two bases'
-    /// sockets by what its slot covers: a helm by the heads' heights; a cape by the backs' widths (back
-    /// to chest) and drops (back to root); a weapon by the figures' heights (crown to root). One for a
-    /// part on the base it's put on.
+    /// Scale for fitting a part painted on one base onto another, measured from the two bases' sockets
+    /// by what the slot covers: a helm by head height, a cape by back width (back to chest) and drop
+    /// (back to root), a weapon by figure height (crown to root). 1 if it's already on that base.
     /// </summary>
     /// <param name="part">The part.</param>
-    /// <param name="onto">The base it's going on.</param>
+    /// <param name="onto">The target base.</param>
     public static Vector2 Fit(PartImage part, string onto)
     {
         if (part.Base == onto || _file is null) return Vector2.One;
@@ -591,14 +583,13 @@ public static partial class PartCatalog
         };
     }
 
-    /// <summary>An outfit put together as a figure (kept, like a recipe's): for a menu that shows someone with one thing changed, a hair to try.</summary>
-    /// <param name="outfit">The outfit.</param>
+    /// <summary>Builds an outfit as a figure (cached like a recipe's), for menus that preview one change like a new hair.</summary>
     public static ImportedFigure Of(Outfit outfit) => outfit is null ? null : Build(outfit);
 
-    /// <summary>A part that's been cut, or null for none or one not made yet.</summary>
+    /// <summary>A cut part, or null for none or one not made yet.</summary>
     private static PartImage Part(string id) => id is not null && Images.TryGetValue(id, out PartImage part) ? part : null;
 
-    /// <summary>The base a recipe's on: its face's, or its armor's, or null if neither's made yet.</summary>
+    /// <summary>A recipe's base: its face's, or its armor's, or null if neither exists yet.</summary>
     private static string BaseOf(PartsFile f, PartsFile.RecipeEntry recipe)
     {
         if (recipe.Base is not null) return recipe.Base;
@@ -607,7 +598,7 @@ public static partial class PartCatalog
         return null;
     }
 
-    /// <summary>A rectangle of a page's pixels, row by row.</summary>
+    /// <summary>Copies a rectangle of a page's pixels, row by row.</summary>
     private static Color[] Cut(Color[] page, int stride, int[] rect)
     {
         var pixels = new Color[rect[2] * rect[3]];
@@ -616,7 +607,7 @@ public static partial class PartCatalog
         return pixels;
     }
 
-    /// <summary>Checks everything in parts.json, throwing on the first fault.</summary>
+    /// <summary>Checks everything in parts.json, throwing on the first problem.</summary>
     private static void Check(PartsFile f, string folder)
     {
         const string where = "Content/" + Folder + "/parts.json";
@@ -734,8 +725,8 @@ public static partial class PartCatalog
                 if (part is not null && f.Parts.TryGetValue(part, out PartsFile.PartEntry entry) && entry.Slot != Sockets.Name(slot))
                     throw new InvalidOperationException($"{what} wears {part} as its {Sockets.Name(slot)}, but that's a {entry.Slot}. Fix it in Story/13-art-prompts.md §7.");
             }
-            // The face and the armor are the body: they have to be painted on the same base. A cape, a
-            // helm or a weapon hangs from its socket on either, scaled to fit (Fit).
+            // The face and armor are the body, so they must be painted on the same base. A cape, helm or
+            // weapon hangs from its socket on either, scaled to fit (Fit).
             if (r.Face is not null && r.Armor is not null && f.Parts.TryGetValue(r.Face, out PartsFile.PartEntry faceEntry)
                 && f.Parts.TryGetValue(r.Armor, out PartsFile.PartEntry armorEntry) && faceEntry.Base != armorEntry.Base)
                 throw new InvalidOperationException($"{what} puts {r.Face}, painted on {faceEntry.Base}, on {r.Armor}, painted on {armorEntry.Base}: a face and its armor have to be on one base. Give it an armor made on {faceEntry.Base} in Story/13-art-prompts.md §7.");
@@ -768,7 +759,7 @@ public static partial class PartCatalog
         }
     }
 
-    /// <summary>The slot a gear row puts its item in, having checked the item's one there is and goes there.</summary>
+    /// <summary>The slot a gear row puts its item in, after checking the item exists and goes there.</summary>
     private static EquipmentSlot Worn(string item, string slotName, string what, string section)
     {
         if (item is null || !ItemCatalog.Exists(item))
@@ -778,7 +769,7 @@ public static partial class PartCatalog
         return slot;
     }
 
-    /// <summary>Checks a part a gear row draws, if it's been made: it's in the slot the equipment slot fills, and an armor's on the base it's listed for.</summary>
+    /// <summary>Checks a part a gear row draws, if it's made: it's in the right slot for the equipment slot, and armor is on its listed base.</summary>
     private static void Piece(PartsFile f, string part, EquipmentSlot slot, string onBase, string what, string section)
     {
         if (part is null || !f.Parts.TryGetValue(part, out PartsFile.PartEntry entry)) return;

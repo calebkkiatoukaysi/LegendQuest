@@ -5,27 +5,27 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.World;
 
 /// <summary>
-/// The pixel look's world: a small picture, ArtSettings.ArtWidth by ArtHeight art pixels, that a
-/// room and everyone in it are drawn onto and that's then blown up a whole number of times onto
-/// the screen with hard edges, so every art pixel is a clean square whatever turned or stretched
-/// to make it (docs/pixel-art-brief.md §1). The HUD, the writing and the name plates are drawn on
-/// the screen afterwards, at its own resolution.
+/// The pixel look's world: a small canvas, ArtSettings.ArtWidth by ArtHeight art pixels, that the
+/// room and everyone in it are drawn onto, then scaled up a whole number of times onto the screen
+/// with hard edges, so every art pixel stays a clean square however things were rotated or
+/// stretched (docs/pixel-art-brief.md §1). The HUD, text and name plates are drawn on the screen
+/// afterward at full resolution.
 /// </summary>
 /// <remarks>
-/// A screen draws its world between Begin and End with every batch's matrix ended by Lens (or, for
-/// a batch that's in screen pixels, by Screen), which shrinks the screen's pixels to art pixels.
-/// The camera has to be on whole art pixels too: Camera2D.Grain.
+/// A screen draws its world between Begin and End, with every batch's matrix ending in Lens (or
+/// Screen, for a batch in screen pixels), which shrinks screen pixels to art pixels. The camera
+/// has to be on whole art pixels too: Camera2D.Grain.
 /// </remarks>
 public sealed class PixelWorld : IDisposable
 {
     private RenderTarget2D _target;
     private RenderTargetBinding[] _screen;
 
-    /// <summary>What a batch in screen pixels is ended by to land on the art pixels.</summary>
+    /// <summary>Matrix appended to a batch in screen pixels so it lands on art pixels.</summary>
     public static Matrix Screen { get; } = Matrix.CreateScale(1f / ArtSettings.ArtScale, 1f / ArtSettings.ArtScale, 1f);
 
-    /// <summary>What goes after the camera's matrix in place of the shake: the shake moved to a whole art pixel, then the screen's pixels shrunk to art pixels.</summary>
-    /// <param name="shake">The shake on the screen, in screen pixels.</param>
+    /// <summary>Replaces the shake after the camera matrix: the shake snapped to a whole art pixel, then screen pixels shrunk to art pixels.</summary>
+    /// <param name="shake">The screen shake, in screen pixels.</param>
     public static Matrix Lens(Matrix shake)
     {
         Vector3 by = shake.Translation;
@@ -33,8 +33,7 @@ public sealed class PixelWorld : IDisposable
         return shake * Screen;
     }
 
-    /// <summary>Points what's drawn at the art-pixel picture, cleared.</summary>
-    /// <param name="device">The graphics device.</param>
+    /// <summary>Sets the art-pixel canvas as the render target and clears it.</summary>
     public void Begin(GraphicsDevice device)
     {
         _target ??= new RenderTarget2D(device, ArtSettings.ArtWidth, ArtSettings.ArtHeight, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
@@ -43,7 +42,7 @@ public sealed class PixelWorld : IDisposable
         device.Clear(Color.Transparent);
     }
 
-    /// <summary>Goes back to the screen and blows the art-pixel picture up onto it, point sampled.</summary>
+    /// <summary>Switches back to the screen and scales the canvas up onto it, point sampled.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     public void End(SpriteBatch spriteBatch)
     {
@@ -53,7 +52,7 @@ public sealed class PixelWorld : IDisposable
         spriteBatch.End();
     }
 
-    /// <summary>Lets the picture go.</summary>
+    /// <summary>Frees the canvas.</summary>
     public void Dispose()
     {
         _target?.Dispose();

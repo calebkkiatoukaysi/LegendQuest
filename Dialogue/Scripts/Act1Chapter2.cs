@@ -4,87 +4,86 @@ using LegendQuest.Story;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// Act 1, Chapter 2, "The Rot in the Mirewood": the gloomfangs at the forest's edge and Sera, the
-/// old quarry and the dead courier, the Thornmother and the black crystal, the night camp, and
-/// Fennick paying out back in the city.
+/// Act 1, Chapter 2, "The Rot in the Mirewood": the gloomfangs at the forest edge and Sera, the old
+/// quarry and the dead courier, the Thornmother and the black crystal, the night camp, and Fennick
+/// paying up back in the city.
 /// </summary>
 /// <remarks>
-/// A1-C2-01 to A1-C2-03 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1;
-/// this class keeps their flags by name, and the scenes 04 leaves as built: Sera talking the
-/// quarry's root walls open, the courier's letter as a scene of its own, Fennick's pay with the hook
-/// to the east gate (A1-C2-04), and the Lodge's ranger and the busker once you're back. Each fight
-/// splits its scene in two: the conversation before it ends by starting it, and winning it plays the
-/// rest (EncounterCatalog's Then). The gloomfangs, then Sera; the Thornmother, then the crystal; and
-/// if you hold the den while Sera purifies it, the guard wave, then camp. The flags change the maps
-/// as they go: the wolves leave the clearing once they're beaten, the roots stand open once Sera's
-/// parted them, the Thornmother's gone once she's down, and the crystal ends shattered or shining
-/// white.
+/// A1-C2-01 to A1-C2-03 are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1.
+/// This class holds their flag names and the scenes 04 leaves to the build: Sera opening the
+/// quarry's root walls, the courier's letter as its own scene, Fennick's payment with the hook to
+/// the east gate (A1-C2-04), and the Lodge ranger and busker once you're back. Each fight splits its
+/// scene in two: the conversation before ends by starting it, and winning plays the rest
+/// (EncounterCatalog's Then). Gloomfangs then Sera, the Thornmother then the crystal, and if you
+/// hold the den while Sera purifies it, the guard wave then camp. Flags update the maps: the wolves
+/// leave once beaten, the roots stay open once parted, the Thornmother is gone once down, and the
+/// crystal ends up shattered or shining white.
 /// </remarks>
 public static class Act1Chapter2
 {
     private const string SoulBound = Origins.SoulBound;
 
-    /// <summary>What the Rangers' contract pays: triple, the way Fennick said.</summary>
+    /// <summary>What the Rangers' contract pays: triple, like Fennick said.</summary>
     private const int ContractPay = 90;
 
-    /// <summary>Tamsin's heard how the Mirewood went.</summary>
+    /// <summary>Tamsin has heard how the Mirewood went.</summary>
     private const string TamsinThanked = "tamsin-thanked";
 
-    /// <summary>Lark's sung the Mirewood's verse.</summary>
+    /// <summary>Lark has sung the Mirewood verse.</summary>
     private const string LarkSecondVerse = "lark-second-verse";
 
-    /// <summary>The gloomfangs at the forest's edge are beaten: the wolves leave the clearing.</summary>
+    /// <summary>The gloomfangs at the forest edge are beaten. The wolves leave the clearing.</summary>
     public const string GloomfangsBeaten = "gloomfangs-beaten";
 
-    /// <summary>The flag A1-C2-01 sets when you flirt with Sera. Her romance reads it.</summary>
+    /// <summary>Set in A1-C2-01 when you flirt with Sera. Read by her romance.</summary>
     public const string SeraFlirt = "sera-flirt-1";
 
-    /// <summary>Sera's joined: she leaves the clearing's tree line.</summary>
+    /// <summary>Sera joined. She leaves the clearing's tree line.</summary>
     public const string SeraRecruited = "sera-recruited";
 
-    /// <summary>The forest's edge is over: Sera's with you and the quarry's next.</summary>
+    /// <summary>The forest edge is done. Sera is with you and the quarry is next.</summary>
     public const string EdgeDone = "a1-c2-01";
 
-    /// <summary>Sera's parted the quarry's first root wall: its door stands open.</summary>
+    /// <summary>Sera parted the quarry's first root wall. Its door is open.</summary>
     public const string FirstRootsParted = "quarry-roots-1";
 
-    /// <summary>Sera's parted the quarry's second root wall: its door stands open.</summary>
+    /// <summary>Sera parted the quarry's second root wall. Its door is open.</summary>
     public const string SecondRootsParted = "quarry-roots-2";
 
-    /// <summary>The dead courier's letter is read: the den at the bottom of the quarry is next.</summary>
+    /// <summary>The dead courier's letter is read. The den at the bottom of the quarry is next.</summary>
     public const string LetterRead = "courier-letter-read";
 
-    /// <summary>The Thornmother's beaten: she leaves her den.</summary>
+    /// <summary>The Thornmother is beaten. She leaves her den.</summary>
     public const string ThornmotherBeaten = "thornmother-beaten";
 
-    /// <summary>Sera's drawing the rot out of the crystal: it shines white.</summary>
+    /// <summary>Sera is drawing the rot out of the crystal. It shines white.</summary>
     public const string CrystalPurified = "crystal-purified";
 
-    /// <summary>The crystal's shattered: its stump stays.</summary>
+    /// <summary>The crystal is shattered. Its stump stays.</summary>
     public const string CrystalShattered = "crystal-shattered";
 
     /// <summary>You and the Soul-Bound held the den while Sera purified the crystal.</summary>
     public const string CrystalGuarded = "crystal-guarded";
 
-    /// <summary>The crystal's been dealt with one way or another: the black one's gone.</summary>
+    /// <summary>The crystal was dealt with one way or another. The black one is gone.</summary>
     public const string CrystalDealtWith = "crystal-dealt-with";
 
-    /// <summary>The flag A1-C2-02 sets when you side with Sera: the forest heals fully, and its merchants remember it.</summary>
+    /// <summary>Set in A1-C2-02 when you side with Sera: the forest heals fully and its merchants remember it.</summary>
     public const string SeraPurified = "sera-purified";
 
-    /// <summary>SQ-Stream's hook: the crystal was shattered, and the stream below the quarry runs black.</summary>
+    /// <summary>SQ-Stream hook: the crystal was shattered and the stream below the quarry runs black.</summary>
     public const string StreamQuest = "sq-stream";
 
-    /// <summary>The quarry's done: the party's taken to the camp in the Mirewood.</summary>
+    /// <summary>The quarry is done. The party goes to the camp in the Mirewood.</summary>
     public const string QuarryDone = "a1-c2-02";
 
-    /// <summary>The flag the night camp sets: Sera watched the Soul-Bound across the fire and said nothing. Act 3's tracker reads it.</summary>
+    /// <summary>Set by the night camp: Sera watched the Soul-Bound across the fire and said nothing. Read by Act 3's tracker.</summary>
     public const string SeraNoticedSb = "sera-noticed-sb";
 
-    /// <summary>The night camp's over: Fennick owes you.</summary>
+    /// <summary>The night camp is over. Fennick owes you.</summary>
     public const string CampDone = "a1-c2-03";
 
-    /// <summary>Fennick's paid for the Mirewood and pointed you at the east gate.</summary>
+    /// <summary>Fennick paid for the Mirewood and sent you to the east gate.</summary>
     public const string Paid = "a1-c2-04";
 
     /// <summary>The quarry's first root wall, and Sera talking it open.</summary>
@@ -106,7 +105,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>The quarry's second root wall, rotted right through, and what parting it costs Sera.</summary>
+    /// <summary>The quarry's second root wall, rotted through, and what parting it costs Sera.</summary>
     public static readonly DialogueScript SecondRoots = new()
     {
         Id = "a1-c2-02-roots-2",
@@ -136,7 +135,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>A1-C2-02 up to the fight: the den, the crystal, and what's become of the bear that guards it.</summary>
+    /// <summary>A1-C2-02 up to the fight: the den, the crystal, and what happened to the bear guarding it.</summary>
     public static readonly DialogueScript Thornmother = new()
     {
         Id = "a1-c2-02",
@@ -159,8 +158,8 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>The compromise's end, once the den's held: the crystal shining, the two of you back to back, and out to camp.</summary>
-    /// <remarks>EncounterCatalog's a1-c2-02-guard-wave plays it when the fight's won, which has set CrystalGuarded. The crystal only turns white once the den's been held.</remarks>
+    /// <summary>The compromise ending once the den is held: the crystal shining, the two of you back to back, then off to camp.</summary>
+    /// <remarks>Played by EncounterCatalog's a1-c2-02-guard-wave when the fight is won, which sets CrystalGuarded. The crystal only turns white once the den has been held.</remarks>
     public static readonly DialogueScript Guarded = new()
     {
         Id = "a1-c2-02-guard-wave-after",
@@ -176,8 +175,8 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>A1-C2-04: Fennick pays the Rangers' contract, hears about the letter, and points you at the east gate.</summary>
-    /// <remarks>Ahead of Act1Chapter1.FennickAfter in the catalogue, so it wins.</remarks>
+    /// <summary>A1-C2-04: Fennick pays the Rangers' contract, hears about the letter, and sends you to the east gate.</summary>
+    /// <remarks>Listed before Act1Chapter1.FennickAfter in the catalog, so it wins.</remarks>
     public static readonly DialogueScript FennickPays = new()
     {
         Id = "a1-c2-04",
@@ -229,7 +228,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>Fennick once he's paid: the east gate, then the talk of the market as the story goes on.</summary>
+    /// <summary>Fennick after paying: the east gate, then market gossip as the story goes on.</summary>
     public static readonly DialogueScript FennickAfterPay = new()
     {
         Id = "a1-c2-04-after",
@@ -255,8 +254,8 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>Ranger Tamsin once you're back from the Mirewood, and what became of the Lodge's woodcutters.</summary>
-    /// <remarks>Ahead of Townspeople's Tamsin in the catalogue, so it wins.</remarks>
+    /// <summary>Ranger Tamsin once you're back from the Mirewood, and what happened to the Lodge's woodcutters.</summary>
+    /// <remarks>Listed before Townspeople's Tamsin in the catalog, so it wins.</remarks>
     public static readonly DialogueScript TamsinBack = new()
     {
         Id = "tamsin-mirewood",
@@ -281,7 +280,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>Tamsin after that.</summary>
+    /// <summary>Tamsin after that talk.</summary>
     public static readonly DialogueScript TamsinAfterThanks = new()
     {
         Id = "tamsin-mirewood-after",
@@ -291,7 +290,7 @@ public static class Act1Chapter2
     };
 
     /// <summary>Lark once you're back from the Mirewood: the second verse she asked for.</summary>
-    /// <remarks>Ahead of Townspeople's Lark in the catalogue, so she stops asking whether you're off to the Mirewood.</remarks>
+    /// <remarks>Listed before Townspeople's Lark in the catalog, so she stops asking if you're going to the Mirewood.</remarks>
     public static readonly DialogueScript LarkVerse = new()
     {
         Id = "lark-mirewood-verse",
@@ -342,7 +341,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>Lark after the Mirewood's verse.</summary>
+    /// <summary>Lark after the Mirewood verse.</summary>
     public static readonly DialogueScript LarkAfterVerse = new()
     {
         Id = "lark-mirewood-after",
@@ -351,8 +350,8 @@ public static class Act1Chapter2
         Nodes = new DialogueNode[] { new() { Speaker = "lark", Line = "The Mirewood verse is my best seller. Go and do something else dangerous. I need a chorus." } },
     };
 
-    /// <summary>The line every way through the quarry ends on: the crystal's dealt with, and out to camp in the Mirewood.</summary>
-    /// <param name="id">What the line's called, for the ways that go to it, or null if nothing does.</param>
+    /// <summary>The line every path through the quarry ends on: the crystal is dealt with, then off to camp in the Mirewood.</summary>
+    /// <param name="id">The line's id for the paths that jump to it, or null if none do.</param>
     private static DialogueNode NightFalls(string id) => new()
     {
         Id = id, Speaker = Speakers.Narrator, Line = "Night's coming on by the time you climb out of the quarry. You make camp where the trees are still green.",

@@ -5,22 +5,22 @@ using LegendQuest.Characters;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// Dressing the party out of the bag and drinking from it: what goes where, what comes off, and why
-/// something can't be used.
+/// Equipping the party from the bag and drinking potions from it: what goes where, what comes off,
+/// and why something can't be used.
 /// </summary>
 /// <remarks>
-/// The rules of the hands are PartyMember's (which slot, what a two-handed weapon takes with it);
-/// this is the bag's side of them, so nothing is ever in two places at once or lost: whatever comes
-/// off goes back in the bag, and whatever goes on comes out of it. Being untrained stops nobody
-/// putting something on, since 5e lets anyone pick anything up; GearComparison's warnings say what
-/// it'll cost instead. Draws nothing and takes its Random, like the rest of the rules.
+/// The hand rules (which slot, what a two-handed weapon removes) are in PartyMember. This is the
+/// bag side, so items are never in two places or lost: whatever comes off goes into the bag and
+/// whatever goes on comes out of it. Not being trained doesn't block equipping, since 5e lets anyone
+/// use anything; GearComparison's warnings show the cost. Draws nothing and takes a Random, like the
+/// rest of the rules.
 /// </remarks>
 public static class Wardrobe
 {
-    /// <summary>Why someone can't use something from the bag out of a fight, or null if they can: put it on if it's worn, drink it if it's drunk.</summary>
-    /// <param name="member">Who'd use it.</param>
-    /// <param name="item">What.</param>
-    /// <returns>A sentence in the game's voice, or null.</returns>
+    /// <summary>Why someone can't use an item from the bag outside a fight (equip it or drink it), or null if they can.</summary>
+    /// <param name="member">Who would use it.</param>
+    /// <param name="item">The item.</param>
+    /// <returns>A message for the player, or null.</returns>
     public static string WhyNot(PartyMember member, ItemDefinition item)
     {
         if (item.Slot is not null) return null;
@@ -31,11 +31,11 @@ public static class Wardrobe
         return null;
     }
 
-    /// <summary>Puts something from the bag on someone, where SlotOn says it goes, and puts whatever that takes off back in the bag.</summary>
-    /// <param name="member">Who.</param>
-    /// <param name="bag">The party's bag. It has to have one.</param>
-    /// <param name="id">The item. It has to be something worn.</param>
-    /// <returns>What came off, in the bag now.</returns>
+    /// <summary>Equips an item from the bag where SlotOn says it goes, and puts whatever it replaces back in the bag.</summary>
+    /// <param name="member">Who equips it.</param>
+    /// <param name="bag">The party bag. Must have the item.</param>
+    /// <param name="id">The item. Must be wearable.</param>
+    /// <returns>What came off, now in the bag.</returns>
     public static IReadOnlyList<string> Wear(PartyMember member, Inventory bag, string id)
     {
         EquipmentSlot slot = ItemCatalog.Get(id).SlotOn(member.Equipment) ?? throw new ArgumentException($"{id} isn't something you wear.", nameof(id));
@@ -46,9 +46,9 @@ public static class Wardrobe
         return off;
     }
 
-    /// <summary>Takes off whatever's in one of someone's slots, into the bag.</summary>
+    /// <summary>Unequips whatever is in one slot and puts it in the bag.</summary>
     /// <param name="member">Who.</param>
-    /// <param name="bag">The party's bag.</param>
+    /// <param name="bag">The party bag.</param>
     /// <param name="slot">The slot.</param>
     /// <returns>What came off, or null if the slot was empty.</returns>
     public static string TakeOff(PartyMember member, Inventory bag, EquipmentSlot slot)
@@ -58,13 +58,13 @@ public static class Wardrobe
         return id;
     }
 
-    /// <summary>Someone drinks a healing potion from the bag, out of a fight: it heals them, never past their most.</summary>
-    /// <remarks>Check WhyNot first, so nothing's drunk to no effect. An elixir isn't drunk here: its Focus is only a fight's, and the fight drinks it.</remarks>
+    /// <summary>Drinks a healing potion from the bag outside a fight. Heals up to max HP.</summary>
+    /// <remarks>Check WhyNot first so nothing is wasted. Elixirs aren't drunk here, since Focus only exists in fights.</remarks>
     /// <param name="member">Who drinks it.</param>
-    /// <param name="bag">The party's bag. It has to have one.</param>
-    /// <param name="item">What they drink: a consumable that heals.</param>
-    /// <param name="random">Where the healing dice come from.</param>
-    /// <returns>The hit points it healed.</returns>
+    /// <param name="bag">The party bag. Must have the item.</param>
+    /// <param name="item">A consumable that heals.</param>
+    /// <param name="random">Source of the healing dice.</param>
+    /// <returns>HP healed.</returns>
     public static int Drink(PartyMember member, Inventory bag, ItemDefinition item, Random random)
     {
         if (item.Kind != ItemKind.Consumable || item.Heals.IsNone) throw new ArgumentException($"{item.Id} isn't something you drink out of a fight.", nameof(item));

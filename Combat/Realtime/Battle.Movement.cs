@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace LegendQuest.Combat.Realtime;
 
-/// <summary>The reaches of 11-combat.md §2.2, in world pixels between two fighters' feet.</summary>
+/// <summary>Reach distances from 11-combat.md §2.2, in world pixels between two fighters' feet.</summary>
 public static class Ranges
 {
     /// <summary>Swords, axes, fists, claws, bites.</summary>
@@ -12,7 +12,7 @@ public static class Ranges
     /// <summary>Spears, polearms, whips.</summary>
     public const float Reach = 42f;
 
-    /// <summary>Thrown things, short spells.</summary>
+    /// <summary>Thrown weapons, short spells.</summary>
     public const float Short = 100f;
 
     /// <summary>Bows, crossbows, most spells.</summary>
@@ -21,8 +21,7 @@ public static class Ranges
     /// <summary>Anywhere in the room.</summary>
     public const float Room = 100000f;
 
-    /// <summary>A reach's pixels.</summary>
-    /// <param name="range">The reach.</param>
+    /// <summary>Pixels for a skill range.</summary>
     public static float Of(SkillRange range) => range switch
     {
         SkillRange.Melee => Melee,
@@ -34,8 +33,8 @@ public static class Ranges
         _ => Melee,
     };
 
-    /// <summary>A weapon's reach: melee, reach, or long for a ranged weapon.</summary>
-    /// <param name="reach">The weapon's reach, from its properties or its stat block.</param>
+    /// <summary>A weapon's reach in pixels: melee, reach, or long for ranged weapons.</summary>
+    /// <param name="reach">The weapon's reach, from its properties or stat block.</param>
     public static float Of(LegendQuest.Reach reach) => reach switch
     {
         LegendQuest.Reach.Reach => Reach,
@@ -44,75 +43,74 @@ public static class Ranges
     };
 }
 
-/// <summary>Walking, reach, facing, and keeping fighters from standing in one another.</summary>
+/// <summary>Walking, reach, facing, and keeping fighters from overlapping.</summary>
 public sealed partial class Battle
 {
     /// <summary>
-    /// How close two fighters' feet may come before they're nudged apart: an ellipse, wide across the
-    /// room and shallower down it. A figure is about 30 to 40 pixels across the shoulders, so two at
-    /// the same depth need most of that between them; two a lane apart in depth draw one clearly behind
-    /// the other. A big creature's size widens it (its whole size across, half of it down).
+    /// Personal space between two fighters' feet, as an ellipse: wide across the room, shallower in
+    /// depth. A figure is about 30-40 px across the shoulders, so two at the same depth need most of
+    /// that. Two a lane apart in depth draw one clearly behind the other. Big creatures widen it (full
+    /// size across, half in depth).
     /// </summary>
     private const float PersonalAcross = 26f, PersonalDown = 20f;
 
-    /// <summary>How much wider personal space is across between two on the same side, who never need to be in reach of each other.</summary>
+    /// <summary>Extra width of personal space between two on the same side, since allies never need to be in reach of each other.</summary>
     private const float AllyRoom = 6f;
 
-    /// <summary>The room a spot round a target wants clear of everyone else: more than personal space, so a crowd takes free spots before it's pushed into them.</summary>
+    /// <summary>Clear space a spot around a target needs. Bigger than personal space so a crowd fills free spots before getting pushed into taken ones.</summary>
     private const float SpotAcross = 34f, SpotDown = 24f;
 
-    /// <summary>How far apart in depth the lanes round a target are, before its size is added (60% of it): a little more than personal space down, so two lanes don't push each other.</summary>
+    /// <summary>Depth gap between lanes around a target, before adding 60% of its size. A bit more than personal space so lanes don't push each other.</summary>
     private const float Lane = 22f;
 
     /// <summary>
-    /// What a step in depth counts for in reach, against a step across: half. On a side-on floor a blow
-    /// reaches someone a lane in front or behind as easily as someone level with you a little further
-    /// off, so attackers in the lanes round a target can stand nearly a full reach across from it rather
-    /// than crowd in on it.
+    /// How much depth counts toward reach compared to width: half. On a side-on floor you can hit
+    /// someone a lane in front or behind as easily as someone level but a bit further away, so
+    /// attackers in the lanes can stand almost a full reach across instead of crowding in.
     /// </summary>
     private const float DepthReach = 0.5f;
 
-    /// <summary>The share of a reach someone stands at round their target, so they're well inside it and a nudge doesn't put them out.</summary>
+    /// <summary>Share of their reach someone stands at from their target, so a nudge doesn't push them out of reach.</summary>
     private const float StandShare = 0.85f;
 
-    /// <summary>The least share of their stand-off a melee fighter stands across from their target, in whichever lane: any nearer and they're over or under it.</summary>
+    /// <summary>Minimum share of their stand-off a melee fighter stands across from their target in any lane. Any closer and they're drawn over or under it.</summary>
     private const float Beside = 0.6f;
 
-    /// <summary>What going round to a target's far side costs a spot, in the walk's pixels' worth: a little, so a second attacker flanks rather than queue behind the first.</summary>
+    /// <summary>Extra cost (in walk pixels) of a spot on the target's far side. Small, so a second attacker flanks instead of queuing behind the first.</summary>
     private const float FarSide = 10f;
 
-    /// <summary>What standing in a foe's filling ground marker costs a spot: more than any walk or crowd, so nobody picks one.</summary>
+    /// <summary>Cost of a spot inside a foe's filling marker. Higher than any walk or crowding, so nobody picks one.</summary>
     private const float InTheMarker = 400f;
 
-    /// <summary>How often someone already in reach looks for a freer spot if they're crowded, and how crowded (Crowding's score) counts.</summary>
+    /// <summary>How often someone in reach but crowded looks for a freer spot, and how much crowding (Crowding's score) counts.</summary>
     private const int ResettleMs = 1000;
     private const float Crowded = 12f;
 
-    /// <summary>How close to a goal counts as there.</summary>
+    /// <summary>How close to a goal counts as arrived.</summary>
     private const float Arrived = 1.5f;
 
-    /// <summary>How far a skill reaches for someone: the weapon's for a weapon skill, otherwise the skill's own.</summary>
+    /// <summary>A skill's reach for someone: the weapon's for a weapon skill, otherwise the skill's own.</summary>
     internal float RangeOf(Fighter f, SkillDefinition skill)
     {
         if (skill.Range == SkillRange.Weapon) return Ranges.Of(f.MainAttack.Reach);
         return Ranges.Of(skill.Range);
     }
 
-    /// <summary>Whether a skill reaches its target from where someone stands.</summary>
+    /// <summary>True if a skill reaches its target from where the user stands.</summary>
     public bool InReach(Fighter f, SkillDefinition skill, Fighter target)
     {
         if (skill.Target is SkillTarget.Self or SkillTarget.None || target is null || target == f || skill.Range == SkillRange.Room) return true;
         return Reaching(f.Position, target.Position) <= RangeOf(f, skill) + f.Size + target.Size;
     }
 
-    /// <summary>How far apart two points are for reach: across the room in full, down it at DepthReach.</summary>
+    /// <summary>Reach distance between two points: full distance across, DepthReach in depth.</summary>
     internal static float Reaching(Vector2 a, Vector2 b)
     {
         float across = b.X - a.X, down = (b.Y - a.Y) * DepthReach;
         return MathF.Sqrt(across * across + down * down);
     }
 
-    /// <summary>Walks someone towards a target until they're within a reach of it, to a free spot round it (SpotBy).</summary>
+    /// <summary>Walks someone toward a target until within reach, to a free spot around it (SpotBy).</summary>
     internal void Approach(Fighter f, Fighter target, float reach)
     {
         if (target is null || target == f) return;
@@ -120,19 +118,16 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// Where someone should stand to reach a target, the way a side-on fight spreads out: in melee, on
-    /// either side of the target in staggered lanes of depth (straight across from it, then a lane in
-    /// front and one behind, a little nearer across so they're still in reach, which counts depth at
-    /// half: Reaching); from range, back on their own side at about four fifths of their reach, in lanes
-    /// and at three distances. Each spot is scored by the walk to it, a small price for going round to
-    /// the target's far side, how far it eats into the room of anyone else standing there or already
-    /// walking somewhere (Crowding), and a great price for standing in a foe's filling ground marker,
-    /// and the cheapest wins. The spot they're already making for gets a little off, so they don't
-    /// dither between two, and with <paramref name="here"/> where they stand is a spot too, free to stay
-    /// at. So the first attacker stands straight across from its target, the second across from it on
-    /// the far side, and the rest in the lanes in front and behind. It's all arithmetic on where
-    /// everyone is, so it replays from the seed. A big target's spots stand further out and its lanes
-    /// further apart.
+    /// Where someone should stand to reach a target in a side-on fight. In melee, on either side of the
+    /// target in staggered depth lanes (level with it, then a lane in front and behind, a bit closer
+    /// since depth counts half: Reaching). At range, back on their own side at about 4/5 of their reach,
+    /// in lanes at three distances. Each spot is scored by walk distance, a small cost for the far side,
+    /// crowding (Crowding), and a big cost for being in a foe's marker. The cheapest wins. The spot
+    /// they're already heading to gets a small discount so they don't flip between two, and with
+    /// <paramref name="here"/> their current position is a free option too. The result: the first
+    /// attacker stands level with the target, the second on the far side, the rest in the lanes.
+    /// It's all math on positions, so it replays from the seed. Big targets have spots further out and
+    /// lanes further apart.
     /// </summary>
     private Vector2 SpotBy(Fighter f, Fighter target, float reach, bool here = false)
     {
@@ -189,7 +184,7 @@ public sealed partial class Battle
         return best;
     }
 
-    /// <summary>How far from a target someone stands to reach it: a little inside their reach, past both their bodies in melee; and whether it's melee (a reach weapon's or less).</summary>
+    /// <summary>Stand-off distance from a target: a bit inside reach, and past both bodies in melee. Also returns whether it's melee (reach weapon or less).</summary>
     private static float StandOff(Fighter f, Fighter target, float reach, out bool melee)
     {
         melee = reach <= Ranges.Reach + 1f;
@@ -197,11 +192,11 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// How crowded a spot is: how far it eats into the room (SpotAcross by SpotDown, wider for big
-    /// creatures) of everyone standing but the one choosing it and their target, each where they're
-    /// walking to or else where they stand, 0 when it's clear and up to 60 for each one it's right on;
-    /// and, in melee, up to 40 more for standing nearer than <paramref name="beside"/> across from the
-    /// target, which is over or under it rather than beside it, where the two draw as one.
+    /// How crowded a spot is. Measures overlap with the space (SpotAcross by SpotDown, wider for big
+    /// creatures) of everyone standing except the chooser and their target, using where they're
+    /// walking to or else where they are. 0 when clear, up to 60 per fighter right on it. In melee,
+    /// up to 40 more for being closer than <paramref name="beside"/> across from the target, where
+    /// the two would be drawn on top of each other.
     /// </summary>
     private float Crowding(Fighter f, Fighter target, Vector2 spot, float beside)
     {
@@ -220,7 +215,7 @@ public sealed partial class Battle
         return cost;
     }
 
-    /// <summary>Now and then, moves someone who's in reach of their target but crowded to a freer spot round it, if there's one worth the walk (SpotBy, staying where they are being one of the choices).</summary>
+    /// <summary>Now and then moves someone who is in reach but crowded to a freer spot, if one is worth the walk (SpotBy, with staying put as an option).</summary>
     private void Resettle(Fighter f)
     {
         if (NowMs < f.ResettleAtMs) return;
@@ -235,7 +230,7 @@ public sealed partial class Battle
         if (Vector2.Distance(spot, f.Position) > 3f) SetGoal(f, spot);
     }
 
-    /// <summary>Sets where someone's walking, and says so when it's somewhere new.</summary>
+    /// <summary>Sets where someone is walking, and raises an event if it's somewhere new.</summary>
     internal void SetGoal(Fighter f, Vector2 goal)
     {
         goal = Arena.Clamp(goal);
@@ -254,7 +249,7 @@ public sealed partial class Battle
         });
     }
 
-    /// <summary>How fast someone walks now, in world pixels a second: their speed, a quarter more or less for what's on them, half if Slowed.</summary>
+    /// <summary>Current walk speed in world pixels per second: their speed, ±25% from auras, half if Slowed.</summary>
     internal float SpeedOf(Fighter f)
     {
         double pct = Sum(f, Stat.SpeedPct, default);
@@ -263,7 +258,7 @@ public sealed partial class Battle
         return speed;
     }
 
-    /// <summary>Takes a step towards their goal, if they can move.</summary>
+    /// <summary>Takes a step toward their goal, if they can move.</summary>
     private void Walk(Fighter f)
     {
         if (f.Goal is not Vector2 goal) return;
@@ -281,11 +276,10 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// The way someone walks towards their goal, bent down or up the room round anyone standing in the
-    /// way (whose personal space the straight line runs through, within the next 40 pixels and short of
-    /// the goal), so going round to a target's far side walks round the target rather than into it. They
-    /// go round on the side they're already off the one in the way, or towards the goal's depth, or
-    /// towards the middle of the floor.
+    /// Walk direction toward the goal, bent up or down to go around anyone in the way (whose personal
+    /// space the line crosses within the next 40 px, short of the goal). This makes going to a target's
+    /// far side walk around it instead of into it. They go around on whichever side they're already
+    /// on, or toward the goal's depth, or toward the middle of the floor.
     /// </summary>
     private Vector2 Steer(Fighter f, Vector2 heading, float distance)
     {
@@ -320,10 +314,10 @@ public sealed partial class Battle
     }
 
     /// <summary>
-    /// Nudges apart anyone standing in someone else's personal space (the ellipse PersonalAcross by
-    /// PersonalDown, wider for a big creature), half each, in a fixed order, straight out along the line
-    /// between them to the ellipse's edge: two side by side are pushed across the room, two one behind
-    /// the other only down it, which is the less it takes.
+    /// Pushes apart anyone inside someone else's personal space (PersonalAcross by PersonalDown, wider
+    /// for big creatures). Each moves half, in a fixed order, straight out along the line between them
+    /// to the ellipse's edge. Side by side pushes across; one behind the other pushes in depth, which
+    /// is the shorter move.
     /// </summary>
     private void Separate()
     {
@@ -358,7 +352,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Moves someone to a point at once (a knockback, a pull, a dash), kept on the floor, and says how.</summary>
+    /// <summary>Moves someone to a point instantly (knockback, pull, dash), kept on the floor, and raises an event.</summary>
     internal void Shove(Fighter f, Vector2 to, BattleEventKind kind, Fighter by)
     {
         f.Position = Arena.Clamp(to);

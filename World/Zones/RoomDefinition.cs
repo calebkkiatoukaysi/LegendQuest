@@ -5,45 +5,45 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.World;
 
 /// <summary>
-/// One room of a zone, as read out of its zone file: a side-on painted scene you walk along, its
-/// floor band, its tile strip, its ways out, and everything placed in it.
+/// One room of a zone, read from its zone file: a side-on painted scene you walk along, with its
+/// floor band, tile strip, exits, and everything placed in it.
 /// </summary>
 /// <remarks>
-/// Data only, in world pixels: the file is in canvas pixels and ZoneLoader divides everything by
+/// Data only, in world pixels. The file is in canvas pixels and ZoneLoader divides by
 /// ZoneCatalog.RoomScale once, so walkers, props and reaches keep the numbers they had on the maps.
-/// A room is RoomHeight tall and Width wide, and nothing changes it after it's loaded, except that
-/// ZoneCatalog fills in which room an exit into another zone arrives in once every zone is read.
+/// A room is RoomHeight tall and Width wide and doesn't change after loading, except that
+/// ZoneCatalog fills in the arrival room for exits into other zones once every zone is read.
 /// </remarks>
 public sealed class RoomDefinition
 {
-    /// <summary>What the zone file calls it, unique in its zone. Saves keep it, with the zone, in Visited.</summary>
+    /// <summary>Id in the zone file, unique in its zone. Saves store it with the zone in Visited.</summary>
     public required string Id { get; init; }
 
     /// <summary>The zone it's in.</summary>
     public required string ZoneId { get; init; }
 
-    /// <summary>What it's called on screen.</summary>
+    /// <summary>Display name.</summary>
     public required string Name { get; init; }
 
-    /// <summary>Where its painted layers are, under Content/Rooms: zone/room unless the file says otherwise.</summary>
+    /// <summary>Where its painted layers are under Content/Rooms: zone/room unless the file says otherwise.</summary>
     public required string Paint { get; init; }
 
-    /// <summary>Whether it's a street (with a sky and parallax) or an interior.</summary>
+    /// <summary>Whether it's a street (with sky and parallax) or an interior.</summary>
     public required RoomKind Kind { get; init; }
 
-    /// <summary>How wide it is, in world pixels.</summary>
+    /// <summary>Width in world pixels.</summary>
     public required float Width { get; init; }
 
-    /// <summary>The floor band, where feet can stand: a simple polygon, its last point joined to its first.</summary>
+    /// <summary>The floor band where feet can stand: a simple polygon, last point joined to the first.</summary>
     public required IReadOnlyList<Vector2> Floor { get; init; }
 
-    /// <summary>The ellipses on the floor that feet can't go into.</summary>
+    /// <summary>Ellipses on the floor that feet can't enter.</summary>
     public required IReadOnlyList<RoomBlock> Blocks { get; init; }
 
-    /// <summary>The left of where a fight in it stands, in world pixels.</summary>
+    /// <summary>Left edge of the fight area, in world pixels.</summary>
     public required float FightLeft { get; init; }
 
-    /// <summary>The right of where a fight in it stands.</summary>
+    /// <summary>Right edge of the fight area.</summary>
     public required float FightRight { get; init; }
 
     /// <summary>Its tile strip.</summary>
@@ -52,66 +52,66 @@ public sealed class RoomDefinition
     /// <summary>How far down the room the tile strip starts, in world pixels. An interior's starts at the top, with the back wall.</summary>
     public required float TilesTop { get; init; }
 
-    /// <summary>The props standing in its painted layers.</summary>
+    /// <summary>Props standing in its painted layers.</summary>
     public required IReadOnlyList<RoomScenery> Scenery { get; init; }
 
-    /// <summary>The little things moving in it.</summary>
+    /// <summary>Small moving things in it.</summary>
     public required IReadOnlyList<RoomLife> Life { get; init; }
 
-    /// <summary>Whether it's dark, which means the darkness is laid over it with the lights cut out of it.</summary>
+    /// <summary>Whether it's dark, meaning darkness is drawn over it with the lights cut out.</summary>
     public required bool Dark { get; init; }
 
-    /// <summary>How much light gets everywhere in a dark room, 0 (none) to 1 (as if it weren't dark).</summary>
+    /// <summary>Light everywhere in a dark room, from 0 (none) to 1 (as if not dark).</summary>
     public required float Ambient { get; init; }
 
-    /// <summary>The colour of the light in it, as a map's tint is. White unless the file says.</summary>
+    /// <summary>Light color, like a map's tint. White unless the file says otherwise.</summary>
     public required Color Tint { get; init; }
 
-    /// <summary>Its states and the flag that turns each on (when protectorate = act3). Read and kept, for the acts that use them.</summary>
+    /// <summary>Its states and the flag that turns each on (when protectorate = act3). Read and stored for the acts that use them.</summary>
     public required IReadOnlyDictionary<string, string> States { get; init; }
 
-    /// <summary>Where the party can arrive in it, by name. Spawn names are unique in the zone, so a name says which room as well.</summary>
+    /// <summary>Arrival points by name. Spawn names are unique in the zone, so a name also identifies the room.</summary>
     public required IReadOnlyDictionary<string, MapSpawn> Spawns { get; init; }
 
-    /// <summary>Its ends and stairs that go somewhere.</summary>
-    /// <remarks>Settable inside World only so ZoneCatalog can fill in the room an exit into another zone arrives in.</remarks>
+    /// <summary>Ends and stairs that lead somewhere.</summary>
+    /// <remarks>Settable inside World only so ZoneCatalog can fill in the arrival room for exits into other zones.</remarks>
     public IReadOnlyList<RoomExit> Exits { get; internal set; } = Array.Empty<RoomExit>();
 
     /// <summary>Its doors.</summary>
     /// <remarks>Settable inside World for the same reason as Exits.</remarks>
     public IReadOnlyList<RoomDoor> Doors { get; internal set; } = Array.Empty<RoomDoor>();
 
-    /// <summary>Everyone standing in it who isn't in the party, and the creatures.</summary>
+    /// <summary>Everyone in it who isn't in the party, plus creatures.</summary>
     public required IReadOnlyList<MapNpc> Npcs { get; init; }
 
-    /// <summary>The strips that do something when you walk into them. Each spans the floor's whole depth.</summary>
+    /// <summary>Strips that do something when you walk into them. Each spans the floor's full depth.</summary>
     public required IReadOnlyList<MapTrigger> Triggers { get; init; }
 
-    /// <summary>The chests, signs, levers and waypoints.</summary>
+    /// <summary>Chests, signs, levers and waypoints.</summary>
     public required IReadOnlyList<MapInteractable> Things { get; init; }
 
-    /// <summary>The props standing on its floor, or hung on its back wall.</summary>
+    /// <summary>Props on its floor or hung on its back wall.</summary>
     public required IReadOnlyList<MapProp> Props { get; init; }
 
-    /// <summary>The pools of light that aren't a prop's.</summary>
+    /// <summary>Light pools that don't come from a prop.</summary>
     public required IReadOnlyList<MapLight> Lights { get; init; }
 
-    /// <summary>Where anyone waiting for a place in the party stands, in order.</summary>
+    /// <summary>Where people waiting to join the party stand, in order.</summary>
     public required IReadOnlyList<MapCamp> Camp { get; init; }
 
-    /// <summary>The conversations that play by themselves while you're in it, once their flags say so.</summary>
+    /// <summary>Conversations that play by themselves while you're here, once their flags allow.</summary>
     public required IReadOnlyList<MapScene> Scenes { get; init; }
 
-    /// <summary>The back of the floor band at x: the smallest y on its edge there. A door stands on it.</summary>
-    /// <param name="x">How far along, in world pixels. Off either end, the end's.</param>
+    /// <summary>The back of the floor band at x: the smallest y on its edge there. Doors stand on it.</summary>
+    /// <param name="x">Position along the room in world pixels. Past either end, uses that end.</param>
     public float BackEdgeAt(float x) => EdgeAt(x, back: true);
 
     /// <summary>The front of the floor band at x: the largest y on its edge there.</summary>
-    /// <param name="x">How far along, in world pixels. Off either end, the end's.</param>
+    /// <param name="x">Position along the room in world pixels. Past either end, uses that end.</param>
     public float FrontEdgeAt(float x) => EdgeAt(x, back: false);
 
     /// <summary>Whether feet can stand here: inside the floor band and outside every block.</summary>
-    /// <param name="feet">Where, in world pixels.</param>
+    /// <param name="feet">The point in world pixels.</param>
     public bool OnFloor(Vector2 feet)
     {
         if (!Inside(Floor, feet)) return false;
@@ -120,8 +120,8 @@ public sealed class RoomDefinition
         return true;
     }
 
-    /// <summary>Whether a point is inside a polygon, by the even-odd rule. A point on an edge counts as in.</summary>
-    /// <param name="polygon">The polygon, its last point joined to its first.</param>
+    /// <summary>Whether a point is inside a polygon, using the even-odd rule. A point on an edge counts as inside.</summary>
+    /// <param name="polygon">The polygon, last point joined to the first.</param>
     /// <param name="point">The point.</param>
     internal static bool Inside(IReadOnlyList<Vector2> polygon, Vector2 point)
     {
@@ -146,7 +146,7 @@ public sealed class RoomDefinition
             && point.Y >= MathF.Min(a.Y, b.Y) - Slack && point.Y <= MathF.Max(a.Y, b.Y) + Slack;
     }
 
-    /// <summary>The nearest or furthest y where a vertical line at x meets the floor's edge.</summary>
+    /// <summary>The smallest or largest y where a vertical line at x meets the floor edge.</summary>
     private float EdgeAt(float x, bool back)
     {
         float left = float.MaxValue, right = float.MinValue;
@@ -163,7 +163,7 @@ public sealed class RoomDefinition
             Vector2 a = Floor[j], b = Floor[i];
             if (x < MathF.Min(a.X, b.X) || x > MathF.Max(a.X, b.X)) continue;
 
-            // An upright edge meets the line along its whole length; its ends are the two candidates.
+            // A vertical edge meets the line along its whole length; its ends are the two candidates.
             float y0, y1;
             if (a.X == b.X) (y0, y1) = (a.Y, b.Y);
             else y0 = y1 = a.Y + (x - a.X) / (b.X - a.X) * (b.Y - a.Y);

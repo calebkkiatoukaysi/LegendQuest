@@ -1,11 +1,11 @@
 namespace LegendQuest;
 
 /// <summary>
-/// How a d20 gets rolled: once, or twice keeping the higher or the lower.
+/// How a d20 is rolled: once, or twice keeping the higher or lower.
 /// </summary>
 /// <remarks>
-/// 5e's, from the SRD 5.1. However many reasons there are for each, any advantage and any
-/// disadvantage cancel out to a straight roll; AttackMath.Combine works that out.
+/// From the SRD 5.1. Any advantage plus any disadvantage cancel out to a normal roll, no matter
+/// how many of each. AttackMath.Combine handles that.
 /// </remarks>
 public enum Advantage
 {

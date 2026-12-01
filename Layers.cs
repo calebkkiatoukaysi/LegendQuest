@@ -4,36 +4,36 @@ namespace LegendQuest;
 /// Layer depths for SpriteBatch in BackToFront mode. 1 is the back, 0 is the front.
 /// </summary>
 /// <remarks>
-/// Depth only sorts within one Begin/End. Anything additive (the torch light, the title's motes)
-/// needs its own batch, so the batch order sorts first and these sort inside each batch.
+/// Depth only sorts within one Begin/End. Additive things (torch light, title motes) need their own
+/// batch, so batch order sorts first and these sort inside each batch.
 /// </remarks>
 public static class Layers
 {
-    /// <summary>The dimming pane a form is laid over. Back of the form's batch.</summary>
+    /// <summary>The dimming veil behind a form. Back of the form's batch.</summary>
     public const float Veil = 0.60f;
 
-    /// <summary>The panel a form is built on, over the veil. The party's cards are too.</summary>
+    /// <summary>A form's panel, over the veil. Party cards use it too.</summary>
     public const float PanelPlate = 0.50f;
 
-    /// <summary>The soft shadow under a panel: over the veil, under the panel.</summary>
+    /// <summary>The soft shadow under a panel: above the veil, below the panel.</summary>
     public const float PanelShadow = 0.55f;
 
-    /// <summary>The torchlit edge round the card of whoever you're controlling.</summary>
+    /// <summary>The torchlit border around the card of the character you control.</summary>
     public const float Selection = 0.45f;
 
-    /// <summary>A face on a card, over the card.</summary>
+    /// <summary>A portrait on a card, above the card.</summary>
     public const float Portrait = 0.30f;
 
     /// <summary>The empty part of a bar.</summary>
     public const float BarBack = 0.26f;
 
-    /// <summary>The full part of a bar, over the empty part.</summary>
+    /// <summary>The filled part of a bar, above the empty part.</summary>
     public const float BarFill = 0.25f;
 
-    /// <summary>The plate of a button.</summary>
+    /// <summary>A button's plate.</summary>
     public const float ButtonPlate = 0.18f;
 
-    /// <summary>The light coming out of a button's groove, over its own plate.</summary>
+    /// <summary>The light from a button's groove, above its plate.</summary>
     public const float ButtonAccent = 0.17f;
 
     /// <summary>Offset drop shadow behind a button's label.</summary>
@@ -42,42 +42,42 @@ public static class Layers
     /// <summary>A button's label.</summary>
     public const float ButtonLabel = 0.15f;
 
-    /// <summary>A soft smudge behind a line of text, so it reads over anything.</summary>
+    /// <summary>A soft smudge behind text so it's readable over anything.</summary>
     public const float TextBacking = 0.14f;
 
-    /// <summary>Offset drop shadow sitting just behind a line of text.</summary>
+    /// <summary>Offset drop shadow just behind text.</summary>
     public const float TextShadow = 0.12f;
 
     /// <summary>Foreground text.</summary>
     public const float Text = 0.10f;
 
-    // A map. It's one world space batch of its own, sorted by how far down the map things are.
+    // Maps are drawn in their own world-space batch, sorted by how far down the map things are.
 
     /// <summary>The ground layer of a map. Behind everything.</summary>
     public const float GroundTile = 1.00f;
 
-    /// <summary>The edges drawn where one kind of ground meets another: a lawn's kerb, the quay wall.</summary>
+    /// <summary>Edges where one kind of ground meets another, like a lawn's curb or the quay wall.</summary>
     public const float GroundEdge = 0.99f;
 
-    /// <summary>The detail layer, over the ground: fences, flowers, rubble.</summary>
+    /// <summary>The detail layer above the ground: fences, flowers, rubble.</summary>
     public const float DetailTile = 0.98f;
 
-    /// <summary>Props lying flat on the ground, like Questeria's flower beds. Over the tiles, under everyone.</summary>
+    /// <summary>Props lying flat on the ground, like Questeria's flower beds. Above tiles, below people.</summary>
     public const float GroundProp = 0.97f;
 
-    /// <summary>Things on walls, like the torches. Behind everyone on the floor.</summary>
+    /// <summary>Things on walls, like torches. Behind everyone on the floor.</summary>
     public const float WorldWall = 0.96f;
 
-    /// <summary>A flame in a wall sconce, over the sconce and still behind everyone on the floor.</summary>
+    /// <summary>A flame in a wall sconce. Above the sconce, still behind everyone on the floor.</summary>
     public const float WallFlame = 0.95f;
 
-    /// <summary>The back and front of the range that people and props get sorted into.</summary>
+    /// <summary>Back and front of the range people and props are sorted into.</summary>
     private const float WorldFar = 0.90f;
     private const float WorldNear = 0.10f;
 
-    /// <summary>The layer for something standing on the floor. The further down the map, the more in front it is.</summary>
-    /// <param name="footY">How far down the map its feet are, in world pixels.</param>
-    /// <param name="mapHeight">How tall the map is, in world pixels.</param>
+    /// <summary>Depth for something standing on the floor. The lower on the map, the further in front.</summary>
+    /// <param name="footY">Y of its feet, in world pixels.</param>
+    /// <param name="mapHeight">Map height in world pixels.</param>
     public static float OnFloor(float footY, float mapHeight) =>
         WorldFar - (WorldFar - WorldNear) * System.Math.Clamp(footY / mapHeight, 0f, 1f);
 }

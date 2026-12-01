@@ -1,12 +1,12 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Which cursor shows. A screen sets it every frame for whatever the mouse is over; nothing set means Default.
+/// Which cursor shows. Screens set it every frame for whatever the mouse is over. Unset means Default.
 /// </summary>
-/// <remarks>The order is the order of the frames in cursors.png.</remarks>
+/// <remarks>Same order as the frames in cursors.png.</remarks>
 public enum CursorShape
 {
-    /// <summary>An arrow: menus, and anything there's nothing to do with.</summary>
+    /// <summary>An arrow: menus, and anything you can't interact with.</summary>
     Default,
 
     /// <summary>A ring: walk here.</summary>
@@ -15,12 +15,12 @@ public enum CursorShape
     /// <summary>A hand: open, pull, read, travel.</summary>
     Use,
 
-    /// <summary>A speech bubble: talk to them.</summary>
+    /// <summary>A speech bubble: talk.</summary>
     Talk,
 
-    /// <summary>A crossed-out circle: there's no way there.</summary>
+    /// <summary>A crossed-out circle: can't go there.</summary>
     Invalid,
 
-    /// <summary>A door: go through it, or up or down the stair.</summary>
+    /// <summary>A door: go through it, or use the stairs.</summary>
     Door,
 }

@@ -11,12 +11,12 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The save slots as a popup. Whoever opens it decides what happens to the slot that gets picked.
+/// The save slots as a popup. Whoever opens it decides what to do with the picked slot.
 /// </summary>
 /// <remarks>
-/// Same as The Black Box's except it doesn't send the game anywhere itself. It just says which slot
-/// was picked, so the title can use it for a new game and for loading, and the pause menu can use
-/// it later for saving.
+/// Same as The Black Box's, except it doesn't move the game anywhere itself. It just reports the
+/// picked slot, so the title can use it for new games and loading, and the pause menu can later use
+/// it for saving.
 /// </remarks>
 public class SaveSlotScreen : GameScreen
 {
@@ -34,13 +34,13 @@ public class SaveSlotScreen : GameScreen
     private ContentManager _content;
     private AudioManager _audio;
 
-    /// <summary>Raised once a slot is picked and the form has started to fade, with the game in it.</summary>
+    /// <summary>Raised once a slot is picked and the form starts fading, with the slot's game.</summary>
     public event Action<int, SaveData> SlotChosen;
 
-    /// <summary>Raised when the form is backed out of without picking anything.</summary>
+    /// <summary>Raised when the form is closed without picking anything.</summary>
     public event Action Closed;
 
-    /// <summary>Hooks up what happens when a slot is picked or the form is closed.</summary>
+    /// <summary>Sets up the slot picked and closed handlers.</summary>
     /// <param name="purpose">Starting a new game or loading one.</param>
     public SaveSlotScreen(SlotPurpose purpose)
     {
@@ -63,7 +63,7 @@ public class SaveSlotScreen : GameScreen
         };
     }
 
-    /// <summary>Loads the form and opens it with whatever is on disk right now.</summary>
+    /// <summary>Loads the form and fills it with what's on disk right now.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -76,9 +76,7 @@ public class SaveSlotScreen : GameScreen
     /// <summary>Unloads the form.</summary>
     public override void Unload() => _content?.Unload();
 
-    /// <summary>Moves around the form with the keyboard, follows the mouse, backs out on Escape, and runs the plates.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Keyboard navigation, mouse hover, Escape to close, and updating the plates.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (!_menu.IsOpen) return;
@@ -99,7 +97,6 @@ public class SaveSlotScreen : GameScreen
     }
 
     /// <summary>Draws the form, faded with the transition.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -111,7 +108,7 @@ public class SaveSlotScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>For the proof run, since it can't press keys: presses one slot's ERASE.</summary>
-    /// <param name="slot">Which slot.</param>
+    /// <summary>For the proof run, which can't press keys: presses a slot's ERASE.</summary>
+    /// <param name="slot">The slot.</param>
     internal void ProofErase(int slot) => _menu.ProofErase(slot);
 }

@@ -7,32 +7,31 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// A short line that comes up near the top of the screen for a few seconds: what was in a chest,
-/// what a sign says, that a door's locked.
+/// A short message near the top of the screen for a few seconds, like what was in a chest, what a
+/// sign says, or that a door is locked.
 /// </summary>
 /// <remarks>
-/// One at a time, in the order they came in, and a new one cuts short the one that's up, so a run of
-/// them doesn't make the last one wait. A long one (a trigger describing a room) wraps onto more
-/// rows, each centred, rather than running off the sides. It sits on the soft smudge from
-/// Text.DrawBacking, so it reads over bright grass as well as the dark.
+/// Shows one at a time, in order. A new one cuts the current one short so a queue doesn't pile up.
+/// Long messages (like a room description) wrap onto centered rows. It sits on the soft backing from
+/// Text.DrawBacking so it reads over both bright and dark backgrounds.
 /// </remarks>
 public class Toast
 {
-    /// <summary>How long a line takes to fade in, and to fade out.</summary>
+    /// <summary>Fade-in and fade-out times, in seconds.</summary>
     private const float FadeInSeconds = 0.2f;
     private const float FadeOutSeconds = 0.5f;
 
-    /// <summary>How long a line stays up, plus a bit more for every letter so a long one can be read.</summary>
+    /// <summary>Base display time, plus extra per letter so long messages can be read.</summary>
     private const float HoldSeconds = 1.6f;
     private const float SecondsPerLetter = 0.04f;
 
-    /// <summary>Where the top of the line is, in screen pixels. Under the map's name.</summary>
+    /// <summary>Top of the text, in screen pixels. Under the map name.</summary>
     private const float Top = 84f;
 
-    /// <summary>The widest a row gets before the line wraps, in screen pixels: most of the screen, clear of the smudge's ends.</summary>
+    /// <summary>Max row width before wrapping, in screen pixels.</summary>
     private const float RowWidth = 1240f;
 
-    /// <summary>How far the smudge reaches past the line, across and up and down, in screen pixels.</summary>
+    /// <summary>How far the backing extends past the text, horizontally and vertically, in screen pixels.</summary>
     private static readonly Vector2 Spread = new(70f, 26f);
 
     private static readonly Color BackingColor = new Color(48, 42, 108) * 0.88f;
@@ -45,33 +44,31 @@ public class Toast
     private List<string> _rows;
     private float _clock;
 
-    /// <summary>Loads the font and the glow the smudge is made from.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads the font and the glow texture for the backing.</summary>
     public void LoadContent(ContentManager content)
     {
         _font = content.Load<SpriteFont>("spectral-ui");
         _glow = content.Load<Texture2D>("glow");
     }
 
-    /// <summary>Puts a line up, after whatever's up already.</summary>
-    /// <param name="line">The line. It goes up in capitals like everything else on screen, so map files can write it normally.</param>
+    /// <summary>Queues a message after the current one.</summary>
+    /// <param name="line">The message. It's shown in capitals, so map files can write it normally.</param>
     public void Show(string line)
     {
         _waiting.Enqueue(line.ToUpperInvariant());
 
-        // Start the one that's up fading now, if it isn't already.
+        // Start fading out the current one now, if it isn't already.
         if (_line is not null) _clock = MathF.Max(_clock, Length(_line) - FadeOutSeconds);
     }
 
-    /// <summary>Puts away the line that's up and any waiting, at once: a fight starting has its own words to show, and what was said before it isn't about it.</summary>
+    /// <summary>Clears the current message and the queue. Used when a fight starts, since old messages no longer apply.</summary>
     public void Clear()
     {
         _waiting.Clear();
         _line = null;
     }
 
-    /// <summary>Runs the clock on the line that's up, and brings up the next when it's done.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Advances the current message and shows the next when it's done.</summary>
     public void Update(GameTime gameTime)
     {
         if (_line is null)
@@ -86,9 +83,9 @@ public class Toast
         if (_clock >= Length(_line)) _line = null;
     }
 
-    /// <summary>Draws the line that's up, if there is one, centred across the screen a row at a time.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, back to front, linear-sampled.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <summary>Draws the current message, if any, centered row by row.</summary>
+    /// <param name="spriteBatch">Screen-space, back-to-front, linear-sampled batch.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void Draw(SpriteBatch spriteBatch, float alpha)
     {
         if (_line is null) return;
@@ -106,6 +103,6 @@ public class Toast
             Text.DrawCentered(spriteBatch, _font, _rows[i], Top + i * _font.LineSpacing, Palette.Heading * shown, Palette.Shadow * shown);
     }
 
-    /// <summary>How long a line stays up altogether, fades included.</summary>
+    /// <summary>Total display time for a message, fades included.</summary>
     private static float Length(string line) => FadeInSeconds + HoldSeconds + line.Length * SecondsPerLetter + FadeOutSeconds;
 }

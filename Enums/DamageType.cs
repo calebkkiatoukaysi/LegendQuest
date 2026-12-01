@@ -1,9 +1,9 @@
 namespace LegendQuest;
 
 /// <summary>
-/// What kind of hurt something does: the SRD 5.1's damage types.
+/// The SRD 5.1 damage types.
 /// </summary>
-/// <remarks>The combat log names it, and later resistances and weaknesses read it. New ones go on the end.</remarks>
+/// <remarks>The combat log shows it, and resistances and weaknesses will use it later. Add new ones at the end.</remarks>
 public enum DamageType
 {
     /// <summary>Blades and axes.</summary>
@@ -12,7 +12,7 @@ public enum DamageType
     /// <summary>Points: daggers, spears, arrows, teeth.</summary>
     Piercing,
 
-    /// <summary>Blunt things: maces, hammers, staves, falls.</summary>
+    /// <summary>Blunt: maces, hammers, staves, falls.</summary>
     Bludgeoning,
 
     /// <summary>Flame.</summary>
@@ -27,21 +27,21 @@ public enum DamageType
     /// <summary>A blast of sound.</summary>
     Thunder,
 
-    /// <summary>Holy light, and sunlight.</summary>
+    /// <summary>Holy light and sunlight.</summary>
     Radiant,
 
-    /// <summary>The cold that drains life out of things.</summary>
+    /// <summary>Life-draining cold.</summary>
     Necrotic,
 
     /// <summary>Venom and toxins.</summary>
     Poison,
 
-    /// <summary>An attack on the mind.</summary>
+    /// <summary>Attacks on the mind.</summary>
     Psychic,
 
     /// <summary>Pure magic.</summary>
     Force,
 
-    /// <summary>Things that eat through other things.</summary>
+    /// <summary>Corrosive damage.</summary>
     Acid,
 }

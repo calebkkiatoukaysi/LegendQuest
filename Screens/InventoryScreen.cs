@@ -20,78 +20,76 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Popup. The inventory and the character sheets, over the map: the party's faces down the left,
-/// whoever's picked big in the middle, turning on the spot in what they're wearing with their nine
-/// slots round them, and on the right either the party's bag, its gold and the key items, or their
-/// character sheet.
+/// Inventory and character sheet popup over the map. Party portraits on the left, the selected member
+/// large in the middle (turning in place in their gear, with their nine slots around them), and on the
+/// right either the party's bag, gold and key items, or their character sheet.
 /// </summary>
 /// <remarks>
-/// A click (or Enter) on something in the bag puts it on whoever's picked, in the slot it goes in,
-/// and whatever was there goes back in the bag; a click on a slot takes off what's in it, and on an
-/// empty one finds something in the bag for it. A potion's drunk the same way. The rules are the
-/// Wardrobe's, and the words in the tooltip are ItemReadout's and GearComparison's. They're baked
-/// again off the paperdoll the moment anything changes, so it shows on them at once, and Changed
-/// tells the map under this, so the party walking about wears it too. Whoever's waiting at camp can
-/// be looked at but not changed: their kit's at the Flagon with them. The keys move round the slots,
-/// the bag and the key items by where things are on screen, Q and E change who's picked, Tab
-/// changes the page, and I or C on its own page closes it, the way they opened it.
+/// Clicking (or Enter on) a bag item equips it on the selected member in its slot, and whatever was there
+/// goes back in the bag. Clicking a slot unequips it, or for an empty slot finds something in the bag for
+/// it. Potions are drunk the same way. The rules are Wardrobe's, and the tooltip text comes from
+/// ItemReadout and GearComparison. The sprite is rebaked from the paperdoll as soon as anything changes,
+/// and Changed tells the map so the party sprites match. Campers can be viewed but not changed, since
+/// their gear is at the Flagon with them. Arrow keys move between slots, bag and key items by screen
+/// position, Q and E change the selected member, Tab changes the page, and I or C on its own page closes
+/// it, matching how it was opened.
 /// </remarks>
 public class InventoryScreen : GameScreen
 {
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
 
-    /// <summary>The two panels: whoever's picked, and the page with the bag or the sheet on it.</summary>
+    /// <summary>The two panels: the selected member, and the page with the bag or sheet.</summary>
     private static readonly Rectangle MemberPanel = new(140, 24, 620, 820);
     private static readonly Rectangle PagePanel = new(780, 24, 790, 820);
 
-    /// <summary>Where the line along the bottom of the screen goes: the keys, or what's just happened.</summary>
+    /// <summary>Y of the bottom line (key hints or status messages).</summary>
     private const float HintTop = 856f;
 
-    /// <summary>Where their name goes, down from the top of their panel. The rest of the panel is measured from its top too.</summary>
+    /// <summary>Name offset from the top of the member panel. The rest of the panel is measured from its top too.</summary>
     private const int NameTop = FormPanel.Padding;
 
-    /// <summary>The slots round them: how far in from the panel's sides the two columns are, how far down the first row is, the room between rows, and how far down the feet's slot under them is.</summary>
+    /// <summary>Slot layout around the sprite: column inset from the panel sides, first row Y, row gap, and the Y of the feet slot below them.</summary>
     private const int SlotInset = 44;
     private const int SlotsTop = 166;
     private const int SlotGap = 22;
     private const int FeetSlotTop = 548;
 
-    /// <summary>The slots down the left of them and down the right, top to bottom, with the feet's slot under them. The main hand's on the left, the side it's on when they face you.</summary>
+    /// <summary>Slots in the left and right columns, top to bottom, with the feet slot below. The main hand is on the left, the side it's on when they face you.</summary>
     private static readonly EquipmentSlot[] LeftColumn = { EquipmentSlot.Head, EquipmentSlot.Cloak, EquipmentSlot.Body, EquipmentSlot.MainHand };
     private static readonly EquipmentSlot[] RightColumn = { EquipmentSlot.Amulet, EquipmentSlot.Ring, EquipmentSlot.Hands, EquipmentSlot.OffHand };
 
-    /// <summary>Them, full length: how much bigger than art pixels, how far down their panel their feet are, where that is (in the middle, between the slots), and the shadow under them.</summary>
+    /// <summary>The full-length sprite: scale over art pixels, feet Y in the panel, feet position (centered between the slots), and the shadow.</summary>
     private const float FigureScale = 7f;
     private const float FeetTop = 518f;
     private static readonly Vector2 FigureFeet = new(MemberPanel.Center.X, MemberPanel.Top + FeetTop);
     private static readonly Point ShadowSize = new(140, 30);
     private static readonly Color ShadowColor = new Color(30, 14, 50) * 0.45f;
 
-    /// <summary>A paperdoll frame and the point in it that's their feet, in art pixels. Has to match the paperdoll's sheets (spec 6.5).</summary>
+    /// <summary>Paperdoll frame size and the feet point in it, in art pixels. Must match the paperdoll sheets (spec 6.5).</summary>
     private const int FrameWidth = 32;
     private const int FrameHeight = 48;
     private static readonly Vector2 FeetAnchor = new(16f, 46f);
 
-    /// <summary>The paperdoll's columns: the walk's four, and the swing's wind-up and strike.</summary>
+    /// <summary>Paperdoll columns: the four walk frames, and the swing's wind-up and strike.</summary>
     private const int FirstStep = 1;
     private const int Steps = 4;
     private const int WindUpColumn = 5;
     private const int StrikeColumn = 6;
 
-    /// <summary>How long they face each way before turning, and how long a step takes.</summary>
+    /// <summary>How long they face each direction before turning, and the length of a step.</summary>
     private const float TurnSeconds = 2.2f;
     private const float StepSeconds = 0.16f;
 
-    /// <summary>The way they turn round: down, right, up, left, so it looks like turning on the spot.</summary>
+    /// <summary>Turn order: down, right, up, left, so it looks like turning in place.</summary>
     private static readonly Direction[] Turning = { Direction.Down, Direction.Right, Direction.Up, Direction.Left };
 
-    /// <summary>When something changes on them: how long the swing a new weapon gets lasts (wind-up for the first half, strike for the second), and the gold glow behind them.</summary>
+    /// <summary>Change feedback: swing duration for a new weapon (wind-up first half, strike second), and the gold glow behind them.</summary>
     private const float SwingSeconds = 0.5f;
 
-    /// <summary>How tall a standard adult's painted figure stands, how much it breathes and over how long, and how far it leans back and through a swing (radians).</summary>
+    /// <summary>Painted sprite settings: standard adult height, breathing amount and period, and lean back and through a swing (radians).</summary>
     private const int PaintedHeight = 330;
 
-    /// <summary>How many screen pixels an art pixel of their figure is across here in the pixel look: a little smaller than the painted one, the nearest whole number.</summary>
+    /// <summary>Screen pixels per art pixel for the sprite in the pixel look: a bit smaller than the painted one, rounded to a whole number.</summary>
     private const int PixelZoom = 3;
     private const float PaintedBreath = 0.008f;
     private const float PaintedBreathSeconds = 3.4f;
@@ -100,25 +98,25 @@ public class InventoryScreen : GameScreen
     private static readonly Point GlowSize = new(300, 380);
     private static readonly Color GlowColour = new Color(240, 200, 104) * 0.4f;
 
-    /// <summary>The tiles under them, HP, AC and speed: how far down their panel, how many, and the room between.</summary>
+    /// <summary>The HP, AC and speed tiles below them: Y in the panel, count, and gap.</summary>
     private const int TilesTop = 636;
     private const int TileCount = 3;
     private const int TileGap = 10;
 
-    /// <summary>The bag: slots across, rows that show at once, and how far down the page it starts. The character sheet starts there too.</summary>
+    /// <summary>Bag grid: columns, visible rows, and top Y on the page. The character sheet starts there too.</summary>
     private const int GridColumns = 9;
     private const int GridRows = 5;
     private const int GridTop = 106;
 
-    /// <summary>The gold and the key items under the bag: how far down the page the row with the gold is, and the key items' two columns.</summary>
+    /// <summary>Gold and key items below the bag: the gold row's Y on the page, and the key items' two columns.</summary>
     private const int GoldTop = 500;
     private const int KeyColumns = 2;
     private const int KeyWidth = 340;
 
-    /// <summary>The room between the two page tabs.</summary>
+    /// <summary>Gap between the two page tabs.</summary>
     private const float TabGap = 90f;
 
-    /// <summary>How long a line about what's just happened stays on the bottom line, and how long it takes to fade back to the keys.</summary>
+    /// <summary>How long a status message stays on the bottom line, and how long it takes to fade back to the key hints.</summary>
     private const float SayingSeconds = 3.5f;
     private const float SayingFade = 0.5f;
 
@@ -160,7 +158,7 @@ public class InventoryScreen : GameScreen
     private readonly int _partyCount;
     private readonly List<Texture2D> _sheets = new();
 
-    /// <summary>Each one's figure as the rooms and the fight draw them, for the face on their card (the HUD's portrait, not the old paperdoll's), or null.</summary>
+    /// <summary>Each member's imported sprite as rooms and fights draw it, for their portrait card (the HUD portrait, not the old paperdoll one), or null.</summary>
     private readonly List<ImportedFigure> _faces = new();
     private readonly Dictionary<EquipmentSlot, Rectangle> _slots = new();
     private readonly List<Rectangle> _tiles = new();
@@ -182,7 +180,7 @@ public class InventoryScreen : GameScreen
     private Texture2D _glow;
     private Tutorials _tutorials;
 
-    /// <summary>The bag as it's shown, sorted, and the key items' ids.</summary>
+    /// <summary>The bag as displayed, sorted, and the key item ids.</summary>
     private List<ItemStack> _bag = new();
     private List<string> _keyItems = new();
 
@@ -192,7 +190,7 @@ public class InventoryScreen : GameScreen
     private Rectangle _bagTab;
     private Rectangle _sheetTab;
 
-    /// <summary>What the keys are on: a slot, or a place in the bag or the key items. Whether its tooltip's up, what the tooltip was last made for (so it's only made again when that changes), and where it goes, or null for nowhere.</summary>
+    /// <summary>Keyboard focus (a slot, a bag slot or a key item), whether its tooltip is showing, what the tooltip was built for (so it's only rebuilt when that changes), and where it goes, or null.</summary>
     private InventorySpot _spot = InventorySpot.Bag;
     private EquipmentSlot _slot = EquipmentSlot.MainHand;
     private int _index;
@@ -200,28 +198,28 @@ public class InventoryScreen : GameScreen
     private (InventorySpot Spot, EquipmentSlot Slot, int Index, int Member, int Version)? _tipFor;
     private Rectangle? _tipBeside;
 
-    /// <summary>Goes up by one whenever anything changes, so a tooltip made before it is made again.</summary>
+    /// <summary>Bumped on every change, so stale tooltips get rebuilt.</summary>
     private int _version;
 
-    /// <summary>The clock they turn by, and what's left of the swing and the glow when something changes on them.</summary>
+    /// <summary>The turning timer, and what's left of the swing and glow after a change.</summary>
     private float _turnClock;
 
-    /// <summary>The painted picture of them last put together, drawn till the one for what they wear now is ready.</summary>
+    /// <summary>The last built painted sprite, drawn until the one for the current gear is ready.</summary>
     private PartCatalog.Standing _standing;
     private float _swingClock;
     private float _glowClock;
 
-    /// <summary>What's just happened, for the bottom line, its colour, and how long it's been up.</summary>
+    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
     private string _saying;
     private Color _sayingColour;
     private float _sayingAge;
 
-    /// <summary>Raised whenever what anyone's wearing, or their hit points, change, so the map under this can dress them again.</summary>
+    /// <summary>Raised when anyone's gear or HP changes, so the map can redress them.</summary>
     public event Action Changed;
 
-    /// <summary>Gets the inventory ready for a game, on whoever you're controlling.</summary>
-    /// <param name="game">The game: its party, camp, bag, gold and key items.</param>
-    /// <param name="page">The page to open on: the bag for I, the sheet for C.</param>
+    /// <summary>Sets up the inventory for a game, on the character you're controlling.</summary>
+    /// <param name="game">The game: party, camp, bag, gold and key items.</param>
+    /// <param name="page">The starting page: the bag for I, the sheet for C.</param>
     public InventoryScreen(SaveData game, InventoryPage page)
     {
         IsPopup = true;
@@ -236,13 +234,13 @@ public class InventoryScreen : GameScreen
         _selected = game.Leader;
     }
 
-    /// <summary>Whoever's picked.</summary>
+    /// <summary>The selected member.</summary>
     private PartyMember Member => _members[_selected];
 
-    /// <summary>Whether whoever's picked is waiting at camp, so their kit can be looked at but not changed.</summary>
+    /// <summary>Whether the selected member is at camp, so their gear can be viewed but not changed.</summary>
     private bool AtCamp => _selected >= _partyCount;
 
-    /// <summary>Loads everything, bakes everyone, lays it out, and puts up the tips for putting things on and drinking.</summary>
+    /// <summary>Loads everything, bakes every sprite, lays it out, and queues the equip and potion tips.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -279,16 +277,14 @@ public class InventoryScreen : GameScreen
         _audio.Play(Sfx.MenuConfirm);
     }
 
-    /// <summary>Lets go of the baked sheets and unloads everything else.</summary>
+    /// <summary>Releases the baked sheets and unloads everything else.</summary>
     public override void Unload()
     {
         foreach (Texture2D sheet in _sheets) sheet.Dispose();
         _content?.Unload();
     }
 
-    /// <summary>A tip's card first, then closing, the pages, who's picked, the mouse and the keys.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>Tip card first, then closing, pages, member selection, the mouse and the keys.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_tutorialPanel.HandleInput(input, _tutorials)) return;
@@ -329,9 +325,9 @@ public class InventoryScreen : GameScreen
         HandleKeys(input);
     }
 
-    /// <summary>Turns them, runs the swing, the glow and the bottom line's clock, puts the tooltip where it goes, and runs the tips' card.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
+    /// <summary>Turns the sprite, runs the swing, glow and bottom line timers, positions the tooltip, and updates the tip card.</summary>
+    /// <param name="gameTime">Frame time.</param>
+    /// <param name="otherScreenHasFocus">Whether a screen above has input focus.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
@@ -346,8 +342,7 @@ public class InventoryScreen : GameScreen
         _tutorialPanel.Update(gameTime, _tutorials, IsActive);
     }
 
-    /// <summary>Draws the veil and the panels, the faces, the slots and the page, them with their shadow and any glow, all the words, then the tooltip and a tip's card over everything.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the veil and panels, portraits, slots and page, the sprite with its shadow and glow, all text, then the tooltip and tip card on top.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
@@ -364,8 +359,8 @@ public class InventoryScreen : GameScreen
         else _sheet.DrawTiles(spriteBatch, alpha);
         spriteBatch.End();
 
-        // The shadow's the glow squashed flat, and the glow behind them when something changes is the
-        // same texture added on, so both want smoothing.
+        // The shadow is the glow texture squashed flat, and the change glow is the same texture drawn
+        // additively, so both need smoothing.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         spriteBatch.Draw(_glow, new Rectangle((int)FigureFeet.X - ShadowSize.X / 2, (int)FigureFeet.Y - ShadowSize.Y / 2, ShadowSize.X, ShadowSize.Y),
             ShadowColor * alpha);
@@ -419,8 +414,8 @@ public class InventoryScreen : GameScreen
         spriteBatch.End();
     }
 
-    /// <summary>The mouse: who's picked on the faces, the page on its tabs, the wheel on the bag, the abilities on the sheet, and pointing at and clicking a slot, a place in the bag or a key item.</summary>
-    /// <returns>True if it did something that's the end of this frame's input.</returns>
+    /// <summary>Mouse handling: member portraits, page tabs, bag scrolling, abilities on the sheet, and hovering or clicking slots, bag items or key items.</summary>
+    /// <returns>True if it did something that ends this frame's input.</returns>
     private bool HandleMouse(InputState input)
     {
         Point mouse = input.MousePosition;
@@ -460,7 +455,7 @@ public class InventoryScreen : GameScreen
         return true;
     }
 
-    /// <summary>The keys: up and down the abilities on the sheet; round the slots, the bag and the key items on the bag's page, and Enter to use what they're on.</summary>
+    /// <summary>Keyboard handling: up and down the abilities on the sheet; around the slots, bag and key items on the bag page, with Enter to use the focused one.</summary>
     private void HandleKeys(InputState input)
     {
         int across = (_right.Occurred(input) ? 1 : 0) - (_left.Occurred(input) ? 1 : 0);
@@ -483,10 +478,10 @@ public class InventoryScreen : GameScreen
         Act();
     }
 
-    /// <summary>Moves the keys one step, by where things are on screen.</summary>
+    /// <summary>Moves keyboard focus one step, by screen position.</summary>
     /// <param name="across">-1 left, 1 right, or 0.</param>
-    /// <param name="down">-1 up, 1 down, or 0. Only one of the two is ever set.</param>
-    /// <returns>True if the keys moved.</returns>
+    /// <param name="down">-1 up, 1 down, or 0. Only one is ever set.</param>
+    /// <returns>True if focus moved.</returns>
     private bool Move(int across, int down) => _spot switch
     {
         InventorySpot.Slot => MoveFromSlot(across, down),
@@ -494,7 +489,7 @@ public class InventoryScreen : GameScreen
         _ => MoveFromKey(across, down),
     };
 
-    /// <summary>Round the slots: up and down a column, across between the columns, down from the hands to the feet, and right from the right-hand column into the bag.</summary>
+    /// <summary>Moving from a slot: up and down a column, across between columns, down from the hands to the feet, and right from the right column into the bag.</summary>
     private bool MoveFromSlot(int across, int down)
     {
         if (_slot == EquipmentSlot.Feet)
@@ -519,7 +514,7 @@ public class InventoryScreen : GameScreen
         return FocusBag(_grid.EnterFrom(_slots[_slot].Center.Y, fromLeft: true));
     }
 
-    /// <summary>Round the bag: a step in the grid, out of its left edge to the slot level with it, and down off its bottom to the key items.</summary>
+    /// <summary>Moving in the bag: a step in the grid, out the left edge to the level slot, and off the bottom to the key items.</summary>
     private bool MoveFromBag(int across, int down)
     {
         int next = _grid.Step(_index, across, down);
@@ -529,7 +524,7 @@ public class InventoryScreen : GameScreen
         return false;
     }
 
-    /// <summary>Round the key items: across their two columns and down them, up off the top into the bag, and left off them to the slots.</summary>
+    /// <summary>Moving in the key items: across and down their two columns, up into the bag, and left to the slots.</summary>
     private bool MoveFromKey(int across, int down)
     {
         int column = _index % KeyColumns;
@@ -541,8 +536,7 @@ public class InventoryScreen : GameScreen
         return FocusKey(next);
     }
 
-    /// <summary>Puts the keys on a slot.</summary>
-    /// <returns>True, so a move can end on it.</returns>
+    /// <summary>Focuses a slot. Always returns true, so a move can end there.</summary>
     private bool FocusSlot(EquipmentSlot slot)
     {
         _spot = InventorySpot.Slot;
@@ -550,8 +544,8 @@ public class InventoryScreen : GameScreen
         return true;
     }
 
-    /// <summary>Puts the keys on a place in the bag, and scrolls to it.</summary>
-    /// <returns>True if there was a place to put them on.</returns>
+    /// <summary>Focuses a bag slot and scrolls to it.</summary>
+    /// <returns>True if the slot exists.</returns>
     private bool FocusBag(int index)
     {
         if (index < 0 || index >= _grid.Count) return false;
@@ -561,8 +555,8 @@ public class InventoryScreen : GameScreen
         return true;
     }
 
-    /// <summary>Puts the keys on a key item.</summary>
-    /// <returns>True if there was one to put them on.</returns>
+    /// <summary>Focuses a key item.</summary>
+    /// <returns>True if it exists.</returns>
     private bool FocusKey(int index)
     {
         if (index < 0 || index >= KeysShown()) return false;
@@ -571,7 +565,7 @@ public class InventoryScreen : GameScreen
         return true;
     }
 
-    /// <summary>The slot in the right-hand column nearest level with a point, for coming out of the bag or the key items to the left.</summary>
+    /// <summary>The right column slot closest in height to a point, for moving left out of the bag or key items.</summary>
     private EquipmentSlot SlotBeside(float y)
     {
         EquipmentSlot nearest = RightColumn[0];
@@ -580,14 +574,14 @@ public class InventoryScreen : GameScreen
         return nearest;
     }
 
-    /// <summary>What a click or Enter does on whatever the keys are on: takes off what's in a slot (or finds something for an empty one), or puts on or drinks something from the bag. A key item's only there to be read.</summary>
+    /// <summary>What a click or Enter does on the focused thing: unequips a slot (or finds something for an empty one), or equips or drinks a bag item. Key items are read-only.</summary>
     private void Act()
     {
         if (_spot == InventorySpot.Slot) ActOnSlot();
         else if (_spot == InventorySpot.Bag && _index < _bag.Count) Use(ItemCatalog.Get(_bag[_index].Id));
     }
 
-    /// <summary>Takes off what's in the slot the keys are on, or finds something in the bag that goes in it if it's empty.</summary>
+    /// <summary>Unequips the focused slot, or finds a bag item for it if it's empty.</summary>
     private void ActOnSlot()
     {
         PartyMember member = Member;
@@ -609,7 +603,7 @@ public class InventoryScreen : GameScreen
         AfterChange(member, swing: false);
     }
 
-    /// <summary>Puts the keys on the first thing in the bag that goes in a slot, on the bag's page, or says there's nothing.</summary>
+    /// <summary>Focuses the first bag item that fits a slot, on the bag page, or says there's nothing.</summary>
     private void FindFor(EquipmentSlot slot)
     {
         int index = _bag.FindIndex(stack => ItemCatalog.Get(stack.Id).Fits(slot));
@@ -625,7 +619,7 @@ public class InventoryScreen : GameScreen
         _audio.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Puts something from the bag on whoever's picked, or has them drink it, if they can.</summary>
+    /// <summary>Equips or drinks a bag item on the selected member, if they can.</summary>
     private void Use(ItemDefinition item)
     {
         PartyMember member = Member;
@@ -645,7 +639,7 @@ public class InventoryScreen : GameScreen
         else Quaff(member, item);
     }
 
-    /// <summary>Puts something on them, and says so, or says they aren't trained with it if they aren't.</summary>
+    /// <summary>Equips an item and says so, or says they aren't trained with it.</summary>
     private void Wear(PartyMember member, ItemDefinition item)
     {
         Wardrobe.Wear(member, _game.Bag, item.Id);
@@ -660,7 +654,7 @@ public class InventoryScreen : GameScreen
         AfterChange(member, swing: item.Kind == ItemKind.Weapon);
     }
 
-    /// <summary>They drink something, and it says what it did.</summary>
+    /// <summary>Drinks an item and says what it did.</summary>
     private void Quaff(PartyMember member, ItemDefinition item)
     {
         int amount = Wardrobe.Drink(member, _game.Bag, item, _random);
@@ -674,19 +668,19 @@ public class InventoryScreen : GameScreen
         AfterChange(member, swing: false);
     }
 
-    /// <summary>Says why something can't be done, with the sound for it.</summary>
+    /// <summary>Shows why something can't be done, with the error sound.</summary>
     private void Refuse(string why)
     {
         _audio.Play(Sfx.MenuBack);
         Say(why, Palette.Ember);
     }
 
-    /// <summary>What the bottom line says when someone at camp is asked to change.</summary>
+    /// <summary>The bottom line message when trying to change a camper's gear.</summary>
     private static string AtCampLine(PartyMember member) => $"{member.Name} is waiting at {ZoneCatalog.Get(ZoneCatalog.Camp).Name}, kit and all.";
 
-    /// <summary>Catches everything up after something on someone changed: their sheet is baked again, the bag and the character sheet are filled again, they turn to face you, and the map's told.</summary>
+    /// <summary>Updates everything after a member's gear changed: rebakes their sheet, refills the bag and character sheet, turns them to face you, and notifies the map.</summary>
     /// <param name="member">Who changed.</param>
-    /// <param name="swing">Whether they've taken up a new weapon, which they swing once.</param>
+    /// <param name="swing">Whether they picked up a new weapon, which they swing once.</param>
     private void AfterChange(PartyMember member, bool swing)
     {
         _version++;
@@ -703,7 +697,7 @@ public class InventoryScreen : GameScreen
         Changed?.Invoke();
     }
 
-    /// <summary>Picks someone to look at: their sheet, their slots, and them turning to face you.</summary>
+    /// <summary>Selects a member to view: their sheet, slots, and the sprite turning to face you.</summary>
     private void Pick(int index)
     {
         if (index == _selected) return;
@@ -717,7 +711,7 @@ public class InventoryScreen : GameScreen
         _audio.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Turns to a page. The tooltip goes until something's pointed at on it.</summary>
+    /// <summary>Switches page. The tooltip hides until something on it is pointed at.</summary>
     private void ShowPage(InventoryPage page)
     {
         _page = page;
@@ -726,7 +720,7 @@ public class InventoryScreen : GameScreen
         _audio.Play(Sfx.OptionChange);
     }
 
-    /// <summary>Fills the bag's grid and the key items from the save again, and keeps the keys on something that's still there.</summary>
+    /// <summary>Refills the bag grid and key items from the save, keeping focus on something that's still there.</summary>
     private void Refill()
     {
         _bag = BagOrder.Of(_game.Inventory);
@@ -744,7 +738,7 @@ public class InventoryScreen : GameScreen
         if (_spot == InventorySpot.KeyItem && _index >= KeysShown()) FocusSlot(EquipmentSlot.MainHand);
     }
 
-    /// <summary>Puts a line on the bottom of the screen for a few seconds, in place of the keys.</summary>
+    /// <summary>Shows a message on the bottom line for a few seconds, in place of the key hints.</summary>
     private void Say(string line, Color colour)
     {
         _saying = line;
@@ -752,12 +746,12 @@ public class InventoryScreen : GameScreen
         _sayingAge = 0f;
     }
 
-    /// <summary>Bakes someone off the paperdoll in what they're wearing.</summary>
+    /// <summary>Bakes a member's sheet from the paperdoll in their current gear.</summary>
     /// <returns>A new sheet, which this screen disposes.</returns>
     private Texture2D Bake(PartyMember member) => _paperdoll.Compose(ScreenManager.GraphicsDevice, member.Look, Paperdoll.GearOf(member));
 
-    /// <summary>What the keys or the mouse are on, if there's a tooltip for it: the slot, the place in the bag or the key item, on screen. The tooltip's made again first if what it's for has changed.</summary>
-    /// <returns>Where it is, or null for no tooltip.</returns>
+    /// <summary>Screen rect of what the keys or mouse are on (slot, bag slot or key item), if it has a tooltip. Rebuilds the tooltip first if its target changed.</summary>
+    /// <returns>The rect, or null for no tooltip.</returns>
     private Rectangle? PlaceTip()
     {
         if (!_showTip) return null;
@@ -780,10 +774,10 @@ public class InventoryScreen : GameScreen
         return rectangle;
     }
 
-    /// <summary>Whether a place's slot is where it can be seen: a slot or a key item always is, and a place in the bag when it isn't scrolled away.</summary>
+    /// <summary>Whether a slot is visible: equipment slots and key items always are, bag slots when not scrolled out of view.</summary>
     private bool OnScreen(Rectangle slot) => _spot != InventorySpot.Bag || _grid.Bounds.Contains(slot.Center);
 
-    /// <summary>Puts on the tooltip whatever the keys are on: what's worn in a slot, an empty slot, something in the bag measured against what whoever's picked is wearing, or a key item.</summary>
+    /// <summary>Builds the tooltip for the focused thing: equipped gear, an empty slot, a bag item compared against the selected member's gear, or a key item.</summary>
     private void MakeTip()
     {
         PartyMember member = Member;
@@ -810,11 +804,11 @@ public class InventoryScreen : GameScreen
         }
     }
 
-    /// <summary>What an item's worth, as the tooltip says it.</summary>
+    /// <summary>An item's value as the tooltip shows it.</summary>
     private static string Worth(ItemDefinition item) => "WORTH " + item.Value.ToString(CultureInfo.InvariantCulture) + " GOLD";
 
-    /// <summary>What's under a point: a slot, a place in the bag, or a key item.</summary>
-    /// <returns>What and which, or null for nothing.</returns>
+    /// <summary>What's under a point: a slot, a bag slot, or a key item.</summary>
+    /// <returns>The kind and which one, or null for nothing.</returns>
     private (InventorySpot Spot, EquipmentSlot Slot, int Index)? SpotAt(Point point)
     {
         foreach ((EquipmentSlot slot, Rectangle rectangle) in _slots)
@@ -830,7 +824,7 @@ public class InventoryScreen : GameScreen
         return null;
     }
 
-    /// <summary>Where a key item's name is on the page.</summary>
+    /// <summary>A key item's name rect on the page.</summary>
     private Rectangle KeyRect(int index)
     {
         Rectangle grid = _grid.Bounds;
@@ -838,21 +832,21 @@ public class InventoryScreen : GameScreen
         return new Rectangle(grid.Left + index % KeyColumns * KeyWidth, top + index / KeyColumns * _detailFont.LineSpacing, KeyWidth, _detailFont.LineSpacing);
     }
 
-    /// <summary>How many of the key items fit on the page, two to a row, above its bottom edge.</summary>
+    /// <summary>How many key items fit on the page, two per row, above its bottom edge.</summary>
     private int KeysShown()
     {
         int rows = (PagePanel.Bottom - FormPanel.Padding - KeyRect(0).Top) / _detailFont.LineSpacing;
         return Math.Min(_keyItems.Count, rows * KeyColumns);
     }
 
-    /// <summary>Where the character sheet goes on its page: under the tabs, as wide as the bag.</summary>
+    /// <summary>The character sheet's area on its page: below the tabs, as wide as the bag.</summary>
     private Rectangle SheetArea()
     {
         Rectangle grid = _grid.Bounds;
         return new Rectangle(grid.Left, grid.Top, grid.Width, PagePanel.Bottom - FormPanel.Padding - grid.Top);
     }
 
-    /// <summary>Works out where the slots, the tiles under them and the page's tabs go.</summary>
+    /// <summary>Positions the slots, the tiles below them, and the page tabs.</summary>
     private void LayOut()
     {
         int left = MemberPanel.Left + SlotInset, right = MemberPanel.Right - SlotInset - ItemIcons.Size;
@@ -875,7 +869,7 @@ public class InventoryScreen : GameScreen
         _sheetTab = new Rectangle((int)(tabsLeft + bag.X + TabGap), tabsTop, (int)sheet.X, _font.LineSpacing);
     }
 
-    /// <summary>Draws the slots round them: each well (lit where the keys are, gold where what they're on in the bag would go), then what's worn there, or the outline of what goes there if nothing is.</summary>
+    /// <summary>Draws the equipment slots: each well (highlighted when focused, gold where the focused bag item would go), then the equipped item, or an outline of what goes there if empty.</summary>
     private void DrawSlots(SpriteBatch spriteBatch, float alpha)
     {
         PartyMember member = Member;
@@ -893,21 +887,21 @@ public class InventoryScreen : GameScreen
     }
 
     /// <summary>
-    /// Them, full length, in what they're wearing: their painted figure if they've a painted body,
-    /// breathing and leaning into a swing of a weapon they've just taken up; otherwise the paperdoll,
-    /// turning on the spot and walking, or facing you and swinging.
+    /// Draws the full-length sprite in their gear: the painted sprite if they have a painted body (breathing,
+    /// leaning into a swing of a new weapon), otherwise the paperdoll, turning in place and walking, or
+    /// facing you and swinging.
     /// </summary>
     private void DrawFigure(SpriteBatch spriteBatch, float alpha)
     {
-        // Put together off the main thread when what they wear changes: the last picture stays till the new one's ready.
+        // Built off the main thread when gear changes; the last image stays until the new one is ready.
         Outfit outfit = PartCatalog.OutfitOf(Member);
-        // In the pixel look they're the figure a room draws, an art pixel PixelZoom screen pixels across.
+        // In the pixel look this is the same sprite a room draws, at PixelZoom screen pixels per art pixel.
         if (ArtSettings.Pixel && PartCatalog.PixelPicture(outfit, PixelZoom) is PartCatalog.Standing pixel)
         {
             _standing = pixel;
             if (pixel.HasBody)
             {
-                // Still, and on whole pixels: stretched or turned, the art pixels would stop being square.
+                // Still and on whole pixels: stretching or rotating would make the art pixels non-square.
                 var feet = new Vector2(MathF.Round(FigureFeet.X - pixel.Feet.X), MathF.Round(FigureFeet.Y - pixel.Feet.Y));
                 spriteBatch.Draw(pixel.Picture, feet, Color.White * alpha);
                 return;
@@ -935,7 +929,7 @@ public class InventoryScreen : GameScreen
         spriteBatch.Draw(_sheets[_selected], FigureFeet, source, Color.White * alpha, 0f, FeetAnchor, FigureScale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Their name over them, their people, class and level under it, and where they are if they're at camp.</summary>
+    /// <summary>Draws their name, with race, class and level below, and their location if they're at camp.</summary>
     private void DrawHeader(SpriteBatch spriteBatch, float alpha)
     {
         PartyMember member = Member;
@@ -953,7 +947,7 @@ public class InventoryScreen : GameScreen
             Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
     }
 
-    /// <summary>Their hit points, AC and speed on the tiles under them.</summary>
+    /// <summary>Draws HP, AC and speed on the tiles below them.</summary>
     private void DrawTileWords(SpriteBatch spriteBatch, float alpha)
     {
         PartyMember member = Member;
@@ -963,11 +957,11 @@ public class InventoryScreen : GameScreen
         _statTiles.DrawWords(spriteBatch, _tiles[2], "SPEED", ItemReadout.Metres(CombatStats.SpeedOf(member)) + " M", null, Palette.Note, alpha);
     }
 
-    /// <summary>One page's tab name: bright if it's the page that's up, dim if it isn't.</summary>
+    /// <summary>Draws a page tab name: bright if it's the current page, dim if not.</summary>
     private void DrawTab(SpriteBatch spriteBatch, string name, Rectangle tab, bool up, float alpha) =>
         Text.Draw(spriteBatch, _font, name, tab.Center.X, tab.Top, (up ? Palette.Heading : Palette.Note) * alpha, Palette.FormShadow * alpha, centred: true);
 
-    /// <summary>The party's gold, and the key items under their heading, two to a row, the one the keys are on in torchlight.</summary>
+    /// <summary>Draws the party's gold and the key items under their heading, two per row, with the focused one in torchlight color.</summary>
     private void DrawGoldAndKeys(SpriteBatch spriteBatch, float alpha)
     {
         Rectangle grid = _grid.Bounds;
@@ -993,7 +987,7 @@ public class InventoryScreen : GameScreen
         }
     }
 
-    /// <summary>The line along the bottom of the screen: what's just happened, fading back to the keys for this page.</summary>
+    /// <summary>Draws the bottom line: the latest status message, fading back to this page's key hints.</summary>
     private void DrawBottomLine(SpriteBatch spriteBatch, float alpha)
     {
         if (_saying is not null && _sayingAge < SayingSeconds)

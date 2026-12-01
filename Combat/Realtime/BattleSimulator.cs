@@ -9,72 +9,70 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// --simulate on the real-time engine (11-combat.md §9.2): fights encounters headless with the AI
-/// driving everyone (you included, with the human handicap), on the fixed 20 ms step, each run from
-/// its own seed, and reports each fight against its kind's targets.
+/// --simulate for the real-time engine (11-combat.md §9.2). Runs encounters headless with the AI
+/// controlling everyone (you included, with the human handicap) on the fixed 20 ms step, each run
+/// from its own seed, and checks each fight against its kind's targets.
 /// </summary>
 /// <remarks>
 /// <para>
-/// `--simulate &lt;id|all|classes|selftest|numbers|trace:id|skill:id&gt; [runs] [story|balanced|tactician]`. A
-/// fight's report has its win rate, mean length in seconds, who went down most, and each member's
-/// damage and healing a second and how long they held a foe's attention; then the verdict against
-/// §9.2's targets (win rate, length, most downed, nothing unfinished). Tactician's verdicts are only
-/// for information. `classes` puts each class in your place in every fight, and says which of its
-/// skills the AI used there; `selftest` checks the engine replays a fight exactly from its seed, that
-/// every skill of every class with a kit (and every foe's move) fires and does what its kind says,
-/// that the advanced kits' own kinds of effect do the right thing, and that no fight stalls.
-/// `trace:` prints one run of a fight, and `skill:` the self-test's scripted fight for one skill.
+/// `--simulate &lt;id|all|classes|selftest|numbers|trace:id|skill:id&gt; [runs] [story|balanced|tactician]`.
+/// Each fight reports win rate, average length in seconds, who went down most, and each member's
+/// damage and healing per second and threat held. Then a verdict against §9.2's targets (win rate,
+/// length, most downed, no unfinished fights). Tactician verdicts are info only. `classes` puts each
+/// class in your place in every fight and lists which skills the AI used. `selftest` checks that a
+/// fight replays exactly from its seed, that every class skill and foe move fires and does what its
+/// kind says, that the advanced kits' effects work, and that no fight stalls. `trace:` prints one
+/// run of a fight, and `skill:` the self-test's scripted fight for one skill.
 /// </para>
 /// <para>
-/// Run r of a fight is seeded Pcg32.Mix(Seed, the fight's id's hash, r), so a single run can be
-/// replayed on its own. The party is the one the story would have there: you as a Swordhand, the
-/// Soul-Bound as a Shadowstep (or the classes given after an "@", yours and then, after a "+", the
-/// Soul-Bound's), and the companions with you by then, at the story's level and rank, with two
-/// healing potions in the bag.
+/// Run r of a fight is seeded Pcg32.Mix(Seed, hash of the fight id, r), so one run can be replayed
+/// alone. The party is what the story would have at that point: you as a Swordhand, the Soul-Bound
+/// as a Shadowstep (or the classes after "@", yours then the Soul-Bound's after "+"), and the
+/// companions you'd have by then, at the story's level and rank, with two healing potions.
 /// </para>
 /// </remarks>
 public static partial class BattleSimulator
 {
-    /// <summary>How many runs --simulate does when it isn't told.</summary>
+    /// <summary>Default number of runs.</summary>
     public const int DefaultRuns = 200;
 
-    /// <summary>The class the Soul-Bound fights as, when --simulate was given one after a "+"; null for the usual Shadowstep.</summary>
+    /// <summary>The Soul-Bound's class if given after a "+", or null for the usual Shadowstep.</summary>
     private static ClassId? SoulBoundAs;
 
-    /// <summary>What --simulate takes for every encounter.</summary>
+    /// <summary>Argument for every encounter.</summary>
     public const string Everything = "all";
 
-    /// <summary>What --simulate takes for every class in your place.</summary>
+    /// <summary>Argument for every class in your place.</summary>
     public const string EveryClass = "classes";
 
-    /// <summary>What --simulate takes for the engine's own checks.</summary>
+    /// <summary>Argument for the engine self-checks.</summary>
     public const string SelfTest = "selftest";
 
-    /// <summary>What --simulate takes, before an encounter's id, to print one run's whole log (trace:a1-c3-02-raid), the run given by the runs number.</summary>
+    /// <summary>Prefix before an encounter id to print one run's full log (trace:a1-c3-02-raid). The runs number picks the run.</summary>
     public const string Trace = "trace:";
 
-    /// <summary>What --simulate takes, before a skill's id, to print the self-test's scripted fight for that skill (skill:glasswright-refract).</summary>
+    /// <summary>Prefix before a skill id to print the self-test's scripted fight for that skill (skill:glasswright-refract).</summary>
     public const string SkillTrace = "skill:";
 
-    /// <summary>The base seed every run's is mixed from.</summary>
+    /// <summary>Base seed each run's seed is mixed from.</summary>
     public const ulong Seed = 20261119UL;
 
-    /// <summary>The fight time after which a fight still going counts as unfinished.</summary>
+    /// <summary>Fight time after which a fight still going counts as unfinished.</summary>
     public const int CapMs = 600_000;
 
-    /// <summary>The healing potions in the bag at the start of every run: two, or LQ_SIM_POTIONS if it's set (0 is a party that drank theirs in the last fight).</summary>
+    /// <summary>Healing potions at the start of each run: two, or LQ_SIM_POTIONS if set (0 means the party used theirs last fight).</summary>
     private static readonly int StartingPotions = int.TryParse(System.Environment.GetEnvironmentVariable("LQ_SIM_POTIONS"), out int p) ? p : 2;
 
-    /// <summary>How far under Balanced's band Tactician is expected to land.</summary>
+    /// <summary>How far below Balanced's band Tactician is expected to land.</summary>
     private const double TacticianDrop = 0.15;
 
-    /// <summary>What every fight on Story must be won by.</summary>
+    /// <summary>Minimum win rate for every fight on Story.</summary>
     private const double StoryModeWins = 0.99;
 
-    /// <summary>How far a class may fall under the median class's win rate.</summary>
+    /// <summary>How far a class can fall below the median class's win rate.</summary>
     private const double ClassSpread = 0.05;
 
-    /// <summary>The story's companions with you by each fight (Sera from the Mirewood on, Mira from Thornbridge's end).</summary>
+    /// <summary>Companions with you by each fight (Sera from the Mirewood on, Mira from the end of Thornbridge).</summary>
     private static readonly Dictionary<string, string[]> Companions = new(StringComparer.Ordinal)
     {
         ["p-05-wraiths"] = Array.Empty<string>(),
@@ -87,9 +85,9 @@ public static partial class BattleSimulator
         ["a1-c4-02-sappers"] = new[] { "sera", "mira" },
     };
 
-    /// <summary>Runs what --simulate was asked for, prints it, and says whether everything passed.</summary>
+    /// <summary>Runs the requested simulation, prints it, and returns true if everything passed.</summary>
     /// <param name="what">An encounter id, "all", "classes" or "selftest".</param>
-    /// <param name="runs">How many runs of each fight.</param>
+    /// <param name="runs">Runs per fight.</param>
     /// <param name="difficulty">The difficulty.</param>
     public static bool Run(string what, int runs, Difficulty difficulty)
     {
@@ -103,7 +101,7 @@ public static partial class BattleSimulator
         if (what.StartsWith(Trace, StringComparison.Ordinal))
         {
             // trace:<encounter>, or trace:<encounter>@<class code> to put that class in your place
-            // (and @<class code>+<class code> the second in the Soul-Bound's).
+            // (and @<class code>+<class code> for the Soul-Bound's class too).
             string[] parts = what.Substring(Trace.Length).Split('@');
             string[] traced = parts.Length > 1 ? parts[1].Split('+') : Array.Empty<string>();
             ClassDefinition youAs = traced.Length > 0 ? ClassCatalog.ByCode(traced[0]) : null;
@@ -112,8 +110,8 @@ public static partial class BattleSimulator
                 return RunTrace(EncounterCatalog.Get(parts[0]), runs == DefaultRuns ? 0 : runs, difficulty, youAs?.Id);
         }
 
-        // <encounter>@<class code> fights one encounter with that class in your place, and
-        // <encounter>@<class code>+<class code> puts the second in the Soul-Bound's.
+        // <encounter>@<class code> runs one encounter with that class in your place, and
+        // <encounter>@<class code>+<class code> sets the Soul-Bound's class too.
         ClassId? asClass = null;
         if (what.Split('@') is [string fight, string code] && EncounterCatalog.Exists(fight)
             && code.Split('+') is var codes && codes.Length <= 2 && ClassCatalog.ByCode(codes[0]) is ClassDefinition chosen
@@ -155,7 +153,7 @@ public static partial class BattleSimulator
         return rows.All(row => row.Info || row.Passed);
     }
 
-    /// <summary>Prints one run's whole log, a line an event with its time, and how it ended.</summary>
+    /// <summary>Prints one run's full log, one line per event with its time, and the result.</summary>
     private static bool RunTrace(EncounterDefinition encounter, int run, Difficulty difficulty, ClassId? youAs = null)
     {
         ulong seed = RunSeed(encounter, run, false);
@@ -177,7 +175,7 @@ public static partial class BattleSimulator
 
     // Fighting.
 
-    /// <summary>The party the story would have for a fight: you (as a class, if one's given), the Soul-Bound, and the companions, fresh, at the story's level and rank.</summary>
+    /// <summary>The story's party for a fight: you (as a given class, if any), the Soul-Bound, and companions, fresh, at the story's level and rank.</summary>
     internal static List<PartyMember> Party(EncounterDefinition encounter, ClassId? youAs = null)
     {
         PartyMember you = Origins.Create(Origins.You);
@@ -213,7 +211,7 @@ public static partial class BattleSimulator
         return party;
     }
 
-    /// <summary>One fight from a seed, to its end or the cap, with the AI on both sides; the event stream's hash if asked for.</summary>
+    /// <summary>One fight from a seed until it ends or hits the cap, with AI on both sides. Optionally hashes the event stream.</summary>
     internal static Battle Fight(EncounterDefinition encounter, IReadOnlyList<PartyMember> party, Difficulty difficulty, bool flagged, ulong seed, out ulong hash, Pace pace = null)
     {
         SortedSet<string> conditional = Conditional(encounter);
@@ -244,11 +242,11 @@ public static partial class BattleSimulator
         return hash * 1099511628211UL;
     }
 
-    /// <summary>The seed of one run of a fight.</summary>
+    /// <summary>The seed for one run of a fight.</summary>
     internal static ulong RunSeed(EncounterDefinition encounter, int run, bool flagged) =>
         Pcg32.Mix(Seed, Pcg32.Hash(encounter.Id), (ulong)run, flagged ? 1UL : 0UL);
 
-    /// <summary>Fights one encounter this many times and adds it all up.</summary>
+    /// <summary>Runs one encounter this many times and totals the results.</summary>
     private static Tally Fights(EncounterDefinition encounter, int runs, Difficulty difficulty, bool flagged, ClassId? youAs = null)
     {
         var tally = new Tally();
@@ -264,7 +262,7 @@ public static partial class BattleSimulator
         return tally;
     }
 
-    /// <summary>The story flags an encounter's allies need: what it's fought both ways on.</summary>
+    /// <summary>Story flags the encounter's allies depend on, so it's tested both ways.</summary>
     private static SortedSet<string> Conditional(EncounterDefinition encounter)
     {
         var flags = new SortedSet<string>(StringComparer.Ordinal);
@@ -275,7 +273,7 @@ public static partial class BattleSimulator
         return flags;
     }
 
-    /// <summary>The fights the classes table measures every class in: the story's, not a class trial, which is one class's own fight alone.</summary>
+    /// <summary>Fights used for the classes table: story fights only, not class trials (those are one class alone).</summary>
     private static IEnumerable<EncounterDefinition> StoryFights => EncounterCatalog.All.Where(each => each.Kind != EncounterKind.Trial);
 
     // Judging.
@@ -323,7 +321,7 @@ public static partial class BattleSimulator
             problems.Count == 0, difficulty == Difficulty.Tactician, tally.Pace);
     }
 
-    /// <summary>Prints one fight's detail: the header, the result, and each member's numbers.</summary>
+    /// <summary>Prints one fight's detail: header, result, and each member's numbers.</summary>
     private static void Detail(EncounterDefinition encounter, Tally tally, Verdict verdict)
     {
         Console.WriteLine();
@@ -339,7 +337,7 @@ public static partial class BattleSimulator
         Console.WriteLine($"   pace: your auto every {pace.AutoEvery:F1} s, a skill to press every {pace.AvailableEvery:F1} s and one pressed every {pace.PressEvery:F1} s (one ready {Pct(pace.ReadyShare)} of the time); a foe lasts {pace.FoeLasts:F1} s from its first wound, {pace.FoeUnderFire:F1} s of the whole party's fire{boss}.");
     }
 
-    /// <summary>What 11-combat.md asks of a fight's pace: an auto about every 2 s, a skill to press every 1.5 to 3 s, an ordinary foe down in 8 to 15 s of the party's fire, a boss as long as its kind's band (75 to 180 s for a boss) with every phase seen.</summary>
+    /// <summary>Pace check from 11-combat.md: an auto about every 2 s, a skill every 1.5-3 s, a normal foe down in 8-15 s of party fire, and a boss within its kind's band (75-180 s for a boss) with every phase seen.</summary>
     private static string PaceVerdict(PaceTally pace, EncounterKind kind)
     {
         var (_, _, shortest, longest, _) = Targets(kind);
@@ -352,7 +350,7 @@ public static partial class BattleSimulator
         return notes.Count == 0 ? "ok" : string.Join(", ", notes);
     }
 
-    /// <summary>Prints the report: a line a fight, then how many passed.</summary>
+    /// <summary>Prints the report: one line per fight, then how many passed.</summary>
     private static void Report(List<Verdict> rows, Difficulty difficulty)
     {
         Console.WriteLine();
@@ -364,7 +362,7 @@ public static partial class BattleSimulator
         int passed = rows.Count(row => !row.Info && row.Passed);
         Console.WriteLine($"{passed}/{judged} PASS on {difficulty}{(difficulty == Difficulty.Tactician ? " (information only)" : "")}");
 
-        // The pace (information: 11-combat.md's feel, not §9.2's targets).
+        // Pace (info only: 11-combat.md's feel, not §9.2's targets).
         Console.WriteLine();
         Console.WriteLine("PACE (your auto, how often your bar lets you press a skill and how often you did, a skill ready, your mean Focus and how often it's full, an ordinary foe's life from its first wound and under the whole party's fire, the boss's life and phases)");
         Console.WriteLine($"{"FIGHT",-26}{"AUTO S",8}{"AVAIL S",9}{"PRESS S",9}{"READY",7}{"FOCUS",7}{"FULL",6}{"FOE S",7}{"FIRE S",7}{"BOSS S",8}  {"PHASES S",-16}{"SEEN",6}  PACE");
@@ -376,21 +374,20 @@ public static partial class BattleSimulator
         }
     }
 
-    /// <summary>A share as a whole percentage.</summary>
+    /// <summary>A share as a whole percent.</summary>
     private static string Pct(double share) => (share * 100).ToString("F0", CultureInfo.InvariantCulture) + "%";
 
     // Classes.
 
-    /// <summary>`--simulate classes`: each class in your place in every built fight; its win rate, length, damage and healing a second, threat held and control; whether it's within 5 points of the median class either way; and whether it leads its party at something.</summary>
+    /// <summary>`--simulate classes`: each class in your place in every built fight, with win rate, length, damage and healing per second, threat held and control. Checks it's within 5 points of the median class and leads its party at something.</summary>
     /// <remarks>
-    /// 11-combat.md §9.2: no class is useless. Each must win its share of the fights within 5 points of
-    /// the median class's, and lead its role at something: in at least half the fights it's the best
-    /// of everyone on its side at one of damage a second, healing a second (by its skills: a potion is
-    /// nobody's role), holding the foes' attention, or holding them under control (Pace.Control).
+    /// 11-combat.md §9.2: no class is useless. Each must win within 5 points of the median class and
+    /// lead at something: in at least half the fights it's the best on its side at damage per second,
+    /// skill healing per second (potions don't count), holding threat, or control (Pace.Control).
     /// </remarks>
-    /// <param name="runs">The runs a fight, of which each class gets a quarter.</param>
+    /// <param name="runs">Runs per fight. Each class gets a quarter.</param>
     /// <param name="difficulty">The difficulty.</param>
-    /// <param name="only">The class codes to run (classes:fighter,rogue), or null for every class; the median is then of these alone.</param>
+    /// <param name="only">Class codes to run (classes:fighter,rogue), or null for all. The median is then over these only.</param>
     private static bool RunClasses(int runs, Difficulty difficulty, IReadOnlyCollection<string> only = null)
     {
         runs = Math.Max(1, runs / 4);
@@ -463,7 +460,7 @@ public static partial class BattleSimulator
         foreach (ClassLine line in lines) Console.WriteLine($"{line.Name,-20}{string.Join("", line.ByFight.Select(w => $"{Pct(w),12}"))}");
         Console.WriteLine($"Median class (own kits): {Pct(median)}. {(passed ? "Every class with a kit is within 5 points of it, and leads its party at something in half the fights or more." : "Some class is more than 5 points from it, or leads nothing.")}");
 
-        // What the AI did with each kit in your place: every skill it used, and any it had and never used.
+        // What the AI did with each kit in your place: every skill it used, and any it never used.
         Console.WriteLine();
         Console.WriteLine("What you used, as each class (uses over every run; the highest rank reached in these fights; any skill open at it that was never used):");
         foreach (var (name, topRank, used, unused) in usage)
@@ -487,7 +484,7 @@ public static partial class BattleSimulator
         public double MeanWin => Fights == 0 ? 0 : Win / Fights;
     }
 
-    // The self-test.
+    // Self-test.
 
     /// <summary>`--simulate selftest`: determinism, every skill and foe move firing, and no fight stalling.</summary>
     private static bool RunSelfTest()
@@ -508,11 +505,11 @@ public static partial class BattleSimulator
     private sealed record Verdict(string Fight, string Kind, int Level, double WinRate, string Band, double Seconds, string Length, string MostDowned,
         double MostDownedShare, int Unfinished, string Result, bool Passed, bool Info, PaceTally Pace)
     {
-        /// <summary>The kind of fight, for the pace's boss band.</summary>
+        /// <summary>The kind of fight, for the pace check's boss band.</summary>
         public EncounterKind EncounterKind => Enum.Parse<EncounterKind>(Kind);
     }
 
-    /// <summary>Many runs of one fight, added up.</summary>
+    /// <summary>Totals for many runs of one fight.</summary>
     private sealed class Tally
     {
         public int Runs;

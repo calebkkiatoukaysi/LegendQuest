@@ -7,92 +7,91 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The real-time hotbar, bottom centre (11-combat.md §1, §2.4): six slots on keys 1 to 6 (the auto
-/// attack, three skills, the ultimate and the potion) and the Soul-Link sigil on 7, with your cast
-/// bar and the auto attack's swing over it.
+/// The real-time hotbar at the bottom center (11-combat.md §1, §2.4): six slots on keys 1 to 6
+/// (auto attack, three skills, ultimate, potion) and the Soul-Link sigil on 7, with the player's
+/// cast bar and swing timer above it.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Each slot is hud.png's slot frame twice its size with the skill's icon in its well, its key in
-/// the top corner and its Focus cost (or what's left in the bag) in the bottom one. While its own
-/// cooldown runs, a dark veil sweeps round clockwise from twelve with a pale hand on its edge and
-/// the seconds left in the middle; while the global cooldown runs, a lighter veil sweeps over every
-/// slot on it, with no number. A slot whose target is out of reach is tinted red; one there isn't
-/// Focus enough for is greyed with its cost in red; one that can't be used for another reason is
-/// dimmed. Pressing one flashes it; one coming off its cooldown catches a glint across it; an armed
-/// reaction glows gold, its seconds left in its corner, until it fires.
+/// Each slot is hud.png's slot frame at 2x with the skill icon inside, the key in the top corner,
+/// and the Focus cost (or potion count) in the bottom corner. During its cooldown, a dark sweep
+/// goes clockwise from 12 o'clock with a pale hand on its edge and the seconds left in the middle.
+/// During the global cooldown, a lighter sweep covers every affected slot, with no number. Out of
+/// range tints a slot red, not enough Focus greys it with the cost in red, and any other reason dims
+/// it. Pressing a slot flashes it, coming off cooldown plays a glint, and an armed reaction glows
+/// gold with its time left in the corner until it fires.
 /// </para>
 /// <para>
-/// The sigil on 7 is the Soul-Link's: grey and dead while the bond's broken, violet while one of
-/// you is down, a gold pulse while it charges, and lit gold with a glow when its two charges are in,
-/// with a pip for each charge in its corner.
+/// The sigil on 7 is the Soul-Link: grey when the bond is broken, violet while one of the pair is
+/// down, a gold pulse while charging, and lit gold with a glow when both charges are full, with a
+/// pip per charge in the corner.
 /// </para>
 /// <para>
-/// The slots are clickable: At says which the mouse is on (0 to 5, or SigilIndex for the sigil),
-/// and Describe puts its card together for CombatCard.DrawAbove.
+/// Slots are clickable: At returns which one the mouse is over (0 to 5, or SigilIndex), and
+/// Describe fills its tooltip for CombatCard.DrawAbove.
 /// </para>
 /// </remarks>
 public class Hotbar
 {
-    /// <summary>How many skill slots there are, and the index At gives the sigil.</summary>
+    /// <summary>Number of skill slots, and the index At returns for the sigil.</summary>
     public const int SlotCount = 6;
     public const int SigilIndex = SlotCount;
 
-    /// <summary>How much the hud art is blown up, a slot's size on screen, and the room between two slots and before the sigil.</summary>
+    /// <summary>HUD art scale, slot size on screen, gap between slots, and gap before the sigil.</summary>
     private const float Scale = 2f;
     public const int SlotSize = 60;
     private const int Gap = 6;
     private const int SigilGap = 22;
 
-    /// <summary>How far up from the bottom of the screen the slots sit, and how far the panel reaches round them.</summary>
+    /// <summary>Distance of the slots from the screen bottom, and how far the panel extends around them.</summary>
     private const int BottomMargin = 14;
     private const int PanelReach = 10;
 
-    /// <summary>The swing bar and the cast bar over the panel: their widths, heights and the room between.</summary>
+    /// <summary>Swing bar and cast bar above the panel: widths, heights and the gap between.</summary>
     private const int SwingWidth = 300;
     private const int SwingHeight = 7;
     private const int CastWidth = 380;
     private const int CastHeight = 26;
     private const int OverGap = 6;
 
-    /// <summary>How far in from a slot's corner its key and its numbers go, in screen pixels.</summary>
+    /// <summary>Inset of the key and numbers from a slot's corner, in screen pixels.</summary>
     private const int CornerInset = 5;
 
-    /// <summary>The veils: the cooldown's, the global cooldown's, and their hands' brightness.</summary>
+    /// <summary>Cooldown and global cooldown sweep darkness, and their hand brightness.</summary>
     private const float CooldownVeil = 0.64f;
     private const float CooldownHand = 0.85f;
     private const float GlobalVeil = 0.4f;
     private const float GlobalHand = 0.55f;
 
-    /// <summary>How long a press flash and a ready glint last, in seconds, and how bright the flash is.</summary>
+    /// <summary>Press flash and ready glint durations in seconds, and press flash brightness.</summary>
     private const float PressSeconds = 0.22f;
     private const float PressStrength = 0.6f;
     private const float GlintSeconds = 0.45f;
 
-    /// <summary>How fast an armed slot's gold edge breathes, and how thick it is.</summary>
+    /// <summary>Pulse rate and thickness of an armed slot's gold edge.</summary>
     private const float ArmedRate = 2.4f;
     private const int ArmedEdge = 3;
 
-    /// <summary>The ready sigil's glow: how far it reaches past the slot, and how bright.</summary>
+    /// <summary>Ready sigil glow: how far it extends past the slot, and its brightness.</summary>
     private const float GlowReach = 0.7f;
     private const float GlowStrength = 0.8f;
 
-    /// <summary>What an icon's multiplied by: greyed when there isn't Focus enough, dimmed when it can't be used, red when out of reach.</summary>
+    /// <summary>Icon tints: greyed for not enough Focus, dimmed when unusable, red when out of range.</summary>
     private static readonly Color Greyed = new(92, 92, 104);
     private static readonly Color Dimmed = new(150, 150, 162);
     private static readonly Color OutOfReach = new(255, 120, 108);
 
-    /// <summary>The red laid over a slot out of reach.</summary>
+    /// <summary>Red overlay on an out-of-range slot.</summary>
     private static readonly Color ReachVeil = new Color(200, 30, 24) * 0.3f;
 
     private readonly float[] _press = new float[SlotCount + 1];
     private readonly float[] _glint = new float[SlotCount];
     private readonly float[] _lastCooldown = new float[SlotCount];
 
-    /// <summary>The auto attack's swing bar over the panel.</summary>
+    /// <summary>The auto attack swing bar above the panel.</summary>
     public SwingTimer Swing { get; } = new();
 
-    /// <summary>Where each slot is on screen: the six, then the sigil.</summary>
+    /// <summary>Slot rectangles on screen: the six slots, then the sigil.</summary>
     public static Rectangle[] Slots()
     {
         var slots = new Rectangle[SlotCount + 1];
@@ -116,14 +115,14 @@ public class Hotbar
         }
     }
 
-    /// <summary>The swing bar: just over the panel, centred.</summary>
+    /// <summary>Swing bar area: just above the panel, centered.</summary>
     public static Rectangle SwingArea => new((LegendQuestGame.ScreenWidth - SwingWidth) / 2, Panel.Y - OverGap - SwingHeight, SwingWidth, SwingHeight);
 
-    /// <summary>Your cast bar: over the swing bar, centred.</summary>
+    /// <summary>Player cast bar area: above the swing bar, centered.</summary>
     public static Rectangle CastArea => new((LegendQuestGame.ScreenWidth - CastWidth) / 2, SwingArea.Y - OverGap - CastHeight, CastWidth, CastHeight);
 
-    /// <summary>Which slot the mouse is on: 0 to 5, SigilIndex for the sigil, or -1.</summary>
-    /// <param name="mouse">Where the mouse is, in screen pixels.</param>
+    /// <summary>The slot under the mouse: 0 to 5, SigilIndex for the sigil, or -1.</summary>
+    /// <param name="mouse">Mouse position, in screen pixels.</param>
     public static int At(Point mouse)
     {
         Rectangle[] slots = Slots();
@@ -132,22 +131,22 @@ public class Hotbar
         return -1;
     }
 
-    /// <summary>Flashes a slot, as when its key's pressed or it's clicked.</summary>
+    /// <summary>Flashes a slot, like when its key is pressed or it's clicked.</summary>
     /// <param name="index">0 to 5, or SigilIndex.</param>
     public void Press(int index)
     {
         if (index >= 0 && index < _press.Length) _press[index] = PressSeconds;
     }
 
-    /// <summary>Starts a slot's ready glint, as when its cooldown's just run out. Update does it on its own when it sees one run out.</summary>
+    /// <summary>Starts a slot's ready glint. Update does this automatically when a cooldown ends.</summary>
     /// <param name="index">0 to 5.</param>
-    /// <param name="through">How far through the glint to start, 0 to 1: 0 is its start; a picture of it half across wants 0.5.</param>
+    /// <param name="through">Starting progress, 0 to 1. Use 0.5 for a screenshot with the glint halfway across.</param>
     public void Ready(int index, float through = 0f)
     {
         if (index >= 0 && index < _glint.Length) _glint[index] = GlintSeconds * (1f - MathHelper.Clamp(through, 0f, 1f));
     }
 
-    /// <summary>Forgets the flashes, the glints, the cooldowns it last saw and the swing, for a new fight.</summary>
+    /// <summary>Clears flashes, glints, tracked cooldowns and the swing, for a new fight.</summary>
     public void Reset()
     {
         Array.Clear(_press);
@@ -156,10 +155,10 @@ public class Hotbar
         Swing.Reset();
     }
 
-    /// <summary>Runs the flashes and glints, starts a glint on any slot whose cooldown ran out since the last frame, and moves the swing on.</summary>
-    /// <param name="seconds">How long the frame was.</param>
-    /// <param name="slots">The six slots as they are this frame.</param>
-    /// <param name="swing">How far round your auto attack's swing is, 0 to 1, or less than 0.</param>
+    /// <summary>Updates flashes and glints, starts a glint on any slot whose cooldown just ended, and advances the swing.</summary>
+    /// <param name="seconds">Frame time, in seconds.</param>
+    /// <param name="slots">The six slots this frame.</param>
+    /// <param name="swing">Auto attack swing progress, 0 to 1, or less than 0 for none.</param>
     public void Update(float seconds, IReadOnlyList<SlotView> slots, float swing)
     {
         for (int i = 0; i < _press.Length; i++) _press[i] = MathF.Max(0f, _press[i] - seconds);
@@ -173,15 +172,15 @@ public class Hotbar
         Swing.Update(swing, seconds);
     }
 
-    /// <summary>Draws the panel, the slots and their icons, sweeps, tints, flashes and glints, the sigil, your cast bar and the swing. Goes in a point sampled batch.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, point-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Draws the panel, slots, icons, sweeps, tints, flashes, glints, sigil, cast bar and swing. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
     /// <param name="slots">The six slots.</param>
     /// <param name="sigil">The Soul-Link sigil, or null to leave slot 7 empty.</param>
-    /// <param name="cast">Your cast, or null.</param>
-    /// <param name="swing">How far round your swing is, 0 to 1, or less than 0.</param>
-    /// <param name="hovered">Which slot the mouse is on, or -1.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="cast">The player's cast, or null.</param>
+    /// <param name="swing">Swing progress, 0 to 1, or less than 0 for none.</param>
+    /// <param name="hovered">Hovered slot, or -1.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<SlotView> slots, SoulLinkView sigil, CastView cast, float swing, int hovered, float alpha)
     {
         CombatStyle.DrawPanel(spriteBatch, kit.Pixel, Panel, alpha);
@@ -194,13 +193,13 @@ public class Hotbar
         DrawSigil(spriteBatch, kit, sigil, rects[SigilIndex], hovered == SigilIndex, alpha);
     }
 
-    /// <summary>Writes the keys, the costs and counts, the seconds left on cooldowns and armed reactions, what unlocks an empty slot, and your cast's words. Goes in a linear sampled batch after DrawArt.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, linear-sampled.</param>
-    /// <param name="kit">The HUD's shared art.</param>
+    /// <summary>Draws keys, costs and counts, cooldown and armed timers, unlock text for empty slots, and the cast text. Use a linear-sampled batch after DrawArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
     /// <param name="slots">The six slots.</param>
     /// <param name="sigil">The Soul-Link sigil, or null.</param>
-    /// <param name="cast">Your cast, or null.</param>
-    /// <param name="alpha">How faded in it is.</param>
+    /// <param name="cast">The player's cast, or null.</param>
+    /// <param name="alpha">Opacity.</param>
     public void DrawWords(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<SlotView> slots, SoulLinkView sigil, CastView cast, float alpha)
     {
         if (cast is not null) CastBar.DrawWords(spriteBatch, kit, CastArea, cast, alpha);
@@ -216,7 +215,7 @@ public class Hotbar
 
             if (slot.IconId is null)
             {
-                // "RANK 5" as two lines, the word over the number, to fit the slot.
+                // "RANK 5" split over two lines so it fits the slot.
                 if (slot.Locked is not null)
                 {
                     string[] words = slot.Locked.Split(' ', 2);
@@ -251,8 +250,8 @@ public class Hotbar
         }
     }
 
-    /// <summary>Puts a slot's card together: its name, its numbers, what it does, its cooldown and why it can't be used.</summary>
-    /// <param name="card">The card, cleared first.</param>
+    /// <summary>Fills a slot's tooltip: name, numbers, description, cooldown, and why it can't be used.</summary>
+    /// <param name="card">The card. It's cleared first.</param>
     /// <param name="slot">The slot.</param>
     public static void Describe(CombatCard card, SlotView slot)
     {
@@ -277,8 +276,8 @@ public class Hotbar
         }
     }
 
-    /// <summary>Puts the sigil's card together.</summary>
-    /// <param name="card">The card, cleared first.</param>
+    /// <summary>Fills the sigil's tooltip.</summary>
+    /// <param name="card">The card. It's cleared first.</param>
     /// <param name="sigil">The sigil.</param>
     public static void Describe(CombatCard card, SoulLinkView sigil)
     {
@@ -290,7 +289,7 @@ public class Hotbar
         if (sigil.Strained) card.Line("One of you is down.", Palette.Ember);
     }
 
-    /// <summary>One slot: its frame, its icon tinted for what's wrong, its sweeps, the red of out of reach, the press, the glint and the armed glow.</summary>
+    /// <summary>Draws one slot: frame, tinted icon, sweeps, out-of-range red, press flash, glint and armed glow.</summary>
     private void DrawSlot(SpriteBatch spriteBatch, HudKit kit, SlotView slot, int index, Rectangle r, bool hovered, float alpha)
     {
         bool empty = slot?.IconId is null;
@@ -327,7 +326,7 @@ public class Hotbar
         if (armed) kit.Edge(spriteBatch, InflateBy(r, ArmedEdge), ArmedEdge, Palette.Gold * (kit.Pulse(ArmedRate, 0.35f) * alpha));
     }
 
-    /// <summary>The sigil's slot: its frame, its glow when ready, the sigil in its state and a pip for each charge.</summary>
+    /// <summary>Draws the sigil slot: frame, glow when ready, the sigil in its current state, and charge pips.</summary>
     private void DrawSigil(SpriteBatch spriteBatch, HudKit kit, SoulLinkView sigil, Rectangle r, bool hovered, float alpha)
     {
         if (sigil is null)
@@ -365,7 +364,7 @@ public class Hotbar
         }
     }
 
-    /// <summary>A box grown by a number of pixels each way.</summary>
+    /// <summary>Grows a box by some pixels on every side.</summary>
     private static Rectangle InflateBy(Rectangle box, int by)
     {
         box.Inflate(by, by);

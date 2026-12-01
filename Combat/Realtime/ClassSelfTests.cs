@@ -9,14 +9,13 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The self-test's checks of learning and switching classes (10-classes.md §1.2, §4): ranks staying
-/// with their class, a trainer's weapons handed over and taken up, and the learned classes coming
-/// back out of a save the way they went in.
+/// Self-test checks for learning and switching classes (10-classes.md §1.2, §4): ranks stay with
+/// their class, trainer weapons are handed over and equipped, and learned classes survive a save round trip.
 /// </summary>
 public static class ClassSelfTests
 {
-    /// <summary>Mira (a Lightbearer who joins at rank 3) learns the Ember Mender and the Lanerunner, switches to each and back, and goes through the save's JSON.</summary>
-    /// <returns>True if every check held.</returns>
+    /// <summary>Mira (a Lightbearer who joins at rank 3) learns the Ember Mender and Lanerunner, switches to each and back, and goes through the save JSON.</summary>
+    /// <returns>True if every check passed.</returns>
     public static bool Switching()
     {
         var problems = new List<string>();

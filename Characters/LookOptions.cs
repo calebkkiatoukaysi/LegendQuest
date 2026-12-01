@@ -4,21 +4,20 @@ using System.Collections.Generic;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Everything a look can be, by name, in the order CharacterLook numbers them.
+/// Every option a look can have, by name, in the order CharacterLook indexes them.
 /// </summary>
 /// <remarks>
-/// The colours come off character-palettes.png and the faces, hair, beards, hats, ears, horns,
-/// tails, skirt and cape off the sheets in Content/Paperdoll, all made by tools/generate_paperdoll.py.
-/// A colour list here is as long as its block of rows in the palette PNG (CharacterPalettes checks),
-/// and a list of layers names its sheets the way the script saves them. The first of every colour
-/// list is the youth as he was drawn.
+/// Colors come from character-palettes.png. Faces, hair, beards, hats, ears, horns, tails, skirt
+/// and cape come from the sheets in Content/Paperdoll. All made by tools/generate_paperdoll.py.
+/// Each color list matches its block of rows in the palette PNG (CharacterPalettes checks this),
+/// and layer lists use the script's sheet names. The first of each color list is the base youth.
 /// </remarks>
 public static class LookOptions
 {
-    /// <summary>The skins.</summary>
+    /// <summary>Skin options.</summary>
     public static IReadOnlyList<string> Skins { get; } = new[] { "FAIR", "PORCELAIN", "GOLDEN", "TAN", "BROWN", "DEEP" };
 
-    /// <summary>A line about each people, for the creation screen, in Ancestry's order. The story's flavour.</summary>
+    /// <summary>A line about each ancestry for the creation screen, in Ancestry order.</summary>
     public static IReadOnlyList<string> Peoples { get; } = new[]
     {
         "Adaptable, from every corner of Fable.",
@@ -29,8 +28,7 @@ public static class LookOptions
         "Small, lucky, and clever with tools.",
     };
 
-    /// <summary>The lines a people comes in, by their Lineage number: horns for the Emberkin, beasts for the Wildkin. NONE for a people without lines.</summary>
-    /// <param name="ancestry">Whose.</param>
+    /// <summary>An ancestry's lines by Lineage index: horns for Emberkin, beasts for Wildkin, NONE for the rest.</summary>
     public static IReadOnlyList<string> Lineages(Ancestry ancestry) => ancestry switch
     {
         Ancestry.Emberkin => EmberkinHorns,
@@ -38,84 +36,86 @@ public static class LookOptions
         _ => NoLines,
     };
 
-    /// <summary>The Emberkin's horns.</summary>
+    /// <summary>Emberkin horn options.</summary>
     private static readonly string[] EmberkinHorns = { "CURLED HORNS", "SWEPT HORNS" };
 
-    /// <summary>The Wildkin's lines.</summary>
+    /// <summary>Wildkin line options.</summary>
     private static readonly string[] WildkinLines = { "WOLF", "HAWK", "BEAR" };
 
     /// <summary>Nothing to pick.</summary>
     private static readonly string[] NoLines = { "NONE" };
 
-    /// <summary>How many of the hats, from the first, anyone in a crowd might be wearing: none, the bandana, the tricorn and the helm. The crown, the hood and the circlet are for the story's people. It also keeps every look a seed was already giving the same as it was before they were added.</summary>
+    /// <summary>
+    /// How many hats from the start of the list crowds can wear: none, bandana, tricorn and helm. The
+    /// crown, hood and circlet are for story characters. This also keeps old seeds giving the same looks.
+    /// </summary>
     private const int CrowdHats = 4;
 
-    /// <summary>The hats. The first is none.</summary>
-    /// <remarks>A save keeps the number, so a new hat only ever goes on the end. The crown is King Leon's, the hood and the circlet Princess Elara's.</remarks>
+    /// <summary>Hat options. The first is none.</summary>
+    /// <remarks>Saves store the index, so new hats only go at the end. The crown is King Leon's, the hood and circlet are Princess Elara's.</remarks>
     public static IReadOnlyList<Option> Hats { get; } = new Option[]
     {
         new("NONE", null), new("BANDANA", "hat-bandana"), new("TRICORN", "hat-tricorn"), new("HELM", "hat-helm"),
         new("CROWN", "hat-crown"), new("HOOD", "hat-hood", HidesHair: true), new("CIRCLET", "hat-circlet"),
     };
 
-    /// <summary>The faces. The first is the body sheet's own; each after it is a sheet of its own, face-(name).</summary>
+    /// <summary>Face options. The first is the body sheet's own; the rest each have a face-(name) sheet.</summary>
     public static IReadOnlyList<Option> Faces { get; } = new Option[]
     {
         new("BRIGHT", null), new("GENTLE", "face-gentle"), new("LASHED", "face-lashed"),
         new("STERN", "face-stern"), new("FRECKLED", "face-freckled"), new("SCARRED", "face-scarred"),
     };
 
-    /// <summary>The eye colours.</summary>
+    /// <summary>Eye colors.</summary>
     public static IReadOnlyList<string> Eyes { get; } = new[] { "BLUE", "BROWN", "GREEN", "AMBER", "GREY", "VIOLET" };
 
-    /// <summary>The hair styles, each a sheet of its own.</summary>
+    /// <summary>Hair styles, each with its own sheet.</summary>
     public static IReadOnlyList<Option> Hair { get; } = new Option[]
     {
         new("TOUSLED", "hair-tousled"), new("CROPPED", "hair-cropped"), new("LONG", "hair-long"),
         new("TIED BACK", "hair-tail"), new("BRAIDED", "hair-braid"), new("BALD", "hair-bald"),
     };
 
-    /// <summary>The hair colours.</summary>
+    /// <summary>Hair colors.</summary>
     public static IReadOnlyList<string> HairColours { get; } = new[]
     {
         "CHESTNUT", "BLACK", "GOLD", "COPPER", "SILVER", "MIDNIGHT", "ROSE", "LAVENDER",
     };
 
-    /// <summary>The beards. The first is none.</summary>
+    /// <summary>Beard options. The first is none.</summary>
     public static IReadOnlyList<Option> Beards { get; } = new Option[]
     {
         new("NONE", null), new("STUBBLE", "beard-stubble"), new("MOUSTACHE", "beard-moustache"),
         new("BEARD", "beard-beard"), new("FULL BEARD", "beard-full"),
     };
 
-    /// <summary>The shirt dyes.</summary>
+    /// <summary>Shirt dyes.</summary>
     public static IReadOnlyList<string> Shirts { get; } = new[] { "CREAM", "WHITE", "SKY", "BLUSH", "OAT" };
 
-    /// <summary>The vest dyes.</summary>
+    /// <summary>Vest dyes.</summary>
     public static IReadOnlyList<string> Vests { get; } = new[]
     {
         "WOAD", "TEAL", "FOREST", "CRIMSON", "PLUM", "OCHRE", "CHARCOAL", "ROSE",
     };
 
-    /// <summary>Breeches, which are the body sheet's own, or the skirt over them.</summary>
+    /// <summary>Breeches (part of the body sheet) or a skirt over them.</summary>
     public static IReadOnlyList<Option> Legs { get; } = new Option[] { new("BREECHES", null), new("SKIRT", "skirt") };
 
-    /// <summary>The dyes for the breeches or the skirt.</summary>
+    /// <summary>Dyes for the breeches or skirt.</summary>
     public static IReadOnlyList<string> LegsColours { get; } = new[] { "BARK", "CHARCOAL", "NAVY", "OLIVE", "SAND", "WINE" };
 
-    /// <summary>The cloaks. The first is none, and each after it is that cloak dye on the cape.</summary>
+    /// <summary>Cloak options. The first is none, the rest are cloak dyes on the cape.</summary>
     public static IReadOnlyList<string> Cloaks { get; } = new[]
     {
         "NONE", "WOAD", "CRIMSON", "TEAL", "CHARCOAL", "OCHRE", "LAVENDER",
     };
 
-    /// <summary>Which of a list a number means, wrapped round so a number off the end still means something.</summary>
-    /// <param name="index">The number.</param>
-    /// <param name="count">How long the list is.</param>
+    /// <summary>Wraps an index into a list's range so out of range values still work.</summary>
+    /// <param name="index">The index.</param>
+    /// <param name="count">The list length.</param>
     public static int Wrap(int index, int count) => (index % count + count) % count;
 
-    /// <summary>A look picked at random, for the creation screen's RANDOM.</summary>
-    /// <param name="random">Where the numbers come from.</param>
+    /// <summary>A random look for the creation screen's RANDOM button.</summary>
     public static CharacterLook Random(Random random)
     {
         var ancestry = (Ancestry)random.Next(Enum.GetValues<Ancestry>().Length);
@@ -128,7 +128,7 @@ public static class LookOptions
             Eyes = random.Next(Eyes.Count),
             Hair = random.Next(Hair.Count),
             HairColour = random.Next(HairColours.Count),
-            // Most people don't have a beard, or a hat.
+            // Most people don't have a beard or a hat.
             Beard = random.Next(3) == 0 ? random.Next(1, Beards.Count) : 0,
             Hat = random.Next(4) == 0 ? random.Next(1, CrowdHats) : 0,
             Shirt = random.Next(Shirts.Count),
@@ -139,9 +139,9 @@ public static class LookOptions
         };
     }
 
-    /// <summary>One choice that comes with a sheet of its own (or doesn't, for the first of some): what the screen calls it and what the sheet's called in Content/Paperdoll.</summary>
-    /// <param name="Name">What the screen calls it.</param>
+    /// <summary>An option that may have its own sheet in Content/Paperdoll.</summary>
+    /// <param name="Name">Name shown on screen.</param>
     /// <param name="Sheet">Its sheet, or null for none.</param>
-    /// <param name="HidesHair">Whether it covers the whole head, so the hair and ears under it aren't drawn. Only a hood does.</param>
+    /// <param name="HidesHair">Whether it covers the whole head so the hair and ears aren't drawn. Only the hood does.</param>
     public sealed record Option(string Name, string Sheet, bool HidesHair = false);
 }

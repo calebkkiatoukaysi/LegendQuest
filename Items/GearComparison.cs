@@ -8,26 +8,25 @@ using LegendQuest.Rules;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// What putting something on would change for someone, against what they're wearing now: their AC,
-/// how surely and how hard their weapons hit, their speed, their most hit points and their spells;
-/// and what they ought to know before they do.
+/// What equipping something would change for someone compared to their current gear: AC, hit
+/// chance and damage, speed, max HP and spells, plus any warnings.
 /// </summary>
 /// <remarks>
-/// Worked out the honest way rather than by rules of its own: a copy of them is dressed in it with
-/// PartyMember.Equip, so a shield that takes a greatsword out of their hands, or a longsword losing
-/// its two-handed die to it, comes out in the numbers. The numbers are CombatStats', the ones a fight
-/// uses. Only what changes is listed, and everything listed is better higher. Draws nothing.
+/// Doesn't use its own rules. It equips a copy of the member with PartyMember.Equip, so things like
+/// a shield knocking a greatsword out of their hands, or a longsword losing its two-handed die, show
+/// up in the numbers. The numbers come from CombatStats, same as a fight. Only changes are listed,
+/// and every listed stat is better higher. Draws nothing.
 /// </remarks>
 public static class GearComparison
 {
-    /// <summary>Two averages closer than this are the same number, not a change.</summary>
+    /// <summary>Two averages closer than this count as equal.</summary>
     private const double Tolerance = 0.001;
 
-    /// <summary>What changes if someone puts something on in a slot.</summary>
-    /// <param name="member">Who, as they're dressed now.</param>
-    /// <param name="item">What they'd put on.</param>
-    /// <param name="slot">Where it'd go. It has to fit there: ItemDefinition.SlotOn says where.</param>
-    /// <returns>Every number that changes, in the order the tooltip lists them. Empty if it's what they're wearing there already.</returns>
+    /// <summary>What changes if someone equips an item in a slot.</summary>
+    /// <param name="member">The member, with their current gear.</param>
+    /// <param name="item">The item to equip.</param>
+    /// <param name="slot">Where it goes. It has to fit; ItemDefinition.SlotOn says where.</param>
+    /// <returns>Every stat that changes, in tooltip order. Empty if it's already equipped there.</returns>
     public static IReadOnlyList<GearChange> Compare(PartyMember member, ItemDefinition item, EquipmentSlot slot)
     {
         var changes = new List<GearChange>();
@@ -47,11 +46,8 @@ public static class GearComparison
         return changes;
     }
 
-    /// <summary>What someone ought to know before they put something on: that they aren't trained with it, or aren't strong enough for it.</summary>
-    /// <remarks>Neither stops them, since 5e lets anyone pick anything up; it costs them in a fight instead (spec 6.5).</remarks>
-    /// <param name="member">Who.</param>
-    /// <param name="item">What they'd put on.</param>
-    /// <returns>A sentence for each, in the game's voice, or none.</returns>
+    /// <summary>Warnings before equipping something: not trained with it, or not strong enough.</summary>
+    /// <remarks>Neither one blocks it, since 5e lets anyone use anything; it costs them in a fight instead (spec 6.5).</remarks>
     public static IReadOnlyList<string> Warnings(PartyMember member, ItemDefinition item)
     {
         var warnings = new List<string>();
@@ -70,7 +66,7 @@ public static class GearComparison
         return warnings;
     }
 
-    /// <summary>A copy of someone, dressed in one thing more. Only what the numbers read is copied.</summary>
+    /// <summary>A copy of the member with one more item equipped. Only copies what the stats read.</summary>
     private static PartyMember Dressed(PartyMember member, string id, EquipmentSlot slot)
     {
         var copy = new PartyMember
@@ -87,15 +83,15 @@ public static class GearComparison
         return copy;
     }
 
-    /// <summary>How someone attacks with their main hand: the weapon in it, or a fist.</summary>
+    /// <summary>The member's main-hand attack: the weapon there, or a fist.</summary>
     private static AttackProfile MainHand(PartyMember member) =>
         CombatStats.Weapon(member, EquipmentSlot.MainHand) ?? CombatStats.Unarmed(member.Scores, member.Level);
 
-    /// <summary>What a weapon in someone's off hand does on average, or 0 for no weapon there.</summary>
+    /// <summary>Average damage of the off-hand weapon, or 0 if there isn't one.</summary>
     private static double OffHandDamage(PartyMember member) =>
         CombatStats.Weapon(member, EquipmentSlot.OffHand)?.AverageDamage ?? 0.0;
 
-    /// <summary>Lists a number if it changes.</summary>
+    /// <summary>Adds a stat to the list if it changed.</summary>
     private static void Note(List<GearChange> changes, string stat, double before, double after, string unit)
     {
         if (Math.Abs(after - before) > Tolerance) changes.Add(new GearChange(stat, after - before, unit));

@@ -9,19 +9,19 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// `--simulate selftest`'s checks of the real-time engine: a fight replays exactly from its seed,
-/// every skill of every class with a kit (and every foe's move) fires in a small scripted fight and
-/// does what its kind says, and no built fight runs into the cap.
+/// `--simulate selftest` checks for the real-time engine: a fight replays exactly from its seed,
+/// every class skill (and foe move) fires in a small scripted fight and does what its kind says,
+/// and no built fight hits the cap.
 /// </summary>
 internal static partial class SelfTests
 {
     /// <summary>How long a scripted skill gets to fire and land.</summary>
     private const int SkillWaitMs = 9000;
 
-    /// <summary>Runs of each fight for the stall check.</summary>
+    /// <summary>Runs per fight for the stall check.</summary>
     private const int StallRuns = 25;
 
-    /// <summary>The scripted fight's foes: three Hollowed footmen, at level 5.</summary>
+    /// <summary>Scripted fight foes: three Hollowed footmen at level 5.</summary>
     private static readonly EncounterDefinition Dummies = new()
     {
         Id = "selftest", Name = "Self-test", ExpectedLevel = 5,
@@ -32,7 +32,7 @@ internal static partial class SelfTests
         },
     };
 
-    /// <summary>The same fight from the same seed gives the same events, to the last field; a different seed gives a different fight.</summary>
+    /// <summary>The same seed gives the exact same events, down to every field. A different seed gives a different fight.</summary>
     public static bool Determinism()
     {
         Console.WriteLine();
@@ -51,7 +51,7 @@ internal static partial class SelfTests
         return passed;
     }
 
-    /// <summary>Every skill of every class with a kit, used in a small fight at level 5 and rank 10: it fires without an exception and does what its kind says.</summary>
+    /// <summary>Every class skill is used in a small fight at level 5 and rank 10. It must fire without an exception and do what its kind says.</summary>
     public static bool EverySkill()
     {
         Console.WriteLine();
@@ -88,8 +88,8 @@ internal static partial class SelfTests
         return passed;
     }
 
-    /// <summary>`--simulate skill:&lt;id&gt;`: the scripted fight the every-skill check uses for one class skill, printed an event a line, and what the check made of it.</summary>
-    /// <returns>Whether the check passed.</returns>
+    /// <summary>`--simulate skill:&lt;id&gt;`: prints the every-skill check's scripted fight for one class skill, one event per line, and the check's result.</summary>
+    /// <returns>True if the check passed.</returns>
     public static bool TraceSkill(SkillDefinition skill)
     {
         if (skill.Class is not ClassId cls)
@@ -115,14 +115,14 @@ internal static partial class SelfTests
         return problem is null;
     }
 
-    /// <summary>What the check says of a skill that was used but whose effect never came about.</summary>
+    /// <summary>Message for a skill that was used but whose effect never happened.</summary>
     private const string Fizzled = "used, but nothing it does happened";
 
-    /// <summary>How many fights a skill gets to show what it does, when it was used and the dice kept it from landing (a rider on the next hit, missed three times running).</summary>
+    /// <summary>How many fights a skill gets to show its effect when the dice kept it from landing (a rider missing three times in a row).</summary>
     private const int Tries = 3;
 
-    /// <summary>Uses one skill in a scripted fight and checks it did what it says; null if it did, else what went wrong. A form's own skills are tried too, inside the form.</summary>
-    /// <remarks>A skill used whose effect never came about is tried again on a fresh seed, up to Tries fights: the check is that it can, not that the dice let it the first time.</remarks>
+    /// <summary>Uses one skill in a scripted fight and checks it did what it says. Returns null if it did, otherwise the problem. Form skills are tried inside the form too.</summary>
+    /// <remarks>If the effect never happened, it's retried on a fresh seed, up to Tries fights. The check is that it can work, not that the dice allowed it first time.</remarks>
     private static string TrySkill(ClassId cls, SkillDefinition skill, out List<string> extra, Action<Battle, BattleEvent> log = null)
     {
         string problem = null;
@@ -136,7 +136,7 @@ internal static partial class SelfTests
         return problem;
     }
 
-    /// <summary>One try of TrySkill, in a scripted fight seeded for the attempt.</summary>
+    /// <summary>One attempt for TrySkill, in a scripted fight seeded for that attempt.</summary>
     private static string TryOnce(ClassId cls, SkillDefinition skill, List<string> extra, Action<Battle, BattleEvent> log, int attempt)
     {
         var (battle, me, friend, foe) = Scripted(cls, attempt: attempt);
@@ -176,7 +176,7 @@ internal static partial class SelfTests
         return null;
     }
 
-    /// <summary>Steps a scripted fight until the skill has fired and something its effects say has happened, or the wait's up.</summary>
+    /// <summary>Steps a scripted fight until the skill has fired and one of its effects has happened, or time runs out.</summary>
     private static string Watch(Battle battle, Fighter me, SkillDefinition skill, Action<Battle, BattleEvent> log = null)
     {
         bool used = skill.Kind == SkillKind.Auto, done = false;
@@ -199,10 +199,9 @@ internal static partial class SelfTests
     }
 
     /// <summary>
-    /// Sets the scripted fight up for a skill that needs more than the plain start: a foe in front of
-    /// you for a skill whose area is around you, an ally a step behind you for one that covers those
-    /// further from the foes than you (Hold), and for Rewind an ally who was whole a few seconds ago
-    /// and has just been badly hurt.
+    /// Extra setup for skills that need it: a foe in front of you for a skill centered on you, an ally
+    /// a step behind you for one covering those further from the foes (Hold), and for Rewind an ally
+    /// who was at full HP a few seconds ago and just got badly hurt.
     /// </summary>
     private static void Stage(Battle battle, Fighter me, Fighter friend, Fighter foe, SkillDefinition skill)
     {
@@ -224,9 +223,9 @@ internal static partial class SelfTests
     }
 
     /// <summary>
-    /// Whether an event shows one of a skill's effects doing what its kind says: the skill's own hit,
-    /// heal, aura or Focus (by its id), a shove of someone, a taunt, the summoned joining, a theft, a
-    /// reset ally, an armed reaction; for a random pick (Rummage), any of the picks.
+    /// True if an event shows one of a skill's effects working: the skill's own hit, heal, aura or
+    /// Focus (by id), a shove, a taunt, a summon joining, a theft, a reset ally, or an armed reaction.
+    /// For a random pick (Rummage), any of the picks.
     /// </summary>
     private static bool Shows(Battle battle, SkillDefinition skill, IReadOnlyList<Effect> effects, BattleEvent e, Fighter me)
     {
@@ -261,13 +260,13 @@ internal static partial class SelfTests
         return false;
     }
 
-    /// <summary>A scripted fight: the class at level 5 and rank 10 (as "you", driven by nobody), a hurt Soul-Bound beside them, three footmen; everyone with full Focus.</summary>
+    /// <summary>A scripted fight: the class at level 5 and rank 10 (as "you", controlled by nobody), a hurt Soul-Bound beside them, and three footmen. Everyone has full Focus.</summary>
     /// <param name="cls">Your class.</param>
     /// <param name="encounter">The foes, if not the three footmen.</param>
-    /// <param name="outdoors">Whether it's fought outdoors.</param>
-    /// <param name="aiDrivesYou">Whether the party's AI plays you too, rather than nobody.</param>
-    /// <param name="bagExtra">An item to put in the bag beside the potions, or null.</param>
-    /// <param name="attempt">Which try this is, for a fresh seed: 0 the first.</param>
+    /// <param name="outdoors">True if it's outdoors.</param>
+    /// <param name="aiDrivesYou">True if the party AI controls you too.</param>
+    /// <param name="bagExtra">An extra item for the bag, or null.</param>
+    /// <param name="attempt">The attempt number, for a fresh seed. 0 is the first.</param>
     private static (Battle Battle, Fighter Me, Fighter Friend, Fighter Foe) Scripted(ClassId cls, EncounterDefinition encounter = null, bool outdoors = true,
         bool aiDrivesYou = false, string bagExtra = null, int attempt = 0)
     {
@@ -300,7 +299,7 @@ internal static partial class SelfTests
         return (battle, me, mate, foe);
     }
 
-    /// <summary>Every foe's move, forced in a small fight against the party: it fires and lands (or is saved against, dodged or blocked).</summary>
+    /// <summary>Forces every foe move in a small fight against the party. Each must fire and land (or be saved, dodged or blocked).</summary>
     public static bool EveryFoeMove()
     {
         Console.WriteLine();
@@ -351,7 +350,7 @@ internal static partial class SelfTests
         return "nothing landed";
     }
 
-    /// <summary>Every built fight, many times: none runs into the cap.</summary>
+    /// <summary>Runs every built fight many times and checks none hit the cap.</summary>
     public static bool NoStalls()
     {
         Console.WriteLine();

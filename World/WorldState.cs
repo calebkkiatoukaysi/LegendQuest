@@ -7,52 +7,51 @@ using LegendQuest.Save;
 namespace LegendQuest.World;
 
 /// <summary>
-/// The rules for the things in a zone: opening chests and doors, pulling levers, reading signs,
-/// finding waypoints, and walking into triggers. It reads and changes the save, and draws nothing.
+/// Rules for the things in a zone: opening chests and doors, pulling levers, reading signs,
+/// finding waypoints, and walking into triggers. Reads and changes the save, draws nothing.
 /// </summary>
 /// <remarks>
-/// The same shape as The Black Box's RoundEngine: the screen asks it to do something and it hands
-/// back what happened, and the screen turns that into a sound and a line on screen. There are no
-/// dice yet, so it doesn't take a Random. It will when locked doors can be forced. The save keeps
-/// what's been used as zone/id, and a zone has its old map's id, so the keys are what they were.
+/// Same shape as The Black Box's RoundEngine: the screen asks it to do something, it returns what
+/// happened, and the screen turns that into a sound and a line. No dice yet, so it doesn't take a
+/// Random; it will once locked doors can be forced. The save stores used things as zone/id, and a
+/// zone keeps its old map's id, so the keys haven't changed.
 /// </remarks>
 public class WorldState
 {
-    /// <summary>What trying a locked door says.</summary>
+    /// <summary>Line shown when trying a locked door.</summary>
     private const string LockedLine = "LOCKED";
 
-    /// <summary>What trying a door that something else works says. A hint to go and look for the something.</summary>
+    /// <summary>Line shown when trying a door something else controls. Hints to go find that thing.</summary>
     private const string StuckLine = "IT WON'T MOVE BY HAND";
 
-    /// <summary>What a chest with nothing in it says.</summary>
+    /// <summary>Line for an empty chest.</summary>
     private const string EmptyLine = "EMPTY";
 
-    /// <summary>What a chest with gold in it says.</summary>
+    /// <summary>Line for a chest with gold.</summary>
     private const string GoldLine = "{0} GOLD";
 
-    /// <summary>How a chest's items line names something there's more than one of: the name, then how many.</summary>
+    /// <summary>Format for an item there's more than one of in a chest line: the name, then the count.</summary>
     private const string CountedLine = "{0} x{1}";
 
-    /// <summary>What goes between the things a chest's items line names.</summary>
+    /// <summary>Separator between items in a chest line.</summary>
     private const string ItemSeparator = ", ";
 
-    /// <summary>What a waypoint says the first time it's used.</summary>
+    /// <summary>Line shown the first time a waypoint is used.</summary>
     private const string FoundLine = "WAYPOINT FOUND";
 
     private readonly SaveData _game;
     private readonly string _zone;
 
     /// <summary>Sets up the rules for one zone of a game.</summary>
-    /// <param name="game">The save, which is where everything that changes is kept.</param>
-    /// <param name="zone">The zone you're in, by its id.</param>
+    /// <param name="game">The save, where all changes are stored.</param>
+    /// <param name="zone">The current zone's id.</param>
     public WorldState(SaveData game, string zone)
     {
         _game = game;
         _zone = zone;
     }
 
-    /// <summary>Whether a chest or door is open, a lever is pulled, or a waypoint has been found. A sign is never open.</summary>
-    /// <param name="thing">The thing.</param>
+    /// <summary>Whether a chest or door is open, a lever is pulled, or a waypoint is found. Signs are never open.</summary>
     public bool IsOpen(MapInteractable thing) => thing.Kind switch
     {
         InteractableKind.Sign => false,
@@ -62,14 +61,13 @@ public class WorldState
         _ => _game.Opened.Contains(Key(thing)),
     };
 
-    /// <summary>Whether there's anything left to do with it. An open chest or door has nothing; everything else can be used again.</summary>
-    /// <param name="thing">The thing.</param>
+    /// <summary>Whether it can still be used. Open chests and doors can't; everything else can be used again.</summary>
     public bool CanUse(MapInteractable thing) =>
         thing.Kind is not (InteractableKind.Chest or InteractableKind.Door) || !IsOpen(thing);
 
-    /// <summary>Uses something: opens it, pulls it, reads it or wakes it.</summary>
+    /// <summary>Uses something: opens, pulls, reads or activates it.</summary>
     /// <param name="thing">The thing. Check CanUse first.</param>
-    /// <returns>What happened, in order. Usually one thing; a chest is the lid, then the gold, then the items, for whichever it has.</returns>
+    /// <returns>What happened, in order. Usually one event; a chest gives the lid, then the gold, then the items, for whichever it has.</returns>
     public List<WorldEvent> Use(MapInteractable thing)
     {
         var happened = new List<WorldEvent>();
@@ -124,9 +122,9 @@ public class WorldState
         return happened;
     }
 
-    /// <summary>Walks into a trigger: marks it used if it only goes off once, and sets its flag.</summary>
+    /// <summary>Walks into a trigger: marks it used if it's one-time, and sets its flag.</summary>
     /// <param name="trigger">The trigger.</param>
-    /// <returns>What it says, or null if it says nothing (or has already gone off).</returns>
+    /// <returns>Its message, or null if it has none (or already fired).</returns>
     public WorldEvent Enter(MapTrigger trigger)
     {
         if (trigger.Once && !_game.Triggered.Add(_zone + "/" + trigger.Id)) return null;
@@ -136,13 +134,13 @@ public class WorldState
         return trigger.Say is null ? null : new WorldEvent(WorldEventKind.TriggerSaid, trigger.Say);
     }
 
-    /// <summary>What a chest with items in it says: each one's name, in the order they're listed, with how many there are when it's more than one.</summary>
-    /// <param name="items">The items, one entry for each.</param>
+    /// <summary>Chest items line: each item's name in list order, with a count when there's more than one.</summary>
+    /// <param name="items">The items, one entry each.</param>
     private static string ItemsLine(IReadOnlyList<string> items) =>
         string.Join(ItemSeparator, items.GroupBy(id => id).Select(same => same.Count() == 1
             ? ItemCatalog.Get(same.Key).Name
             : string.Format(CultureInfo.InvariantCulture, CountedLine, ItemCatalog.Get(same.Key).Name, same.Count())));
 
-    /// <summary>How the save keeps track of something in this zone: zone/id.</summary>
+    /// <summary>Save key for something in this zone: zone/id.</summary>
     private string Key(MapInteractable thing) => _zone + "/" + thing.Id;
 }

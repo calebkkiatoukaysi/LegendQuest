@@ -6,25 +6,24 @@ using LegendQuest.Items;
 namespace LegendQuest.Rules;
 
 /// <summary>
-/// Learning a class and switching to one (10-classes.md §1.2): the ranks kept with the class, and the
-/// class's own weapons into the hands from the bag, so a Lodge Ranger fights with a bow and a
-/// Lanerunner with two knives.
+/// Learning and switching classes (10-classes.md §1.2). Ranks stay with the class, and the class's
+/// own weapons move from the bag into the hands, so a Lodge Ranger uses a bow and a Lanerunner two knives.
 /// </summary>
 /// <remarks>
-/// A trainer hands over the class's weapons (its StartingKit's weapons and shield) when it's learned,
-/// if the party doesn't have them already, the way a trainer would. Switching then takes them out of
-/// the bag when what's in the hand is another kind of weapon or one the class isn't trained with, and
-/// puts what came off in the bag; a better weapon of the same kind stays where it is. Armour's never
-/// changed: a class not trained in what's worn only warns (ArmourWarning), as the design says.
+/// A trainer gives the class's weapons (its StartingKit weapons and shield) when it's learned, if
+/// the party doesn't have them yet. Switching then takes them from the bag when the held weapon is a
+/// different kind or one the class isn't trained with, and puts the old one in the bag; a better
+/// weapon of the same kind stays. Armor is never changed. A class not trained in the worn armor just
+/// warns (ArmourWarning), per the design.
 /// </remarks>
 public static class ClassChange
 {
-    /// <summary>Learns a class for someone at rank 1, and puts any of its weapons the party hasn't got in the bag.</summary>
+    /// <summary>Learns a class at rank 1 and adds any of its weapons the party doesn't have to the bag.</summary>
     /// <param name="member">Who learns it.</param>
     /// <param name="id">The class.</param>
-    /// <param name="bag">The party's bag.</param>
-    /// <param name="party">Everyone, to see whose hands the weapons are in already.</param>
-    /// <returns>The names of what went in the bag.</returns>
+    /// <param name="bag">The party bag.</param>
+    /// <param name="party">Everyone, to check who already holds the weapons.</param>
+    /// <returns>Names of the items added to the bag.</returns>
     public static List<string> Learn(PartyMember member, ClassId id, Inventory bag, IEnumerable<PartyMember> party)
     {
         KeepPoints(member);
@@ -45,11 +44,11 @@ public static class ClassChange
         return given;
     }
 
-    /// <summary>Switches someone to a class they know: the class they had keeps its points, and the new one's weapons go in their hands from the bag where what they hold doesn't suit it.</summary>
+    /// <summary>Switches someone to a class they know. The old class keeps its points, and the new class's weapons come from the bag if what they hold doesn't suit it.</summary>
     /// <param name="member">Who.</param>
-    /// <param name="id">The class. They have to know it.</param>
-    /// <param name="bag">The party's bag.</param>
-    /// <returns>The names of what they took up.</returns>
+    /// <param name="id">The class. They must know it.</param>
+    /// <param name="bag">The party bag.</param>
+    /// <returns>Names of the items they equipped.</returns>
     public static List<string> Equip(PartyMember member, ClassId id, Inventory bag)
     {
         KeepPoints(member);
@@ -61,14 +60,14 @@ public static class ClassChange
         IReadOnlyList<string> kit = KitWeapons(id);
         if (kit.Count == 0) return taken;
 
-        // The main hand: the kit's first weapon, if what's there is another kind or untrained.
+        // Main hand: the kit's first weapon, if the current one is a different kind or untrained.
         ItemDefinition main = ItemCatalog.Get(kit[0]);
         ItemDefinition holding = member.WornIn(EquipmentSlot.MainHand);
         bool suits = holding is not null && kind.Proficient(holding) && WeaponKinds.Of(holding) == WeaponKinds.Of(main);
         if (!suits && holding?.Id != main.Id && bag.Count(main.Id) > 0) Put(member, main.Id, EquipmentSlot.MainHand, bag, taken);
 
-        // The off hand: anything untrained there comes off; then the kit's second piece (a shield, a
-        // second knife) goes in from the bag if what's there is another sort of thing, or nothing.
+        // Off hand: remove anything untrained. Then the kit's second piece (a shield or second knife)
+        // goes in from the bag if the slot is empty or holds a different kind of thing.
         if (member.WornIn(EquipmentSlot.OffHand) is ItemDefinition off && !kind.Proficient(off) && member.Unequip(EquipmentSlot.OffHand) is string removed)
             bag.Add(removed);
         if (kit.Count > 1 && member.WornIn(EquipmentSlot.MainHand)?.Has(WeaponProperty.TwoHanded) != true && bag.Count(kit[1]) > 0)
@@ -79,7 +78,7 @@ public static class ClassChange
         return taken;
     }
 
-    /// <summary>What's worn that a class isn't trained in, as a warning for before switching to it ("Not trained in chain mail: disadvantage on attacks."), or null if it's all fine.</summary>
+    /// <summary>Warning about worn gear the class isn't trained in, shown before switching ("Not trained in chain mail: disadvantage on attacks."), or null if it's fine.</summary>
     /// <param name="member">Who.</param>
     /// <param name="id">The class they'd switch to.</param>
     public static string ArmourWarning(PartyMember member, ClassId id)
@@ -92,7 +91,6 @@ public static class ClassChange
     }
 
     /// <summary>A class's weapons and shield from its starting kit, main hand first.</summary>
-    /// <param name="id">The class.</param>
     public static IReadOnlyList<string> KitWeapons(ClassId id)
     {
         var weapons = new List<string>();
@@ -101,7 +99,7 @@ public static class ClassChange
         return weapons;
     }
 
-    /// <summary>How many of an item a class's kit has: two daggers for the Lanerunner.</summary>
+    /// <summary>How many of an item a class's kit has, e.g. two daggers for the Lanerunner.</summary>
     private static int Wanted(ClassId id, string item)
     {
         int count = 0;
@@ -110,13 +108,13 @@ public static class ClassChange
         return count;
     }
 
-    /// <summary>The points of the class they have on written down, so a class they joined with keeps its rank once it's not the one equipped.</summary>
+    /// <summary>Saves the points of the current class, so it keeps its rank after switching away.</summary>
     private static void KeepPoints(PartyMember member)
     {
         if (!member.ClassPoints.ContainsKey(member.Class)) member.ClassPoints[member.Class] = member.PointsIn(member.Class);
     }
 
-    /// <summary>Puts something from the bag on, and what came off in the bag.</summary>
+    /// <summary>Equips an item from the bag and puts whatever came off in the bag.</summary>
     private static void Put(PartyMember member, string id, EquipmentSlot slot, Inventory bag, List<string> taken)
     {
         bag.Remove(id);

@@ -4,21 +4,21 @@ namespace LegendQuest;
 /// Every sound effect. The file is the name in kebab case under Content/Sfx, so MenuMove is
 /// Sfx/menu-move.
 /// </summary>
-/// <remarks>Grouped by where you hear them. If you rename one, rename its file and its line in Content.mgcb too.</remarks>
+/// <remarks>Grouped by where you hear them. If you rename one, also rename its file and its line in Content.mgcb.</remarks>
 public enum Sfx
 {
     // Menus.
 
-    /// <summary>Moving the cursor to another plate.</summary>
+    /// <summary>Moving the cursor to another button.</summary>
     MenuMove,
 
-    /// <summary>Pressing a plate.</summary>
+    /// <summary>Pressing a button.</summary>
     MenuConfirm,
 
     /// <summary>Backing out of a menu.</summary>
     MenuBack,
 
-    /// <summary>Changing a value with left or right (the options).</summary>
+    /// <summary>Changing a value with left or right in the options.</summary>
     OptionChange,
 
     /// <summary>Opening the pause menu.</summary>
@@ -26,35 +26,35 @@ public enum Sfx
 
     // Walking.
 
-    /// <summary>One step on something hard. The pitch and pan change every step.</summary>
+    /// <summary>A step on something hard. Pitch and pan vary each step.</summary>
     FootstepStone,
 
-    /// <summary>One step on grass or dirt.</summary>
+    /// <summary>A step on grass or dirt.</summary>
     FootstepGrass,
 
-    // Using things.
+    // Interacting.
 
-    /// <summary>A door swinging open.</summary>
+    /// <summary>A door opening.</summary>
     Door,
 
-    /// <summary>Trying a door that won't open.</summary>
+    /// <summary>Trying a locked door.</summary>
     DoorLocked,
 
-    /// <summary>A chest's lid coming up.</summary>
+    /// <summary>A chest opening.</summary>
     Chest,
 
-    /// <summary>A lever going over.</summary>
+    /// <summary>A lever being pulled.</summary>
     Lever,
 
-    /// <summary>Picking something up: coins, for now.</summary>
+    /// <summary>Picking something up. Only coins for now.</summary>
     Pickup,
 
-    /// <summary>A waypoint stone waking up the first time it's found.</summary>
+    /// <summary>A waypoint stone activating the first time it's found.</summary>
     Waypoint,
 
     // Conversations.
 
-    /// <summary>The d20 thrown across the panel.</summary>
+    /// <summary>The d20 rolling across the panel.</summary>
     DiceRoll,
 
     /// <summary>A check passing.</summary>
@@ -63,93 +63,93 @@ public enum Sfx
     /// <summary>A check failing.</summary>
     CheckFail,
 
-    /// <summary>A companion approving of what you said.</summary>
+    /// <summary>A companion approves of what you said.</summary>
     Approve,
 
-    /// <summary>A companion disapproving.</summary>
+    /// <summary>A companion disapproves.</summary>
     Disapprove,
 
     // The story.
 
-    /// <summary>One heartbeat, then two in rhythm: the Prologue's title card.</summary>
+    /// <summary>One heartbeat, then two: the Prologue title card.</summary>
     Heartbeat,
 
-    /// <summary>A ship's bell rung in alarm.</summary>
+    /// <summary>A ship's alarm bell.</summary>
     ShipBell,
 
-    /// <summary>A gloomfang howling in the trees, and another answering it.</summary>
+    /// <summary>A gloomfang howl in the trees, and another answering.</summary>
     WolfHowl,
 
-    /// <summary>The black crystal's hum: deep, wrong, and throbbing three times.</summary>
+    /// <summary>The black crystal's hum: a deep, wrong sound that pulses three times.</summary>
     CrystalPulse,
 
-    /// <summary>War horns a long way off: the Hollowed coming.</summary>
+    /// <summary>Distant war horns: the Hollowed are coming.</summary>
     WarHorn,
 
-    /// <summary>A bow loosed, and the arrow hissing away.</summary>
+    /// <summary>A bow firing and the arrow flying off.</summary>
     Bowshot,
 
-    /// <summary>A coin flipped and caught, or pay counted into a hand.</summary>
+    /// <summary>A coin flipped and caught, or pay counted out.</summary>
     Coin,
 
     // Fighting.
 
-    /// <summary>A blade landing.</summary>
+    /// <summary>A blade hit.</summary>
     SwordHit,
 
-    /// <summary>A blow that misses: a whoosh past and nothing else.</summary>
+    /// <summary>A missed attack: just a whoosh.</summary>
     Miss,
 
-    /// <summary>A critical hit: the blow harder, a boom under it and Steel's call flaring on chimes.</summary>
+    /// <summary>A critical hit: a harder hit with a boom under it and Steel's call on chimes.</summary>
     Crit,
 
-    /// <summary>A blunt blow landing: a mace, a hammer, a fist.</summary>
+    /// <summary>A blunt hit: a mace, hammer or fist.</summary>
     Thud,
 
-    /// <summary>A blow taken on a shield.</summary>
+    /// <summary>A hit blocked by a shield.</summary>
     Shield,
 
-    /// <summary>A bow loosed in a fight. Shorter and tighter than Bowshot, which is for the story.</summary>
+    /// <summary>A bow shot in a fight. Shorter and tighter than Bowshot, which is for the story.</summary>
     Bow,
 
-    /// <summary>A spell let go.</summary>
+    /// <summary>A spell cast.</summary>
     Cast,
 
-    /// <summary>Fire catching and roaring: a fire bolt landing, or alchemist's fire.</summary>
+    /// <summary>Fire catching and roaring: a fire bolt hit, or alchemist's fire.</summary>
     Fire,
 
-    /// <summary>Frost spreading and setting: a ray of frost landing.</summary>
+    /// <summary>Frost spreading: a ray of frost hit.</summary>
     Frost,
 
     /// <summary>Someone healed.</summary>
     Heal,
 
-    /// <summary>A potion drunk.</summary>
+    /// <summary>Drinking a potion.</summary>
     Potion,
 
-    /// <summary>The Soul-Link: two heartbeats falling into step and two voices meeting, as the duo strike together.</summary>
+    /// <summary>The Soul-Link: two heartbeats syncing and two voices meeting as the duo strike together.</summary>
     SoulLink,
 
-    /// <summary>Your turn starting: Steel's call run up quickly on plucked strings.</summary>
+    /// <summary>Your turn starts: Steel's call played fast on plucked strings.</summary>
     TurnStart,
 
-    /// <summary>Someone in the party going down, and one heartbeat after: down, not dead.</summary>
+    /// <summary>A party member goes down, then one heartbeat after: down, not dead.</summary>
     Downed,
 
-    /// <summary>Something dying.</summary>
+    /// <summary>Something dies.</summary>
     Death,
 
-    /// <summary>The fight won: Steel's call on the trumpet over the horns.</summary>
+    /// <summary>Fight won: Steel's call on trumpet over horns.</summary>
     Victory,
 
-    /// <summary>The party fallen: the call turned upside down, a choir and a great bell.</summary>
+    /// <summary>Party wiped: the call played upside down, with a choir and a big bell.</summary>
     GameOver,
 
     // Gear and shops.
 
-    /// <summary>Putting gear on: leather, a buckle, a little mail.</summary>
+    /// <summary>Equipping gear: leather, a buckle, a bit of mail.</summary>
     Equip,
 
-    /// <summary>Buying something: a purse set down and a coin rung on the counter.</summary>
+    /// <summary>Buying something: a purse set down and a coin on the counter.</summary>
     Buy,
 }

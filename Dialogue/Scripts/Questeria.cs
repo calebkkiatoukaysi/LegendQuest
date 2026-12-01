@@ -3,12 +3,12 @@ using LegendQuest.Characters;
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The capital between the story's scenes: the Soul-Bound showing you the way in, and the Gilded
-/// Flagon's keeper and the rosewater, a first errand.
+/// Questeria between story scenes: the Soul-Bound shows you into the city, and the Gilded Flagon's
+/// innkeeper gives you a first errand (the rosewater).
 /// </summary>
 /// <remarks>
-/// The rosewater errand was the tutorial's when Valen ran it; it's an errand now, with the
-/// Soul-Bound in his place. The tutorial's lines are the Soul-Bound's, said as they'd say them.
+/// The rosewater errand used to be the tutorial, run by Valen. Now it's a normal errand and the
+/// Soul-Bound has the tutorial lines instead.
 /// </remarks>
 public static class Questeria
 {
@@ -19,7 +19,7 @@ public static class Questeria
     private const string RosewaterGot = "rosewater-got";
     private const string WorkDone = "rosewater-done";
 
-    /// <summary>Coming up from the harbour into the city.</summary>
+    /// <summary>Coming up from the harbor into the city.</summary>
     public static readonly DialogueScript SoulBoundCity = new()
     {
         Id = "soulbound-city",
@@ -30,7 +30,7 @@ public static class Questeria
         },
     };
 
-    /// <summary>The keeper of the Gilded Flagon, with an errand.</summary>
+    /// <summary>The Gilded Flagon's innkeeper gives you an errand.</summary>
     public static readonly DialogueScript InnkeeperWork = new()
     {
         Id = "innkeeper-work",
@@ -51,7 +51,7 @@ public static class Questeria
         },
     };
 
-    /// <summary>The keeper, waiting on the rosewater.</summary>
+    /// <summary>The innkeeper, waiting for the rosewater.</summary>
     public static readonly DialogueScript InnkeeperWaiting = new()
     {
         Id = "innkeeper-waiting",
@@ -61,7 +61,7 @@ public static class Questeria
         Nodes = new DialogueNode[] { new() { Speaker = "innkeeper", Line = "The flower seller. Bottom of the market, with the cart. I'll be here." } },
     };
 
-    /// <summary>The flower seller hands it over.</summary>
+    /// <summary>The flower seller hands over the rosewater.</summary>
     public static readonly DialogueScript Rosewater = new()
     {
         Id = "flower-rosewater",
@@ -80,7 +80,7 @@ public static class Questeria
         },
     };
 
-    /// <summary>The keeper pays.</summary>
+    /// <summary>The innkeeper pays you.</summary>
     public static readonly DialogueScript InnkeeperPaid = new()
     {
         Id = "innkeeper-paid",
@@ -99,7 +99,7 @@ public static class Questeria
         },
     };
 
-    /// <summary>The keeper once you've been paid: a room upstairs for nothing whenever you want one, which is a long rest.</summary>
+    /// <summary>The innkeeper after paying: a free room upstairs any time, which is a long rest.</summary>
     public static readonly DialogueScript InnkeeperAfter = new()
     {
         Id = "innkeeper-after",

@@ -6,14 +6,13 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// The encounter's script in real time (11-combat.md §5.2, §5.4, §6.1): supports acting on their
-/// timers, waves walking in at their second (sooner if the field's clear), bosses changing phase at
-/// shares of their health, a time limit to last, a health share to reach, and the orders a
-/// conversation can give a fight that's going (FightOrder).
+/// The encounter script in real time (11-combat.md §5.2, §5.4, §6.1): support timers, waves (sooner
+/// if the field is clear), boss phases at HP shares, survival timers, HP-share endings, and orders
+/// from mid-fight conversations (FightOrder).
 /// </summary>
 public sealed partial class Battle
 {
-    /// <summary>How long the field has to stay clear before the next wave comes early.</summary>
+    /// <summary>How long the field must stay clear before the next wave comes early.</summary>
     public const int ClearWaitMs = 1500;
 
     private readonly List<SupportRun> _supports = new();
@@ -21,7 +20,7 @@ public sealed partial class Battle
     private int _clearSinceMs = -1;
     private int _entry;
 
-    /// <summary>Sets the encounter's script up: its supports (those whose flag is set), its waves, and its foes' moves on their first cooldowns.</summary>
+    /// <summary>Sets up the encounter script: supports (whose flag is set), waves, and foe moves on their first cooldowns.</summary>
     private void SetUpEncounter()
     {
         foreach (EncounterSupport support in Encounter.Supports)
@@ -34,7 +33,7 @@ public sealed partial class Battle
         for (int i = 0; i < _fighters.Count; i++) _fighters[i].NextThinkMs = i * TickMs % 300;
     }
 
-    /// <summary>Runs the encounter's script for a tick: supports, waves, phases.</summary>
+    /// <summary>Runs the encounter script for one tick: supports, waves, phases.</summary>
     private void RunEncounter()
     {
         foreach (SupportRun run in _supports)
@@ -75,7 +74,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A support behind the fight acts: its dice and its condition on whoever it's aimed at.</summary>
+    /// <summary>A support acts: rolls its dice and applies its condition to its target.</summary>
     private void SupportActs(SupportRun run)
     {
         SupportAbility ability = run.Support.Ability;
@@ -121,7 +120,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A wave walks in from the room's edges to its slots, with its bark.</summary>
+    /// <summary>A wave walks in from the room's edges to its slots and barks.</summary>
     private void ArriveWave(WaveRun wave)
     {
         wave.Arrived = true;
@@ -136,7 +135,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A boss enters its next phase: whatever it was doing stops, it says so, and its moves, speed and cooldowns change; it may call foes in.</summary>
+    /// <summary>A boss enters its next phase: it's interrupted, announces it, its moves, speed and cooldowns change, and it may summon foes.</summary>
     private void EnterPhase(Fighter f, FoePhase phase)
     {
         f.Phase++;
@@ -171,7 +170,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether a foe hasn't come yet: a wave still to walk in, or someone joining later.</summary>
+    /// <summary>True if foes are still to come: a wave not yet in, or someone joining later.</summary>
     private bool WavesLeft
     {
         get
@@ -184,10 +183,10 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether a fight you only have to last has been lasted.</summary>
+    /// <summary>True if a survival fight has lasted long enough.</summary>
     private bool SurvivedLongEnough() => Encounter.SurviveSeconds > 0 && NowMs >= Encounter.SurviveSeconds * 1000;
 
-    /// <summary>Whether a fight that ends at a share of a foe's hit points (or all of theirs together) is there.</summary>
+    /// <summary>True if an HP-share ending has been reached (one foe's HP, or all foes together).</summary>
     private bool HealthShareReached()
     {
         if (Encounter.EndsAtHealthShare <= 0f) return false;
@@ -202,10 +201,10 @@ public sealed partial class Battle
         return most > 0 && hp <= most * Encounter.EndsAtHealthShare;
     }
 
-    /// <summary>How far through a fight you only have to last it is, 0 to 1 (a progress ring), or 0 for one that isn't that kind.</summary>
+    /// <summary>Progress through a survival fight, 0 to 1 (for the progress ring), or 0 for other fights.</summary>
     public double SurviveShare => Encounter.SurviveSeconds > 0 ? Math.Min(1.0, NowMs / (Encounter.SurviveSeconds * 1000.0)) : 0.0;
 
-    /// <summary>The supports behind the fight, for their banners and timer rings.</summary>
+    /// <summary>The supports, for their banners and timer rings.</summary>
     public IReadOnlyList<SupportView> Supports
     {
         get
@@ -218,8 +217,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Applies a conversation's order to the fight that's going: a support stands down, foes are added, a guest joins.</summary>
-    /// <param name="order">The order.</param>
+    /// <summary>Applies a conversation's order to the running fight: a support stands down, foes are added, or a guest joins.</summary>
     public void Apply(FightOrder order)
     {
         switch (order.Kind)
@@ -248,7 +246,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>A support's state through the fight.</summary>
+    /// <summary>A support's state during the fight.</summary>
     private sealed class SupportRun
     {
         public SupportRun(EncounterSupport support) => Support = support;
@@ -262,7 +260,7 @@ public sealed partial class Battle
         public bool Off { get; set; }
     }
 
-    /// <summary>A wave's state through the fight.</summary>
+    /// <summary>A wave's state during the fight.</summary>
     private sealed class WaveRun
     {
         public WaveRun(EncounterWave wave, int index)
@@ -281,13 +279,13 @@ public sealed partial class Battle
     }
 }
 
-/// <summary>A support behind the fight, as its banner shows it.</summary>
+/// <summary>A support as its banner shows it.</summary>
 /// <param name="Id">Its id.</param>
 /// <param name="Name">Its name.</param>
 /// <param name="Figure">Who's drawn for it.</param>
-/// <param name="Off">Whether it's stood down.</param>
-/// <param name="NextMs">When it next acts, in fight time.</param>
-/// <param name="EveryMs">How often it acts.</param>
-/// <param name="LastMs">When it last acted, or -1.</param>
-/// <param name="Progress">Whether its ring shows the fight's progress to its time limit (Battle.SurviveShare) instead.</param>
+/// <param name="Off">True if it's stood down.</param>
+/// <param name="NextMs">Fight time it next acts.</param>
+/// <param name="EveryMs">Time between actions.</param>
+/// <param name="LastMs">Fight time it last acted, or -1.</param>
+/// <param name="Progress">True if its ring shows survival progress (Battle.SurviveShare) instead.</param>
 public sealed record SupportView(string Id, string Name, string Figure, bool Off, int NextMs, int EveryMs, int LastMs, bool Progress);

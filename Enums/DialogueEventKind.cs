@@ -1,49 +1,49 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Something a conversation did that the screen shows or plays: what DialogueRunner hands back.
+/// Something a conversation did that the screen shows or plays. DialogueRunner returns these.
 /// </summary>
 public enum DialogueEventKind
 {
-    /// <summary>A flag was set or cleared. Nothing to show; the world catches up when the conversation's over.</summary>
+    /// <summary>A flag was set or cleared. Nothing to show; the world updates when the conversation ends.</summary>
     Flag,
 
-    /// <summary>A meter moved. A companion's approval gets a toast if they're in the party.</summary>
+    /// <summary>A meter changed. A companion's approval shows a toast if they're in the party.</summary>
     Meter,
 
-    /// <summary>Gold was handed over.</summary>
+    /// <summary>Gold was given.</summary>
     Gold,
 
-    /// <summary>A key item was handed over or taken.</summary>
+    /// <summary>A key item was given or taken.</summary>
     Item,
 
-    /// <summary>What you're to do next changed.</summary>
+    /// <summary>The current objective changed.</summary>
     Objective,
 
-    /// <summary>Someone joined, went to wait at camp, or went away.</summary>
+    /// <summary>Someone joined, went to wait at camp, or left.</summary>
     Recruited,
 
     /// <summary>A check was rolled. The result is on the event.</summary>
     Check,
 
-    /// <summary>The party's to go to another map once the conversation's over.</summary>
+    /// <summary>The party travels to another map when the conversation ends.</summary>
     Travel,
 
-    /// <summary>A shop's to open once the conversation's over. The id is the shop's.</summary>
+    /// <summary>A shop opens when the conversation ends. The id is the shop's.</summary>
     Shop,
 
-    /// <summary>A fight's to start once the conversation's over. The id is the encounter's.</summary>
+    /// <summary>A fight starts when the conversation ends. The id is the encounter's.</summary>
     Fight,
 
-    /// <summary>A change to the fight that's going, from an interlude: a support stood down, foes added, a guest joining. The event's Order is what to hand Battle.Apply once the conversation's over.</summary>
+    /// <summary>A change to the current fight from an interlude: a support stood down, foes added, or a guest joining. The event's Order goes to Battle.Apply when the conversation ends.</summary>
     FightOrder,
 
-    /// <summary>Everyone was given experience. The amount's how much each.</summary>
+    /// <summary>Everyone got experience. The amount is per person.</summary>
     Experience,
 
-    /// <summary>Someone went up a level. The id is theirs and the amount the level they reached, one event a level.</summary>
+    /// <summary>Someone leveled up. The id is theirs and the amount is the new level. One event per level.</summary>
     LevelUp,
 
-    /// <summary>A trainer's screen is to open once the conversation's over. The id is the trainer's.</summary>
+    /// <summary>A trainer's screen opens when the conversation ends. The id is the trainer's.</summary>
     Train,
 }

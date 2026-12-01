@@ -17,30 +17,28 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Making your character, then the Soul-Bound: a name, a people, a class and a look, with them
-/// standing big on the Gull's Wager's deck as it changes. It's the Prologue's first three scenes as well.
+/// Character creation for you, then the Soul-Bound: name, race, class and look, shown large on the
+/// Gull's Wager's deck as it changes. It also covers the Prologue's first three scenes.
 /// </summary>
 /// <remarks>
-/// It runs twice. The first time it's you, and once you're made the narrator names you and asks
-/// what drives you, which is your voice. The second time it's the Soul-Bound, remembered: the pier
-/// you met on is behind everything, their name starts empty and has to be typed, and their pronouns
-/// are on it. Once they're made the narrator remembers them, the game is written to its slot, and
-/// it sets sail. The rows are on three tabs: WHO (name, people, class), CHARACTER (the painted face
-/// and its skin, hair and eyes, height and build) and ARMOR (the Base and Trim whatever they wear is
-/// dyed, and whether the helm and cape show). Left and right change a row and Q and E the tab; the
-/// row that's picked shows everything it can be under the rows, face thumbnails, swatches or a
-/// slider, to click on.
+/// It runs twice. First for you; after you're done the narrator names you and asks what drives you,
+/// which sets your voice. Second for the Soul-Bound, as a memory: the pier where you met is in the
+/// background, their name starts empty and must be typed, and they have a pronouns row. After that
+/// the narrator remembers them, the game is saved to its slot, and the ship sets sail. Rows are split
+/// across tabs: WHO (name, race, class), LOOK (painted face, skin, hair, eyes, height and build),
+/// EXTRAS, and ARMOR (Base and Trim dye for their gear, and whether the helm and cape show). Left and
+/// right change a row, Q and E change the tab. The selected row shows all its options below the rows
+/// (face thumbnails, swatches or a slider) to click on.
 /// <para>
-/// They stand on the ship's main deck (the Prologue's own room, its sky, sea and lanterns moving
-/// behind them) as the rooms will draw them, in what their class starts wearing: a walker with their
-/// painted figure, put together big off the main thread (PartCatalog.LargeWhenReady) and faded in
-/// over the last one when it's ready, so changing anything never stalls a frame. It breathes, walks,
-/// attacks and casts (F), turns round (R), and shows its colours as painted while V's held. Without a
-/// painted face the paperdoll stands there instead, turning, with its own rows on the tabs. Their
-/// name is typed into the box on the card at the top left (click it, or Tab), beside their face. The
-/// grids' thumbnails are put together off the main thread too (PartCatalog.ThumbnailWhenReady) and
-/// show a soft placeholder till they're ready. The scores are the class's recommended spread for
-/// now; point buy comes with the character sheet.
+/// They stand on the ship's main deck (the Prologue's room, with its sky, sea and lanterns moving)
+/// drawn the way rooms draw them, in their class's starting gear. The sprite is built large off the
+/// main thread (PartCatalog.LargeWhenReady) and fades in over the previous one when ready, so changes
+/// never stall a frame. It breathes, walks, attacks and casts (F), turns around (R), and shows its
+/// original painted colors while V is held. Without a painted face the paperdoll is shown instead,
+/// turning, with its own rows. The name is typed into the box on the top-left card (click it or press
+/// Tab), next to their face. Grid thumbnails are also built off the main thread
+/// (PartCatalog.ThumbnailWhenReady) and show a soft placeholder until ready. Ability scores use the
+/// class's recommended spread for now; point buy will come with the character sheet.
 /// </para>
 /// </remarks>
 public class CharacterCreationScreen : MenuScreen
@@ -49,11 +47,11 @@ public class CharacterCreationScreen : MenuScreen
     private const string SoulBoundHeading = "WHO WALKS BESIDE YOU?";
     private const string SoulBoundLine = "No one walks into legend alone.";
 
-    /// <summary>The close-up of their head on the LOOK and EXTRAS tabs: how big, and how far under what's written below the name card.</summary>
+    /// <summary>Size of the head close-up on the LOOK and EXTRAS tabs, and its offset below the text under the name card.</summary>
     private const int CloseUpSize = 300;
     private const float CloseUpBelow = 16f;
 
-    /// <summary>How far in from the name card's left what's written under it starts: their scores, and that line.</summary>
+    /// <summary>Left inset of the text under the name card (scores and the Soul-Bound line).</summary>
     private const float SoulBoundInset = 14f;
     private const string Note = "LEFT / RIGHT TO CHANGE  ·  Q / E FOR TABS  ·  TAB TO NAME";
     private const string TypingNote = "TYPE THE NAME  ·  ENTER WHEN IT'S DONE";
@@ -64,25 +62,25 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>The tabs, in order.</summary>
     private static readonly string[] Tabs = { "WHO", "LOOK", "EXTRAS", "ARMOR" };
 
-    /// <summary>The longest a name can be. Long enough for most, short enough to fit on a party card.</summary>
+    /// <summary>Max name length. Long enough for most names, short enough to fit on a party card.</summary>
     private const int NameLength = 12;
 
-    /// <summary>The panel with the rows, down the right, and the card with their face and name, at the top left over the deck.</summary>
+    /// <summary>The options panel on the right, and the name and portrait card at the top left over the deck.</summary>
     private static readonly Rectangle OptionsPanel = new(980, 30, 590, 840);
     private static readonly Rectangle NameCard = new(40, 30, 560, 176);
 
-    /// <summary>On the card: their face's well, the label over the name box, the box, and the line under it.</summary>
+    /// <summary>On the card: the portrait well, the label above the name box, the box, and the line below it.</summary>
     private static readonly Rectangle PortraitWell = new(64, 56, 120, 124);
     private static readonly Vector2 NameLabelAt = new(206f, 58f);
     private static readonly Rectangle NameBox = new(204, 86, 372, 54);
     private const float SummaryGap = 12f;
 
-    /// <summary>How far in from the name box's left the name starts, how fast its caret blinks, and the caret's width.</summary>
+    /// <summary>Name text inset in its box, caret blink speed, and caret width.</summary>
     private const float NameInset = 16f;
     private const float CaretSeconds = 0.53f;
     private const int CaretWidth = 3;
 
-    /// <summary>The tabs along the top of the rows, the rows, and the three buttons along the bottom.</summary>
+    /// <summary>Sizes for the tabs above the rows, the rows, and the three buttons along the bottom.</summary>
     private static readonly Point TabSize = new(132, 48);
     private const float TabGap = 8f;
     private const float TabsY = 140f;
@@ -93,78 +91,78 @@ public class CharacterCreationScreen : MenuScreen
     private const float ButtonGap = 14f;
     private const float ButtonsY = 776f;
 
-    /// <summary>When a tab's rows come in: how long they take to fade and rise, and how far they rise.</summary>
+    /// <summary>Row intro animation when a tab opens: fade and rise duration, and rise distance.</summary>
     private const float RowsInSeconds = 0.2f;
     private const float RowsRise = 12f;
 
-    /// <summary>The paperdoll, full length: how much bigger than art pixels. And where their feet go on the deck, either way.</summary>
+    /// <summary>Full-length paperdoll scale over art pixels, and where the feet go on the deck for either sprite.</summary>
     private const float FigureScale = 11f;
     private static readonly Vector2 FigureFeet = new(665f, 800f);
 
-    /// <summary>The paperdoll's face, blown up for the card: the head and shoulders of the frame facing down, and how big.</summary>
+    /// <summary>The paperdoll's face crop for the card (head and shoulders of the down-facing frame), and its size.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
     private const float BustScale = 4.5f;
 
-    /// <summary>The shadow under their feet.</summary>
+    /// <summary>Size of the shadow under their feet.</summary>
     private static readonly Point ShadowSize = new(230, 46);
 
-    /// <summary>How tall a standard adult's painted figure stands on the deck, in screen pixels.</summary>
+    /// <summary>Standard adult painted sprite height on the deck, in screen pixels.</summary>
     private const int PaintedHeight = 600;
 
-    /// <summary>How many times bigger than in a room their figure is drawn here in the pixel look: the whole number that brings it nearest the painted one's height.</summary>
+    /// <summary>Scale over room size for the sprite in the pixel look: the whole number that gets closest to the painted height.</summary>
     private const float PixelZoom = 3f;
 
-    /// <summary>How long a new figure takes to fade in over the last one.</summary>
+    /// <summary>Fade-in time for a new sprite over the old one.</summary>
     private const float FigureFadeSeconds = 0.18f;
 
-    /// <summary>The deck they stand on: the Prologue's ship and its room, where on it they stand (its start), and how much it's dimmed so they stand out.</summary>
+    /// <summary>The deck background: the Prologue's ship zone and room, the spawn they stand on, and how much it's dimmed so they stand out.</summary>
     private const string DeckZone = "gulls-wager", DeckRoom = "deck", DeckSpot = "start";
     private static readonly Color DeckVeil = new Color(10, 12, 30) * 0.28f;
 
-    /// <summary>A grid thumbnail still being put together: a soft box that breathes.</summary>
+    /// <summary>A grid thumbnail still being built: a soft pulsing box.</summary>
     private const float WaitingPulse = 3f;
 
-    /// <summary>What the preview's doing, F stepping through them: its name under it, and how long an attack and a cast take before they go round again.</summary>
+    /// <summary>Preview actions that F cycles through: its label, and how long an attack and a cast last before looping.</summary>
     private enum PreviewAction { Standing, Walking, Attacking, Casting }
     private const float AttackSeconds = 1.6f, WindUpSeconds = 0.4f, StrikeSeconds = 0.75f;
     private const float CastSeconds = 2.2f, CastHeldSeconds = 1.4f;
 
-    /// <summary>The grid under the rows: how far below the last row, the gap between its items, the most across it, and its items' frames.</summary>
+    /// <summary>The option grid below the rows: offset from the last row, gap between items, max per line, and item frames.</summary>
     private const float DetailTop = 22f;
     private const int DetailGap = 6;
     private const int MostAcross = 14;
     private const int PickedFrame = 3, HoverFrame = 2;
 
-    /// <summary>The smallest a grid's items are drawn, a share of their size; and the room either side of a window of a longer grid, for how many more there are.</summary>
+    /// <summary>Minimum grid item scale (fraction of full size), and the side space in a windowed grid for the "more" counts.</summary>
     private const float LeastScale = 0.75f;
     private const int WindowArrows = 56;
     private static readonly Point ChipCell = new(44, 44), FaceCell = new(64, 64), NotchCell = new(56, 22);
 
     /// <summary>
-    /// They stand in the open deck between the name card and the panel, so nothing on their head (horns,
-    /// antlers, tall ears) goes behind the card, and a hand held out to cast (a dagger in it) stops short
-    /// of the panel. Their scores are written under the card, with who they
-    /// are; the preview's keys under their feet, no wider than the gap; each on a soft dark so it reads.
+    /// The sprite stands in the open deck between the name card and the panel, so nothing on their head
+    /// (horns, antlers, tall ears) goes behind the card and a hand held out to cast stops short of the
+    /// panel. Scores go under the card; the preview keys under their feet, no wider than the gap; each on
+    /// a soft dark backing.
     /// </summary>
     private const float ScoresBelow = 12f, PreviewKeysY = 846f, PreviewKeysWidth = 400f;
     private static readonly Rectangle UnderThem = new(485, 842, 360, 34);
     private const int UnderThemEnds = 40;
 
-    /// <summary>A colour row's swatch: its size, the gap after it, and its frame.</summary>
+    /// <summary>Color row swatch: size, gap after it, and frame.</summary>
     private static readonly Point ChipSize = new(28, 28);
     private const float ChipGap = 10f;
     private const int ChipFrame = 2;
 
-    /// <summary>A row's words: how far in from the plate's ends, the room for its name, the room for each arrow, and how big the name and what's picked are written (a share of the font).</summary>
+    /// <summary>Row text layout: inset from the plate ends, label width, arrow gap, and text scales for the label and value (fraction of the font).</summary>
     private const float RowEnds = 30f, RowLabelWidth = 150f, RowArrowGap = 24f;
     private const float RowLabelSize = 0.62f, RowValueSize = 0.78f;
     private static readonly Color ShadowColor = new Color(30, 14, 50) * 0.45f;
 
-    /// <summary>How long they face each way before turning, and how long a step takes.</summary>
+    /// <summary>How long they face each direction before turning, and the length of a step.</summary>
     private const float TurnSeconds = 2.2f;
     private const float StepSeconds = 0.14f;
 
-    /// <summary>The way they turn round: down, right, up, left, so it looks like turning on the spot.</summary>
+    /// <summary>Turn order: down, right, up, left, so it looks like turning in place.</summary>
     private static readonly Direction[] Turning = { Direction.Down, Direction.Right, Direction.Up, Direction.Left };
 
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.4);
@@ -185,34 +183,34 @@ public class CharacterCreationScreen : MenuScreen
     private readonly StringBuilder _name = new();
     private readonly List<(MenuEntry Row, string Label, Func<string> Value)> _rows = new();
 
-    /// <summary>What each row says is picked, written again whenever something changes (Refresh).</summary>
+    /// <summary>Each row's current value text, rewritten whenever something changes (Refresh).</summary>
     private readonly Dictionary<MenuEntry, string> _rowValue = new();
     private readonly List<List<MenuEntry>> _pages = new() { new(), new(), new(), new() };
 
-    /// <summary>Rows shown only sometimes, and when: the painted figure's with a painted face, the paperdoll's without.</summary>
+    /// <summary>Rows that are only sometimes shown, and when: painted sprite rows with a painted face, paperdoll rows without.</summary>
     private readonly Dictionary<MenuEntry, Func<bool>> _shownWhen = new();
 
-    /// <summary>The swatch each colour row has picked, drawn beside its value: null for as painted.</summary>
+    /// <summary>The selected swatch for each color row, drawn next to its value. Null means the original painted color.</summary>
     private readonly Dictionary<MenuEntry, Func<Color?>> _chips = new();
 
-    /// <summary>The grid each row shows under the rows while it's picked.</summary>
+    /// <summary>The option grid each row shows below the rows while it's selected.</summary>
     private readonly Dictionary<MenuEntry, Detail> _details = new();
 
-    /// <summary>The painted figure on the deck, a walker like the rooms', with its feet on FigureFeet.</summary>
+    /// <summary>The painted sprite on the deck, a walker like in rooms, with its feet at FigureFeet.</summary>
     private readonly WalkerSprite _preview = new() { Facing = Direction.Right };
 
-    /// <summary>The figure being shown, the one it's fading in over (or null), and how far it's faded in.</summary>
+    /// <summary>The sprite being shown, the one it's fading in over (or null), and the fade progress.</summary>
     private ImportedFigure _shown, _leaving;
     private float _fade = 1f;
 
-    /// <summary>Where each row on the tab ends up, and how long since the tab's rows came in.</summary>
+    /// <summary>Each row's target position on the tab, and time since the tab's rows started animating in.</summary>
     private readonly Dictionary<MenuEntry, Vector2> _rowAt = new();
     private float _rowsClock = RowsInSeconds;
 
-    /// <summary>Whether the mouse is on the name box.</summary>
+    /// <summary>Whether the mouse is over the name box.</summary>
     private bool _onNameBox;
 
-    /// <summary>F: the preview's next action. R: turning it round.</summary>
+    /// <summary>F cycles the preview action. R turns it around.</summary>
     private readonly InputAction _nextAction = new(new[] { Buttons.Y }, new[] { Keys.F }, true);
     private readonly InputAction _turnRound = new(new[] { Buttons.X }, new[] { Keys.R }, true);
 
@@ -220,21 +218,21 @@ public class CharacterCreationScreen : MenuScreen
     private float _actionClock;
     private bool _comparing;
 
-    /// <summary>The row whose grid is showing (the last one picked on this tab that has one), and the item the mouse is on in it, or -1.</summary>
+    /// <summary>The row whose grid is showing (the last selected row on this tab that has one), and the grid item under the mouse, or -1.</summary>
     private MenuEntry _detailRow;
     private int _hovered = -1;
 
-    /// <summary>Where the last row on the tab ends, which the grid goes under.</summary>
+    /// <summary>Y where the last row on the tab ends; the grid goes below it.</summary>
     private float _rowsBottom;
 
     /// <summary>
-    /// What a row shows under the rows while it's picked: a grid of the Count things it can be, each
-    /// Size and drawn by DrawItem (its box, its number, the alpha), Current framed, and any clicked
-    /// picked (Pick); Name is an item's name, for the note while the mouse is on it.
+    /// The option grid a row shows while selected: Count items of Size each, drawn by DrawItem (box,
+    /// index, alpha), with Current framed, and Pick called on a click. Name gives an item's name for the
+    /// hover note.
     /// </summary>
     private sealed record Detail(int Count, Func<int> Current, Action<int> Pick, Point Size, Action<SpriteBatch, Rectangle, int, float> DrawItem, Func<int, string> Name)
     {
-        /// <summary>Whether its items are one bar (a slider's notches): all on one line, narrowed to fit, never wrapped or windowed.</summary>
+        /// <summary>Whether the items form one bar (slider notches): all on one line, narrowed to fit, never wrapped or windowed.</summary>
         public bool OneLine { get; init; }
     }
     private readonly List<MenuEntry> _tabs = new();
@@ -253,9 +251,9 @@ public class CharacterCreationScreen : MenuScreen
     private string _status;
     private float _noteY;
 
-    /// <summary>Starts a new game in a slot: the Prologue's first card, then the creation screen for you.</summary>
+    /// <summary>Starts a new game in a slot: the Prologue's first card, then character creation for you.</summary>
     /// <param name="screens">The screen manager.</param>
-    /// <param name="slot">The slot the game's going in.</param>
+    /// <param name="slot">The save slot for the game.</param>
     public static void Begin(ScreenManager screens, int slot)
     {
         SaveData game = SaveData.NewGame(Origins.Create(Origins.You), Origins.Create(Origins.SoulBound));
@@ -265,10 +263,10 @@ public class CharacterCreationScreen : MenuScreen
         screens.AddScreen(card);
     }
 
-    /// <summary>Builds a row for each part of them, the tabs and the three buttons.</summary>
-    /// <param name="slot">The slot the game's going in.</param>
+    /// <summary>Builds the rows for each part of the character, the tabs, and the three buttons.</summary>
+    /// <param name="slot">The save slot for the game.</param>
     /// <param name="game">The new game, which this pass changes.</param>
-    /// <param name="soulBound">Whether it's the Soul-Bound being made, not you.</param>
+    /// <param name="soulBound">Whether this pass makes the Soul-Bound instead of you.</param>
     public CharacterCreationScreen(int slot, SaveData game, bool soulBound)
     {
         _slot = slot;
@@ -298,9 +296,9 @@ public class CharacterCreationScreen : MenuScreen
         _classRow = AddRow(0, "CLASS", () => ClassCatalog.Get(_member.Class).Name.ToUpperInvariant());
         _classRow.Adjusted += step => SetClass(Step(_member.Class, step));
 
-        // CHARACTER: the face, and its skin, hair and eyes. ARMOR: the Base and Trim whatever they wear
-        // is dyed, and whether the helm and the cape show. With a painted face they're the painted
-        // figure's swatches; with the drawn one, the paperdoll's own rows.
+        // LOOK: the face, skin, hair and eyes. ARMOR: Base and Trim dye for their gear, and whether the
+        // helm and cape show. With a painted face these are the painted sprite's swatches; with the drawn
+        // face, the paperdoll's own rows.
         Func<bool> painted = () => Painted, drawn = () => !Painted;
         if (PartCatalog.PlayerFaces.Count > 0)
         {
@@ -329,8 +327,8 @@ public class CharacterCreationScreen : MenuScreen
         Adjustable(1, "HAIR COLOUR", () => _member.Look.HairColour, v => _member.Look.HairColour = v, LookOptions.HairColours, drawn);
         Adjustable(1, "BEARD", () => _member.Look.Beard, v => _member.Look.Beard = v, Names(LookOptions.Beards), drawn);
 
-        // FEATURES: what's worn on or about the head, with a painted face: a beard (the man's), earrings,
-        // something on the face, marks, a people's ears and horns.
+        // EXTRAS: things on or around the head, with a painted face: beard (men only), earrings, face
+        // items, marks, and race ears and horns.
         foreach ((string kind, string label, _, _, _, bool manOnly) in PartCatalog.ExtraKinds)
             ExtraRow(kind, label, manOnly, painted);
 
@@ -356,7 +354,7 @@ public class CharacterCreationScreen : MenuScreen
         AddButton("BEGIN", Palette.Torch, Confirm);
         AddButton("BACK", Palette.Ember, Back);
 
-        // Every entry goes in now, so MenuScreen loads them all; ShowPage keeps just one tab's.
+        // Add every entry now so MenuScreen loads them all; ShowPage keeps just one tab's.
         foreach (MenuEntry tab in _tabs) MenuEntries.Add(tab);
         foreach (List<MenuEntry> page in _pages)
             foreach (MenuEntry row in page) MenuEntries.Add(row);
@@ -365,7 +363,7 @@ public class CharacterCreationScreen : MenuScreen
         SetClass(_member.Class);
     }
 
-    /// <summary>Loads the paperdoll, bakes them, lays the rows out, and starts listening for typing.</summary>
+    /// <summary>Loads the paperdoll, bakes the sprite, lays out the rows, and starts listening for typing.</summary>
     public override void Activate()
     {
         base.Activate();
@@ -384,7 +382,7 @@ public class CharacterCreationScreen : MenuScreen
         ScreenManager.Game.Window.TextInput += OnTextInput;
     }
 
-    /// <summary>Stops listening for typing and lets go of the baked sheet.</summary>
+    /// <summary>Stops listening for typing and releases the baked sheet.</summary>
     public override void Unload()
     {
         ScreenManager.Game.Window.TextInput -= OnTextInput;
@@ -393,7 +391,7 @@ public class CharacterCreationScreen : MenuScreen
         base.Unload();
     }
 
-    /// <summary>The ship's deck behind them: its room, the camera on it so where they stand is under FigureFeet, and its light.</summary>
+    /// <summary>Loads the ship deck background: its room, the camera placed so their spot is under FigureFeet, and its lighting.</summary>
     private void LoadDeck()
     {
         RoomDefinition room = ZoneCatalog.Get(DeckZone).Room(DeckRoom);
@@ -406,9 +404,7 @@ public class CharacterCreationScreen : MenuScreen
         _camera.SnapTo(new Vector2(spot.X + (half - FigureFeet.X) / ZoneCatalog.RoomScale, ZoneCatalog.RoomHeight / 2f));
     }
 
-    /// <summary>While a name's being typed the menu doesn't move (WASD are letters too); otherwise Q and E change the tab, and the rest is a menu.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="input">The input this frame.</param>
+    /// <summary>While typing a name the menu doesn't move (WASD are letters too). Otherwise Q and E change the tab, and the rest is normal menu input.</summary>
     public override void HandleInput(GameTime gameTime, InputState input)
     {
         if (_busy) return;
@@ -434,7 +430,7 @@ public class CharacterCreationScreen : MenuScreen
         if (_turnRound.Occurred(input)) _preview.Facing = _preview.Facing == Direction.Right ? Direction.Left : Direction.Right;
         _comparing = input.IsKeyPressed(Keys.V);
 
-        // The grid under the rows: the mouse on an item lights it, and a click picks it.
+        // The option grid: hovering an item highlights it, clicking picks it.
         _hovered = -1;
         if (ShownDetail() is Detail detail)
         {
@@ -453,7 +449,7 @@ public class CharacterCreationScreen : MenuScreen
         if (SelectedEntry < MenuEntries.Count && _details.ContainsKey(MenuEntries[SelectedEntry])) _detailRow = MenuEntries[SelectedEntry];
     }
 
-    /// <summary>F, or a click on them: the preview walks, then attacks, then casts, then stands again.</summary>
+    /// <summary>F, or clicking the sprite: cycles the preview through walk, attack, cast, and back to standing.</summary>
     private void NextAction()
     {
         _action = (PreviewAction)(((int)_action + 1) % Enum.GetValues<PreviewAction>().Length);
@@ -461,22 +457,20 @@ public class CharacterCreationScreen : MenuScreen
         Audio?.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Where the preview stands, to click on.</summary>
+    /// <summary>The preview's clickable area.</summary>
     private static Rectangle FigureBox() =>
         new((int)FigureFeet.X - PaintedHeight / 3, (int)FigureFeet.Y - PaintedHeight, PaintedHeight * 2 / 3, PaintedHeight);
 
-    /// <summary>The grid showing under the rows, or null: the one for the row last picked on this tab, if it's there.</summary>
+    /// <summary>The option grid showing below the rows, or null: the one for the last selected row on this tab, if there is one.</summary>
     private Detail ShownDetail() =>
         _detailRow is not null && MenuEntries.Contains(_detailRow) && _details.TryGetValue(_detailRow, out Detail detail) ? detail : null;
 
     /// <summary>
-    /// Where each of a grid's items goes, centred under the rows, as even as they'll go: on as many
-    /// lines as let its items be biggest, no more than MostAcross full-size on a line, and shrunk when
-    /// it has more than fit full-size between the last row and the buttons, the widest as wide as the
-    /// rows. It's never shrunk below LeastScale: a grid with more than fit at that size (fifty
-    /// hairstyles) shows a window of as many as do, round the one picked, and the rest are empty
-    /// boxes (Rectangle.Empty), not drawn. Returns the boxes, and how many are hidden before the
-    /// window and after it.
+    /// Lays out a grid's items centered below the rows, as evenly as possible: on however many lines makes
+    /// the items biggest, at most MostAcross full-size per line, shrunk if there are more than fit between
+    /// the last row and the buttons. Never shrunk below LeastScale; a grid with too many (fifty hairstyles)
+    /// shows a window around the selected one, and the rest are Rectangle.Empty and not drawn. Returns the
+    /// boxes and how many are hidden before and after the window.
     /// </summary>
     private (Rectangle[] Boxes, int Before, int After) DetailBoxes(Detail detail)
     {
@@ -496,12 +490,12 @@ public class CharacterCreationScreen : MenuScreen
             return best;
         }
 
-        // As many as fit at LeastScale, if not all of them: a window round the one picked.
+        // If they don't all fit at LeastScale, show a window around the selected one.
         int shown = detail.Count, first = 0;
         (int Lines, float Scale) layout = Layout(shown);
         if (detail.OneLine)
         {
-            // A slider's notches: one bar across, each as wide as there's room for and as tall as it is.
+            // Slider notches: one bar across, each as wide as fits and as tall as its size.
             int wide = Math.Max(4, Math.Min(detail.Size.X, (RowSize.X - (shown - 1) * DetailGap) / shown));
             var bar = new Rectangle[detail.Count];
             float across = shown * wide + (shown - 1) * DetailGap, start = OptionsPanel.Center.X - across / 2f;
@@ -530,9 +524,9 @@ public class CharacterCreationScreen : MenuScreen
         return (boxes, first, detail.Count - first - shown);
     }
 
-    /// <summary>Runs the clock they walk and turn by, and the pier's sway behind the Soul-Bound.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
-    /// <param name="otherScreenHasFocus">Whether a screen above has the input.</param>
+    /// <summary>Updates the walk and turn timer, and the pier's sway behind the Soul-Bound.</summary>
+    /// <param name="gameTime">Frame time.</param>
+    /// <param name="otherScreenHasFocus">Whether a screen above has input focus.</param>
     /// <param name="coveredByOtherScreen">Whether a non-popup screen is on top.</param>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
@@ -566,8 +560,8 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// The figure to show: the one for how they look now if it's been put together, faded in over the
-    /// last; till it is, the last one stays.
+    /// Picks the sprite to show: the one for their current look once it's built, faded in over the last.
+    /// Until then the last one stays.
     /// </summary>
     private void UpdateFigure(float seconds)
     {
@@ -576,7 +570,7 @@ public class CharacterCreationScreen : MenuScreen
         if (FigureOf(outfit) is ImportedFigure ready && ready != _shown)
         {
             _leaving = _shown;
-            // Tagged as who's being made, so their ChatGPT hero sprite (PeopleArt) is drawn if there is one.
+            // Tagged with who's being made, so their ChatGPT hero sprite (PeopleArt) is used if there is one.
             _shown = PeopleArt.Tagged(ready, _member);
             _fade = _leaving is null ? 1f : 0f;
         }
@@ -586,13 +580,13 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// The figure for an outfit, once it's put together: the big painted one, or in the pixel look the
-    /// one a room draws (the pixel kit's), which DrawPreview blows up with hard edges.
+    /// The sprite for an outfit once it's built: the large painted one, or in the pixel look the room
+    /// sprite (from the pixel kit), which DrawPreview scales up with hard edges.
     /// </summary>
     private static ImportedFigure FigureOf(Outfit outfit) =>
         ArtSettings.Pixel && PartCatalog.Of(outfit) is ImportedFigure { Pixel: not null } room ? room : PartCatalog.LargeWhenReady(outfit, PaintedHeight);
 
-    /// <summary>The tab's rows rising into place and fading in, eased.</summary>
+    /// <summary>Animates the tab's rows rising into place and fading in, eased.</summary>
     private void UpdateRows(float seconds)
     {
         _rowsClock = MathF.Min(RowsInSeconds, _rowsClock + seconds);
@@ -600,24 +594,23 @@ public class CharacterCreationScreen : MenuScreen
         foreach ((MenuEntry row, Vector2 at) in _rowAt) row.Plate.Center = at + new Vector2(0f, rise);
     }
 
-    /// <summary>A smooth ease out, 0 to 1.</summary>
+    /// <summary>A smooth ease-out, 0 to 1.</summary>
     private static float Eased(float t)
     {
         t = MathHelper.Clamp(t, 0f, 1f);
         return 1f - (1f - t) * (1f - t) * (1f - t);
     }
 
-    /// <summary>Whether they're shown as their painted figure (a painted face that makes one), not the paperdoll.</summary>
+    /// <summary>Whether they're shown as their painted sprite (a painted face that can build one) instead of the paperdoll.</summary>
     private bool ShowsPainted => Painted && !PartCatalog.CantMake(PartCatalog.OutfitOf(_member), PaintedHeight);
 
-    /// <summary>Draws the deck behind them, the card, them, the panel, the headings and the note, then the rows.</summary>
-    /// <param name="gameTime">The frame's timing.</param>
+    /// <summary>Draws the deck background, the card, the sprite, the panel, headings and note, then the rows.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
 
-        // 1. The ship's deck, its sky and sea and lanterns moving, dimmed a little so they stand out.
+        // 1. The ship deck with its moving sky, sea and lanterns, dimmed a bit so the character stands out.
         if (_deck is not null)
         {
             Color tint = Color.Lerp(Color.Black, _deckTint, alpha);
@@ -628,7 +621,7 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), DeckVeil * alpha);
         spriteBatch.End();
 
-        // 2. Them, standing on the deck, the shadow under them (the glow squashed flat, so smoothed).
+        // 2. The character on the deck with the shadow under them (the glow texture squashed flat, so smoothed).
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         spriteBatch.Draw(_glow, new Rectangle((int)FigureFeet.X - ShadowSize.X / 2, (int)FigureFeet.Y - ShadowSize.Y / 2,
             ShadowSize.X, ShadowSize.Y), ShadowColor * alpha);
@@ -641,7 +634,7 @@ public class CharacterCreationScreen : MenuScreen
             spriteBatch.End();
         }
 
-        // 3. The card, with their face and the name box, and the panel down the right.
+        // 3. The card with their face and the name box, and the panel on the right.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         _panel.Draw(spriteBatch, NameCard, alpha);
         _panel.Draw(spriteBatch, OptionsPanel, alpha);
@@ -662,7 +655,7 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.End();
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         if (_preview.DrawsArt) Text.DrawBacking(spriteBatch, _glow, UnderThem, UnderThemEnds, Palette.Ink * (0.9f * alpha));
-        // Under the card: their scores, and under those the Soul-Bound's line.
+        // Under the card: their scores, and under those the Soul-Bound line.
         float scoresY = NameCard.Bottom + ScoresBelow, lineY = scoresY + _detailFont.LineSpacing + 6f;
         float scoresWidth = MathF.Min(NameCard.Width - SoulBoundInset * 2f, _detailFont.MeasureString(Scores()).X);
         Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)scoresY - 4, (int)scoresWidth + 12, _detailFont.LineSpacing + 8),
@@ -692,7 +685,7 @@ public class CharacterCreationScreen : MenuScreen
             (_status is null ? Palette.Note : Palette.Ember) * alpha, Palette.FormShadow * alpha, centred: true, width: RowSize.X);
         spriteBatch.End();
 
-        // The rows, a tab's coming in faded as they rise into place; the tabs and buttons as they are.
+        // The rows (a new tab's rows fade in as they rise into place); tabs and buttons as normal.
         float rowsIn = Eased(_rowsClock / RowsInSeconds);
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
         foreach (MenuEntry entry in MenuEntries)
@@ -709,15 +702,15 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// Their painted figure on the deck: the walker, put together big in what they're wearing and dyed
-    /// as they are (as painted while V's held), drawn at a room's scale so it moves as it will there;
-    /// a new one fading in over the last. Nothing till the first is put together.
+    /// Draws the painted sprite on the deck: the walker, built large in their gear and dye (original colors
+    /// while V is held), drawn at room scale so it moves like it will in rooms. A new one fades in over the
+    /// last. Draws nothing until the first is built.
     /// </summary>
     private void DrawPreview(SpriteBatch spriteBatch, float alpha)
     {
         if (_shown is not { HasBody: true }) return;
 
-        // A room's pixel figure is blown up a whole number of times, hard-edged, to about the painted one's height.
+        // The room's pixel sprite is scaled up by a whole number with hard edges, to about the painted height.
         bool pixel = _shown.Pixel is not null && ArtSettings.Pixel;
         float scale = ZoneCatalog.RoomScale * (pixel ? PixelZoom : 1f);
         _preview.Position = FigureFeet / scale;
@@ -734,7 +727,7 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.End();
     }
 
-    /// <summary>The name box: a deep enamel well, framed in gold while it's being typed in or the mouse is on it.</summary>
+    /// <summary>Draws the name box: a deep enamel well, with a gold frame while typing or hovered.</summary>
     private void DrawNameBox(SpriteBatch spriteBatch, float alpha)
     {
         spriteBatch.Draw(ScreenManager.BlankTexture, NameBox, Palette.EnamelDeep * (0.92f * alpha));
@@ -742,7 +735,7 @@ public class CharacterCreationScreen : MenuScreen
         Frame(spriteBatch, NameBox, _typing ? 3 : 2, frame * alpha);
     }
 
-    /// <summary>The name in its box, a blinking caret after it while it's being typed; the placeholder in it while it's empty.</summary>
+    /// <summary>Draws the name in its box with a blinking caret while typing, or the placeholder when it's empty.</summary>
     private void DrawName(SpriteBatch spriteBatch, float alpha)
     {
         string name = Typed();
@@ -762,14 +755,14 @@ public class CharacterCreationScreen : MenuScreen
         }
     }
 
-    /// <summary>The preview's keys under it: what F does next, turning, and comparing.</summary>
+    /// <summary>The preview key hints below it: what F does next, turning, and comparing.</summary>
     private string PreviewKeys() =>
         "F  " + _action.ToString().ToUpperInvariant() + "   ·   R  TURN   ·   V  " + (_comparing ? "AS PAINTED" : "COMPARE");
 
-    /// <summary>The name of the item the mouse is on in the grid, for the note; null if it's on none.</summary>
+    /// <summary>Name of the grid item under the mouse, for the note; null if none.</summary>
     private string HoveredName() => _hovered >= 0 && ShownDetail() is Detail detail ? "CLICK  ·  " + detail.Name(_hovered) : null;
 
-    /// <summary>The grid under the rows: each item, the one picked framed bright and the one the mouse is on framed pale.</summary>
+    /// <summary>Draws the option grid: each item, the selected one with a bright frame and the hovered one with a pale frame.</summary>
     private void DrawDetail(SpriteBatch spriteBatch, float alpha)
     {
         if (ShownDetail() is not Detail detail) return;
@@ -786,7 +779,7 @@ public class CharacterCreationScreen : MenuScreen
             if (i == current) Frame(spriteBatch, box, PickedFrame, Palette.Torch * alpha);
             else if (i == _hovered) Frame(spriteBatch, box, HoverFrame, Palette.Bone * alpha);
         }
-        // A window of a longer grid: how many more there are either side of it.
+        // A windowed grid: how many more there are on each side.
         float middle = shown.Center.Y - _detailFont.LineSpacing / 2f;
         if (before > 0)
             Text.Draw(spriteBatch, _detailFont, "< " + before, shown.Left - WindowArrows / 2f, middle,
@@ -796,7 +789,7 @@ public class CharacterCreationScreen : MenuScreen
                 Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
     }
 
-    /// <summary>A frame round a box, drawn inside it.</summary>
+    /// <summary>Draws a frame inside a box.</summary>
     private void Frame(SpriteBatch spriteBatch, Rectangle box, int thickness, Color colour)
     {
         Texture2D blank = ScreenManager.BlankTexture;
@@ -806,11 +799,9 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.Draw(blank, new Rectangle(box.Right - thickness, box.Y, thickness, box.Height), colour);
     }
 
-    /// <summary>A face in the PORTRAIT grid: the paperdoll's for DRAWN, then each painted face as it is.</summary>
     /// <summary>
-    /// The HAIR row: what's on their head when nothing's worn there, hair and helm being one slot.
-    /// Their face's own hair (the one painted with it), none, or any of the painted player hairs;
-    /// its grid shows them wearing each.
+    /// The HAIR row: what's on their head when nothing is worn there (hair and helm share a slot). Their
+    /// face's own painted hair, none, or any painted player hair; the grid shows them wearing each.
     /// </summary>
     private void HairRow(Func<bool> painted)
     {
@@ -836,9 +827,8 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// A FEATURES row: one kind of extra (PartCatalog.ExtraKinds), none or any painted one of it, by
-    /// its card's name; its grid shows them wearing each. A man's-only kind (a beard) shows only with
-    /// a man's face.
+    /// An EXTRAS row for one kind of extra (PartCatalog.ExtraKinds): none or any painted one, by its card
+    /// name; the grid shows them wearing each. Men-only kinds (beards) only show with a male face.
     /// </summary>
     private void ExtraRow(string kind, string label, bool manOnly, Func<bool> painted)
     {
@@ -846,8 +836,8 @@ public class CharacterCreationScreen : MenuScreen
         if (extras.Count == 0) return;
         var names = new List<string> { "NONE" };
         foreach (string id in extras) names.Add(PartCatalog.NameOf(id) ?? id.ToUpperInvariant());
-        // What they have of this kind: the one picked, or with none picked the one their recipe gives
-        // them (the default woman's freckles), so the row never says NONE over something that's worn.
+        // What they have of this kind: the selected one, or if none is selected, the one their recipe
+        // gives (the default woman's freckles), so the row never says NONE over something they're wearing.
         int Get()
         {
             if (_member.Look.Extras is { } picked && picked.TryGetValue(kind, out string id))
@@ -872,7 +862,7 @@ public class CharacterCreationScreen : MenuScreen
         }, index => names[index]);
     }
 
-    /// <summary>Whether their painted face is one of the men's (a beard is the man's).</summary>
+    /// <summary>Whether their painted face is a male one (beards are men only).</summary>
     private bool OnMan => _member.Look.Portrait is string face && face.StartsWith("face-m", StringComparison.Ordinal);
 
     private void DrawFace(SpriteBatch spriteBatch, Rectangle box, int index, float alpha)
@@ -885,7 +875,7 @@ public class CharacterCreationScreen : MenuScreen
         DrawThumbnail(spriteBatch, PartCatalog.OutfitForFace(_member.Id, PartCatalog.PlayerFaces[index - 1]), box, alpha);
     }
 
-    /// <summary>A grid's thumbnail of an outfit if it's been put together; till then a soft box that breathes.</summary>
+    /// <summary>Draws an outfit's grid thumbnail once it's built; until then a soft pulsing box.</summary>
     private void DrawThumbnail(SpriteBatch spriteBatch, Outfit outfit, Rectangle box, float alpha)
     {
         if (PartCatalog.ThumbnailWhenReady(outfit, box.Size) is Texture2D thumbnail)
@@ -897,7 +887,7 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.Bone * (breath * alpha));
     }
 
-    /// <summary>A swatch in a colour grid: its colour, or for AS PAINTED an empty one struck through.</summary>
+    /// <summary>Draws a swatch in a color grid: its color, or for AS PAINTED an empty box with a line through it.</summary>
     private void DrawSwatch(SpriteBatch spriteBatch, Rectangle box, Color? colour, float alpha)
     {
         if (colour is Color c)
@@ -911,7 +901,7 @@ public class CharacterCreationScreen : MenuScreen
             new Vector2(0.5f, 0.5f), new Vector2(across - 6f, 3f), SpriteEffects.None, 0f);
     }
 
-    /// <summary>Each colour row's swatch at its right end, framed: the colour picked, or an empty frame for as painted.</summary>
+    /// <summary>Draws each color row's swatch with a frame: the selected color, or an empty frame for as painted.</summary>
     private void DrawRows(SpriteBatch spriteBatch, float alpha)
     {
         foreach ((MenuEntry row, string label, Func<string> value) in _rows)
@@ -930,7 +920,7 @@ public class CharacterCreationScreen : MenuScreen
             to -= RowArrowGap;
             if (_chips.TryGetValue(row, out Func<Color?> chip))
             {
-                // A colour row's swatch, in its own place before the name, so no name runs under it.
+                // The color row's swatch gets its own spot before the name, so no name runs under it.
                 var box = new Rectangle((int)from, (int)(middle - ChipSize.Y / 2f), ChipSize.X, ChipSize.Y);
                 spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.FormShadow * fade);
                 var inside = new Rectangle(box.X + ChipFrame, box.Y + ChipFrame, box.Width - ChipFrame * 2, box.Height - ChipFrame * 2);
@@ -941,7 +931,7 @@ public class CharacterCreationScreen : MenuScreen
         }
     }
 
-    /// <summary>A row's words, no bigger than `size` of the font and shrunk to fit `most` across, about a line's middle: from x (-1), centred on it (0) or ending at it (1).</summary>
+    /// <summary>Draws a row's text, at most `size` of the font and shrunk to fit `most` wide, centered vertically on a line: starting at x (-1), centered on it (0), or ending at it (1).</summary>
     private void RowText(SpriteBatch spriteBatch, string text, float x, float middle, float most, float size, Color colour, float fade, int align)
     {
         if (string.IsNullOrEmpty(text)) return;
@@ -952,10 +942,10 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.DrawString(_font, text, at, colour, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Escape is the same as BACK.</summary>
+    /// <summary>Escape works like BACK.</summary>
     protected override void OnCancel() => Back();
 
-    /// <summary>For the proof run: types a name, the way a player would.</summary>
+    /// <summary>For the proof run: types a name like a player would.</summary>
     /// <param name="name">The name.</param>
     internal void ProofType(string name)
     {
@@ -963,9 +953,9 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>For the proof run: a look and a class, as if they'd been picked row by row.</summary>
-    /// <param name="look">How they look.</param>
-    /// <param name="classId">Their class.</param>
+    /// <summary>For the proof run: sets a look and class as if picked row by row.</summary>
+    /// <param name="look">The look.</param>
+    /// <param name="classId">The class.</param>
     internal void ProofLook(CharacterLook look, ClassId classId)
     {
         _member.Look = look;
@@ -973,20 +963,20 @@ public class CharacterCreationScreen : MenuScreen
         ShowPage(_page);
     }
 
-    /// <summary>For the proof run: the Soul-Bound's pronouns, as if they'd been picked on their row.</summary>
+    /// <summary>For the proof run: sets the Soul-Bound's pronouns as if picked on their row.</summary>
     internal void ProofPronouns(Pronouns pronouns)
     {
         _member.Pronouns = pronouns;
         Refresh();
     }
 
-    /// <summary>For the proof run: one of the tabs.</summary>
+    /// <summary>For the proof run: switches to a tab.</summary>
     internal void ProofPage(int page) => ShowPage(page);
 
-    /// <summary>For the proof run: a height and a build, as if stepped to on their rows, and the tab's row picked whose grid shows.</summary>
-    /// <param name="height">The height's step.</param>
-    /// <param name="build">The build's step.</param>
-    /// <param name="row">Which row of the tab, from the top.</param>
+    /// <summary>For the proof run: sets height and build as if stepped to on their rows, and selects the tab row whose grid shows.</summary>
+    /// <param name="height">Height step.</param>
+    /// <param name="build">Build step.</param>
+    /// <param name="row">Row index on the tab, from the top.</param>
     internal void ProofShape(int height, int build, int row)
     {
         _member.Look.HeightStep = height;
@@ -996,7 +986,7 @@ public class CharacterCreationScreen : MenuScreen
         if (_details.ContainsKey(MenuEntries[SelectedEntry])) _detailRow = MenuEntries[SelectedEntry];
     }
 
-    /// <summary>For the tour: the preview plays one of the game's clips by name (kneel, sit), held at its end, and a shot waits for it to get there.</summary>
+    /// <summary>For the tour: the preview plays a game clip by name (kneel, sit), held at its end, and a screenshot waits for it.</summary>
     internal void ProofClip(string name)
     {
         _action = PreviewAction.Standing;
@@ -1005,10 +995,10 @@ public class CharacterCreationScreen : MenuScreen
         _proofHold = (int)MathF.Ceiling(_preview.PlayClip(name) * 60f) + 20;
     }
 
-    /// <summary>Frames left before a clip the tour asked for has played through.</summary>
+    /// <summary>Frames left before a clip the tour asked for finishes.</summary>
     private int _proofHold;
 
-    /// <summary>For the proof run: the preview walking (1), attacking (2) or casting (3), as if F had been pressed till it was.</summary>
+    /// <summary>For the proof run: sets the preview to walking (1), attacking (2) or casting (3), as if F had been pressed enough times.</summary>
     internal void ProofPreview(int action)
     {
         _action = (PreviewAction)action;
@@ -1018,10 +1008,10 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>For the proof run: BEGIN.</summary>
     internal void ProofBegin() => Confirm();
 
-    // The tour (LegendQuestGame's --tour): every row and every one of its options, picked the way a
-    // player's keys and clicks pick them, to look at each.
+    // The tour (LegendQuestGame's --tour): picks every row and every option the way a player's keys
+    // and clicks would, to look at each.
 
-    /// <summary>For the tour: how many rows the tab's showing.</summary>
+    /// <summary>For the tour: how many rows the tab is showing.</summary>
     internal int ProofRowCount => MenuEntries.Count - _tabs.Count - _buttons.Count;
 
     /// <summary>For the tour: a shown row's label (HAIR, BEARD), or null past the last.</summary>
@@ -1034,7 +1024,7 @@ public class CharacterCreationScreen : MenuScreen
         return null;
     }
 
-    /// <summary>For the tour: where a row's shown on the tab by its label, or -1 if it isn't.</summary>
+    /// <summary>For the tour: a row's index on the tab by its label, or -1 if it isn't shown.</summary>
     internal int ProofFindRow(string label)
     {
         for (int row = 0; row < ProofRowCount; row++)
@@ -1042,11 +1032,11 @@ public class CharacterCreationScreen : MenuScreen
         return -1;
     }
 
-    /// <summary>For the tour: how many things a row's grid offers, or -1 for a row with no grid.</summary>
+    /// <summary>For the tour: how many options a row's grid has, or -1 for a row with no grid.</summary>
     internal int ProofOptionCount(int row) =>
         row >= 0 && row < ProofRowCount && _details.TryGetValue(MenuEntries[_tabs.Count + row], out Detail detail) ? detail.Count : -1;
 
-    /// <summary>For the tour: an item of a row's grid, as if it had been clicked.</summary>
+    /// <summary>For the tour: picks a grid item as if it were clicked.</summary>
     internal void ProofPick(int row, int index)
     {
         if (row < 0 || row >= ProofRowCount) return;
@@ -1059,7 +1049,7 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>For the tour: a row stepped left or right, as if by the arrow keys.</summary>
+    /// <summary>For the tour: steps a row left or right, as if by the arrow keys.</summary>
     internal void ProofAdjust(int row, int step)
     {
         if (row < 0 || row >= ProofRowCount) return;
@@ -1076,7 +1066,7 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>For the tour: R, turning them to face the other way.</summary>
     internal void ProofTurn() => _preview.Facing = _preview.Facing == Direction.Right ? Direction.Left : Direction.Right;
 
-    /// <summary>For the tour: whether the figure for how they look now is up and faded in, so a shot shows it.</summary>
+    /// <summary>For the tour: whether the sprite for the current look is built and faded in, so a screenshot shows it.</summary>
     internal bool ProofSettled
     {
         get
@@ -1088,7 +1078,7 @@ public class CharacterCreationScreen : MenuScreen
         }
     }
 
-    /// <summary>A row with a value between arrows, on a tab.</summary>
+    /// <summary>Adds a row with a value between arrows, on a tab.</summary>
     private MenuEntry AddRow(int page, string label, Func<string> value)
     {
         var row = new MenuEntry(string.Empty, Palette.Torch, RowSize);
@@ -1097,7 +1087,7 @@ public class CharacterCreationScreen : MenuScreen
         return row;
     }
 
-    /// <summary>A row that steps through a list, wrapping round, shown always or only when `shown` says.</summary>
+    /// <summary>Adds a row that cycles through a list, wrapping around, shown always or only when `shown` says.</summary>
     private MenuEntry Adjustable(int page, string label, Func<int> get, Action<int> set, IReadOnlyList<string> names, Func<bool> shown = null)
     {
         MenuEntry row = AddRow(page, label, () => names[LookOptions.Wrap(get(), names.Count)]);
@@ -1110,7 +1100,7 @@ public class CharacterCreationScreen : MenuScreen
         return row;
     }
 
-    /// <summary>A row of swatches: AS PAINTED, then each in the list, with the one picked drawn beside its name.</summary>
+    /// <summary>Adds a swatch row: AS PAINTED, then each in the list, with the selected one drawn next to the name.</summary>
     private void Swatch(int page, string label, Func<int> get, Action<int> set, IReadOnlyList<Swatches.Swatch> list, Func<bool> shown)
     {
         var names = new string[list.Count + 1];
@@ -1122,8 +1112,8 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// A row that steps a number between two ends, not wrapping round, written as a share of the
-    /// recipe's (100% in the middle); its grid is a notch for each step, lit up to the one it's on.
+    /// Adds a row that steps a number between two limits without wrapping, shown as a percent of the
+    /// recipe's value (100% in the middle). Its grid is a notch per step, lit up to the current one.
     /// </summary>
     private void Slider(int page, string label, Func<int> get, Action<int> set, int least, int most, float perStep, Func<bool> shown)
     {
@@ -1145,7 +1135,7 @@ public class CharacterCreationScreen : MenuScreen
             }, index => Name(least + index)) { OneLine = true };
     }
 
-    /// <summary>One of the buttons along the bottom.</summary>
+    /// <summary>Adds one of the bottom buttons.</summary>
     private void AddButton(string label, Color accent, Action picked)
     {
         var button = new MenuEntry(label, accent, ButtonSize);
@@ -1154,11 +1144,11 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// Shows one tab's rows that are shown now, laid down the panel, with the tabs above them and the
-    /// buttons below. The other tabs' rows, and this one's that aren't shown, are left out.
+    /// Shows one tab's currently visible rows down the panel, with the tabs above and buttons below.
+    /// Other tabs' rows, and this tab's hidden rows, are left out.
     /// </summary>
     /// <param name="page">The tab.</param>
-    /// <param name="keep">A row to keep selected, when its change shows or hides others; otherwise the first row is.</param>
+    /// <param name="keep">A row to keep selected when its change shows or hides others; otherwise the first row is selected.</param>
     private void ShowPage(int page, MenuEntry keep = null)
     {
         if (page != _page || _rowAt.Count == 0) _rowsClock = 0f;
@@ -1182,7 +1172,7 @@ public class CharacterCreationScreen : MenuScreen
         int kept = keep is null ? -1 : MenuEntries.IndexOf(keep);
         SelectedEntry = kept >= 0 ? kept : _tabs.Count;
 
-        // The grid under the rows starts as the picked row's, or the tab's first that has one.
+        // The grid starts as the selected row's, or the first one on the tab that has one.
         _detailRow = null;
         foreach (MenuEntry entry in MenuEntries)
         {
@@ -1191,10 +1181,10 @@ public class CharacterCreationScreen : MenuScreen
         }
     }
 
-    /// <summary>Whether they've a painted face, so the painted figure's rows are the ones shown.</summary>
+    /// <summary>Whether they have a painted face, so the painted sprite's rows are shown.</summary>
     private bool Painted => _member.Look.Portrait is string face && PartCatalog.Has(face);
 
-    /// <summary>The names off a list of options.</summary>
+    /// <summary>The names from a list of options.</summary>
     private static IReadOnlyList<string> Names(IReadOnlyList<LookOptions.Option> options)
     {
         var names = new string[options.Count];
@@ -1202,17 +1192,17 @@ public class CharacterCreationScreen : MenuScreen
         return names;
     }
 
-    /// <summary>The lines their people comes in.</summary>
+    /// <summary>The lineages for their race.</summary>
     private IReadOnlyList<string> Lineages() => LookOptions.Lineages(_member.Look.Ancestry);
 
-    /// <summary>The class a step along from another, wrapping round: one of the eight base classes, since the advanced ones are learned in the story, not chosen at the start.</summary>
+    /// <summary>The class a step away from another, wrapping around. Only the eight base classes, since advanced ones are learned in the story.</summary>
     private static ClassId Step(ClassId from, int step)
     {
         ClassId[] all = Enum.GetValues<ClassId>()[..ClassCatalog.BaseClasses];
         return all[LookOptions.Wrap(Array.IndexOf(all, from) + step, all.Length)];
     }
 
-    /// <summary>Their class, and its recommended scores with it.</summary>
+    /// <summary>Sets their class along with its recommended scores.</summary>
     private void SetClass(ClassId id)
     {
         _member.Class = id;
@@ -1222,7 +1212,7 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>RANDOM: a whole new look, a painted face among it if there are any, about half its colours as painted and the rest from the swatches. The name and class stay.</summary>
+    /// <summary>RANDOM: a new random look, including a painted face if there are any, with about half the colors left as painted and the rest from the swatches. Name and class stay.</summary>
     private void Randomise()
     {
         CharacterLook look = LookOptions.Random(_random);
@@ -1231,7 +1221,7 @@ public class CharacterCreationScreen : MenuScreen
         int Maybe(int count) => _random.Next(2) == 0 ? 0 : _random.Next(1, count + 1);
         IReadOnlyList<string> hairs = PartCatalog.PlayerHairs;
         if (hairs.Count > 0) look.HairPart = hairs[_random.Next(hairs.Count)];
-        // A few extras, now and then: a people's ears and horns are theirs to pick, not chance's.
+        // A few random extras now and then. Race ears and horns are left for the player to pick.
         look.Extras = new Dictionary<string, string>();
         bool man = look.Portrait is string face && face.StartsWith("face-m", StringComparison.Ordinal);
         foreach ((string kind, _, _, _, _, bool manOnly) in PartCatalog.ExtraKinds)
@@ -1251,14 +1241,14 @@ public class CharacterCreationScreen : MenuScreen
         ShowPage(_page, keep: MenuEntries.Count > 0 ? MenuEntries[Math.Min(SelectedEntry, MenuEntries.Count - 1)] : null);
     }
 
-    /// <summary>Where their painted face is on the PORTRAIT row: 0 for the paperdoll's, then each of PartCatalog.PlayerFaces.</summary>
+    /// <summary>Their painted face's index on the PORTRAIT row: 0 for the paperdoll's, then each of PartCatalog.PlayerFaces.</summary>
     private int PortraitIndex()
     {
         int index = _member.Look.Portrait is string face ? IndexOf(PartCatalog.PlayerFaces, face) : -1;
         return index + 1;
     }
 
-    /// <summary>The PORTRAIT row's names: the paperdoll's face, then each painted one by its number.</summary>
+    /// <summary>PORTRAIT row names: the paperdoll's face, then each painted one by number.</summary>
     private static IReadOnlyList<string> PortraitNames()
     {
         var names = new List<string> { "DRAWN" };
@@ -1282,7 +1272,7 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>Stops typing, and tidies the name up.</summary>
+    /// <summary>Stops typing and cleans up the name.</summary>
     private void StopTyping()
     {
         _typing = false;
@@ -1291,7 +1281,7 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>A letter typed while the name's being typed. Backspace takes one off.</summary>
+    /// <summary>Handles a typed character while editing the name. Backspace deletes one.</summary>
     private void OnTextInput(object sender, TextInputEventArgs e)
     {
         if (!_typing) return;
@@ -1307,10 +1297,10 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>The name as typed. You start as the default if nothing's been typed; the Soul-Bound starts with nothing.</summary>
+    /// <summary>The typed name. You start with the default if nothing is typed; the Soul-Bound starts empty.</summary>
     private string Typed() => _name.Length > 0 || _typing || _soulBound ? _name.ToString() : DefaultName;
 
-    /// <summary>BACK: from you, back to the title without writing anything; from the Soul-Bound, back to you.</summary>
+    /// <summary>BACK: for you, returns to the title without saving; for the Soul-Bound, goes back to you.</summary>
     private void Back()
     {
         Audio.Play(Sfx.MenuBack);
@@ -1318,7 +1308,7 @@ public class CharacterCreationScreen : MenuScreen
         if (_soulBound) ScreenManager.AddScreen(new CharacterCreationScreen(_slot, _game, soulBound: false));
     }
 
-    /// <summary>BEGIN: names them, then the narrator's scene for this pass, then the next pass or the voyage.</summary>
+    /// <summary>BEGIN: names them, plays this pass's narrator scene, then goes to the next pass or the voyage.</summary>
     private void Confirm()
     {
         string name = Typed().Trim();
@@ -1347,7 +1337,7 @@ public class CharacterCreationScreen : MenuScreen
         ScreenManager.AddScreen(talk);
     }
 
-    /// <summary>Writes the new game to its slot and goes to the ship. If the slot can't be written, it says so and stays.</summary>
+    /// <summary>Saves the new game to its slot and goes to the ship. If the slot can't be written, it says so and stays.</summary>
     private void SetSail()
     {
         if (!SaveSystem.Write(_slot, _game))
@@ -1359,10 +1349,10 @@ public class CharacterCreationScreen : MenuScreen
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(_game.ZoneId).Name.ToUpperInvariant(), new ExploreScreen(_game));
     }
 
-    /// <summary>Who speaks before the ship: the narrator, with no face, and the cast by name alone (Corra on the pier), since there's no walker to take a face off yet.</summary>
+    /// <summary>Speaker lookup before the ship: the narrator with no face, and cast members by name only (Corra on the pier), since there are no sprites to take faces from yet.</summary>
     private static (string Name, Texture2D Sheet, ImportedFigure Art) NoFace(string id) => (Cast.Get(id)?.Name ?? string.Empty, null, null);
 
-    /// <summary>Bakes them again and writes every row's value onto its plate.</summary>
+    /// <summary>Rebakes the sprite and updates every row's value text.</summary>
     private void Refresh()
     {
         foreach ((MenuEntry row, string _, Func<string> value) in _rows) _rowValue[row] = value();
@@ -1372,7 +1362,7 @@ public class CharacterCreationScreen : MenuScreen
         _sheet = _paperdoll.Compose(ScreenManager.GraphicsDevice, _member.Look, Paperdoll.GearOf(_member));
     }
 
-    /// <summary>The tabs under the heading, each tab's rows down the panel, and the buttons along the bottom.</summary>
+    /// <summary>Lays out the tabs under the heading, each tab's rows down the panel, and the buttons along the bottom.</summary>
     private void LayOut()
     {
         float width = _tabs.Count * TabSize.X + (_tabs.Count - 1) * TabGap;
@@ -1393,7 +1383,7 @@ public class CharacterCreationScreen : MenuScreen
         _noteY = ButtonsY + ButtonSize.Y / 2f + 10f;
     }
 
-    /// <summary>The paperdoll, full length, walking on the spot and turning round: for someone with no painted body (DrawPreview draws one who has).</summary>
+    /// <summary>Draws the full-length paperdoll walking in place and turning, for characters with no painted body (DrawPreview handles those that have one).</summary>
     private void DrawFigure(SpriteBatch spriteBatch, float alpha)
     {
         if (_sheet is null) return;
@@ -1405,9 +1395,8 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// Their head, big, under the name card while the LOOK or the EXTRAS tab is open: a stud or a
-    /// scar is a few pixels on the figure, and this is where it's seen. Smooth sampled, as it's the
-    /// figure's own picture drawn larger.
+    /// Draws a large close-up of their head under the name card on the LOOK and EXTRAS tabs, since a stud
+    /// or scar is only a few pixels on the sprite. Smooth sampled, since it's the sprite's own image drawn larger.
     /// </summary>
     private void DrawCloseUp(SpriteBatch spriteBatch, float alpha)
     {
@@ -1424,7 +1413,7 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
     }
 
-    /// <summary>Their face in its well on the card: the painted one as their figure has it, or the paperdoll's blown up.</summary>
+    /// <summary>Draws their face in the card's well: the painted one from their sprite, or the paperdoll's scaled up.</summary>
     private void DrawBust(SpriteBatch spriteBatch, float alpha)
     {
         spriteBatch.Draw(ScreenManager.BlankTexture, PortraitWell, Palette.Ink * (0.92f * alpha));
@@ -1440,11 +1429,11 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.Draw(_sheet, inside.Center.ToVector2() - size / 2f, Bust, Color.White * alpha, 0f, Vector2.Zero, BustScale, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Their people, class and hit points, under their name.</summary>
+    /// <summary>Their race, class and HP, under their name.</summary>
     private string Summary() =>
         _member.Look.Ancestry.ToString().ToUpperInvariant() + "  ·  " + ClassCatalog.Get(_member.Class).Name.ToUpperInvariant() + "  ·  " + _member.MaxHp + " HP";
 
-    /// <summary>A line about whichever row's selected, if it's the people or the class.</summary>
+    /// <summary>A description of the selected row, if it's the race or class row.</summary>
     private string About()
     {
         MenuEntry selected = SelectedEntry < MenuEntries.Count ? MenuEntries[SelectedEntry] : null;
@@ -1453,7 +1442,7 @@ public class CharacterCreationScreen : MenuScreen
         return string.Empty;
     }
 
-    /// <summary>Their six scores, under them.</summary>
+    /// <summary>Their six ability scores, shown under them.</summary>
     private string Scores()
     {
         AbilityScores s = _member.Scores;

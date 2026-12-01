@@ -8,43 +8,43 @@ using LegendQuest.Rules;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// What a blow does: the floor it covers (11-combat.md §4.3's shapes), who it lands on as it falls,
-/// and each of its skill's effects in turn on each of them (damage, healing, auras, movement, and the
-/// rest of EffectType), with riders, procs, Sneak Attack and the Soul-Link's charge.
+/// What a hit does: the area it covers (11-combat.md §4.3's shapes), who it lands on, and each
+/// skill effect on each of them (damage, healing, auras, movement and the rest of EffectType),
+/// plus riders, procs, Sneak Attack and Soul-Link charge.
 /// </summary>
 public sealed partial class Battle
 {
-    /// <summary>"Foe + neighbours": every foe within this of the target.</summary>
+    /// <summary>"Foe + neighbours": every foe within this distance of the target.</summary>
     public const float NeighbourPx = 36f;
 
-    /// <summary>"1 row": every foe within this of the target.</summary>
+    /// <summary>"1 row": every foe within this distance of the target.</summary>
     public const float RowPx = 48f;
 
-    /// <summary>"Front row of foes": every foe within this in front of the user.</summary>
+    /// <summary>"Front row of foes": every foe within this distance in front of the user.</summary>
     public const float FrontPx = 60f;
 
-    /// <summary>"A column": a line this wide from the user through the target.</summary>
+    /// <summary>"A column": width of the line from the user through the target.</summary>
     public const float LineWidthPx = 24f;
 
-    /// <summary>"Your row": allies within this of the user.</summary>
+    /// <summary>"Your row": allies within this distance of the user.</summary>
     public const float NearPx = 60f;
 
-    /// <summary>A ring's radius when its skill doesn't give one.</summary>
+    /// <summary>Ring radius when the skill doesn't set one.</summary>
     public const float DefaultRingPx = 48f;
 
-    /// <summary>How far a chain jumps from one foe to the next.</summary>
+    /// <summary>How far a chain jumps between foes.</summary>
     public const float ChainPx = 100f;
 
-    /// <summary>Sneak Attack's window: an ally's hit on the target this recently counts, and it comes round this often.</summary>
+    /// <summary>Sneak Attack window: an ally's hit on the target this recently counts, and it can trigger this often.</summary>
     public const int SneakWindowMs = 3000;
 
-    /// <summary>Sneak Attack's d6s before levels 5 and 9 add theirs: two, as 5e has them by third level, so a rogue's cut is the hardest single blow in the early party.</summary>
+    /// <summary>Sneak Attack d6s before levels 5 and 9 add more. Two, like 5e at 3rd level, so the rogue has the hardest single hit in the early party.</summary>
     public const int SneakDice = 2;
 
-    /// <summary>How long a rider waits for its hit when its skill doesn't say.</summary>
+    /// <summary>How long a rider waits for its hit when the skill doesn't say.</summary>
     private const int RiderMs = 6000;
 
-    /// <summary>The blow a Riposte or a Strike effect makes with a weapon when the user's auto isn't one.</summary>
+    /// <summary>The weapon hit a Riposte or Strike effect makes when the user's auto isn't a weapon.</summary>
     private static readonly SkillDefinition FreeStrike = new()
     {
         Id = "strike", Name = "Strike", Kind = SkillKind.Auto, Weapon = true,
@@ -54,7 +54,7 @@ public sealed partial class Battle
     private int _summoned;
     private readonly Dictionary<string, int> _stolen = new(StringComparer.Ordinal);
 
-    /// <summary>Whether someone has called in a stat block that's still standing with them (one Watchman a fight at a time).</summary>
+    /// <summary>True if someone already has a summon of this stat block still standing (one Watchman at a time).</summary>
     internal bool Summoned(Fighter f, string enemyId)
     {
         foreach (Fighter other in _fighters)
@@ -62,9 +62,9 @@ public sealed partial class Battle
         return false;
     }
 
-    // The floor a skill covers.
+    // Areas.
 
-    /// <summary>The area a skill covers from where its user and target stand now: its ground marker, and where its blow will land if it's fixed by a telegraph; null for a skill aimed at one fighter.</summary>
+    /// <summary>The area a skill covers from where the user and target are now: its ground marker, and where it will land if a telegraph fixed it. Null for single-target skills.</summary>
     internal BattleArea AreaFor(Fighter f, SkillDefinition skill, Fighter target)
     {
         Vector2 at = target?.Position ?? f.Position;
@@ -95,7 +95,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>The way from someone to their target, or the way they face with none.</summary>
+    /// <summary>Direction from someone to their target, or their facing if there's no target.</summary>
     private static Vector2 Toward(Fighter f, Fighter target)
     {
         if (target is not null && target != f)
@@ -106,15 +106,15 @@ public sealed partial class Battle
         return new Vector2(f.Facing, 0f);
     }
 
-    /// <summary>Whether a skill's area falls on the user's own side (a heal, a buff) rather than the foes'.</summary>
+    /// <summary>True if a skill's area hits the user's own side (a heal, a buff) instead of the foes.</summary>
     private static bool Friendly(SkillDefinition skill) =>
         skill.Target == SkillTarget.Ally || skill.Area is AreaShape.AllAllies or AreaShape.AlliesNear or AreaShape.AlliesBehind or AreaShape.Allies
         || skill.Target == SkillTarget.Self && skill.Area == AreaShape.Single;
 
-    /// <summary>Whether someone can be caught by a blow from a side: present, standing, not vanished, and on the other side (or the same, for a friendly one).</summary>
+    /// <summary>True if someone can be hit by an area on a side: on that side, standing and not vanished.</summary>
     private static bool Catchable(Fighter who, Side side) => who.Side == side && who.IsStanding && !who.Vanished;
 
-    /// <summary>Who one blow of a move lands on, worked out the moment it lands: its target, the next of its darts, a random foe, or everyone in its area (fixed where a telegraph fixed it).</summary>
+    /// <summary>Who one hit of a move lands on, worked out as it lands: the target, the next dart, a random foe, or everyone in the area (fixed if a telegraph fixed it).</summary>
     internal List<Fighter> TargetsFor(Fighter f, ActionState action, int index)
     {
         SkillDefinition skill = action.Skill;
@@ -219,7 +219,7 @@ public sealed partial class Battle
         return list;
     }
 
-    /// <summary>The standing fighters of a side, nearest a point first (ties in joining order).</summary>
+    /// <summary>Standing fighters on a side, nearest to a point first (ties in join order).</summary>
     private List<Fighter> NearestFirst(Vector2 from, Side side)
     {
         var list = new List<Fighter>();
@@ -228,7 +228,7 @@ public sealed partial class Battle
         return list.OrderBy(other => Vector2.Distance(from, other.Position)).ThenBy(other => other.Index).ToList();
     }
 
-    /// <summary>How far a point is from the nearest standing fighter of a side, or a long way if there's nobody.</summary>
+    /// <summary>Distance from a point to the nearest standing fighter on a side, or a large number if there's nobody.</summary>
     internal float DistanceToSide(Vector2 from, Side side)
     {
         float best = float.MaxValue;
@@ -237,16 +237,16 @@ public sealed partial class Battle
         return best;
     }
 
-    // Resolving a blow.
+    // Resolving a hit.
 
-    /// <summary>Lands one blow of a move on its targets (worked out now if none are given): each of its skill's effects in turn on each target, the ones about the user or the whole side once.</summary>
+    /// <summary>Lands one hit of a move. Applies each effect to each target; effects on the user or a whole side apply once.</summary>
     /// <param name="f">The user.</param>
     /// <param name="action">The move.</param>
-    /// <param name="index">Which of its blows, from 0.</param>
-    /// <param name="targets">Who it lands on, or null to work it out now (a projectile arriving at an area).</param>
-    /// <param name="first">Whether this is the first (or only) part of the blow, which applies the effects that happen once a blow.</param>
-    /// <param name="split">How many hits of its clip the damage is shared across, for a single blow with several.</param>
-    /// <param name="scale">How strong it is: 1, or a half for an echo (Echo Strike).</param>
+    /// <param name="index">Which hit, from 0.</param>
+    /// <param name="targets">Who it lands on, or null to work it out now (a projectile reaching an area).</param>
+    /// <param name="first">True for the first (or only) part of the hit, which applies once-per-hit effects.</param>
+    /// <param name="split">How many clip hits the damage is split across.</param>
+    /// <param name="scale">Strength: 1, or 0.5 for an echo (Echo Strike).</param>
     private void Resolve(Fighter f, ActionState action, int index, List<Fighter> targets, bool first, int split, double scale = 1.0)
     {
         if (Outcome != FightOutcome.Ongoing || !f.Present || f.HasLeft) return;
@@ -279,7 +279,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether an effect applies on this blow at all: not an Arm (which arming did), not a once-only one after the first blow, not one waiting on a blow that didn't land, and only the weapon for the Soul-Link partner's half.</summary>
+    /// <summary>True if an effect applies on this hit: not an Arm (arming did that), not a once-only effect after the first hit, not waiting on a hit that missed, and only the weapon for the Soul-Link partner's half.</summary>
     private static bool Applies(BlowState blow, Effect effect)
     {
         if (effect.Kind == EffectType.Arm) return false;
@@ -289,10 +289,10 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>Whether an effect waits on how the one before it went: IfLanded on a blow that didn't land, IfSaved on one that did.</summary>
+    /// <summary>True if an effect depends on the one before: IfLanded after a miss, IfSaved after a hit.</summary>
     private static bool Waits(BlowState blow, Effect effect) => effect.IfLanded && !blow.Landed || effect.IfSaved && blow.Landed;
 
-    /// <summary>Whether an effect suits this target and this fight: its place (outdoors or in), undead only, not the user, within its distance, a target an ally just hit.</summary>
+    /// <summary>True if an effect fits this target and fight: indoors/outdoors, undead only, not the user, within range, a target an ally just hit.</summary>
     private bool Suits(Fighter f, Effect e, Fighter on)
     {
         if (e.Place == Place.Outdoors && !Rules.Outdoors || e.Place == Place.Indoors && Rules.Outdoors) return false;
@@ -309,7 +309,7 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>Applies an effect to whoever its On says, and says whether it landed on the blow's target.</summary>
+    /// <summary>Applies an effect to whoever its On says. Returns true if it landed on the hit's target.</summary>
     private bool ApplyEverywhere(BlowState blow, Effect effect)
     {
         switch (effect.On)
@@ -338,7 +338,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Everyone an effect aimed at a whole side lands on: every ally standing (and the Downed, for a heal), every ally but the user, or every foe (the vanished too, for a dispel that brings them out).</summary>
+    /// <summary>Everyone a side-wide effect hits: all standing allies (plus Downed for heals), all allies but the user, or all foes (vanished too, for a dispel that reveals them).</summary>
     private List<Fighter> SideOf(Fighter user, EffectOn on, bool heal, bool hidden = false)
     {
         var list = new List<Fighter>();
@@ -358,13 +358,13 @@ public sealed partial class Battle
         return list;
     }
 
-    /// <summary>Applies one effect outside a move: a reaction firing, a passive's proc, the start of the fight.</summary>
+    /// <summary>Applies one effect outside a move: a reaction, a passive proc, or the start of the fight.</summary>
     /// <param name="user">Whose it is.</param>
     /// <param name="skill">The skill or passive it's from.</param>
     /// <param name="effect">The effect.</param>
-    /// <param name="on">Who it's aimed at (the blow's target, for an effect on Targets).</param>
-    /// <param name="attacker">Whoever set a reaction off, or null.</param>
-    /// <param name="first">Whether the effects that happen once (on the user, on a whole side) apply.</param>
+    /// <param name="on">The target (the hit's target, for an effect on Targets).</param>
+    /// <param name="attacker">Who triggered a reaction, or null.</param>
+    /// <param name="first">Whether once-only effects (on the user, on a whole side) apply.</param>
     internal void ApplyLoose(Fighter user, SkillDefinition skill, Effect effect, Fighter on, Fighter attacker, bool first = true)
     {
         if (on is null) return;
@@ -376,7 +376,7 @@ public sealed partial class Battle
     }
 
     /// <summary>What one effect does to one fighter.</summary>
-    /// <returns>Whether it landed: a hit, a failed save, an aura that went on; true for the kinds that can't miss.</returns>
+    /// <returns>True if it landed: a hit, a failed save, an aura applied. Always true for kinds that can't miss.</returns>
     private bool Apply(BlowState blow, Effect e, Fighter on)
     {
         Fighter f = blow.User;
@@ -561,7 +561,7 @@ public sealed partial class Battle
                     if (!aura.Gone && aura.Beneficial && !aura.Definition.Uncleansable) RemoveAura(on, aura, "dispelled");
                 if (on.Vanished && Hostile(f, on))
                 {
-                    // Dragged out where it stands rather than stepping out behind someone, so the blow's next effect (Reveal's mark) finds it.
+                    // Pulled out in place instead of stepping out behind someone, so the next effect (Reveal's mark) finds it.
                     on.VanishUntilMs = 0;
                     Emit(new BattleEvent { Kind = BattleEventKind.Joined, ActorId = on.Id, SkillId = skill?.Id, Position = on.Position, Text = $"{on.Name} is dragged out of hiding ({skill?.Name})!" });
                 }
@@ -635,7 +635,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Throw Anything: the bag's best thing for throwing (its thrown damage, rolled twice, and used up), or whatever's to hand (the effect's own dice, rolled twice), on an attack roll.</summary>
+    /// <summary>Throw Anything: the best throwable in the bag (its thrown damage rolled twice, then used up), or whatever's at hand (the effect's dice rolled twice), with an attack roll.</summary>
     private bool Throw(BlowState blow, Effect e, Fighter on)
     {
         ItemDefinition best = null;
@@ -661,7 +661,7 @@ public sealed partial class Battle
         return DealDamage(blow, thrown, on);
     }
 
-    /// <summary>What someone stepping out of smoke has: advantage on their next attack, which also lets Sneak Attack in.</summary>
+    /// <summary>Stepping out of smoke gives advantage on the next attack, which also allows Sneak Attack.</summary>
     private static readonly AuraDefinition Ambush = new()
     {
         Id = "ambush", Name = "Ambush", Beneficial = true, DurationMs = 6000, UsedBy = AuraUse.NextAttack, Mods = new[] { new StatMod(Stat.Advantage) },
@@ -669,7 +669,7 @@ public sealed partial class Battle
 
     // Damage.
 
-    /// <summary>A damage effect on one target: the attack roll or the save, the dice (doubled on a crit, up at levels 5 and 9), what the user and the target carry, Sneak Attack; then the hurt, Focus, lifesteal, the Soul-Link, riders and procs.</summary>
+    /// <summary>A damage effect on one target: attack roll or save, dice (doubled on a crit, more at levels 5 and 9), user and target mods, Sneak Attack. Then damage, Focus, lifesteal, Soul-Link, riders and procs.</summary>
     private bool DealDamage(BlowState blow, Effect e, Fighter t)
     {
         Fighter f = blow.User;
@@ -783,7 +783,7 @@ public sealed partial class Battle
         return !flags.HasFlag(HitFlags.Save);
     }
 
-    /// <summary>What an effect's numbers come to before the target's and the moment's: its dice (up at 5 and 9 with ⁺, doubled on a crit), the weapon's, the abilities and the level it adds, and more against undead.</summary>
+    /// <summary>An effect's base amount before target mods: dice (more at 5 and 9 with ⁺, doubled on a crit), weapon dice, added ability mods and level, and bonus against undead.</summary>
     private int Amount(Fighter f, Effect e, bool crit, AttackProfile attack = null, Fighter t = null)
     {
         int amount = 0;
@@ -804,7 +804,7 @@ public sealed partial class Battle
         return amount;
     }
 
-    /// <summary>The extra a target takes from the hits of the one who cursed it (Hex) or from everyone's.</summary>
+    /// <summary>Extra damage a target takes from the hits of whoever cursed it (Hex), or from everyone's.</summary>
     private int TakenExtra(Fighter t, Fighter from, in ModContext context, bool crit)
     {
         int total = 0;
@@ -815,7 +815,7 @@ public sealed partial class Battle
         return total;
     }
 
-    /// <summary>Whether a target carries a curse of the user's (Hexed, or any harmful aura of theirs that's a TakenFromSource), for Pact.</summary>
+    /// <summary>True if the target has one of the user's curses (Hexed, or any harmful TakenFromSource aura of theirs), for Pact.</summary>
     private static bool HasCurseFrom(Fighter t, Fighter user)
     {
         foreach (Aura aura in t.AuraList)
@@ -828,7 +828,7 @@ public sealed partial class Battle
         return false;
     }
 
-    /// <summary>Whether Sneak Attack's conditions are met: an ally of the attacker hit the target in the last 3 s, or it's Marked, Prone or down, or the attacker has advantage from something they carry (stepping out of smoke).</summary>
+    /// <summary>True if Sneak Attack applies: an ally hit the target in the last 3 s, the target is Marked, Prone or down, or the attacker has advantage from an aura (stepping out of smoke).</summary>
     private bool SneakApplies(Fighter a, Fighter t)
     {
         foreach ((Fighter who, int at) in t.RecentHits)
@@ -837,7 +837,7 @@ public sealed partial class Battle
         return Any(a, Stat.Advantage, new ModContext { Other = t, Melee = true });
     }
 
-    /// <summary>Fires the riders waiting on someone's next hit (Divine Smite, Poisoned Edge), at the one they hit; they're used up.</summary>
+    /// <summary>Fires and uses up the riders waiting on someone's next hit (Divine Smite, Poisoned Edge).</summary>
     private void Ride(Fighter f, Fighter t)
     {
         if (f.Riders.Count == 0) return;
@@ -857,7 +857,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Runs the user's on-hit passives (Empowered) on the one they hit.</summary>
+    /// <summary>Runs the user's on-hit passives (Empowered) on the target.</summary>
     private void HitProcs(Fighter f, Fighter t, in ModContext context)
     {
         foreach (SkillDefinition passive in f.PassiveSkills)
@@ -870,7 +870,7 @@ public sealed partial class Battle
             }
     }
 
-    /// <summary>A free weapon blow from someone at a foe, landing now (Riposte's answer, a Strike effect).</summary>
+    /// <summary>A free weapon hit that lands now (Riposte's answer, a Strike effect).</summary>
     private bool StrikeFree(Fighter f, Fighter t)
     {
         SkillDefinition strike = f.Auto is { Weapon: true } auto ? auto : FreeStrike;
@@ -885,7 +885,7 @@ public sealed partial class Battle
 
     // Healing and forms.
 
-    /// <summary>A heal effect on one ally: a potion, a pool's share (Lay on Hands), a share of their hit points, or dice and what the healer adds; it gets the Downed up.</summary>
+    /// <summary>A heal effect on one ally: a potion, a share of a pool (Lay on Hands), a share of their HP, or dice plus the healer's bonus. Gets the Downed up.</summary>
     private bool HealEffect(BlowState blow, Effect e, Fighter on)
     {
         Fighter f = blow.User;
@@ -923,7 +923,7 @@ public sealed partial class Battle
         return true;
     }
 
-    /// <summary>Turns someone into a form for a while: its auto and skills replace their bar until it ends.</summary>
+    /// <summary>Turns someone into a form for a while. Its auto and skills replace their bar until it ends.</summary>
     private void Transform(Fighter f, FormDefinition form, int ms)
     {
         if (f.Form is null) f.SavedBar = new List<SkillDefinition>(f.BarSkills);
@@ -939,7 +939,7 @@ public sealed partial class Battle
     }
 }
 
-/// <summary>One blow landing, as its effects see it: whose, which, on whom, and how it's gone so far.</summary>
+/// <summary>State for one hit as its effects see it: whose, which, on whom, and how it's gone so far.</summary>
 internal sealed class BlowState
 {
     public Fighter User;

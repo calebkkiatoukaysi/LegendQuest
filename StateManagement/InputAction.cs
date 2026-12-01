@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework.Input;
 namespace LegendQuest.StateManagement;
 
 /// <summary>
-/// A group of keys and buttons that all do the same thing, like W, the up arrow and up on the d-pad.
+/// A group of keys and buttons that do the same thing, like W, the up arrow and d-pad up.
 /// </summary>
 public class InputAction
 {
@@ -16,14 +16,14 @@ public class InputAction
     private readonly Keys[] _keys;
     private readonly bool _firstPressOnly;
 
-    // Delegate types for the two kinds of check, so Occurred can pick held or new press once at the top.
+    // Delegate types for the two kinds of check, so Occurred picks held or new press once up front.
     private delegate bool ButtonPress(Buttons button, PlayerIndex? controllingPlayer, out PlayerIndex playerIndex);
     private delegate bool KeyPress(Keys key);
 
-    /// <summary>Creates an action out of the buttons and keys that trigger it.</summary>
-    /// <param name="triggerButtons">The gamepad buttons that trigger it, or null.</param>
-    /// <param name="triggerKeys">The keys that trigger it, or null.</param>
-    /// <param name="firstPressOnly">True to fire once per press, false to fire every frame it is held.</param>
+    /// <summary>Creates an action from the buttons and keys that trigger it.</summary>
+    /// <param name="triggerButtons">Gamepad buttons that trigger it, or null.</param>
+    /// <param name="triggerKeys">Keys that trigger it, or null.</param>
+    /// <param name="firstPressOnly">True to fire once per press, false to fire every frame it's held.</param>
     public InputAction(Buttons[] triggerButtons, Keys[] triggerKeys, bool firstPressOnly)
     {
         _buttons = triggerButtons is null ? Array.Empty<Buttons>() : (Buttons[])triggerButtons.Clone();
@@ -71,7 +71,6 @@ public class InputAction
         return false;
     }
 
-    /// <summary>Whether the action happened this frame, for anyone.</summary>
-    /// <param name="inputState">The input to check.</param>
+    /// <summary>Whether the action happened this frame, for any player.</summary>
     public bool Occurred(IInputState inputState) => Occurred(inputState, null, out _);
 }

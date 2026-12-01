@@ -9,70 +9,67 @@ using LegendQuest.Tutorial;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The proof run's fights, and the screens over the room it looks in on: whenever a fight's on,
-/// whatever part of the run it is, this plays it; and a visit can open the inventory, a shop, the
-/// help or a tip for a shot.
+/// Fights in the proof run, plus the menus it opens over the room. Whenever a fight is on, in any part
+/// of the run, this plays it. A visit can also open the inventory, a shop, help or a tip for a screenshot.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A fight takes as long as it takes, so no part of the run's schedule could know where one ends.
-/// While one's on, it gets the run to itself: the party's AI drives the leader as well as the rest,
-/// in real time on the run's lockstep clock, and the run takes a shot of the fight in the thick of it
-/// (the first moment from a few seconds in with several people mid-move and numbers in the air, or
-/// at the latest half a minute in) and of the panel at the end. For a few fights it also films a run
-/// of frames from that moment, every second frame for three seconds, into rt/, to check that each
-/// blow's number and flash come on the frame it lands.
+/// A fight's length isn't known ahead of time, so the run's schedule can't plan around it. While one is
+/// on it takes over the run: the party AI drives everyone including the leader, in real time on the
+/// lockstep clock, and the run screenshots the fight at a busy moment (the first moment a few seconds in
+/// with several fighters mid-move and numbers showing, or at most half a minute in) and the end panel.
+/// For a few fights it also records every second frame for three seconds into rt/, to check each hit's
+/// number and flash show on the frame it lands.
 /// </para>
 /// <para>
-/// The tutorial at sea starts the way a player would: the pretend mouse goes over the nearest wraith
-/// and clicks it, the shot shows the target picked (its ring, its frame, the card), and then the AI
-/// plays on. The fights are seeded under the proof run, so every run fights the same fights; one
-/// that's lost goes to the game-over screen like any other, and the run (LegendQuestGame.Proof.cs)
-/// loads the save from before it and fights it again.
+/// The tutorial fight at sea starts like a player would: the fake mouse moves over the nearest wraith
+/// and clicks it, a screenshot shows the target (ring, frame, card), then the AI takes over. Fights are
+/// seeded in the proof run so every run is the same. A lost fight goes to the game-over screen as usual,
+/// and the run (LegendQuestGame.Proof.cs) loads the save from before it and tries again.
 /// </para>
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How far into a fight its shot can be taken from, and the latest it waits for a busy moment, in frames.</summary>
+    /// <summary>Earliest frame a fight screenshot can be taken, and the latest it waits for a busy moment.</summary>
     private const int ProofShotFrom = 240;
     private const int ProofShotLatest = 1800;
 
-    /// <summary>How busy a moment has to be for the fight's shot: figures mid-move and numbers in the air, counted together (ProofBusy).</summary>
+    /// <summary>How busy a moment must be for the fight screenshot: fighters mid-move plus floating numbers (ProofBusy).</summary>
     private const int ProofShotBusy = 5;
 
-    /// <summary>How long the panel at the end has been ready (faded in) before its shot, and how long after the shot it's put away.</summary>
+    /// <summary>Frames the end panel is ready (faded in) before its screenshot, and frames after that before it's closed.</summary>
     private const int ProofFightEnding = 6;
     private const int ProofFightDismiss = 12;
 
-    /// <summary>The tutorial's opening: how long a lesson's card is up before its shot, how long after that the mouse is over the wraith before the click (and the other lessons are done), how long a lesson waits to be put away before GOT IT is pressed for it, and when the log's shot is after the lessons.</summary>
+    /// <summary>Tutorial opening timings in frames: a lesson card's time before its screenshot, how long the mouse hovers the wraith before clicking, how long before GOT IT is pressed, and when the log screenshot is taken.</summary>
     private const int ProofLessonShot = 30;
     private const int ProofAimFrames = 20;
     private const int ProofLessonGiveUp = 90;
     private const int ProofLogShot = 420;
 
-    /// <summary>How long the lesson that's up has been up, in frames.</summary>
+    /// <summary>Frames the current lesson has been showing.</summary>
     private int _proofLessonFrames;
 
-    /// <summary>The fights a run of frames is filmed of, and how long the run is and how often it saves a frame.</summary>
+    /// <summary>Fights that get a frame recording, the recording length, and how often a frame is saved.</summary>
     private static readonly string[] ProofFilmed = { "a1-c1-01-gulls", "a1-c2-02-thornmother" };
     private const int ProofFilmFrames = 180;
     private const int ProofFilmEvery = 2;
 
-    /// <summary>How long a screen opened over the room for a shot gets to come in.</summary>
+    /// <summary>Frames a menu opened for a screenshot gets to slide in.</summary>
     private const int ProofScreenSettles = 30;
 
-    /// <summary>The fight the run's in, by encounter id; how long it's been on; how long its end panel has been up; the frame the tutorial's click was made on; and how far into the film it is (-1 before it starts).</summary>
+    /// <summary>Current fight's encounter id, frames since it started, frames the end panel has been up, the frame of the tutorial click, and the recording position (-1 before it starts).</summary>
     private string _proofFight;
     private int _proofFightClock;
     private int _proofEndingClock;
     private int _proofClickedAt;
     private int _proofFilm;
 
-    /// <summary>Whether the fight's shot has been taken.</summary>
+    /// <summary>Whether the fight screenshot has been taken.</summary>
     private bool _proofShot;
 
-    /// <summary>One frame of a fight under the proof run.</summary>
-    /// <returns>The shot to take this frame, or null.</returns>
+    /// <summary>One frame of a fight in the proof run.</summary>
+    /// <returns>The screenshot to take this frame, or null.</returns>
     private string FightStep()
     {
         if (_encounter.Id != _proofFight)
@@ -97,7 +94,7 @@ public partial class ExploreScreen
                 return $"fight-{_proofFight}.png";
             }
 
-            // The panel's own clock: its shot once it's faded in and ready, then it's put away.
+            // The end panel: screenshot once it's faded in, then close it.
             if (!_result.Ready) return null;
             _proofEndingClock++;
             string ending = FightWon ? "won" : "lost";
@@ -124,12 +121,11 @@ public partial class ExploreScreen
     }
 
     /// <summary>
-    /// The tutorial's opening, the way a player meets it: its first three lessons, each card held up
-    /// for its shot and then done as it says (the mouse over the nearest wraith and a click, GOT IT,
-    /// 2 for the first skill), the shot of the wraith targeted, then the AI playing on; and the log's
-    /// shot later.
+    /// The tutorial opening, played like a player would: each of the first three lessons gets a screenshot
+    /// and is then done as it says (mouse over the nearest wraith and click, GOT IT, 2 for the first
+    /// skill), then a screenshot of the targeted wraith, then the AI takes over. The log screenshot comes later.
     /// </summary>
-    /// <returns>A shot to take this frame, or null.</returns>
+    /// <returns>A screenshot to take this frame, or null.</returns>
     private string TutorialOpening()
     {
         if (_proofClickedAt < 0)
@@ -138,7 +134,7 @@ public partial class ExploreScreen
             _proofLessonFrames = 0;
             if (!_tutorials.Seen(TutorialCatalog.CombatAbility) || _tutorials.Current is not null) return null;
 
-            // The three lessons are done: the AI plays on from here.
+            // All three lessons done; the AI plays from here.
             _proofClickedAt = _proofFightClock;
             ProofLetGo();
             ProofAutoplay(true, 1f);
@@ -152,9 +148,9 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>One frame of a lesson's card being up in the tutorial fight under the proof run: its shot once it's in, then what it says done, the way a player would; GOT IT if that doesn't put it away.</summary>
-    /// <param name="id">The lesson, by its tip's id.</param>
-    /// <returns>A shot to take this frame, or null.</returns>
+    /// <summary>One frame of a lesson card in the proof run's tutorial fight: screenshot once it's in, then do what it says like a player would, or press GOT IT if that doesn't close it.</summary>
+    /// <param name="id">The lesson's tip id.</param>
+    /// <returns>A screenshot to take this frame, or null.</returns>
     private string ProofLesson(string id)
     {
         int frame = ++_proofLessonFrames;
@@ -181,13 +177,13 @@ public partial class ExploreScreen
         return null;
     }
 
-    /// <summary>Says something about the run's fight shots on the error stream, for a shot that had to be taken late or not at all, rather than waiting for ever.</summary>
+    /// <summary>Writes a note about fight screenshots to stderr, for one that was taken late or skipped instead of waiting forever.</summary>
     private static void ProofNote(string text) => Console.Error.WriteLine("proof: " + text);
 
-    /// <summary>Opens a screen over the room for a while, takes its shot, and puts it away.</summary>
-    /// <param name="open">Makes the screen.</param>
-    /// <param name="shot">The shot.</param>
-    /// <param name="also">Anything to do to it before the shot, or null.</param>
+    /// <summary>Opens a menu over the room for a while, screenshots it, and closes it.</summary>
+    /// <param name="open">Creates the screen.</param>
+    /// <param name="shot">The screenshot name.</param>
+    /// <param name="also">Anything to do to it before the screenshot, or null.</param>
     private IEnumerable<ProofBeat> Over(Func<GameScreen> open, string shot, Action<GameScreen> also = null)
     {
         GameScreen screen = null;
@@ -207,7 +203,7 @@ public partial class ExploreScreen
         yield return Wait(ProofScreenSettles);
     }
 
-    /// <summary>The screens a player opens over the room, each looked in on once in the Flagon: the bag, the character sheet, the forge's shop, the help's first two pages, and a tip.</summary>
+    /// <summary>Menus a player opens over the room, each checked once in the Flagon: the bag, the character sheet, the forge shop, the first two help pages, and a tip.</summary>
     private IEnumerable<ProofBeat> LookIns()
     {
         foreach (ProofBeat beat in Over(() => new InventoryScreen(_game, InventoryPage.Bag), "inventory.png")) yield return beat;
@@ -221,12 +217,12 @@ public partial class ExploreScreen
         yield return Do(() => _tutorials.Dismiss());
     }
 
-    /// <summary>The shop the run looks in on: the forge, for its weapons and armour.</summary>
+    /// <summary>The shop the run checks: the forge, for its weapons and armor.</summary>
     private const string ProofShop = "forge";
 
-    /// <summary>The help's page about fighting, counted from its first.</summary>
+    /// <summary>The help page about combat, counted from the first.</summary>
     private const int ProofHelpCombatPage = 4;
 
-    /// <summary>The tip the run puts up for its shot: the one about the party's conversations.</summary>
+    /// <summary>The tip the run shows for its screenshot: the one about party conversations.</summary>
     private const string ProofTipShown = "explore-companion";
 }

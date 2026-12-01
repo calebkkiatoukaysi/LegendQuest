@@ -6,23 +6,23 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// The colours the painted characters can be dyed: skin, hair and eyes for a face, and Base and Trim
-/// for what they wear. A look keeps a number into each list, 0 for the colour it was painted.
+/// Dye colors for the painted characters: skin, hair and eyes for the face, and Base and Trim for
+/// their clothes. A look stores an index into each list, 0 meaning as painted.
 /// </summary>
 /// <remarks>
-/// Each part's mask (tools/import_parts.py) says where its skin, hair, eyes, Base and Trim are and the
-/// colour each was painted; a dye maps that colour onto the swatch and shades the rest of the
-/// channel as it was (RigComposer.Dye), so the cel shading and the linework stay. Skin is tinted by
-/// ratio instead, as the faces' own skins already are, so it keeps every warm shadow.
+/// Each part's mask (tools/import_parts.py) marks where its skin, hair, eyes, Base and Trim are and
+/// the color each was painted. A dye maps that color to the swatch and shades the rest of the
+/// channel the same way (RigComposer.Dye), so cel shading and linework stay. Skin is tinted by
+/// ratio instead, like the faces' own skins, so it keeps the warm shadows.
 /// </remarks>
 public static class Swatches
 {
-    /// <summary>One swatch: its name on the creation screen and its colour.</summary>
-    /// <param name="Name">Its name, in capitals.</param>
-    /// <param name="Colour">Its colour, opaque.</param>
+    /// <summary>One swatch: its creation screen name and color.</summary>
+    /// <param name="Name">Name, in capitals.</param>
+    /// <param name="Colour">Color, opaque.</param>
     public sealed record Swatch(string Name, Color Colour);
 
-    /// <summary>Skin tones, palest to deepest, then the Stoneborn's grey and the Emberkin's ember.</summary>
+    /// <summary>Skin tones, palest to deepest, then Stoneborn grey and Emberkin ember.</summary>
     public static IReadOnlyList<Swatch> Skin { get; } = new Swatch[]
     {
         new("PORCELAIN", new Color(250, 222, 206)), new("FAIR", new Color(243, 204, 178)), new("PEACH", new Color(236, 188, 152)),
@@ -31,7 +31,7 @@ public static class Swatches
         new("DEEP", new Color(78, 50, 36)), new("STONE", new Color(168, 160, 158)), new("EMBER", new Color(196, 96, 72)),
     };
 
-    /// <summary>Hair colours, the natural ones first.</summary>
+    /// <summary>Hair colors, natural ones first.</summary>
     public static IReadOnlyList<Swatch> Hair { get; } = new Swatch[]
     {
         new("BLACK", new Color(34, 30, 34)), new("DARK BROWN", new Color(68, 44, 30)), new("CHESTNUT", new Color(118, 70, 40)),
@@ -41,7 +41,7 @@ public static class Swatches
         new("MIDNIGHT", new Color(42, 56, 112)), new("TEAL", new Color(40, 142, 150)), new("CRIMSON", new Color(170, 30, 46)),
     };
 
-    /// <summary>Eye colours.</summary>
+    /// <summary>Eye colors.</summary>
     public static IReadOnlyList<Swatch> Eyes { get; } = new Swatch[]
     {
         new("BLUE", new Color(60, 120, 210)), new("SKY", new Color(110, 180, 236)), new("GREEN", new Color(66, 150, 84)),
@@ -50,7 +50,7 @@ public static class Swatches
         new("GOLD", new Color(232, 192, 70)),
     };
 
-    /// <summary>Cloth and metal for Base and Trim.</summary>
+    /// <summary>Cloth and metal colors for Base and Trim.</summary>
     public static IReadOnlyList<Swatch> Cloth { get; } = new Swatch[]
     {
         new("CRIMSON", new Color(150, 28, 40)), new("SCARLET", new Color(206, 46, 44)), new("EMBER", new Color(214, 96, 40)),
@@ -63,14 +63,14 @@ public static class Swatches
         new("BRASS", new Color(184, 150, 80)),
     };
 
-    /// <summary>The colour a look's number picks from a list: null for 0, which is as painted, and the nth swatch for n, wrapping round.</summary>
+    /// <summary>The color for a look's index: null for 0 (as painted), otherwise swatch n, wrapping around.</summary>
     /// <param name="list">The list.</param>
-    /// <param name="number">The look's number.</param>
+    /// <param name="number">The look's index.</param>
     public static Color? Pick(IReadOnlyList<Swatch> list, int number) => number <= 0 ? null : list[(number - 1) % list.Count].Colour;
 
-    /// <summary>The colour of the swatch so named in a list, or null for no name or one that isn't there.</summary>
+    /// <summary>The color of a named swatch, or null if the name is missing or not found.</summary>
     /// <param name="list">The list.</param>
-    /// <param name="name">The swatch's name, as Story/13-art-prompts.md §7 gives it.</param>
+    /// <param name="name">The swatch name, as Story/13-art-prompts.md §7 gives it.</param>
     public static Color? Named(IReadOnlyList<Swatch> list, string name)
     {
         if (name is null) return null;
@@ -79,39 +79,38 @@ public static class Swatches
         return null;
     }
 
-    /// <summary>A swatch's name for a look's number: AS PAINTED for 0.</summary>
+    /// <summary>A swatch's name for a look's index. AS PAINTED for 0.</summary>
     /// <param name="list">The list.</param>
-    /// <param name="number">The look's number.</param>
+    /// <param name="number">The look's index.</param>
     public static string NameOf(IReadOnlyList<Swatch> list, int number) => number <= 0 ? "AS PAINTED" : list[(number - 1) % list.Count].Name;
 
-    /// <summary>A colour as six hex digits, or a dash for none: for an outfit's Key.</summary>
-    /// <param name="colour">The colour, or null.</param>
+    /// <summary>A color as six hex digits, or a dash for none. Used in an outfit's Key.</summary>
+    /// <param name="colour">The color, or null.</param>
     public static string Hex(Color? colour) =>
         colour is Color c ? c.R.ToString("x2", CultureInfo.InvariantCulture) + c.G.ToString("x2", CultureInfo.InvariantCulture) + c.B.ToString("x2", CultureInfo.InvariantCulture) : "-";
 }
 
-/// <summary>The colours a painted figure is dyed: each null to leave it as it was painted.</summary>
-/// <param name="Skin">The skin, body and face.</param>
-/// <param name="Hair">The hair, eyebrows and beard.</param>
-/// <param name="Eyes">The eyes.</param>
-/// <param name="Base">What they wear's biggest material.</param>
-/// <param name="Trim">What they wear's next.</param>
+/// <summary>Dye colors for a painted figure. Null leaves that one as painted.</summary>
+/// <param name="Skin">Skin, body and face.</param>
+/// <param name="Hair">Hair, eyebrows and beard.</param>
+/// <param name="Eyes">Eyes.</param>
+/// <param name="Base">The main material of their clothes.</param>
+/// <param name="Trim">The second material of their clothes.</param>
 public readonly record struct Tints(Color? Skin, Color? Hair, Color? Eyes, Color? Base, Color? Trim)
 {
-    /// <summary>The colours a look picks.</summary>
-    /// <param name="look">The look.</param>
+    /// <summary>The colors a look picks.</summary>
     public static Tints Of(CharacterLook look) => look is null ? default : new Tints(
         Swatches.Pick(Swatches.Skin, look.SkinTint), Swatches.Pick(Swatches.Hair, look.HairTint), Swatches.Pick(Swatches.Eyes, look.EyeTint),
         Swatches.Pick(Swatches.Cloth, look.BaseTint), Swatches.Pick(Swatches.Cloth, look.TrimTint));
 
-    /// <summary>The colours a recipe names (Story/13-art-prompts.md §7): its skin, hair and eyes.</summary>
-    /// <param name="named">"skin", "hair" and "eyes" to swatch names, any of them; null for none.</param>
+    /// <summary>The colors a recipe names (Story/13-art-prompts.md §7): skin, hair and eyes.</summary>
+    /// <param name="named">Maps any of "skin", "hair" and "eyes" to swatch names. Null for none.</param>
     public static Tints Named(IReadOnlyDictionary<string, string> named) => named is null ? default : new Tints(
         Swatches.Named(Swatches.Skin, named.GetValueOrDefault("skin")), Swatches.Named(Swatches.Hair, named.GetValueOrDefault("hair")),
         Swatches.Named(Swatches.Eyes, named.GetValueOrDefault("eyes")), null, null);
 
-    /// <summary>These colours, with another's wherever these leave one as painted: a look's own over its recipe's.</summary>
-    /// <param name="under">The colours to fall back on.</param>
+    /// <summary>These colors, falling back to another set wherever these are left as painted. Used for a look over its recipe.</summary>
+    /// <param name="under">The fallback colors.</param>
     public Tints Over(Tints under) => new(Skin ?? under.Skin, Hair ?? under.Hair, Eyes ?? under.Eyes, Base ?? under.Base, Trim ?? under.Trim);
 
     /// <summary>All five, for an outfit's Key.</summary>

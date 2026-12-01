@@ -6,19 +6,19 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The name of whatever the mouse is over, and a line under it, next to the cursor.
+/// The name of whatever the mouse is over, and an optional line under it, next to the cursor.
 /// </summary>
 /// <remarks>
-/// It goes below and to the right of the cursor, and flips to the other side near the edge of the
-/// screen so it's never cut off. On the same soft enamel smudge as the toasts, from Text.DrawBacking.
-/// In a fight the line under the name will be the hit chance and the damage.
+/// Shows below-right of the cursor, flipping sides near the screen edge so it's never cut off. Uses
+/// the same backing as the toasts (Text.DrawBacking). In combat the second line will be the hit
+/// chance and damage.
 /// </remarks>
 public class Tooltip
 {
-    /// <summary>How far from the cursor it goes, in screen pixels.</summary>
+    /// <summary>Offset from the cursor, in screen pixels.</summary>
     private static readonly Vector2 Offset = new(28f, 30f);
 
-    /// <summary>How far the smudge reaches past the text, across and up and down.</summary>
+    /// <summary>How far the backing extends past the text, horizontally and vertically.</summary>
     private static readonly Vector2 Spread = new(14f, 8f);
 
     private static readonly Color BackingColor = new Color(48, 42, 108) * 0.88f;
@@ -26,8 +26,7 @@ public class Tooltip
     private SpriteFont _font;
     private Texture2D _glow;
 
-    /// <summary>Loads the font and the glow the smudge is made from.</summary>
-    /// <param name="content">The content manager to load with.</param>
+    /// <summary>Loads the font and the glow texture for the backing.</summary>
     public void LoadContent(ContentManager content)
     {
         _font = content.Load<SpriteFont>("spectral-detail");
@@ -35,11 +34,11 @@ public class Tooltip
     }
 
     /// <summary>Draws a tooltip by the cursor.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to render with, in screen space, back to front, linear-sampled.</param>
-    /// <param name="mouse">Where the cursor is, in screen pixels.</param>
-    /// <param name="name">What it is.</param>
-    /// <param name="detail">A line under the name, or null.</param>
-    /// <param name="alpha">How far the screen it's on has faded in, 0 to 1.</param>
+    /// <param name="spriteBatch">Screen-space, back-to-front, linear-sampled batch.</param>
+    /// <param name="mouse">Cursor position, in screen pixels.</param>
+    /// <param name="name">Name of the thing.</param>
+    /// <param name="detail">Line under the name, or null.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void Draw(SpriteBatch spriteBatch, Point mouse, string name, string detail, float alpha)
     {
         Vector2 nameSize = _font.MeasureString(name);

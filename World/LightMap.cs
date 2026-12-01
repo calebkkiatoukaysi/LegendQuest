@@ -5,35 +5,34 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.World;
 
 /// <summary>
-/// The dark in a dark room: one texture of darkness with the pools of light cut out of it, laid over
-/// the whole room after everything else is drawn, so anyone who walks out of the light goes dark too.
+/// Darkness for a dark room: one texture of darkness with pools of light cut out, drawn over the
+/// whole room after everything else, so anyone who walks out of the light goes dark too.
 /// </summary>
 /// <remarks>
-/// The Black Box's lobby did it this way, and it's built once, not every frame. It's low
-/// resolution and stretched over the room with smooth sampling, so the edges of the pools are soft.
-/// A room is seen side on, so nothing in it stands between a lamp and the wall behind it: its pools
-/// are round and nothing stops them. And a room's painted sky and far layer keep their own light (a
-/// night sky is already dark), so DrawMasked only darkens where the canvas's alpha is up: whatever
-/// drew with OutOfTheDark left it at nothing.
+/// Done the way The Black Box's lobby did it, and built once, not every frame. It's low resolution
+/// and stretched with smooth sampling, so pool edges are soft. Rooms are side-on, so nothing blocks
+/// a lamp from the wall behind it and pools are round. The painted sky and far layer keep their own
+/// light (a night sky is already dark), so DrawMasked only darkens where the canvas alpha is up;
+/// anything drawn with OutOfTheDark leaves it at zero.
 /// </remarks>
 public class LightMap
 {
-    /// <summary>How dark it gets with no light at all, 0 to 1. Not quite 1, so the walls still show a little.</summary>
+    /// <summary>Darkness with no light, 0 to 1. Not quite 1, so walls still show a little.</summary>
     private const float Darkness = 0.94f;
 
-    /// <summary>How many art pixels each texel of the darkness covers. Four is plenty with the smooth sampling.</summary>
+    /// <summary>Art pixels per darkness texel. 4 is plenty with smooth sampling.</summary>
     private const int Cell = 4;
 
-    /// <summary>How fast a pool fades toward its edge. Same curve as the lobby's lamps.</summary>
+    /// <summary>How fast a pool fades toward its edge. Same curve as the lobby lamps.</summary>
     private const float Falloff = 2.2f;
 
-    /// <summary>Past this many times its reach a light adds nothing worth working out.</summary>
+    /// <summary>Beyond this many times its reach, a light is ignored.</summary>
     private const float Cutoff = 2.5f;
 
-    /// <summary>The colour of the dark. Cold and nearly black.</summary>
+    /// <summary>Color of the dark. Cold, nearly black.</summary>
     private static readonly Color ShadeColor = new(4, 3, 8);
 
-    /// <summary>Draws as alpha blending does but leaves the canvas's alpha at nothing, so DrawMasked leaves it lit.</summary>
+    /// <summary>Normal alpha blending, but leaves the canvas alpha at zero so DrawMasked keeps it lit.</summary>
     public static readonly BlendState OutOfTheDark = new()
     {
         ColorSourceBlend = Blend.One,
@@ -42,7 +41,7 @@ public class LightMap
         AlphaDestinationBlend = Blend.Zero,
     };
 
-    /// <summary>Multiplies the canvas's alpha by how dark each texel is, and touches nothing else.</summary>
+    /// <summary>Multiplies the canvas alpha by each texel's darkness. Touches nothing else.</summary>
     private static readonly BlendState FoldDark = new()
     {
         ColorWriteChannels = ColorWriteChannels.Alpha,
@@ -50,7 +49,7 @@ public class LightMap
         AlphaDestinationBlend = Blend.SourceAlpha,
     };
 
-    /// <summary>Lays a colour over the canvas as far as its alpha says, and puts the alpha back to full.</summary>
+    /// <summary>Blends a color over the canvas by its alpha, then resets the alpha to full.</summary>
     private static readonly BlendState ApplyDark = new()
     {
         ColorSourceBlend = Blend.DestinationAlpha,
@@ -66,10 +65,10 @@ public class LightMap
     private Texture2D _shade;
     private Texture2D _pixel;
 
-    /// <summary>Gets ready to build the dark over a room, where nothing stops the light. Nothing is built until LoadContent.</summary>
-    /// <param name="bounds">The room, in world pixels.</param>
-    /// <param name="ambient">How much light gets everywhere, 0 to 1.</param>
-    /// <param name="lights">Every pool of light: its middle in world pixels, how far it reaches, how bright it is.</param>
+    /// <summary>Sets up the darkness for a room with nothing blocking the light. Nothing is built until LoadContent.</summary>
+    /// <param name="bounds">The room in world pixels.</param>
+    /// <param name="ambient">Light everywhere, 0 to 1.</param>
+    /// <param name="lights">Every light pool: center in world pixels, reach, and brightness.</param>
     public LightMap(Rectangle bounds, float ambient, IReadOnlyList<(Vector2 Pool, float Reach, float Strength)> lights)
     {
         _bounds = bounds;
@@ -77,7 +76,7 @@ public class LightMap
         _lights = lights;
     }
 
-    /// <summary>Builds the darkness texture, and the white pixel DrawMasked lays its colour with.</summary>
+    /// <summary>Builds the darkness texture and the white pixel DrawMasked uses.</summary>
     /// <param name="graphicsDevice">The device, since the textures are made in code.</param>
     public void LoadContent(GraphicsDevice graphicsDevice)
     {
@@ -93,15 +92,14 @@ public class LightMap
         _pixel?.Dispose();
     }
 
-    /// <summary>Draws the darkness over the whole place except wherever OutOfTheDark drew last, and leaves the canvas's alpha full again.</summary>
+    /// <summary>Draws the darkness everywhere except where OutOfTheDark drew last, then resets the canvas alpha to full.</summary>
     /// <remarks>
-    /// Two passes, because blending can't multiply a colour by two alphas at once: the first folds
-    /// how dark each texel is into the canvas's alpha (so what OutOfTheDark left at nothing stays
-    /// nothing), and the second lays the dark's colour over the canvas by that alpha. Starts and ends
-    /// its own batches, after the world.
+    /// Two passes, since blending can't multiply a color by two alphas at once. The first folds each
+    /// texel's darkness into the canvas alpha (so what OutOfTheDark left at zero stays zero), and the
+    /// second blends the dark color over the canvas by that alpha. Starts and ends its own batches, after the world.
     /// </remarks>
-    /// <param name="spriteBatch">The SpriteBatch to render with, not begun.</param>
-    /// <param name="transform">The camera's world to screen matrix.</param>
+    /// <param name="spriteBatch">The SpriteBatch to draw with, not begun.</param>
+    /// <param name="transform">The camera's world-to-screen matrix.</param>
     public void DrawMasked(SpriteBatch spriteBatch, Matrix transform)
     {
         spriteBatch.Begin(SpriteSortMode.Deferred, FoldDark, SamplerState.LinearClamp, transformMatrix: transform);
@@ -113,7 +111,7 @@ public class LightMap
         spriteBatch.End();
     }
 
-    /// <summary>Builds the low resolution texture of how dark each part of the room is.</summary>
+    /// <summary>Builds the low-res texture of how dark each part of the room is.</summary>
     private Texture2D Build(GraphicsDevice graphicsDevice)
     {
         int width = _bounds.Width / Cell, height = _bounds.Height / Cell;
@@ -126,7 +124,7 @@ public class LightMap
                 var at = new Vector2(_bounds.X + (x + 0.5f) * Cell, _bounds.Y + (y + 0.5f) * Cell);
                 float alpha = Darkness * (1f - MathHelper.Clamp(_ambient + LightAt(at), 0f, 1f));
 
-                // Premultiplied, which is what SpriteBatch's alpha blend expects.
+                // Premultiplied, which SpriteBatch's alpha blend expects.
                 texels[y * width + x] = ShadeColor * alpha;
             }
         }
@@ -136,8 +134,8 @@ public class LightMap
         return shade;
     }
 
-    /// <summary>How much light reaches a point from every pool.</summary>
-    /// <param name="at">The point, in world pixels.</param>
+    /// <summary>Total light reaching a point from every pool.</summary>
+    /// <param name="at">The point in world pixels.</param>
     private float LightAt(Vector2 at)
     {
         float light = 0f;

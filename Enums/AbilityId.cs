@@ -1,17 +1,18 @@
 namespace LegendQuest;
 
 /// <summary>
-/// Every ability in a fight: the actions anyone can take, each class's level-1 kit, and what the
-/// enemies can do. A stat block lists the ones it has (EnemyDefinition.Abilities); the real-time engine reads Multiattack, Pack Tactics and Sneak Attack off it, and SkillCatalog has the moves.
+/// Every ability in a fight: common actions, each class's level-1 kit, and enemy abilities.
+/// Enemies list theirs in EnemyDefinition.Abilities. The real-time engine checks it for
+/// Multiattack, Pack Tactics and Sneak Attack. SkillCatalog has the moves.
 /// </summary>
 /// <remarks>
-/// In hotbar order: the common actions first, then each class's kit in ClassId's order, then the
-/// enemies' own. Content/Combat's ability icons are laid out in this order too, so new ones go on
-/// the end. The names are the SRD 5.1's, or mine where it hasn't one.
+/// In hotbar order: common actions, then each class in ClassId order, then enemies. The ability
+/// icons in Content/Combat use this order too, so add new ones at the end. Names are from the
+/// SRD 5.1 where it has one.
 /// </remarks>
 public enum AbilityId
 {
-    // Anyone.
+    // Common actions.
 
     /// <summary>One attack with the weapon in the main hand, or a foe's attacks.</summary>
     Attack,
@@ -19,10 +20,10 @@ public enum AbilityId
     /// <summary>A bonus-action attack with a light weapon in the off hand, after attacking with a light one in the main hand.</summary>
     OffHandAttack,
 
-    /// <summary>In no kit since fights went to rows: kept for its icon's place.</summary>
+    /// <summary>Not in any kit since fights moved to rows. Kept for its icon slot.</summary>
     Dash,
 
-    /// <summary>Leaving the front row doesn't give anyone an opportunity attack for the rest of the turn. In no kit since fights went to rows.</summary>
+    /// <summary>Leaving the front row doesn't provoke opportunity attacks this turn. Not in any kit since fights moved to rows.</summary>
     Disengage,
 
     /// <summary>Attacks against you have disadvantage until your next turn.</summary>
@@ -31,115 +32,115 @@ public enum AbilityId
     /// <summary>Gets a Downed ally back up with 1 HP, or gives an ally advantage on their next attack.</summary>
     Help,
 
-    /// <summary>A healing potion out of the party's bag, as a bonus action.</summary>
+    /// <summary>Drinks a healing potion from the party bag as a bonus action.</summary>
     DrinkPotion,
 
-    /// <summary>A flask of alchemist's fire out of the party's bag, thrown.</summary>
+    /// <summary>Throws a flask of alchemist's fire from the party bag.</summary>
     ThrowAlchemistsFire,
 
-    /// <summary>You and the Soul-Bound strike one foe together: a sure hit with both weapons and radiant light.</summary>
+    /// <summary>You and the Soul-Bound hit one foe together: an automatic hit with both weapons plus radiant damage.</summary>
     SoulLinkStrike,
 
     // Fighter.
 
-    /// <summary>A bonus-action breather that heals 1d10 + level, once a short rest.</summary>
+    /// <summary>Bonus action that heals 1d10 + level. Once per short rest.</summary>
     SecondWind,
 
-    /// <summary>The Defence fighting style: +1 AC while wearing armour.</summary>
+    /// <summary>Defense fighting style: +1 AC while wearing armor.</summary>
     Defence,
 
     // Rogue.
 
-    /// <summary>An extra 1d6 once a turn with a finesse or ranged weapon, with advantage, or on a target an ally's hit this round, or one that's Marked or Prone.</summary>
+    /// <summary>Extra 1d6 once per turn with a finesse or ranged weapon, if the attack has advantage, an ally hit the target this round, or the target is Marked or Prone.</summary>
     SneakAttack,
 
-    /// <summary>Cunning Action: Dash as a bonus action. In no kit since fights went to rows: kept for its icon's place.</summary>
+    /// <summary>Cunning Action: Dash as a bonus action. Not in any kit since fights moved to rows. Kept for its icon slot.</summary>
     CunningDash,
 
-    /// <summary>Cunning Step: a free Shift nobody gets a swing at, and Dodging, as a bonus action.</summary>
+    /// <summary>Cunning Step: a free Shift that provokes no attacks, plus Dodge, as a bonus action.</summary>
     CunningDisengage,
 
     // Cleric.
 
-    /// <summary>Radiant fire on a foe who fails a Dexterity save. A cantrip.</summary>
+    /// <summary>Radiant damage on a foe that fails a Dexterity save. Cantrip.</summary>
     SacredFlame,
 
-    /// <summary>A bonus-action heal at range.</summary>
+    /// <summary>Bonus-action heal at range.</summary>
     HealingWord,
 
-    /// <summary>A bigger heal, by touch.</summary>
+    /// <summary>Bigger heal by touch.</summary>
     CureWounds,
 
     // Wizard.
 
-    /// <summary>A mote of fire thrown at a foe. A cantrip.</summary>
+    /// <summary>Throws a mote of fire at a foe. Cantrip.</summary>
     FireBolt,
 
-    /// <summary>A beam of cold that slows its target. A cantrip.</summary>
+    /// <summary>Cold beam that slows the target. Cantrip.</summary>
     RayOfFrost,
 
-    /// <summary>Three darts of force that never miss.</summary>
+    /// <summary>Three force darts that always hit.</summary>
     MagicMissile,
 
     // Paladin.
 
-    /// <summary>A pool of healing by touch, spent a hit point at a time.</summary>
+    /// <summary>Pool of healing by touch, spent 1 HP at a time.</summary>
     LayOnHands,
 
-    /// <summary>The Protection fighting style: the reaction that turns an attack on someone next to you to disadvantage, with a shield up.</summary>
+    /// <summary>Protection fighting style: with a shield up, a reaction that gives disadvantage to an attack on someone next to you.</summary>
     Protection,
 
-    // Druid (and Healing Word).
+    // Druid (also gets Healing Word).
 
-    /// <summary>A flame in the palm, thrown. A cantrip.</summary>
+    /// <summary>Throws a flame from the hand. Cantrip.</summary>
     ProduceFlame,
 
-    /// <summary>Grasping weeds and vines that restrain everyone in a patch of ground.</summary>
+    /// <summary>Vines that restrain everyone in an area.</summary>
     Entangle,
 
     // Warlock.
 
-    /// <summary>A crackling beam of force. A cantrip.</summary>
+    /// <summary>A beam of force. Cantrip.</summary>
     EldritchBlast,
 
-    /// <summary>A curse: an extra 1d6 necrotic on every hit against its target.</summary>
+    /// <summary>Curse: extra 1d6 necrotic on every hit against the target.</summary>
     Hex,
 
-    // Bard (and Healing Word).
+    // Bard (also gets Healing Word).
 
-    /// <summary>An insult laced with magic: psychic damage and disadvantage on the target's next attack. A cantrip.</summary>
+    /// <summary>Magic insult: psychic damage and disadvantage on the target's next attack. Cantrip.</summary>
     ViciousMockery,
 
-    /// <summary>A d6 given to an ally to add to an attack or a save.</summary>
+    /// <summary>Gives an ally a d6 to add to an attack or save.</summary>
     BardicInspiration,
 
     // Foes.
 
-    /// <summary>The Attack action makes every one of the foe's attacks, not just one.</summary>
+    /// <summary>The Attack action makes all of the foe's attacks, not just one.</summary>
     Multiattack,
 
-    /// <summary>Advantage on an attack on someone in the front when another of the foe's side is standing in its own front row.</summary>
+    /// <summary>Advantage against a front-row target when an ally of the foe is in its own front row.</summary>
     PackTactics,
 
-    /// <summary>A melee hit knocks the target Prone unless they make a Strength save.</summary>
+    /// <summary>A melee hit knocks the target Prone unless it passes a Strength save.</summary>
     Trip,
 
-    /// <summary>A bonus-action cloud of smoke: Dodging and Disengaged until the foe's next turn.</summary>
+    /// <summary>Bonus-action smoke cloud: the foe Dodges and Disengages until its next turn.</summary>
     SmokeBomb,
 
-    /// <summary>A lit charge of blasting powder thrown into a crowd: fire on everyone near where it lands.</summary>
+    /// <summary>Thrown blasting powder: fire damage to everyone near where it lands.</summary>
     BlastingCharge,
 
-    /// <summary>Thorns burst out of the Thornmother's hide into the row in front of her.</summary>
+    /// <summary>Thorns burst from the Thornmother into the row in front of her.</summary>
     ThornBurst,
 
-    // Anyone, again: the hotbar puts it beside Drink Potion.
+    // Common again. The hotbar shows it next to Drink Potion.
 
-    /// <summary>An elixir of focus out of the party's bag, as a bonus action: a spent spell slot back.</summary>
+    /// <summary>Drinks an elixir of focus from the party bag as a bonus action. Restores a spent spell slot.</summary>
     DrinkElixir,
 
-    // Rogue, again: the rows' first skill that reaches past the front.
+    // Rogue again. The first skill that can reach past the front row.
 
-    /// <summary>A weapon strike on any foe, front row or back.</summary>
+    /// <summary>A weapon strike on any foe, front or back row.</summary>
     Backstab,
 }

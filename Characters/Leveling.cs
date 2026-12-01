@@ -6,21 +6,19 @@ using LegendQuest.Rules;
 namespace LegendQuest.Characters;
 
 /// <summary>
-/// Levelling up: experience going to someone, the levels it takes them up, and setting a level
-/// outright.
+/// Leveling up: giving experience, the level ups it causes, and setting a level directly.
 /// </summary>
 /// <remarks>
-/// LevelTable has the numbers. A level's new hit points come with it, the way 5e's do: the most they
-/// can have goes up, and so do the hit points they have by as much, so a hurt member stays as hurt.
-/// Plain rules with nothing drawn: the screens show the lines it hands back.
+/// The numbers are in LevelTable. Like 5e, a level up raises max HP and current HP by the same
+/// amount, so a hurt member stays just as hurt. No drawing here; the screens show the returned lines.
 /// </remarks>
 public static class Leveling
 {
-    /// <summary>Gives someone experience, and takes them up as many levels as it reaches, never past LevelTable.MaxLevel.</summary>
-    /// <remarks>At the highest level it still counts up, with nowhere to go.</remarks>
-    /// <param name="member">Who.</param>
+    /// <summary>Gives experience and levels up as many times as it reaches, up to LevelTable.MaxLevel.</summary>
+    /// <remarks>At max level the XP still counts up.</remarks>
+    /// <param name="member">Who gets it.</param>
     /// <param name="xp">How much. Nothing happens for 0 or less.</param>
-    /// <returns>A line for each level they've gone up, in order, like "Mira reaches level 2.": none if they haven't.</returns>
+    /// <returns>One line per level gained, like "Mira reaches level 2.".</returns>
     public static IReadOnlyList<string> Award(PartyMember member, int xp)
     {
         var lines = new List<string>();
@@ -36,11 +34,11 @@ public static class Leveling
         return lines;
     }
 
-    /// <summary>Gives everyone the experience a won fight is worth to them (LevelTable.FightXp, by their own level), and takes them up the levels it reaches.</summary>
-    /// <remarks>The screen gives it to the whole party and whoever's waiting at camp, sat out or not, so nobody falls behind the levels the story's fights are tuned for.</remarks>
+    /// <summary>Gives everyone the XP for a won fight (LevelTable.FightXp, based on their own level) and levels them up.</summary>
+    /// <remarks>The whole party gets it, including whoever is at camp, so nobody falls behind the levels fights are tuned for.</remarks>
     /// <param name="encounter">The fight that was won.</param>
-    /// <param name="members">Who it goes to.</param>
-    /// <returns>A line for each level anyone's gone up, in order.</returns>
+    /// <param name="members">Who gets it.</param>
+    /// <returns>One line per level gained, in order.</returns>
     public static IReadOnlyList<string> AwardFight(EncounterDefinition encounter, IEnumerable<PartyMember> members)
     {
         var lines = new List<string>();
@@ -48,17 +46,17 @@ public static class Leveling
         return lines;
     }
 
-    /// <summary>Puts someone at a level outright, with no experience towards the next: a companion joining at the party's level, an old save brought up to date, the simulator's party.</summary>
-    /// <remarks>Their hit points go up or down by as much as their most does, and stay inside it.</remarks>
+    /// <summary>Sets a level directly, with no XP toward the next. Used for companions joining, old saves and the simulator.</summary>
+    /// <remarks>HP changes by the same amount as max HP and stays in range.</remarks>
     /// <param name="member">Who.</param>
-    /// <param name="level">The level, kept from 1 to LevelTable.MaxLevel.</param>
+    /// <param name="level">The level, clamped from 1 to LevelTable.MaxLevel.</param>
     public static void SetLevel(PartyMember member, int level)
     {
         Raise(member, Math.Clamp(level, 1, LevelTable.MaxLevel));
         member.Xp = 0;
     }
 
-    /// <summary>Changes someone's level, and their hit points by as much as their most changes.</summary>
+    /// <summary>Changes the level, and HP by as much as max HP changes.</summary>
     private static void Raise(PartyMember member, int level)
     {
         int before = member.MaxHp;

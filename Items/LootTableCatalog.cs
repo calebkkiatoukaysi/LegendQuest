@@ -4,20 +4,20 @@ using System.Collections.Generic;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// What the story's foes give up when they're beaten, and what the Old Crown Vault holds.
+/// Loot dropped by the story's foes, plus what the Old Crown Vault holds.
 /// </summary>
 /// <remarks>
-/// One table per enemy, called what the enemy is, so an EnemyDefinition's LootTable is usually its
-/// own id; old-crown-vault is the vault fight's as a whole. Wolves leave pelts, the Hollowed a few
-/// coins and now and then a black crystal shard, the Red Gulls what a thug carries, and the bosses
-/// something worth the trouble: the Thornmother the bow grown out of her den, and the vault its gold
-/// and the Sunsteel Blade from the Old Crown's armoury. Kael's duel gives nothing; you don't loot a friend.
+/// One table per enemy, named after it, so an EnemyDefinition's LootTable is usually its own id;
+/// old-crown-vault is for the vault fight as a whole. Wolves drop pelts, the Hollowed a few coins
+/// and sometimes a black crystal shard, the Red Gulls thug gear, and bosses something good: the
+/// Thornmother drops the bow grown from her den, and the vault has gold and the Sunsteel Blade.
+/// Kael's duel gives nothing, since you don't loot a friend.
 /// </remarks>
 public static class LootTableCatalog
 {
     private static readonly LootTable[] Table =
     {
-        // The Prologue's sea-wraiths: a few coins out of drowned pockets.
+        // The Prologue sea-wraiths: a few coins.
         new() { Id = "sea-wraith", GoldMin = 0, GoldMax = 3 },
 
         // The Red Gulls on the docks, and Bosun Grell.
@@ -40,7 +40,7 @@ public static class LootTableCatalog
         },
         new() { Id = "thornmother", Always = new[] { "thornwood-bow", "black-crystal-shard" } },
 
-        // The Hollowed: a few coins, the odd shard, and what each of them was carrying.
+        // The Hollowed: a few coins, sometimes a shard, and whatever each one carries.
         new()
         {
             Id = "hollowed-footman", GoldMin = 1, GoldMax = 6, Rolls = 1,
@@ -62,7 +62,7 @@ public static class LootTableCatalog
             Drops = new[] { ("black-crystal-shard", 2), ("greater-healing-potion", 1) },
         },
 
-        // The Old Crown Vault: gold leaf off its constructs, and the vault's own treasure for the fight in it.
+        // The Old Crown Vault: gold leaf from the constructs, and the vault's treasure for the fight there.
         new() { Id = "vault-construct", GoldMin = 5, GoldMax = 15 },
         new()
         {
@@ -74,7 +74,7 @@ public static class LootTableCatalog
     private static readonly Dictionary<string, LootTable> ById = new();
 
     /// <summary>Indexes the table and checks every row.</summary>
-    /// <remarks>Throws on purpose, so a loot table naming an item that doesn't exist shows up when the game starts.</remarks>
+    /// <remarks>Throws on purpose, so a loot table with a missing item shows up at startup.</remarks>
     static LootTableCatalog()
     {
         foreach (LootTable table in Table)
@@ -87,16 +87,13 @@ public static class LootTableCatalog
     /// <summary>Every loot table. Reading it checks the table, which the game does at startup.</summary>
     public static IEnumerable<LootTable> All => ById.Values;
 
-    /// <summary>Whether there's a loot table called this.</summary>
-    /// <param name="id">What an encounter or an enemy calls it.</param>
+    /// <summary>Whether a loot table with this id exists.</summary>
     public static bool Exists(string id) => ById.ContainsKey(id ?? string.Empty);
 
-    /// <summary>One loot table.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>Gets one loot table. The id must exist.</summary>
     public static LootTable Get(string id) => ById[id];
 
-    /// <summary>What's wrong with a row, or null if nothing is.</summary>
-    /// <param name="table">The row.</param>
+    /// <summary>What's wrong with a row, or null if nothing.</summary>
     private static string Problem(LootTable table)
     {
         if (table.GoldMin < 0 || table.GoldMax < table.GoldMin) return $"gives {table.GoldMin} to {table.GoldMax} gold";

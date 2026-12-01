@@ -5,35 +5,34 @@ using LegendQuest.Components.Realtime;
 namespace LegendQuest;
 
 /// <summary>
-/// The proof run's Hud stage: the real-time HUD drawn from made-up views over a room, in each of
-/// HudPreviewScreen's states, and its icons' contact sheet, a picture of each.
+/// Hud stage of the proof run: draws the real-time HUD from fake data over a room in each of
+/// HudPreviewScreen's states, plus a contact sheet of its icons.
 /// </summary>
 /// <remarks>
-/// Run on its own with <c>--proof &lt;dir&gt; Hud</c>: the run starts at this stage rather than the
-/// menus, takes its pictures (hud-fight.png, hud-card.png, hud-reach.png, hud-boss.png,
-/// hud-icons-1.png and on), writes what it checked of the HUD's sums to hud-checks.txt, and quits.
-/// Each state gets a few frames to settle before its picture, so the bars' lags, the glint and the
-/// pulses are part way through, as they'd be in play.
+/// Run alone with <c>--proof &lt;dir&gt; Hud</c>. It starts at this stage instead of the menus, saves
+/// hud-fight.png, hud-card.png, hud-reach.png, hud-boss.png, hud-icons-1.png and so on, writes its
+/// HUD math checks to hud-checks.txt, and quits. Each state gets a few frames first so bar lag,
+/// the glint and pulses are partway through like in play.
 /// </remarks>
 public partial class LegendQuestGame
 {
-    /// <summary>How many frames each state gets before its picture. The boss state's glint is started on the frame before, since the frames between pictures aren't evenly spaced in game time.</summary>
+    /// <summary>Frames each state gets before its picture. The boss glint starts the frame before, since frames between pictures aren't evenly spaced in game time.</summary>
     private const int HudSettle = 20;
 
-    /// <summary>The preview screen, once it's up.</summary>
+    /// <summary>The preview screen, once it's open.</summary>
     private HudPreviewScreen _hudPreview;
 
-    /// <summary>The pictures still to take: each state, and which frame of it its picture is on.</summary>
+    /// <summary>Which picture is next: the state and the frame its picture is on.</summary>
     private int _hudStep;
     private int _hudFrames;
 
-    /// <summary>Starts the run at the Hud stage when that's the part asked for.</summary>
+    /// <summary>Starts the run at the Hud stage when that part is asked for.</summary>
     private void BeginHudProof()
     {
         if (ProofLast == ProofStage.Hud) _proofStage = ProofStage.Hud;
     }
 
-    /// <summary>One frame of the Hud stage: opens the preview, then steps through its states and the icon pages, a picture of each.</summary>
+    /// <summary>One frame of the Hud stage: opens the preview, then steps through its states and icon pages.</summary>
     private string ProofHud()
     {
         if (_hudPreview is null)
@@ -65,7 +64,7 @@ public partial class LegendQuestGame
         return name;
     }
 
-    /// <summary>The Hud stage's pictures, in order: each state, then each page of the icons.</summary>
+    /// <summary>The Hud stage's pictures in order: each state, then each icon page.</summary>
     private static (HudPreviewScreen.Shot, int, string, int)[] Steps(int pages)
     {
         var steps = new (HudPreviewScreen.Shot, int, string, int)[4 + pages];

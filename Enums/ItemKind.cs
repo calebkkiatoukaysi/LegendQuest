@@ -1,9 +1,9 @@
 namespace LegendQuest;
 
 /// <summary>
-/// What sort of thing an item is, which decides where it's worn, if it's worn at all.
+/// What kind of thing an item is. Decides where it's worn, if at all.
 /// </summary>
-/// <remarks>ItemDefinition.Slot turns this into an EquipmentSlot. New ones go on the end.</remarks>
+/// <remarks>ItemDefinition.Slot maps this to an EquipmentSlot. Add new ones at the end.</remarks>
 public enum ItemKind
 {
     /// <summary>Held in the main hand, or a light one in the off hand.</summary>
@@ -15,7 +15,7 @@ public enum ItemKind
     /// <summary>Carried in the off hand.</summary>
     Shield,
 
-    /// <summary>A cap, a helm or a circlet.</summary>
+    /// <summary>A cap, helm or circlet.</summary>
     Head,
 
     /// <summary>Gloves or gauntlets.</summary>
@@ -27,15 +27,15 @@ public enum ItemKind
     /// <summary>Worn over the shoulders.</summary>
     Cloak,
 
-    /// <summary>Worn round the neck. Stats only: nothing's drawn for it.</summary>
+    /// <summary>Worn around the neck. Stats only, not drawn.</summary>
     Amulet,
 
-    /// <summary>Worn on a finger. Stats only: nothing's drawn for it.</summary>
+    /// <summary>Worn on a finger. Stats only, not drawn.</summary>
     Ring,
 
     /// <summary>Used up: drunk or thrown.</summary>
     Consumable,
 
-    /// <summary>Something picked up to sell: pelts, shards.</summary>
+    /// <summary>Loot picked up to sell, like pelts and shards.</summary>
     Material,
 }

@@ -15,47 +15,45 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The zone screen's part of the world: using the things in a room, talking to people, walking into
-/// triggers and off the ends of rooms, going through doors and up and down stairs, the toasts, the
-/// zone map and fast travel.
+/// World interaction on the zone screen: using objects, talking to NPCs, triggers, room edge exits,
+/// doors and stairs, toasts, the zone map and fast travel.
 /// </summary>
 /// <remarks>
-/// WorldState makes the decisions about things and hands back what happened. This part only plays
-/// the sound for each and puts its line up, the same way The Black Box's TableCues did for a round.
-/// A way out is an edge exit (the last few pixels at either end of the floor), a stair (a strip at the
-/// back or the front of the floor where it climbs or drops) or a door (a box in the painting standing
-/// on the back of the floor, used with E or a click). Each goes to another room of the zone, which
-/// swaps in with a fade, to a spawn in another zone, which goes through the loading screen, or back
-/// out of the building to wherever you went in; while it's locked, trying it says why.
+/// WorldState makes the decisions and returns what happened. This part just plays the sound and shows
+/// the line for each, like The Black Box's TableCues did for a round. An exit is an edge exit (the last
+/// few pixels at either end of the floor), a stair (a strip at the back or front of the floor), or a door
+/// (a box in the painting on the back of the floor, used with E or a click). Each leads to another room
+/// in the zone (with a fade), a spawn in another zone (through the loading screen), or back out of a
+/// building to where you went in. A locked one says why when you try it.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>How far above something's picture its name and prompt go, in screen pixels.</summary>
+    /// <summary>Gap above a sprite for its name and prompt, in screen pixels.</summary>
     private const float PromptGap = 6f;
 
-    /// <summary>How close you have to be to talk to someone, in art pixels, feet to feet. Someone broader than a person can be talked to from further off (see ReachOf).</summary>
+    /// <summary>Talk range in art pixels, feet to feet. Wider NPCs can be talked to from further away (see ReachOf).</summary>
     private const float TalkReach = 28f;
 
-    /// <summary>How far above a person's feet the top of their head is, in art pixels, for writing over it. A creature's is as much higher as its frame stands taller (see HeadOf).</summary>
+    /// <summary>Height of a person's head above their feet, in art pixels, for text above it. Taller creature frames get more (see HeadOf).</summary>
     private const float HeadHeight = 44f;
 
-    /// <summary>Where a building's way out goes when the save doesn't know where you went in.</summary>
+    /// <summary>Where a building exit goes when the save doesn't know where you came in.</summary>
     private const string QuesteriaZone = "questeria";
 
-    /// <summary>What comes up in the next room or zone if the autosave on the way there couldn't be written.</summary>
+    /// <summary>Shown in the next room or zone if the autosave on the way couldn't be written.</summary>
     private const string AutosaveFailedLine = "The autosave couldn't be written";
 
-    /// <summary>How far in front of a door, or in from the end of a room, you're put when you come back out of the building it led into, in art pixels.</summary>
+    /// <summary>How far in front of a door, or in from a room's end, you're placed when coming back out of a building, in art pixels.</summary>
     private const float BackStep = 10f;
 
-    /// <summary>How far from the back of the floor you can be and still use a door, in art pixels: a quarter of the band.</summary>
+    /// <summary>How far from the back of the floor you can use a door, in art pixels: a quarter of the band.</summary>
     private const float DoorDepth = 16f;
 
-    /// <summary>A stair's strip at the back or front of the floor: how far either side of its foot it reaches, and how deep, in art pixels.</summary>
+    /// <summary>Stair strip size at the back or front of the floor: half-width either side of its base, and depth, in art pixels.</summary>
     private const float StairHalfWidth = 14f;
     private const float StairDepth = 10f;
 
-    /// <summary>What the prompt says for a door that opens, and one that won't.</summary>
+    /// <summary>Prompt text for a door that opens, and one that's locked.</summary>
     private const string EnterPrompt = "E  ·  ENTER";
     private const string LockedPrompt = "E  ·  LOCKED";
 
@@ -65,23 +63,23 @@ public partial class ExploreScreen
     private readonly WorldState _world;
     private readonly Toast _toast = new();
 
-    /// <summary>Everything in the room you can use, with the picture drawn for it.</summary>
+    /// <summary>Usable objects in the room, with their sprites.</summary>
     private readonly List<(MapInteractable Thing, PropSprite Sprite)> _things = new();
     private readonly List<(MapInteractable Thing, PropSprite Sprite)> _everyThing = new();
 
-    /// <summary>The ways out and triggers your feet are in, by id, so each one only goes off as you walk into it.</summary>
+    /// <summary>Exits and triggers your feet are in, by id, so each only fires when you walk into it.</summary>
     private readonly HashSet<string> _inside = new();
 
-    /// <summary>The nearest thing you're close enough to use, the nearest person you're close enough to talk to, the door you're at, or the place in the party of the nearest of them with something to say to you. At most one of them is set.</summary>
+    /// <summary>The nearest usable object, the nearest NPC in talk range, the door you're at, or the party slot of the nearest member with something to say. At most one is set.</summary>
     private MapInteractable _near;
     private Npc _nearNpc;
     private RoomDoor _nearDoor;
     private int? _nearMember;
 
-    /// <summary>Sets off any trigger you've just walked into, then takes you through any way out you've just walked into.</summary>
+    /// <summary>Fires any trigger you just walked into, then takes any exit you just walked into.</summary>
     /// <remarks>
-    /// Only your feet count. The others follow you through. A trigger that does nothing but start a
-    /// banter doesn't go off at all while its banter can't play, so it's still there for when it can.
+    /// Only your feet count; the others follow you through. A trigger that only starts a banter doesn't
+    /// fire while its banter can't play, so it's still there later.
     /// </remarks>
     private void CheckAreas()
     {
@@ -108,8 +106,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Where on the floor walking into a way out takes it: the feet within EdgeReach of the floor's end (so the feet box is in a strip half its width narrower), or a stair's strip at the back of the floor (up) or the front (down).</summary>
-    /// <param name="exit">The way out.</param>
+    /// <summary>The floor area that takes an exit: feet within EdgeReach of the floor's end (so the feet box is in a strip half its width narrower), or a stair strip at the back (up) or front (down).</summary>
     private BoundingRectangle ExitArea(RoomExit exit)
     {
         float edge = RoomExit.EdgeReach - RoomWalker.FeetSize.X / 2f;
@@ -126,8 +123,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Where you'd walk to take a way out: the middle of its strip, on the floor.</summary>
-    /// <param name="exit">The way out.</param>
+    /// <summary>Where you walk to take an exit: the middle of its strip, on the floor.</summary>
     private Vector2 ExitSpot(RoomExit exit)
     {
         BoundingRectangle area = ExitArea(exit);
@@ -141,8 +137,7 @@ public partial class ExploreScreen
         return _walk.NearestOnFloor(new Vector2(x, y));
     }
 
-    /// <summary>Goes out of the room by a way out: says why if it's locked, otherwise back out of the building, into another room of the zone, or to another zone, leaving somewhere to come back to.</summary>
-    /// <param name="exit">The way out.</param>
+    /// <summary>Takes an exit: says why if it's locked, otherwise goes back out of the building, to another room, or to another zone, remembering a way back.</summary>
     private void TakeExit(RoomExit exit)
     {
         if (exit.LockedWhy is not null)
@@ -168,8 +163,7 @@ public partial class ExploreScreen
         GoTo(exit.ToZone, exit.ToSpawn);
     }
 
-    /// <summary>Goes through a door: says why if it's locked, otherwise back out, into another room of the zone, or into another zone, leaving somewhere in front of it to come back out to.</summary>
-    /// <param name="door">The door.</param>
+    /// <summary>Goes through a door: says why if it's locked, otherwise goes back out, to another room, or to another zone, remembering a spot in front of it to come back to.</summary>
     private void UseDoor(RoomDoor door)
     {
         Halt();
@@ -197,16 +191,15 @@ public partial class ExploreScreen
         GoTo(door.ToZone, door.ToSpawn);
     }
 
-    /// <summary>Says why a door or a way out won't let you through, with the locked door's sound.</summary>
-    /// <param name="why">Why.</param>
+    /// <summary>Shows why a door or exit is locked, with the locked door sound.</summary>
     private void SayLocked(string why)
     {
         _audio.Play(Sfx.DoorLocked);
         _toast.Show(why);
     }
 
-    /// <summary>Keeps where to come back out to when a building's way out goes back: this room, at a point.</summary>
-    /// <param name="at">Where, in world pixels.</param>
+    /// <summary>Saves where to come back out to when a building's exit goes back: this room, at a point.</summary>
+    /// <param name="at">The point, in world pixels.</param>
     private void RememberWayBack(Vector2 at)
     {
         _game.BackZone = _zone.Id;
@@ -215,7 +208,7 @@ public partial class ExploreScreen
         _game.BackY = at.Y;
     }
 
-    /// <summary>Out of a building, back where you came in, facing the way you are. If the save doesn't know where that was, it's Questeria's start.</summary>
+    /// <summary>Leaves a building back where you came in, facing the same way. If the save doesn't know where, goes to Questeria's start.</summary>
     private void GoBack()
     {
         if (_game.BackZone is string zone && ZoneCatalog.Contains(zone) && ZoneCatalog.Get(zone).Room(_game.BackRoom ?? string.Empty) is RoomDefinition room)
@@ -227,8 +220,8 @@ public partial class ExploreScreen
         GoTo(QuesteriaZone, ZoneLoader.StartSpawn);
     }
 
-    /// <summary>Whether the feet have just walked into an area: they're in it now, and weren't last frame.</summary>
-    /// <param name="id">The way out or trigger, to remember it by.</param>
+    /// <summary>Whether the feet just entered an area: in it now but not last frame.</summary>
+    /// <param name="id">The exit or trigger id, to track it.</param>
     /// <param name="area">Its rectangle.</param>
     /// <param name="feet">The feet box.</param>
     private bool Entered(string id, BoundingRectangle area, BoundingRectangle feet)
@@ -239,7 +232,7 @@ public partial class ExploreScreen
         return false;
     }
 
-    /// <summary>Notes every way out and trigger your feet are already in, so arriving in one doesn't set it off; you have to walk out and back in.</summary>
+    /// <summary>Registers every exit and trigger your feet are already in, so arriving in one doesn't fire it. You have to walk out and back in.</summary>
     private void NoteWhereYouStand()
     {
         _inside.Clear();
@@ -250,14 +243,14 @@ public partial class ExploreScreen
             if (feet.CollidesWith(trigger.Area)) _inside.Add(trigger.Id);
     }
 
-    /// <summary>Whether a trigger that only goes off once already has. The save keeps it as zone/id, the same as WorldState does.</summary>
+    /// <summary>Whether a one-time trigger has already fired. The save stores it as zone/id, same as WorldState.</summary>
     private bool Used(MapTrigger trigger) => trigger.Once && _game.Triggered.Contains(_zone.Id + "/" + trigger.Id);
 
-    /// <summary>Finds the nearest thing you're close enough to use that there's still something to do with, the nearest person you're close enough to talk to, or the door you're at, whichever's nearest; or if there's none of them, the nearest of the party with something to say to you.</summary>
+    /// <summary>Finds whichever is nearest: a usable object with something left to do, an NPC in talk range, or the door you're at. If none, the nearest party member with something to say.</summary>
     /// <remarks>
-    /// Measured from your feet to its foot, so it doesn't matter how tall it is. The party's always at
-    /// your elbow, so they only get E when there's nothing else to use it on, or they'd keep taking it
-    /// off the chest you're standing at.
+    /// Measured from your feet to its base, so height doesn't matter. The party is always right next to
+    /// you, so they only get E when nothing else is in range, or they'd keep stealing it from the chest
+    /// you're standing at.
     /// </remarks>
     private void FindNearest()
     {
@@ -309,22 +302,22 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>The room's doors that are there now: a door and its locked twin are never both there.</summary>
+    /// <summary>The room's doors that are present. A door and its locked twin are never both present.</summary>
     private IEnumerable<RoomDoor> Doors()
     {
         foreach (RoomDoor door in _room.Doors)
             if (door.Presence.Holds(_game.Flags)) yield return door;
     }
 
-    /// <summary>Whether feet are at a door: across under its box, and near the back of the floor where it stands.</summary>
+    /// <summary>Whether feet are at a door: horizontally under its box, and near the back of the floor.</summary>
     private static bool AtDoor(RoomDoor door, Vector2 feet) =>
         feet.X >= door.Area.Left && feet.X <= door.Area.Right && feet.Y - door.Foot.Y <= DoorDepth;
 
-    /// <summary>Where you'd stand to use a door: at its foot, a little way onto the floor.</summary>
+    /// <summary>Where you stand to use a door: at its base, a bit onto the floor.</summary>
     private Vector2 DoorSpot(RoomDoor door) => _walk.NearestOnFloor(door.Foot + new Vector2(0f, DoorDepth / 2f));
 
-    /// <summary>Talks to or uses whatever's nearest, the way E does.</summary>
-    /// <returns>True if there was anyone or anything to.</returns>
+    /// <summary>Talks to or uses whatever is nearest, like E.</summary>
+    /// <returns>True if there was something.</returns>
     private bool UseNearest()
     {
         if (_nearNpc is Npc npc)
@@ -354,8 +347,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Talks to someone: you both turn to face each other, and it's a conversation if they've one for now, or their line if not. Someone waiting at camp with no conversation of their own offers to take a place in the party.</summary>
-    /// <param name="npc">Who.</param>
+    /// <summary>Talks to an NPC: you face each other, and it's their current conversation if they have one, or their line if not. A camper with no conversation offers to join the party.</summary>
     private void Talk(Npc npc)
     {
         if (Hostile(npc))
@@ -371,8 +363,8 @@ public partial class ExploreScreen
         if (script is not null) Converse(script, null);
     }
 
-    /// <summary>Talks to one of the party you're not controlling, if they've something to say: you turn to each other, they stop where they are, and their conversation starts.</summary>
-    /// <param name="index">Their place in the party.</param>
+    /// <summary>Talks to a party member you aren't controlling, if they have something to say: you face each other, they stop, and their conversation starts.</summary>
+    /// <param name="index">Their party slot.</param>
     private void TalkToMember(int index)
     {
         if (ScriptFor(_game.Party[index]) is not DialogueScript script) return;
@@ -385,34 +377,32 @@ public partial class ExploreScreen
         Converse(script, null);
     }
 
-    /// <summary>The conversation talking to someone in the room starts now: the one the zone gives them with talk, if it can start, or else their first in DialogueCatalog that can. Null if there's neither.</summary>
-    /// <param name="npc">Who.</param>
+    /// <summary>The conversation an NPC starts now: the zone's talk entry if it can start, otherwise their first one in DialogueCatalog that can. Null if neither.</summary>
     private DialogueScript ScriptFor(Npc npc)
     {
         if (DialogueCatalog.Get(npc.Definition.Talk) is DialogueScript talk && talk.CanStart(_game.Flags)) return talk;
         return DialogueCatalog.For(npc.Definition.Id, _game.Flags);
     }
 
-    /// <summary>The conversation talking to one of the party starts now: their first in DialogueCatalog that's with them (by their origin id) and can start, or null if they've nothing to say.</summary>
-    /// <param name="member">Who.</param>
+    /// <summary>The conversation a party member starts now: their first one in DialogueCatalog (by origin id) that can start, or null.</summary>
     private DialogueScript ScriptFor(PartyMember member) => DialogueCatalog.For(member.Id, _game.Flags);
 
-    /// <summary>How close you have to be to talk to someone: TalkReach for a person, and as much further as they're broader than one each side, so a beast the size of a cart can be talked to from beside it.</summary>
+    /// <summary>Talk range for an NPC: TalkReach for a person, plus however much wider they are on each side, so a cart-sized beast can be talked to from beside it.</summary>
     private static float ReachOf(Npc npc) =>
         TalkReach + (npc.Walker.Shape.Footprint.X - WalkerShape.Person.Footprint.X) / 2f;
 
-    /// <summary>Where you talk to someone from: their feet, or for someone aboard a ship, the back of the floor below where they stand on her deck.</summary>
+    /// <summary>Where you talk to an NPC from: their feet, or for someone on a ship, the back of the floor below them.</summary>
     private Vector2 TalkSpot(Npc npc) =>
         npc.Definition.Aboard is null ? npc.Walker.Position : new Vector2(npc.Walker.Position.X, _room.BackEdgeAt(npc.Walker.Position.X));
 
-    /// <summary>Where the top of someone's head is, in world pixels: HeadHeight up from a person's feet, and as much higher again as a creature's frame stands taller than a person's. An imported picture's is as far over its own height as HeadHeight is over a person's figure.</summary>
+    /// <summary>Top of a sprite's head in world pixels: HeadHeight above a person's feet, plus however much taller a creature's frame is. For an imported sprite, scaled to its own height the same way.</summary>
     private static Vector2 HeadOf(WalkerSprite walker) =>
         walker.Position - new Vector2(0f, !walker.DrawsArt
             ? HeadHeight + walker.Shape.Feet.Y - WalkerShape.Person.Feet.Y
             : walker.Size.Y + HeadHeight - WalkerShape.Person.Figure.Y);
 
-    /// <summary>Uses something: turns you to it, cues what happened, and opens the zone map to travel if it was a waypoint.</summary>
-    /// <param name="thing">What to use.</param>
+    /// <summary>Uses an object: turns you to face it, cues the result, and opens the zone map for travel if it was a waypoint.</summary>
+    /// <param name="thing">The object.</param>
     private void Use(MapInteractable thing)
     {
         TutorialUsed(thing);
@@ -430,9 +420,9 @@ public partial class ExploreScreen
         if (travel) OpenMap(thing);
     }
 
-    /// <summary>Plays the sound for something that happened, and puts its line up.</summary>
-    /// <remarks>A door has no sound here. Refresh plays it when it sees one move, since a lever across the room can move one too.</remarks>
-    /// <param name="happened">What happened.</param>
+    /// <summary>Plays the sound for an event and shows its line.</summary>
+    /// <remarks>Doors have no sound here. Refresh plays it when it sees a door move, since a lever across the room can move one too.</remarks>
+    /// <param name="happened">The event.</param>
     private void Cue(WorldEvent happened)
     {
         Sfx? sound = happened.Kind switch
@@ -456,7 +446,7 @@ public partial class ExploreScreen
         Announce(happened);
     }
 
-    /// <summary>Catches the pictures and the markers up with the save after something's been used or walked into, and if a door moved, plays it and lets the paths through again.</summary>
+    /// <summary>Syncs sprites and markers with the save after something is used or walked into. If a door moved, plays its sound and updates the paths.</summary>
     private void Refresh()
     {
         RefreshMarkers();
@@ -467,7 +457,7 @@ public partial class ExploreScreen
         _previewFor = null;
     }
 
-    /// <summary>Puts every picture to match the save: open or shut, up or down.</summary>
+    /// <summary>Sets every sprite to match the save: open or shut, up or down.</summary>
     /// <returns>True if a door moved.</returns>
     private bool MatchSave()
     {
@@ -486,7 +476,7 @@ public partial class ExploreScreen
     }
 
     /// <summary>Opens the zone map over this screen.</summary>
-    /// <param name="waypoint">The waypoint you're travelling from, or null to just look.</param>
+    /// <param name="waypoint">The waypoint you're traveling from, or null to just look.</param>
     private void OpenMap(MapInteractable waypoint)
     {
         Halt();
@@ -498,14 +488,14 @@ public partial class ExploreScreen
         ScreenManager.AddScreen(map);
     }
 
-    /// <summary>The spawn a jump into a room from the zone map puts you on: its first.</summary>
+    /// <summary>The spawn used when jumping to a room from the zone map: its first.</summary>
     private static string ArrivalIn(RoomDefinition room)
     {
         foreach (string spawn in room.Spawns.Keys) return spawn;
         throw new InvalidOperationException($"Zones/{room.ZoneId}.txt: room {room.Id} has no spawn to jump to.");
     }
 
-    /// <summary>Fast travels to a zone's waypoint you've found: beside the stone, in its room.</summary>
+    /// <summary>Fast travels to a discovered zone waypoint: next to the stone, in its room.</summary>
     /// <param name="zone">The zone.</param>
     private void TravelTo(string zone)
     {
@@ -520,9 +510,9 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Goes to a spawn in a zone: another room of this zone swaps in with a fade; another zone is a new screen through the loading screen, with the autosave written on the way. A spawn the zone hasn't got is its start.</summary>
-    /// <param name="zone">The zone, by its id.</param>
-    /// <param name="spawn">The spawn there, by its name.</param>
+    /// <summary>Goes to a spawn in a zone. Another room in this zone swaps in with a fade; another zone is a new screen through the loading screen, autosaving on the way. An unknown spawn means the zone's start.</summary>
+    /// <param name="zone">The zone id.</param>
+    /// <param name="spawn">The spawn name.</param>
     private void GoTo(string zone, string spawn)
     {
         if (!ZoneCatalog.TryResolve(zone, spawn, out RoomDefinition room, out MapSpawn at))
@@ -539,16 +529,16 @@ public partial class ExploreScreen
         Travel(zone, room.Id, at.Feet, at.Facing);
     }
 
-    /// <summary>Goes to another zone: the save moves there, the autosave is written, and the loading screen takes over.</summary>
+    /// <summary>Goes to another zone: moves the save there, writes the autosave, and hands over to the loading screen.</summary>
     /// <remarks>
-    /// Everyone's put on the spot you arrive at, and the next zone spreads the others out behind you.
-    /// The autosave goes before anything fades, so it has exactly what the next zone will start from.
-    /// If it can't be written the game carries on, and the next zone says so.
+    /// Everyone is put on the arrival spot, and the next zone spreads the others out behind you. The
+    /// autosave is written before any fade, so it matches exactly what the next zone starts from. If it
+    /// fails, the game carries on and the next zone shows a message.
     /// </remarks>
     /// <param name="zone">The zone.</param>
-    /// <param name="room">The room of it you arrive in.</param>
-    /// <param name="feet">Where you arrive, in world pixels.</param>
-    /// <param name="facing">Which way you face when you get there.</param>
+    /// <param name="room">The room you arrive in.</param>
+    /// <param name="feet">Arrival position, in world pixels.</param>
+    /// <param name="facing">Direction you face on arrival.</param>
     private void Travel(string zone, string room, Vector2 feet, Direction facing)
     {
         Halt();
@@ -567,8 +557,8 @@ public partial class ExploreScreen
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(zone).Name.ToUpperInvariant(), next);
     }
 
-    /// <summary>What goes over whoever or whatever you're next to: their name, the key and the word for using it, and where the middle of the top of them is on screen.</summary>
-    /// <remarks>Not over someone who's already saying something, since their line goes there.</remarks>
+    /// <summary>The prompt over whatever you're next to: its name, the key and action word, and the top-center point on screen.</summary>
+    /// <remarks>Not shown over someone who's already saying something, since their line goes there.</remarks>
     /// <returns>The prompt, or null if there's nothing to prompt for.</returns>
     private (string Name, string Use, Vector2 Top)? Prompting()
     {
@@ -600,8 +590,8 @@ public partial class ExploreScreen
         return (thing.Name.ToUpperInvariant(), "E  ·  " + thing.Prompt, _camera.ToScreen(thing.Foot - new Vector2(0f, sprite.Size.Y)));
     }
 
-    /// <summary>The room the prompt takes up on screen, so the lines and markers over people's heads keep out of its way.</summary>
-    /// <returns>Its room, or null if there's no prompt.</returns>
+    /// <summary>Screen area the prompt takes up, so overhead lines and markers avoid it.</summary>
+    /// <returns>The area, or null if there's no prompt.</returns>
     private Rectangle? PromptBox()
     {
         if (Prompting() is not { } prompt) return null;
@@ -611,7 +601,7 @@ public partial class ExploreScreen
         return new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)width, (int)height);
     }
 
-    /// <summary>Writes the name of whoever or whatever you're next to over them, and the key and the word for using it, on the same smudge as what people say.</summary>
+    /// <summary>Draws the name of whatever you're next to above it, plus the key and action word, on the same smudge as speech.</summary>
     private void DrawPrompt(SpriteBatch spriteBatch, float alpha)
     {
         if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;

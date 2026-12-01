@@ -4,36 +4,33 @@ using System.Collections.Generic;
 namespace LegendQuest.Items;
 
 /// <summary>
-/// One shop: what it's called, what it sells, and how much over the odds it charges.
+/// One shop: its name, what it sells, and its markup.
 /// </summary>
 /// <remarks>
-/// A shop never runs out of what it stocks, and buys anything at all for half what it's worth, the
-/// way the spec has selling work. Data only: the shop screen does the buying and selling with the
-/// party's gold and bag.
+/// A shop never runs out of stock and buys anything for half its value, as the spec says selling
+/// works. Data only; the shop screen does the buying and selling with the party's gold and bag.
 /// </remarks>
 public sealed class ShopDefinition
 {
-    /// <summary>What you're paid for something, as a share of its value: half.</summary>
+    /// <summary>Sell price divisor: you get half an item's value.</summary>
     private const int SellDivisor = 2;
 
-    /// <summary>What the scripts call it.</summary>
+    /// <summary>Id used by scripts.</summary>
     public required string Id { get; init; }
 
-    /// <summary>What it's called on screen.</summary>
+    /// <summary>Display name.</summary>
     public required string Name { get; init; }
 
-    /// <summary>What it sells, by item id, in the order it shows them.</summary>
+    /// <summary>Item ids it sells, in display order.</summary>
     public IReadOnlyList<string> Stock { get; init; } = Array.Empty<string>();
 
-    /// <summary>What it charges, as a multiple of an item's value: 1 is the fair price.</summary>
+    /// <summary>Price multiplier on an item's value. 1 is a fair price.</summary>
     public float BuyMarkup { get; init; } = 1f;
 
-    /// <summary>What buying something here costs: its value times the markup, rounded, and never less than a gold piece.</summary>
-    /// <param name="item">The item.</param>
+    /// <summary>Buy price here: value times markup, rounded, at least 1 gold.</summary>
     public int Price(ItemDefinition item) =>
         Math.Max(1, (int)MathF.Round(item.Value * BuyMarkup, MidpointRounding.AwayFromZero));
 
-    /// <summary>What selling something here gets you: half its value, rounded down.</summary>
-    /// <param name="item">The item.</param>
+    /// <summary>Sell price here: half the value, rounded down.</summary>
     public int Offer(ItemDefinition item) => item.Value / SellDivisor;
 }

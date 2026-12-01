@@ -5,16 +5,15 @@ using Microsoft.Xna.Framework;
 namespace LegendQuest.Story;
 
 /// <summary>
-/// The world tints a scene can put over a map with a tint cue: the light changing, for the
-/// Mirewood's twilight, the night, the eclipse's stages, stopped time.
+/// World tints a tint cue can put over a map: twilight in the Mirewood, night, the eclipse stages,
+/// stopped time.
 /// </summary>
 /// <remarks>
-/// The list is 03b-world-art.md §5's, each a colour the map and everyone on it are multiplied by,
-/// the same as a map's own tint, with the art's strength already in it: night is a deep blue at
-/// 55%, so it's that blue taken 55% of the way from white. Twilight is the Mirewood's own tint. A
-/// multiply can't take colour out, so ash is a flat grey rather than half its colour gone; fire's
-/// flicker and flicker-day-night's turning from day to night hold still, at a fire's orange and at
-/// night, until the painted rooms bring the light that moves.
+/// The list is from 03b-world-art.md section 5. Each is a color the map is multiplied by, like a
+/// map's own tint, with the strength already baked in (night is a deep blue at 55%, so that blue
+/// 55% of the way from white). Twilight is the Mirewood's own tint. Multiply can't remove color,
+/// so ash is a flat grey. Fire's flicker and flicker-day-night are held still (fire orange, and
+/// night) until the painted rooms add moving light.
 /// </remarks>
 public static class Tints
 {
@@ -46,15 +45,13 @@ public static class Tints
         ["flicker-day-night"] = new Color(118, 128, 178),
     };
 
-    /// <summary>What a tint cue says to take a tint off, back to the map's own.</summary>
+    /// <summary>What a tint cue uses to remove a tint and go back to the map's own.</summary>
     public const string Off = "off";
 
-    /// <summary>Whether there's a tint called this.</summary>
-    /// <param name="id">What a script calls it.</param>
+    /// <summary>Whether a tint with this id exists.</summary>
     public static bool Exists(string id) => id is not null && Table.ContainsKey(id);
 
-    /// <summary>A tint's colour.</summary>
-    /// <param name="id">Its id. It has to exist.</param>
+    /// <summary>A tint's color. The id must exist.</summary>
     public static Color Get(string id) =>
         Table.TryGetValue(id, out Color colour) ? colour : throw new InvalidOperationException($"There's no tint called {id}.");
 }

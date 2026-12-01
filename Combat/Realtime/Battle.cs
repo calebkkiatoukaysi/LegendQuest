@@ -6,38 +6,36 @@ using LegendQuest.Characters;
 namespace LegendQuest.Combat.Realtime;
 
 /// <summary>
-/// A real-time fight: everyone in it, stepped in fixed 20 ms ticks from a seed, taking commands and
-/// handing back what happened each tick.
+/// A real-time fight. Runs in fixed 20 ms ticks from a seed, takes commands, and returns what
+/// happened each tick.
 /// </summary>
 /// <remarks>
 /// <para>
-/// 11-combat.md, and the contract's §3 API. The fight draws nothing and reads no clock: time is NowMs,
-/// whole milliseconds, moved on by Step one tick at a time, and every roll comes from the fight's own
-/// Pcg32, seeded once. So the game (which calls Step from Update with an accumulator) and the
-/// simulator (which calls it in a loop) play exactly the same fight from the same seed and the same
-/// commands. Commands are queued (Command) and applied at the start of the next tick.
+/// Based on 11-combat.md and the contract's §3 API. The fight draws nothing and reads no clock.
+/// Time is NowMs in whole ms, advanced by Step, and every roll comes from the fight's own Pcg32.
+/// So the game (Step from Update with an accumulator) and the simulator (Step in a loop) play the
+/// exact same fight from the same seed and commands. Commands are queued and applied at the start
+/// of the next tick.
 /// </para>
 /// <para>
-/// Each tick, in this order: the queued commands; the encounter's script (waves, guests, supports,
-/// a time limit); every blow and projectile due; then each fighter in turn (auras, Focus, death saves,
-/// a Help channel, a cast finishing, the swing timer, their orders, their auto attack, their walk);
-/// keeping people from standing in one another; the AI for whoever is free to think; and the outcome.
-/// Everything walks lists in a fixed order, so nothing depends on a hash's order.
+/// Tick order: queued commands; the encounter script (waves, guests, supports, time limit); due
+/// hits and projectiles; each fighter (auras, Focus, death saves, Help, casts, swing timer, orders,
+/// auto attack, walking); separation; AI for free fighters; and the outcome. Everything loops over
+/// lists in fixed order, so nothing depends on hash order.
 /// </para>
 /// <para>
-/// The partials: Battle.Join (who's in it), Battle.Actions (using skills, casts, telegraphs, blows),
-/// Battle.Effects (what a blow does), Battle.Rolls (the 5e sheet: attacks, saves, damage, the stats),
-/// Battle.Auras, Battle.Life (hurt, healed, downed, threat, Focus, the Soul-Link), Battle.Encounter
-/// (waves, supports, phases, endings), Battle.Movement, Battle.Queries (for the HUD), and the brains
-/// in Battle.Brains.
+/// Partials: Battle.Join (setup), Battle.Actions (skills, casts, telegraphs, hits), Battle.Effects
+/// (what a hit does), Battle.Rolls (5e rules), Battle.Auras, Battle.Life (damage, healing, downed,
+/// threat, Focus, Soul-Link), Battle.Encounter (waves, supports, phases, endings), Battle.Movement,
+/// Battle.Queries (for the HUD), and Battle.Brains (AI).
 /// </para>
 /// </remarks>
 public sealed partial class Battle
 {
-    /// <summary>One tick of the rules, in milliseconds.</summary>
+    /// <summary>One rules tick, in ms.</summary>
     public const int TickMs = 20;
 
-    /// <summary>A turn of the old tables, in milliseconds: an aura's tick, a death save.</summary>
+    /// <summary>One turn from the old turn-based rules, in ms. Used for aura ticks and death saves.</summary>
     public const int TurnMs = 3000;
 
     private readonly List<Fighter> _fighters = new();
@@ -47,12 +45,12 @@ public sealed partial class Battle
     private readonly Pcg32 _rng;
     private long _sequence;
 
-    /// <summary>Sets a fight up: everyone in the setups joins (those with a FromSeconds later), at their places on the arena.</summary>
+    /// <summary>Sets up a fight. Everyone in the setups joins (later if they have a FromSeconds) at their arena positions.</summary>
     /// <param name="encounter">The fight.</param>
-    /// <param name="setups">Who's in it from the start: the party, its guests, the foes (EncounterRoster builds them).</param>
-    /// <param name="rules">The difficulty, the flags, the leader, the bag.</param>
-    /// <param name="seed">The seed every roll comes from.</param>
-    /// <param name="arena">The floor; null for BattleArena.Default.</param>
+    /// <param name="setups">Who's in it: the party, guests and foes (EncounterRoster builds them).</param>
+    /// <param name="rules">Difficulty, flags, leader, bag.</param>
+    /// <param name="seed">The seed for every roll.</param>
+    /// <param name="arena">The floor, or null for BattleArena.Default.</param>
     public Battle(EncounterDefinition encounter, IReadOnlyList<CombatantSetup> setups, BattleRules rules, ulong seed, BattleArena arena = null)
     {
         Encounter = encounter ?? throw new ArgumentNullException(nameof(encounter));
@@ -67,28 +65,28 @@ public sealed partial class Battle
         foreach (Fighter fighter in _fighters) StartProcs(fighter);
     }
 
-    /// <summary>The fight.</summary>
+    /// <summary>The encounter being fought.</summary>
     public EncounterDefinition Encounter { get; }
 
-    /// <summary>What it's played by.</summary>
+    /// <summary>The rules it's played with.</summary>
     public BattleRules Rules { get; }
 
     /// <summary>The floor.</summary>
     public BattleArena Arena { get; }
 
-    /// <summary>How long it's been going, in milliseconds.</summary>
+    /// <summary>Time since the fight started, in ms.</summary>
     public int NowMs { get; private set; }
 
-    /// <summary>How it stands.</summary>
+    /// <summary>The current outcome.</summary>
     public FightOutcome Outcome { get; private set; }
 
-    /// <summary>Everyone who's in it or has been: the party's side and the foes, in the order they joined (which is the order everything's done in).</summary>
+    /// <summary>Everyone who is or was in the fight, in join order (which is also update order).</summary>
     public IReadOnlyList<Fighter> Fighters => _fighters;
 
-    /// <summary>The fighter the player drives, or null when the AI drives everyone.</summary>
+    /// <summary>The player-controlled fighter, or null when the AI controls everyone.</summary>
     public Fighter Leader { get; }
 
-    /// <summary>Advances the fight one tick and returns everything that happened in it, in order.</summary>
+    /// <summary>Advances the fight one tick and returns its events in order.</summary>
     public IReadOnlyList<BattleEvent> Step()
     {
         if (Outcome != FightOutcome.Ongoing)
@@ -114,14 +112,12 @@ public sealed partial class Battle
     }
 
     /// <summary>Queues a command for the start of the next tick.</summary>
-    /// <param name="command">The command.</param>
     public void Command(BattleCommand command)
     {
         if (command is not null) _queue.Add(command);
     }
 
     /// <summary>A fighter by id, or null.</summary>
-    /// <param name="id">Their id.</param>
     public Fighter Find(string id)
     {
         if (id is null) return null;
@@ -130,8 +126,8 @@ public sealed partial class Battle
         return null;
     }
 
-    /// <summary>Writes the party's hit points back onto their PartyMembers, for after the fight: a won fight gets the fallen up on 1, then the after-fight passives heal them.</summary>
-    /// <remarks>Guests and summons are nobody's to write to. Call it once, when the fight's over (or after a concede, to keep the damage).</remarks>
+    /// <summary>Writes the party's HP back to their PartyMembers after the fight. On a win the fallen get up at 1 HP, then after-fight passives heal them.</summary>
+    /// <remarks>Guests and summons are skipped. Call once when the fight is over (or after a concede, to keep the damage).</remarks>
     public void ApplyToParty()
     {
         foreach (Fighter fighter in _fighters)
@@ -142,7 +138,7 @@ public sealed partial class Battle
         }
         if (Outcome != FightOutcome.Won) return;
 
-        // After a won fight, the passives that heal the party (Natural Recovery's tenth, Song of Rest's level).
+        // After a win, passives that heal the party (Natural Recovery's tenth, Song of Rest's level).
         foreach (Fighter healer in _fighters)
         {
             if (healer.Kind != FighterKind.Member || healer.Member is null) continue;
@@ -166,10 +162,10 @@ public sealed partial class Battle
 
     // Events.
 
-    /// <summary>Adds an event to this tick's.</summary>
+    /// <summary>Adds an event to this tick.</summary>
     internal void Emit(BattleEvent happened) => _events.Add(happened with { AtMs = NowMs });
 
-    /// <summary>Adds an event about an actor and a target to this tick's.</summary>
+    /// <summary>Adds an event with an actor and target to this tick.</summary>
     internal void Emit(BattleEventKind kind, Fighter actor, Fighter target = null, string text = null, int amount = 0, string skill = null,
         HitFlags flags = HitFlags.None, DamageType type = default)
     {
@@ -180,11 +176,11 @@ public sealed partial class Battle
         });
     }
 
-    // Scheduling: blows, arrivals, anything at a later tick.
+    // Scheduling hits, arrivals and anything else for a later tick.
 
-    /// <summary>Runs something at a moment: at the first tick on or after it, after the tick's commands and script, in the order scheduled.</summary>
+    /// <summary>Runs something at a time: the first tick on or after it, after that tick's commands and script, in scheduling order.</summary>
     /// <param name="atMs">When.</param>
-    /// <param name="what">What.</param>
+    /// <param name="what">What to run.</param>
     internal void At(int atMs, Action what)
     {
         var item = new Scheduled(Math.Max(atMs, NowMs), _sequence++, what);
@@ -193,7 +189,7 @@ public sealed partial class Battle
         _scheduled.Insert(i, item);
     }
 
-    /// <summary>Runs everything due by now, in time and then scheduling order; what that schedules for now runs too.</summary>
+    /// <summary>Runs everything due by now, by time then scheduling order. Anything it schedules for now runs too.</summary>
     private void RunScheduled()
     {
         while (_scheduled.Count > 0 && _scheduled[0].AtMs <= NowMs)
@@ -205,22 +201,22 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Orders scheduled things: by time, then by when they were scheduled.</summary>
+    /// <summary>Sorts scheduled items by time, then by when they were scheduled.</summary>
     private static int Compare(Scheduled a, Scheduled b) => a.AtMs != b.AtMs ? a.AtMs.CompareTo(b.AtMs) : a.Sequence.CompareTo(b.Sequence);
 
-    /// <summary>Something waiting for its moment.</summary>
+    /// <summary>Something waiting to run.</summary>
     private readonly record struct Scheduled(int AtMs, long Sequence, Action What);
 
-    // The outcome.
+    // Outcome.
 
-    /// <summary>Clears away whatever came off this tick: auras that are gone.</summary>
+    /// <summary>Removes anything that ended this tick (gone auras).</summary>
     private void Sweep()
     {
         foreach (Fighter fighter in _fighters)
             fighter.AuraList.RemoveAll(aura => aura.Gone);
     }
 
-    /// <summary>Wins or loses it, if that's how it stands: every foe beaten with no wave to come (or a time limit lasted, or a health share reached), or every party member down.</summary>
+    /// <summary>Sets a win or loss if reached: all foes beaten with no waves left (or a time limit survived, or an HP share reached), or the whole party down.</summary>
     private void CheckOutcome()
     {
         if (Outcome != FightOutcome.Ongoing) return;
@@ -258,7 +254,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Whether every foe who's come is beaten and nobody's left to come.</summary>
+    /// <summary>True if every foe that's arrived is beaten and none are left to come.</summary>
     private bool AllFoesBeaten()
     {
         if (WavesLeft) return false;
@@ -299,7 +295,7 @@ public sealed partial class Battle
         TickThreatHeld(f);
     }
 
-    /// <summary>Keeps a second-by-second record of their hit points, for Rewind.</summary>
+    /// <summary>Records HP every second, for Rewind.</summary>
     private void RecordHp(Fighter f)
     {
         if (NowMs % 1000 != 0) return;
@@ -307,7 +303,7 @@ public sealed partial class Battle
         f.HpHistory[slot] = f.Hp;
     }
 
-    /// <summary>Their hit points a number of seconds ago (as near as the record has it), or now if it doesn't go back that far.</summary>
+    /// <summary>HP some time ago (as close as the record has), or current HP if the record doesn't go back that far.</summary>
     internal int HpAgo(Fighter f, int ms)
     {
         int seconds = Math.Clamp(ms / 1000, 1, f.HpHistory.Length - 1);
@@ -315,7 +311,7 @@ public sealed partial class Battle
         return f.HpHistory[(NowMs / 1000 - seconds) % f.HpHistory.Length];
     }
 
-    /// <summary>Counts the time a fighter spends as the top of some foe's table, for the simulator's "threat held".</summary>
+    /// <summary>Counts time a fighter spends at the top of a foe's threat table, for the simulator's "threat held".</summary>
     private void TickThreatHeld(Fighter f)
     {
         if (f.Side != Side.Party) return;
@@ -329,7 +325,7 @@ public sealed partial class Battle
 
     // Commands.
 
-    /// <summary>Applies every queued command, in the order they came.</summary>
+    /// <summary>Applies every queued command in order.</summary>
     private void ApplyCommands()
     {
         if (_queue.Count == 0) return;
@@ -384,7 +380,7 @@ public sealed partial class Battle
         }
     }
 
-    /// <summary>Points someone at a target: a foe turns their auto attack on, an ally (for heals) leaves it as it was; null clears it and stops the auto attack.</summary>
+    /// <summary>Sets someone's target. A foe turns on the auto attack, an ally (for heals) leaves it alone, and null clears it and stops the auto attack.</summary>
     internal void SetTarget(Fighter actor, Fighter target)
     {
         if (target is not null && (!target.Present || target.IsDead || target.HasLeft)) return;
@@ -394,6 +390,6 @@ public sealed partial class Battle
         else if (Hostile(actor, target)) actor.AutoAttackOn = true;
     }
 
-    /// <summary>Whether two fighters are on opposite sides.</summary>
+    /// <summary>True if two fighters are on opposite sides.</summary>
     internal static bool Hostile(Fighter a, Fighter b) => a is not null && b is not null && a.Side != b.Side;
 }
