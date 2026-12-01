@@ -13,8 +13,10 @@ BASES = ("male", "female")
 # Armour looks, most-worn first (leather is 12 classes' starting armour, then chain 4, scale 4, robes 3, hide 2).
 LOOKS = ("leather", "chain", "scale", "robe", "hide", "clothes", "padded", "studded", "chain-shirt", "plate")
 
-# The four sheets of a look, in the order they sit in the cut strip (8 frames each, 32 in all).
-LOOK_SHEETS = ("moves", "fight-one", "fight-two", "fight-bow")
+# The sheets of a look, in the order they sit in the cut strip (8 frames each, 24 in all).
+# Every weapon is painted in one hand. Two-handers swing two-handed in fights by moving the weapon
+# through the off hand, so there's no two-hand sheet.
+LOOK_SHEETS = ("moves", "fight", "fight-bow")
 LOOK_FRAMES = 8 * len(LOOK_SHEETS)
 
 # Grip marker: a plain rod in the weapon hand. Off-hand marker: a small badge on the off forearm.
@@ -26,16 +28,14 @@ MARKER_TOLERANCE = 60
 # Index within the set's 8 frames. Everywhere else the far arm is turned away, so it's behind.
 OFFHAND_FRONT = {
     "moves": (),
-    "fight-one": (0, 4),  # ready with the shield up, block
-    "fight-two": (),
+    "fight": (0, 4),  # ready with the shield up, block
     "fight-bow": (),
 }
 
 # Frames that may have nothing in hand (no rod): talk on the moves sheet, down on every fight set.
 EMPTY_HANDED = {
     "moves": (7,),
-    "fight-one": (6,),
-    "fight-two": (6,),
+    "fight": (6,),
     "fight-bow": (6,),
 }
 

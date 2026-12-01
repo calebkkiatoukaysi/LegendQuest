@@ -4965,8 +4965,8 @@ Two colour markers are painted into every look sheet so Claude can find where th
 `#00FFFF` rod in the weapon hand and a green `#00FF00` badge on the shield arm. Claude paints both out.
 Nothing else in a look is cyan or green. A look sheet has no class effects.
 
-Look sheets are named `looks/look-<look>-<base>.<sheet>.png`, where the sheet is `moves`, `fight-one`
-(one-handed weapons and a shield), `fight-two` (two-handed weapons) or `fight-bow` (the bow is painted in).
+Look sheets are named `looks/look-<look>-<base>.<sheet>.png`, where the sheet is `moves`, `fight`
+(every weapon but the bow, held in one hand) or `fight-bow` (the bow is painted in).
 
 ### 11.1 Weapons and shields (4 pictures)
 
@@ -5042,7 +5042,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-### 11.2 The most-worn looks (40 pictures)
+### 11.2 The most-worn looks (30 pictures)
 
 #### leather look, male: moves
 
@@ -5075,10 +5075,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### leather look, male: fight-one
+#### leather look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5090,46 +5090,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### leather look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5199,10 +5168,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### leather look, female: fight-one
+#### leather look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5214,46 +5183,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### leather look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5323,10 +5261,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### chain look, male: fight-one
+#### chain look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5338,46 +5276,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### chain look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5447,10 +5354,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### chain look, female: fight-one
+#### chain look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5462,46 +5369,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### chain look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5571,10 +5447,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### scale look, male: fight-one
+#### scale look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5586,46 +5462,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### scale look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5695,10 +5540,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### scale look, female: fight-one
+#### scale look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5710,46 +5555,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### scale look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5819,10 +5633,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### robe look, male: fight-one
+#### robe look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5834,46 +5648,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### robe look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -5943,10 +5726,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### robe look, female: fight-one
+#### robe look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -5958,46 +5741,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### robe look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -6067,10 +5819,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### hide look, male: fight-one
+#### hide look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -6082,46 +5834,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### hide look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -6191,10 +5912,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### hide look, female: fight-one
+#### hide look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -6206,46 +5927,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### hide look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7164,7 +6854,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-### 11.5 The rest of the looks (40 pictures)
+### 11.5 The rest of the looks (30 pictures)
 
 #### clothes look, male: moves
 
@@ -7197,10 +6887,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### clothes look, male: fight-one
+#### clothes look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7212,46 +6902,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### clothes look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7321,10 +6980,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### clothes look, female: fight-one
+#### clothes look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7336,46 +6995,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### clothes look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7445,10 +7073,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### padded look, male: fight-one
+#### padded look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7460,46 +7088,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### padded look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7569,10 +7166,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### padded look, female: fight-one
+#### padded look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7584,46 +7181,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### padded look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7693,10 +7259,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### studded look, male: fight-one
+#### studded look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7708,46 +7274,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### studded look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7817,10 +7352,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### studded look, female: fight-one
+#### studded look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7832,46 +7367,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### studded look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -7941,10 +7445,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### chain-shirt look, male: fight-one
+#### chain-shirt look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -7956,46 +7460,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### chain-shirt look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -8065,10 +7538,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### chain-shirt look, female: fight-one
+#### chain-shirt look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -8080,46 +7553,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### chain-shirt look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -8189,10 +7631,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### plate look, male: fight-one
+#### plate look, male: fight
 
 - **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -8204,46 +7646,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### plate look, male: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.fight-two.png`
-
-```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 
@@ -8313,10 +7724,10 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-#### plate look, female: fight-one
+#### plate look, female: fight
 
 - **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.fight-one.png`
+- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
@@ -8328,46 +7739,15 @@ THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one f
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
-SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other arm carries the badge. In reading order:
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
 1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.
-4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and no effects.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
 5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
 6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
 7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
 8. VICTORY: standing tall, the rod raised high in the fist, smiling.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### plate look, female: fight-two
-
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
-- **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.fight-two.png`
-
-```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
-THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
-
-THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
-
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
-
-STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
-
-SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a greatsword, a staff or a spear is. In reading order:
-1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and forward.
-2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.
-3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.
-4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no glow and no effects.
-5. BLOCK: braced, the rod held crosswise in front of the body in both hands.
-6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand still on the rod.
-7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); keep it inside its cell.
-8. VICTORY: standing tall, the rod raised high in both fists, smiling.
 
 The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
 

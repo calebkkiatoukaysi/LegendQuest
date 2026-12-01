@@ -15,7 +15,7 @@ execution: code
 - **Means:** ChatGPT paints armour looks as whole posed hero sheets with a marker rod in the hand. Weapons, shields and helmets are separate pictures that the game lays on at the marked grip, the same way hair is laid on the head today (KTD1, KTD3).
 - **Authority:** Requirements (R-IDs) win on what the player sees. KTDs win on how it's built. Units never override either. The owner's art rules hold throughout: only ChatGPT art ships, anything else stays a grey placeholder, and Claude/Gemini art is never restored.
 - **Execution profile:** One feature branch off `feature/workshop`, worked in a worktree under `C:/lq/` (the main OneDrive folder has untracked leftovers that make `tools/check_assets.py` fail). Commits use the owner's identity with short plain messages and no co-author lines. No push or PR unless the owner asks.
-- **Who finishes:** Claude builds the jobs, cutters and runtime (U1–U11). ChatGPT paints from the Downloads bundle on its own schedule. Each art delivery is cut with `tools/pixel/cut_character.py` and checked with the proof run before it's committed.
+- **Who finishes:** Claude builds the jobs, cutters and runtime (U1–U12). ChatGPT paints from the Downloads bundle on its own schedule. Each art delivery is cut with `tools/pixel/cut_character.py` and checked with the proof run before it's committed.
 - **Stop conditions:**
   - Stop and ask if a ChatGPT delivery shows the marker approach can't work: no rod in most fight frames, or rods that can't be told apart from the art.
   - Stop and ask if per-frame weapon angles look wrong in the proof for most looks.
@@ -27,7 +27,7 @@ execution: code
 
 ### Summary
 
-ChatGPT paints 10 armour looks per sex. Each look gets a walking sheet and three fight sheets: one-hand, two-hand and bow. ChatGPT also paints 13 weapon shapes, 2 shields, 3 helmets, armour shoulders for the 12 hero portraits, and one unique sprite for every hidden townsperson plus a few new strollers. The game builds the hero's sheet from what they wear. Until the art arrives, everyone keeps their current sprite.
+ChatGPT paints 10 armour looks per sex. Each look gets a walking sheet, a fight sheet and a bow sheet. Every weapon but the bow is painted in one hand. ChatGPT also paints 13 weapon shapes, 2 shields, 3 helmets, armour shoulders for the 12 hero portraits, and one unique sprite for every hidden townsperson plus a few new strollers. The game builds the hero's sheet from what they wear. Until the art arrives, everyone keeps their current sprite.
 
 ### Problem Frame
 
@@ -39,7 +39,7 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 
 - **Armour looks carry the poses, with no separate bare-body sheet.** (session-settled: user-directed — chosen over a bare body sheet with armour laid on top: the owner wants the armour sheets themselves to do the poses.) Governs R1, R2.
 - **Each townsperson gets their own unique sprite.** (session-settled: user-directed — chosen over mixing random clothes, hair and dyes on a shared body: the owner wants NPCs to have their own sprites.) Governs R13, R14.
-- **Three grip poses per armour look: one-hand, two-hand, bow.** (session-settled: user-directed — chosen over two grips (two-handers awkward) and over three grips with only 6 looks.) Governs R2, R5.
+- **Two painted fight sets per armour look: fight and bow. Every other weapon is painted in one hand; the weapon is a bone pinned to the painted hand, and two-handers get their two-handed grip and swing from it.** (session-settled: user-directed 2026-12-01 — replaces three grip sets (one-hand, two-hand, bow): "all weapons can be held by one hand then the combat animations would support the two grip". Chosen over always one hand and over painting the off hand onto the grip. The bow keeps its own sheet because drawing a bow needs a different arm pose. The body stays one painted figure: the old cut-out skeleton is not brought back.) Governs R2, R3, R5.
 - **Portrait armour is painted per hero portrait.** (session-settled: user-directed — chosen over fitting one shoulder layer in code and over leaving portraits alone.) Governs R10.
 - **Only the player and the Soul-Bound change looks.** (session-settled: user-approved — chosen over gear on companions too: they keep their dedicated sprites.) Governs R7.
 - **Gloves, boots and cloaks aren't drawn; a helm replaces the hair.** (session-settled: user-approved — chosen over drawing every slot: at 98 art pixels they'd be a few pixels.) Governs R4, R9.
@@ -49,8 +49,8 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 **Armour and grips**
 
 - R1. Each Body item shows as its armour look: padded, leather, studded, hide, chain shirt, scale, chain, plate, robes, plus travelling clothes for no armour or `travelling-clothes`.
-- R2. Each look has its own walking poses plus three fight pose sets: one-hand (with a shield or off-hand arm), two-hand (greatswords, staffs, spears, crossbows) and bow.
-- R3. The fight pose set follows the main-hand weapon. Daggers, swords, axes, maces, hammers, rapiers and scimitars use one-hand. Greatswords, staffs, spears and crossbows use two-hand. Bows use the bow set. An empty hand uses one-hand.
+- R2. Each look has its own walking poses plus two fight pose sets: fight (every weapon but the bow, in one hand, with a shield or off-hand arm) and bow.
+- R3. Bows use the bow set; everything else, and an empty hand, uses the fight set. A greatsword, staff, spear or crossbow with nothing in the off hand is held in both hands where the painted off hand comes close (wind-up, strike, special), and swings two-handed in fights (KTD14).
 
 **Weapons, shields, helmets**
 
@@ -78,7 +78,7 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 
 ### Acceptance Examples
 
-- AE1. Covers R1, R3, R4. **Given** a Stoneborn Swordhand in leather with a longsword and a wooden shield, **when** they swap to chain mail and a greatsword in the inventory, **then** the inventory figure and the room sprite show chain mail with a two-handed greatsword, the shield goes back in the bag, and the sprite stays Stoneborn height.
+- AE1. Covers R1, R3, R4. **Given** a Stoneborn Swordhand in leather with a longsword and a wooden shield, **when** they swap to chain mail and a greatsword in the inventory, **then** the inventory figure and the room sprite show chain mail with the greatsword, held in both hands on the wind-up and strike, the shield goes back in the bag, and the sprite stays Stoneborn height.
 - AE2. Covers R5. **Given** a Lodge Ranger with a longbow, **when** they fire `auto-bow-1` (release at 0.35 s), **then** the sprite shows draw, then full draw, then loose from 0.35 s on, and the arrow starts at the painted bow hand.
 - AE3. Covers R12. **Given** a Druid in scale mail where only the leather look is painted, **then** the hero shows the leather look with their staff and shield, not the druid class sheet with an extra staff on top.
 - AE4. Covers R9, R11. **Given** a hero with tail hair and an iron helm, **when** "hide helm" is off, **then** the sprite shows the helm instead of the hair, and the portrait shows the helm. **When** it's on, both show the hair.
@@ -107,7 +107,7 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 ### Open Questions
 
 - Deferred: the owner's message "plan a way for Claude to effectively…" was cut off. Once its intent is known, it may add a unit, for example Claude reviewing ChatGPT's sheets before cutting. Nothing here depends on it.
-- Deferred: should a versatile weapon (longsword, quarterstaff, spear) use two hands when there's nothing in the off hand? This plan keys the grip on the weapon's kind only (KTD5).
+- Settled 2026-12-01: every weapon is painted in one hand; two-handers use both hands through the weapon bone (KTD5, KTD14). A versatile weapon follows its kind: a quarterstaff or spear with a free off hand goes through both hands, a longsword stays one-handed.
 
 ---
 
@@ -115,11 +115,11 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 
 ### Key Technical Decisions
 
-- KTD1. **A cyan marker rod gives the grip point and angle.** Each armour figure grips a plain rod painted pure cyan `#00FFFF`, held in both hands on the two-hand sheet, and wears a small pure green `#00FF00` badge on the off forearm. The cutter finds them by colour tolerance at source resolution, takes the grip point and angle from the rod's main axis, records the badge centre, then paints both out from the neighbouring colours before pixelating. Skin can't be used to find hands because gloves and gauntlets cover them, and the head finder already misfires. Pink and purple are out because the magenta keyer removes them. A frame with no rod means "nothing in hand". Governs R2, R4, R6. (session-settled: user-directed — the whole-posed look sheets this serves.)
-- KTD2. **Each look is one cut strip of 32 frames.** The strip holds 8 walking frames, then the 8-frame one-hand, two-hand and bow fight sets in that order. At runtime the game builds today's 16-frame hero strip from the walking frames plus the fight set for the current grip. `PeopleSheet`, frame indexes and `WalkerSprite.People` stay the same shape. A separate 4-frame bow strip would be read as a townsperson's standing sheet.
+- KTD1. **A cyan marker rod gives the grip point and angle.** Each armour figure grips a plain rod painted pure cyan `#00FFFF`, held in one hand, and wears a small pure green `#00FF00` badge on the off forearm. The cutter finds them by colour tolerance at source resolution, takes the grip point and angle from the rod's main axis, records the badge centre, then paints both out from the neighbouring colours before pixelating. Skin can't be used to find hands because gloves and gauntlets cover them, and the head finder already misfires. Pink and purple are out because the magenta keyer removes them. A frame with no rod means "nothing in hand". Governs R2, R4, R6. (session-settled: user-directed — the whole-posed look sheets this serves.)
+- KTD2. **Each look is one cut strip of 24 frames.** The strip holds 8 walking frames, then the 8-frame fight and bow sets in that order. At runtime the game builds today's 16-frame hero strip from the walking frames plus the fight set for the current grip. `PeopleSheet`, frame indexes and `WalkerSprite.People` stay the same shape. A separate 4-frame bow strip would be read as a townsperson's standing sheet.
 - KTD3. **Weapons are pre-rotated at cut time.** ChatGPT paints each weapon once, flat and pointing right, with a cyan dot where the hand grips, several to a picture on magenta. The cutter pixelates each one to its length at hero scale and writes 16 rotations (22.5° steps) using RotSprite-style rotation (upscale, rotate by nearest neighbour, then a majority downsample). It records the grip point for each angle. At runtime the game picks the angle nearest each frame's grip angle. Shields are one picture placed at the badge, with no rotation. This is derived from ChatGPT art, like the existing recolours.
 - KTD4. **The bow is painted into the bow fight set.** All three bows share the `weapon-bow` layer, and bow poses only work with the bow in them. The bow fight set's 8 cells are ready, draw, loose, volley, full draw, hurt, down and victory. Full draw takes the block slot (12), since archers never block, so the frame indexes keep their meaning. On walking frames a bow user carries the bow as a weapon layer at the rod.
-- KTD5. **The grip comes from `WeaponKinds.Of` on the main hand.** OneHand, Dagger and Hook use one-hand. TwoHand, Polearm, Staff and Crossbow use two-hand. Bow uses bow. An empty hand uses one-hand. Crossbows use the two-hand set with the bow's release timing (wind-up until release, strike after). Governs R3.
+- KTD5. **The set comes from `WeaponKinds.Of` on the main hand.** Bow uses the bow set; everything else uses the fight set. TwoHand, Polearm, Staff and Crossbow with an empty off-hand slot are flagged `TwoHands`: on any frame where the badge is within 14 texels of the grip, the weapon's angle becomes the line from the badge through the grip, so the handle runs through both fists (`HeroGear.BothHands`). The fight prompt asks ChatGPT to bring the badge hand close below the rod hand on wind-up, strike and special. Crossbows use the fight set with the bow's release timing (wind-up until release, strike after). Governs R3.
 - KTD6. **Art is keyed by the existing Layer names.** Looks are `look-<armour>-<base>`, where `<armour>` is the Layer without `armour-` (`leather`, `chain-shirt`, ...). `travelling-clothes` and an empty Body map to `clothes`. Weapons are `weapon-<shape>`, shields `shield-<shape>` and helmets `helm-<kind>-<base>`. New Layer names would break the Paperdoll's startup check, and `WeaponKinds.Of` reads Layer, so Layer strings don't change. Governs R1, R8.
 - KTD7. **Gear is baked into the hero texture inside `PeopleArt.Hero()`.** This is the only place the hero sheet is built today. Rooms, fights, the inventory (which draws frames itself) and creation all pick it up with no code in each screen.
   - **Layer order per frame:** off-hand item (when the frame marks it behind, written only where the body is empty), then the body, then hair or helmet, then the main weapon, then the off-hand item (when the frame marks it in front).
@@ -130,6 +130,7 @@ The towns feel empty for a separate reason. Under the placeholder rule, extras w
 - KTD10. **Projectiles and trails read the sheet's anchors.** `WalkerSprite` exposes the current frame's grip point in world space (scaled, mirrored when facing left). `ExploreScreen.CombatCues.CueProjectile` uses it instead of the skeleton's `hand_near` when the walker is drawn from a people sheet. The weapon trail samples the weapon tip (grip plus the shape's length along the grip angle).
 - KTD11. **Portrait armour is cut as a below-the-chin layer per hero portrait.** ChatGPT paints one hero portrait four times in a 2×2 picture, each in a different look. The cutter rescales each cell to the 96 grid and lines it up with that portrait's neutral face by matching the head area. It keeps everything below a chin row measured once per portrait, and writes `portrait-armour-<look>-<portrait>`. At runtime it's laid over every expression of that portrait. Re-cutting the whole portrait would bring ChatGPT's repainted faces in. Governs R10.
 - KTD12. **NPCs look up their own id first.** `ExploreScreen.ArtFor` tries the NPC's own id when PeopleArt has a sheet for it, before the `sheet X` townsfolk name. `PeopleArt.Aliases` gains `refugee-mother → hedda` and `elara-hooded → elara`. This shows the three painted sheets that never appear today and keeps unique sheets unique. Ids shared across rooms on purpose (`sailor-a` on the docks and the Gull's Wager) stay one person. Governs R13, R14.
+- KTD14. **The weapon is a bone on the painted hand.** Its pivot is the frame's grip point and its angle is the frame's grip angle (after KTD5). Today each frame bakes it in at one angle, so a swing jumps from wind-up to strike. U12 draws the main weapon at run time instead, picking among the 16 pre-cut rotations: between two painted frames of a move it turns from the old angle to the new one on the clip's own timing, forward (clockwise when facing right) from wind-up to strike, the short way otherwise. Two-hand clips (`windup-two-hand`, `auto-two-hand-*`) are already slower and wider, so a two-hander swings like one without a painted two-hand sheet. Only the weapon moves this way; the body stays one painted figure. Governs R3, R4.
 - KTD13. **The bundle keeps the owner's instructions.** `write_bundle` keeps everything in `START-HERE.md` above a fixed marker line and writes the generated text below it. Re-running `--bundle` today wipes the hand-written "Newest owner instruction" sections, and nobody would notice until ChatGPT ignored them.
 
 ### High-Level Technical Design
@@ -140,7 +141,7 @@ Art flows from ChatGPT through the cutter into `people.json`, and the game build
 flowchart TB
   B[sprites_v2_prompts.py --bundle<br/>jobs.json + START-HERE.md] --> G[ChatGPT paints in Downloads bundle]
   G --> C[cut_character.py --from bundle]
-  C --> L[looks: 32-frame strip + grips, badges, heads]
+  C --> L[looks: 24-frame strip + grips, badges, heads]
   C --> W[weapons: 16 rotations + grip per angle]
   C --> H[helmets: per-frame layer + heads]
   C --> P[portrait armour: below-chin layer per hero portrait]
@@ -158,9 +159,9 @@ How `PeopleArt` picks the hero's sheet (R12):
 ```mermaid
 flowchart TB
   A[Hero member] --> B{look painted for Body look + base?}
-  B -- yes --> C{fight set painted for grip?}
-  C -- yes --> E[look strip: moves + grip set, lay gear]
-  C -- no --> F[look strip: moves + one-hand set, lay gear]
+  B -- yes --> C{bow set painted for a bow?}
+  C -- yes --> E[look strip: moves + its set, lay gear]
+  C -- no --> F[look strip: moves + fight set, lay gear]
   B -- no --> G{any look painted for base?}
   G -- yes --> H[nearest look, priority order, lay gear]
   G -- no --> I{class sheet hero-class-base?}
@@ -170,14 +171,14 @@ flowchart TB
 
 Fight frame meanings on the composed strip (indexes 8–15). Only the bow set changes what a slot holds:
 
-| Slot | One-hand | Two-hand | Bow |
-|---|---|---|---|
-| 8 | ready, shield up | ready, two hands | ready, arrow nocked |
-| 9 | wind-up | wind-up | draw |
-| 10 | strike | strike | loose |
-| 11 | special | special | volley (aimed high) |
-| 12 | block | block | full draw (aim) |
-| 13–15 | hurt, down, victory | hurt, down, victory | hurt, down, victory |
+| Slot | Fight | Bow |
+|---|---|---|
+| 8 | ready, shield up | ready, arrow nocked |
+| 9 | wind-up, off hand close | draw |
+| 10 | strike, off hand close | loose |
+| 11 | special, off hand close | volley (aimed high) |
+| 12 | block | full draw (aim) |
+| 13–15 | hurt, down, victory | hurt, down, victory |
 
 Bow timing: before 60% of the release event it shows draw, then full draw until release, then loose. `ready-bow` shows ready. With no release event it falls back to today's mapping.
 
@@ -192,9 +193,10 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
 |---|---|
 | ChatGPT drifts the rod colour or drops it | Detect by tolerance. Frames with no rod are reported per sheet by the cutter. Queue one look first and review before the rest. |
 | Grip angle from a short rod is noisy | Ask for a long rod (about weapon length) in the prompt. Smooth nothing, but report frames whose rod is shorter than a set length. |
+| ChatGPT paints the off hand far from the rod on a wind-up or strike, so a two-hander shows in one hand there | The rod's own angle is kept, so it still reads as held. The proof grid shows each frame; re-ask for that sheet if it matters. |
 | The off arm is in front on some frames | Front or behind comes from a per-index table that can be changed in one place. The proof grid shows it. |
-| Hair and helmets reused from the bard's fight frames don't sit right on two-hand and bow poses | They're aligned by the head box per frame. If the proof shows bad fits, add hair jobs for those sets (deferred). |
-| About 220 new ChatGPT jobs, all needing review (all 206 earlier jobs came back as needs-review) | Order by priority: the looks the most classes start in, then NPCs in the busiest rooms. Everything falls back cleanly until it arrives. |
+| Hair and helmets reused from the bard's fight frames don't sit right on bow poses | They're aligned by the head box per frame. If the proof shows bad fits, add hair jobs for those sets (deferred). |
+| About 200 new ChatGPT jobs, all needing review (all 206 earlier jobs came back as needs-review) | Order by priority: the looks the most classes start in, then NPCs in the busiest rooms. Everything falls back cleanly until it arrives. |
 | Hero portraits painted per look come back with faces changed | Only the area below the chin is kept (KTD11). |
 
 **Dependency:** ChatGPT's art in `C:/Users/Owner/Downloads/LegendQuest-character-art`, published to the `chatgpt` remote's `codex/character-art-v2` branch, then copied by path as before (see `docs/characters-for-ChatGPT.md`).
@@ -229,6 +231,7 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
 | U9 | Bow animation, arrow origin, trail | `Characters/WalkerSprite.People.cs`, `Screens/ExploreScreen.CombatCues.cs` | U8 |
 | U10 | Portraits follow armour and helmets | `Characters/People/PlayerPortraits.cs` | U7, U8 |
 | U11 | Validation and proof gear grid | `Program.cs`, `LegendQuestGame.ProofPeople.cs`, `Characters/People/PeopleSelfTests.cs` | U8, U9, U10 |
+| U12 | Weapon swing between frames | `Characters/WalkerSprite.People.cs`, `Characters/People/PeopleArt.cs`, `Characters/People/HeroGear.cs` | U8, U9 |
 
 ### U1. NPCs use their own sheet first
 
@@ -287,8 +290,8 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
   - `tools/pixel/sprites_v2_prompts.py`
   - `docs/characters-for-ChatGPT.md` (regenerated)
 - **Approach:**
-  1. **Look cards:** 10 looks × 2 bases × 4 sheets, each on the usual 4×2 grid and size.
-     - Moves and the one-hand, two-hand and bow fight sets.
+  1. **Look cards:** 10 looks × 2 bases × 3 sheets, each on the usual 4×2 grid and size.
+     - Moves, fight and bow.
      - Bald with the four fixed skin tones and blue eyes, as for heroes.
      - No class effects and a generic special pose.
      - The cyan rod and green badge per KTD1.
@@ -308,21 +311,21 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
 
 ### U4. Cut armour looks with grips
 
-- **Goal:** A delivered look becomes one 32-frame strip with heads, skin, eyes, grips and badges in `people.json`.
+- **Goal:** A delivered look becomes one 24-frame strip with heads, skin, eyes, grips and badges in `people.json`.
 - **Requirements:** R1, R2, R4, R6. KTD1, KTD2.
 - **Dependencies:** U3 (card names).
 - **Files:**
   - `tools/pixel/cut_character.py`
   - `tools/pixel/check_gear_cut.py` (new: synthetic sheets with known rods and badges)
 - **Approach:**
-  1. Add a `looks` kind with sheets `moves`, `fight-one`, `fight-two` and `fight-bow` to `found()`.
+  1. Add a `looks` kind with sheets `moves`, `fight` and `fight-bow` to `found()`.
   2. Reuse `read_sheet`, `place` and the hero extras (`skin_marks`, iris, `frame_heads`).
   3. Before `place()`, for each figure find the cyan pixels and the green pixels by tolerance inside its mask.
      - The grip is the rod end nearest the figure's centre.
      - The angle comes from the rod's main axis.
      - The badge is the centre of the green pixels.
   4. Inpaint both, `clean_iris`-style, and map the points to frame texels with the same formula as `cut_hair`.
-  5. Write `looks/<id>`: frames 32, sheets present, heads, skin, eyes, `grips` (`[x, y, deg]` or null) and `offhand` (`[x, y, front]` or null). Front comes from a per-index table per set.
+  5. Write `looks/<id>`: frames 24, sheets present, heads, skin, eyes, `grips` (`[x, y, deg]` or null) and `offhand` (`[x, y, front]` or null). Front comes from a per-index table per set.
   6. A missing fight set leaves its 8 frames empty and its sheet name absent.
   7. Raise a `Problem` when more than 2 holding frames of a sheet have no rod. Down frames and walking talk frames may have none.
 - **Execution note:** cut the first delivered look (leather, male) on its own and check it in the proof before the remaining looks are queued. That proves KTD1 on real ChatGPT output.
@@ -333,7 +336,7 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
   - A rod 4 RGB units off pure cyan, as ChatGPT returns colours, is still found.
   - No cyan or green pixels remain in the cut strip.
   - Missing rods in 3 strike-type frames raise a `Problem` naming the sheet.
-- **Verification:** `cut_character.py --out <scratch>` on a delivered look prints 32 frames and grip coverage. The strip shows no marker colour.
+- **Verification:** `cut_character.py --out <scratch>` on a delivered look prints 24 frames and grip coverage. The strip shows no marker colour.
 
 ### U5. Cut weapons and shields
 
@@ -411,8 +414,8 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
   6. Extend `Signature` and the `Made` key, and dispose the texture a member replaces (KTD9).
 - **Patterns to follow:** `Hero()`'s existing hair loop (`Lay` with a per-frame offset), `Recolour`, the `Made`/`LastHero` caching.
 - **Test scenarios** (`PeopleSelfTests` with small in-memory sheets; it checks the choices and pixel placement, not how it looks):
-  - Covers AE1. Leather with a longsword and a shield picks the leather look and one-hand set, and lays the longsword at frame 10's grip angle.
-  - Swapping to a greatsword picks two-hand, and the shield is no longer laid.
+  - Covers AE1. Leather with a longsword and a shield picks the leather look and the fight set, and lays the longsword at frame 10's grip angle.
+  - Swapping to a greatsword keeps the fight set, flags `TwoHands`, and the shield is no longer laid. Where the off hand is within reach the greatsword runs through it; where it's far, the rod's angle stays.
   - Covers AE3. Scale mail with only the leather look painted falls back to leather with gear. It never picks the druid class sheet with a staff layer.
   - A class with no look and no class sheet returns null, so today's figure is drawn.
   - Covers AE4. Iron helm with "hide helm" off lays the helm and skips the hair. With "hide helm" on, it lays the hair.
@@ -477,11 +480,33 @@ Bow timing: before 60% of the release event it shows draw, then full draw until 
 - **Approach:**
   1. `--validate` lists which looks, grip sets, weapons, helmets and portrait armour are missing per base, as notes, not failures, since art arrives over time.
   2. It fails only on broken data: a look whose present sets have no grips, or a weapon whose angle count isn't 16.
-  3. The proof People stage adds a grid of every painted look, each with a one-hand weapon and shield, a two-hander and a bow, then a helmet, then a Stoneborn and a Hearthling. Each is stepped through its fight frames.
+  3. The proof People stage adds a grid of every painted look, each with a sword and shield, a two-hander, and a bow, then a helmet, then a Stoneborn and a Hearthling. Each is stepped through its fight frames.
 - **Test scenarios:**
   - `--validate` with no gear art passes and lists everything as missing.
-  - A look entry with a `fight-one` sheet and all-null grips fails validation, naming the look.
+  - A look entry with a `fight` sheet and all-null grips fails validation, naming the look.
 - **Verification:** `--proof <dir> People` writes the grid images. The owner reviews them before each batch of art is committed.
+
+### U12. Weapon swing between frames
+
+- **Goal:** The weapon swings through its arc between painted frames instead of jumping, and two-handers swing two-handed with no two-hand sheet.
+- **Requirements:** R3, R4. KTD14.
+- **Dependencies:** U8, U9 (the grip-in-world accessor).
+- **Files:**
+  - `Characters/People/PeopleArt.cs` (a look-built hero sheet leaves the main weapon off the baked texture and keeps its picture and per-frame grips)
+  - `Characters/People/HeroGear.cs` (the turn between two angles)
+  - `Characters/WalkerSprite.People.cs` (draws the weapon cell after the body, mirrored when facing left)
+  - `Characters/People/PeopleSelfTests.cs`
+- **Approach:**
+  1. Bake the body, hair, helmet and off-hand item as now, but not the main weapon. Keep the weapon's `Picture` on the `PeopleSheet`.
+  2. Each draw, find the current painted frame and the clip time since it started. If the previous frame of the same clip held the weapon, turn from its angle to this frame's over the first part of the frame (about a third of the time to the next event, at most 0.1 s). Otherwise snap.
+  3. Turn forward (clockwise facing right) from wind-up to strike and special, the short way otherwise. Pick the nearest of the 16 cells each draw, pinned at this frame's grip.
+  4. The inventory and creation figures, which draw single frames, use the frame's own angle.
+- **Test scenarios:**
+  - Wind-up at 225 degrees to strike at 30 degrees passes through 270 and 0 (forward), not 135.
+  - Halfway through the turn the cell is the one nearest halfway along that forward path.
+  - A frame with no grip draws no weapon, and the next frame snaps.
+  - The baked sheet has no main-weapon pixels; the drawn frame has them at the grip.
+- **Verification:** in a proof fight, a greatsword wind-up and strike sweep over the head at game zoom, with the handle through both fists on those frames.
 
 ---
 

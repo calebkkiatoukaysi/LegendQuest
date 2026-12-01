@@ -20,7 +20,7 @@ public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vec
     /// <summary>Whether it's a townsperson's four standing frames.</summary>
     public bool Standing => Frames == 4;
 
-    /// <summary>A hero built on a look: the fight set it used (fight-one, fight-two or fight-bow). Null on a class sheet.</summary>
+    /// <summary>A hero built on a look: the fight set it used (fight or fight-bow). Null on a class sheet.</summary>
     public string Set { get; init; }
 
     /// <summary>A hero built on a look: each frame's grip after shortening, or null where nothing's in hand.</summary>
@@ -100,7 +100,7 @@ public static class PeopleArt
         public string Hero;
         public int Height;
 
-        // Looks only: the sets that were cut, and the grip and off-hand points of all 32 frames.
+        // Looks only: the sets that were cut, and the grip and off-hand points of all 24 frames.
         public HashSet<string> Sets = new(StringComparer.Ordinal);
         public GripPoint?[] Grips;
         public OffHandPoint?[] OffHand;
@@ -541,6 +541,8 @@ public static class PeopleArt
             {
                 // The bow is painted into its own fight frames.
                 bool held = gear.Set != "fight-bow" || f < 8;
+                // A two-hander's handle goes through both hands when they're close. The grips kept for arrows and trails match.
+                if (gear.TwoHands && grips is not null) grips[f] = HeroGear.BothHands(grips[f], offHand?[f]);
                 HeroGear.Lay(pixels, w, _frame, f, grips?[f], offHand?[f], held ? weapon : null, off);
             }
         }

@@ -11,18 +11,22 @@ namespace LegendQuest.Characters;
 /// </summary>
 /// <param name="Sheet">Texture to build from: a look strip (look-leather-male), or the class sheet (hero-druid-male) when no look is painted.</param>
 /// <param name="Look">The look's name in people.json (leather-male), or null on the class sheet.</param>
-/// <param name="Set">fight-one, fight-two or fight-bow, or null on the class sheet.</param>
+/// <param name="Set">fight or fight-bow, or null on the class sheet.</param>
 /// <param name="Weapon">The main-hand weapon's texture (weapon-longsword), or null.</param>
 /// <param name="OffHand">The off-hand item's texture (shield-round, or weapon-dagger for a second blade), or null.</param>
 /// <param name="Helm">The helmet's texture (helm-full-male), or null.</param>
 /// <param name="Hair">Whether their hair is laid.</param>
-internal sealed record HeroGear(string Sheet, string Look, string Set, string Weapon, string OffHand, string Helm, bool Hair)
+/// <param name="TwoHands">A big weapon with the off hand free: its handle goes through both hands when they're close.</param>
+internal sealed record HeroGear(string Sheet, string Look, string Set, string Weapon, string OffHand, string Helm, bool Hair, bool TwoHands = false)
 {
     /// <summary>Armour looks, most-worn first. A missing look falls back to the first painted one (tools/pixel/gear_table.py's LOOKS).</summary>
     public static readonly string[] Looks = { "leather", "chain", "scale", "robe", "hide", "clothes", "padded", "studded", "chain-shirt", "plate" };
 
     /// <summary>The fight sets in the order they sit in a look strip, after its 8 walking frames.</summary>
-    public static readonly string[] Sets = { "fight-one", "fight-two", "fight-bow" };
+    public static readonly string[] Sets = { "fight", "fight-bow" };
+
+    /// <summary>How close the off hand must be to the weapon hand (texels) to hold a two-hander too.</summary>
+    public const float TwoHandReach = 14f;
 
     /// <summary>A weapon's or shield's pixels, the width of its picture, and its cells and grip points.</summary>
     internal sealed record Picture(Color[] Pixels, int Width, PeopleArt.GearInfo Info);
@@ -41,8 +45,10 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
 
         ItemDefinition main = member.WornIn(EquipmentSlot.MainHand);
         string set = SetOf(main);
-        if (!PeopleArt.Looks[look].Sets.Contains(set)) set = "fight-one";
-        return new HeroGear("look-" + look, look, set, WeaponOf(main), OffHandOf(member.WornIn(EquipmentSlot.OffHand)), helm, hair);
+        if (!PeopleArt.Looks[look].Sets.Contains(set)) set = "fight";
+        bool twoHands = member.WornIn(EquipmentSlot.OffHand) is null
+            && WeaponKinds.Of(main) is WeaponKind.TwoHand or WeaponKind.Polearm or WeaponKind.Staff or WeaponKind.Crossbow;
+        return new HeroGear("look-" + look, look, set, WeaponOf(main), OffHandOf(member.WornIn(EquipmentSlot.OffHand)), helm, hair, twoHands);
     }
 
     /// <summary>The look an armour shows: its Layer without armour-, or clothes for travelling clothes and no armour.</summary>
@@ -52,17 +58,12 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
         return layer is not null && layer.StartsWith("armour-", StringComparison.Ordinal) ? layer["armour-".Length..] : "clothes";
     }
 
-    /// <summary>The fight set for a main-hand weapon: two-hand for big weapons, staffs, spears and crossbows, bow for bows, otherwise one-hand.</summary>
-    public static string SetOf(ItemDefinition main) => WeaponKinds.Of(main) switch
-    {
-        WeaponKind.TwoHand or WeaponKind.Polearm or WeaponKind.Staff or WeaponKind.Crossbow => "fight-two",
-        WeaponKind.Bow => "fight-bow",
-        _ => "fight-one",
-    };
+    /// <summary>The fight set for a main-hand weapon: the bow set for bows, otherwise the fight set. Every other weapon is painted in one hand.</summary>
+    public static string SetOf(ItemDefinition main) => WeaponKinds.Of(main) == WeaponKind.Bow ? "fight-bow" : "fight";
 
-    /// <summary>Whether a look can be worn: its walking frames and one-hand fight set are cut.</summary>
+    /// <summary>Whether a look can be worn: its walking frames and fight set are cut.</summary>
     private static bool Painted(string look) =>
-        PeopleArt.Looks.TryGetValue(look, out PeopleArt.SheetInfo info) && info.Sets.Contains("moves") && info.Sets.Contains("fight-one");
+        PeopleArt.Looks.TryGetValue(look, out PeopleArt.SheetInfo info) && info.Sets.Contains("moves") && info.Sets.Contains("fight");
 
     /// <summary>A weapon's texture if its shape is painted, or null.</summary>
     private static string WeaponOf(ItemDefinition item)
@@ -99,6 +100,19 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
         // Nothing in the hand on this frame means no weapon.
         if (grip is GripPoint g && weapon is not null) Put(into, width, frame, f, g.At, weapon, Nearest(g.Degrees, weapon.Info.Grips.Length), false);
         if (off is OffHandPoint p && p.Front && offHand is not null) Put(into, width, frame, f, p.At, offHand, OffHandCell(offHand, grip), false);
+    }
+
+    /// <summary>
+    /// A two-hander's grip when the off hand is close: the handle runs from the off hand through the
+    /// weapon hand, so both fists are on it. Otherwise the rod's own angle.
+    /// </summary>
+    public static GripPoint? BothHands(GripPoint? grip, OffHandPoint? off)
+    {
+        if (grip is not GripPoint g || off is not OffHandPoint o) return grip;
+        Vector2 along = (g.At - o.At).ToVector2();
+        float length = along.Length();
+        if (length < 1f || length > TwoHandReach) return grip;
+        return g with { Degrees = MathHelper.ToDegrees(MathF.Atan2(along.Y, along.X)) };
     }
 
     /// <summary>The cell whose angle is nearest a grip angle (cell i is turned i * 360 / count degrees).</summary>

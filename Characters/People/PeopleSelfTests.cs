@@ -47,10 +47,10 @@ public static class PeopleSelfTests
         new(id, id, Vector2.Zero, Direction.Right, sheet, null, null, null, Array.Empty<string>(), null, 0f, MapPresence.Always);
 
     // Hero gear checks. Small sheets painted in memory: 32 x 32 frames, feet at (16, 30), the body a
-    // block at x 12-19, y 4-29, the head box at (11, 4, 10, 8). Each fight set's body has its own colour.
+    // block at x 12-19, y 4-29, the head box at (11, 4, 10, 8). The fight set's body has its own colour.
 
     private const int Size = 32;
-    private static readonly Color MovesBody = new(100, 60, 30), OneBody = new(110, 60, 30), TwoBody = new(120, 60, 30), ClassBody = new(60, 100, 30);
+    private static readonly Color MovesBody = new(100, 60, 30), FightBody = new(110, 60, 30), ClassBody = new(60, 100, 30);
     private static readonly Color Skin = new(240, 200, 160), Grey = new(190, 190, 190), Iron = new(150, 160, 170), Gold = new(220, 180, 40), Shield = new(20, 40, 250);
 
     /// <summary>The colour of cell i of a test weapon: its own green, and the cell number in blue.</summary>
@@ -116,14 +116,14 @@ public static class PeopleSelfTests
     {
         PartyMember fighter = Hero(ClassId.Fighter, Ancestry.Human, "longsword", "wooden-shield", null, "leather-armour");
         HeroGear gear = HeroGear.For(fighter);
-        if (gear?.Look != "leather-male" || gear.Set != "fight-one" || gear.Weapon != "weapon-longsword" || gear.OffHand != "shield-round")
-            return $"expected leather, one-hand, longsword and round shield, got {gear}";
+        if (gear?.Look != "leather-male" || gear.Set != "fight" || gear.Weapon != "weapon-longsword" || gear.OffHand != "shield-round")
+            return $"expected leather, the fight set, longsword and round shield, got {gear}";
         PeopleArt.Composed built = Build(fighter);
         // Frame 10's grip is at (20, 16) at 50 degrees, so cell 2, with its grip (2, 6) on the point.
         if (At(built, 10, 20, 16) != Blade(200, 2) || At(built, 10, 27, 16) != Blade(200, 2))
             return $"the longsword isn't laid at frame 10's grip with cell 2 (found {At(built, 10, 20, 16)})";
         if (At(built, 7, 27, 16).A != 0) return "a weapon is drawn on the talk frame, which has nothing in hand";
-        if (At(built, 8, 13, 20) != OneBody) return "frame 8 isn't from the one-hand set";
+        if (At(built, 8, 13, 20) != FightBody) return "frame 8 isn't from the fight set";
         return null;
     }
 
@@ -132,14 +132,19 @@ public static class PeopleSelfTests
         PartyMember fighter = Hero(ClassId.Fighter, Ancestry.Human, "longsword", "wooden-shield", null, "leather-armour");
         fighter.Equip("greatsword", EquipmentSlot.MainHand);
         HeroGear gear = HeroGear.For(fighter);
-        if (gear?.Set != "fight-two" || gear.Weapon != "weapon-greatsword" || gear.OffHand is not null)
-            return $"expected two-hand with a greatsword and no shield, got {gear}";
+        if (gear?.Set != "fight" || !gear.TwoHands || gear.Weapon != "weapon-greatsword" || gear.OffHand is not null)
+            return $"expected the fight set held in both hands with a greatsword and no shield, got {gear}";
         PeopleArt.Composed built = Build(fighter);
-        if (At(built, 8, 13, 20) != TwoBody) return "frame 8 isn't from the two-hand set";
+        if (At(built, 8, 13, 20) != FightBody) return "frame 8 isn't from the fight set";
         if (Array.IndexOf(built.Pixels, Shield) >= 0) return "the shield is still laid";
-        // A bow user falls back to one-hand while the bow set isn't painted.
+        // Frame 10's rod is at 50 degrees, but the off hand at (12, 16) is close, so the handle runs through it at 0.
+        if (At(built, 10, 20, 16) != Blade(210, 0) || built.Grips[10]?.Degrees != 0f)
+            return $"the greatsword doesn't run through both hands on frame 10 (found {At(built, 10, 20, 16)}, {built.Grips[10]?.Degrees})";
+        // Frame 11's off hand is far away, so the rod's 50 degrees stays.
+        if (At(built, 11, 20, 16) != Blade(210, 2)) return "the greatsword on frame 11 doesn't keep the rod's angle";
+        // A bow user falls back to the fight set while the bow set isn't painted.
         fighter.Equip("longbow", EquipmentSlot.MainHand);
-        return HeroGear.For(fighter)?.Set == "fight-one" ? null : "a bow with no bow set painted doesn't fall back to one-hand";
+        return HeroGear.For(fighter)?.Set == "fight" ? null : "a bow with no bow set painted doesn't fall back to the fight set";
     }
 
     private static string MissingLookFallsBack()
@@ -289,14 +294,14 @@ public static class PeopleSelfTests
         {
             var grips = new List<string>();
             var offHand = new List<string>();
-            for (int f = 0; f < 32; f++)
+            for (int f = 0; f < 24; f++)
             {
-                // Nothing in hand on talk (7) and down (14, 22, 30). Frame 10 grips at 50 degrees.
-                grips.Add(f is 7 or 14 or 22 or 30 ? "null" : f == 10 ? "[20,16,50]" : "[20,16,0]");
-                offHand.Add($"[12,16,{(f is 8 or 12 ? 1 : 0)}]");
+                // Nothing in hand on talk (7) and down (14, 22). Frames 10 and 11 grip at 50 degrees; 11's off hand is far away.
+                grips.Add(f is 7 or 14 or 22 ? "null" : f is 10 or 11 ? "[20,16,50]" : "[20,16,0]");
+                offHand.Add(f == 11 ? "[2,28,0]" : $"[12,16,{(f is 8 or 12 ? 1 : 0)}]");
             }
-            json.Append(",\"looks\":{\"leather-male\":{\"frames\":32,\"sheets\":[\"moves\",\"fight-one\",\"fight-two\"],\"height\":26,");
-            json.Append($"\"heads\":[{Repeat(head, 32)}],\"skin\":{skin},\"grips\":[{string.Join(",", grips)}],\"offhand\":[{string.Join(",", offHand)}]}}}},");
+            json.Append(",\"looks\":{\"leather-male\":{\"frames\":24,\"sheets\":[\"moves\",\"fight\"],\"height\":26,");
+            json.Append($"\"heads\":[{Repeat(head, 24)}],\"skin\":{skin},\"grips\":[{string.Join(",", grips)}],\"offhand\":[{string.Join(",", offHand)}]}}}},");
             json.Append("\"weapons\":{");
             foreach (string shape in new[] { "longsword", "greatsword", "staff" })
                 json.Append($"\"{shape}\":{{\"cell\":[12,12],\"angles\":16,\"grips\":[{Repeat("[2,6]", 16)}]}},");
@@ -305,8 +310,8 @@ public static class PeopleSelfTests
             json.Append($"\"helms\":{{\"full-male\":{{\"frames\":16,\"heads\":[{heads}],\"covers_hair\":true}},");
             json.Append($"\"full-female\":{{\"frames\":16,\"heads\":[{heads}],\"covers_hair\":true}},");
             json.Append($"\"circlet-male\":{{\"frames\":16,\"heads\":[{heads}],\"covers_hair\":false}}}}");
-            // The bow set (24-31) isn't painted, so it stays empty.
-            Sheet("look-leather-male", 32, f => f < 8 ? MovesBody : f < 16 ? OneBody : f < 24 ? TwoBody : null);
+            // The bow set (16-23) isn't painted, so it stays empty.
+            Sheet("look-leather-male", 24, f => f < 8 ? MovesBody : f < 16 ? FightBody : null);
             int green = 200;
             foreach (string shape in new[] { "longsword", "greatsword", "staff" })
             {

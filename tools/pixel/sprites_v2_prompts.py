@@ -396,42 +396,29 @@ LOOK_SHEET_TEXT = {
         "head tilted a little up.").replace(
         "1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.",
         "1. STAND: relaxed, weight on both feet, the rod held low and at rest."),
-    "fight-one": (
-        "SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
+    "fight": (
+        "SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
         "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
         "the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels "
-        "above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other "
-        "arm carries the badge. In reading order:\n"
+        "above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front "
+        "hand; the other arm carries the badge. The same sheet is used for swords with a shield and for "
+        "greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just "
+        "below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading "
+        "order:\n"
         "1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in "
         "front of the body as if holding a shield.\n"
-        "2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.\n"
-        "3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.\n"
-        "4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and "
-        "no effects.\n"
+        "2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod "
+        "hand.\n"
+        "3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, "
+        "the badge hand close below the rod hand.\n"
+        "4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand "
+        "close below the rod hand, no glow and no effects.\n"
         "5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.\n"
         "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod "
         "still in hand.\n"
         "7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); "
         "this figure is long and low, keep it inside its cell.\n"
         "8. VICTORY: standing tall, the rod raised high in the fist, smiling."),
-    "fight-two": (
-        "SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
-        "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
-        "the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels "
-        "above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a "
-        "greatsword, a staff or a spear is. In reading order:\n"
-        "1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and "
-        "forward.\n"
-        "2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.\n"
-        "3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.\n"
-        "4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no "
-        "glow and no effects.\n"
-        "5. BLOCK: braced, the rod held crosswise in front of the body in both hands.\n"
-        "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand "
-        "still on the rod.\n"
-        "7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); "
-        "keep it inside its cell.\n"
-        "8. VICTORY: standing tall, the rod raised high in both fists, smiling."),
     "fight-bow": (
         "SHEET (fight, bow): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
         "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
@@ -643,19 +630,19 @@ Two colour markers are painted into every look sheet so Claude can find where th
 `#00FFFF` rod in the weapon hand and a green `#00FF00` badge on the shield arm. Claude paints both out.
 Nothing else in a look is cyan or green. A look sheet has no class effects.
 
-Look sheets are named `looks/look-<look>-<base>.<sheet>.png`, where the sheet is `moves`, `fight-one`
-(one-handed weapons and a shield), `fight-two` (two-handed weapons) or `fight-bow` (the bow is painted in).
+Look sheets are named `looks/look-<look>-<base>.<sheet>.png`, where the sheet is `moves`, `fight`
+(every weapon but the bow, held in one hand) or `fight-bow` (the bow is painted in).
 """)
     w("### 11.1 Weapons and shields (4 pictures)\n")
     weapon_cards(w)
-    w(f"### 11.2 The most-worn looks ({len(first) * 8} pictures)\n")
+    w(f"### 11.2 The most-worn looks ({len(first) * len(gear_table.BASES) * len(gear_table.LOOK_SHEETS)} pictures)\n")
     look_cards(w, first)
     w("### 11.3 Helmets (12 pictures)\n\nPainted on the hero-head templates Claude made, like the hair.\n")
     helmet_cards(w)
     w("### 11.4 Portrait armour and the leather cap (38 pictures)\n\nThe same hero portrait four times, each "
       "in a different look, so the shoulders can be laid on the portrait.\n")
     portrait_armour_cards(w)
-    w(f"### 11.5 The rest of the looks ({len(later) * 8} pictures)\n")
+    w(f"### 11.5 The rest of the looks ({len(later) * len(gear_table.BASES) * len(gear_table.LOOK_SHEETS)} pictures)\n")
     look_cards(w, later)
     people = townsfolk()
     movers = sum(1 for p in people if p["moves"])
