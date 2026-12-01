@@ -49,7 +49,13 @@ public partial class WalkerSprite
     public int PeopleFrame(PeopleSheet sheet)
     {
         if (sheet.Standing) return StandingFrame();
-        int frame = FightOrMoveFrame();
+        return CurrentClip(out Clip clip, out float t) ? SheetFrame(sheet, clip, t) : SheetFrame(sheet, null, 0f);
+    }
+
+    /// <summary>The sheet frame for a clip at a time (or no clip).</summary>
+    private int SheetFrame(PeopleSheet sheet, Clip clip, float t)
+    {
+        int frame = FightOrMoveFrame(sheet, clip, t);
         if (frame >= 8 && sheet.Frames < 16) frame = MovesOnly[frame - 8];
         return Math.Clamp(frame, 0, sheet.Frames - 1);
     }
@@ -89,7 +95,7 @@ public partial class WalkerSprite
 
     private static bool IsTalk(string name) => Array.IndexOf(TalkClips, name) >= 0;
 
-    private int FightOrMoveFrame()
+    private int FightOrMoveFrame(PeopleSheet sheet, Clip clip, float t)
     {
         switch (_pose)
         {
@@ -99,8 +105,16 @@ public partial class WalkerSprite
             case WalkerPose.Hurt: return PHurt;
             case WalkerPose.Downed: return PDown;
         }
-        if (!CurrentClip(out Clip clip, out float t))
-            return IsWalking ? PWalkA + Math.Max(0, _frame - 1) % WalkFrames : Idle();
+        if (clip is null) return IsWalking ? PWalkA + Math.Max(0, _frame - 1) % WalkFrames : Idle();
+        return ClipFrame(clip, t, sheet.Set, WeaponKind) ?? Idle();
+    }
+
+    /// <summary>
+    /// The frame a clip shows at a time, or null for the idle frames. The set is the fight set a
+    /// look-built hero sheet was made with (null on a class sheet) and the weapon is WeaponKind.
+    /// </summary>
+    internal static int? ClipFrame(Clip clip, float t, string set, string weapon)
+    {
         string name = Bare(clip.Name);
         float length = MathF.Max(clip.Length, 1e-3f);
 
@@ -114,6 +128,9 @@ public partial class WalkerSprite
         if (name is "getup" or "revive" or "stand" or "sit-up" or "wake-gasp") return t < length * 0.5f ? PDown : PStand;
         if (name.StartsWith("victory", StringComparison.Ordinal) || name is "cheer" or "clap" or "dance" or "crown-self") return PVictory;
         if (IsTalk(name)) return PTalk;
+        if (set == "fight-bow" && weapon == "bow" && BowFrame(clip, name, t, length) is int bow) return bow;
+        if (weapon == "crossbow" && clip.IsAction && clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) is float shot)
+            return t < shot ? PWindUp : PStrike;
         if (name.StartsWith("windup", StringComparison.Ordinal) || name.StartsWith("telegraph", StringComparison.Ordinal)) return PWindUp;
         if (name is "cast" or "channel" or "chant" or "heal" or "drain" or "mend") return PSpecial;
         if (clip.IsAction || name is "throw-combat" or "pommel-strike" or "tackle")
@@ -124,7 +141,26 @@ public partial class WalkerSprite
             if (skill && cast is float c) return t < c * 0.6f ? PWindUp : PSpecial;
             return t < (hit ?? length * 0.4f) ? PWindUp : PStrike;
         }
-        return Idle();
+        return null;
+    }
+
+    /// <summary>
+    /// A bow move on the bow set: draw, then full draw until the arrow leaves, then loose. A volley
+    /// aims high instead of full draw. Null if the clip has no release, so the usual frames are used.
+    /// The bow set's slots: 9 draw, 10 loose, 11 volley, 12 full draw.
+    /// </summary>
+    private static int? BowFrame(Clip clip, string name, float t, float length)
+    {
+        const int Draw = PWindUp, Loose = PStrike, Volley = PSpecial, FullDraw = PBlock;
+        if (name == "loose-bow") return Loose;
+        if (name is "draw-bow" || name.StartsWith("telegraph", StringComparison.Ordinal)) return t < length * 0.6f ? Draw : FullDraw;
+        if (!clip.IsAction && !name.StartsWith("skill-", StringComparison.Ordinal)) return null;
+        float? release = clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) ?? clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Fx);
+        if (release is not float r) return null;
+        bool high = name.Contains("volley", StringComparison.Ordinal) || name.Contains("rain-of-arrows", StringComparison.Ordinal);
+        if (t < r * 0.6f) return Draw;
+        if (t < r) return high ? Volley : FullDraw;
+        return high ? Volley : Loose;
     }
 
     /// <summary>Standing: stand and breathe in turn, slowly. In a fight with no clip saying otherwise, the ready stance.</summary>
@@ -153,6 +189,25 @@ public partial class WalkerSprite
         };
     }
 
+    /// <summary>Where they were last drawn from a sheet: the sheet, frame, feet, facing and scale. Null sheet if not.</summary>
+    private PeopleSheet _drawnSheet;
+    private int _drawnFrame;
+    private Vector2 _drawnFeet, _drawnScale;
+    private bool _drawnLeft;
+
+    /// <summary>Where the hand holds the weapon now, in world pixels, or null if they aren't drawn from a look-built sheet or hold nothing on this frame.</summary>
+    public Vector2? GripPosition =>
+        _drawnSheet is not null && ReferenceEquals(_drawnSheet, People) ? GripInWorld(_drawnSheet, _drawnFrame, _drawnFeet, _drawnLeft, _drawnScale) : null;
+
+    /// <summary>A frame's grip point in world pixels: scaled from the sheet's feet, and mirrored about the feet facing left. Null if nothing's in hand.</summary>
+    internal static Vector2? GripInWorld(PeopleSheet sheet, int frame, Vector2 feet, bool left, Vector2 scale)
+    {
+        if (sheet?.Grips is not { } grips || frame < 0 || frame >= grips.Length || grips[frame] is not GripPoint g) return null;
+        Vector2 offset = (g.At.ToVector2() + new Vector2(0.5f) - sheet.Feet) * scale;
+        if (left) offset.X = -offset.X;
+        return feet + offset;
+    }
+
     /// <summary>Draws the sheet frame at the feet: one texel per art pixel, mirrored facing left, narrowing during a turn, squashed by hits, with the flash in its own shape.</summary>
     private void DrawPeople(SpriteBatch spriteBatch, PeopleSheet sheet, Vector2 feet, Color colour, Color overlay, float layerDepth)
     {
@@ -166,6 +221,7 @@ public partial class WalkerSprite
         Vector2 scale = new Vector2(ImportedFigure.Texel * ArtSettings.ArtScale) * SquashNow;
         if (turn < 1f) scale.X *= MathF.Max(0.2f, MathF.Abs(MathF.Cos(turn * MathF.PI)));
         spriteBatch.Draw(sheet.Texture, feet, source, colour, 0f, origin, scale, flip, layerDepth);
+        (_drawnSheet, _drawnFrame, _drawnFeet, _drawnScale, _drawnLeft) = (sheet, frame, feet, scale, left);
         if (overlay.A > 0 && Silhouettes.Of(sheet.Texture) is Texture2D white)
             spriteBatch.Draw(white, feet, source, overlay, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }

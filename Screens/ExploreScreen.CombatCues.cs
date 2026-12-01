@@ -362,7 +362,8 @@ public partial class ExploreScreen
     private void CueProjectile(BattleEvent happened, Fighter actor, WalkerSprite by, WalkerSprite on, SkillDefinition skill)
     {
         float seconds = MathF.Max(0.02f, (happened.ImpactMs - happened.AtMs) / 1000f);
-        Vector2 from = by?.BonePosition("hand_near") ?? ToScreen(happened.Position) - new Vector2(0f, 20f);
+        // From the painted hand when they're drawn from a look-built sheet, else the skeleton's hand.
+        Vector2 from = by?.GripPosition ?? by?.BonePosition("hand_near") ?? ToScreen(happened.Position) - new Vector2(0f, 20f);
         // An area bolt (Fireball) flies to the center of the targeted area, not at one of the victims.
         bool area = AreaBolt(skill) && happened.Area is not null;
         Vector2 to = on is not null && !area ? ChestOf(on) : ToScreen(happened.Area?.To ?? happened.Position) - new Vector2(0f, 12f);

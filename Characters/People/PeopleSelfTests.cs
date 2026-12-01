@@ -10,7 +10,7 @@ namespace LegendQuest.Characters;
 /// Self-test checks for the character sprites (people.json): which sheet a room NPC is drawn with.
 /// Runs headless as part of --simulate selftest.
 /// </summary>
-public static class PeopleSelfTests
+public static partial class PeopleSelfTests
 {
     /// <summary>Checks that NPCs use their own sheet when they have one, and the aliases.</summary>
     /// <returns>True if every check passed.</returns>
@@ -93,6 +93,9 @@ public static class PeopleSelfTests
         Check("stoneborn-grip-moves", StonebornGrip);
         Check("off-hand-behind-body", OffHandBehind);
         Check("cache-follows-gear", CacheFollowsGear);
+        Check("bow-frames", BowFrames);
+        Check("crossbow-frames", CrossbowFrames);
+        Check("grip-in-world", GripInWorld);
 
         PeopleArt.InMemory.Clear();
         PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));
