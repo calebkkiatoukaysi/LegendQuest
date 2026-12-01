@@ -1,0 +1,23 @@
+{
+  "updates": [
+    {
+      "date": "2026-11-29",
+      "character": "valencia",
+      "source": "Direct owner request in the active art conversation",
+      "instruction": "Valencia uses magic, no weapons needed; replace weapon actions with spellcasting.",
+      "jobs": [
+        "characters--valencia.moves",
+        "characters--valencia.fight"
+      ],
+      "scope": "Sprite art only; other character prompts, dialogue portraits, queue priorities and combat balance unchanged."
+    },
+    {
+      "date": "2026-11-30",
+      "source": "Direct owner request in chat 01a1f986-bb2d-7532-a72d-1c789d6567fb",
+      "user_message": "continue then push when finished",
+      "instruction": "Continue the sequential art queue. When every eligible nonblocked job has been attempted and saved, commit all selected source art and review records under calebkkiatoukaysi-ksu <calebkkiatoukaysi@ksu.edu> and push a clean art-only publication branch. Keep needs-review status honest. Do not publish the local draft-history branch or unrelated code.",
+      "allow_push_when_eligible_complete": true,
+      "branch": "codex/character-art-v2"
+    }
+  ]
+}
