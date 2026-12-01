@@ -3750,6 +3750,228 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
+### 7.5 Priority 0: finished hero portraits (12 pictures, thirteen expressions each)
+
+The player and the Soul-Bound pick one of these instead of a portrait stacked from layers. Each is one
+whole person: face, hair and plain clothes painted together, so nothing lines up wrong. Skin is in the
+four fixed tones, hair in greys and irises blue, so the game can still recolour them.
+
+#### Hero portrait, male 1
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-1.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: an open, friendly face with bright wide eyes and a ready smile; short-to-medium tousled hair, a soft messy fringe swept to one side. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, male 2
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-2.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: heavy straight brows, a firm mouth, a stronger jaw; short neat cropped hair, close at the sides. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, male 3
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-3.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: soft rounded eyes, soft brows, a kind face; long straight hair falling past the shoulders, parted in the middle. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, male 4
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-4.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: a dusting of freckles over the nose and cheeks, a lively look; hair tied back in a ponytail, a few loose strands framing the face. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, male 5
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-5.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: a pale old scar through one brow and down the cheek, a steady look; hair in one long braid over the shoulder, a neat fringe. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, male 6
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-male.png` and `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-male-6.png`
+
+```text
+HERO PORTRAIT: paint a young man on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: long dark lashes and defined eyeliner, elegant arched brows; short-to-medium tousled hair, a soft messy fringe swept to one side. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 1
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-1.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: an open, friendly face with bright wide eyes and a ready smile; long straight hair falling past the shoulders, parted in the middle. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 2
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-2.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: soft rounded eyes, soft brows, a kind face; hair in one long braid over the shoulder, a neat fringe. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 3
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-3.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: long dark lashes and defined eyeliner, elegant arched brows; hair tied back in a ponytail, a few loose strands framing the face. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 4
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-4.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: a dusting of freckles over the nose and cheeks, a lively look; short-to-medium tousled hair, a soft messy fringe swept to one side. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 5
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-5.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: heavy straight brows, a firm mouth, a stronger jaw; short neat cropped hair, close at the sides. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
+#### Hero portrait, female 6
+
+- **Attach:** `tools/source/pixel/templates/front-facing/portrait-grid-female.png` and `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only)
+- **Save as:** `tools/source/pixel/sprites-v2/portraits/hero-female-6.png`
+
+```text
+HERO PORTRAIT: paint a young woman on each of the thirteen bald heads, front-facing as the template is, the same person in every cell: a pale old scar through one brow and down the cheek, a steady look; long straight hair falling past the shoulders, parted in the middle. Plain human ears. Clothes: a simple cream linen shirt with an open collar under a brown leather travelling jerkin, the same in every cell. The thirteen expressions in reading order, one per head: 1. neutral, 2. smile, 3. grin, 4. laugh, 5. smirk, 6. sad, 7. worried, 8. afraid, 9. shock, 10. angry, 11. disgust, 12. cold, 13. tired. Keep each head exactly where and as big as the template's; the last three cells stay empty green.
+
+Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the game can colour it.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Match the attached portrait's style, not its person.
+
+The background is flat pure green #00FF00, like the template's. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
+```
+
+
 ## 8. Townsfolk: standing NPCs (one picture each)
 
 Everyone here mostly stands where they are, the way NPCs stand in a fantasy MMO town; the game idles

@@ -314,6 +314,15 @@ HAIRS = [
     ("braid", "BRAIDED", "hair in one long braid over the shoulder, a neat fringe"),
 ]
 
+#: The finished hero portraits (section 7.5): a face and a hairstyle each, six per base.
+HERO_PORTRAITS_MALE = [("bright", "tousled"), ("stern", "cropped"), ("gentle", "long"),
+                       ("freckled", "tail"), ("scarred", "braid"), ("lashed", "tousled")]
+HERO_PORTRAITS_FEMALE = [("bright", "long"), ("gentle", "braid"), ("lashed", "tail"),
+                         ("freckled", "tousled"), ("stern", "cropped"), ("scarred", "long")]
+#: Plain clothes for the hero portraits, so they fit any class.
+HERO_CLOTHES = ("a simple cream linen shirt with an open collar under a brown leather travelling jerkin, "
+                "the same in every cell")
+
 BEARDS = [("stubble", "STUBBLE"), ("moustache", "MOUSTACHE"), ("beard", "BEARD"), ("full", "FULL BEARD")]
 HATS = [("bandana", "a knotted bandana"), ("tricorn", "a weathered tricorn hat"),
         ("helm", "an open-faced steel helm with a brass rim"), ("crown", "a small gold crown"),
@@ -666,6 +675,38 @@ player's choice; eyes have clear blue irises, which it recolours.
                    f"`{portrait_of('kael' if base == 'male' else 'sera')}` (style only)",
                    f"{SOURCES}/portrait-parts/outfits-{base}-{k // 4 + 1}.png", body))
 
+    # ---- 7.5 Finished hero portraits
+    w("""### 7.5 Priority 0: finished hero portraits (12 pictures, thirteen expressions each)
+
+The player and the Soul-Bound pick one of these instead of a portrait stacked from layers. Each is one
+whole person: face, hair and plain clothes painted together, so nothing lines up wrong. Skin is in the
+four fixed tones, hair in greys and irises blue, so the game can still recolour them.
+""")
+    for base, who, looks in (("male", "a young man", HERO_PORTRAITS_MALE),
+                             ("female", "a young woman", HERO_PORTRAITS_FEMALE)):
+        for n, (fid, hid) in enumerate(looks, 1):
+            face = next(d for f, _, d in FACES if f == fid)
+            hair = next(d for h, _, d in HAIRS if h == hid)
+            body = prompt(
+                f"HERO PORTRAIT: paint {who} on each of the thirteen bald heads, front-facing as the template "
+                f"is, the same person in every cell: {face}; {hair}. Plain human ears. Clothes: {HERO_CLOTHES}. "
+                f"The thirteen expressions in reading order, one per head: {expr}. Keep each head exactly where "
+                "and as big as the template's; the last three cells stay empty green.",
+                "Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, "
+                "deep #7A4535. Irises clear medium blue #3C78D2. Brows and lashes deep brown. Hair in neutral "
+                "grey shades only (near-white #E6E6E6 to deep #3C3C46), outlined in the deepest grey, so the "
+                "game can colour it.",
+                STYLE.replace("Slightly stylised proportions: the head is about one fifth of the figure's "
+                              "whole height, so the face reads when small. ", "").replace(
+                    "The same face, hair, colours and clothes as the portrait, in every pose.",
+                    "Match the attached portrait's style, not its person.").replace(
+                    "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+                GREEN + " 1024 x 1024.", AVOID)
+            ref = "kael" if base == "male" else "sera"
+            w(card(f"Hero portrait, {base} {n}",
+                   f"`{TEMPLATES}/portrait-grid-{base}.png` and `{portrait_of(ref)}` (style only)",
+                   f"{SOURCES}/portraits/hero-{base}-{n}.png", body))
+
     # ---- 8. NPCs
     w("""## 8. Townsfolk: standing NPCs (one picture each)
 
@@ -779,6 +820,8 @@ def priority(save):
         return 0 if any(name.startswith(f"hero-{c[0]}-") for c in CLASSES) else 2
     if "/portrait-parts/" in save:
         return 0 if name.startswith(("face-", "hair-")) else 1
+    if "/portraits/hero-" in save:
+        return 0
     if "/portraits/" in save or name.split(".")[0] in [p[0] for p in NEW_PEOPLE]:
         return 1
     if "/hero-hair/" in save:

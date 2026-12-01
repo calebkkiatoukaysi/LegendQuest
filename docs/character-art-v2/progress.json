@@ -174,7 +174,8 @@
     "2026-11-30: characters--valencia.fight saved unchanged after 3 tries, needs-review. 172 jobs processed; next characters--corra.moves. Priority 0 drafting complete, none technically accepted; next milestone 180. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
     "2026-11-30: characters--corra.moves saved unchanged after 3 tries, needs-review. 173 jobs processed; next characters--corra.fight. Priority 0 drafting complete, none technically accepted; next milestone 180 is beyond the 174 eligible jobs. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
     "2026-11-30: characters--corra.fight saved unchanged after 3 tries, needs-review. 174 jobs processed; next none; eligible source drafting complete (174 of 194; 20 blocked). Priority 0 drafting complete, none technically accepted; next milestone 180 is beyond the 174 eligible jobs. Continue then push only after eligible queue finishes, per PUBLISH-WHEN-FINISHED.md.",
-    "2026-11-30: Claude converted the 174 source sheets into the game and wrote the hero hair templates; the 20 hero-hair jobs are unblocked (todo). Also redo portrait-parts--hair-braid-female: it came back 1536x1024, and portrait parts must be square."
+    "2026-11-30: Claude converted the 174 source sheets into the game and wrote the hero hair templates; the 20 hero-hair jobs are unblocked (todo). Also redo portrait-parts--hair-braid-female: it came back 1536x1024, and portrait parts must be square.",
+    "2026-11-30: the owner added 12 finished hero portraits (hero-male-1..6, hero-female-1..6), priority 0, to replace the layered player portrait. Do them first, then the 20 hero-hair jobs."
   ],
   "jobs": {
     "characters--sera.moves": {
@@ -3405,6 +3406,42 @@
         "exec-1af07fd8-4aac-4eac-9231-a071b455868c.png",
         "exec-c872c3d2-5860-4a58-83a7-4ab241439dbb.png"
       ]
+    },
+    "portraits--hero-male-1": {
+      "status": "todo"
+    },
+    "portraits--hero-male-2": {
+      "status": "todo"
+    },
+    "portraits--hero-male-3": {
+      "status": "todo"
+    },
+    "portraits--hero-male-4": {
+      "status": "todo"
+    },
+    "portraits--hero-male-5": {
+      "status": "todo"
+    },
+    "portraits--hero-male-6": {
+      "status": "todo"
+    },
+    "portraits--hero-female-1": {
+      "status": "todo"
+    },
+    "portraits--hero-female-2": {
+      "status": "todo"
+    },
+    "portraits--hero-female-3": {
+      "status": "todo"
+    },
+    "portraits--hero-female-4": {
+      "status": "todo"
+    },
+    "portraits--hero-female-5": {
+      "status": "todo"
+    },
+    "portraits--hero-female-6": {
+      "status": "todo"
     }
   }
 }
