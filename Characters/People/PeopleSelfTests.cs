@@ -96,6 +96,8 @@ public static partial class PeopleSelfTests
         Check("bow-frames", BowFrames);
         Check("crossbow-frames", CrossbowFrames);
         Check("grip-in-world", GripInWorld);
+        Check("swing-turns", SwingTurns);
+        Check("bare-has-no-weapon", BareHasNoWeapon);
 
         PeopleArt.InMemory.Clear();
         PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));

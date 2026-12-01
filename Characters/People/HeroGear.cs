@@ -115,6 +115,19 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
         return g with { Degrees = MathHelper.ToDegrees(MathF.Atan2(along.Y, along.X)) };
     }
 
+    /// <summary>
+    /// An angle part way through a turn from one to another (u from 0 to 1, eased). Forward turns
+    /// clockwise, the way a swing goes facing right; otherwise it goes the short way.
+    /// </summary>
+    public static float Turn(float from, float to, bool forward, float u)
+    {
+        float delta = ((to - from) % 360f + 360f) % 360f;
+        if (!forward && delta > 180f) delta -= 360f;
+        u = MathHelper.Clamp(u, 0f, 1f);
+        float eased = u * u * (3f - 2f * u);
+        return ((from + delta * eased) % 360f + 360f) % 360f;
+    }
+
     /// <summary>The cell whose angle is nearest a grip angle (cell i is turned i * 360 / count degrees).</summary>
     public static int Nearest(float degrees, int count)
     {

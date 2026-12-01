@@ -1285,6 +1285,8 @@ public partial class WalkerSprite
     {
         _smear = 0f;
         if (clip.Trails.Count == 0 || now < from) return;
+        // Drawn from a sheet with its own weapon: DrawWeapon feeds the trail instead.
+        if (People?.Bare is not null) return;
         ImportedFigure.Piece weapon = null;
         foreach (ImportedFigure.Piece piece in body.Rig)
             if (piece.Key == RigComposer.Weapon && Counts(piece)) weapon = piece;

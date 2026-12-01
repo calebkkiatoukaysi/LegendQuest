@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 
 namespace LegendQuest.Characters;
 
-/// <summary>Bow and crossbow frames, and the painted grip in the world.</summary>
+/// <summary>Bow and crossbow frames, the painted grip in the world, and the weapon swinging between frames.</summary>
 public static partial class PeopleSelfTests
 {
     private static string BowFrames()
@@ -42,5 +42,27 @@ public static partial class PeopleSelfTests
         if (right != new Vector2(109, 173)) return $"facing right the grip should be at (109, 173), got {right}";
         if (left != new Vector2(91, 173)) return $"facing left it should mirror about the feet to (91, 173), got {left}";
         return WalkerSprite.GripInWorld(sheet, 1, feet, false, scale) is null ? null : "a frame with nothing in hand has a grip";
+    }
+
+    private static string SwingTurns()
+    {
+        // Wind-up at 200 to strike at 30: forward goes clockwise through 295, the short way back through 115.
+        float forward = HeroGear.Turn(200f, 30f, true, 0.5f), shortWay = HeroGear.Turn(200f, 30f, false, 0.5f);
+        if (MathF.Abs(forward - 295f) > 0.5f) return $"halfway forward should be 295, got {forward}";
+        if (MathF.Abs(shortWay - 115f) > 0.5f) return $"halfway the short way should be 115, got {shortWay}";
+        if (HeroGear.Turn(200f, 30f, true, 1f) != 30f || HeroGear.Turn(200f, 30f, true, 0f) != 200f) return "a turn doesn't start and end on its angles";
+        return HeroGear.Nearest(forward, 16) == 13 ? null : $"halfway forward should use cell 13, got {HeroGear.Nearest(forward, 16)}";
+    }
+
+    private static string BareHasNoWeapon()
+    {
+        PartyMember fighter = Hero(ClassId.Fighter, Ancestry.Human, "longsword", "wooden-shield", null, "leather-armour");
+        PeopleArt.Composed built = Build(fighter);
+        if (built.Bare is null) return "a hero with a weapon has no sheet without it";
+        int Count(Color[] pixels) => Array.FindAll(pixels, c => c.R == 10 && c.G == 200).Length;
+        if (Count(built.Pixels) == 0) return "the baked sheet has no longsword";
+        if (Count(built.Bare) != 0) return "the sheet without the weapon still has longsword pixels";
+        // The shield is still on it.
+        return Array.IndexOf(built.Bare, Shield) >= 0 ? null : "the sheet without the weapon lost the shield";
     }
 }

@@ -25,7 +25,20 @@ public sealed record PeopleSheet(Texture2D Texture, int Frames, Point Frame, Vec
 
     /// <summary>A hero built on a look: each frame's grip after shortening, or null where nothing's in hand.</summary>
     public GripPoint?[] Grips { get; init; }
+
+    /// <summary>The same frames without the main weapon, for walkers that draw it themselves. Null if there's no weapon.</summary>
+    public Texture2D Bare { get; init; }
+
+    /// <summary>The main weapon walkers draw on the hand, or null.</summary>
+    public WeaponLayer Weapon { get; init; }
+
+    /// <summary>Whether the main weapon is in the hand on a frame. The bow set has its bow painted in.</summary>
+    public bool Holds(int frame) => Weapon is not null && Grips is { } grips && frame >= 0 && frame < grips.Length && grips[frame] is not null
+        && !(Set == "fight-bow" && frame >= 8);
 }
+
+/// <summary>A main weapon drawn at run time: its turned cells, each cell's grip, and how far the tip is from the grip.</summary>
+public sealed record WeaponLayer(Texture2D Texture, Point Cell, Point[] Grips, float Length);
 
 /// <summary>Where a hand grips in a frame (texels) and the angle toward the weapon's tip (degrees, 0 is right, clockwise).</summary>
 public readonly record struct GripPoint(Point At, float Degrees);
@@ -395,7 +408,11 @@ public static class PeopleArt
     /// <summary>Disposes the hero sheets retired since the last frame. Called at the start of each Draw.</summary>
     public static void NextFrame()
     {
-        foreach (PeopleSheet old in Retiring) old.Texture?.Dispose();
+        foreach (PeopleSheet old in Retiring)
+        {
+            old.Texture?.Dispose();
+            old.Bare?.Dispose();
+        }
         Retiring.Clear();
     }
 
@@ -441,7 +458,7 @@ public static class PeopleArt
     internal sealed record HeroRecipe(HeroGear Gear, Color? Skin, Color? Eyes, string HairId, Color HairColour, float Share, string Key);
 
     /// <summary>A hero sheet's pixels, before it becomes a texture.</summary>
-    internal sealed record Composed(Color[] Pixels, int Width, int Height, int Frames, GripPoint?[] Grips);
+    internal sealed record Composed(Color[] Pixels, int Width, int Height, int Frames, GripPoint?[] Grips, Color[] Bare = null);
 
     /// <summary>A hero's recipe, or null if there's nothing to draw them with (then their parts figure is drawn).</summary>
     internal static HeroRecipe Recipe(PartyMember member)
@@ -468,13 +485,20 @@ public static class PeopleArt
         if (Made.TryGetValue(recipe.Key, out PeopleSheet made)) return made;
         if (Compose(recipe) is not Composed built) return null;
         // The headless self-tests have no graphics device. They check the pixels through Compose.
-        Texture2D texture = null;
+        Texture2D texture = null, bare = null;
+        WeaponLayer weapon = null;
         if (_device is not null)
         {
             texture = new Texture2D(_device, built.Width, built.Height);
             texture.SetData(built.Pixels);
+            weapon = built.Bare is not null ? WeaponLayerOf(recipe.Gear.Weapon) : null;
+            if (weapon is not null)
+            {
+                bare = new Texture2D(_device, built.Width, built.Height);
+                bare.SetData(built.Bare);
+            }
         }
-        made = new PeopleSheet(texture, built.Frames, _frame, _feet) { Set = recipe.Gear.Set, Grips = built.Grips };
+        made = new PeopleSheet(texture, built.Frames, _frame, _feet) { Set = recipe.Gear.Set, Grips = built.Grips, Bare = bare, Weapon = weapon };
         Made[recipe.Key] = made;
         return made;
     }
@@ -533,10 +557,13 @@ public static class PeopleArt
             }
         }
 
+        Color[] bare = null;
         // Gear goes on after shortening, so weapons and shields never lose rows. The class sheet gets none.
         if (gear.Look is not null)
         {
             HeroGear.Picture weapon = Picture(gear.Weapon), off = Picture(gear.OffHand);
+            // Walkers draw the weapon themselves so it can swing between frames. The inventory uses the baked one.
+            bare = weapon is not null ? (Color[])pixels.Clone() : null;
             for (int f = 0; f < frames; f++)
             {
                 // The bow is painted into its own fight frames.
@@ -544,9 +571,10 @@ public static class PeopleArt
                 // A two-hander's handle goes through both hands when they're close. The grips kept for arrows and trails match.
                 if (gear.TwoHands && grips is not null) grips[f] = HeroGear.BothHands(grips[f], offHand?[f]);
                 HeroGear.Lay(pixels, w, _frame, f, grips?[f], offHand?[f], held ? weapon : null, off);
+                if (bare is not null) HeroGear.Lay(bare, w, _frame, f, grips?[f], offHand?[f], null, off);
             }
         }
-        return new Composed(pixels, w, h, frames, grips);
+        return new Composed(pixels, w, h, frames, grips, bare);
     }
 
     /// <summary>The per-frame values of the frames a hero sheet was made from, or null.</summary>
@@ -556,6 +584,26 @@ public static class PeopleArt
         var picked = new T[from.Length];
         for (int f = 0; f < from.Length; f++) picked[f] = from[f] < all.Length ? all[from[f]] : default;
         return picked;
+    }
+
+    /// <summary>Weapon textures for walkers, by id. Shared by every sheet, so they're never retired.</summary>
+    private static readonly Dictionary<string, WeaponLayer> WeaponLayers = new(StringComparer.Ordinal);
+
+    /// <summary>A weapon's turned cells as a texture, with each cell's grip and the tip's distance from the grip. Null if it isn't painted.</summary>
+    private static WeaponLayer WeaponLayerOf(string id)
+    {
+        if (id is null || _device is null) return null;
+        if (WeaponLayers.TryGetValue(id, out WeaponLayer kept) && !kept.Texture.IsDisposed) return kept;
+        if (Picture(id) is not HeroGear.Picture picture) return null;
+        Point cell = picture.Info.Cell, grip = picture.Info.Grips[0];
+        // Cell 0 points right, so the tip is the furthest painted column.
+        int tip = grip.X;
+        for (int y = 0; y < cell.Y; y++)
+            for (int x = 0; x < cell.X; x++)
+                if (picture.Pixels[y * picture.Width + x].A > 0) tip = Math.Max(tip, x);
+        var texture = new Texture2D(_device, picture.Width, picture.Pixels.Length / picture.Width);
+        texture.SetData(picture.Pixels);
+        return WeaponLayers[id] = new WeaponLayer(texture, cell, picture.Info.Grips, tip - grip.X + 1);
     }
 
     /// <summary>A weapon's or shield's picture and grip points, or null if it isn't painted.</summary>

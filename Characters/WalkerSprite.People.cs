@@ -208,6 +208,56 @@ public partial class WalkerSprite
         return feet + offset;
     }
 
+    /// <summary>How long the weapon takes to turn from one frame's angle to the next.</summary>
+    private const float SwingSeconds = 0.08f;
+
+    /// <summary>The weapon's turn: the frame it's turning to (-1 for none), the angles, when it started, and whether it swings forward.</summary>
+    private int _swingFrame = -1;
+    private float _swingFrom, _swingTo, _swingStart;
+    private bool _swingForward;
+
+    /// <summary>
+    /// The weapon's angle now. A new frame starts a turn from wherever it was, forward from wind-up to
+    /// strike or special, the short way otherwise. With nothing in hand before, it snaps.
+    /// </summary>
+    private float WeaponAngle(int frame, float target)
+    {
+        if (frame != _swingFrame)
+        {
+            float now = _swingFrame >= 0 ? SwingNow() : target;
+            _swingForward = _swingFrame == PWindUp && frame is PStrike or PSpecial;
+            (_swingFrom, _swingTo, _swingStart, _swingFrame) = (now, target, _clock, frame);
+        }
+        return SwingNow();
+    }
+
+    private float SwingNow() => HeroGear.Turn(_swingFrom, _swingTo, _swingForward, (_clock - _swingStart) / SwingSeconds);
+
+    /// <summary>Draws the main weapon on the painted hand at its turning angle, and feeds the trail during a swing.</summary>
+    private void DrawWeapon(SpriteBatch spriteBatch, PeopleSheet sheet, int frame, Vector2 feet, bool left, Vector2 scale, Color colour, Color overlay, float layerDepth)
+    {
+        WeaponLayer weapon = sheet.Weapon;
+        float angle = WeaponAngle(frame, sheet.Grips[frame].Value.Degrees);
+        int cell = HeroGear.Nearest(angle, weapon.Grips.Length);
+        Point grip = weapon.Grips[cell];
+        var source = new Rectangle(cell * weapon.Cell.X, 0, weapon.Cell.X, weapon.Cell.Y);
+        Vector2 at = GripInWorld(sheet, frame, feet, left, scale).Value;
+        Vector2 origin = grip.ToVector2() + new Vector2(0.5f);
+        if (left) origin.X = weapon.Cell.X - origin.X;
+        SpriteEffects flip = left ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+        spriteBatch.Draw(weapon.Texture, at, source, colour, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep / 4f));
+        if (overlay.A > 0 && Silhouettes.Of(weapon.Texture) is Texture2D white)
+            spriteBatch.Draw(white, at, source, overlay, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep * 0.75f));
+
+        // The trail follows the swing, from part way up the blade to the tip.
+        if (CurrentClip(out Clip clip, out float t) && clip.Trailing(t))
+        {
+            float radians = MathHelper.ToRadians(angle);
+            var along = new Vector2(MathF.Cos(radians) * (left ? -1f : 1f), MathF.Sin(radians)) * scale * weapon.Length;
+            _trail.Add(at + along * 0.35f, at + along, at, left ? -radians : radians, scale, 0f);
+        }
+    }
+
     /// <summary>Draws the sheet frame at the feet: one texel per art pixel, mirrored facing left, narrowing during a turn, squashed by hits, with the flash in its own shape.</summary>
     private void DrawPeople(SpriteBatch spriteBatch, PeopleSheet sheet, Vector2 feet, Color colour, Color overlay, float layerDepth)
     {
@@ -220,9 +270,14 @@ public partial class WalkerSprite
         SpriteEffects flip = left ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         Vector2 scale = new Vector2(ImportedFigure.Texel * ArtSettings.ArtScale) * SquashNow;
         if (turn < 1f) scale.X *= MathF.Max(0.2f, MathF.Abs(MathF.Cos(turn * MathF.PI)));
-        spriteBatch.Draw(sheet.Texture, feet, source, colour, 0f, origin, scale, flip, layerDepth);
+        // With a weapon to draw, the body comes from the sheet without it.
+        bool drawsWeapon = sheet.Bare is not null;
+        Texture2D body = drawsWeapon ? sheet.Bare : sheet.Texture;
+        spriteBatch.Draw(body, feet, source, colour, 0f, origin, scale, flip, layerDepth);
         (_drawnSheet, _drawnFrame, _drawnFeet, _drawnScale, _drawnLeft) = (sheet, frame, feet, scale, left);
-        if (overlay.A > 0 && Silhouettes.Of(sheet.Texture) is Texture2D white)
+        if (overlay.A > 0 && Silhouettes.Of(body) is Texture2D white)
             spriteBatch.Draw(white, feet, source, overlay, 0f, origin, scale, flip, MathF.Max(0f, layerDepth - PieceStep / 2f));
+        if (drawsWeapon && sheet.Holds(frame)) DrawWeapon(spriteBatch, sheet, frame, feet, left, scale, colour, overlay, layerDepth);
+        else _swingFrame = -1;
     }
 }
