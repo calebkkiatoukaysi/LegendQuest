@@ -22,12 +22,16 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gear_table  # noqa: E402
+import npc_census  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "docs", "characters-for-ChatGPT.md")
 CAST = os.path.join(HERE, "portrait_cast.json")
 SOURCES = "tools/source/pixel/sprites-v2"
 PORTRAITS = "tools/source/pixel/portraits"
 TEMPLATES = "tools/source/pixel/templates/front-facing"
+ARMOURS = "tools/source/pixel/sprites/armors"
 
 # --------------------------------------------------------------------------------------------- blocks
 
@@ -334,6 +338,335 @@ PEOPLE = [("sylvan-ears", "long pointed Sylvan ears, replacing the human ears"),
           ("hawk-tufts", "Wildkin hawk feather tufts rising from the top of the head, barred brown and cream, "
                          "the human ears gone"),
           ("bear-ears", "Wildkin round bear ears on top of the head, the human ears gone")]
+
+
+# ------------------------------------------------------------------------------------------- the gear
+
+#: What each armour look wears, from the neck to the boots. No class, no weapon, no cloak.
+LOOK_TEXT = {
+    "leather": "a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, "
+               "leather bracers, a wide belt, brown leather trousers, tall laced boots",
+    "chain": "a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar "
+             "lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots",
+    "scale": "overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, "
+             "leather forearm guards, scale-trimmed thighs, plain boots",
+    "robe": "layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold "
+            "cuffs, a high collar worn open, soft slippers",
+    "hide": "rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the "
+            "shoulders, hide wrist wraps, hide trousers, fur-topped boots",
+    "clothes": "plain travelling clothes with no armour: a cream linen shirt with an open collar under a "
+               "brown leather travelling jerkin, a belt, sturdy trousers, boots",
+    "padded": "a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth "
+              "trousers, plain boots",
+    "studded": "dark brown leather with rows of round steel studs across the chest and shoulders, studded "
+               "bracers, leather trousers, boots",
+    "chain-shirt": "a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth "
+                   "forearms, a belt, trousers, boots",
+    "plate": "a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm "
+             "guards, hip plates, leg guards and gauntlets (the head stays bare)",
+}
+
+#: ChatGPT's earlier armour pictures that match a look (front-facing, on black).
+LOOK_REFERENCE = {"leather": "leather", "chain": "chain-mail", "scale": "scale", "robe": "mage-robes",
+                  "hide": "hide", "clothes": "traveller"}
+
+ROD_TEXT = (
+    "THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat "
+    "colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist "
+    "the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: "
+    "don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere."
+)
+
+BOW_ROD_TEXT = (
+    "THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand "
+    "holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in "
+    "its own colours. Paint no other weapon, no shield and no effects anywhere."
+)
+
+BADGE_TEXT = (
+    "THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no "
+    "outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can "
+    "be seen. Nothing else is cyan or green except where the background is stated."
+)
+
+LOOK_SHEET_TEXT = {
+    "moves": MOVES.replace(
+        "8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.",
+        "8. TALK: standing, the weapon hand raised and open as if explaining (EMPTY: no rod in this one), "
+        "head tilted a little up.").replace(
+        "1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.",
+        "1. STAND: relaxed, weight on both feet, the rod held low and at rest."),
+    "fight-one": (
+        "SHEET (fight, one hand): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
+        "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
+        "the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels "
+        "above the bottom of the cell. FACING RIGHT in every cell. The rod is held in one hand; the other "
+        "arm carries the badge. In reading order:\n"
+        "1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in "
+        "front of the body as if holding a shield.\n"
+        "2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge arm turned away.\n"
+        "3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body.\n"
+        "4. SPECIAL: a generic flourish: the rod raised high and brought down in a spinning cut, no glow and "
+        "no effects.\n"
+        "5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.\n"
+        "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod "
+        "still in hand.\n"
+        "7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); "
+        "this figure is long and low, keep it inside its cell.\n"
+        "8. VICTORY: standing tall, the rod raised high in the fist, smiling."),
+    "fight-two": (
+        "SHEET (fight, two hands): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
+        "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
+        "the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels "
+        "above the bottom of the cell. FACING RIGHT in every cell. The rod is held in BOTH hands, the way a "
+        "greatsword, a staff or a spear is. In reading order:\n"
+        "1. READY: combat stance, knees bent, the rod held across the body in both hands, pointing up and "
+        "forward.\n"
+        "2. WIND-UP: coiled back, the rod drawn back over the shoulder in both hands.\n"
+        "3. STRIKE: lunging forward, front foot planted, the rod swung right through in both hands.\n"
+        "4. SPECIAL: a generic flourish: the rod raised high overhead in both hands and brought down, no "
+        "glow and no effects.\n"
+        "5. BLOCK: braced, the rod held crosswise in front of the body in both hands.\n"
+        "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, one hand "
+        "still on the rod.\n"
+        "7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); "
+        "keep it inside its cell.\n"
+        "8. VICTORY: standing tall, the rod raised high in both fists, smiling."),
+    "fight-bow": (
+        "SHEET (fight, bow): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal "
+        "cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on "
+        "the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels "
+        "above the bottom of the cell. FACING RIGHT in every cell. The bow is a plain wooden recurve bow "
+        "with a string, held in the front hand; an arrow is nocked where the pose says. In reading order:\n"
+        "1. READY: bow held low and forward in the front hand, an arrow nocked, the string slack.\n"
+        "2. DRAW: the string drawn back about halfway with the back hand, arrow pointing forward.\n"
+        "3. LOOSE: the string just let go, the back hand open and thrown back, the bow arm straight, the "
+        "arrow gone.\n"
+        "4. VOLLEY: a quick high shot: the bow tipped up, the arrow drawn and pointing steeply up and "
+        "forward.\n"
+        "5. FULL DRAW: the string drawn all the way to the cheek, eyes along the arrow, aiming level.\n"
+        "6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the bow "
+        "still in hand.\n"
+        "7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no bow in this "
+        "one); keep it inside its cell.\n"
+        "8. VICTORY: standing tall, the bow raised high in the front fist, smiling."),
+}
+
+#: What each weapon is, for the weapon pictures.
+WEAPON_TEXT = {
+    "dagger": "a plain steel dagger with a short wooden hilt",
+    "shortsword": "a plain steel short sword with a small cross-guard and a leather-wrapped grip",
+    "longsword": "a straight steel longsword with a cross-guard and a leather-wrapped grip",
+    "rapier": "a slim steel rapier with a swept brass hilt",
+    "scimitar": "a curved single-edged scimitar with a plain hilt",
+    "axe": "a one-handed axe with a single bearded steel head on a wooden haft",
+    "greatsword": "a big two-handed steel greatsword with a long grip",
+    "hammer": "a one-handed warhammer with a square steel head and a wooden haft",
+    "mace": "a flanged iron mace on a wooden haft",
+    "staff": "a plain knotted wooden quarterstaff with a leather binding in the middle",
+    "spear": "a long wooden spear with a leaf-shaped steel head",
+    "bow": "a strung wooden recurve longbow, no arrow, upright",
+    "crossbow": "a wooden crossbow with a steel prod and a trigger, no bolt loaded",
+    "shield-round": "a round wooden shield with a steel boss and a steel rim, seen from the front",
+    "shield-heater": "a heater-shaped wooden shield with a steel rim and a painted stripe, seen from the front",
+}
+
+HELM_TEXT = {
+    "cap": "a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face "
+           "and ears stay clear",
+    "full": "a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; "
+            "the face stays clear",
+    "circlet": "a slim silver circlet with one small blue gem, sitting on the hairline",
+}
+
+
+def look_reference(look, base):
+    """ChatGPT's earlier armour picture for a look, when there is one (front-facing, on black)."""
+    name = LOOK_REFERENCE.get(look)
+    if name is None:
+        return None
+    path = f"{ARMOURS}/armor-{name}{'-f' if base == 'female' else ''}.png"
+    return path if os.path.exists(os.path.join(ROOT, path)) else None
+
+
+def look_cards(w, looks):
+    """Four cards (moves and three fight sets) for each look and base."""
+    for look in looks:
+        for base, tmpl in (("male", "a man"), ("female", "a woman")):
+            who = (f"CHARACTER: the hero, {tmpl} of average build in their twenties, wearing the {look} "
+                   f"armour look: {LOOK_TEXT[look]}. No cloak, no cape, no hood, no helmet. No class: nothing "
+                   f"that marks a fighter, a mage or an archer beyond the armour.\n{HERO_HEAD}")
+            style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
+                                  "The same face and clothes in every pose.").replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)")
+            ref = "kael" if base == "male" else "sera"
+            att = (f"`{portrait_of(ref)}` (style only) and `{TEMPLATES}/portrait-template-{base}.png` "
+                   f"(the body type)")
+            armour = look_reference(look, base)
+            if armour:
+                att += (f" and `{armour}` (design reference only: how the armour is built; it's front-facing "
+                        f"on black, so don't copy its pose or background)")
+            for sheet in gear_table.LOOK_SHEETS:
+                a = att + ("" if sheet == "moves" else ", and the moves picture once you have it")
+                w(card(f"{look} look, {base}: {sheet}", a, f"{SOURCES}/looks/look-{look}-{base}.{sheet}.png",
+                       prompt(who, BOW_ROD_TEXT if sheet == "fight-bow" else ROD_TEXT, BADGE_TEXT, style,
+                              LOOK_SHEET_TEXT[sheet], MAGENTA, AVOID)))
+
+
+def weapon_cards(w):
+    """Four pictures, four weapons or shields each in 2 x 2 cells."""
+    for n, picture in enumerate(gear_table.WEAPON_PICTURES, 1):
+        cells = []
+        for i, shape in enumerate(picture, 1):
+            if shape is None:
+                cells.append(f"{i}. empty: leave it plain magenta")
+            elif shape.startswith("shield-"):
+                size = gear_table.SHIELDS[shape[len("shield-"):]]
+                cells.append(f"{i}. {WEAPON_TEXT[shape]}, about {size * 7} pixels tall; the cyan dot is where "
+                             f"the forearm holds it, at the middle of the shield")
+            else:
+                size = gear_table.WEAPONS[shape]
+                cells.append(f"{i}. {WEAPON_TEXT[shape]}, about {size * 7} pixels long from tip to pommel, "
+                             f"lying flat and pointing RIGHT; the cyan dot is where the hand holds it")
+        body = prompt(
+            "WEAPON PICTURE: four separate pieces of gear, one in each quarter of the picture, in reading "
+            "order (top row left to right, then the bottom row): " + "; ".join(cells) + ".",
+            "Each piece is drawn on its own, with no hand and no person, centred in its quarter (512 x 512 "
+            "pixels, not drawn), the sizes above showing how big each is next to the others. Weapons point "
+            "exactly right, level, side-on. The cyan dot is one flat pure cyan #00FFFF circle about 14 pixels "
+            "across, painted on the piece; nothing else is cyan.",
+            STYLE.split("Appealing faces")[0].strip().replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+            MAGENTA + " 1024 x 1024.", AVOID)
+        w(card(f"Weapons {n}", f"`{portrait_of('kael')}` (style only)", f"{SOURCES}/weapons/weapons-{n}.png",
+               body))
+
+
+def helmet_cards(w):
+    """Each helmet painted on the hero-head templates, moves and fight."""
+    for kind in gear_table.HELMS:
+        for base in gear_table.BASES:
+            for sheet in ("moves", "fight"):
+                body = prompt(
+                    f"HELMET LAYER: paint ONLY a helmet on this template: {HELM_TEXT[kind]}. Paint it on "
+                    "each of the eight peach heads, in the same pose as that head (it follows the head as it "
+                    "tilts, bobs in the run and falls with the head in the down pose). Paint it in its own "
+                    "full colours (steel greys, brown leather, silver), outlined in deep brown-plum.",
+                    STYLE.split("Appealing faces")[0].strip().replace(
+                        "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+                    "Leave everything else exactly as it is: the grey bodies, the peach faces and the magenta. "
+                    "Don't move, resize or redraw them. 1536 x 1024.", AVOID)
+                w(card(f"{kind} helm, {base}, {sheet}",
+                       f"`{SOURCES}/hero-hair/templates/hero-head-{base}.{sheet}.png`",
+                       f"{SOURCES}/helmets/helm-{kind}-{base}.{sheet}.png", body))
+
+
+def portrait_armour_cards(w):
+    """Each hero portrait repeated in four looks (2 x 2), then the leather cap for each base."""
+    for portrait, number, looks in gear_table.portrait_armour_pictures():
+        base = portrait.split("-")[1]
+        cells = "; ".join(f"{i + 1}. {look}: {LOOK_TEXT[look]}" for i, look in enumerate(looks))
+        body = prompt(
+            "PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the "
+            "template, in reading order. Face, hair, eyes and head are unchanged from the attached "
+            "portrait's neutral (first) head, the same in all four; only the shoulders and chest change, "
+            f"each in a different armour look: {cells}. No helmet, no hood, no cloak.",
+            "Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, "
+            "deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white "
+            "#E6E6E6 to deep #3C3C46), so the game can colour it.",
+            STYLE.replace("Slightly stylised proportions: the head is about one fifth of the figure's "
+                          "whole height, so the face reads when small. ", "").replace(
+                "The same face, hair, colours and clothes as the portrait, in every pose.",
+                "The same face in every cell.").replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)"),
+            GREEN + " 1024 x 1024.", AVOID)
+        w(card(f"Portrait armour, {portrait}, picture {number}",
+               f"`{TEMPLATES}/portrait-quad-{base}.png` and `{SOURCES}/portraits/{portrait}.png` (the "
+               f"portrait to repeat: use its first, neutral head)",
+               f"{SOURCES}/portrait-parts/armour-{portrait}-{number}.png", body))
+    for base in gear_table.BASES:
+        body = prompt(
+            "PORTRAIT LAYERS: HATS, one per bust in reading order: 1. a brown leather cap that fits close and "
+            "covers the hair; 2-4. leave empty. Paint ONLY the hat, sitting on the head as worn over short "
+            "hair, in its own colours.",
+            "Leave the four peach busts and the green exactly as they are: don't paint faces, don't move or "
+            "resize anything. 1024 x 1024.",
+            STYLE.split("Appealing faces")[0].strip().replace(
+                "the attached dialogue portrait", "the attached dialogue portrait (style only)"), AVOID)
+        w(card(f"hats-{base}-3", f"`{TEMPLATES}/portrait-quad-layer-{base}.png` and `{portrait_of('kael')}` "
+               "(style only)", f"{SOURCES}/portrait-parts/hats-{base}-3.png", body))
+
+
+def townsfolk():
+    """The hidden townsfolk who have no card yet: from the room files."""
+    already = set(NPCS) | {p[0] for p in NEW_PEOPLE}
+    return [p for p in npc_census.census() if p["id"] not in already]
+
+
+def townsfolk_cards(w):
+    """A job for every hidden townsperson: a moves sheet for movers, a standing sheet for the rest."""
+    style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
+                          "The same face, hair, colours and clothes in every pose.").replace(
+        "the attached dialogue portrait", "the attached standing townsperson (style only: a different person)")
+    for p in townsfolk():
+        name = p["name"] or p["id"]
+        says = " ".join(f'"{s}"' for s in p["says"][:3])
+        where = " and ".join(p["rooms"])
+        who = (f"CHARACTER: {name} (file name {p['id']}), a townsperson met in {where}. What they say: {says} "
+               "(the lines are only to show who they are: don't paint any text). Invent the person from the "
+               "name, the place and the lines: their trade, their clothes, what they carry or hold, a face, "
+               "hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town "
+               "fantasy world, no armour unless their name says so. Anyone else in the game with the same "
+               "title is a different person, so don't paint a typical one. The whole figure from head to feet.")
+        att = (f"`{SOURCES}/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so "
+               f"not his face or clothes)")
+        if p["moves"]:
+            w(card(f"{name} ({p['id']}): moves", att, f"{SOURCES}/npcs/{p['id']}.moves.png",
+                   prompt(who + " They walk about, so the eight poses show them walking and running, "
+                          "carrying what they carry.", style, MOVES, MAGENTA, AVOID)))
+        else:
+            w(card(f"{name} ({p['id']}): standing", att, f"{SOURCES}/npcs/{p['id']}.stand.png",
+                   prompt(who, style, STAND, MAGENTA, AVOID)))
+
+
+def gear_sections(w):
+    """Sections 11 and 12: the gear pictures and the townsfolk with no sprite yet."""
+    first, later = gear_table.LOOKS[:5], gear_table.LOOKS[5:]
+    w(f"""## 11. Gear: armour looks, weapons, helmets and portrait shoulders
+
+What the player and the Soul-Bound wear shows on their sprite. Armour is painted as whole posed sheets;
+weapons, shields and helmets are separate pictures the game lays on. Order: weapons first (so the first
+looks can be checked), then the most-worn looks ({", ".join(first)}), then helmets, portrait armour and
+the leather cap, then the rest of the looks ({", ".join(later)}).
+
+Two colour markers are painted into every look sheet so Claude can find where the weapon goes: a cyan
+`#00FFFF` rod in the weapon hand and a green `#00FF00` badge on the shield arm. Claude paints both out.
+Nothing else in a look is cyan or green. A look sheet has no class effects.
+
+Look sheets are named `looks/look-<look>-<base>.<sheet>.png`, where the sheet is `moves`, `fight-one`
+(one-handed weapons and a shield), `fight-two` (two-handed weapons) or `fight-bow` (the bow is painted in).
+""")
+    w("### 11.1 Weapons and shields (4 pictures)\n")
+    weapon_cards(w)
+    w(f"### 11.2 The most-worn looks ({len(first) * 8} pictures)\n")
+    look_cards(w, first)
+    w("### 11.3 Helmets (12 pictures)\n\nPainted on the hero-head templates Claude made, like the hair.\n")
+    helmet_cards(w)
+    w("### 11.4 Portrait armour and the leather cap (38 pictures)\n\nThe same hero portrait four times, each "
+      "in a different look, so the shoulders can be laid on the portrait.\n")
+    portrait_armour_cards(w)
+    w(f"### 11.5 The rest of the looks ({len(later) * 8} pictures)\n")
+    look_cards(w, later)
+    people = townsfolk()
+    movers = sum(1 for p in people if p["moves"])
+    w(f"""## 12. Townsfolk with no sprite yet ({len(people)} pictures)
+
+Everyone the game hides today because they have no sprite: one picture each, made from the room files by
+`tools/pixel/npc_census.py`, so the list can't drift. {movers} of them walk about and get a moves picture
+(8 poses); the other {len(people) - movers} stand and get a standing picture (4 poses). Attach Tomas's sprite
+for the pixel style only. Save as `npcs/<id>.moves.png` or `npcs/<id>.stand.png`.
+""")
+    townsfolk_cards(w)
 
 
 # ------------------------------------------------------------------------------------------- writing
@@ -807,12 +1140,21 @@ Tick a file when it's saved. Claude converts in this order too.
 | 2 | 33 | standing townsfolk |
 | 3 | 4 | Valencia and Corra |
 """)
+    gear_sections(w)
     return "\n".join(out).rstrip() + "\n"
 
 
 def priority(save):
     """A job's priority (0 first), the brief's §10."""
     name = os.path.basename(save)
+    if "/weapons/" in save:
+        return 1
+    if "/looks/" in save:
+        return 1 if any(name.startswith(f"look-{look}-") for look in gear_table.LOOKS[:5]) else 3
+    if "/helmets/" in save or name.startswith("armour-") or name.endswith("-3.png") and name.startswith("hats-"):
+        return 2
+    if "/npcs/" in save and name.split(".")[0] in {p["id"] for p in townsfolk()}:
+        return 2
     if "/characters/" in save:
         cid = name.split(".")[0]
         return 0 if cid in ("sera", "mira", "kael", "brannock") else 3 if cid in ("valencia", "corra") else 1
@@ -873,12 +1215,15 @@ can send it to Claude to convert while you carry on.
 - The exact size, with the background the prompt says (flat magenta #FF00FF for sprites, flat green
   #00FF00 for portrait parts) and nothing else on it: no text, labels, grid lines, borders or shadow.
 - The right number of figures (8 on a moves or fight sheet, 4 on a standing sheet, 13 heads on a face
-  grid, 4 busts on a quad), each whole inside its cell, **all the same size**, feet on one line.
+  grid, 4 busts on a quad, 4 pieces on a weapon picture), each whole inside its cell, **all the same size**, feet on one line.
 - Every sprite facing RIGHT.
 - The same person as the attached portrait in every pose: face, hair, colours, clothes, and what they
   hold. A fight sheet matches its moves sheet.
 - Real pixel art: crisp square pixels, flat colours, a one-pixel deep brown-plum outline, **no black**,
   no blur or soft painting.
+- For look sheets: the cyan rod and the green badge are there as the prompt says (no rod only in the cells
+  it names), and no other weapon. For weapon pictures: each piece alone, flat, pointing right, with its cyan
+  dot. For townsfolk sheets: 8 poses when it's a moves sheet, 4 when it's a standing sheet.
 - For hero sprites: a BALD head and the four fixed skin tones. For hair, beard, hat and ear layers:
   only that layer is painted; the template's peach, grey and green are left as they were.
 
@@ -899,6 +1244,20 @@ Also copy `output/` into the repository at the same paths (they all start with
 """
 
 
+MARKER = "<!-- generated below -->"
+OWN_TEXT = "Write your own instructions above the marker line. Everything below it is rewritten each time.\n\n"
+
+
+def start_here(path):
+    """START-HERE.md: whatever is above the marker stays as it is, the generated text goes below it."""
+    above = OWN_TEXT
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as f:
+            old = f.read()
+        above = old.split(MARKER)[0] if MARKER in old else old.rstrip("\r\n") + "\n\n"
+    return above + MARKER + "\n\n" + AUTO
+
+
 def write_bundle(folder, text):
     """The folder ChatGPT works through on its own: START-HERE.md, jobs.json, progress.json, attach/, output/."""
     os.makedirs(folder, exist_ok=True)
@@ -911,8 +1270,9 @@ def write_bundle(folder, text):
         seen.add(jid)
         job = dict(id=jid, priority=priority(j["save"]), title=j["title"],
                    # A picture this brief makes (a new person's portrait) is attached from output/, once made.
-                   attach=[f"output/{a}" if a.startswith(SOURCES) else f"attach/{a}" for a in j["attach"]],
-                   attach_output=(f"output/{j['save'].replace('.fight.png', '.moves.png')}"
+                   attach=[f"output/{a}" if a.startswith(SOURCES) and not os.path.exists(os.path.join(ROOT, a))
+                           else f"attach/{a}" for a in j["attach"]],
+                   attach_output=(f"output/{re.sub(r'[.]fight[a-z-]*[.]png$', '.moves.png', j['save'])}"
                                   if j["needs_moves"] else None),
                    save=j["save"], prompt=j["prompt"])
         if "/hero-hair/" in j["save"]:
@@ -940,8 +1300,10 @@ def write_bundle(folder, text):
         with open(progress, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(log=[], jobs={j["id"]: dict(status="blocked" if j.get("blocked") else "todo")
                                          for j in jobs}), f, indent=2)
-    with open(os.path.join(folder, "START-HERE.md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(AUTO)
+    path = os.path.join(folder, "START-HERE.md")
+    new = start_here(path)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(new)
     with open(os.path.join(folder, "BRIEF.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     counts = {p: sum(1 for j in jobs if j["priority"] == p) for p in sorted({j["priority"] for j in jobs})}

@@ -282,7 +282,9 @@ def run(sources=SOURCES, out=OUT, manifest=None, portraits_dir=PORTRAITS):
                 names, tname, grey = [("beard-" + b) for b, _ in brief.BEARDS], "portrait-quad-layer-%s.png" % base, True
             elif kind == "hats":
                 k = int(stem.split("-")[-1]) - 1
-                names = [("hat-%s-%s" % (h, base)) for h, _ in brief.HATS[k * 4:k * 4 + 4]]
+                # Picture 3 holds only the leather cap, in its first cell.
+                hats = [h for h, _ in brief.HATS] + [None, None, "cap"]
+                names = [("hat-%s-%s" % (h, base)) for h in hats[k * 4:k * 4 + 4] if h]
                 tname, grey = "portrait-quad-layer-%s.png" % base, False
             elif kind == "people":
                 k = int(stem.split("-")[-1]) - 1
