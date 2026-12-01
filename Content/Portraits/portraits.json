@@ -86,6 +86,21 @@
    "shock",
    "disgust"
   ],
+  "carter": [
+   "neutral",
+   "smile",
+   "grin",
+   "laugh",
+   "smirk",
+   "sad",
+   "worried",
+   "afraid",
+   "angry",
+   "cold",
+   "tired",
+   "shock",
+   "disgust"
+  ],
   "corra": [
    "neutral",
    "smile",
@@ -251,6 +266,21 @@
    "cold",
    "shock"
   ],
+  "harbour-brat": [
+   "neutral",
+   "smile",
+   "grin",
+   "laugh",
+   "smirk",
+   "sad",
+   "worried",
+   "afraid",
+   "angry",
+   "cold",
+   "tired",
+   "shock",
+   "disgust"
+  ],
   "harrow": [
    "neutral",
    "smile",
@@ -286,6 +316,21 @@
    "sad",
    "worried",
    "angry",
+   "shock",
+   "disgust"
+  ],
+  "hob": [
+   "neutral",
+   "smile",
+   "grin",
+   "laugh",
+   "smirk",
+   "sad",
+   "worried",
+   "afraid",
+   "angry",
+   "cold",
+   "tired",
    "shock",
    "disgust"
   ],
@@ -716,6 +761,21 @@
    "laugh",
    "sad",
    "angry",
+   "disgust"
+  ],
+  "tally-clerk": [
+   "neutral",
+   "smile",
+   "grin",
+   "laugh",
+   "smirk",
+   "sad",
+   "worried",
+   "afraid",
+   "angry",
+   "cold",
+   "tired",
+   "shock",
    "disgust"
   ],
   "tamsin": [

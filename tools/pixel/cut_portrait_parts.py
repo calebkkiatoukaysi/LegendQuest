@@ -61,7 +61,11 @@ GAME_ORDER = pk.EXPRESSIONS
 
 
 def load(path):
-    a = np.asarray(Image.open(path).convert("RGB"))
+    picture = Image.open(path).convert("RGB")
+    if picture.width == picture.height and picture.width != 1024:
+        # ChatGPT sometimes exports the square bigger (1254): the same grid, so it's scaled back.
+        picture = picture.resize((1024, 1024), Image.LANCZOS)
+    a = np.asarray(picture)
     if a.shape[:2] != (1024, 1024):
         raise ValueError("%s is %dx%d, not 1024x1024" % (os.path.relpath(path, ROOT), a.shape[1], a.shape[0]))
     return a

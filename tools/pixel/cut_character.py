@@ -322,6 +322,25 @@ def clean_iris(strip, heads, pal_fixed_from):
     return strip
 
 
+#: How tall a fighting crouch (ready, wind-up, strike, block, hurt) stands against standing, when the
+#: fight sheet's drawn at the moves sheet's scale (Valencia's, the bandit's and the Red Gull's are).
+CROUCH = 0.92
+
+
+def fight_scale(moves, fight):
+    """How big the fight sheet's figures are drawn against the moves sheet's, so both cut to one size.
+    ChatGPT often draws the fight sheet smaller. Neither height (crouches, raised blades) nor painted
+    area (swings, spells) says it alone, so it's the mean of the two, and never bigger than 1.05."""
+    def tall(m):
+        b = box(m)
+        return b[3] - b[1]
+    stand = tall(moves[0])
+    by_height = float(np.median([tall(fight[i]) for i in (0, 1, 2, 4, 5)])) / stand / CROUCH
+    by_area = float(np.sqrt(np.median([f.sum() for i, f in enumerate(fight) if i != 6])
+                            / np.median([m.sum() for m in moves])))
+    return min(1.05, (by_height + by_area) / 2)
+
+
 def cut_figure(ident, paths, kind, table):
     """A character's strip of frames facing right: (rgba, frames, info for people.json, placements)."""
     tall = height_of(ident, table)
@@ -340,6 +359,9 @@ def cut_figure(ident, paths, kind, table):
     per = (y1 - y0) / (tall * WORK) * (0.95 if ref_name == "fight" else 1.0)
     strips, marks, placements = [], [], {}
     for name, picture, keyed, masks, cols, rows in read:
+        sheet_per = per
+        if name == "fight" and ref_name == "moves":
+            sheet_per = per * fight_scale(ref_masks, masks)
         m = None
         if hero:
             rgb = picture[..., :3]
@@ -358,7 +380,7 @@ def cut_figure(ident, paths, kind, table):
                 r, g, b = (rgb[..., i].astype(int) for i in range(3))
                 blue = (b > r + 40) & (b > g + 12) & region & fm & (skin < 0)
                 m[blue] = len(SKIN)
-        work, marked, place_list = place(keyed, masks, per, cols, rows, m)
+        work, marked, place_list = place(keyed, masks, sheet_per, cols, rows, m)
         strips.append(work)
         marks.append(marked)
         placements[name] = place_list

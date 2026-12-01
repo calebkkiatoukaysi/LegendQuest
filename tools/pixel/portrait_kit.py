@@ -134,7 +134,11 @@ def picture(source):
     """An expression's picture: a whole painting, or (path, cell) one cell of a grid blown back up to 1024."""
     if isinstance(source, tuple):
         path, k = source
-        grid = np.asarray(Image.open(path).convert("RGB"))
+        picture = Image.open(path).convert("RGB")
+        if picture.width == picture.height and picture.width != 1024:
+            # ChatGPT sometimes exports the square bigger (1254): the same grid, so it's scaled back.
+            picture = picture.resize((1024, 1024), Image.LANCZOS)
+        grid = np.asarray(picture)
         if grid.shape[:2] != (1024, 1024):
             raise SystemExit("portrait_kit: %s is %dx%d, not 1024x1024" % (path, grid.shape[1], grid.shape[0]))
         cell = grid[(k // 4) * 256:(k // 4 + 1) * 256, (k % 4) * 256:(k % 4 + 1) * 256]
