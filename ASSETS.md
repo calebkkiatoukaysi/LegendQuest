@@ -8569,3 +8569,271 @@ tools/source/pixel/sprites-v2/portraits/harbour-brat.png - supplied by Caleb Kia
 tools/source/pixel/sprites-v2/portraits/hob.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portraits/tally-clerk.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 <!-- end people v2 -->
+
+- `art/rooms/tiles/questeria/plaza.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/questeria/terrace.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/questeria/cobble.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/questeria/grass.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/questeria/water.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/questeria/planks.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/ship/deck.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/ship/sea.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/ship/rail-n.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/ship/rail-s.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/floor-wood.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/floor-stone.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/rug.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/wall-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/wall-face.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/interior/wall-base.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/crypt/floor.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/crypt/steps.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/crypt/wall-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/crypt/bones.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/grass.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/long-grass.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/path.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/road.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/soil.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/stream.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/wall.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/ruts.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/reeds.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/crops.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/petals.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/flowers.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/clover.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/pebbles.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/tuft.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/meadow/lilies.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/grass.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/grass-wilt.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/grass-rot.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/leaves.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/leaves-blackvein.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/gloom-moss.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/trail.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/tar-stream.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/undergrowth.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/undergrowth-rot.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/tuft.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/flowers.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/fern.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/pebbles.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/roots.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/litter.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/veins.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/tuft-dead.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/toadstools.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/tar-spatter.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/brambles.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/mirewood/tar-slick.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/floor.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/root-floor.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/ramp.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/wall-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/tar-seep.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/gravel.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/roots.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/fungus.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/tools.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/quarry/shards.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/floor.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/inlay.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/tunnel.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/steps.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/wall-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/earth.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/earth-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/pressure-plate.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/debris.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/coins.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/darts.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/vault/bones.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/marble.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/carpet.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/dais.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/steps.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/wall-top.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/wall-high.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/wall-face.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/wall-base.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/window-high.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+- `art/rooms/tiles/keep/window.png` - tile source illustration; supplied by Caleb Kiatoukaysi.
+# BEGIN CHARACTER ART V2 SOURCES
+Whole-character source artwork; not runtime-converted.
+tools/source/pixel/sprites-v2/characters/sera.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/sera.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/mira.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/mira.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/kael.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/kael.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/brannock.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/brannock.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-fighter-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-fighter-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-fighter-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-fighter-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-rogue-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-rogue-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-rogue-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-rogue-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-cleric-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-cleric-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-cleric-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-cleric-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-wizard-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-wizard-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-wizard-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-wizard-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-paladin-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-paladin-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-paladin-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-paladin-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-druid-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-druid-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-druid-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-druid-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-warlock-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-warlock-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-warlock-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-warlock-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bard-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bard-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bard-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bard-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-bright-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-bright-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-gentle-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-gentle-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-lashed-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-lashed-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-stern-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-stern-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-freckled-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-freckled-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-scarred-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/face-scarred-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-tousled-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-tousled-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-cropped-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-cropped-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-long-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-long-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-tail-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-tail-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-braid-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hair-braid-female.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/red-gull.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/red-gull.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/grell.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/grell.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/bandit.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/bandit.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/watch.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/watch.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/brisk.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/brisk.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hale.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hale.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-footman.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-footman.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-hexer.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-hexer.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-sapper.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hollowed-sapper.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/sapper-chief.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/sapper-chief.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/gilded-order-knight.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/gilded-order-knight.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/beards-male.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hats-male-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hats-male-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/people-male-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/people-male-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hats-female-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/hats-female-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/people-female-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/people-female-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/outfits-male-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/outfits-male-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/outfits-female-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/outfits-female-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/hob.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hob.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/hob.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/carter.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/carter.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/harbour-brat.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/harbour-brat.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portraits/tally-clerk.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/tally-clerk.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-watchblade-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-watchblade-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-watchblade-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-watchblade-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-netcaster-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-netcaster-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-netcaster-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-netcaster-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-deckhand-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-deckhand-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-deckhand-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-deckhand-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lodge-ranger-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-battlemage-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-battlemage-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-battlemage-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-battlemage-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bulwark-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bulwark-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bulwark-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-bulwark-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-ember-mender-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-ember-mender-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-ember-mender-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-ember-mender-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lanerunner-male.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lanerunner-male.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lanerunner-female.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/heroes/hero-lanerunner-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/odelle.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/tomas.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/fennick.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/netty.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/maud.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/pip.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/osric.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/wren.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/lark.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/ilsa.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/tamsin.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/oswin.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/hesper.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/mags.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/hedda.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/refugee-child.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/refugee-1.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/refugee-2.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/refugee-3.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/elara.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/leon.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/crane.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/royal-messenger.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/royal-guard.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/anvil-barkeep.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/lookout.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/smith.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/shopkeeper.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/innkeeper.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/flower-seller.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/spice-seller.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/npcs/trader.stand.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/valencia.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/valencia.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/corra.moves.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/characters/corra.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+# END CHARACTER ART V2 SOURCES
