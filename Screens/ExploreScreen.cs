@@ -604,9 +604,8 @@ public partial class ExploreScreen : GameScreen
         return npc;
     }
 
-    /// <summary>The imported sprite for a room NPC, or null: from their creature, cast member, their own look (a camper), or their townsfolk sheet.</summary>
-    private static ImportedFigure ArtFor(MapNpc npc) =>
-        ImportedArt.Get(npc.Creature ?? npc.Cast ?? (npc.Look is not null ? npc.Id : npc.Sheet));
+    /// <summary>The imported sprite for a room NPC, or null: from their creature, cast member, their own look or sheet, or their townsfolk sheet.</summary>
+    private static ImportedFigure ArtFor(MapNpc npc) => ImportedArt.Get(PeopleArt.NpcArtId(npc));
 
     /// <summary>A room NPC's sheet: a creature's own, one baked for their look (crowds and campers), their townsfolk sheet, or their cast member's (baked if it's a look).</summary>
     private Texture2D NpcSheet(MapNpc npc)

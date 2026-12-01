@@ -148,7 +148,7 @@ public partial class LegendQuestGame : Game
                 foreach (MapNpc npc in room.Npcs)
                 {
                     if (npc.Creature is not null || npc.Cast is not null) continue;
-                    PartCatalog.Crowd(npc.Look is not null ? npc.Id : npc.Sheet, npc.Name, npc.Look?.Ancestry);
+                    PartCatalog.Crowd(PeopleArt.NpcArtId(npc), npc.Name, npc.Look?.Ancestry);
                 }
             }
         }

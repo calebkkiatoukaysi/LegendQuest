@@ -58,6 +58,8 @@ public static class PeopleArt
         ["red-gull-thug"] = "red-gull",
         ["bosun-grell"] = "grell",
         ["highwayman-hob"] = "hob",
+        ["refugee-mother"] = "hedda",
+        ["elara-hooded"] = "elara",
     };
 
     /// <summary>Maps the creation screen's hairs (hair-01 on, Story/13-art-prompts.md §4.8) to the brief's five hero hairstyles.</summary>
@@ -104,12 +106,19 @@ public static class PeopleArt
     {
         _device = device;
         _content ??= new ContentManager(services, "Content");
+        ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", Folder, "people.json"));
+    }
+
+    /// <summary>Reads the sheet list from people.json, replacing what was read before. Needs no graphics device.</summary>
+    /// <param name="path">The people.json file.</param>
+    /// <returns>False if there's no such file (then there are no sheets).</returns>
+    public static bool ReadManifest(string path)
+    {
         Sheets.Clear();
         Hairs.Clear();
         Made.Clear();
         Portraits = null;
-        string path = Path.Combine(AppContext.BaseDirectory, "Content", Folder, "people.json");
-        if (!File.Exists(path)) return;
+        if (!File.Exists(path)) return false;
         using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(path));
         JsonElement root = doc.RootElement;
         if (root.TryGetProperty("frame", out JsonElement frame)) _frame = new Point(frame[0].GetInt32(), frame[1].GetInt32());
@@ -119,7 +128,16 @@ public static class PeopleArt
         if (root.TryGetProperty("hair", out JsonElement hairs))
             foreach (JsonProperty hair in hairs.EnumerateObject()) Hairs[hair.Name] = Info(hair.Name, hair.Value);
         if (root.TryGetProperty("portraits", out JsonElement portraits)) Portraits = portraits.Clone();
+        return true;
     }
+
+    /// <summary>
+    /// The id a room NPC's figure is asked for: their creature, their cast member, or their own id if
+    /// they have a look or a sheet of their own, otherwise their townsfolk sheet. So the innkeeper on
+    /// the baker's sheet shows her own painted sprite once there is one.
+    /// </summary>
+    public static string NpcArtId(LegendQuest.World.MapNpc npc) =>
+        npc.Creature ?? npc.Cast ?? (npc.Look is not null || Resolve(npc.Id) is not null ? npc.Id : npc.Sheet);
 
     private static SheetInfo Info(string id, JsonElement e)
     {

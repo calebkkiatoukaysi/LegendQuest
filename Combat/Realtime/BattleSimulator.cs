@@ -497,6 +497,7 @@ public static partial class BattleSimulator
         passed &= SelfTests.EveryFoeMove();
         passed &= SelfTests.NoStalls();
         passed &= ClassSelfTests.Switching();
+        passed &= LegendQuest.Characters.PeopleSelfTests.NpcSheets();
         Console.WriteLine(passed ? "SELFTEST PASS" : "SELFTEST FAIL");
         return passed;
     }
