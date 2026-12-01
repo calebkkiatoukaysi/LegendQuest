@@ -801,7 +801,7 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>
     /// The HAIR row: what's on their head when nothing is worn there (hair and helm share a slot). Their
-    /// face's own painted hair, none, or any painted player hair; the grid shows them wearing each.
+    /// face's own painted hair, none, or any painted player hair.
     /// </summary>
     private void HairRow(Func<bool> painted)
     {
@@ -811,19 +811,8 @@ public class CharacterCreationScreen : MenuScreen
             names.Add(PartCatalog.NameOf(hair) ?? "HAIR " + int.Parse(hair["hair-".Length..], System.Globalization.CultureInfo.InvariantCulture));
         int Get() => _member.Look.HairPart switch { null => 0, "" => 1, string hair => 2 + Math.Max(0, IndexOf(hairs, hair)) };
         void Set(int v) => _member.Look.HairPart = v == 0 ? null : v == 1 ? string.Empty : hairs[v - 2];
-        MenuEntry row = Adjustable(1, "HAIR", Get, Set, names, painted);
-        _details[row] = new Detail(names.Count, Get, Set, FaceCell, (batch, box, index, alpha) =>
-        {
-            CharacterLook look = _member.Look;
-            string kept = look.HairPart;
-            look.HairPart = index == 0 ? null : index == 1 ? string.Empty : hairs[index - 2];
-            bool hidden = look.HideHelm;
-            look.HideHelm = true;
-            Outfit outfit = PartCatalog.OutfitOf(_member);
-            look.HairPart = kept;
-            look.HideHelm = hidden;
-            DrawThumbnail(batch, outfit, box, alpha);
-        }, index => names[index]);
+        // No picture grid for hair. Left and right still change it.
+        Adjustable(1, "HAIR", Get, Set, names, painted);
     }
 
     /// <summary>
