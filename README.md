@@ -199,16 +199,23 @@ mouse's for now.
 
 ### Placeholder people
 
-Every walking person (you, the party, the cast, the townsfolk and the humanoid foes) is a plain grey
-mannequin for now. The figures were drawn by code (the pixel kit) or from Gemini's paintings, and the
-game's art is to be ChatGPT's, so they stand in until ChatGPT's own sprites for each character arrive
-(`docs/characters-for-ChatGPT.md`; `tools/pixel/cut_character.py` brings them in, and anyone with a
-sheet of their own is drawn from it). The skeleton still poses them, so walking, every skill and every
-blow's timing are exactly as they were. `Characters/Pixel/Mannequins.cs` does it, in the one place a
-figure's pixels are coloured (`PixelPoser`). The beasts and the dialogue portraits are ChatGPT's and
-are drawn as they are. While the mannequins are on, the world is always drawn as pixel art and the
-options don't offer the painted look. `LQ_MANNEQUINS=0` turns them off, to look at the old figures.
-The rest of the stand-in art (props, ground tiles, item icons) is under [Placeholders](#placeholders).
+ChatGPT's character sprites (`tools/source/pixel/sprites-v2/`, cut by `tools/pixel/cut_character.py`
+into `Content/People/v2`) draw the cast, the humanoid foes, the class heroes you and the Soul-Bound
+play as, and the standing townsfolk. The heroes are bald until ChatGPT paints the hair layers on the
+templates the cutter writes (`hero-hair/templates/`). Each fight sheet is scaled to match its moves
+sheet, because ChatGPT tends to draw the fight poses smaller.
+
+Anyone still without a sheet of their own is a plain grey mannequin, posed by the same skeleton
+(`Characters/Pixel/Mannequins.cs`, in `PixelPoser`). While the mannequins are on, the world is always
+drawn as pixel art and the options don't offer the painted look. `LQ_MANNEQUINS=0` turns them off.
+While they're on, the rooms leave out two kinds of placeholder (`ExploreScreen.Scenery` and `Extra`):
+
+- grey placeholder props, since the room's ChatGPT painting already shows the ship, the fountain and
+  the crates (props a flag or a cue controls stay);
+- passers-by with no sheet and no conversation (the cast, shopkeepers, trainers and anyone you can
+  talk to stay).
+
+The rest of the stand-in art (ground tiles, item icons) is under [Placeholders](#placeholders).
 
 ## Screens
 

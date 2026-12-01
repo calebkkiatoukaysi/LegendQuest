@@ -576,7 +576,8 @@ public class CharacterCreationScreen : MenuScreen
         if (FigureOf(outfit) is ImportedFigure ready && ready != _shown)
         {
             _leaving = _shown;
-            _shown = ready;
+            // Tagged as who's being made, so their ChatGPT hero sprite (PeopleArt) is drawn if there is one.
+            _shown = PeopleArt.Tagged(ready, _member);
             _fade = _leaving is null ? 1f : 0f;
         }
         _fade = MathF.Min(1f, _fade + seconds / FigureFadeSeconds);

@@ -466,6 +466,7 @@ public partial class ExploreScreen : GameScreen
         {
             var prop = new PropSprite(placed);
             prop.LoadContent(_content);
+            if (Scenery(placed, prop)) continue;
             _everyProp.Add(prop);
             if (placed.Id is not null) _propIds[prop] = placed.Id;
             if (placed.Prop.Light is not { } light) continue;
@@ -640,12 +641,35 @@ public partial class ExploreScreen : GameScreen
         return sheet;
     }
 
+    /// <summary>
+    /// Whether a prop is only a grey placeholder for scenery the room's painting already has (the
+    /// harbour's ship, the square's fountain, the crates and benches), so it isn't put in the room:
+    /// not drawn, not lit, not in the way. A prop the story turns on or off with a flag, or that a cue
+    /// names, stays, placeholder or not. Only while the mannequins are on (the placeholder look).
+    /// </summary>
+    private static bool Scenery(MapProp placed, PropSprite prop) =>
+        Mannequins.On && placed.Id is null && placed.Presence == MapPresence.Always && prop.IsPlaceholder;
+
+    /// <summary>
+    /// Whether someone in the room is an extra with no picture of their own yet (they'd be a grey
+    /// mannequin): a passer-by with only a line or two to say, not the cast, a shopkeeper, a trainer,
+    /// or anyone with a conversation. They're left out till ChatGPT paints them. Only while the
+    /// mannequins are on, and never anyone a scene brings on.
+    /// </summary>
+    private bool Extra(Npc npc)
+    {
+        MapNpc d = npc.Definition;
+        if (!Mannequins.On || d.Creature is not null || d.Cast is not null || d.Badge is not null || d.Talk is not null) return false;
+        if (_cueShown.Contains(d.Id) || npc.Walker.People is not null) return false;
+        return !Dialogue.DialogueCatalog.Any(d.Id);
+    }
+
     /// <summary>Works out who and what's in the room with the flags as they are now (and anything a scene's shown or hidden), and who's marked. Builds the paths again if anything came or went.</summary>
     /// <returns>True if anything came or went.</returns>
     private bool RefreshPresence()
     {
         List<PropSprite> props = _everyProp.FindAll(prop => _propIds.TryGetValue(prop, out string id) ? Present(id, prop.Presence) : prop.Presence.Holds(_game.Flags));
-        List<Npc> npcs = _everyNpc.FindAll(npc => Present(npc.Definition.Id, npc.Definition.Presence) && !Fallen(npc) && !Resting(npc));
+        List<Npc> npcs = _everyNpc.FindAll(npc => Present(npc.Definition.Id, npc.Definition.Presence) && !Fallen(npc) && !Resting(npc) && !Extra(npc));
         var things = _everyThing.FindAll(each => Present(each.Thing.Id, each.Thing.Presence));
         bool changed = !props.SequenceEqual(_props) || !npcs.SequenceEqual(_npcs) || !things.SequenceEqual(_things);
 

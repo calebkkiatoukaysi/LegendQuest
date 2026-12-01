@@ -48,6 +48,37 @@ public class PropSprite
     /// <summary>How big one of its pictures is, in world (art) pixels. Only known once it's loaded.</summary>
     public Point Size => new(_texture.Width / Definition.Frames / _texels, _texture.Height / _texels);
 
+    /// <summary>The fill grey tools/placeholders.py paints its stand-ins with.</summary>
+    private static readonly Color PlaceholderFill = new(200, 196, 190);
+
+    /// <summary>Which loaded pictures are placeholders, worked out once each.</summary>
+    private static readonly Dictionary<Texture2D, bool> Placeholders = new();
+
+    /// <summary>
+    /// Whether the picture is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT to
+    /// paint it), rather than real art: most of what's painted in it is the placeholder's fill grey.
+    /// </summary>
+    public bool IsPlaceholder
+    {
+        get
+        {
+            if (_texture is null) return false;
+            if (Placeholders.TryGetValue(_texture, out bool known)) return known;
+            var pixels = new Color[_texture.Width * _texture.Height];
+            _texture.GetData(pixels);
+            int painted = 0, grey = 0;
+            foreach (Color c in pixels)
+            {
+                if (c.A < 128) continue;
+                painted++;
+                if (c.R == PlaceholderFill.R && c.G == PlaceholderFill.G && c.B == PlaceholderFill.B) grey++;
+            }
+            bool placeholder = painted > 0 && grey * 4 >= painted;
+            Placeholders[_texture] = placeholder;
+            return placeholder;
+        }
+    }
+
     /// <summary>Puts a prop where the map says.</summary>
     /// <param name="placed">The prop and its foot, from the map.</param>
     public PropSprite(MapProp placed)

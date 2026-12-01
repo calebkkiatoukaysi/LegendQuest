@@ -196,10 +196,10 @@ public partial class ExploreScreen
         Wait(95),
         Shot("questeria-path-end.png"),
 
-        // A few steps from the elder, the mouse on them, then a click: you walk up and they speak.
+        // A few steps from the carter, the mouse on them, then a click: you walk up and they speak.
         Do(ProofLetGo),
-        Do(() => ProofPlace(ProofNpc("elder").Walker.Position + ProofOffTheElder, Direction.Right)),
-        Hover("elder"),
+        Do(() => ProofPlace(ProofNpc("carter").Walker.Position + ProofOffTheElder, Direction.Right)),
+        Hover("carter"),
         Wait(24),
         Shot("questeria-hover-npc.png"),
         Do(ProofClick),

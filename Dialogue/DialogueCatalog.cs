@@ -247,6 +247,15 @@ public static class DialogueCatalog
         return null;
     }
 
+    /// <summary>Whether someone on a map has any conversation at all, whatever the flags.</summary>
+    /// <param name="npcId">Who, by their id on the map.</param>
+    public static bool Any(string npcId)
+    {
+        foreach (DialogueScript script in Registered)
+            if (script.With == npcId) return true;
+        return false;
+    }
+
     /// <summary>The table, then every generated script that isn't in it already, each in its own order.</summary>
     /// <remarks>By reference, not by id: a generated script slotted into the table is the same one, and a hand-written one with a generated one's id is two scripts called the same, which the index throws on.</remarks>
     private static DialogueScript[] Register()
