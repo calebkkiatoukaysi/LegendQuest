@@ -499,6 +499,7 @@ public static partial class BattleSimulator
         passed &= ClassSelfTests.Switching();
         passed &= LegendQuest.Characters.PeopleSelfTests.NpcSheets();
         passed &= LegendQuest.Characters.PeopleSelfTests.HeroGearChecks();
+        passed &= LegendQuest.Characters.PeopleSelfTests.PortraitGearChecks();
         Console.WriteLine(passed ? "SELFTEST PASS" : "SELFTEST FAIL");
         return passed;
     }
