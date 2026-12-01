@@ -68,6 +68,57 @@ public static class PlayerPortraits
         return $"hero-{onBase}-{index % HeroPortraitsPerBase + 1}";
     }
 
+    /// <summary>The hairstyle painted on each hero portrait, 1 to 6 (tools/pixel/sprites_v2_prompts.py's HERO_PORTRAITS).</summary>
+    private static readonly string[] MaleHair = { "tousled", "cropped", "long", "tail", "braid", "tousled" };
+    private static readonly string[] FemaleHair = { "long", "braid", "tail", "tousled", "cropped", "long" };
+
+    private static readonly Dictionary<string, Color?> HairColours = new(StringComparer.Ordinal);
+
+    /// <summary>Whether the finished hero portraits are in, so the portrait decides the hair.</summary>
+    public static bool HaveHeroPortraits => PeopleArt.LoadPortrait("hero-male-1") is not null;
+
+    /// <summary>The hairstyle of a hero's finished portrait, so their sprite's hair matches it; null if there's no portrait.</summary>
+    public static string HeroHairStyle(PartyMember member)
+    {
+        string onBase = PeopleArt.BaseOf(member);
+        string hero = HeroPortraitOf(member.Look?.Portrait, onBase);
+        if (PeopleArt.LoadPortrait(hero) is null) return null;
+        int n = int.Parse(hero[(hero.LastIndexOf('-') + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+        return (onBase == "female" ? FemaleHair : MaleHair)[n - 1];
+    }
+
+    /// <summary>The average hair color on a hero's finished portrait (the top of the neutral face, not skin), or null.</summary>
+    public static Color? HeroHairColour(PartyMember member)
+    {
+        string hero = HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
+        if (HairColours.TryGetValue(hero, out Color? known)) return known;
+        Color? found = null;
+        if (PeopleArt.LoadPortrait(hero) is Texture2D sheet)
+        {
+            int grid = sheet.Width, rows = grid / 3;
+            var pixels = new Color[grid * rows];
+            sheet.GetData(0, new Rectangle(0, 0, grid, rows), pixels, 0, pixels.Length);
+            long r = 0, g = 0, b = 0, count = 0;
+            foreach (Color c in pixels)
+            {
+                if (c.A < 255) continue;
+                bool skin = c.R > 165 && c.G > 95 && c.R > c.G && c.G > c.B && c.R - c.B > 45;
+                if (skin) continue;
+                r += c.R;
+                g += c.G;
+                b += c.B;
+                count++;
+            }
+            // The average includes the dark outline, so it's brightened to the hair's main tone, which is
+            // what the sprite's hair layer is tinted to (PeopleArt.Tint).
+            const float Brighten = 1.3f;
+            if (count > 0)
+                found = new Color(Math.Min(255, (int)(r / count * Brighten)), Math.Min(255, (int)(g / count * Brighten)), Math.Min(255, (int)(b / count * Brighten)));
+        }
+        HairColours[hero] = found;
+        return found;
+    }
+
     private static readonly Dictionary<string, (Texture2D Sheet, string[] Rows)> Made = new(StringComparer.Ordinal);
     private static readonly Dictionary<(Texture2D, Point), Texture2D> Busts = new();
 

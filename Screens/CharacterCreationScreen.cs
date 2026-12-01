@@ -312,9 +312,11 @@ public class CharacterCreationScreen : MenuScreen
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
         }
-        HairRow(painted);
+        // With the finished portraits in, the portrait decides the hair, so there's no hair or dye row.
+        Func<bool> hairRows = () => painted() && !PlayerPortraits.HaveHeroPortraits;
+        HairRow(hairRows);
         Swatch(1, "SKIN", () => _member.Look.SkinTint, v => _member.Look.SkinTint = v, Swatches.Skin, painted);
-        Swatch(1, "HAIR DYE", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, painted);
+        Swatch(1, "HAIR DYE", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairRows);
         Swatch(1, "EYES", () => _member.Look.EyeTint, v => _member.Look.EyeTint = v, Swatches.Eyes, painted);
         Slider(1, "HEIGHT", () => _member.Look.HeightStep, v => _member.Look.HeightStep = v,
             CharacterLook.ShortestStep, CharacterLook.TallestStep, CharacterLook.HeightPerStep, painted);

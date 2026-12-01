@@ -301,8 +301,9 @@ public static class PeopleArt
         CharacterLook look = member.Look ?? new CharacterLook();
         Color? skin = Swatches.Pick(Swatches.Skin, look.SkinTint);
         Color? eyes = Swatches.Pick(Swatches.Eyes, look.EyeTint);
-        Color hairColour = Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
-        string style = HairStyleOf(look);
+        // With a finished portrait, the hair matches it: its style and its color.
+        Color hairColour = PlayerPortraits.HeroHairColour(member) ?? Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
+        string style = PlayerPortraits.HeroHairStyle(member) ?? HairStyleOf(look);
         string hairId = style is null ? null : $"{style}-{BaseOf(member)}";
         if (hairId is not null && !Hairs.ContainsKey(hairId)) hairId = AnyHair(BaseOf(member));
         float share = look.Ancestry switch { Ancestry.Stoneborn => StoneShare, Ancestry.Hearthling => HearthShare, _ => 1f };
