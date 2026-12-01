@@ -165,7 +165,8 @@ public partial class LegendQuestGame
                     if (kit.Head is not null) who.Equip(kit.Head, EquipmentSlot.Head);
                     foreach (var move in kit.Kind == "bow" ? shots : moves)
                     {
-                        string label = slot % 4 == 0 ? $"{look} {kit.Label}" : move.Label;
+                        // One label per kit; the moves go ready, wind-up, strike, block (or draw, full draw, loose, volley).
+                        string label = slot % 4 == 0 ? $"{look} {kit.Label}" : "";
                         string clip = move.Clip is "auto-one-hand-1" && kit.Kind != "one-hand" ? $"auto-{kit.Kind}-1" : move.Clip;
                         gear.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who), WeaponKind = kit.Kind }, clip, move.Time, false, label,
                             new Vector2((slot % 12 + 0.5f) * gearColumn, (slot / 12 + 1) * gearRow - 12f)));
