@@ -362,4 +362,188 @@ public static partial class PeopleSelfTests
         for (int y = top; y <= bottom; y++)
             for (int x = left; x <= right; x++) pixels[y * width + f * Size + x] = colour;
     }
+
+    // Portrait gear checks. A finished hero portrait painted in memory: 8 x 8 faces, two expressions,
+    // each a flat colour. Armour layers fill the bottom two rows, hats the top row.
+
+    private const int Grid = 8;
+    private static readonly string[] FaceRows = { "neutral", "smile" };
+    private static readonly Color ChainTone = new(120, 130, 140), LeatherTone = new(140, 90, 50), HelmTone = new(90, 95, 100), CapTone = new(110, 70, 40), CircletTone = new(230, 190, 60);
+
+    /// <summary>The colour of expression row r on the test portrait.</summary>
+    private static Color FaceTone(int r) => new(200, 150 + r * 20, 120);
+
+    /// <summary>Checks that a hero's portrait shows their armour look and helmet, with the fallbacks, and is the same as today with no armour painted.</summary>
+    /// <returns>True if every check passed.</returns>
+    public static bool PortraitGearChecks()
+    {
+        var problems = new List<string>();
+        var passed = new List<string>();
+        void Check(string name, Func<string> body)
+        {
+            string problem;
+            try
+            {
+                problem = body();
+            }
+            catch (Exception e)
+            {
+                problem = e.GetType().Name + ": " + e.Message;
+            }
+            if (problem is null) passed.Add(name);
+            else problems.Add(name + ": " + problem);
+        }
+
+        Check("chain-on-hero-female-3", ChainOnHeroFemale3);
+        Check("no-armour-layer-same-as-today", NoArmourLayerSameAsToday);
+        Check("missing-look-falls-back", PortraitLookFallsBack);
+        Check("cap-and-helm-hats", CapAndHelmHats);
+        Check("hide-helm-no-hat", HideHelmNoHat);
+        Check("armour-change-redraws", ArmourChangeRedraws);
+
+        PeopleArt.InMemory.Clear();
+        PlayerPortraits.InMemoryHeroes.Clear();
+        PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));
+        Console.WriteLine(problems.Count == 0
+            ? "People: portraits wear the armour and helmet (" + string.Join(", ", passed) + ")."
+            : "People FAIL: " + string.Join("; ", problems));
+        return problems.Count == 0;
+    }
+
+    private static string ChainOnHeroFemale3()
+    {
+        PartyMember hero = PortraitHero("chain-mail", null);
+        var painted = new HashSet<string> { "armour-leather-hero-female-3", "armour-chain-hero-female-3" };
+        string armour = PlayerPortraits.ArmourOf(hero, "hero-female-3", painted);
+        if (armour != "armour-chain-hero-female-3") return $"chain mail on hero-female-3 picks {armour ?? "nothing"}";
+
+        // The whole portrait: the chain layer over both expressions, the face above it kept.
+        string id = Finished(hero);
+        PaintPortraits($"armour-chain-{id}", $"armour-leather-{id}");
+        PlayerPortraits.Painted built = PlayerPortraits.Paint(PlayerPortraits.Recipe(hero));
+        for (int r = 0; r < FaceRows.Length; r++)
+        {
+            if (Face(built, r, 3, 7) != ChainTone || Face(built, r, 0, 6) != ChainTone) return $"the chain isn't laid on expression {FaceRows[r]}";
+            if (Face(built, r, 3, 2) != FaceTone(r)) return $"the face on expression {FaceRows[r]} changed above the chin";
+        }
+        return built.Rows.Length == FaceRows.Length ? null : $"expected {FaceRows.Length} rows, got {built.Rows.Length}";
+    }
+
+    private static string NoArmourLayerSameAsToday()
+    {
+        PartyMember hero = PortraitHero("chain-mail", null);
+        string id = Finished(hero);
+        // Armour painted for another portrait only.
+        PaintPortraits(id == "hero-female-3" ? "armour-chain-hero-female-4" : "armour-chain-hero-female-3");
+        PlayerPortraits.PortraitRecipe recipe = PlayerPortraits.Recipe(hero);
+        if (recipe.Layers.Length != 0) return "a layer is laid with no armour painted for this portrait: " + recipe.Layers[0].Name;
+        Color[] today = PlayerPortraits.InMemoryHeroes[id].Pixels;
+        Color[] pixels = PlayerPortraits.Paint(recipe).Pixels;
+        if (pixels.Length != today.Length) return "the sheet changed size";
+        for (int i = 0; i < pixels.Length; i++)
+            if (pixels[i] != today[i]) return $"pixel {i} changed from the finished portrait";
+        return null;
+    }
+
+    private static string PortraitLookFallsBack()
+    {
+        PartyMember hero = PortraitHero("scale-mail", null);
+        string id = Finished(hero);
+        var both = new HashSet<string> { $"armour-chain-{id}", $"armour-leather-{id}" };
+        if (PlayerPortraits.ArmourOf(hero, id, both) != $"armour-leather-{id}") return "scale with leather and chain painted should fall back to leather";
+        var chain = new HashSet<string> { $"armour-chain-{id}" };
+        if (PlayerPortraits.ArmourOf(hero, id, chain) != $"armour-chain-{id}") return "scale with only chain painted should fall back to chain";
+        PartyMember bare = PortraitHero(null, null);
+        if (PlayerPortraits.ArmourOf(bare, id, chain) != $"armour-chain-{id}") return "no armour with only chain painted should fall back to chain";
+        hero.Equip("leather-armour", EquipmentSlot.Body);
+        return PlayerPortraits.ArmourOf(hero, id, both) == $"armour-leather-{id}" ? null : "worn leather doesn't pick leather";
+    }
+
+    private static string CapAndHelmHats()
+    {
+        PartyMember hero = PortraitHero("leather-armour", "leather-cap");
+        PaintPortraits();
+        if (HatLaid(hero) != "hat-cap-female") return $"the leather cap picks {HatLaid(hero) ?? "no hat"}";
+        if (Face(PlayerPortraits.Paint(PlayerPortraits.Recipe(hero)), 1, 4, 0) != CapTone) return "the cap isn't laid on the smile";
+        hero.Equip("iron-helm", EquipmentSlot.Head);
+        if (HatLaid(hero) != "hat-helm-female") return $"the iron helm picks {HatLaid(hero) ?? "no hat"}";
+        PlayerPortraits.Painted built = PlayerPortraits.Paint(PlayerPortraits.Recipe(hero));
+        if (Face(built, 0, 4, 0) != HelmTone || Face(built, 1, 4, 0) != HelmTone) return "the helm isn't laid on every expression";
+        hero.Equip("circlet-of-focus", EquipmentSlot.Head);
+        return HatLaid(hero) == "hat-circlet-female" ? null : $"the circlet picks {HatLaid(hero) ?? "no hat"}";
+    }
+
+    private static string HideHelmNoHat()
+    {
+        PartyMember hero = PortraitHero("leather-armour", "iron-helm");
+        hero.Look.HideHelm = true;
+        PaintPortraits();
+        if (HatLaid(hero) is string hat) return "with hide helm on, the portrait still gets " + hat;
+        return Face(PlayerPortraits.Paint(PlayerPortraits.Recipe(hero)), 0, 4, 0) == FaceTone(0) ? null : "with hide helm on, the top of the head changed";
+    }
+
+    private static string ArmourChangeRedraws()
+    {
+        PartyMember hero = PortraitHero("chain-mail", null);
+        string id = Finished(hero);
+        PaintPortraits($"armour-chain-{id}", $"armour-leather-{id}");
+        string seen = PeopleArt.Signature(hero);
+        string key = PlayerPortraits.Recipe(hero).Key;
+        hero.Equip("leather-armour", EquipmentSlot.Body);
+        if (PeopleArt.Signature(hero) == seen) return "changing armour doesn't change the signature, so the portrait isn't redrawn";
+        if (PlayerPortraits.Recipe(hero).Key == key) return "changing armour doesn't change the portrait's cache key";
+        return Face(PlayerPortraits.Paint(PlayerPortraits.Recipe(hero)), 0, 3, 7) == LeatherTone ? null : "the leather isn't laid after the change";
+    }
+
+    /// <summary>A female hero in the test armour and helmet, with no face picked.</summary>
+    private static PartyMember PortraitHero(string body, string head)
+    {
+        var member = new PartyMember { Id = Origins.You, Class = ClassId.Fighter, Pronouns = Pronouns.She, Look = new CharacterLook() };
+        if (body is not null) member.Equip(body, EquipmentSlot.Body);
+        if (head is not null) member.Equip(head, EquipmentSlot.Head);
+        return member;
+    }
+
+    /// <summary>The finished portrait a test hero picks.</summary>
+    private static string Finished(PartyMember member) => PlayerPortraits.HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
+
+    /// <summary>The hat layer a hero's portrait gets, or null.</summary>
+    private static string HatLaid(PartyMember member)
+    {
+        foreach ((string name, _) in PlayerPortraits.Recipe(member).Layers)
+            if (name.StartsWith("hat-", StringComparison.Ordinal)) return name;
+        return null;
+    }
+
+    private static Color Face(PlayerPortraits.Painted built, int row, int x, int y) => built.Pixels[(row * Grid + y) * Grid + x];
+
+    /// <summary>Paints the test portraits in memory and reads a people.json listing them, with the armour layers given.</summary>
+    private static void PaintPortraits(params string[] armour)
+    {
+        PeopleArt.InMemory.Clear();
+        PlayerPortraits.InMemoryHeroes.Clear();
+        for (int n = 1; n <= PlayerPortraits.HeroPortraitsPerBase; n++)
+        {
+            string hero = "hero-female-" + n;
+            var face = new Color[Grid * Grid * FaceRows.Length];
+            for (int r = 0; r < FaceRows.Length; r++) Array.Fill(face, FaceTone(r), r * Grid * Grid, Grid * Grid);
+            PlayerPortraits.InMemoryHeroes[hero] = (face, Grid, FaceRows);
+            foreach ((string look, Color tone) in new[] { ("chain", ChainTone), ("leather", LeatherTone) })
+                PeopleArt.InMemory[$"portrait-armour-{look}-{hero}"] = (Band(6, 7, tone), Grid);
+        }
+        PeopleArt.InMemory["portrait-hat-helm-female"] = (Band(0, 0, HelmTone), Grid);
+        PeopleArt.InMemory["portrait-hat-cap-female"] = (Band(0, 0, CapTone), Grid);
+        PeopleArt.InMemory["portrait-hat-circlet-female"] = (Band(1, 1, CircletTone), Grid);
+        string listed = string.Join(",", System.Linq.Enumerable.Select(armour, a => $"\"{a}\""));
+        PeopleArt.ReadJson("{\"portraits\":{\"grid\":8,\"faces\":{\"bright-female\":[\"neutral\",\"smile\"]}," +
+            $"\"layers\":[\"hat-helm-female\",\"hat-cap-female\",\"hat-circlet-female\"],\"armour\":[{listed}]}}}}");
+    }
+
+    /// <summary>A test layer: rows top to bottom filled with a colour, the rest clear.</summary>
+    private static Color[] Band(int top, int bottom, Color colour)
+    {
+        var pixels = new Color[Grid * Grid];
+        Array.Fill(pixels, colour, top * Grid, (bottom - top + 1) * Grid);
+        return pixels;
+    }
 }

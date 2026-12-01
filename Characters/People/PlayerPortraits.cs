@@ -11,7 +11,8 @@ namespace LegendQuest.Characters;
 /// ChatGPT's portrait parts on the front-facing templates (docs/characters-for-ChatGPT.md §7,
 /// converted by tools/pixel/cut_portrait_parts.py). Layers: the face's thirteen expressions with
 /// their skin and eyes, their class's collar and shoulders, hairstyle and beard tinted to their
-/// hair color, any hat, and ancestry ears or horns.
+/// hair color, any hat, and ancestry ears or horns. A finished hero portrait gets its armour look
+/// below the chin (portrait-armour-&lt;look&gt;-&lt;portrait&gt;) and its helmet's hat.
 /// </summary>
 /// <remarks>
 /// Each look's portrait is made once and cached: a sheet with one 96 x 96 face per expression, in
@@ -32,8 +33,13 @@ public static class PlayerPortraits
     private static readonly string[] Ears = { "sylvan-ears", "wolf-ears", "bear-ears", "wolf-ears", "hawk-tufts", "sylvan-ears" };
     private static readonly string[] Horns = { "horns-curled", "horns-swept", "horns-swept", "horns-swept", "horns-swept", "horns-curled" };
 
-    /// <summary>Hats in the brief, matched by a word in the head item's name.</summary>
-    private static readonly string[] Hats = { "bandana", "tricorn", "helm", "crown", "hood", "circlet" };
+    /// <summary>The portrait hat for each helmet Layer (hat-helm-male for helm-full).</summary>
+    private static readonly Dictionary<string, string> Hats = new(StringComparer.Ordinal)
+    {
+        ["helm-full"] = "helm",
+        ["helm-circlet"] = "circlet",
+        ["helm-cap"] = "cap",
+    };
 
     /// <summary>Finished hero portraits per base (hero-male-1 to 6, hero-female-1 to 6).</summary>
     public const int HeroPortraitsPerBase = 6;
@@ -139,16 +145,41 @@ public static class PlayerPortraits
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PartyMember, Remembered> Last = new();
 
+    /// <summary>Finished hero portraits the self-tests paint in memory, with their rows. Looked at before Content/Portraits.</summary>
+    internal static readonly Dictionary<string, (Color[] Pixels, int Width, string[] Rows)> InMemoryHeroes = new(StringComparer.Ordinal);
+
+    /// <summary>What a portrait is made from: the face sheet and its rows, the colours, the layers laid on it in order, and the cache key.</summary>
+    /// <param name="Sheet">The finished hero portrait (hero-female-3), or the face part (portrait-face-bright-female).</param>
+    /// <param name="Whole">Whether it's a finished hero portrait.</param>
+    internal sealed record PortraitRecipe(string Sheet, bool Whole, string[] Rows, Color? Skin, Color? Eyes, Color Hair, (string Name, bool Grey)[] Layers, string Key);
+
+    /// <summary>A portrait sheet's pixels, one face per row, before it becomes a texture.</summary>
+    internal sealed record Painted(Color[] Pixels, int Width, int Height, string[] Rows);
+
     private static (Texture2D Sheet, string[] Rows)? Compose(PartyMember member)
+    {
+        if (Recipe(member) is not PortraitRecipe recipe) return null;
+        if (Made.TryGetValue(recipe.Key, out var made)) return made.Sheet is null ? null : made;
+        made = (null, null);
+        if (Paint(recipe) is Painted painted)
+        {
+            var sheet = new Texture2D(PeopleArt.Device, painted.Width, painted.Height);
+            sheet.SetData(painted.Pixels);
+            made = (sheet, painted.Rows);
+        }
+        Made[recipe.Key] = made;
+        return made.Sheet is null ? null : made;
+    }
+
+    /// <summary>What a party member's portrait is made from, or null if there's no face for them.</summary>
+    internal static PortraitRecipe Recipe(PartyMember member)
     {
         if (PeopleArt.Portraits is not JsonElement parts) return null;
         CharacterLook look = member.Look ?? new CharacterLook();
         string onBase = PeopleArt.BaseOf(member);
         string face = FaceOf(look, onBase);
         if (!parts.TryGetProperty("faces", out JsonElement faces) || !faces.TryGetProperty($"{face}-{onBase}", out JsonElement rowList)) return null;
-        var layers = new HashSet<string>(StringComparer.Ordinal);
-        if (parts.TryGetProperty("layers", out JsonElement listed))
-            foreach (JsonElement l in listed.EnumerateArray()) layers.Add(l.GetString());
+        HashSet<string> layers = Listed(parts, "layers");
 
         Color? skin = Swatches.Pick(Swatches.Skin, look.SkinTint);
         Color? eyes = Swatches.Pick(Swatches.Eyes, look.EyeTint);
@@ -167,60 +198,103 @@ public static class PlayerPortraits
         string beard = BeardOf(look);
         string people = PeopleOf(look, onBase);
         string outfit = $"outfit-{PeopleArt.ClassCode(member.Class)}-{onBase}";
+        string armour = null;
 
         // A finished hero portrait has its own face, hair and clothes, so those layers and the beard
         // are skipped. Its hair stays as painted: ChatGPT's greys aren't clean enough to recolor.
+        // Its armour goes on below the chin.
         string hero = HeroPortraitOf(look.Portrait, onBase);
-        Texture2D finished = PeopleArt.LoadPortrait(hero);
-        string[] finishedRows = Components.PortraitKit.RowsOf(hero);
-        bool whole = finished is not null && finishedRows is not null;
+        string[] finishedRows = InMemoryHeroes.TryGetValue(hero, out var painted) ? painted.Rows
+            : PeopleArt.LoadPortrait(hero) is not null ? Components.PortraitKit.RowsOf(hero) : null;
+        bool whole = finishedRows is not null;
+        var rows = new List<string>();
         if (whole)
         {
             face = hero;
             hairLayer = null;
             outfit = null;
             beard = null;
+            armour = ArmourOf(member, hero, Listed(parts, "armour"));
+            rows.AddRange(finishedRows);
         }
-        string key = string.Join("|", face, onBase, Swatches.Hex(skin), Swatches.Hex(eyes), Swatches.Hex(hair), hairLayer, beard, people, outfit, hat);
-        if (Made.TryGetValue(key, out var made)) return made.Sheet is null ? null : made;
-
-        Texture2D faceSheet = whole ? finished : PeopleArt.Load($"portrait-face-{face}-{onBase}");
-        if (faceSheet is null)
-        {
-            Made[key] = (null, null);
-            return null;
-        }
-        var rows = new List<string>();
-        if (whole) rows.AddRange(finishedRows);
         else
             foreach (JsonElement r in rowList.EnumerateArray()) rows.Add(r.GetString());
-        int grid = faceSheet.Width;
-        var pixels = new Color[faceSheet.Width * faceSheet.Height];
-        faceSheet.GetData(pixels);
+
+        // Each layer over every expression: collar, armour, hair, beard, hat, ears or horns.
+        var laid = new List<(string, bool)>();
+        foreach ((string name, bool grey) in new[] { (outfit, false), (armour, false), (hairLayer, true), (beard, true), (hat, false), (people, false) })
+            if (name is not null && (name == armour || layers.Contains(name))) laid.Add((name, grey));
+        string key = string.Join("|", face, onBase, Swatches.Hex(skin), Swatches.Hex(eyes), Swatches.Hex(hair), hairLayer, beard, people, outfit, hat, armour);
+        return new PortraitRecipe(whole ? hero : $"portrait-face-{face}-{onBase}", whole, rows.ToArray(), skin, eyes, hair, laid.ToArray(), key);
+    }
+
+    /// <summary>Builds a portrait's pixels from a recipe, or null if its face sheet isn't there.</summary>
+    internal static Painted Paint(PortraitRecipe recipe)
+    {
+        if (PeopleArt.Portraits is not JsonElement parts) return null;
+        (Color[] Pixels, int Width)? face = recipe.Whole ? Finished(recipe.Sheet) : Pixels(recipe.Sheet);
+        if (face is not (Color[] from, int grid)) return null;
+        Color[] pixels = (Color[])from.Clone();
         Color[] fixedSkin = parts.TryGetProperty("skin", out JsonElement s) ? PeopleArt.Colours(s) : null;
         Color[] fixedEyes = parts.TryGetProperty("eyes", out JsonElement e) ? PeopleArt.Colours(e) : null;
-        PeopleArt.Recolour(pixels, fixedSkin, skin, fixedEyes, eyes);
+        PeopleArt.Recolour(pixels, fixedSkin, recipe.Skin, fixedEyes, recipe.Eyes);
 
-        // Each layer over every expression: collar, hair, beard, hat, ears or horns.
-        foreach ((string name, bool grey) in new[] { (outfit, false), (hairLayer, true), (beard, true), (hat, false), (people, false) })
+        foreach ((string name, bool grey) in recipe.Layers)
         {
-            if (name is null || !layers.Contains(name) || PeopleArt.Load("portrait-" + name) is not Texture2D layer || layer.Width != grid) continue;
+            if (Pixels("portrait-" + name) is not (Color[] layer, int width) || width != grid || layer.Length < grid * grid) continue;
             var over = new Color[grid * grid];
-            layer.GetData(0, new Rectangle(0, 0, grid, grid), over, 0, over.Length);
-            if (!grey) PeopleArt.Recolour(over, fixedSkin, skin, null, null);
-            for (int row = 0; row < rows.Count; row++)
+            Array.Copy(layer, over, over.Length);
+            if (!grey) PeopleArt.Recolour(over, fixedSkin, recipe.Skin, null, null);
+            for (int row = 0; row < recipe.Rows.Length; row++)
                 for (int i = 0; i < over.Length; i++)
                 {
                     Color c = over[i];
                     if (c.A < 255) continue;
-                    pixels[row * grid * grid + i] = grey ? PeopleArt.Tint(c, hair) : c;
+                    pixels[row * grid * grid + i] = grey ? PeopleArt.Tint(c, recipe.Hair) : c;
                 }
         }
-        var sheet = new Texture2D(PeopleArt.Device, faceSheet.Width, faceSheet.Height);
-        sheet.SetData(pixels);
-        made = (sheet, rows.ToArray());
-        Made[key] = made;
-        return made;
+        return new Painted(pixels, grid, pixels.Length / grid, recipe.Rows);
+    }
+
+    /// <summary>The armour on a finished hero portrait: the worn look's, else the first look painted for that portrait, like the sprite. Null if none is.</summary>
+    /// <param name="member">Who.</param>
+    /// <param name="hero">Their finished portrait (hero-female-3).</param>
+    /// <param name="painted">The armour layers in people.json (armour-chain-hero-female-3).</param>
+    internal static string ArmourOf(PartyMember member, string hero, HashSet<string> painted)
+    {
+        string worn = $"armour-{HeroGear.LookOf(member.WornIn(EquipmentSlot.Body))}-{hero}";
+        if (painted.Contains(worn)) return worn;
+        foreach (string look in HeroGear.Looks)
+            if (painted.Contains($"armour-{look}-{hero}")) return $"armour-{look}-{hero}";
+        return null;
+    }
+
+    /// <summary>The names in one of people.json's portrait lists (layers, armour).</summary>
+    private static HashSet<string> Listed(JsonElement parts, string list)
+    {
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        if (parts.TryGetProperty(list, out JsonElement listed))
+            foreach (JsonElement l in listed.EnumerateArray()) names.Add(l.GetString());
+        return names;
+    }
+
+    /// <summary>A portrait part's pixels and width: painted in memory by the self-tests, or loaded from Content. Null if it's missing.</summary>
+    private static (Color[] Pixels, int Width)? Pixels(string name)
+    {
+        if (PeopleArt.InMemory.TryGetValue(name, out (Color[] Pixels, int Width) painted)) return painted;
+        return Read(PeopleArt.Load(name));
+    }
+
+    /// <summary>A finished hero portrait's pixels and width, or null.</summary>
+    private static (Color[] Pixels, int Width)? Finished(string hero) =>
+        InMemoryHeroes.TryGetValue(hero, out var painted) ? (painted.Pixels, painted.Width) : Read(PeopleArt.LoadPortrait(hero));
+
+    private static (Color[] Pixels, int Width)? Read(Texture2D texture)
+    {
+        if (texture is null) return null;
+        var pixels = new Color[texture.Width * texture.Height];
+        texture.GetData(pixels);
+        return (pixels, texture.Width);
     }
 
     /// <summary>
@@ -288,11 +362,11 @@ public static class PlayerPortraits
         return chosen is null ? null : $"people-{chosen}-{onBase}";
     }
 
-    private static string HatOf(PartyMember member, string onBase, HashSet<string> layers)
+    /// <summary>The hat layer for their helmet, or null if they hide it, wear none, or it isn't painted.</summary>
+    internal static string HatOf(PartyMember member, string onBase, HashSet<string> layers)
     {
-        if (member.Look?.HideHelm == true || !member.Equipment.TryGetValue(EquipmentSlot.Head, out string worn) || worn is null) return null;
-        foreach (string hat in Hats)
-            if (worn.Contains(hat, StringComparison.OrdinalIgnoreCase) && layers.Contains($"hat-{hat}-{onBase}")) return $"hat-{hat}-{onBase}";
-        return null;
+        if (member.Look?.HideHelm == true || member.WornIn(EquipmentSlot.Head)?.Layer is not string worn || !Hats.TryGetValue(worn, out string hat)) return null;
+        string layer = $"hat-{hat}-{onBase}";
+        return layers.Contains(layer) ? layer : null;
     }
 }
