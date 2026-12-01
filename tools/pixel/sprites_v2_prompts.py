@@ -622,9 +622,10 @@ def gear_sections(w):
     w(f"""## 11. Gear: armour looks, weapons, helmets and portrait shoulders
 
 What the player and the Soul-Bound wear shows on their sprite. Armour is painted as whole posed sheets;
-weapons, shields and helmets are separate pictures the game lays on. Order: weapons first (so the first
-looks can be checked), then the most-worn looks ({", ".join(first)}), then helmets, portrait armour and
-the leather cap, then the rest of the looks ({", ".join(later)}).
+weapons, shields and helmets are separate pictures the game lays on. Order: weapons and the leather look
+for men first (priority 1, so Claude can check the markers), then helmets, portrait armour, the leather cap
+and the townsfolk (priority 2), then every other look, the most-worn first ({", ".join(first)}), then
+{", ".join(later)} (priority 3).
 
 Two colour markers are painted into every look sheet so Claude can find where the weapon goes: a cyan
 `#00FFFF` rod in the weapon hand and a green `#00FF00` badge on the shield arm. Claude paints both out.
@@ -1137,7 +1138,8 @@ def priority(save):
     if "/weapons/" in save:
         return 1
     if "/looks/" in save:
-        return 1 if any(name.startswith(f"look-{look}-") for look in gear_table.LOOKS[:5]) else 3
+        # The first look goes early so its markers can be checked before the rest are painted.
+        return 1 if name.startswith("look-leather-male.") else 3
     if "/helmets/" in save or name.startswith("armour-") or name.endswith("-3.png") and name.startswith("hats-"):
         return 2
     if "/npcs/" in save and name.split(".")[0] in {p["id"] for p in townsfolk()}:

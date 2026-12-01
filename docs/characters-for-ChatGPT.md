@@ -4957,9 +4957,10 @@ Tick a file when it's saved. Claude converts in this order too.
 ## 11. Gear: armour looks, weapons, helmets and portrait shoulders
 
 What the player and the Soul-Bound wear shows on their sprite. Armour is painted as whole posed sheets;
-weapons, shields and helmets are separate pictures the game lays on. Order: weapons first (so the first
-looks can be checked), then the most-worn looks (leather, chain, scale, robe, hide), then helmets, portrait armour and
-the leather cap, then the rest of the looks (clothes, padded, studded, chain-shirt, plate).
+weapons, shields and helmets are separate pictures the game lays on. Order: weapons and the leather look
+for men first (priority 1, so Claude can check the markers), then helmets, portrait armour, the leather cap
+and the townsfolk (priority 2), then every other look, the most-worn first (leather, chain, scale, robe, hide), then
+clothes, padded, studded, chain-shirt, plate (priority 3).
 
 Two colour markers are painted into every look sheet so Claude can find where the weapon goes: a cyan
 `#00FFFF` rod in the weapon hand and a green `#00FF00` badge on the shield arm. Claude paints both out.
