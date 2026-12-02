@@ -1,0 +1,72 @@
+{
+  "weapons--weapons-1": [
+    {
+      "prompt": "FIX THE SIZE: this must be exactly 1024 x 1024, with every piece whole inside its 512 x 512 quarter and the requested sizes: dagger 112 pixels long, short sword 182 pixels long, longsword 238 pixels long, rapier 238 pixels long. Redraw it at that size; change nothing else.",
+      "result": "Rejected by image service: moderation_blocked, violence; request 8492309a-964a-41f2-861e-c069a66655fc."
+    },
+    {
+      "prompt": "FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF, one flat colour, no texture, no shadow, no gradient. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    }
+  ],
+  "weapons--weapons-2": [
+    {
+      "prompt": "FIX THE SIZE: this must be exactly 1024 x 1024, with every piece whole inside its quarter and all pieces at their specified scale. Redraw it at that size; change nothing else.",
+      "result": "Returned, wrong size and added border."
+    },
+    {
+      "prompt": "FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF, one flat colour, no texture, no shadow, no gradient. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    }
+  ],
+  "weapons--weapons-3": [
+    {
+      "prompt": "FIX THE SIZE: this must be exactly 1024 x 1024, with every piece whole inside its quarter and all pieces at the specified sizes. Redraw it at that size; change nothing else.",
+      "result": "Returned, wrong size."
+    },
+    {
+      "prompt": "FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF, one flat colour, no texture, no shadow, no gradient. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    }
+  ],
+  "weapons--weapons-4": [
+    {
+      "prompt": "FIX THE SIZE: this must be exactly 1024 x 1024, with every piece whole inside its quarter. Crossbow 238 pixels long, round shield 182 pixels tall, heater shield 196 pixels tall. Keep the bottom-right quarter empty. Redraw it at that size; change nothing else.",
+      "result": "Returned, wrong size."
+    },
+    {
+      "prompt": "FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF, one flat colour, no texture, no shadow, no gradient. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    }
+  ],
+  "looks--look-leather-male.moves": [
+    {
+      "prompt": "FIX THE MARKERS: keep all eight figures, positions, faces, armour, poses and 1536 x 1024 canvas unchanged. Each of cells 1 through 7 must have exactly one plain flat cyan #00FFFF rod in the weapon hand and exactly one flat green #00FF00 square on the OTHER forearm. Cells 4 and 6 currently have duplicate badges: remove the badge on the rod-holding forearm, leaving its leather bracer. In cell 8, raise the empty weapon hand for TALK and leave one green badge on the other forearm, no rod. Cyan rods have no outline, no shading, and are 140 pixels long by 10 thick. Badges are 26 x 26 pixels, no outline or shading. No other cyan or green. Change nothing else.",
+      "result": "Returned, removed duplicate markers but talk still incorrect."
+    },
+    {
+      "prompt": "FIX THE BACKGROUND: the background must be flat pure magenta #FF00FF, one flat colour, no texture, no shadow, no gradient. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    }
+  ],
+  "looks--look-leather-male.fight": [
+    {
+      "prompt": "FIX THE HANDS: keep the eight figures, right-facing poses, character design, scale and 1536 x 1024 layout unchanged. On cell 2 WIND-UP, cell 3 STRIKE and cell 4 SPECIAL, only the front hand grips the cyan rod. The green-badge hand must come close just below that gripping hand, ready to take the grip, but never touching the rod. Especially in cell 4, move the green-badge hand up from the chest to just below the raised rod hand. Keep one green square on the other forearm and one plain cyan rod per figure, with no rod in DOWN. Change nothing else.",
+      "result": "Returned; selected as review draft."
+    },
+    {
+      "prompt": "FIX THE COLOURS: keep the exact 1536 x 1024 canvas, eight poses, positions, hands, character and armour unchanged. The background must be one perfectly flat pure magenta #FF00FF, with no texture or gradient. The rods must be flat pure cyan #00FFFF and the badges flat pure green #00FF00. Skin must use only #F2C29B, #D99A6C, #B06E4B and #7A4535, with no other skin colours. Deep outlines must be brown-plum, never pure black. Keep crisp square pixels, no softened edges. Change only these colours.",
+      "result": "Returned; colour constraints still fail, armour colours drifted."
+    }
+  ],
+  "looks--look-leather-male.fight-bow": [
+    {
+      "prompt": "FIX THE MARKERS: the green badge belongs on the OTHER arm from the one holding the bow. In cells 1, 2, 3, 4, 5, 6 and 8 remove the green badge from the bow-holding forearm and put one flat pure green #00FF00 square, 26 x 26 pixels, on the outside of the rear/drawing forearm instead, wherever that forearm is visible. The front bow arm has no green badge. Preserve the cyan bow grip, all poses, clothes, heads, eight-figure 4 by 2 layout and exactly 1536 x 1024 canvas. Change nothing else.",
+      "result": "Returned; corrected drawing-arm markers."
+    },
+    {
+      "prompt": "FIX THE SIZE: keep this exactly 1536 x 1024 with the same eight poses and no drawn grid. The DOWN figure in cell 7 must be whole inside its cell: x=768 through 1151, y=512 through 1023. It currently crosses the left boundary. Redraw only the down figure slightly more compactly, head to the left and feet to the right, its full outline strictly between x=784 and x=1136 with its lower edge on the invisible floor y=984. Keep it recognizable as the same character, empty handed, bald with eyes closed, same leather outfit; keep the green badge on the visible non-weapon forearm. Keep all seven other poses, markers and colours unchanged.",
+      "result": "Returned; selected as review draft; down pose still crosses left boundary."
+    }
+  ]
+}

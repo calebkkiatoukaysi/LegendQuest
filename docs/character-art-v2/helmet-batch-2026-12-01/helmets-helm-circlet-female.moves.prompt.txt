@@ -1,0 +1,7 @@
+HELMET LAYER: paint ONLY a helmet on this template: a slim silver circlet with one small blue gem, sitting on the hairline. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
+
+Leave everything else exactly as it is: the grey bodies, the peach faces and the magenta. Don't move, resize or redraw them. 1536 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

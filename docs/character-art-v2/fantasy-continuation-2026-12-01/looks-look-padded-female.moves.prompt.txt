@@ -1,0 +1,22 @@
+CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
+
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, the rod held low and at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, the weapon hand raised and open as if explaining (EMPTY: no rod in this one), head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

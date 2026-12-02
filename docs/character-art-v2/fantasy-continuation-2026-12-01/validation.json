@@ -1,0 +1,8903 @@
+{
+  "date": "2026-12-01",
+  "new_fantasy_sheets": 189,
+  "prior_selected_hashes_verified": 225,
+  "new_categories": {
+    "portrait-parts": 38,
+    "npcs": 94,
+    "looks": 57
+  },
+  "manifest_jobs": 414,
+  "remaining_todo": [],
+  "main_statuses": {
+    "needs-review": 414
+  },
+  "all_selected_hashes_match": true,
+  "exact_size_matches": 151,
+  "acceptance": "All new sheets remain needs-review. This is source-art delivery, not runtime acceptance.",
+  "files": [
+    {
+      "id": "portrait-parts--armour-hero-male-1-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-1.png",
+      "sha256": "5d1213acbae9b8d1db30cb9e94f5dc7ed31e94c877ebc719f926e36d26c3106a",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 12,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            147798
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            53309
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            52674
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-1-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-2.png",
+      "sha256": "ef72fa0c7fd097f151694653e03fe6eef9034b7f5597d247ed84e38ca58b6f51",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            87707
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            79671
+          ],
+          [
+            [
+              3,
+              251,
+              3
+            ],
+            58843
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-1-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-3.fantasy-v2.png",
+      "sha256": "a41cccc23e6f0aa60f54ebf7f71a56e7a120b67af4f9c0c722a2559862a62169",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 15,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            215517
+          ],
+          [
+            [
+              3,
+              249,
+              4
+            ],
+            143619
+          ],
+          [
+            [
+              2,
+              249,
+              4
+            ],
+            97291
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-2-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-1.png",
+      "sha256": "88a4389c0ade327f26bf309d5df69e3626be89b0abbe4909b2717347597993e2",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 9,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            121085
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            84852
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            75861
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-2-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-2.png",
+      "sha256": "20e4e9b215410d2dde664df90c6b9d4043c2c88c0e0fed8d43e270a908b0de8f",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 1,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            107673
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            93442
+          ],
+          [
+            [
+              3,
+              250,
+              5
+            ],
+            87071
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-2-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-3.png",
+      "sha256": "cc65fab3343bf12e1613b2af5fe8bbe2d989415f38ebb26d759a369887aa08a0",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 3,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            158703
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            85047
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            66348
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-3-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-3-1.png",
+      "sha256": "ebe0939cff80a9896f424302bc17a2d3cc18bd2fb553be9613925840101f5c1b",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 19,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            99249
+          ],
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            77717
+          ],
+          [
+            [
+              2,
+              251,
+              3
+            ],
+            56730
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-3-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-3-2.png",
+      "sha256": "54188f65ed90c8dcba64e521ad3461b3b31cc6b17a995f651226c72023a5c531",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 10,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              251,
+              4
+            ],
+            83220
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            72393
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            49444
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-3-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-3-3.png",
+      "sha256": "86a822097568bc1ec14212757eeb6e5240b4f5f13791b20dc02c49d67cbd0660",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 15,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            138055
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            69802
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            55311
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-4-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-4-1.png",
+      "sha256": "b0383063cc7b527019556cda856db0f0ef69974b89b5d0ea59ad44f2a6247c60",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 39,
+        "black_pixels": 4,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            128180
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            104501
+          ],
+          [
+            [
+              1,
+              250,
+              1
+            ],
+            39486
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-4-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-4-2.png",
+      "sha256": "3158660068f65ccb2b170acb976364e6ee8c34ab4a067cad34e4fce441015d4b",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 5,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            100773
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            73863
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            64257
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-4-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-4-3.png",
+      "sha256": "5346c690afe5f4b1cb3ebacb4e4fd5fc3e3786b250ff666b0c84b3d5addb39a2",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 5,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              5
+            ],
+            159128
+          ],
+          [
+            [
+              3,
+              249,
+              5
+            ],
+            125640
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            113791
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-5-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-5-1.png",
+      "sha256": "cb16b43fb683df448bea551b2828e3390a33de531e3a161b9e33c93830188be5",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 11,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            116700
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            103709
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            54796
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-5-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-5-2.png",
+      "sha256": "954ac39a795711773e597a0741458cfd8113225149e0d188ae193c2aaaecd5d0",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 4,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              5
+            ],
+            110907
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            67366
+          ],
+          [
+            [
+              3,
+              250,
+              5
+            ],
+            47509
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-5-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-5-3.png",
+      "sha256": "1f17a2b59913bbb767bac769fbc5dd3c01ec71475d64928bbd4f9e2117e164a8",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 20,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            149728
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            81354
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            48968
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-6-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-6-1.png",
+      "sha256": "46c25b05ab033e0fae93919100d079f4554dec139f49c19373a5dd84d2375166",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 5,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            122680
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            99005
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            40892
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-6-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-6-2.png",
+      "sha256": "d2d700c8e587990e5c0585e6121466f19cff10b16747dae7756e0432f623c76b",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 3,
+        "black_pixels": 52,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            86728
+          ],
+          [
+            [
+              3,
+              251,
+              4
+            ],
+            85265
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            57354
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-male-6-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-6-3.png",
+      "sha256": "0b5d1855a86cae2f3454d104ba133711b84ee295b76ff97921648be09288c75d",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 4,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            191464
+          ],
+          [
+            [
+              3,
+              249,
+              3
+            ],
+            136536
+          ],
+          [
+            [
+              2,
+              249,
+              2
+            ],
+            112851
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-1-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-1-1.png",
+      "sha256": "c2203f311032cab99e506cd3857365f52e230003b6a765ce56fcb10e5f66a50c",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 17,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            183567
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            86302
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            44248
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-1-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-1-2.png",
+      "sha256": "d48c3839c7b763051f65cd72fb658ff709905e300b4dd46d1c5b7f1568cf486e",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 19,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            113066
+          ],
+          [
+            [
+              2,
+              250,
+              5
+            ],
+            111547
+          ],
+          [
+            [
+              3,
+              251,
+              5
+            ],
+            57226
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-1-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-1-3.png",
+      "sha256": "46caac3ab4fc6bf66938b57a4048bcdbc190ee1de3a7db33ff2e26173e15e042",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 6,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            170450
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            133281
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            123255
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-2-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-2-1.png",
+      "sha256": "e06c39860907355c78691d4a877b2cd634955bc3993ca6b42974b38bfc72f9cf",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 14,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            120576
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            116641
+          ],
+          [
+            [
+              2,
+              251,
+              3
+            ],
+            62737
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-2-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-2-2.png",
+      "sha256": "3f030ae2aedaf9cabcf780dc28a7186fb266feb7c1787ed1f9bacb759e033c53",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 6,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            102565
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            98210
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            93395
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-2-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-2-3.png",
+      "sha256": "19c9e25dddcaa5aa08728c601648c15ecd8c85acbe620a90926c4bfdb046da2e",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 5,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            183795
+          ],
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            169483
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            110071
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-3-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-3-1.png",
+      "sha256": "248ee10bed2523d0dfbebde0ac85fc014064f13459388696c9802d7e5393ba57",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 10,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            147614
+          ],
+          [
+            [
+              2,
+              250,
+              1
+            ],
+            121882
+          ],
+          [
+            [
+              3,
+              250,
+              2
+            ],
+            55689
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-3-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-3-2.png",
+      "sha256": "4770cefa3f941db0c2dd8e951448bb96f01d4c686681bf318c2626279bb5afda",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 6,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            126049
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            110349
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            48887
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-3-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-3-3.png",
+      "sha256": "e34fcc588fc7a0c858d17e866057456b7900af98d0449bffe0a0e629eff73690",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 10,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              249,
+              3
+            ],
+            158207
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            141036
+          ],
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            113360
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-4-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-4-1.png",
+      "sha256": "85af1a6c6f35a9a2c7a79e45a7c354b397f6486893288a99685f6306a482323c",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 24,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            140224
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            91002
+          ],
+          [
+            [
+              2,
+              251,
+              2
+            ],
+            68228
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-4-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-4-2.png",
+      "sha256": "d5941a124cf9e9d1fd1cc7f044b2776f72760757da2c1336988b83d7367a8c9c",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 20,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            111255
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            88757
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            79733
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-4-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-4-3.png",
+      "sha256": "2bbc2b7e1b494dd0b1ebb5997ab15f5a169c69d51020d145e0a528086c519293",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 10,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              249,
+              3
+            ],
+            161361
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            150009
+          ],
+          [
+            [
+              3,
+              249,
+              4
+            ],
+            112843
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-5-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-5-1.png",
+      "sha256": "3ce6bded99f8cdbcce6516748eac9c1916b2d1e7f96c2557ffe2bf6ca5070f48",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 1,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            184929
+          ],
+          [
+            [
+              2,
+              250,
+              2
+            ],
+            66878
+          ],
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            59949
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-5-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-5-2.png",
+      "sha256": "71ed51d6691b1cc1c9e64fd4f28cdea3196a159eda1cfed86a4e02c32fce5689",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 9,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            114757
+          ],
+          [
+            [
+              3,
+              250,
+              5
+            ],
+            107937
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            86763
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-5-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-5-3.png",
+      "sha256": "22444a00ad1c6e3abf6e97d5f811fb6df00fc82d629d40c89983a11009f52200",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 2,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              249,
+              4
+            ],
+            175803
+          ],
+          [
+            [
+              2,
+              249,
+              5
+            ],
+            131609
+          ],
+          [
+            [
+              3,
+              249,
+              5
+            ],
+            129115
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-6-1",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-1.png",
+      "sha256": "5007e628a82545fbeda59d3a3524d41730f6c0c647a95816545ec8663e9b3245",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 7,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            145123
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            91485
+          ],
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            52867
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-6-2",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-2.png",
+      "sha256": "e2620d0abb0dc1bb75e294f674048c9a365e0afd8177500007ed289fbaf7794c",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 30,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              3,
+              250,
+              4
+            ],
+            123911
+          ],
+          [
+            [
+              3,
+              250,
+              3
+            ],
+            117822
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            92100
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--armour-hero-female-6-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-3.png",
+      "sha256": "5d0fdf7042b8b4a6a66db3229ea526c6d9f0c85641ddfc4c720b443787f6cd00",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 8,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              249,
+              4
+            ],
+            212641
+          ],
+          [
+            [
+              2,
+              249,
+              3
+            ],
+            118994
+          ],
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            83449
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--hats-male-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/hats-male-3.png",
+      "sha256": "704f7ca60d4592954019b78fa6edd3136e8e3c131ba7832658f3fd7035614312",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 1,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            151687
+          ],
+          [
+            [
+              2,
+              251,
+              3
+            ],
+            129898
+          ],
+          [
+            [
+              3,
+              251,
+              3
+            ],
+            96854
+          ]
+        ]
+      }
+    },
+    {
+      "id": "portrait-parts--hats-female-3",
+      "save": "tools/source/pixel/sprites-v2/portrait-parts/hats-female-3.png",
+      "sha256": "f0145b991f96699acdaf5292d90dd4101d00678bbd3b4f06b124dac53562de8f",
+      "size": [
+        1254,
+        1254
+      ],
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "size_matches": false,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              2,
+              250,
+              4
+            ],
+            170495
+          ],
+          [
+            [
+              2,
+              250,
+              3
+            ],
+            144965
+          ],
+          [
+            [
+              2,
+              251,
+              4
+            ],
+            97673
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--baker.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/baker.stand.png",
+      "sha256": "d1199fd48fb70c1ad6f78811afc80a21d260b658c8c1d585102fe5684aa03ed6",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            85064
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            81417
+          ],
+          [
+            [
+              251,
+              11,
+              251
+            ],
+            69332
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--customer.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/customer.stand.png",
+      "sha256": "9ee09f8cf8d30a8ca38a2c0eaadd81424947c5985ba13575a0dbac64e4c3f7b7",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 12,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            122157
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            93225
+          ],
+          [
+            [
+              251,
+              6,
+              251
+            ],
+            81153
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--keeper.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/keeper.stand.png",
+      "sha256": "7774a1a74f17e0cb5b354ba6460a39d24234a7dd409cb4cf6cd947a585a76f41",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 21,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              14,
+              250
+            ],
+            157575
+          ],
+          [
+            [
+              251,
+              13,
+              250
+            ],
+            113361
+          ],
+          [
+            [
+              251,
+              15,
+              250
+            ],
+            58460
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--worshipper-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/worshipper-a.stand.png",
+      "sha256": "f48b0cefa724df96be2f11a7f350e88fea4a5f337b7484741cd15ff0b82a42f6",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              8,
+              250
+            ],
+            137091
+          ],
+          [
+            [
+              250,
+              7,
+              250
+            ],
+            127329
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            41323
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--worshipper-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/worshipper-b.stand.png",
+      "sha256": "dd04d88b477c5b4d7d82cded8f31d17a254cd1b256b01b37e5759b7fe80ad190",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              13,
+              250
+            ],
+            113594
+          ],
+          [
+            [
+              249,
+              13,
+              250
+            ],
+            74018
+          ],
+          [
+            [
+              249,
+              12,
+              250
+            ],
+            66861
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--porter.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/porter.moves.png",
+      "sha256": "c61597792fa2aa859517dcc70fb8a73c55f4bd494a619678a7ce851fba8c6acb",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            145021
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            94021
+          ],
+          [
+            [
+              252,
+              5,
+              251
+            ],
+            72668
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--ships-cook.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/ships-cook.stand.png",
+      "sha256": "1e86a286d1681410c523127f54e984c79b2c8ea08e5621937464c73cdd4223fd",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 12,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              13,
+              249
+            ],
+            132232
+          ],
+          [
+            [
+              250,
+              14,
+              249
+            ],
+            63744
+          ],
+          [
+            [
+              250,
+              12,
+              249
+            ],
+            56224
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor-a.stand.png",
+      "sha256": "2fd424bb3a9340930f09872ce1caeb2b18d3f3ce2596f7982c520a7f604ec0b4",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 77,
+        "most_common_rgb": [
+          [
+            [
+              249,
+              16,
+              249
+            ],
+            94350
+          ],
+          [
+            [
+              248,
+              16,
+              249
+            ],
+            74648
+          ],
+          [
+            [
+              249,
+              16,
+              250
+            ],
+            63282
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor-b.stand.png",
+      "sha256": "77b54df08d700e7ec4960280de2417b045719a7e5d33e428fa86f6f5d15eb46a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 4,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            97899
+          ],
+          [
+            [
+              250,
+              11,
+              250
+            ],
+            88565
+          ],
+          [
+            [
+              250,
+              10,
+              250
+            ],
+            76789
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--pie-seller.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/pie-seller.stand.png",
+      "sha256": "a4ed4252521954acfd60cba73b25236932dfecec04a36d5d8653f074d080709d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 4,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            122510
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            104397
+          ],
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            60125
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--fishmonger-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/fishmonger-a.stand.png",
+      "sha256": "1ac076f956ef9f09183553e950a466b90b61f23f0e453dc612b8f93f25e40132",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 25,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            100254
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            90601
+          ],
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            69754
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--fishmonger-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/fishmonger-b.stand.png",
+      "sha256": "146516bf45f6986447f9e27477fbdb2be9070ece0cbe2315d25a24a82c4d54fa",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 83,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              14,
+              251
+            ],
+            62761
+          ],
+          [
+            [
+              250,
+              13,
+              251
+            ],
+            61763
+          ],
+          [
+            [
+              249,
+              13,
+              250
+            ],
+            57150
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--gutter.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/gutter.stand.png",
+      "sha256": "6a7e3d14457e2f484bad04c144d39667167fa1c47190b320604611d7c0c3def2",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            120937
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            113146
+          ],
+          [
+            [
+              250,
+              8,
+              249
+            ],
+            46433
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--dock-hand.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/dock-hand.moves.png",
+      "sha256": "bcd1eaa296e4c1c604dc116fbd643e70f06b6698c2e968b0b99551010dad9c05",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 93,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            130658
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            124113
+          ],
+          [
+            [
+              251,
+              13,
+              250
+            ],
+            62563
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--gull-victim.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/gull-victim.moves.png",
+      "sha256": "75be3f4313e0eb775dc21068048e7535de9c733f4c51ac5bf644932b8662de93",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            130916
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            105600
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            68836
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--fish-porter.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/fish-porter.moves.png",
+      "sha256": "85c76be520673aacdffb8a75eeb4080d794b701c138a8aa66d65391697d4384d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 21,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 12,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            122865
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            103693
+          ],
+          [
+            [
+              251,
+              5,
+              249
+            ],
+            56791
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--ropemaker.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/ropemaker.stand.png",
+      "sha256": "b4a33c0606908361ba04bba10a29df73a696c0ab40a45a4dcee496f610512d3e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 5,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              17,
+              250
+            ],
+            120242
+          ],
+          [
+            [
+              251,
+              16,
+              250
+            ],
+            108318
+          ],
+          [
+            [
+              252,
+              17,
+              250
+            ],
+            83024
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--carrier.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/carrier.moves.png",
+      "sha256": "2c160ae4154c052b342e4c618a46abe588f9906b8bb88571698d2d70be6e635b",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 25,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            130009
+          ],
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            72237
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            71527
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor-e.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor-e.stand.png",
+      "sha256": "d15daf7ea0abcedfd80b144944977eef3f8ab9315b1697ae46bf81252f966ba6",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              251
+            ],
+            106228
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            90191
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            80770
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--customs-clerk.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/customs-clerk.stand.png",
+      "sha256": "2fca7a500b789eb809f89f55cc8141b4fa6064a675197484de4c17bf91e52166",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 5,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            153241
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            91005
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            82997
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--harbourmaster.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/harbourmaster.stand.png",
+      "sha256": "776c72ad523407c75fea11ead805bc7ba421c61740f271f52b06b67a1a067345",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 9,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              249
+            ],
+            111040
+          ],
+          [
+            [
+              251,
+              9,
+              249
+            ],
+            78884
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            75121
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor-c.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor-c.stand.png",
+      "sha256": "b15c2e2af84c94db54bf3a83e05bde014390069136d315c2555ce8da91f53e4d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            134234
+          ],
+          [
+            [
+              251,
+              6,
+              251
+            ],
+            100826
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            59186
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor-d.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor-d.stand.png",
+      "sha256": "61c7acc698d854ba2ae1fd9e1dcf273b487a3f4f2866175b978b1a44cd59c761",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              10,
+              250
+            ],
+            122320
+          ],
+          [
+            [
+              250,
+              9,
+              250
+            ],
+            91032
+          ],
+          [
+            [
+              250,
+              11,
+              250
+            ],
+            63186
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--bosun.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/bosun.stand.png",
+      "sha256": "859ef37a22f016151680e31122d9a871119d0c55f8c5298cb81bfe446096d3f7",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 15,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 6,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            82716
+          ],
+          [
+            [
+              250,
+              6,
+              249
+            ],
+            81634
+          ],
+          [
+            [
+              250,
+              7,
+              250
+            ],
+            76982
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--oyster-seller.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/oyster-seller.moves.png",
+      "sha256": "04915bf07db05093f53fb12f0d1cff08a1ac3a83d9ca32d12881c9512f939fca",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 29,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            156532
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            85197
+          ],
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            70514
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--apprentice.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/apprentice.stand.png",
+      "sha256": "4e8bce1cb63af9514f68f4b1c1137f9a51ef28b1dedb9e8a0ba7ac175b28669d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 21,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              13,
+              247
+            ],
+            68259
+          ],
+          [
+            [
+              250,
+              12,
+              247
+            ],
+            62646
+          ],
+          [
+            [
+              250,
+              13,
+              248
+            ],
+            34101
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--bard.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/bard.stand.png",
+      "sha256": "1aff9fff9d0067c8b9b789808ec7a54baa61dafc091645bf4b38b5c608ef6518",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            89020
+          ],
+          [
+            [
+              251,
+              10,
+              251
+            ],
+            77577
+          ],
+          [
+            [
+              251,
+              11,
+              251
+            ],
+            63891
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--patron-1.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/patron-1.stand.png",
+      "sha256": "7e01811836d53cce42c55339d4c25576566f47c383da4fa1ff9d159ad2036d3e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 29,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              13,
+              249
+            ],
+            134055
+          ],
+          [
+            [
+              250,
+              12,
+              249
+            ],
+            84133
+          ],
+          [
+            [
+              250,
+              14,
+              249
+            ],
+            45390
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--patron-2.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/patron-2.stand.png",
+      "sha256": "63198ec9903e14eb3fae9109f24c1699b7f3c78890467f71686133136d790b99",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 45,
+        "most_common_rgb": [
+          [
+            [
+              248,
+              12,
+              249
+            ],
+            99919
+          ],
+          [
+            [
+              249,
+              12,
+              249
+            ],
+            57484
+          ],
+          [
+            [
+              248,
+              11,
+              249
+            ],
+            56746
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--patron-3.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/patron-3.stand.png",
+      "sha256": "45d85d541f9546bb8b83c6bd7103fcaddfcf11cd78fe8e0dd1db473a7f5e8556",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              16,
+              249
+            ],
+            124552
+          ],
+          [
+            [
+              250,
+              17,
+              249
+            ],
+            88176
+          ],
+          [
+            [
+              250,
+              15,
+              249
+            ],
+            61969
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--patron-4.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/patron-4.stand.png",
+      "sha256": "bdb770046072fad8572e6345917f136de082c736e3b53ed1c46f0894895b9cee",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 67,
+        "most_common_rgb": [
+          [
+            [
+              249,
+              15,
+              250
+            ],
+            123757
+          ],
+          [
+            [
+              249,
+              14,
+              250
+            ],
+            115628
+          ],
+          [
+            [
+              250,
+              15,
+              250
+            ],
+            41215
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--barmaid.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/barmaid.moves.png",
+      "sha256": "70d999649515ce9aef9ca2cd237c3ca1496dced03f3748e9d5b513f99002e3d9",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 26,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              249
+            ],
+            114114
+          ],
+          [
+            [
+              251,
+              12,
+              249
+            ],
+            81985
+          ],
+          [
+            [
+              251,
+              10,
+              249
+            ],
+            64987
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--neighbour.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/neighbour.stand.png",
+      "sha256": "94123364919884557370cbe69395f6db7bbaa9db4085e35c2d1bed9949008301",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 15,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 15,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              5,
+              250
+            ],
+            139473
+          ],
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            79930
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            78503
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--weaver.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/weaver.stand.png",
+      "sha256": "5628293098cde9c14d6629d0fdbd10875cc90ba56c18da19c770f9d358fe0cf5",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            95440
+          ],
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            86742
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            77668
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--old-woman.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/old-woman.moves.png",
+      "sha256": "be3d1c1f496b07ef480a013c736fbcbf7af84e69e394461040a987fa17236e7d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 12,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            102040
+          ],
+          [
+            [
+              252,
+              7,
+              251
+            ],
+            81154
+          ],
+          [
+            [
+              252,
+              8,
+              251
+            ],
+            79395
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--kid-a.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/kid-a.moves.png",
+      "sha256": "523efef74929bb1cbd14749f4ca110351884b7361e066c8e25141064ae9495f8",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 14,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 93,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            208878
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            130264
+          ],
+          [
+            [
+              251,
+              5,
+              249
+            ],
+            59928
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--kid-b.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/kid-b.moves.png",
+      "sha256": "73501491984d0807c69836d1c0df5f77789ae023195f81fa245edc9c81d7928b",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 10,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 79,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              9,
+              250
+            ],
+            109762
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            107635
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            97316
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--milkmaid.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/milkmaid.moves.png",
+      "sha256": "12a14db4d3c8e87cb59a49d6eb589a54b479881a30cd35cda4c7d0f3fa4323c2",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 4,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 44,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            83143
+          ],
+          [
+            [
+              251,
+              10,
+              249
+            ],
+            82651
+          ],
+          [
+            [
+              251,
+              9,
+              249
+            ],
+            69969
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courier.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courier.stand.png",
+      "sha256": "984eebc24c5b30b492079e49d98670a83c9a898e99acf2e3a272b595d4db6f6e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 11,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            95598
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            95497
+          ],
+          [
+            [
+              250,
+              10,
+              250
+            ],
+            81342
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--elder.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/elder.stand.png",
+      "sha256": "aee243e563a40d817e9572b4a5effb040f7acdca784b7311fc0280e2a8a6fd3c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 11,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            108538
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            104192
+          ],
+          [
+            [
+              251,
+              13,
+              250
+            ],
+            68864
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--old-man.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/old-man.moves.png",
+      "sha256": "d85cf062dd29e264d78e2d27f2a87c2e82cf7cd2aebe2f50f32fdbdf70cdaa65",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 71,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              11,
+              250
+            ],
+            90942
+          ],
+          [
+            [
+              252,
+              10,
+              250
+            ],
+            73270
+          ],
+          [
+            [
+              252,
+              12,
+              250
+            ],
+            54990
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--heckler.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/heckler.stand.png",
+      "sha256": "c78224c599251fff67186f7e40e738b2f0aa2e2c95689f0b3ef8f34228357b8d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            91904
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            66151
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            62447
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--old-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/old-a.stand.png",
+      "sha256": "2e5b8ad73c831bca161fcbc2ac622a871bd35aef43efc138a6ef467fafaef860",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 206,
+        "most_common_rgb": [
+          [
+            [
+              249,
+              11,
+              249
+            ],
+            80712
+          ],
+          [
+            [
+              249,
+              12,
+              250
+            ],
+            62386
+          ],
+          [
+            [
+              249,
+              12,
+              249
+            ],
+            58684
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--old-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/old-b.stand.png",
+      "sha256": "ee21d57a5fdc93a6f6c11754fa2b7a510ccdb1e60786e5aaff071c9ebd1531ee",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            117615
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            103894
+          ],
+          [
+            [
+              252,
+              12,
+              250
+            ],
+            53379
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--boatman.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/boatman.stand.png",
+      "sha256": "09a084292ab4840df1d67075ca62a518e890e9a44ae9dbfc2abb5a3caedd9f6a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 273,
+        "most_common_rgb": [
+          [
+            [
+              248,
+              17,
+              249
+            ],
+            79322
+          ],
+          [
+            [
+              248,
+              16,
+              249
+            ],
+            78877
+          ],
+          [
+            [
+              249,
+              17,
+              249
+            ],
+            59545
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--youth.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/youth.moves.png",
+      "sha256": "c1d591c8bd184bbac0270cdf7a2b733056949f87e173f56e697afdb50e5b05cb",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 11,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 5,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            138765
+          ],
+          [
+            [
+              252,
+              6,
+              250
+            ],
+            124326
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            87171
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--traveller.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/traveller.moves.png",
+      "sha256": "bcd93567ce1438fa51794e391ced472a9970c3b933abe3b7dcda6b6e958e42b3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 25,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 26,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            135670
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            107677
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            99785
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--town-crier.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/town-crier.moves.png",
+      "sha256": "b09815efcae64838a8ba8156629abd0152e47e6f6fcdb693225e637e50069390",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 20,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 63,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            176889
+          ],
+          [
+            [
+              251,
+              3,
+              251
+            ],
+            129680
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            59730
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--guild-student.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/guild-student.moves.png",
+      "sha256": "f25fbb79653a5fca2bf87f59e5be8ba356af453795dad45563febc223bd55a8a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 49,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            173435
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            105595
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            81075
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier.moves.png",
+      "sha256": "6c12832743f07e1f82400893b39aea4d2db2371fa36088d6e712bbef29f193e8",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            193993
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            103524
+          ],
+          [
+            [
+              251,
+              5,
+              251
+            ],
+            70337
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--gardener.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/gardener.moves.png",
+      "sha256": "f0b3b0d7f94289985858fd372c02d7b7e883dd9e86a59be5f959ebe46629fcfb",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 9,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            136827
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            119226
+          ],
+          [
+            [
+              250,
+              7,
+              250
+            ],
+            70175
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--pilgrim.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/pilgrim.stand.png",
+      "sha256": "40628d2f10a9284284245f24de8954b0f1cfe8540f84340a9a2ce00240652019",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 9,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            89978
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            71985
+          ],
+          [
+            [
+              252,
+              11,
+              251
+            ],
+            58145
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--acolyte-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/acolyte-a.stand.png",
+      "sha256": "d15e7630b05fb912ef4b3910894a0c4ede61d6c85b419dca3ebf61e169b78f78",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 44,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              251
+            ],
+            115283
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            110830
+          ],
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            80090
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--acolyte-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/acolyte-b.stand.png",
+      "sha256": "9c146c51c5d87b79629f9ba4309fcf72ff7ff8bfdb914a61e90de8347cc503b5",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              15,
+              249
+            ],
+            118622
+          ],
+          [
+            [
+              251,
+              16,
+              249
+            ],
+            103817
+          ],
+          [
+            [
+              251,
+              16,
+              250
+            ],
+            67944
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--guild-clerk.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/guild-clerk.stand.png",
+      "sha256": "6cf78ac158a7c3dfe5557d1a81df99d8b160f4ce8178a57e190da17a76d141b4",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 13,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            108975
+          ],
+          [
+            [
+              250,
+              8,
+              250
+            ],
+            91855
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            88481
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--maid.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/maid.moves.png",
+      "sha256": "ffbcf06c87e66714e53cee6b3a4ccca1de2c8e02c574647e0912a1719d0513d4",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 9,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 70,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              7,
+              249
+            ],
+            116240
+          ],
+          [
+            [
+              250,
+              6,
+              249
+            ],
+            91175
+          ],
+          [
+            [
+              251,
+              7,
+              249
+            ],
+            80145
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--lantern-seller.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/lantern-seller.stand.png",
+      "sha256": "cd42e0d223c4bfd69818ed5ada6ad4f0bef833342af5e55b0237b05a8a45a897",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 157,
+        "most_common_rgb": [
+          [
+            [
+              249,
+              14,
+              248
+            ],
+            93988
+          ],
+          [
+            [
+              249,
+              13,
+              248
+            ],
+            82922
+          ],
+          [
+            [
+              250,
+              14,
+              248
+            ],
+            70858
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--gossip-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/gossip-a.stand.png",
+      "sha256": "aa5cdcff5608e5285bbba0594b04b27a9e6e120078416270ac06b4155a883d6d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 16,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 49,
+        "most_common_rgb": [
+          [
+            [
+              248,
+              8,
+              249
+            ],
+            64968
+          ],
+          [
+            [
+              248,
+              7,
+              249
+            ],
+            45430
+          ],
+          [
+            [
+              247,
+              8,
+              249
+            ],
+            41656
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--gossip-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/gossip-b.stand.png",
+      "sha256": "2c21b37c1a9e28899bbb88e3e49b39fb0d655ecdb8a76be7281da49e9c3099d7",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1001,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              16,
+              250
+            ],
+            111087
+          ],
+          [
+            [
+              250,
+              17,
+              250
+            ],
+            102888
+          ],
+          [
+            [
+              251,
+              17,
+              250
+            ],
+            47906
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--seamstress.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/seamstress.stand.png",
+      "sha256": "7e66445dc9237fe6cc5607c82efc0d7d95f2e6f18c686ba603e7a221e7ffa814",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 42,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              6,
+              249
+            ],
+            97021
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            83866
+          ],
+          [
+            [
+              250,
+              5,
+              249
+            ],
+            82608
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--washerwoman.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/washerwoman.stand.png",
+      "sha256": "d87914dc1459b427567253a211ce7b7124bdb2a214cb3555a42ae6a25b5fd2f1",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            104613
+          ],
+          [
+            [
+              250,
+              7,
+              250
+            ],
+            71472
+          ],
+          [
+            [
+              250,
+              6,
+              249
+            ],
+            71191
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--child.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/child.moves.png",
+      "sha256": "5d78b93e19a5b29d28c842e230b794ca14ba013afd701327b69a50133646652b",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 38,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            119650
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            108928
+          ],
+          [
+            [
+              250,
+              6,
+              249
+            ],
+            108122
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--lamp-lighter.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/lamp-lighter.moves.png",
+      "sha256": "ba14a6f9257dff2701d8cb8169c2cbb4e38443d6e127c729766e0591a657a2c5",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 5,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            149510
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            96732
+          ],
+          [
+            [
+              252,
+              8,
+              250
+            ],
+            71364
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--farmhand.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/farmhand.moves.png",
+      "sha256": "968755f7de8beb30b6a5c18694be700d03de8f4cc0ac8bb00c505323b4e60994",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 6,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              249
+            ],
+            92293
+          ],
+          [
+            [
+              251,
+              10,
+              249
+            ],
+            83153
+          ],
+          [
+            [
+              250,
+              9,
+              249
+            ],
+            81752
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--farmwife.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/farmwife.stand.png",
+      "sha256": "b4c99dd76b88af021f89e9a50c9daae8fe7b5efc5058490b1370b347438cffb0",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              9,
+              250
+            ],
+            96892
+          ],
+          [
+            [
+              250,
+              10,
+              250
+            ],
+            86162
+          ],
+          [
+            [
+              249,
+              9,
+              250
+            ],
+            63324
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--miller.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/miller.stand.png",
+      "sha256": "26649e0b3c5f49e30fc0e9e31a14f4cc99a8947f9cc941c26f4669fc0e8d8e09",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              15,
+              250
+            ],
+            95247
+          ],
+          [
+            [
+              251,
+              15,
+              251
+            ],
+            93453
+          ],
+          [
+            [
+              251,
+              14,
+              250
+            ],
+            78969
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--farmer.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/farmer.moves.png",
+      "sha256": "fa8a3fb8ae31e533fd2db7af293d0cc173c30c6ae892daaebcba241e4a19430a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 37,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 75,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            165361
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            105201
+          ],
+          [
+            [
+              251,
+              3,
+              251
+            ],
+            89316
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--girl.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/girl.moves.png",
+      "sha256": "f9494830ebf9df7967ea3ebe96e277913eada1b9320dc0cf17914b50210de639",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 17,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 45,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            132537
+          ],
+          [
+            [
+              252,
+              6,
+              250
+            ],
+            108233
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            83860
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--woodcutter.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/woodcutter.stand.png",
+      "sha256": "a98ff3341e594b1d58b091a2e5adfe0d94ffbf12f18c7849b0b2604763e56f9c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            133418
+          ],
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            113412
+          ],
+          [
+            [
+              251,
+              13,
+              250
+            ],
+            48219
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--angler.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/angler.stand.png",
+      "sha256": "474d42694b441b332fb69608be60dd226860eef3c66d76d17616c91dda4485b2",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              15,
+              250
+            ],
+            112365
+          ],
+          [
+            [
+              251,
+              14,
+              250
+            ],
+            85376
+          ],
+          [
+            [
+              251,
+              14,
+              249
+            ],
+            77463
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--walker-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/walker-a.stand.png",
+      "sha256": "4f1191943964992f7a87c5c4e10af5ec69e6c4033209f769c36c0cddea9048ce",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 11,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 45,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              11,
+              248
+            ],
+            76930
+          ],
+          [
+            [
+              250,
+              10,
+              248
+            ],
+            69002
+          ],
+          [
+            [
+              251,
+              12,
+              249
+            ],
+            64165
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--walker-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/walker-b.stand.png",
+      "sha256": "9eb5ab65e7f0b4dc3515098260c231895a1af853f645722efdb94b8f553c2542",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              12,
+              250
+            ],
+            93544
+          ],
+          [
+            [
+              250,
+              11,
+              250
+            ],
+            90087
+          ],
+          [
+            [
+              251,
+              12,
+              251
+            ],
+            53763
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--sailor.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/sailor.stand.png",
+      "sha256": "4b0a4472d92fb838ef1dc09936e86819406a3c9a3e2d2b76006806441ed18621",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            101118
+          ],
+          [
+            [
+              251,
+              10,
+              251
+            ],
+            85388
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            76455
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--dockhand-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/dockhand-a.stand.png",
+      "sha256": "b66e0ac5c49e7f452379a2d5a64c6621d8439071886de0dc2e918418906ffea3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              11,
+              250
+            ],
+            111895
+          ],
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            83685
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            71905
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--dockhand-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/dockhand-b.stand.png",
+      "sha256": "912e01eeedd89e53bddba2aabaa7a49dc22e86e2e28540a6a5372c31176d006d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              251
+            ],
+            81883
+          ],
+          [
+            [
+              252,
+              10,
+              251
+            ],
+            78887
+          ],
+          [
+            [
+              252,
+              11,
+              251
+            ],
+            61099
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--ship-captain.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/ship-captain.stand.png",
+      "sha256": "74c9d7a05f0b3d7266e0b8f5169c7a7d98b4c4d9dc487a338f6b822771c3ae2c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 137,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              17,
+              249
+            ],
+            121442
+          ],
+          [
+            [
+              250,
+              16,
+              249
+            ],
+            75270
+          ],
+          [
+            [
+              249,
+              16,
+              248
+            ],
+            60438
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier-1.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier-1.stand.png",
+      "sha256": "f94fe01d4103b648f68de7e4dabb8675bf1fda376cece9ab6efc512a19afba22",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 9,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            134952
+          ],
+          [
+            [
+              251,
+              8,
+              251
+            ],
+            133580
+          ],
+          [
+            [
+              252,
+              8,
+              251
+            ],
+            71993
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier-2.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier-2.stand.png",
+      "sha256": "53c387ed8791e7960533caf9724e58552cc7033d0d1f6567857069a496540481",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              7,
+              251
+            ],
+            111256
+          ],
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            110996
+          ],
+          [
+            [
+              251,
+              6,
+              251
+            ],
+            79394
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier-3.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier-3.stand.png",
+      "sha256": "3430bce51abb5eff225f1400177a6f41ceaa37e0f5cde8e603c36ab42620c68c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 17,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            148175
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            110213
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            92548
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier-4.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier-4.stand.png",
+      "sha256": "4eee0fed944fa25ebc21d7cbaff83e595c013c3a627aecb5135f72de5779dbea",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 4,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 6,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            82259
+          ],
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            75684
+          ],
+          [
+            [
+              251,
+              9,
+              249
+            ],
+            66912
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--courtier-5.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/courtier-5.stand.png",
+      "sha256": "a6da59e194db238d0a39708f1d1355308612e34eee57504c0d992b27cd711799",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 3,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              9,
+              251
+            ],
+            114247
+          ],
+          [
+            [
+              252,
+              10,
+              251
+            ],
+            75140
+          ],
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            68940
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--captain.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/captain.stand.png",
+      "sha256": "6d061ead2ba33e9fa57df61fa4c3345c395700c850a495a2e3c8fab913ca8d1c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              251
+            ],
+            122268
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            90850
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            86089
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--officer.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/officer.stand.png",
+      "sha256": "d42b18b79f80d060e9c5b8e9897df446034d68a1a514f4d20feb2c34b770d001",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 23,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 112,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              7,
+              249
+            ],
+            110389
+          ],
+          [
+            [
+              251,
+              8,
+              249
+            ],
+            99158
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            83269
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-a.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-a.stand.png",
+      "sha256": "e548bba1b90989a8addc20c18c6ed5db83730c690efc71368e78392fb355e26c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 11,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            130784
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            109093
+          ],
+          [
+            [
+              252,
+              7,
+              250
+            ],
+            58521
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-b.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-b.stand.png",
+      "sha256": "896a03c932037f085ae5bcfbd05e84f3a8db0f8bbf7dad79cfedd8a5c48c64dc",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              13,
+              250
+            ],
+            81287
+          ],
+          [
+            [
+              251,
+              13,
+              251
+            ],
+            77651
+          ],
+          [
+            [
+              251,
+              12,
+              250
+            ],
+            76909
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-c.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-c.stand.png",
+      "sha256": "e093645e12874f0b75a27039e8e48d811202690e255be46ec969c6584899a21f",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 27,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 40,
+        "most_common_rgb": [
+          [
+            [
+              249,
+              5,
+              249
+            ],
+            101095
+          ],
+          [
+            [
+              249,
+              6,
+              250
+            ],
+            89726
+          ],
+          [
+            [
+              249,
+              5,
+              250
+            ],
+            83914
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-d.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-d.moves.png",
+      "sha256": "be82fc32d58a670e5a45bc26942bca7d18ef0f65fa55c51b02468c7dda8e6aef",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 26,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 65,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            210017
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            110780
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            84280
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-e.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-e.stand.png",
+      "sha256": "e40bd5d757f50be3adafb6cbb42a9c20f146fae01ebee4c7e22f547f05f6acc2",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 4,
+        "most_common_rgb": [
+          [
+            [
+              248,
+              14,
+              249
+            ],
+            73208
+          ],
+          [
+            [
+              248,
+              15,
+              250
+            ],
+            72036
+          ],
+          [
+            [
+              248,
+              14,
+              250
+            ],
+            64906
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-f.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-f.stand.png",
+      "sha256": "bfdc9231b3d2a0f887dc0f574f90450251beedbb1ad5701862a351d6ec1af6c9",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 28,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              10,
+              248
+            ],
+            82532
+          ],
+          [
+            [
+              250,
+              11,
+              248
+            ],
+            73833
+          ],
+          [
+            [
+              251,
+              11,
+              248
+            ],
+            50810
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-g.stand",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-g.stand.png",
+      "sha256": "a1d2dc8491fb4471256a9aa502bb5891d21161f95aededc6a777290faa6e9a06",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 8,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              9,
+              250
+            ],
+            100111
+          ],
+          [
+            [
+              251,
+              9,
+              251
+            ],
+            66646
+          ],
+          [
+            [
+              251,
+              10,
+              251
+            ],
+            63355
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--refugee-h.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/refugee-h.moves.png",
+      "sha256": "8080dc48296ec42fe59dcd5c58a30db0a47fe26f1596358dbeb6f5b53357ce66",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 37,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 138,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            160480
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            124991
+          ],
+          [
+            [
+              251,
+              5,
+              251
+            ],
+            104257
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--water-carrier.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/water-carrier.moves.png",
+      "sha256": "18379007fcebaad99daa791066fbf39cea760a35c87533c9e7fcaa25569eccee",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 14,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 36,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            116102
+          ],
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            92595
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            76334
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--shepherd.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/shepherd.moves.png",
+      "sha256": "2818405a87a41eb268b0f9656bfb6298878559855f89000d591e66bf1b297348",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 11,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 37,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            170154
+          ],
+          [
+            [
+              251,
+              7,
+              250
+            ],
+            117816
+          ],
+          [
+            [
+              251,
+              8,
+              251
+            ],
+            41493
+          ]
+        ]
+      }
+    },
+    {
+      "id": "npcs--warehand.moves",
+      "save": "tools/source/pixel/sprites-v2/npcs/warehand.moves.png",
+      "sha256": "63b01527ece5170db56321c37c9f608905c7954215bc4649dd2dcf4ece13d149",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 4,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 20,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            113298
+          ],
+          [
+            [
+              250,
+              8,
+              250
+            ],
+            110336
+          ],
+          [
+            [
+              250,
+              7,
+              250
+            ],
+            94171
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-leather-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-female.moves.png",
+      "sha256": "12da153768d4eb8ac1d1fea0bf876a9ab453dccbf71e91f4a36a844de09beb9f",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              3,
+              250
+            ],
+            223405
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            136170
+          ],
+          [
+            [
+              249,
+              3,
+              249
+            ],
+            131281
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-male.moves.png",
+      "sha256": "0f5499cdf704f979091b1b9443d957021c4c3d9783dba23966c57c6d17103dc4",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 34,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            213687
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            155105
+          ],
+          [
+            [
+              250,
+              2,
+              249
+            ],
+            122577
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-female.moves.png",
+      "sha256": "8e2d39bee97092abf451d7593563973c1d670a2ac3814b80c1f61fbcd7587fec",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 31,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 49,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            207395
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            134425
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            128450
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-leather-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-female.fight.png",
+      "sha256": "adcf8e93120e61ae16b4ff637e2b9485e52caf4db603e53dff0f5eb06878ffcb",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 11,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            227833
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            141588
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            79123
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-leather-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-female.fight-bow.png",
+      "sha256": "24a6aa234bfd545412670d0b908011b14a2c4a21236a0865ce7a8e8e424b330f",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 14,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 19,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              3,
+              250
+            ],
+            171869
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            137924
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            122614
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-male.fight.png",
+      "sha256": "18fb4f61727bec4af745279ea0d290d51830e33021a903617e8c5608b4234c0d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 16,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            154224
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            146214
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            138042
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-male.fight-bow.png",
+      "sha256": "4c52155a1cc217fa71934b8bcbee2a363daa0e4eaa89c8aa849c49039a37a685",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 17,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 37,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            178005
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            134004
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            94376
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-female.fight.png",
+      "sha256": "f8c0b531d2b91d391c6d03adc9c42924b7434e6c2a19ae0223984eec8616e002",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 24,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            166167
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            154487
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            137099
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-female.fight-bow.png",
+      "sha256": "02f043142a00a4a66c2a6c83d06f64611c91173b43e1dc6c8d15931c94a6aff7",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 153,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            222920
+          ],
+          [
+            [
+              250,
+              5,
+              250
+            ],
+            108395
+          ],
+          [
+            [
+              250,
+              4,
+              249
+            ],
+            92006
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-male.moves.png",
+      "sha256": "eb6bd3f8b27d6464df601b6fbf2818f98be85b299cbda126a8aa3e36920f42a3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            218692
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            148591
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            116237
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-female.moves.png",
+      "sha256": "f98af6affc69f913bd57653b284c9c385902650614f497607f36e06e970d94e1",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 35,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            210171
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            127804
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            122897
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-male.moves.png",
+      "sha256": "2304c12aab2a002f039915ac1b460b2aa1a24368b8b47fdc08deeae34d21c8e7",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 16,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 6,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            168664
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            144965
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            131305
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-male.fight.png",
+      "sha256": "b955a2d08474124d675332aaadce4b25638a96ed1b1b5c29417d55ea4f35c379",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 8,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            169211
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            153057
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            142709
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-male.fight-bow.png",
+      "sha256": "c114d4f6b683536ca6f7fb7ded973283068370f920c276d06492f8e2f2d32c65",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 16,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 30,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              3,
+              250
+            ],
+            151928
+          ],
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            124763
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            114907
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-female.fight.png",
+      "sha256": "89c8b7e0d9722cb09765da128d6d1247ceef20a81b0f2220a9df6ba86740b149",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 23,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            181871
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            176553
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            121134
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-scale-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-scale-female.fight-bow.png",
+      "sha256": "1d07be9b6910d1796d5f9aefe7135d1713b0fc4c1ed77b377694c1f2d56b67d3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            197658
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            122365
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            80393
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-male.fight.png",
+      "sha256": "3ff788a2fab47b9dab33ec4f7de128be794e2c93f2bfb72b81b3f2ad514efc29",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              249
+            ],
+            194604
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            151756
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            96542
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png",
+      "sha256": "f915a2f069f9f03c7c59c21a34ba6014e3411bf23df0582f6d141cc657569aa3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 9,
+        "cyan_pixels": 1,
+        "green_pixels": 0,
+        "black_pixels": 44,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            205739
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            83718
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            80599
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-female.moves.png",
+      "sha256": "27ece4c4a428df5fbfd24afabab3173e932b0b41df7a2991e6f35b3362742915",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            207514
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            159874
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            126912
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-male.moves.png",
+      "sha256": "39f66e6cacda00ba374ee4a2ca0b7fb8c4f4560924b1164b24a77337ccc45b29",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 69,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            243625
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            110270
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            81157
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-female.moves.png",
+      "sha256": "3bf2d6293cc3641e43bd3300d0564fe59fd17b686ad7b43bc1d10a18ce17630e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 44,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            205643
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            171003
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            123724
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-female.fight.png",
+      "sha256": "350a27b662f05e714daa96ffc42aab381f81b7919ecf25da3c2f1c24e642a44c",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 9,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            175789
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            161509
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            123348
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-robe-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-robe-female.fight-bow.png",
+      "sha256": "f0e0e536b44083671da916c0b4df08a8467438f12099d2310b3aa47985a504a8",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 9,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            169590
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            116618
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            107500
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-male.fight.png",
+      "sha256": "5fa746a18505b43437caf2d6b21cf9ec9dc3abc5b9e853e080b62501e96979cb",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 43,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 14,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            210358
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            105125
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            90746
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-male.fight-bow.png",
+      "sha256": "a71b34df66da66b47fe5d434fd96e71a666d3af380e80720532c6d1c2289520b",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 24,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 9,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            218917
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            72500
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            69412
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-female.fight.png",
+      "sha256": "3d3f4ded56bd509c3bfedd18174ca94afa5788f988e0c676acca2cf9e0f1236f",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 28,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            219826
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            124188
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            119039
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-hide-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-hide-female.fight-bow.png",
+      "sha256": "0b36b0a2644f888db1fa34c8c632e5069791317847372bed3916adf54c3939b8",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 19,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            228980
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            113041
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            55069
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-male.moves.png",
+      "sha256": "b887858f20bd2bd91a99ecbff19ef85793d1137403d3cf8baca81149fa3797c0",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 19,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            192732
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            147969
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            138915
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-female.moves.png",
+      "sha256": "f7da91a14a350ac632808617e4f25375910e48f786c43ddefc22f5e21f187123",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 13,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            242523
+          ],
+          [
+            [
+              250,
+              2,
+              249
+            ],
+            110495
+          ],
+          [
+            [
+              250,
+              3,
+              248
+            ],
+            105511
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-male.moves.png",
+      "sha256": "f3318768ba0bf8bab0b81e0189a033eab84b3cdec2e4eefa6610277cde796c51",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 46,
+        "cyan_pixels": 2,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            164366
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            155527
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            144481
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-male.fight.png",
+      "sha256": "231ead1783259bf928a9364d3b5a5ffdba2e78c4b11d992e27fe21f43dd4c632",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 10,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            278326
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            90103
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            73355
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-male.fight-bow.png",
+      "sha256": "bf6e6c210e07fb881af8ba05d04177e3a6305184c2633e589e692ce1e4bff7e0",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 19,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 28,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            183662
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            128556
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            80494
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-female.fight.png",
+      "sha256": "300ebd38c716d094f75283a4e93d2441a33fc29f0d1eb74a743262c2af92bdd3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 10,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 8,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            204653
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            143113
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            130980
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-clothes-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-clothes-female.fight-bow.png",
+      "sha256": "daa8a10e63f557d02020b2150ba8ef6b698b060b15e90b2a6d06117eaefd0315",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 6,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 22,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            164617
+          ],
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            138173
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            94604
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-male.fight.png",
+      "sha256": "ad8b88298f48d0d6129d18666e48a11dce1089c11c3bbfea460cb0ddee72d974",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            158169
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            156739
+          ],
+          [
+            [
+              252,
+              5,
+              250
+            ],
+            86033
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-male.fight-bow.png",
+      "sha256": "f0d855bb48dc63884c3b0d3f8472af419352bde49e1078f699ed27fc3c71fe0d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 31,
+        "cyan_pixels": 1,
+        "green_pixels": 0,
+        "black_pixels": 45,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            206869
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            99994
+          ],
+          [
+            [
+              251,
+              3,
+              251
+            ],
+            66596
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-female.moves.png",
+      "sha256": "e806359afe4f70c987c6b93605753e83508d15e1a659a7e1b05da7b97ba63c1e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 19,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            288731
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            120445
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            103929
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-male.moves.png",
+      "sha256": "ff4d2fd983fa69f75f032f6aed2d41343a974dc148d7b9cd1dd08febc1d354e8",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 17,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 22,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            181813
+          ],
+          [
+            [
+              250,
+              3,
+              249
+            ],
+            154991
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            122169
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-female.moves.png",
+      "sha256": "2b5a53f47f88b08242f44463726cdb4de7f7dc57e7678ed085747de7a1a3210f",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 47,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 31,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            230923
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            179579
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            120006
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-female.fight.png",
+      "sha256": "0fddafe26eac335cd07da2160d8a615685662f9088acd9cfea9b612f7c40728b",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              4,
+              249
+            ],
+            182214
+          ],
+          [
+            [
+              250,
+              5,
+              250
+            ],
+            105241
+          ],
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            104673
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-padded-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-padded-female.fight-bow.png",
+      "sha256": "08832045521f834d9ce4c05592fb69d227e99cfacc469756799f69867056148d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 8,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 4,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            194451
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            130512
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            92024
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-male.fight.png",
+      "sha256": "5a0ade656a3a9ba43e19a96dc248ff37cbbe36327e8c6943c4d759e164629148",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 20,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            161966
+          ],
+          [
+            [
+              252,
+              4,
+              250
+            ],
+            160599
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            100255
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-male.fight-bow.png",
+      "sha256": "cc345de4003a2bc7bbb5945329828911c0ef0c7c01eaf5b6b007bd0fc03f92e6",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 41,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 130,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            219334
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            75126
+          ],
+          [
+            [
+              250,
+              2,
+              249
+            ],
+            63531
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-female.fight.png",
+      "sha256": "7b8fa9a6a1fbc20725b88cb339ed62ca0f1d283daa4a6a0cfbafe1c6b7a717ef",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            137196
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            125146
+          ],
+          [
+            [
+              251,
+              5,
+              251
+            ],
+            99984
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-studded-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-studded-female.fight-bow.png",
+      "sha256": "c20a09e8892c426262cfa94ec17171ede5a59cc0be924487ec66a0f7a642f9c3",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 16,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 175,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            211460
+          ],
+          [
+            [
+              251,
+              3,
+              251
+            ],
+            104570
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            93651
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.moves.png",
+      "sha256": "e7dc321e2fbc3e6e88c3778dba02082b904285cc79a045a4686d9100c09746e6",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 38,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 2,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            254529
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            153134
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            88221
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.moves.png",
+      "sha256": "729b8028e66434c3f693b180ef9a600ac4e554a1437681024db71b2550dd55ca",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 31,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            228329
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            205320
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            91076
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-male.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-male.moves.png",
+      "sha256": "0a36fcd5c426086755f324be2e3f7941f484eda3554768e577a675c70020429d",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 53,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 13,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            230473
+          ],
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            164773
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            116319
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight.png",
+      "sha256": "2cd199ed8e649c215c861dc6b456a863dcce6113fad43c3cb5b63933a51c1291",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 12,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            237974
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            122899
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            102445
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight-bow.png",
+      "sha256": "658873725292865018ec80c1385df433dfcf5497074e1e7424b51fcf568f946a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 46,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            235085
+          ],
+          [
+            [
+              250,
+              2,
+              249
+            ],
+            69474
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            67565
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight.png",
+      "sha256": "94817bb1c4c7ece68e958775a136ffba6d2c98010caa9a50e05e4cb9a00c709a",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 9,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 36,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            191147
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            129589
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            119546
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-chain-shirt-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight-bow.png",
+      "sha256": "45c7fae05858c24e53b30b6f457ef1b03a3f20b0b159da953c57abed51189a9e",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 18,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 23,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            216346
+          ],
+          [
+            [
+              250,
+              3,
+              250
+            ],
+            102642
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            92257
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-male.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-male.fight.png",
+      "sha256": "0ceb5a0f14ae52ef93e3d6e486c6e162463483463de9022949e92c4eec211c90",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 34,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            191986
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            101347
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            91995
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-male.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-male.fight-bow.png",
+      "sha256": "d9c7616d58c653724f3c1974bbae1b8a8c9105b6c6135dbfa1391e124e64a1b2",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 33,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 120,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            211259
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            89130
+          ],
+          [
+            [
+              250,
+              3,
+              250
+            ],
+            65307
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-female.moves",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-female.moves.png",
+      "sha256": "a47af9cffb49c8b26c22ae7915ec12c6fb590d257692191fb6d1928b8ef16dfd",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 21,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 25,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              2,
+              249
+            ],
+            236730
+          ],
+          [
+            [
+              251,
+              3,
+              249
+            ],
+            134604
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            115927
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-female.fight",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png",
+      "sha256": "e9f4b5c84b59295d93dc97482796290d971e7eb961c4a15683ba9e2bcfa2cd60",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 5,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 139,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            196246
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            147828
+          ],
+          [
+            [
+              252,
+              4,
+              250
+            ],
+            83260
+          ]
+        ]
+      }
+    },
+    {
+      "id": "looks--look-plate-female.fight-bow",
+      "save": "tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png",
+      "sha256": "7e929c90219188e44b644f0ed55eeac7f2df3009f9008c7cdf6a5cf55a9f5c31",
+      "size": [
+        1536,
+        1024
+      ],
+      "expected_size": [
+        1536,
+        1024
+      ],
+      "size_matches": true,
+      "status": "needs-review",
+      "colour_counts": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 141,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            232012
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            104827
+          ],
+          [
+            [
+              251,
+              3,
+              251
+            ],
+            68045
+          ]
+        ]
+      }
+    }
+  ]
+}

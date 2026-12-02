@@ -1,0 +1,9 @@
+WEAPON PICTURE: four separate pieces of gear, one in each quarter of the picture, in reading order (top row left to right, then the bottom row): 1. a wooden crossbow with a steel prod and a trigger, no bolt loaded, about 238 pixels long from tip to pommel, lying flat and pointing RIGHT; the cyan dot is where the hand holds it; 2. a round wooden shield with a steel boss and a steel rim, seen from the front, about 182 pixels tall; the cyan dot is where the forearm holds it, at the middle of the shield; 3. a heater-shaped wooden shield with a steel rim and a painted stripe, seen from the front, about 196 pixels tall; the cyan dot is where the forearm holds it, at the middle of the shield; 4. empty: leave it plain magenta.
+
+Each piece is drawn on its own, with no hand and no person, centred in its quarter (512 x 512 pixels, not drawn), the sizes above showing how big each is next to the others. Weapons point exactly right, level, side-on. The cyan dot is one flat pure cyan #00FFFF circle about 14 pixels across, painted on the piece; nothing else is cyan.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it. 1024 x 1024.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

@@ -1,0 +1,13 @@
+CHARACTER: A Courier (file name courier), a townsperson met in The Festival Square (Questeria). What they say: "Letters for the guildhall. Mind out." "Three for the guildhall, one for the Spire, none for me." "If I'm late again, I'm a fisherman." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
+
+STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
+
+SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
+1. STAND: relaxed and natural, in character, holding what they hold.
+2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
+3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
+4. STEP: one walking step, the near foot forward, for when a scene moves them.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "weapons--weapons-1",
+    "sha256_verified": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "size_pass": false,
+    "exact_rgb_counts": {
+      "magenta": 7,
+      "cyan": 1,
+      "green": 0,
+      "skin_light": 1,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 36
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "weapons--weapons-2",
+    "sha256_verified": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "size_pass": false,
+    "exact_rgb_counts": {
+      "magenta": 8,
+      "cyan": 0,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 26
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "weapons--weapons-3",
+    "sha256_verified": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "size_pass": false,
+    "exact_rgb_counts": {
+      "magenta": 1,
+      "cyan": 5,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 1,
+      "skin_deep": 0,
+      "black": 355
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "weapons--weapons-4",
+    "sha256_verified": true,
+    "size": [
+      1254,
+      1254
+    ],
+    "size_pass": false,
+    "exact_rgb_counts": {
+      "magenta": 0,
+      "cyan": 0,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 912
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "looks--look-leather-male.moves",
+    "sha256_verified": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "size_pass": true,
+    "exact_rgb_counts": {
+      "magenta": 3,
+      "cyan": 0,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 64
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "looks--look-leather-male.fight",
+    "sha256_verified": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "size_pass": true,
+    "exact_rgb_counts": {
+      "magenta": 0,
+      "cyan": 0,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 121
+    },
+    "status": "needs-review"
+  },
+  {
+    "id": "looks--look-leather-male.fight-bow",
+    "sha256_verified": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "size_pass": true,
+    "exact_rgb_counts": {
+      "magenta": 0,
+      "cyan": 0,
+      "green": 0,
+      "skin_light": 0,
+      "skin_mid": 0,
+      "skin_shade": 0,
+      "skin_deep": 0,
+      "black": 1202
+    },
+    "status": "needs-review"
+  }
+]

@@ -1,0 +1,633 @@
+{
+  "jobs": {
+    "helmets--helm-cap-male.moves": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-cap-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "3d447bdae9096f4bbfbe6f63c4081c89f1744a342a2ac626cea3e41ba361c3dc",
+      "note": "Eight brown stitched leather caps fitted to actual head silhouettes, matching warm brown leather hero style. Correct canvas and no invented faces. Supplied template has peach hand patches instead of peach heads; clarified head placement explicitly. Needs review: background and grey body pixels repainted/textured, soft cap edges, exact template preservation fails.",
+      "attempts": [
+        "exec-9cda9161-5719-44d7-a696-feb055feebb5.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-cap-male.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            180300
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            169069
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            131601
+          ]
+        ]
+      }
+    },
+    "helmets--helm-cap-male.fight": {
+      "status": "needs-review",
+      "tries": 2,
+      "requests": 2,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-cap-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "22616d0f3ee27527bb1366b8ee820d71197a5ba3828c3c7fe670673a21bee092",
+      "note": "Eight caps match movement design and leather palette; targeted correction fitted the fallen cap sideways. Correct 1536x1024 canvas, no invented faces. Needs review for textured/repainted background and grey template pixels, soft cap edges and template defects. Source preserved unchanged.",
+      "attempts": [
+        "exec-882eed8f-cd08-4da8-854e-0bb78eb474fa.png",
+        "exec-3e4786bd-1a31-4756-9502-21bbe22d1b21.png"
+      ],
+      "selected_attempt": 2,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-cap-male.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 7,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              9,
+              250
+            ],
+            204941
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            92431
+          ],
+          [
+            [
+              251,
+              8,
+              250
+            ],
+            90109
+          ]
+        ]
+      }
+    },
+    "helmets--helm-cap-female.moves": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-cap-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "5debb25cb54d362a270d12977c984e1ca0cc53860a222fa055ab72bd0f7ea4f6",
+      "note": "Eight leather caps match male cap design and warm brown armour style; peach face and grey patch layout visibly retained, no facial features invented. Correct canvas. Needs review for repainted/textured magenta and grey template, soft cap edging and incomplete peach head masks inherited from template.",
+      "attempts": [
+        "exec-2ef2abe2-6c9a-4809-adc9-93238e80543c.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-cap-female.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            202281
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            181100
+          ],
+          [
+            [
+              251,
+              4,
+              251
+            ],
+            79708
+          ]
+        ]
+      }
+    },
+    "helmets--helm-cap-female.fight": {
+      "status": "needs-review",
+      "tries": 2,
+      "requests": 2,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-cap-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "2a78fff49833bce047df8e99c85a208c73d8ee203e2c5f37b5444386a4c9ca9f",
+      "note": "Eight leather caps consistent with female movement and male cap design. Fallen cap fitted sideways. Correction restored irregular peach/grey face masks after first attempt simplified them. Needs review: exact template pixels and flat colours not preserved, soft edges and inherited mask defects. Correct 1536x1024; no facial features added.",
+      "attempts": [
+        "exec-1f806efc-df01-49d3-a4b0-634a71c3b510.png",
+        "exec-a7e27f8a-7425-494f-8f37-52de593b40fc.png"
+      ],
+      "selected_attempt": 2,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-cap-female.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            269402
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            170220
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            109285
+          ]
+        ]
+      }
+    },
+    "helmets--helm-full-male.moves": {
+      "status": "needs-review",
+      "tries": 2,
+      "requests": 2,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-full-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "025bcf4fe3a197ead6ad09962026e5a07fcf267e3f6b41427de479ae38652aa4",
+      "note": "Eight rounded iron helms with nasal bars and cheek guards; silver/violet-grey metal and brown-plum outlines match established style. Correction removed invented peach faces and restored exposed grey heads. Correct canvas. Needs review for softened edges, textured/repainted background and grey pixels; template invariance not exact.",
+      "attempts": [
+        "exec-178489ae-2be5-4543-9c32-72b98220fe82.png",
+        "exec-cc57c09a-bb2d-45b1-b0f7-dc10d0ccc2a1.png"
+      ],
+      "selected_attempt": 2,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-full-male.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            294580
+          ],
+          [
+            [
+              252,
+              2,
+              251
+            ],
+            117784
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            91040
+          ]
+        ]
+      }
+    },
+    "helmets--helm-full-male.fight": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-full-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "8bd4962c5b4b69a44c670c7aa204ba3220422a91ab5d83a2ad931d4187b88d49",
+      "note": "Eight iron helmets match male movement design, restrained silver/violet-grey metal and brown-plum outlines; down helmet rotated sideways. Grey male faces retained with no invented skin. Correct canvas. Needs review for exact template preservation, softened pixels and textured/recoloured background.",
+      "attempts": [
+        "exec-370ff3ba-dc93-46b1-92ae-6fe67a33ad45.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-full-male.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 2,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            209889
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            166502
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            88974
+          ]
+        ]
+      }
+    },
+    "helmets--helm-full-female.moves": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-full-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "d0e010059522dd0a37c632fd4afb1800eeb89569fed0b737d72ee0406a01b7cf",
+      "note": "Eight iron helmets consistent with male design and established silver/violet-grey, brown-plum style. No facial features added, grey patch areas partly retained. Correct canvas. Needs review for some simplified peach face boundaries, softened metal edging and repainted/textured template colours/background.",
+      "attempts": [
+        "exec-1e8ebdb3-0412-4f1b-b80b-829f324c1d4b.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-full-female.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              6,
+              250
+            ],
+            228193
+          ],
+          [
+            [
+              252,
+              7,
+              250
+            ],
+            108797
+          ],
+          [
+            [
+              251,
+              6,
+              250
+            ],
+            100353
+          ]
+        ]
+      }
+    },
+    "helmets--helm-full-female.fight": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-full-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "22b429edc6af9e53d830a60cf5c5d4a4b6bd1c8ef049f569359f8ad8bb9dcdbc",
+      "note": "Eight matching iron helmets including sideways down pose and hurt tilt, consistent with male pair/female movement design. Correct canvas. Needs review: exposed peach/grey face masks simplified, background/grey template repainted and softened edges; not exact invariant layer.",
+      "attempts": [
+        "exec-c5a2952f-fc2f-4668-9519-fc2c25339467.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-full-female.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            224472
+          ],
+          [
+            [
+              252,
+              4,
+              251
+            ],
+            126807
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            120856
+          ]
+        ]
+      }
+    },
+    "helmets--helm-circlet-male.moves": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-circlet-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "0226557a8402116c7b91f92cb7b98dbefd7b7862f2b7cfcc91a9fbdf160f692c",
+      "note": "Eight slim silver circlets with small blue gems, restrained violet-grey shadows and brown-plum outlines; grey heads preserved without invented features. Correct canvas. Needs review for exact template pixel preservation and slightly soft detailed band/gem edging plus textured magenta/grey.",
+      "attempts": [
+        "exec-5c1a5977-a2b5-4381-aa69-8689b7a4a452.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-circlet-male.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            200444
+          ],
+          [
+            [
+              252,
+              2,
+              251
+            ],
+            154281
+          ],
+          [
+            [
+              251,
+              2,
+              250
+            ],
+            142036
+          ]
+        ]
+      }
+    },
+    "helmets--helm-circlet-male.fight": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-circlet-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "e6d01f2b7e8ae2911f17c4de60a45dd61b3bfbb8cdbb17b23757f072ab062b2a",
+      "note": "Eight silver/blue-gem circlets match movement design, with band rotated on down head and no invented faces. Correct canvas. Needs review for textured/repainted grey and magenta, soft fine band edges and exact template invariance.",
+      "attempts": [
+        "exec-2b8e5e73-d0a4-4d6a-98f3-1e12383df05a.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-circlet-male.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            253488
+          ],
+          [
+            [
+              252,
+              2,
+              250
+            ],
+            155601
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            149183
+          ]
+        ]
+      }
+    },
+    "helmets--helm-circlet-female.moves": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-circlet-female.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "20273596331ecea5dac2e0379995920dd9eac2acdcfff9fcf6bececbf30a112f",
+      "note": "Eight slim silver/blue-gem circlets matching male design, no hair or facial features added. Irregular peach/grey masks visibly retained. Correct canvas. Needs review for fine soft band pixels and repainted/textured template colours; strict pixel invariance fails.",
+      "attempts": [
+        "exec-f666ac45-de91-4b69-962e-d11d0d4642db.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-circlet-female.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            198207
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            172689
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            154707
+          ]
+        ]
+      }
+    },
+    "helmets--helm-circlet-female.fight": {
+      "status": "needs-review",
+      "tries": 1,
+      "requests": 1,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/helmets/helm-circlet-female.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "64b1a2ae2619693d27aac75f27b6624e8007dc092e8c31cb0d26462dd7847de4",
+      "note": "Eight circlets matching female movement and male silver/blue-gem design. Hurt tilt and down-band rotation follow heads, no features/hair added; irregular grey face patches visibly retained. Correct canvas. Needs review for exact template pixel invariance, soft band/gem edges and textured/recoloured background.",
+      "attempts": [
+        "exec-e52bc9fb-206b-48f8-b9fb-19cf2a6a61d1.png"
+      ],
+      "selected_attempt": 1,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/helmet-batch-2026-12-01/helmets-helm-circlet-female.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 0,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            186625
+          ],
+          [
+            [
+              252,
+              3,
+              251
+            ],
+            182397
+          ],
+          [
+            [
+              252,
+              3,
+              250
+            ],
+            153430
+          ]
+        ]
+      }
+    }
+  },
+  "log": [
+    "2026-12-01: helmets--helm-cap-male.moves saved as needs-review; Eight brown stitched leather caps fitted to actual head silhouettes, matching warm brown leather hero style. Correct canvas and no invented faces. Supplied template has peach hand patches instead of peach heads; clarified head placement explicitly. Needs review: background and grey body pixels repainted/textured, soft cap edges, exact template preservation fails.",
+    "2026-12-01: helmets--helm-cap-male.fight saved as needs-review; Eight caps match movement design and leather palette; targeted correction fitted the fallen cap sideways. Correct 1536x1024 canvas, no invented faces. Needs review for textured/repainted background and grey template pixels, soft cap edges and template defects. Source preserved unchanged.",
+    "2026-12-01: helmets--helm-cap-female.moves saved as needs-review; Eight leather caps match male cap design and warm brown armour style; peach face and grey patch layout visibly retained, no facial features invented. Correct canvas. Needs review for repainted/textured magenta and grey template, soft cap edging and incomplete peach head masks inherited from template.",
+    "2026-12-01: helmets--helm-cap-female.fight saved as needs-review; Eight leather caps consistent with female movement and male cap design. Fallen cap fitted sideways. Correction restored irregular peach/grey face masks after first attempt simplified them. Needs review: exact template pixels and flat colours not preserved, soft edges and inherited mask defects. Correct 1536x1024; no facial features added.",
+    "2026-12-01: helmets--helm-full-male.moves saved as needs-review; Eight rounded iron helms with nasal bars and cheek guards; silver/violet-grey metal and brown-plum outlines match established style. Correction removed invented peach faces and restored exposed grey heads. Correct canvas. Needs review for softened edges, textured/repainted background and grey pixels; template invariance not exact.",
+    "2026-12-01: helmets--helm-full-male.fight saved as needs-review; Eight iron helmets match male movement design, restrained silver/violet-grey metal and brown-plum outlines; down helmet rotated sideways. Grey male faces retained with no invented skin. Correct canvas. Needs review for exact template preservation, softened pixels and textured/recoloured background.",
+    "2026-12-01: helmets--helm-full-female.moves saved as needs-review; Eight iron helmets consistent with male design and established silver/violet-grey, brown-plum style. No facial features added, grey patch areas partly retained. Correct canvas. Needs review for some simplified peach face boundaries, softened metal edging and repainted/textured template colours/background.",
+    "2026-12-01: helmets--helm-full-female.fight saved as needs-review; Eight matching iron helmets including sideways down pose and hurt tilt, consistent with male pair/female movement design. Correct canvas. Needs review: exposed peach/grey face masks simplified, background/grey template repainted and softened edges; not exact invariant layer.",
+    "2026-12-01: helmets--helm-circlet-male.moves saved as needs-review; Eight slim silver circlets with small blue gems, restrained violet-grey shadows and brown-plum outlines; grey heads preserved without invented features. Correct canvas. Needs review for exact template pixel preservation and slightly soft detailed band/gem edging plus textured magenta/grey.",
+    "2026-12-01: helmets--helm-circlet-male.fight saved as needs-review; Eight silver/blue-gem circlets match movement design, with band rotated on down head and no invented faces. Correct canvas. Needs review for textured/repainted grey and magenta, soft fine band edges and exact template invariance.",
+    "2026-12-01: helmets--helm-circlet-female.moves saved as needs-review; Eight slim silver/blue-gem circlets matching male design, no hair or facial features added. Irregular peach/grey masks visibly retained. Correct canvas. Needs review for fine soft band pixels and repainted/textured template colours; strict pixel invariance fails.",
+    "2026-12-01: helmets--helm-circlet-female.fight saved as needs-review; Eight circlets matching female movement and male silver/blue-gem design. Hurt tilt and down-band rotation follow heads, no features/hair added; irregular grey face patches visibly retained. Correct canvas. Needs review for exact template pixel invariance, soft band/gem edges and textured/recoloured background."
+  ]
+}
