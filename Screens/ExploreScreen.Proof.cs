@@ -405,6 +405,8 @@ public partial class ExploreScreen
     private void UnderATorch()
     {
         PropSprite torch = _props.Find(prop => prop.Definition.Light is not null);
+        // Placeholder torches are left out of rooms; with none, stay where you are.
+        if (torch is null) return;
         ProofPlace(_walk.NearestOnFloor(new Vector2(torch.Foot.X, _room.BackEdgeAt(torch.Foot.X) + ProofUnderTheTorch)), Direction.Right);
     }
 
