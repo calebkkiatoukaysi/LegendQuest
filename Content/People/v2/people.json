@@ -8,12 +8,52 @@
   140
  ],
  "sheets": {
+  "acolyte-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "acolyte-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "angler": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "anvil-barkeep": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 106,
+   "kind": "npc"
+  },
+  "apprentice": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "baker": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 96,
    "kind": "npc"
   },
   "bandit": {
@@ -24,6 +64,38 @@
    ],
    "height": 98,
    "kind": "character"
+  },
+  "bard": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "barmaid": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "boatman": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "bosun": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
   },
   "brannock": {
    "frames": 16,
@@ -43,12 +115,36 @@
    "height": 98,
    "kind": "character"
   },
+  "captain": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "carrier": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "carter": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 98,
+   "kind": "npc"
+  },
+  "child": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 61,
    "kind": "npc"
   },
   "corra": {
@@ -60,12 +156,108 @@
    "height": 93,
    "kind": "character"
   },
+  "courier": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 94,
+   "kind": "npc"
+  },
+  "courtier": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "courtier-1": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "courtier-2": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "courtier-3": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "courtier-4": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "courtier-5": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "crane": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 108,
+   "kind": "npc"
+  },
+  "customer": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "customs-clerk": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "dock-hand": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "dockhand-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "dockhand-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
    "kind": "npc"
   },
   "elara": {
@@ -76,7 +268,63 @@
    "height": 106,
    "kind": "npc"
   },
+  "elder": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 95,
+   "kind": "npc"
+  },
+  "farmer": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "farmhand": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "farmwife": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "fennick": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "fish-porter": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "fishmonger-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "fishmonger-b": {
    "frames": 4,
    "sheets": [
     "stand"
@@ -92,6 +340,14 @@
    "height": 96,
    "kind": "npc"
   },
+  "gardener": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "gilded-order-knight": {
    "frames": 16,
    "sheets": [
@@ -101,6 +357,30 @@
    "height": 98,
    "kind": "character"
   },
+  "girl": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "gossip-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "gossip-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "grell": {
    "frames": 16,
    "sheets": [
@@ -109,6 +389,38 @@
    ],
    "height": 83,
    "kind": "character"
+  },
+  "guild-clerk": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "guild-student": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "gull-victim": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "gutter": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
   },
   "hale": {
    "frames": 16,
@@ -120,6 +432,22 @@
    "kind": "character"
   },
   "harbour-brat": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "harbourmaster": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "heckler": {
    "frames": 4,
    "sheets": [
     "stand"
@@ -3916,6 +4244,46 @@
    "height": 98,
    "kind": "character"
   },
+  "keeper": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "kid-a": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "kid-b": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "lamp-lighter": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "lantern-seller": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "lark": {
    "frames": 4,
    "sheets": [
@@ -3948,12 +4316,36 @@
    "height": 80,
    "kind": "npc"
   },
+  "maid": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 95,
+   "kind": "npc"
+  },
   "maud": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 91,
+   "kind": "npc"
+  },
+  "milkmaid": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "miller": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
    "kind": "npc"
   },
   "mira": {
@@ -3964,6 +4356,14 @@
    ],
    "height": 99,
    "kind": "character"
+  },
+  "neighbour": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
   },
   "netty": {
    "frames": 4,
@@ -3979,6 +4379,46 @@
     "stand"
    ],
    "height": 98,
+   "kind": "npc"
+  },
+  "officer": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "old-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "old-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "old-man": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 92,
+   "kind": "npc"
+  },
+  "old-woman": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 88,
    "kind": "npc"
   },
   "osric": {
@@ -3997,12 +4437,76 @@
    "height": 98,
    "kind": "npc"
   },
+  "oyster-seller": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "patron-1": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "patron-2": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "patron-3": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "patron-4": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "pie-seller": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "pilgrim": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "pip": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 71,
+   "kind": "npc"
+  },
+  "porter": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
    "kind": "npc"
   },
   "red-gull": {
@@ -4038,12 +4542,84 @@
    "height": 80,
    "kind": "npc"
   },
+  "refugee-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-c": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "refugee-child": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 74,
+   "kind": "npc"
+  },
+  "refugee-d": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-e": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-f": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-g": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "refugee-h": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "ropemaker": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
    "kind": "npc"
   },
   "royal-guard": {
@@ -4062,6 +4638,54 @@
    "height": 97,
    "kind": "npc"
   },
+  "sailor": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "sailor-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "sailor-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "sailor-c": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "sailor-d": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "sailor-e": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "sapper-chief": {
    "frames": 16,
    "sheets": [
@@ -4071,6 +4695,14 @@
    "height": 104,
    "kind": "character"
   },
+  "seamstress": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 96,
+   "kind": "npc"
+  },
   "sera": {
    "frames": 16,
    "sheets": [
@@ -4079,6 +4711,30 @@
    ],
    "height": 102,
    "kind": "character"
+  },
+  "shepherd": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "ship-captain": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "ships-cook": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
   },
   "shopkeeper": {
    "frames": 4,
@@ -4128,10 +4784,26 @@
    "height": 93,
    "kind": "npc"
   },
+  "town-crier": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "trader": {
    "frames": 4,
    "sheets": [
     "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "traveller": {
+   "frames": 8,
+   "sheets": [
+    "moves"
    ],
    "height": 98,
    "kind": "npc"
@@ -4145,6 +4817,38 @@
    "height": 107,
    "kind": "character"
   },
+  "walker-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "walker-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "warehand": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "washerwoman": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "watch": {
    "frames": 16,
    "sheets": [
@@ -4154,12 +4858,60 @@
    "height": 98,
    "kind": "character"
   },
+  "water-carrier": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "weaver": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "woodcutter": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "worshipper-a": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
+  "worshipper-b": {
+   "frames": 4,
+   "sheets": [
+    "stand"
+   ],
+   "height": 98,
+   "kind": "npc"
+  },
   "wren": {
    "frames": 4,
    "sheets": [
     "stand"
    ],
    "height": 61,
+   "kind": "npc"
+  },
+  "youth": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 88,
    "kind": "npc"
   }
  },
