@@ -121,6 +121,10 @@ T_KEY = (255, 0, 255)
 MARKER_SPECK = 20
 #: How far round a marker is painted out too, for its blended edge (picture pixels).
 MARKER_EDGE = 2
+#: How much round the head its template takes in (texels), so what's beside the head counts too.
+HEAD_ROUND = 3
+#: How long a gap in the rod a fist makes (picture pixels; the brief's figures are about 400 tall).
+FIST_GAP = (8, 60)
 #: Colours per helmet.
 HELM_COLOURS = 12
 #: The kinds cut from gear pictures, and their people.json sections.
@@ -338,15 +342,67 @@ def chunk(index, keep):
 
 
 def frame_heads(strip, frames):
-    """Each frame's head box (x, y, w, h in the frame): its biggest skin patch near the top."""
+    """Each frame's head box (x, y, w, h in the frame). The head comes from the walking frames, where
+    nothing's in front of it: their biggest skin patch near the top, the median size. Its skin shape, with
+    a little of what's round it, is then matched in every frame (skin on skin, not-skin on not-skin),
+    toward the top of the figure. A raised arm or fist joined to the head fills the
+    box with skin where the head's round corners and the air beside it should be, so it loses."""
     fw = FRAME[0]
-    heads = []
     # Any skin-colored pixel, not only the four exact tones: ChatGPT doesn't always hit them.
     red, green, blue = (strip[..., i].astype(int) for i in range(3))
-    skin = (strip[..., 3] > 0) & (red > 165) & (green > 95) & (red > green) & (green > blue) & (red - blue > 45)
+    solid = strip[..., 3] > 0
+    skin = solid & (red > 165) & (green > 95) & (red > green) & (green > blue) & (red - blue > 45)
+    walking = [(f, head_box(skin[:, f * fw:(f + 1) * fw])) for f in range(min(frames, 8))]
+    walking = [(f, b) for f, b in walking if b is not None]
+    if not walking:
+        return [[fw // 2 - 8, 8, 16, 18]] * frames
+    hw = int(np.median([b[2] - b[0] for _, b in walking]))
+    hh = int(np.median([b[3] - b[1] for _, b in walking]))
+    head_x = float(np.median([(b[0] + b[2]) / 2 for _, b in walking]))
+    # The template: the walking frame whose head is nearest the median size, +1 skin, -1 not.
+    signed = np.pad(np.where(skin, 1, -1), ((HEAD_ROUND, HEAD_ROUND), (0, 0)), constant_values=-1)
+    f0, b0 = min(walking, key=lambda fb: abs(fb[1][2] - fb[1][0] - hw) + abs(fb[1][3] - fb[1][1] - hh))
+    tw, th = hw + 2 * HEAD_ROUND, hh + 2 * HEAD_ROUND
+    framed = lambda f: np.pad(signed[:, f * fw:(f + 1) * fw], ((0, 0), (HEAD_ROUND, HEAD_ROUND)), constant_values=-1)
+    # Zero mean, so a window that's all one thing (air, or an arm across it) scores nothing.
+    template = framed(f0)[b0[1]:b0[1] + th, b0[0]:b0[0] + tw].astype(np.float64)
+    template -= template.mean()
+    heads = []
     for f in range(frames):
-        b = head_box(skin[:, f * fw:(f + 1) * fw])
-        heads.append([b[0], b[1], b[2] - b[0], b[3] - b[1]] if b else [fw // 2 - 8, 8, 16, 18])
+        part = slice(f * fw, (f + 1) * fw)
+        s = skin[:, part]
+        if not s.any():
+            heads.append([fw // 2 - 8, 8, 16, 18])
+            continue
+        windows = np.lib.stride_tricks.sliding_window_view(framed(f), (th, tw))
+        sums = np.einsum("ijkl,kl->ij", windows, template).astype(np.float64)
+        # Only what looks like the head counts; with nothing that does, the biggest skin patch near the top.
+        sums = np.maximum(sums, 0)
+        if not sums.any():
+            b = head_box(s)
+            heads.append([b[0], b[1], b[2] - b[0], b[3] - b[1]])
+            continue
+        # Toward the top of the figure, the way head_box weighs it (a lying figure's all one height).
+        ys = np.nonzero(solid[:, part].any(axis=1))[0]
+        xs = np.nonzero(solid[:, part].any(axis=0))[0]
+        top, tall = ys.min(), max(1, ys.max() - ys.min())
+        wide = max(1, xs.max() - xs.min())
+        # A window at (y, x) has its head box at (y, x) in the frame (the template's margin is padding).
+        across = np.arange(sums.shape[1]) + hw / 2
+        if wide > tall:
+            # Lying down: the head's at one end.
+            sums *= ((0.5 + np.abs(across - (xs.min() + xs.max()) / 2) / wide) ** 2)[None, :]
+        else:
+            sums *= ((1.2 - (np.arange(sums.shape[0]) + hh / 2 - top) / tall).clip(0.05) ** 2)[:, None]
+            # Near where the head is when walking, so a fist out to the side at head height loses.
+            sums *= (1 - 0.3 * np.minimum(1, np.abs(across - head_x) / (2 * hw)))[None, :]
+        y, x = np.unravel_index(int(np.argmax(sums)), sums.shape)
+        inside = s[y:y + hh, x:x + hw]
+        if not inside.any():
+            heads.append([int(x), int(y), hw, hh])
+            continue
+        bx0, by0, bx1, by1 = box(inside)
+        heads.append([int(x + bx0), int(y + by0), int(bx1 - bx0), int(by1 - by0)])
     return heads
 
 
@@ -470,31 +526,80 @@ def paint_out(arrays, where, source=None):
         a[where] = a[iy[where], ix[where]]
 
 
+def fist_gap(t):
+    """Where the fist hides the rod, as a distance along it, or None. ChatGPT paints the rod through the
+    fist, so it shows on both sides with a gap; the biggest gap of a fist's size is the hand."""
+    lo = t.min()
+    seen = np.zeros(int(t.max() - lo) + 1, bool)
+    seen[(t - lo).astype(int)] = True
+    best, i = None, 0
+    while i < len(seen):
+        j = i
+        while j < len(seen) and not seen[j]:
+            j += 1
+        if FIST_GAP[0] <= j - i <= FIST_GAP[1] and (best is None or j - i > best[1] - best[0]):
+            best = (i, j)
+        i = j + 1
+    return None if best is None else lo + (best[0] + best[1]) / 2
+
+
 def rod_of(rod, centre, middle=False):
-    """A rod's grip (x, y at picture size) and angle in degrees: the end nearest the figure's middle, and
-    the way the rod's main axis points from there. middle: the grip is the rod's centre instead (the
-    bow's short grip stretch, held in the middle)."""
+    """A rod's grip (x, y at picture size) and angle in degrees. Through the fist: the middle of the gap
+    the fist makes, pointing along the longer side (the blade; the short side is the pommel). Otherwise
+    the end nearest the figure's middle, pointing along the rod. middle: with no gap the grip is the rod's
+    centre (the bow's short grip stretch, held in the middle)."""
     ys, xs = np.nonzero(rod)
     pts = np.stack([xs + 0.5, ys + 0.5], axis=1)
     mid = pts.mean(axis=0)
     axis = np.linalg.svd(pts - mid, full_matrices=False)[2][0]
     t = (pts - mid) @ axis
     a, b = mid + axis * t.min(), mid + axis * t.max()
+    gap = fist_gap(t)
+    if gap is not None and not middle:
+        grip = mid + axis * gap
+        tip = b if t.max() - gap >= gap - t.min() else a
+        return grip, math.degrees(math.atan2(tip[1] - grip[1], tip[0] - grip[0])) % 360
+    # The bow's angle runs from the end nearest the middle, whatever the gap.
     if np.hypot(*(a - centre)) > np.hypot(*(b - centre)):
         a, b = b, a
     deg = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 360
-    return (mid if middle else a), deg
+    if middle:
+        return (mid + axis * gap if gap is not None else mid), deg
+    return a, deg
+
+
+def without_specks(mask):
+    """A marker without its specks: stray cyan highlights far off would stretch the rod."""
+    labels, n = ndi.label(mask, structure=np.ones((3, 3), bool))
+    if n == 0:
+        return mask
+    sizes = ndi.sum(np.ones(mask.shape), labels, np.arange(1, n + 1))
+    return np.isin(labels, np.arange(1, n + 1)[sizes >= MARKER_SPECK])
+
+
+def biggest(mask):
+    """A mask's biggest patch: a second badge painted in a cell doesn't pull the off hand between them."""
+    labels, n = ndi.label(mask, structure=np.ones((3, 3), bool))
+    if n < 2:
+        return mask
+    sizes = ndi.sum(np.ones(mask.shape), labels, np.arange(1, n + 1))
+    return labels == int(np.argmax(sizes)) + 1
 
 
 def find_markers(keyed, masks, bow):
     """Each figure's rod (grip point and angle) and badge centre at picture size, or None; and where the
     markers are, to paint out."""
     rgb, solid = keyed[..., :3], keyed[..., 3] > 0
+    red, green, blue = (rgb[..., i].astype(int) for i in range(3))
+    # The rod's blended edge: cyan-ish pixels joined to the rod. Not cyan anywhere, since armour has cyan gems.
     rods = marker(rgb, gt.ROD) & solid
-    badges = marker(rgb, gt.BADGE) & solid
+    cyanish = solid & (green > 170) & (blue > 170) & (red < np.minimum(green, blue) - 90)
+    rods = ndi.binary_propagation(rods, mask=rods | cyanish)
+    # The badge: any vivid green. ChatGPT sometimes paints the whole badge yellow-green, far off pure green.
+    badges = (marker(rgb, gt.BADGE) | ((green > 190) & (green > red + 90) & (green > blue + 110))) & solid
     grips, offs = [], []
     for m in masks:
-        r, g = rods & m, badges & m
+        r, g = without_specks(rods & m), biggest(badges & m)
         if r.sum() >= MARKER_SPECK:
             cy, cx = ndi.center_of_mass(m)
             grips.append(rod_of(r, np.array([cx, cy]), bow))

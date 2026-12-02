@@ -192,6 +192,11 @@ def main():
     longsword = [("rect", (60, 196, 110, 316, DARK))] + bar(40, 480, 14, 0)[:2] + [("disk", (75, 256, 10, gt.ROD))]
     save(weapon_picture([bar(60, 450, 22, 82), bar(50, 460, 18, 70), longsword, bar(30, 480, 8, 45)]),
          os.path.join(src, "weapons", "weapons-1.png"))
+    # Picture 3 (mace, staff, spear, bow), the bow painted standing up as ChatGPT does: a tall bar, the
+    # dot in its middle.
+    save(weapon_picture([bar(60, 450, 20, 90), bar(30, 480, 10, 255), bar(30, 480, 10, 200), [("rect", (236, 40, 276, 470, DARK)), ("rect", (240, 44, 272, 466, (150, 100, 60))),
+                                            ("disk", (256, 255, 10, gt.ROD))]]),
+         os.path.join(src, "weapons", "weapons-3.png"))
     save(weapon_picture([bar(40, 470, 20, 140),
                          [("disk", (256, 256, 200, DARK)), ("disk", (256, 256, 192, (150, 100, 60))), ("disk", (290, 250, 10, gt.ROD))],
                          [("rect", (120, 60, 390, 460, DARK)), ("rect", (126, 66, 384, 454, (160, 40, 40))), ("disk", (255, 230, 10, gt.ROD))],
@@ -282,6 +287,49 @@ def main():
     check(not strip[:, 8 * cc.FRAME[0]:, 3].any() and all(g is None for g in info["grips"][8:]),
           "its missing fight and bow sets are empty with no grips")
 
+    # The rod through the fist, as ChatGPT paints it: a stub out the back, the blade out the front, the
+    # fist hiding the middle. A badge painted all yellow-green.
+    angles = [30, 60, 300, 0, 45, 20, 10, 330]
+    img = blank()
+    for f, deg in enumerate(angles):
+        person(img, f)
+        hx, hy = hand_of(f)
+        ux, uy = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        rod(img, hx - 35 * ux, hy - 35 * uy, deg, gt.ROD, long=170)
+        disk(img, hx, hy, 17, cc.SKIN[1])
+        cx, top = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC
+        disk(img, cx - 25, top + 200, 10, (96, 240, 0))
+    save(img, os.path.join(bad, "look-plate-male.moves.png"))
+    # Its fight sheet: a fist raised against the head in every frame, as on a wind-up or a block.
+    fight = look_sheet([330, 300, 20, 345, 270, 10, None, 290])
+    for f in range(8):
+        cx, top = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC
+        disk(fight, cx + 40, top + 10, 20, cc.SKIN[0])
+        rect(fight, cx + 30, top + 10, cx + 50, top + 140, cc.SKIN[1])
+    save(fight, os.path.join(bad, "look-plate-male.fight.png"))
+    strip, info = cc.cut_look("look-plate-male", {"moves": os.path.join(bad, "look-plate-male.moves.png"),
+                                                  "fight": os.path.join(bad, "look-plate-male.fight.png")})
+    per = TALL_SRC / (cc.STANDARD * cc.WORK)
+    off = []
+    for f, deg in enumerate(angles):
+        hx, hy = hand_of(f)
+        ex = cc.FEET[0] + (hx - (f % 4 + 0.5) * CELL_W) / per / cc.WORK
+        ey = cc.FEET[1] - ((f // 4) * CELL_H + FEET_SRC - hy) / per / cc.WORK
+        g = info["grips"][f]
+        if g is None or abs(g[0] + 0.5 - ex) > 1.5 or abs(g[1] + 0.5 - ey) > 1.5 or abs((g[2] - deg + 180) % 360 - 180) > 6:
+            off.append((f, g, (round(ex, 1), round(ey, 1), deg)))
+    check(not off, "a rod through the fist grips at the fist, pointing out the long side: %s" % off)
+    check(all(o is not None for o in info["offhand"][:8]), "a yellow-green badge is found: %s" % info["offhand"][:8])
+    solid = strip[..., 3] > 0
+    r, g, b = (strip[..., i].astype(int) for i in range(3))
+    check(not ((g > 150) & (g > r + 70) & (g > b + 80) & solid).any(), "no yellow-green left of the badge")
+    head_x = cc.FEET[0]
+    head_y = cc.FEET[1] - (FEET_SRC - (FEET_SRC - TALL_SRC + 40)) / per / cc.WORK
+    # The fight sheet's drawn at the walking sheet's size, so its heads are where the walking ones are.
+    wrong = [(f, h) for f, h in enumerate(info["heads"][:16]) if f != 14 and abs(h[0] + h[2] / 2 - head_x) > 3 or abs(h[1] + h[3] / 2 - head_y) > 4]
+    check(not wrong, "a fist raised against the head doesn't move the head box (head about %d, %.0f): %s"
+          % (head_x, head_y, wrong))
+
     print("townsfolk")
     walker = manifest.get("sheets", {}).get("walker")
     check(walker is not None and walker["frames"] == 8 and walker["kind"] == "npc",
@@ -317,6 +365,13 @@ def main():
                   "at 90 degrees the grip is the top end (%s, box %s)" % (g, (x0, y0, x1, y1)))
         left = near(pic[..., :3], gt.ROD, gt.MARKER_TOLERANCE) & (pic[..., 3] > 0)
         check(not left.any(), "%s: no cyan left" % shape)
+    bow = weapons.get("bow")
+    if bow:
+        pic = cc.sk.read_png(os.path.join(out, "weapon-bow.png"))
+        x0, y0, x1, y1 = opaque_box(pic[:, :bow["cell"][0]])
+        check(x1 - x0 > y1 - y0, "a bow painted standing up is laid down to point right (%dx%d at angle 0)" % (x1 - x0, y1 - y0))
+    else:
+        check(False, "people.json has weapons/bow")
     for shape in ("round", "heater"):
         info = manifest.get("shields", {}).get(shape)
         if not info:

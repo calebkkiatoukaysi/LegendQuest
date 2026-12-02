@@ -84,6 +84,13 @@ def to_indexes(rgba):
 def cut_one(name, cell, where):
     """One weapon or shield from its cell: (pixel art, grip x, y in its texels, continuous)."""
     solid = cell[..., 3] > 0
+    if name == "bow" and solid.any():
+        # ChatGPT paints the bow standing up. Laid down a quarter turn the other way to the clock, it points
+        # right like the rest, and held hanging down its string is toward the body, as on the bow sheet.
+        x0, y0, x1, y1 = cc.box(solid)
+        if y1 - y0 > x1 - x0:
+            cell = np.ascontiguousarray(np.rot90(cell))
+            solid = cell[..., 3] > 0
     labels, n = ndi.label(solid, structure=np.ones((3, 3), bool))
     if n:
         sizes = ndi.sum(np.ones(solid.shape), labels, np.arange(1, n + 1))
