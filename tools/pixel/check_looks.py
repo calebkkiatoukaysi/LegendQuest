@@ -1,0 +1,151 @@
+"""
+Checks cut armour looks before they ship: whether the face takes the player's skin and eye colours, whether
+a hand was left in the painted skin colour, and whether the talk frame's off hand jumps arms. A look that
+fails stays out of the game until ChatGPT paints it again.
+
+    python tools/pixel/check_looks.py                       # every look in Content/People/v2/people.json
+    python tools/pixel/check_looks.py --folder <cut folder>  # a dry cut (cut_character.py --out <folder>)
+    python tools/pixel/check_looks.py leather-male --sheet heads.png   # some looks, and a picture of their heads
+
+Exits 1 when a look fails. The picture shows each look's first walking and first fight frame with the
+fixed skin tones in pink, so leather or fur that took the skin colour stands out.
+
+Written by Caleb Kiatoukaysi for Legend Quest.
+"""
+
+import argparse
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cut_character as cc  # noqa: E402
+
+#: The share of the face in the exact skin tones a look needs, the walking frames that need eyes, and how
+#: many frames may show an unsnapped hand.
+FACE_EXACT = 0.8
+EYES = 6
+HANDS = 2
+#: How far round the grip (texels) the fist is looked for.
+GRIP_REACH = 5
+#: How many pixels of painted skin colour there it takes to count as a bare hand, not trim on a gauntlet.
+GRIP_SKIN = 8
+#: The frames lying down, where a hand can be anywhere.
+DOWN = (14, 22)
+
+
+def masks(strip):
+    """The fixed skin tones, the iris and the solid pixels of a strip."""
+    r, g, b = (strip[..., i].astype(int) for i in range(3))
+    solid = strip[..., 3] > 0
+    exact = np.zeros(solid.shape, bool)
+    for tone in cc.SKIN:
+        exact |= solid & (r == tone[0]) & (g == tone[1]) & (b == tone[2])
+    iris = solid & (r == cc.IRIS[0]) & (g == cc.IRIS[1]) & (b == cc.IRIS[2])
+    return r, g, b, solid, exact, iris
+
+
+def check(strip, info):
+    """What's wrong with one cut look: a list of reasons, empty when it passes, and the numbers."""
+    fw = cc.FRAME[0]
+    r, g, b, solid, exact, iris = masks(strip)
+    hue = solid & cc.skin_hue(r, g, b) & ~exact
+    heads = info["heads"]
+    face = skin = 0
+    eyes = 0
+    for f in range(8):
+        x, y, w, h = heads[f]
+        mx = int(w * (1 - cc.LEARN_WIDTH) / 2)
+        sl = (slice(y, y + max(1, int(h * cc.LEARN_DEPTH))), slice(f * fw + x + mx, f * fw + x + w - mx))
+        face += int(exact[sl].sum())
+        skin += int((exact | hue)[sl].sum())
+        eyes += bool(iris[:, f * fw:(f + 1) * fw].any())
+    share = face / skin if skin else 0.0
+    # The fist at the grip painted in skin colour with none of it in the fixed tones was missed; with no
+    # skin colour there at all it's gloved, as plate's are. (The badge sits on the forearm, often on a tan
+    # bracer, so the off hand is left to the picture.)
+    hands = []
+    for f in range(min(len(info["grips"]), strip.shape[1] // fw)):
+        if f in DOWN:
+            continue
+        point = info["grips"][f]
+        if point is None:
+            continue
+        x, y = f * fw + point[0], point[1]
+        sl = (slice(max(0, y - GRIP_REACH), y + GRIP_REACH + 1), slice(max(f * fw, x - GRIP_REACH), min((f + 1) * fw, x + GRIP_REACH + 1)))
+        if hue[sl].sum() >= GRIP_SKIN and not exact[sl].any():
+            hands.append(f)
+    offs = info["offhand"][:8]
+    walking = [o[0] for o in offs[:6] if o]
+    talk = offs[cc.MOVES.index("talk")]
+    jump = abs(talk[0] - float(np.median(walking))) if talk and walking else 0.0
+    reasons = []
+    if share < FACE_EXACT:
+        reasons.append("%d%% of the face in the exact skin tones (needs %d%%)" % (100 * share, 100 * FACE_EXACT))
+    if eyes < EYES:
+        reasons.append("eyes on %d of 8 walking frames (needs %d)" % (eyes, EYES))
+    if len(hands) > HANDS:
+        reasons.append("the weapon hand left in the painted skin colour on frames %s" % hands)
+    if jump > cc.TALK_JUMP:
+        reasons.append("the talk frame's off hand is %d texels from the walking frames'" % jump)
+    return reasons, {"face": share, "eyes": eyes, "hands": hands, "jump": jump}
+
+
+def picture(strips, path):
+    """Each look's first walking and first fight frame, as painted and with the skin tones in pink."""
+    fw = cc.FRAME[0]
+    rows = []
+    for strip in strips:
+        tiles = []
+        for f in (0, 8):
+            frame = strip[:, f * fw:(f + 1) * fw]
+            _, _, _, solid, exact, _ = masks(frame)
+            plain = np.zeros(frame.shape, np.uint8)
+            plain[...] = (60, 60, 60, 255)
+            plain[solid] = frame[solid]
+            pink = plain.copy()
+            pink[solid] = (plain[solid] * 0.35).astype(np.uint8)
+            pink[exact] = (255, 60, 200, 255)
+            tiles += [plain[20:, 30:114], pink[20:, 30:114]]
+        rows.append(np.concatenate(tiles, axis=1))
+    per_row = 4
+    rows += [np.zeros_like(rows[0])] * (-len(rows) % per_row)
+    sheet = np.concatenate([np.concatenate(rows[i:i + per_row], axis=1) for i in range(0, len(rows), per_row)], axis=0)
+    cc.sk.write_png(path, np.repeat(np.repeat(sheet, 2, axis=0), 2, axis=1))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Check cut armour looks before they ship.")
+    ap.add_argument("looks", nargs="*", help="looks to check, like leather-male (default: every one cut)")
+    ap.add_argument("--folder", default=cc.OUT, help="the folder the looks were cut into")
+    ap.add_argument("--sheet", help="write a picture of the looks' skin here")
+    args = ap.parse_args(argv)
+    with open(os.path.join(args.folder, cc.MANIFEST), encoding="utf-8") as f:
+        looks = json.load(f).get("looks", {})
+    names = args.looks or sorted(looks)
+    failed, strips = [], []
+    for name in names:
+        if name not in looks:
+            print("%-22s not cut" % name)
+            failed.append(name)
+            continue
+        strip = cc.sk.read_png(os.path.join(args.folder, "look-%s.png" % name))
+        strips.append(strip)
+        reasons, n = check(strip, looks[name])
+        print("%-22s %s  (face %d%%, eyes %d/8, hand frames %d)"
+              % (name, "FAIL: " + "; ".join(reasons) if reasons else "ok", 100 * n["face"], n["eyes"], len(n["hands"])))
+        if reasons:
+            failed.append(name)
+    if args.sheet and strips:
+        picture(strips, args.sheet)
+        print("wrote", args.sheet)
+    if failed:
+        sys.exit("check_looks: %d of %d failed: %s" % (len(failed), len(names), ", ".join(failed)))
+    print("check_looks: all %d passed" % len(names))
+
+
+if __name__ == "__main__":
+    main()
