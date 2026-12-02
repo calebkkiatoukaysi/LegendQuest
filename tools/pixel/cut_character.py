@@ -124,6 +124,23 @@ MARKER_EDGE = 2
 #: An iris's size in picture pixels, and how far round it the ring that has to be face reaches.
 EYE_SIZE = (3, 600)
 EYE_RING = 3
+#: The skin snapping: a sheet with this share of its faces already in the exact tones is left alone; how
+#: close to a learned skin colour a pixel has to be; how far down the head box the face is learned from;
+#: an empty hand's size against the head's and how much of its ring is outline or air.
+EXACT_ALREADY = 0.8
+SNAP_NEAR = 16
+FACE_DEPTH = 0.6
+HAND_AREA = (0.08, 0.8)
+HAND_RING = 0.5
+HAND_LONG = 2.5
+#: The face's middle the skin colours are learned from (share of the head box's width and depth), how
+#: far (texels) the off hand can be from the badge, and how far down the figure the knees are.
+LEARN_WIDTH = 0.7
+LEARN_DEPTH = 0.65
+OFF_REACH = 14
+#: How near the grip (texels) a patch of the learned colours joins the weapon hand.
+GRIP_JOIN = 6
+KNEES = 0.65
 #: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
 EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
@@ -355,7 +372,7 @@ def chunk(index, keep):
     return np.where(alone & (most >= 3), best, index)
 
 
-def frame_heads(strip, frames):
+def frame_heads(strip, frames, exact_only=False):
     """Each frame's head box (x, y, w, h in the frame). The head comes from the walking frames, where
     nothing's in front of it: their biggest skin patch near the top, the median size. Its skin shape, with
     a little of what's round it, is then matched in every frame (skin on skin, not-skin on not-skin),
@@ -366,6 +383,13 @@ def frame_heads(strip, frames):
     red, green, blue = (strip[..., i].astype(int) for i in range(3))
     solid = strip[..., 3] > 0
     skin = solid & (red > 165) & (green > 95) & (red > green) & (green > blue) & (red - blue > 45)
+    # Once a look's skin is snapped to the exact tones, only they count: tan fur or leather beside the head
+    # passes the loose test and would widen the box. The three lighter tones only: dark leather sits close
+    # to the deepest one.
+    if exact_only:
+        skin = np.zeros(skin.shape, bool)
+        for tone in SKIN[:3]:
+            skin |= solid & (red == tone[0]) & (green == tone[1]) & (blue == tone[2])
     walking = [(f, head_box(skin[:, f * fw:(f + 1) * fw])) for f in range(min(frames, 8))]
     walking = [(f, b) for f, b in walking if b is not None]
     if not walking:
@@ -420,6 +444,123 @@ def frame_heads(strip, frames):
     return heads
 
 
+def hand_patches(mask, solid, dark, heads):
+    """The patches of a mask shaped like a hand: about hand-sized against the head, roughly round (a
+    collar or a strap is long and thin) and ringed mostly by outline or air. Each is (frame, its middle
+    (y, x) in the frame, the patch, where it is in the strip)."""
+    fw = FRAME[0]
+    out = []
+    labels, n = ndi.label(mask)
+    if n == 0:
+        return out
+    head_area = float(np.median([w * h for _, _, w, h in heads])) if heads else 100.0
+    for i, sl in enumerate(ndi.find_objects(labels), start=1):
+        one = labels[sl] == i
+        if not HAND_AREA[0] * head_area <= one.sum() <= HAND_AREA[1] * head_area:
+            continue
+        tall, wide = one.shape
+        if max(tall, wide) > HAND_LONG * min(tall, wide) or one.sum() < 0.5 * tall * wide:
+            continue
+        where = tuple(slice(max(0, s_.start - 1), s_.stop + 1) for s_ in sl)
+        one = labels[where] == i
+        ring = ndi.binary_dilation(one) & ~one
+        if not ring.any() or (dark[where] | ~solid[where])[ring].mean() < HAND_RING:
+            continue
+        f = sl[1].start // fw
+        out.append((f, ((sl[0].start + sl[0].stop) / 2, (sl[1].start + sl[1].stop) / 2 - f * fw), one, where))
+    return out
+
+
+def snap_skin(strip, heads, grips, offhand):
+    """A look painted in its own skin colours, off the fixed tones, gets them: the colours are learned
+    from the faces and grouped into four by lightness, and the skin joined to a face or a hand is swapped
+    for the fixed tone of the same rank. It grows from the face, the grip and the off-hand point, and
+    from hand-sized patches ringed by outline (an empty hand), through the learned colours, so it takes
+    in the neck and any bare arm but stops at the outline round leather or fur. A fixed tone the skin
+    marking put on anything else (tan fur near a tone) goes back to the nearest colour that isn't skin.
+    A sheet already in the exact tones is left as it is."""
+    fw = FRAME[0]
+    frames = strip.shape[1] // fw
+    rgb = strip[..., :3].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    solid = strip[..., 3] > 0
+    exact = np.zeros(solid.shape, bool)
+    for tone in SKIN:
+        exact |= solid & (r == tone[0]) & (g == tone[1]) & (b == tone[2])
+    iris = solid & (r == IRIS[0]) & (g == IRIS[1]) & (b == IRIS[2])
+    hue = solid & skin_hue(r, g, b) & ~iris
+    faces = np.zeros(solid.shape, bool)
+    middle = np.zeros(solid.shape, bool)
+    for f, (x, y, w, h) in enumerate(heads):
+        faces[y:y + max(1, int(h * FACE_DEPTH)), f * fw + x:f * fw + x + w] = True
+        # The middle of the face down to the chin, where every shade of the skin shows and no collar or
+        # fur beside the head does.
+        mx = int(w * (1 - LEARN_WIDTH) / 2)
+        middle[y:y + max(1, int(h * LEARN_DEPTH)), f * fw + x + mx:f * fw + x + w - mx] = True
+    learn = middle[:, :min(frames, 8) * fw] & (hue | exact)[:, :min(frames, 8) * fw]
+    if not learn.any():
+        return strip
+    # Already in the exact tones, nothing is swapped, but the clean-up below still runs.
+    sample = rgb[:, :min(frames, 8) * fw][learn & ~exact[:, :min(frames, 8) * fw]].astype(np.float64)
+    near = np.zeros(solid.shape, bool)
+    rank = np.zeros(solid.shape, int)
+    deepest = -1
+    if exact[:, :min(frames, 8) * fw][learn].mean() < EXACT_ALREADY and len(sample) >= 8:
+        rng = np.random.default_rng(1)
+        groups = min(len(SKIN), len(np.unique(sample, axis=0)))
+        centres, _ = kmeans2(sample, groups, iter=20, minit="++", seed=rng)
+        centres = np.unique(np.rint(centres), axis=0)
+        centres = centres[np.argsort(-(centres @ np.array([0.299, 0.587, 0.114])))]
+        dist = np.stack([np.sqrt(((rgb - c) ** 2).sum(axis=-1)) for c in centres], axis=-1)
+        near = solid & ~iris & (dist.min(axis=-1) < SNAP_NEAR)
+        rank = dist.argmin(axis=-1)
+        # Only a fourth shade maps to the deepest tone.
+        deepest = len(SKIN) - 1 if len(centres) == len(SKIN) else -1
+    can = near | exact
+    # The deepest shade sits close to dark leather, so it only joins skin it touches; the rest grows.
+    deep = (exact & (r == SKIN[-1][0]) & (g == SKIN[-1][1]) & (b == SKIN[-1][2])) | (near & (rank == deepest))
+    light = can & ~deep
+    seeds = faces & light
+    # The weapon hand: the fist round the grip point, and any patch of the learned colours that comes
+    # near it, such as a bare forearm above a glove.
+    near_labels, _ = ndi.label(near & ~deep if near.any() else light)
+    for f, p in enumerate(grips):
+        if p is not None:
+            x, y = f * fw + p[0], p[1]
+            box_ = (slice(max(0, y - 2), y + 3), slice(max(f * fw, x - 2), min((f + 1) * fw, x + 3)))
+            seeds[box_] |= light[box_]
+            reach = (slice(max(0, y - GRIP_JOIN), y + GRIP_JOIN + 1),
+                     slice(max(f * fw, x - GRIP_JOIN), min((f + 1) * fw, x + GRIP_JOIN + 1)))
+            for k in np.unique(near_labels[reach]):
+                if k:
+                    seeds |= near_labels == k
+    # A hand: a hand-shaped patch of the learned colours. It's the off hand when it's near the badge,
+    # which sits on the forearm (often on armour, so the badge itself is no seed); on a frame with nothing
+    # in hand, either hand anywhere above the knees.
+    dark = (0.299 * r + 0.587 * g + 0.114 * b) < DARK_LUMA
+    for f, (cy, cx), one, where in hand_patches(light, solid, dark, heads):
+        off = offhand[f] if f < len(offhand) else None
+        by_badge = off is not None and np.hypot(cx - off[0], cy - off[1]) <= OFF_REACH
+        rows = np.nonzero(solid[:, f * fw:(f + 1) * fw].any(axis=1))[0]
+        above_knees = len(rows) and cy < rows.min() + KNEES * (rows.max() - rows.min())
+        empty = f >= len(grips) or grips[f] is None
+        if by_badge or (empty and above_knees):
+            seeds[where] |= one
+    grown = ndi.binary_propagation(seeds, mask=light)
+    grown |= deep & ndi.binary_dilation(grown)
+    out = strip.copy()
+    swap = grown & near & ~exact
+    out[..., :3][swap] = np.array(SKIN, np.uint8)[rank[swap]]
+    stray = exact & ~grown
+    if stray.any():
+        others = solid & ~exact & ~iris & ~swap
+        pal = np.unique(rgb[others].reshape(-1, 3), axis=0)
+        if len(pal):
+            _, k = cKDTree(pal.astype(np.float64)).query(rgb[stray].astype(np.float64))
+            out[..., :3][stray] = pal[k].astype(np.uint8)
+    return out
+
+
 def clean_iris(strip, heads, pal_fixed_from):
     """The iris colour anywhere but where eyes are goes to the colour round it, so only eyes recolour. Eyes
     sit in the head's upper part: the head box reaches down past the chin, where collars and gems are."""
@@ -467,6 +608,11 @@ def hero_marks(picture, keyed, masks):
     return m
 
 
+def skin_hue(r, g, b):
+    """Skin-coloured: red over green over blue, but not so yellow as gold or brass trim."""
+    return (r > 120) & (r - g > 25) & (g > b) & (g - b < 75) & (r - b > 40)
+
+
 def eyes_of(rgb, where):
     """The irises: small blue patches ringed mostly by face (skin-coloured or dark outline pixels). The ring
     is what tells an eye from a blue gem on armour or a blue robe, wherever the head is."""
@@ -476,9 +622,10 @@ def eyes_of(rgb, where):
     eyes = np.zeros(blue.shape, bool)
     if n == 0:
         return eyes
-    # Skin hue: red over green over blue, but not so yellow as gold or brass trim.
-    facey = (r > 120) & (r - g > 25) & (g > b) & (g - b < 75) & (r - b > 40)
+    facey = skin_hue(r, g, b)
     dark = (0.299 * r + 0.587 * g + 0.114 * b) < DARK_LUMA
+    # The whites of the eyes.
+    white = (np.minimum(np.minimum(r, g), b) > 190) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 40)
     for i, sl in enumerate(ndi.find_objects(labels), start=1):
         y0, x0 = max(0, sl[0].start - EYE_RING), max(0, sl[1].start - EYE_RING)
         box_ = (slice(y0, sl[0].stop + EYE_RING), slice(x0, sl[1].stop + EYE_RING))
@@ -489,7 +636,7 @@ def eyes_of(rgb, where):
         if not ring.any():
             continue
         skin_part = (facey[box_] & ring).sum() / ring.sum()
-        if skin_part >= 0.35 and ((facey[box_] | dark[box_]) & ring).sum() / ring.sum() >= 0.6:
+        if skin_part >= 0.2 and ((facey[box_] | dark[box_] | white[box_]) & ring).sum() / ring.sum() >= 0.6:
             eyes[box_] |= one
     return eyes
 
@@ -712,6 +859,10 @@ def cut_look(ident, paths):
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),))
     frames = strip.shape[1] // FRAME[0]
     heads = frame_heads(strip, frames)
+    snapped = snap_skin(strip, heads, grips_out, offhand)
+    # Snapped, the exact tones are the skin, and tan fur or leather by the head no longer counts.
+    heads = frame_heads(snapped, frames, exact_only=snapped is not strip)
+    strip = snapped
     strip = clean_iris(strip, heads, None)
     info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],

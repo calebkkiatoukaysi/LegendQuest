@@ -34,6 +34,8 @@ ROD_LONG, ROD_HALF = 130, 5
 LEATHER = (120, 80, 50)
 #: The warmer peach ChatGPT paints the male looks' skin in, light to shade: 35 to 40 off the fixed tones.
 WARM = [(248, 160, 104), (228, 130, 90), (205, 112, 82)]
+#: Tan fur and a tan leather bracer near the skin's lightness, and the outline round them.
+FUR, BRACER, OUTLINE = (214, 168, 118), (196, 138, 92), (70, 40, 46)
 CLOTH = (70, 90, 130)
 
 failures = []
@@ -349,10 +351,18 @@ def main():
         rect(img, cx - 6, top + 115, cx + 6, top + 127, (40, 90, 220))
         rect(img, cx - 50, feet - 150, cx - 10, feet, CLOTH)
         rect(img, cx + 10, feet - 150, cx + 50, feet, CLOTH)
-        disk(img, cx - 70, top + 175, 15, cc.SKIN[1])
-        disk(img, cx + 70, top + 175, 15, cc.SKIN[1])
-        rod(img, cx + 70, top + 175, 60, gt.ROD)
-        disk(img, cx - 62, top + 140, 10, gt.BADGE)
+        # A tan fur collar under the chin, outlined about an art pixel thick, as ChatGPT draws them.
+        rect(img, cx - 48, top + 76, cx + 48, top + 100, OUTLINE)
+        rect(img, cx - 43, top + 81, cx + 43, top + 95, FUR)
+        # The off arm bare from elbow to hand; the weapon arm in a tan bracer, outlined.
+        rect(img, cx - 80, top + 120, cx - 60, top + 170, WARM[1])
+        rect(img, cx + 55, top + 115, cx + 85, top + 165, OUTLINE)
+        rect(img, cx + 60, top + 120, cx + 80, top + 160, BRACER)
+        disk(img, cx - 70, top + 175, 15, WARM[1])
+        disk(img, cx + 70, top + 175, 15, WARM[1])
+        if f != 7:
+            rod(img, cx + 70, top + 175, 60, gt.ROD)
+        disk(img, cx - 70, top + 140, 8, gt.BADGE)
     save(img, os.path.join(bad, "look-robe-male.moves.png"))
     strip, info = cc.cut_look("look-robe-male", {"moves": os.path.join(bad, "look-robe-male.moves.png")})
     iris = ((strip[..., 0] == cc.IRIS[0]) & (strip[..., 1] == cc.IRIS[1]) & (strip[..., 2] == cc.IRIS[2])
@@ -365,6 +375,54 @@ def main():
     gem = [int(marks[int(top) + 121, int(cx)]) for cx, top in
            (((f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC) for f in range(8))]
     check(all(m != len(cc.SKIN) for m in gem), "a blue gem on the leather chest isn't marked as an eye: %s" % gem)
+
+    # The same hero's off-tone skin is snapped to the fixed tones where it joins the head or hands, and
+    # nothing else is.
+    exact = np.zeros(strip.shape[:2], bool)
+    for tone in cc.SKIN:
+        exact |= (strip[..., 0] == tone[0]) & (strip[..., 1] == tone[1]) & (strip[..., 2] == tone[2]) & (strip[..., 3] > 0)
+
+    def texel(f, px, py):
+        """A picture point of walking cell f in strip texels."""
+        cx_, feet_ = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC
+        return (int(round(f * fw + cc.FEET[0] + (px - cx_) / per / cc.WORK)),
+                int(round(cc.FEET[1] - (feet_ - py) / per / cc.WORK)))
+
+    def share(f, px, py, r=2):
+        """How much of the texels round a picture point are in the fixed skin tones."""
+        x, y = texel(f, px, py)
+        return float(exact[y - r:y + r + 1, x - r:x + r + 1].mean())
+
+    spots = {"face": (0, 40), "weapon hand": (70, 175), "off hand": (-70, 175), "bare forearm": (-70, 150)}
+    missed = [(f, name) for f in range(8) for name, (dx, dy) in spots.items()
+              if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy) < 0.5]
+    check(not missed, "off-tone face, hands and a bare forearm are snapped to the fixed tones, the talk frame's "
+          "empty hand too: missed %s" % missed)
+    leaked = [(f, name) for f in range(8) for name, (dx, dy) in
+              {"bracer": (70, 140), "fur collar": (0, 88), "leather": (-30, 150)}.items()
+              if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy, 1) > 0]
+    check(not leaked, "the tan bracer, fur collar and leather keep their colours: %s" % leaked)
+    wide = [(f, h[2]) for f, h in enumerate(info["heads"][:8]) if h[2] > 80 / per / cc.WORK + 2]
+    check(not wide, "the fur collar doesn't widen the head box: %s" % wide)
+
+    # A look already in the exact tones keeps its skin as it is, but its dark leather, which the skin
+    # marking takes for the deepest tone, joined to the neck, stops being skin.
+    snap = cc.snap_skin
+    cc.snap_skin = lambda strip_, *a, **k: strip_
+    try:
+        plain, _ = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
+    finally:
+        cc.snap_skin = snap
+    snapped, _ = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
+    lighter = np.zeros(plain.shape[:2], bool)
+    for tone in cc.SKIN[:3]:
+        lighter |= (plain[..., 0] == tone[0]) & (plain[..., 1] == tone[1]) & (plain[..., 2] == tone[2]) & (plain[..., 3] > 0)
+    check(lighter.any() and np.array_equal(plain[lighter], snapped[lighter]),
+          "a look already in the exact tones keeps its skin pixels as they are")
+    deepest = (snapped[..., 0] == cc.SKIN[-1][0]) & (snapped[..., 1] == cc.SKIN[-1][1]) & (snapped[..., 2] == cc.SKIN[-1][2])
+    x0 = int(round(cc.FEET[0] - 50 / per / cc.WORK))
+    body = deepest[int(round(cc.FEET[1] - 250 / per / cc.WORK)):int(round(cc.FEET[1] - 170 / per / cc.WORK)), x0:x0 + 10]
+    check(not body.any(), "dark leather the skin marking took for the deepest tone isn't skin (%d texels)" % body.sum())
 
     print("townsfolk")
     walker = manifest.get("sheets", {}).get("walker")
