@@ -22,6 +22,7 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import check_looks  # noqa: E402
 import cut_character as cc  # noqa: E402
 import gear_table as gt  # noqa: E402
 
@@ -408,6 +409,25 @@ def main():
     check(not leaked, "the tan bracer, fur collar and leather keep their colours: %s" % leaked)
     wide = [(f, h[2]) for f, h in enumerate(info["heads"][:8]) if h[2] > 80 / per / cc.WORK + 2]
     check(not wide, "the fur collar doesn't widen the head box: %s" % wide)
+
+    # The look check passes that look, and fails it with its hands put back in the painted peach, or with
+    # the talk frame's off hand on the other arm.
+    reasons, _ = check_looks.check(strip, info)
+    check(not reasons, "the look check passes the snapped look: %s" % reasons)
+    peach = strip.copy()
+    for f in range(4):
+        for point in (info["grips"][f], info["offhand"][f]):
+            if point is not None:
+                x, y = f * fw + point[0], point[1]
+                hand = peach[y - 4:y + 5, x - 4:x + 5]
+                hand[cc.in_tones(hand, cc.SKIN)] = WARM[1] + (255,)
+    reasons, n = check_looks.check(peach, info)
+    check(any("hand" in r for r in reasons), "the look check fails hands left in the painted colour: %s" % n["hands"])
+    jumped = dict(info, offhand=[list(o) if o else o for o in info["offhand"]])
+    talk = cc.MOVES.index("talk")
+    jumped["offhand"][talk][0] += 2 * cc.TALK_JUMP
+    reasons, _ = check_looks.check(strip, jumped)
+    check(any("talk" in r for r in reasons), "the look check fails a talk-frame off hand on the other arm: %s" % reasons)
 
     # A look already in the exact tones keeps its skin as it is, but its dark leather, which the skin
     # marking takes for the deepest tone, joined to the neck, stops being skin.

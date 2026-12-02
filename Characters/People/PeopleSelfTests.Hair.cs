@@ -11,10 +11,10 @@ public static partial class PeopleSelfTests
     private static string HairKeepsFaceClear()
     {
         // The druid's class sheet with an eye at (17, 7) on the skin face (x 14-17, y 6-9, head box x 11-20,
-        // y 4-11), and two hairs: one covering the whole head, one with nothing in it.
+        // y 4-11) on every frame but 1, and two hairs: one covering the whole head, one with nothing in it.
         string head = Repeat("[11,4,10,8]", 16);
         PeopleArt.InMemory.Clear();
-        Sheet("hero-druid-male", 16, _ => ClassBody, (p, w, f) => Fill(p, w, f, 17, 7, 17, 7, TestIris));
+        Sheet("hero-druid-male", 16, _ => ClassBody, (p, w, f) => { if (f != 1) Fill(p, w, f, 17, 7, 17, 7, TestIris); });
         Sheet("hair-tousled-male", 16, null, (p, w, f) => Fill(p, w, f, 11, 2, 20, 11, Grey));
         Sheet("hair-cropped-male", 16, null);
         PeopleArt.ReadJson("{\"frame\":[32,32],\"feet\":[16,30],\"sheets\":{\"hero-druid-male\":{\"frames\":16,\"heads\":[" + head
@@ -33,6 +33,11 @@ public static partial class PeopleSelfTests
         // The fringe, the back of the head and hair over clothes stay.
         if (At(haired, 0, 16, 5) != hair) return "the fringe above the brow is gone";
         if (At(haired, 0, 14, 8) != hair) return "the hair over the back of the head is gone";
-        return At(haired, 0, 19, 10) == hair ? null : "the hair over the clothes in front of the face is gone";
+        if (At(haired, 0, 19, 10) != hair) return "the hair over the clothes in front of the face is gone";
+        // With the eyes showing, the brow is just above them (row 6 shows); with no eyes it's a third of the
+        // way down the head (row 7), so the fringe covers row 6 on frame 1.
+        if (At(haired, 0, 16, 6) != At(bald, 0, 16, 6)) return "with eyes, the face from the row above them is covered";
+        if (At(haired, 1, 16, 8) != At(bald, 1, 16, 8)) return $"with no eyes, hair covers the face at (16, 8) on frame 1: {At(haired, 1, 16, 8)}";
+        return At(haired, 1, 16, 6) == hair ? null : "with no eyes, the fringe doesn't come down to the brow on frame 1";
     }
 }
