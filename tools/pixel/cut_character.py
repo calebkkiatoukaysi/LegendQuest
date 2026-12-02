@@ -124,6 +124,11 @@ MARKER_EDGE = 2
 #: An iris's size in picture pixels, and how far round it the ring that has to be face reaches.
 EYE_SIZE = (3, 600)
 EYE_RING = 3
+#: How much of that ring has to be skin, and how much skin, dark outline or the white of the eye; and the
+#: white: every channel over the first number, within the second of each other.
+EYE_SKIN = 0.2
+EYE_FACE = 0.6
+EYE_WHITE = (190, 40)
 #: The skin snapping: a sheet with this share of its faces already in the exact tones is left alone; how
 #: close to a learned skin colour a pixel has to be; how far down the head box the face is learned from;
 #: an empty hand's size against the head's and how much of its ring is outline or air.
@@ -138,9 +143,9 @@ HAND_LONG = 2.5
 LEARN_WIDTH = 0.7
 LEARN_DEPTH = 0.65
 OFF_REACH = 14
+KNEES = 0.65
 #: How near the grip (texels) a patch of the learned colours joins the weapon hand.
 GRIP_JOIN = 6
-KNEES = 0.65
 #: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
 EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
@@ -387,9 +392,7 @@ def frame_heads(strip, frames, exact_only=False):
     # passes the loose test and would widen the box. The three lighter tones only: dark leather sits close
     # to the deepest one.
     if exact_only:
-        skin = np.zeros(skin.shape, bool)
-        for tone in SKIN[:3]:
-            skin |= solid & (red == tone[0]) & (green == tone[1]) & (blue == tone[2])
+        skin = in_tones(strip, SKIN[:3])
     walking = [(f, head_box(skin[:, f * fw:(f + 1) * fw])) for f in range(min(frames, 8))]
     walking = [(f, b) for f, b in walking if b is not None]
     if not walking:
@@ -478,16 +481,14 @@ def snap_skin(strip, heads, grips, offhand):
     from hand-sized patches ringed by outline (an empty hand), through the learned colours, so it takes
     in the neck and any bare arm but stops at the outline round leather or fur. A fixed tone the skin
     marking put on anything else (tan fur near a tone) goes back to the nearest colour that isn't skin.
-    A sheet already in the exact tones is left as it is."""
+    A sheet already in the exact tones keeps its colours, and only that clean-up runs."""
     fw = FRAME[0]
     frames = strip.shape[1] // fw
     rgb = strip[..., :3].astype(int)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     solid = strip[..., 3] > 0
-    exact = np.zeros(solid.shape, bool)
-    for tone in SKIN:
-        exact |= solid & (r == tone[0]) & (g == tone[1]) & (b == tone[2])
-    iris = solid & (r == IRIS[0]) & (g == IRIS[1]) & (b == IRIS[2])
+    exact = in_tones(strip, SKIN)
+    iris = in_tones(strip, [IRIS])
     hue = solid & skin_hue(r, g, b) & ~iris
     faces = np.zeros(solid.shape, bool)
     middle = np.zeros(solid.shape, bool)
@@ -497,22 +498,23 @@ def snap_skin(strip, heads, grips, offhand):
         # fur beside the head does.
         mx = int(w * (1 - LEARN_WIDTH) / 2)
         middle[y:y + max(1, int(h * LEARN_DEPTH)), f * fw + x + mx:f * fw + x + w - mx] = True
-    learn = middle[:, :min(frames, 8) * fw] & (hue | exact)[:, :min(frames, 8) * fw]
+    walking = slice(0, min(frames, 8) * fw)
+    learn = middle[:, walking] & (hue | exact)[:, walking]
     if not learn.any():
         return strip
     # Already in the exact tones, nothing is swapped, but the clean-up below still runs.
-    sample = rgb[:, :min(frames, 8) * fw][learn & ~exact[:, :min(frames, 8) * fw]].astype(np.float64)
+    sample = rgb[:, walking][learn & ~exact[:, walking]].astype(np.float64)
     near = np.zeros(solid.shape, bool)
     rank = np.zeros(solid.shape, int)
     deepest = -1
-    if exact[:, :min(frames, 8) * fw][learn].mean() < EXACT_ALREADY and len(sample) >= 8:
+    if exact[:, walking][learn].mean() < EXACT_ALREADY and len(sample) >= 8:
         rng = np.random.default_rng(1)
         groups = min(len(SKIN), len(np.unique(sample, axis=0)))
         centres, _ = kmeans2(sample, groups, iter=20, minit="++", seed=rng)
         centres = np.unique(np.rint(centres), axis=0)
         centres = centres[np.argsort(-(centres @ np.array([0.299, 0.587, 0.114])))]
-        dist = np.stack([np.sqrt(((rgb - c) ** 2).sum(axis=-1)) for c in centres], axis=-1)
-        near = solid & ~iris & (dist.min(axis=-1) < SNAP_NEAR)
+        dist = np.stack([((rgb - c) ** 2).sum(axis=-1) for c in centres], axis=-1)
+        near = solid & ~iris & (dist.min(axis=-1) < SNAP_NEAR ** 2)
         rank = dist.argmin(axis=-1)
         # Only a fourth shade maps to the deepest tone.
         deepest = len(SKIN) - 1 if len(centres) == len(SKIN) else -1
@@ -565,7 +567,7 @@ def clean_iris(strip, heads, pal_fixed_from):
     """The iris colour anywhere but where eyes are goes to the colour round it, so only eyes recolour. Eyes
     sit in the head's upper part: the head box reaches down past the chin, where collars and gems are."""
     fw = FRAME[0]
-    iris = (strip[..., 0] == IRIS[0]) & (strip[..., 1] == IRIS[1]) & (strip[..., 2] == IRIS[2]) & (strip[..., 3] > 0)
+    iris = in_tones(strip, [IRIS])
     allowed = np.zeros(iris.shape, bool)
     for f, (x, y, w, h) in enumerate(heads):
         allowed[max(0, y - 2):y + int(round(h * EYE_DEPTH)) + 1, f * fw + max(0, x - 2):f * fw + x + w + 2] = True
@@ -608,6 +610,15 @@ def hero_marks(picture, keyed, masks):
     return m
 
 
+def in_tones(strip, tones):
+    """Where a strip's solid pixels are exactly one of the colours."""
+    solid = strip[..., 3] > 0
+    found = np.zeros(solid.shape, bool)
+    for tone in tones:
+        found |= solid & (strip[..., 0] == tone[0]) & (strip[..., 1] == tone[1]) & (strip[..., 2] == tone[2])
+    return found
+
+
 def skin_hue(r, g, b):
     """Skin-coloured: red over green over blue, but not so yellow as gold or brass trim."""
     return (r > 120) & (r - g > 25) & (g > b) & (g - b < 75) & (r - b > 40)
@@ -625,7 +636,8 @@ def eyes_of(rgb, where):
     facey = skin_hue(r, g, b)
     dark = (0.299 * r + 0.587 * g + 0.114 * b) < DARK_LUMA
     # The whites of the eyes.
-    white = (np.minimum(np.minimum(r, g), b) > 190) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 40)
+    low, high = np.minimum(np.minimum(r, g), b), np.maximum(np.maximum(r, g), b)
+    white = (low > EYE_WHITE[0]) & (high - low < EYE_WHITE[1])
     for i, sl in enumerate(ndi.find_objects(labels), start=1):
         y0, x0 = max(0, sl[0].start - EYE_RING), max(0, sl[1].start - EYE_RING)
         box_ = (slice(y0, sl[0].stop + EYE_RING), slice(x0, sl[1].stop + EYE_RING))
@@ -636,7 +648,7 @@ def eyes_of(rgb, where):
         if not ring.any():
             continue
         skin_part = (facey[box_] & ring).sum() / ring.sum()
-        if skin_part >= 0.2 and ((facey[box_] | dark[box_] | white[box_]) & ring).sum() / ring.sum() >= 0.6:
+        if skin_part >= EYE_SKIN and ((facey[box_] | dark[box_] | white[box_]) & ring).sum() / ring.sum() >= EYE_FACE:
             eyes[box_] |= one
     return eyes
 

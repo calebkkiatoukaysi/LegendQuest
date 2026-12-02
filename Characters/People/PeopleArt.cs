@@ -638,10 +638,19 @@ public static class PeopleArt
         {
             Color c = pixels[p];
             if (c.A < 255) continue;
-            if (fixedEyes is not null && Array.Exists(fixedEyes, e => e.R == c.R && e.G == c.G && e.B == c.B)) face[p] = eyes[p] = true;
-            else if (fixedSkin is not null && Array.Exists(fixedSkin, s => s.R == c.R && s.G == c.G && s.B == c.B)) face[p] = true;
+            if (SameColour(c, fixedEyes)) face[p] = eyes[p] = true;
+            else if (SameColour(c, fixedSkin)) face[p] = true;
         }
         return (face, eyes);
+    }
+
+    /// <summary>Whether a colour is one of these, ignoring alpha. None given is never.</summary>
+    private static bool SameColour(Color c, Color[] colours)
+    {
+        if (colours is null) return false;
+        foreach (Color o in colours)
+            if (o.R == c.R && o.G == c.G && o.B == c.B) return true;
+        return false;
     }
 
     /// <summary>

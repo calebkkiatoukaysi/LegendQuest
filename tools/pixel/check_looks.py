@@ -40,12 +40,7 @@ DOWN = (14, 22)
 def masks(strip):
     """The fixed skin tones, the iris and the solid pixels of a strip."""
     r, g, b = (strip[..., i].astype(int) for i in range(3))
-    solid = strip[..., 3] > 0
-    exact = np.zeros(solid.shape, bool)
-    for tone in cc.SKIN:
-        exact |= solid & (r == tone[0]) & (g == tone[1]) & (b == tone[2])
-    iris = solid & (r == cc.IRIS[0]) & (g == cc.IRIS[1]) & (b == cc.IRIS[2])
-    return r, g, b, solid, exact, iris
+    return r, g, b, strip[..., 3] > 0, cc.in_tones(strip, cc.SKIN), cc.in_tones(strip, [cc.IRIS])
 
 
 def check(strip, info):
@@ -56,12 +51,13 @@ def check(strip, info):
     heads = info["heads"]
     face = skin = 0
     eyes = 0
+    either = exact | hue
     for f in range(8):
         x, y, w, h = heads[f]
         mx = int(w * (1 - cc.LEARN_WIDTH) / 2)
         sl = (slice(y, y + max(1, int(h * cc.LEARN_DEPTH))), slice(f * fw + x + mx, f * fw + x + w - mx))
         face += int(exact[sl].sum())
-        skin += int((exact | hue)[sl].sum())
+        skin += int(either[sl].sum())
         eyes += bool(iris[:, f * fw:(f + 1) * fw].any())
     share = face / skin if skin else 0.0
     # The fist at the grip painted in skin colour with none of it in the fixed tones was missed; with no
