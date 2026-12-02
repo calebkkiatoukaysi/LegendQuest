@@ -298,7 +298,8 @@ def main():
         rod(img, hx - 35 * ux, hy - 35 * uy, deg, gt.ROD, long=170)
         disk(img, hx, hy, 17, cc.SKIN[1])
         cx, top = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC
-        disk(img, cx - 25, top + 200, 10, (96, 240, 0))
+        # On the talk frame the badge is on the gesturing arm, as ChatGPT sometimes paints it.
+        disk(img, cx - 25 if f != 7 else cx + 70, top + 200, 10, (96, 240, 0))
     save(img, os.path.join(bad, "look-plate-male.moves.png"))
     # Its fight sheet: a fist raised against the head in every frame, as on a wind-up or a block.
     fight = look_sheet([330, 300, 20, 345, 270, 10, None, 290])
@@ -319,7 +320,9 @@ def main():
         if g is None or abs(g[0] + 0.5 - ex) > 1.5 or abs(g[1] + 0.5 - ey) > 1.5 or abs((g[2] - deg + 180) % 360 - 180) > 6:
             off.append((f, g, (round(ex, 1), round(ey, 1), deg)))
     check(not off, "a rod through the fist grips at the fist, pointing out the long side: %s" % off)
-    check(all(o is not None for o in info["offhand"][:8]), "a yellow-green badge is found: %s" % info["offhand"][:8])
+    check(all(o is not None for o in info["offhand"][:7]), "a yellow-green badge is found: %s" % info["offhand"][:7])
+    check(info["offhand"][7] == info["offhand"][0], "a talk-frame badge on the other arm stays where it is standing: %s"
+          % info["offhand"][7])
     solid = strip[..., 3] > 0
     r, g, b = (strip[..., i].astype(int) for i in range(3))
     check(not ((g > 150) & (g > r + 70) & (g > b + 80) & solid).any(), "no yellow-green left of the badge")

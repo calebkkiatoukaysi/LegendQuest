@@ -8315,6 +8315,12 @@ Content/People/v2/harbour-brat.png - built by tools/pixel/cut_character.py or to
 Content/People/v2/harbourmaster.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/heckler.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hedda.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-cap-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-cap-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-circlet-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-circlet-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-full-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/helm-full-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hero-bard-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hero-bard-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hero-battlemage-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8362,6 +8368,12 @@ Content/People/v2/lamp-lighter.png - built by tools/pixel/cut_character.py or to
 Content/People/v2/lantern-seller.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/lark.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/leon.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-shirt-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-padded-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-plate-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-scale-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-studded-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/lookout.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/mags.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/maid.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8388,6 +8400,126 @@ Content/People/v2/pie-seller.png - built by tools/pixel/cut_character.py or tool
 Content/People/v2/pilgrim.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/pip.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/porter.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-chain-shirt-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-clothes-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-hide-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-leather-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-padded-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-plate-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-robe-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-scale-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-female-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-1.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-2.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-3.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-4.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-5.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-armour-studded-hero-male-6.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-beard-beard.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-beard-full.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-beard-moustache.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8415,6 +8547,8 @@ Content/People/v2/portrait-hair-tousled-female.png - built by tools/pixel/cut_ch
 Content/People/v2/portrait-hair-tousled-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-hat-bandana-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-hat-bandana-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-hat-cap-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/portrait-hat-cap-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-hat-circlet-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-hat-circlet-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/portrait-hat-crown-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8479,6 +8613,8 @@ Content/People/v2/sapper-chief.png - built by tools/pixel/cut_character.py or to
 Content/People/v2/seamstress.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/sera.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/shepherd.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/shield-heater.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/shield-round.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/ship-captain.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/ships-cook.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/shopkeeper.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8497,6 +8633,19 @@ Content/People/v2/warehand.png - built by tools/pixel/cut_character.py or tools/
 Content/People/v2/washerwoman.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/watch.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/water-carrier.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-axe.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-bow.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-crossbow.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-dagger.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-greatsword.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-hammer.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-longsword.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-mace.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-rapier.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-scimitar.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-shortsword.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-spear.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/weapon-staff.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/weaver.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/woodcutter.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/worshipper-a.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8851,7 +9000,7 @@ tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-2.png - suppli
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-3.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-1.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-2.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
-tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-3.fantasy-v2.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
+tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-3.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-1.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-2.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-3.png - supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation (or written by tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2.
@@ -9153,7 +9302,7 @@ tools/source/pixel/sprites-v2/helmets/helm-circlet-female.moves.png - supplied b
 tools/source/pixel/sprites-v2/helmets/helm-circlet-female.fight.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
-tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-3.fantasy-v2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
+tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-3.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation (saved as armour-hero-male-1-3.fantasy-v2.png); untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-1.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-2.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-3.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.

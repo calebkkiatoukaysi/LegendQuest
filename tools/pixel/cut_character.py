@@ -123,6 +123,8 @@ MARKER_SPECK = 20
 MARKER_EDGE = 2
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
 HEAD_ROUND = 3
+#: How far (texels) the talk frame's badge can be from the walking frames' before it's taken as on the wrong arm.
+TALK_JUMP = 12
 #: How long a gap in the rod a fist makes (picture pixels; the brief's figures are about 400 tall).
 FIST_GAP = (8, 60)
 #: Colours per helmet.
@@ -669,6 +671,13 @@ def cut_look(ident, paths):
                 offhand.append(None)
             else:
                 offhand.append(list(to_frame(offs[f], placements[f])) + [1 if f in gt.OFFHAND_FRONT[sheet] else 0])
+        if sheet == "moves":
+            # ChatGPT sometimes moves the badge to the gesturing arm on the talk frame. A shield there would
+            # jump arms, so it stays where it is when standing.
+            talk = offhand[-8 + MOVES.index("talk")]
+            walking = [o[0] for o in offhand[-8:-2] if o is not None]
+            if talk is not None and walking and abs(talk[0] - float(np.median(walking))) > TALK_JUMP:
+                offhand[-8 + MOVES.index("talk")] = list(offhand[-8]) if offhand[-8] is not None else None
     work = np.concatenate(strips, axis=1)
     marked = np.concatenate(marks_all, axis=1)
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked)
