@@ -147,6 +147,8 @@ KNEES = 0.65
 #: How near the grip, and the off-hand point, (texels) a patch of the learned colours joins that hand.
 GRIP_JOIN = 6
 OFF_JOIN = 8
+#: How far round a hand (texels) skin grown from it can reach: about a forearm.
+HAND_ZONE = 16
 #: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
 EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
@@ -527,26 +529,34 @@ def snap_skin(strip, heads, grips, offhand):
     # The weapon hand: the fist round the grip point, and any patch of the learned colours that comes
     # near it, such as a bare forearm above a glove.
     near_labels, _ = ndi.label(near & ~deep if near.any() else light)
+    # Skin grown from a hand stays near that hand (a forearm's length), so cloth in a skin tone that
+    # touches the hand with no outline between them, like a pale tunic under a resting hand, isn't taken in.
+    hands = np.zeros(solid.shape, bool)
+    zone = np.zeros(solid.shape, bool)
+
+    def near_point(f, p, reach):
+        x, y = f * fw + p[0], p[1]
+        return (slice(max(0, y - reach), y + reach + 1), slice(max(f * fw, x - reach), min((f + 1) * fw, x + reach + 1)))
+
+    def join(f, p, reach):
+        for k in np.unique(near_labels[near_point(f, p, reach)]):
+            if k:
+                hands[near_labels == k] = True
+
+    # The weapon hand: the fist round the grip point, and any patch of the learned colours that comes
+    # near it, such as a bare forearm above a glove.
     for f, p in enumerate(grips):
         if p is not None:
-            x, y = f * fw + p[0], p[1]
-            box_ = (slice(max(0, y - 2), y + 3), slice(max(f * fw, x - 2), min((f + 1) * fw, x + 3)))
-            seeds[box_] |= light[box_]
-            reach = (slice(max(0, y - GRIP_JOIN), y + GRIP_JOIN + 1),
-                     slice(max(f * fw, x - GRIP_JOIN), min((f + 1) * fw, x + GRIP_JOIN + 1)))
-            for k in np.unique(near_labels[reach]):
-                if k:
-                    seeds |= near_labels == k
+            box_ = near_point(f, p, 2)
+            hands[box_] |= light[box_]
+            join(f, p, GRIP_JOIN)
+            zone[near_point(f, p, HAND_ZONE)] = True
     # The off hand: any patch of the skin colours near the off-hand point, which is on the forearm, so a
     # thin bare forearm or a small hand that doesn't pass for a hand on its own shape still joins.
     for f, p in enumerate(offhand):
         if p is not None:
-            x, y = f * fw + p[0], p[1]
-            reach = (slice(max(0, y - OFF_JOIN), y + OFF_JOIN + 1),
-                     slice(max(f * fw, x - OFF_JOIN), min((f + 1) * fw, x + OFF_JOIN + 1)))
-            for k in np.unique(near_labels[reach]):
-                if k:
-                    seeds |= near_labels == k
+            join(f, p, OFF_JOIN)
+            zone[near_point(f, p, HAND_ZONE)] = True
     # A hand: a hand-shaped patch of the learned colours. It's the off hand when it's near the badge,
     # which sits on the forearm (often on armour, so the badge itself is no seed); on a frame with nothing
     # in hand, either hand anywhere above the knees.
@@ -558,8 +568,9 @@ def snap_skin(strip, heads, grips, offhand):
         above_knees = len(rows) and cy < rows.min() + KNEES * (rows.max() - rows.min())
         empty = f >= len(grips) or grips[f] is None
         if by_badge or (empty and above_knees):
-            seeds[where] |= one
-    grown = ndi.binary_propagation(seeds, mask=light)
+            hands[where] |= one
+            zone[where] |= one
+    grown = ndi.binary_propagation(seeds, mask=light) | ndi.binary_propagation(hands & zone, mask=light & zone)
     grown |= deep & ndi.binary_dilation(grown)
     out = strip.copy()
     swap = grown & near & ~exact
