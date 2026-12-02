@@ -1,0 +1,22 @@
+CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+
+THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
+
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
+
+SHEET (fight): one picture, 1536 x 1024 pixels, landscape. 4 columns by 2 rows of equal cells, 384 x 512 each, not drawn. One whole figure in each cell, centred, all the same size as on the moves sheet (about 400 pixels tall standing), feet on the same invisible floor line 40 pixels above the bottom of the cell. FACING RIGHT in every cell. The rod is held in ONE hand, the front hand; the other arm carries the badge. The same sheet is used for swords with a shield and for greatswords and staffs, so on WIND-UP, STRIKE and SPECIAL the badge hand comes in close, just below the rod hand, as if about to take the grip too, but it does not touch the rod. In reading order:
+1. READY: combat stance, knees bent, weight forward, the rod up in guard, the badge arm raised in front of the body as if holding a shield.
+2. WIND-UP: coiled back, the rod drawn back over the shoulder, the badge hand close below the rod hand.
+3. STRIKE: lunging forward, front foot planted, the rod swung right through in front of the body, the badge hand close below the rod hand.
+4. SPECIAL: a generic flourish: the rod raised high overhead and brought down, the badge hand close below the rod hand, no glow and no effects.
+5. BLOCK: braced, the badge arm held up across the body, the rod held back, leaning into it.
+6. HURT: recoiling backward from a blow, head thrown back, wincing, one foot lifted, the rod still in hand.
+7. DOWN: lying flat on the back on the floor line, eyes closed, EMPTY handed (no rod in this one); this figure is long and low, keep it inside its cell.
+8. VICTORY: standing tall, the rod raised high in the fist, smiling.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

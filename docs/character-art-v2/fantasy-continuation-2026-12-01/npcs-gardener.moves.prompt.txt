@@ -1,0 +1,17 @@
+CHARACTER: The Palace Gardener (file name gardener), a townsperson met in The Sunspire Steps (Questeria). What they say: "Mind the roses. They're older than you." "Thirty years I've clipped these hedges. They still argue." "The King likes the pink ones. He says they look surprised." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
+
+STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
+
+SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
+1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
+2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
+3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
+4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
+5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
+6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
+7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
+8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
+
+The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

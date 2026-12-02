@@ -1,0 +1,7 @@
+PORTRAIT LAYERS: HATS, one per bust in reading order: 1. a brown leather cap that fits close and covers the hair; 2-4. leave empty. Paint ONLY the hat, sitting on the head as worn over short hair, in its own colours.
+
+Leave the four peach busts and the green exactly as they are: don't paint faces, don't move or resize anything. 1024 x 1024.
+
+STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
+
+AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.

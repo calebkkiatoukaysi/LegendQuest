@@ -1,0 +1,383 @@
+{
+  "jobs": {
+    "weapons--weapons-1": {
+      "status": "needs-review",
+      "tries": 2,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/weapons/weapons-1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "7f462dcf3b2d1ed742bb20407eef695e681dd6801b57fe3a0ed6c5690fc7b57b",
+      "note": "Four right-facing inventory pieces match the portrait style. Wrong 1254-square canvas, oversized pieces and impure textured magenta/cyan remain. Size correction rejected by image service; background correction did not resolve defects. Source preserved unchanged; not production-ready.",
+      "attempts": [
+        "exec-a67b7761-6dbf-46d6-9163-c92b4f2fbdd3.png",
+        "exec-06642624-d740-4262-9d74-a15191a60fd9.png"
+      ],
+      "selected_attempt": 2,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/weapons-weapons-1.prompt.txt",
+      "validation": {
+        "magenta_pixels": 7,
+        "cyan_pixels": 1,
+        "green_pixels": 0,
+        "black_pixels": 36,
+        "most_common_rgb": [
+          [
+            [
+              252,
+              4,
+              250
+            ],
+            349400
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            177148
+          ],
+          [
+            [
+              251,
+              3,
+              250
+            ],
+            114488
+          ]
+        ]
+      }
+    },
+    "weapons--weapons-2": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/weapons/weapons-2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "38e20a2a3da38d1199183c413c397b19b030e331419674ef10ef2330d62c1d39",
+      "note": "Four recognizable pieces, right-facing and consistent colours. Wrong 1254-square canvas, oversized pieces and impure textured magenta/cyan persist after size and background corrections; greatsword extends slightly over its quarter. Selected third image avoids second-image border. Source preserved unchanged; not production-ready.",
+      "attempts": [
+        "exec-53cbe581-ed34-4fbd-8780-57870b85ba21.png",
+        "exec-5d8c5810-7a07-4087-bed7-ab8cd336a2e5.png",
+        "exec-397ad6c9-5e07-4e94-9a41-d8e59d788c70.png"
+      ],
+      "selected_attempt": 3,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/weapons-weapons-2.prompt.txt",
+      "validation": {
+        "magenta_pixels": 8,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 26,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              4,
+              250
+            ],
+            300665
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            196337
+          ],
+          [
+            [
+              250,
+              4,
+              249
+            ],
+            102623
+          ]
+        ]
+      }
+    },
+    "weapons--weapons-3": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/weapons/weapons-3.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5034c6a6b4024ec65fc414c1fe444f7c6364a7645bb9e751c9f1ffaa1b45e5c9",
+      "note": "Four recognizable inventory pieces, upright bow and level mace/staff/spear. Wrong 1254-square size, oversized pieces, impure magenta/cyan and staff marker off its middle binding persist after two corrections. Source unchanged, needs review.",
+      "attempts": [
+        "exec-846ececa-5528-4365-8a70-aea81e6130bd.png",
+        "exec-a6af154c-742f-4a02-b8aa-e7f12e7d3084.png",
+        "exec-5951a594-c350-4061-be02-7d4b1d5c669d.png"
+      ],
+      "selected_attempt": 3,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/weapons-weapons-3.prompt.txt",
+      "validation": {
+        "magenta_pixels": 1,
+        "cyan_pixels": 5,
+        "green_pixels": 0,
+        "black_pixels": 355,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              5,
+              250
+            ],
+            304122
+          ],
+          [
+            [
+              251,
+              4,
+              250
+            ],
+            178907
+          ],
+          [
+            [
+              251,
+              5,
+              251
+            ],
+            111651
+          ]
+        ]
+      }
+    },
+    "weapons--weapons-4": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/weapons/weapons-4.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "33da3a06b4f9c43fc0fc118a54d4bf195fbc79c7ec7fd20e9e5a27d32a8fae5d",
+      "note": "Correct three pieces and empty fourth quarter. Crossbow faces right and shields face front. Wrong 1254-square size, oversized pieces and impure magenta/cyan persist after two corrections; marker outlines also need removal. Source unchanged, needs review.",
+      "attempts": [
+        "exec-32b08431-28f2-48f5-91a4-cf242f2ad5f2.png",
+        "exec-a0aa8b67-2086-4b96-933c-e4b2fe6eb867.png",
+        "exec-9efe91a1-0928-42ec-ab0c-499f7cae52be.png"
+      ],
+      "selected_attempt": 3,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/weapons-weapons-4.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 912,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              10,
+              249
+            ],
+            156767
+          ],
+          [
+            [
+              251,
+              11,
+              249
+            ],
+            105901
+          ],
+          [
+            [
+              251,
+              10,
+              250
+            ],
+            97462
+          ]
+        ]
+      }
+    },
+    "looks--look-leather-male.moves": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-male.moves.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "6cc4f5220c0dc2a0e462b62fd24969cc6508749afa157e5b309667811a28183a",
+      "note": "Correct 1536x1024 and eight whole right-facing bald figures with consistent armour. Marker correction removed duplicate badges in cells 4/6. Needs review: talk raises opposite arm and switches badge arm; rods shorter than specified, stand/breathe and passing poses nearly duplicates, impure background/markers and noncanonical skin palette. Source unchanged after three attempts.",
+      "attempts": [
+        "exec-e270cc1d-2782-446f-bd68-5b8c5efcc79b.png",
+        "exec-c0e24c29-fb1a-40f7-abc8-827f5f080c82.png",
+        "exec-9d6f8879-e1f3-4a94-bf47-7fb42c5bdce6.png"
+      ],
+      "selected_attempt": 3,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/looks-look-leather-male.moves.prompt.txt",
+      "validation": {
+        "magenta_pixels": 3,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 64,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              14,
+              249
+            ],
+            176934
+          ],
+          [
+            [
+              251,
+              13,
+              249
+            ],
+            158764
+          ],
+          [
+            [
+              251,
+              14,
+              250
+            ],
+            74837
+          ]
+        ]
+      }
+    },
+    "looks--look-leather-male.fight": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-male.fight.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "06be3e0209059f834b05ad06bdac7d32f2113f51f0279e7a3f345905d4494410",
+      "note": "Correct 1536x1024, eight complete figures, consistent leather design and empty-handed down pose. Hand correction improved wind-up/strike/special support-hand placement. Selected second attempt preserves armour colours better than third. Needs review for impure background, cyan/green and skin palette, shorter rods, floor-line offset from moves and slight down-pose cell-edge proximity. Source unchanged.",
+      "attempts": [
+        "exec-e76b4d7b-6b8c-4f23-8c22-2f37de986217.png",
+        "exec-37abe7e8-fb05-4dce-a01c-d1dcfc84c049.png",
+        "exec-19752e7a-ca1e-4f1e-9492-46b62c307315.png"
+      ],
+      "selected_attempt": 2,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/looks-look-leather-male.fight.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 121,
+        "most_common_rgb": [
+          [
+            [
+              251,
+              16,
+              250
+            ],
+            192979
+          ],
+          [
+            [
+              251,
+              15,
+              250
+            ],
+            188145
+          ],
+          [
+            [
+              251,
+              17,
+              250
+            ],
+            74644
+          ]
+        ]
+      }
+    },
+    "looks--look-leather-male.fight-bow": {
+      "status": "needs-review",
+      "tries": 3,
+      "requests": 3,
+      "date": "2026-12-01",
+      "save": "tools/source/pixel/sprites-v2/looks/look-leather-male.fight-bow.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "62724446b1d1d6d13b11a3a872916359005f889b551373a4ec3b14e334d3b208",
+      "note": "Correct 1536x1024, eight recognizable bow poses and consistent bald hero/leather armour. Second attempt moved badges onto the drawing arm. Third compacted down pose but it still crosses cell 7 left boundary and its badge is on upper arm. Needs review for bowed string/draw mechanics, short cyan grip, impure colours and noncanonical skin palette; no production acceptance.",
+      "attempts": [
+        "exec-54351219-4bb4-4442-9903-9e67c1e5b6ed.png",
+        "exec-f2971df4-e8bd-403d-bb9c-cd2a5ade6c2f.png",
+        "exec-28d0b3bf-6e5f-4377-92c1-f5556eac2c8d.png"
+      ],
+      "selected_attempt": 3,
+      "generator": "built-in image_gen",
+      "prompt": "docs/character-art-v2/gear-batch-2026-12-01/looks-look-leather-male.fight-bow.prompt.txt",
+      "validation": {
+        "magenta_pixels": 0,
+        "cyan_pixels": 0,
+        "green_pixels": 0,
+        "black_pixels": 1202,
+        "most_common_rgb": [
+          [
+            [
+              250,
+              18,
+              250
+            ],
+            157371
+          ],
+          [
+            [
+              250,
+              18,
+              249
+            ],
+            115940
+          ],
+          [
+            [
+              250,
+              19,
+              250
+            ],
+            90347
+          ]
+        ]
+      }
+    }
+  },
+  "log": [
+    "2026-12-01: weapons--weapons-1 saved as needs-review; Four right-facing inventory pieces match the portrait style. Wrong 1254-square canvas, oversized pieces and impure textured magenta/cyan remain. Size correction rejected by image service; background correction did not resolve defects. Source preserved unchanged; not production-ready.",
+    "2026-12-01: weapons--weapons-2 saved as needs-review; Four recognizable pieces, right-facing and consistent colours. Wrong 1254-square canvas, oversized pieces and impure textured magenta/cyan persist after size and background corrections; greatsword extends slightly over its quarter. Selected third image avoids second-image border. Source preserved unchanged; not production-ready.",
+    "2026-12-01: weapons--weapons-3 saved as needs-review; Four recognizable inventory pieces, upright bow and level mace/staff/spear. Wrong 1254-square size, oversized pieces, impure magenta/cyan and staff marker off its middle binding persist after two corrections. Source unchanged, needs review.",
+    "2026-12-01: weapons--weapons-4 saved as needs-review; Correct three pieces and empty fourth quarter. Crossbow faces right and shields face front. Wrong 1254-square size, oversized pieces and impure magenta/cyan persist after two corrections; marker outlines also need removal. Source unchanged, needs review.",
+    "2026-12-01: looks--look-leather-male.moves saved as needs-review; Correct 1536x1024 and eight whole right-facing bald figures with consistent armour. Marker correction removed duplicate badges in cells 4/6. Needs review: talk raises opposite arm and switches badge arm; rods shorter than specified, stand/breathe and passing poses nearly duplicates, impure background/markers and noncanonical skin palette. Source unchanged after three attempts.",
+    "2026-12-01: looks--look-leather-male.fight saved as needs-review; Correct 1536x1024, eight complete figures, consistent leather design and empty-handed down pose. Hand correction improved wind-up/strike/special support-hand placement. Selected second attempt preserves armour colours better than third. Needs review for impure background, cyan/green and skin palette, shorter rods, floor-line offset from moves and slight down-pose cell-edge proximity. Source unchanged.",
+    "2026-12-01: looks--look-leather-male.fight-bow saved as needs-review; Correct 1536x1024, eight recognizable bow poses and consistent bald hero/leather armour. Second attempt moved badges onto the drawing arm. Third compacted down pose but it still crosses cell 7 left boundary and its badge is on upper arm. Needs review for bowed string/draw mechanics, short cyan grip, impure colours and noncanonical skin palette; no production acceptance."
+  ]
+}

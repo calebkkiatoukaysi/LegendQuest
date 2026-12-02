@@ -1,0 +1,158 @@
+[
+  {
+    "id": "helmets--helm-cap-male.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "3d447bdae9096f4bbfbe6f63c4081c89f1744a342a2ac626cea3e41ba361c3dc",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 1.5e-05,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-cap-male.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "22616d0f3ee27527bb1366b8ee820d71197a5ba3828c3c7fe670673a21bee092",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 0.0,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 7,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-cap-female.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "5debb25cb54d362a270d12977c984e1ca0cc53860a222fa055ab72bd0f7ea4f6",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 7e-06,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-cap-female.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "2a78fff49833bce047df8e99c85a208c73d8ee203e2c5f37b5444386a4c9ca9f",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 1.5e-05,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 1,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-full-male.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "025bcf4fe3a197ead6ad09962026e5a07fcf267e3f6b41427de479ae38652aa4",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 0.0,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-full-male.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "8bd4962c5b4b69a44c670c7aa204ba3220422a91ab5d83a2ad931d4187b88d49",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 1e-05,
+    "exact_magenta_pixels": 2,
+    "black_pixels": 1,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-full-female.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "d0e010059522dd0a37c632fd4afb1800eeb89569fed0b737d72ee0406a01b7cf",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 2e-06,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-full-female.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "22b429edc6af9e53d830a60cf5c5d4a4b6bd1c8ef049f569359f8ad8bb9dcdbc",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 6e-06,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-circlet-male.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "0226557a8402116c7b91f92cb7b98dbefd7b7862f2b7cfcc91a9fbdf160f692c",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 3.3e-05,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-circlet-male.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "e6d01f2b7e8ae2911f17c4de60a45dd61b3bfbb8cdbb17b23757f072ab062b2a",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 5e-06,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-circlet-female.moves",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "20273596331ecea5dac2e0379995920dd9eac2acdcfff9fcf6bececbf30a112f",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 5e-06,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  },
+  {
+    "id": "helmets--helm-circlet-female.fight",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "64b1a2ae2619693d27aac75f27b6624e8007dc092e8c31cb0d26462dd7847de4",
+    "hash_verified": true,
+    "exact_unchanged_pixel_fraction": 1.3e-05,
+    "exact_magenta_pixels": 0,
+    "black_pixels": 0,
+    "status": "needs-review"
+  }
+]
