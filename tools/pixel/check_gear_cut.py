@@ -494,7 +494,12 @@ def main():
             inside[max(0, y - 4):y + h + 4, max(0, x - 4):x + w + 4] = True
             stray += int((solid & ~inside).sum())
             peach += int((solid & near(frame[..., :3], cc.T_HEAD, 30)).sum())
-        check(min(kept) >= 40, "the steel greys are kept in every frame (fewest %d pixels)" % min(kept))
+        # Lying down (the fight set's down frame) the head lies across a box shaped for a standing head, so
+        # the made-up helmet painted on the box's top part is only a sliver of it.
+        down = len(meta["placements"]["moves"]) + cc.FIGHT.index("down")
+        upright = [k for f, k in enumerate(kept) if f != down]
+        check(min(upright) >= 40 and kept[down] >= 20,
+              "the steel greys are kept in every frame (fewest %d pixels standing, %d lying down)" % (min(upright), kept[down]))
         check(stray == 0 and peach == 0, "untouched template pixels aren't kept (%d off the head, %d peach)" % (stray, peach))
         tpl, painted = helm_pictures["moves"]
         hair = cc.hair_mask(tpl[..., :3].astype(int), cc.sk.read_png(os.path.join(templates, "hero-head-female.moves.png"))[..., :3].astype(int))
