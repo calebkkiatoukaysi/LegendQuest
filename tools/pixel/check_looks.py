@@ -19,6 +19,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -29,18 +30,24 @@ import cut_character as cc  # noqa: E402
 FACE_EXACT = 0.8
 EYES = 6
 HANDS = 2
-#: How far round the grip (texels) the fist is looked for.
-GRIP_REACH = 5
-#: How many pixels of painted skin colour there it takes to count as a bare hand, not trim on a gauntlet.
-GRIP_SKIN = 8
+#: How far round the grip and the off-hand point (texels) a hand is looked for.
+HAND_REACH = 5
+#: How big a joined patch of painted skin colour there has to be to count as a bare hand.
+HAND_SKIN = 8
 #: The frames lying down, where a hand can be anywhere.
-DOWN = (14, 22)
+DOWN = tuple(len(cc.MOVES) * s + cc.FIGHT.index("down") for s in (1, 2))
 
 
 def masks(strip):
     """The fixed skin tones, the iris and the solid pixels of a strip."""
     r, g, b = (strip[..., i].astype(int) for i in range(3))
     return r, g, b, strip[..., 3] > 0, cc.in_tones(strip, cc.SKIN), cc.in_tones(strip, [cc.IRIS])
+
+
+def biggest_patch(mask):
+    """The size of a mask's biggest joined patch."""
+    labels, n = ndi.label(mask)
+    return int(np.bincount(labels.ravel())[1:].max()) if n else 0
 
 
 def check(strip, info):
@@ -60,20 +67,20 @@ def check(strip, info):
         skin += int(either[sl].sum())
         eyes += bool(iris[:, f * fw:(f + 1) * fw].any())
     share = face / skin if skin else 0.0
-    # The fist at the grip painted in skin colour with none of it in the fixed tones was missed; with no
-    # skin colour there at all it's gloved, as plate's are. (The badge sits on the forearm, often on a tan
-    # bracer, so the off hand is left to the picture.)
+    # A hand at the grip or by the off-hand point painted in skin colour with none of it in the fixed tones
+    # was missed: one solid patch of skin colour there. Scattered highlights on a gauntlet or fur aren't a hand.
     hands = []
     for f in range(min(len(info["grips"]), strip.shape[1] // fw)):
         if f in DOWN:
             continue
-        point = info["grips"][f]
-        if point is None:
-            continue
-        x, y = f * fw + point[0], point[1]
-        sl = (slice(max(0, y - GRIP_REACH), y + GRIP_REACH + 1), slice(max(f * fw, x - GRIP_REACH), min((f + 1) * fw, x + GRIP_REACH + 1)))
-        if hue[sl].sum() >= GRIP_SKIN and not exact[sl].any():
-            hands.append(f)
+        for point in (info["grips"][f], info["offhand"][f]):
+            if point is None:
+                continue
+            x, y = f * fw + point[0], point[1]
+            sl = (slice(max(0, y - HAND_REACH), y + HAND_REACH + 1), slice(max(f * fw, x - HAND_REACH), min((f + 1) * fw, x + HAND_REACH + 1)))
+            if not exact[sl].any() and biggest_patch(hue[sl]) >= HAND_SKIN:
+                hands.append(f)
+                break
     offs = info["offhand"][:8]
     walking = [o[0] for o in offs[:6] if o]
     talk = offs[cc.MOVES.index("talk")]
@@ -84,7 +91,7 @@ def check(strip, info):
     if eyes < EYES:
         reasons.append("eyes on %d of 8 walking frames (needs %d)" % (eyes, EYES))
     if len(hands) > HANDS:
-        reasons.append("the weapon hand left in the painted skin colour on frames %s" % hands)
+        reasons.append("a hand left in the painted skin colour on frames %s" % hands)
     if jump > cc.TALK_JUMP:
         reasons.append("the talk frame's off hand is %d texels from the walking frames'" % jump)
     return reasons, {"face": share, "eyes": eyes, "hands": hands, "jump": jump}

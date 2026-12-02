@@ -144,8 +144,9 @@ LEARN_WIDTH = 0.7
 LEARN_DEPTH = 0.65
 OFF_REACH = 14
 KNEES = 0.65
-#: How near the grip (texels) a patch of the learned colours joins the weapon hand.
+#: How near the grip, and the off-hand point, (texels) a patch of the learned colours joins that hand.
 GRIP_JOIN = 6
+OFF_JOIN = 8
 #: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
 EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
@@ -533,6 +534,16 @@ def snap_skin(strip, heads, grips, offhand):
             seeds[box_] |= light[box_]
             reach = (slice(max(0, y - GRIP_JOIN), y + GRIP_JOIN + 1),
                      slice(max(f * fw, x - GRIP_JOIN), min((f + 1) * fw, x + GRIP_JOIN + 1)))
+            for k in np.unique(near_labels[reach]):
+                if k:
+                    seeds |= near_labels == k
+    # The off hand: any patch of the skin colours near the off-hand point, which is on the forearm, so a
+    # thin bare forearm or a small hand that doesn't pass for a hand on its own shape still joins.
+    for f, p in enumerate(offhand):
+        if p is not None:
+            x, y = f * fw + p[0], p[1]
+            reach = (slice(max(0, y - OFF_JOIN), y + OFF_JOIN + 1),
+                     slice(max(f * fw, x - OFF_JOIN), min((f + 1) * fw, x + OFF_JOIN + 1)))
             for k in np.unique(near_labels[reach]):
                 if k:
                     seeds |= near_labels == k

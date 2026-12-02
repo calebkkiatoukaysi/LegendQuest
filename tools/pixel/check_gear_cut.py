@@ -344,6 +344,8 @@ def main():
         cx, top = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC
         feet = (f // 4) * CELL_H + FEET_SRC
         disk(img, cx, top + 40, 40, WARM[0])
+        # The jaw in shadow, as ChatGPT shades its faces.
+        rect(img, cx - 20, top + 36, cx + 30, top + 45, WARM[1])
         rect(img, cx - 40, top + 45, cx + 40, top + 80, WARM[1])
         rect(img, cx - 40, top + 62, cx + 40, top + 80, WARM[2])
         rect(img, cx + 14, top + 32, cx + 19, top + 37, (60, 110, 205))
@@ -354,15 +356,16 @@ def main():
         # A tan fur collar under the chin, outlined about an art pixel thick, as ChatGPT draws them.
         rect(img, cx - 48, top + 76, cx + 48, top + 100, OUTLINE)
         rect(img, cx - 43, top + 81, cx + 43, top + 95, FUR)
-        # The off arm bare from elbow to hand; the weapon arm in a tan bracer, outlined.
-        rect(img, cx - 80, top + 120, cx - 60, top + 170, WARM[1])
+        # The off arm bare from elbow to hand, thin and long as ChatGPT paints it (too long to pass for a hand
+        # on its own shape); the weapon arm in a tan bracer, outlined.
+        rect(img, cx - 74, top + 110, cx - 66, top + 170, WARM[1])
         rect(img, cx + 55, top + 115, cx + 85, top + 165, OUTLINE)
         rect(img, cx + 60, top + 120, cx + 80, top + 160, BRACER)
-        disk(img, cx - 70, top + 175, 15, WARM[1])
+        disk(img, cx - 70, top + 175, 9, WARM[1])
         disk(img, cx + 70, top + 175, 15, WARM[1])
         if f != 7:
             rod(img, cx + 70, top + 175, 60, gt.ROD)
-        disk(img, cx - 70, top + 140, 8, gt.BADGE)
+        disk(img, cx - 70, top + 135, 6, gt.BADGE)
     save(img, os.path.join(bad, "look-robe-male.moves.png"))
     strip, info = cc.cut_look("look-robe-male", {"moves": os.path.join(bad, "look-robe-male.moves.png")})
     iris = ((strip[..., 0] == cc.IRIS[0]) & (strip[..., 1] == cc.IRIS[1]) & (strip[..., 2] == cc.IRIS[2])
@@ -393,9 +396,10 @@ def main():
         x, y = texel(f, px, py)
         return float(exact[y - r:y + r + 1, x - r:x + r + 1].mean())
 
-    spots = {"face": (0, 40), "weapon hand": (70, 175), "off hand": (-70, 175), "bare forearm": (-70, 150)}
+    spots = {"face": (0, 40), "weapon hand": (70, 175), "off hand": (-70, 175), "bare forearm": (-70, 155)}
     missed = [(f, name) for f in range(8) for name, (dx, dy) in spots.items()
-              if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy) < 0.5]
+              if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy,
+                       1 if name == "bare forearm" else 2) < 0.5]
     check(not missed, "off-tone face, hands and a bare forearm are snapped to the fixed tones, the talk frame's "
           "empty hand too: missed %s" % missed)
     leaked = [(f, name) for f in range(8) for name, (dx, dy) in
