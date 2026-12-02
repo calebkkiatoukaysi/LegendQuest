@@ -5047,16 +5047,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5078,16 +5080,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5109,16 +5113,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5140,16 +5146,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5171,16 +5179,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5202,16 +5212,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### leather look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-leather-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-leather-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the leather armour look: a tanned brown leather jerkin with stitched seams and shoulder guards over a cream shirt, leather bracers, a wide belt, brown leather trousers, tall laced boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5233,16 +5245,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5264,16 +5278,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5295,16 +5311,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5326,16 +5344,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5357,16 +5377,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5388,16 +5410,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-chain-mail-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain armour look: a long chain-mail hauberk with sleeves to the elbow, ringed texture in light steel, a mail collar lying flat on the shoulders, a leather belt, a cloth tunic skirt over chain leggings, iron-capped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5419,16 +5443,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5450,16 +5476,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5481,16 +5509,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5512,16 +5542,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5543,16 +5575,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5574,16 +5608,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### scale look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-scale-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-scale-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the scale armour look: overlapping steel scales on the chest, shoulders and upper arms in a fish-scale pattern, a belt, leather forearm guards, scale-trimmed thighs, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5605,16 +5641,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5636,16 +5674,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5667,16 +5707,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5698,16 +5740,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5729,16 +5773,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5760,16 +5806,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### robe look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-mage-robes-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-robe-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the robe armour look: layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold cuffs, a high collar worn open, soft slippers. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5791,16 +5839,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.moves.png`
 
 ```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5822,16 +5872,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.fight.png`
 
 ```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5853,16 +5905,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-male.fight-bow.png`
 
 ```text
-CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a man of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5884,16 +5938,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.moves.png`
 
 ```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5915,16 +5971,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.fight.png`
 
 ```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5946,16 +6004,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### hide look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-hide-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-hide-female.fight-bow.png`
 
 ```text
-CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
+CHARACTER: the hero, a woman of average build in their twenties, wearing the hide armour look: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -5985,7 +6045,7 @@ Painted on the hero-head templates Claude made, like the hair.
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-cap-male.moves.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a close-fitting dark brown leather cap that covers the hair, with a short stiff brim at the front, a stitched seam over the crown and a darker band round the edge, so it reads as a cap and not as hair; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6001,7 +6061,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-cap-male.fight.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a close-fitting dark brown leather cap that covers the hair, with a short stiff brim at the front, a stitched seam over the crown and a darker band round the edge, so it reads as a cap and not as hair; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6017,7 +6077,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-cap-female.moves.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a close-fitting dark brown leather cap that covers the hair, with a short stiff brim at the front, a stitched seam over the crown and a darker band round the edge, so it reads as a cap and not as hair; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6033,7 +6093,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-cap-female.fight.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a close-fitting dark brown leather cap that covers the hair, with a short stiff brim at the front, a stitched seam over the crown and a darker band round the edge, so it reads as a cap and not as hair; the face and ears stay clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6049,7 +6109,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-full-male.moves.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm in neutral cool steel greys (no pink, purple or warm tint) with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6065,7 +6125,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-full-male.fight.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm in neutral cool steel greys (no pink, purple or warm tint) with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6081,7 +6141,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-full-female.moves.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm in neutral cool steel greys (no pink, purple or warm tint) with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6097,7 +6157,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/helmets/helm-full-female.fight.png`
 
 ```text
-HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
+HELMET LAYER: paint ONLY a helmet on this template: a plain iron helm in neutral cool steel greys (no pink, purple or warm tint) with a rounded crown, a nasal bar and cheek guards that covers the hair; the face stays clear. Paint it on each of the eight peach heads, in the same pose as that head (it follows the head as it tilts, bobs in the run and falls with the head in the down pose). Paint it in its own full colours (steel greys, brown leather, silver), outlined in deep brown-plum.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly.
 
@@ -6199,7 +6259,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-1-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6253,7 +6313,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-2-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6307,7 +6367,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-3-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6361,7 +6421,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-4-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6415,7 +6475,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-5-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6469,7 +6529,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-male-6-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6523,7 +6583,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-1-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6577,7 +6637,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-2-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6631,7 +6691,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-3-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6685,7 +6745,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-4-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6739,7 +6799,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-5-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6793,7 +6853,7 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 - **Save as:** `tools/source/pixel/sprites-v2/portrait-parts/armour-hero-female-6-2.png`
 
 ```text
-PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots; 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
+PORTRAIT ARMOUR: the attached portrait repeated 2 x 2, one copy in each of the four busts of the template, in reading order. Face, hair, eyes and head are unchanged from the attached portrait's neutral (first) head, the same in all four; only the shoulders and chest change, each in a different armour look: 1. hide: rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, above all next to the neck and face); 2. clothes: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots; 3. padded: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots; 4. studded: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No helmet, no hood, no cloak.
 
 Skin in exactly these four tones and no others: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. Irises clear medium blue #3C78D2. Hair in neutral grey shades only (near-white #E6E6E6 to deep #3C3C46), so the game can colour it.
 
@@ -6859,16 +6919,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -6890,16 +6952,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -6921,16 +6985,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -6952,16 +7018,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -6983,16 +7051,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7014,16 +7084,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### clothes look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites/armors/armor-traveller-f.png` (design reference only: how the armour is built; it's front-facing on black, so don't copy its pose or background) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-clothes-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the clothes armour look: plain travelling clothes with no armour: a cream linen shirt with an open collar under a brown leather travelling jerkin, a belt, sturdy trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7045,16 +7117,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7076,16 +7150,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7107,16 +7183,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7138,16 +7216,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7169,16 +7249,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7200,16 +7282,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### padded look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-padded-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the padded armour look: a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth trousers, plain boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7231,16 +7315,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7262,16 +7348,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7293,16 +7381,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7324,16 +7414,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7355,16 +7447,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7386,16 +7480,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### studded look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-studded-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the studded armour look: dark brown leather with rows of round steel studs across the chest and shoulders, studded bracers, leather trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7417,16 +7513,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7448,16 +7546,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7479,16 +7579,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7510,16 +7612,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7541,16 +7645,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7572,16 +7678,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### chain-shirt look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the chain-shirt armour look: a short chain shirt to the hips over a plain tunic with cloth sleeves, bare cloth forearms, a belt, trousers, boots. No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7603,16 +7711,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, male: moves
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.moves.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7634,16 +7744,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, male: fight
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.fight.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7665,16 +7777,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, male: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/kael/front-facing/portrait-kael.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-male.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-male.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-male.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a man of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7696,16 +7810,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, female: moves
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type)
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.moves.png` (the head's size and place)
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.moves.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7727,16 +7843,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, female: fight
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE MARKER ROD: the hand that holds the weapon grips a plain straight rod, pure cyan #00FFFF, one flat colour with no outline and no shading, about 140 pixels long and 10 pixels thick. It sits in the fist the way that pose would hold a weapon, pointing along the line of the forearm. It is not a weapon: don't give it a blade, a guard or a handle. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7758,16 +7876,18 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 
 #### plate look, female: fight-bow
 
-- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type), and the moves picture once you have it
+- **Attach:** `tools/source/pixel/portraits/sera/front-facing/portrait-sera.neutral.png` (style only) and `tools/source/pixel/templates/front-facing/portrait-template-female.png` (the body type) and `tools/source/pixel/sprites-v2/hero-hair/templates/hero-head-female.fight.png` (the head's size and place), and the moves picture once you have it
 - **Save as:** `tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png`
 
 ```text
 CHARACTER: the hero, a woman of average build in their twenties, wearing the plate armour look: a full harness of polished steel plate with brass trim: breastplate, shoulder plates, arm guards, hip plates, leg guards and gauntlets (the head stays bare). No cloak, no cape, no hood, no helmet. No class: nothing that marks a fighter, a mage or an archer beyond the armour.
 THE HEAD IS A PLACEHOLDER: paint the head BALD, a smooth bald head with no hair, no hat, no beard and no ears beyond plain human ears, the same size and shape in every pose; a pleasant, friendly neutral face with clear blue irises. Skin in exactly these four tones and no others, and use these tones for nothing but skin: light #F2C29B, mid #D99A6C, shade #B06E4B, deep #7A4535. (The game recolours the skin and eyes and adds the hairstyle the player chose on top.)
+THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as in the template's first pose), the face turned the same way: not smaller, not bigger, not turned more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.
+SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is in those colours or close to them (no tan or peach leather, fur or cloth).
 
 THE BOW IS PAINTED IN, and its grip is the marker: the short section of the bow that the front hand holds is pure cyan #00FFFF, one flat colour, about 90 pixels long; the rest of the bow is painted in its own colours. Paint no other weapon, no shield and no effects anywhere.
 
-THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. Nothing else is cyan or green except where the background is stated.
+THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other arm. Nothing else is cyan or green except where the background is stated.
 
 STYLE: Pixel art in exactly the style of the attached dialogue portrait (style only): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face and clothes in every pose.
 
@@ -7787,2192 +7907,9 @@ AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is pa
 ```
 
 
-## 12. Townsfolk with no sprite yet (94 pictures)
+## 12. Townsfolk with no sprite yet (0 pictures)
 
 Everyone the game hides today because they have no sprite: one picture each, made from the room files by
-`tools/pixel/npc_census.py`, so the list can't drift. 29 of them walk about and get a moves picture
-(8 poses); the other 65 stand and get a standing picture (4 poses). Attach Tomas's sprite
+`tools/pixel/npc_census.py`, so the list can't drift. 0 of them walk about and get a moves picture
+(8 poses); the other 0 stand and get a standing picture (4 poses). Attach Tomas's sprite
 for the pixel style only. Save as `npcs/<id>.moves.png` or `npcs/<id>.stand.png`.
-
-#### The Baker (baker): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/baker.stand.png`
-
-```text
-CHARACTER: The Baker (file name baker), a townsperson met in The Bakery. What they say: "Fresh loaves! Well. This morning's loaves." "Mind the ovens. They bite." "Flour in my hair, flour in my tea, flour in my dreams." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Customer (customer): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/customer.stand.png`
-
-```text
-CHARACTER: A Customer (file name customer), a townsperson met in The Bakery. What they say: "The honey buns go by noon. Every day." "I came for bread. I'm leaving with cake. Again." "Don't tell anyone. I'm meant to be at the guildhall." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Chapel Keeper (keeper): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/keeper.stand.png`
-
-```text
-CHARACTER: The Chapel Keeper (file name keeper), a townsperson met in The Chapel. What they say: "Come in, come in. Mind the third pew, it wobbles." "We're smaller than the temple, but we're closer to the bakery." "Light a candle if you like. Candles are free. Donations aren't, but they're welcome." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Old Worshipper (worshipper-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/worshipper-a.stand.png`
-
-```text
-CHARACTER: An Old Worshipper (file name worshipper-a), a townsperson met in The Chapel. What they say: "Shh. I'm praying." "Still praying." "...For my knees, mostly." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Worshipper (worshipper-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/worshipper-b.stand.png`
-
-```text
-CHARACTER: A Worshipper (file name worshipper-b), a townsperson met in The Chapel. What they say: "Forty years I've sat in this pew. It still doesn't fit." "The keeper's sermons are short. That's why I come." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Porter (porter): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/porter.moves.png`
-
-```text
-CHARACTER: A Porter (file name porter), a townsperson met in The Pier (Saltwind Docks) and The Lantern Market (Questeria). What they say: "Mind your toes, coming through." "Warehouse is full. Warehouse is always full." "They pay by the crate, not the hour. So, quick." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Ship's Cook (ships-cook): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/ships-cook.stand.png`
-
-```text
-CHARACTER: The Ship's Cook (file name ships-cook), a townsperson met in The Pier (Saltwind Docks). What they say: "Off the Gull's Wager? Then you've had my stew. Sorry." "Buying salt pork. Two weeks of it. Pray for us." "Captain Marsh says hello. Actually she says hurry up." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Deckhand (sailor-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor-a.stand.png`
-
-```text
-CHARACTER: A Deckhand (file name sailor-a), a townsperson met in The Harbourside (Saltwind Docks) and The Main Deck (The Gull's Wager). What they say: "Solid ground. My legs won't believe it till Thursday." "Shore leave! Somebody tell my stomach." "Two days of beans, and now the smell of fish pie. Cruel." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Deckhand (sailor-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor-b.stand.png`
-
-```text
-CHARACTER: A Deckhand (file name sailor-b), a townsperson met in The Harbourside (Saltwind Docks) and The Main Deck (The Gull's Wager). What they say: "Lines fast, wraiths behind us. Good morning." "Coiled clockwise. Told you it'd hold." "First round's on whoever saw the wraiths and didn't scream." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Pie Seller (pie-seller): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/pie-seller.stand.png`
-
-```text
-CHARACTER: A Pie Seller (file name pie-seller), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Hot pies! Fish, eel, or mystery!" "Mystery's the popular one." "Keep it away from the gulls. They're organised." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Fishwife (fishmonger-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/fishmonger-a.stand.png`
-
-```text
-CHARACTER: A Fishwife (file name fishmonger-a), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Herring! Mackerel! Eels as long as your leg!" "Fresh this morning. Well. This week." "The Red Gulls never paid for a fish in their lives." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Fishmonger (fishmonger-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/fishmonger-b.stand.png`
-
-```text
-CHARACTER: A Fishmonger (file name fishmonger-b), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Crab, live crab, very angry crab!" "Two for a copper, and I'll throw in the smell." "Hale's lot used to walk the boardwalk. Not lately." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Fish Gutter (gutter): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/gutter.stand.png`
-
-```text
-CHARACTER: A Fish Gutter (file name gutter), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Gut, scale, slap it on the board." "Mind your boots. The fish don't." "Tomas brings the best catch. Don't tell him I said." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Dock Hand (dock-hand): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/dock-hand.moves.png`
-
-```text
-CHARACTER: A Dock Hand (file name dock-hand), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Mind the ropes. They bite." "Ship in, ship out. The sea never stops." "Saw you two sort the Red Gulls. Nicely done." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Gull-Robbed Traveller (gull-victim): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/gull-victim.moves.png`
-
-```text
-CHARACTER: A Gull-Robbed Traveller (file name gull-victim), a townsperson met in The Harbourside (Saltwind Docks). What they say: "A gull took my pie. My whole pie." "It looked me in the eye while it did it." "I'm going home. Your harbour is lawless." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Fish Porter (fish-porter): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/fish-porter.moves.png`
-
-```text
-CHARACTER: A Fish Porter (file name fish-porter), a townsperson met in The Harbourside (Saltwind Docks). What they say: "Coming through! Wet fish, wetter porter!" "Tomas came in heavy today. My back knows." "Mind the drip." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Ropemaker (ropemaker): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/ropemaker.stand.png`
-
-```text
-CHARACTER: The Ropemaker (file name ropemaker), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Good rope's the only thing that holds in this town." "Mind the coil. It's longer than it looks." "A sailor's best friend. After the bottle." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Carrier (carrier): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/carrier.moves.png`
-
-```text
-CHARACTER: A Carrier (file name carrier), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Another ship, another hundred crates." "My back is a rumour. I carry crates on it anyway." "Don't stand there. Stand anywhere else." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Sailor (sailor-e): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor-e.stand.png`
-
-```text
-CHARACTER: A Sailor (file name sailor-e), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Rope, tar, biscuit, and something for my nerves." "The chandler's prices would make a pirate blush." "Off on the evening tide. Wish me a dull voyage." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Customs Clerk (customs-clerk): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/customs-clerk.stand.png`
-
-```text
-CHARACTER: A Customs Clerk (file name customs-clerk), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Cargo? Declare it. Contraband? Also declare it." "The harbourmaster's book is full. So is mine." "Every crate's a story. Most of them are lies." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Harbourmaster (harbourmaster): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/harbourmaster.stand.png`
-
-```text
-CHARACTER: The Harbourmaster (file name harbourmaster), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Names go in the book. Not today, mind. The book's full." "Ships from the east come in grey with ash. Odd times." "Captain Marsh is the only captain who docks on time." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Sailor (sailor-c): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor-c.stand.png`
-
-```text
-CHARACTER: A Sailor (file name sailor-c), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Back from the east. Never again, I said. Said it twice." "The sky over the Strait's gone the colour of old porridge." "Shore leave at last. I could kiss these planks." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Sailor (sailor-d): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor-d.stand.png`
-
-```text
-CHARACTER: A Sailor (file name sailor-d), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Don't whistle on the dock. Bad luck." "Lost a hat to a gull this morning. Good hat." "They say Greywatch eats soldiers. Rumours, mind." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Bosun (bosun): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/bosun.stand.png`
-
-```text
-CHARACTER: A Bosun (file name bosun), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Lines fore and aft, and smartly!" "Never trust a calm harbour." "Lost three hands to the city last night. They'll be back when the coin runs out." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Oyster Seller (oyster-seller): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/oyster-seller.moves.png`
-
-```text
-CHARACTER: An Oyster Seller (file name oyster-seller), a townsperson met in The Fish Market (Saltwind Docks). What they say: "Oysters! Find a pearl, pay me double!" "Nobody's found a pearl. Yet." "Fresh this morning. Some of them still are." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Apprentice (apprentice): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/apprentice.stand.png`
-
-```text
-CHARACTER: The Apprentice (file name apprentice), a townsperson met in The Smithy. What they say: "Pump the bellows, I'm told. Pump them harder, I'm told." "I made a nail today. A whole nail." "The smith's never wrong. Ask the smith." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### Merrin the Bard (bard): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/bard.stand.png`
-
-```text
-CHARACTER: Merrin the Bard (file name bard), a townsperson met in The Taproom (The Gilded Flagon). What they say: "A song for a copper! Two coppers and I stop." "This one's about a sailor and a mermaid. It ends badly." "I know eleven songs about the sea and one about cheese." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Regular (patron-1): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/patron-1.stand.png`
-
-```text
-CHARACTER: A Regular (file name patron-1), a townsperson met in The Taproom (The Gilded Flagon). What they say: "Don't take the corner booth. Somebody always does." "Something scratched under the floor last night." "Best stew in the Lantern Market. Only stew, but still." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Drinker (patron-2): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/patron-2.stand.png`
-
-```text
-CHARACTER: A Drinker (file name patron-2), a townsperson met in The Taproom (The Gilded Flagon). What they say: "The stew's better than it smells. It has to be." "Rats don't stare. These stare." "Another round, and keep the cellar door shut." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Card Player (patron-3): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/patron-3.stand.png`
-
-```text
-CHARACTER: A Card Player (file name patron-3), a townsperson met in The Taproom (The Gilded Flagon). What they say: "You're blocking my light. And my luck." "Three crowns on the table. Nobody touch it." "The rats downstairs cheat less than this lot." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Card Player (patron-4): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/patron-4.stand.png`
-
-```text
-CHARACTER: A Card Player (file name patron-4), a townsperson met in The Taproom (The Gilded Flagon). What they say: "Deal me in. No, out. No, in." "Lost my boots last week. Won them back. Lost them again." "Don't drink the house red. Trust me." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Barmaid (barmaid): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/barmaid.moves.png`
-
-```text
-CHARACTER: A Barmaid (file name barmaid), a townsperson met in The Taproom (The Gilded Flagon). What they say: "Mind the floor, it's sticky on purpose." "Stew's on. It's always on." "Pip's been jumpy all week. Something in the cellar, he says." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Neighbour (neighbour): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/neighbour.stand.png`
-
-```text
-CHARACTER: A Neighbour (file name neighbour), a townsperson met in The Gate Plaza (Questeria). What they say: "Mind my flower boxes, they're prize-winning." "Well. They will be. Next year." "Lovely day for it. Whatever it is you're doing." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Weaver (weaver): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/weaver.stand.png`
-
-```text
-CHARACTER: The Weaver (file name weaver), a townsperson met in The Gate Plaza (Questeria). What they say: "I spun the palace banners." "Navy and gold for the King. Pink and gold for the Princess." "Thread's dear this year. Everything's dear." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Old Woman (old-woman): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/old-woman.moves.png`
-
-```text
-CHARACTER: An Old Woman (file name old-woman), a townsperson met in The Gate Plaza (Questeria). What they say: "Mind the canal. It's deeper than it looks." "My husband fell in on our wedding day. Still damp." "You've a look of the sea about you." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Child (kid-a): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/kid-a.moves.png`
-
-```text
-CHARACTER: A Child (file name kid-a), a townsperson met in The Gate Plaza (Questeria). What they say: "You're it!" "I'm a Hollowed! Grrr!" "My dad says the east is all ash now." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Child (kid-b): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/kid-b.moves.png`
-
-```text
-CHARACTER: A Child (file name kid-b), a townsperson met in The Gate Plaza (Questeria). What they say: "No fair, you always pick!" "When I grow up I'm joining the Mages Guild." "Have you got a sword? Can I hold it? Please?" (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Milkmaid (milkmaid): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/milkmaid.moves.png`
-
-```text
-CHARACTER: A Milkmaid (file name milkmaid), a townsperson met in The Gate Plaza (Questeria). What they say: "Milk! Fresh this morning, or near enough." "The cows don't like the city. Neither do I." "They went off their milk when the ash came on the wind." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Courier (courier): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courier.stand.png`
-
-```text
-CHARACTER: A Courier (file name courier), a townsperson met in The Festival Square (Questeria). What they say: "Letters for the guildhall. Mind out." "Three for the guildhall, one for the Spire, none for me." "If I'm late again, I'm a fisherman." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Elder (elder): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/elder.stand.png`
-
-```text
-CHARACTER: The Elder (file name elder), a townsperson met in The Festival Square (Questeria). What they say: "Welcome to Questeria. Mind the road past the gate." "Forty years I've watched this fountain. It still surprises me." "The Lantern Market's east. Follow the smell of bread." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Old Man (old-man): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/old-man.moves.png`
-
-```text
-CHARACTER: An Old Man (file name old-man), a townsperson met in The Festival Square (Questeria). What they say: "The fountain's older than the palace. So they say." "My knees say rain by Thursday." "In my day we had one lantern and we shared it." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Heckler (heckler): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/heckler.stand.png`
-
-```text
-CHARACTER: A Heckler (file name heckler), a townsperson met in The Festival Square (Questeria). What they say: "Learn a new song!" "Six times! She's sung that line six times!" "I'm not heckling. I'm reviewing." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### Old Bram (old-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/old-a.stand.png`
-
-```text
-CHARACTER: Old Bram (file name old-a), a townsperson met in The Festival Square (Questeria). What they say: "Forty years of peace. Forty." "In my day the fountain was a puddle with ambitions." "The King waved at me once. I waved back. We're friends now." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### Old Edda (old-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/old-b.stand.png`
-
-```text
-CHARACTER: Old Edda (file name old-b), a townsperson met in The Festival Square (Questeria). What they say: "Don't mind Bram. He's grumbled since the coronation." "You've a kind face. Eat something." "Ash on the wind from the east, my sister writes. I don't like it." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Boatman (boatman): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/boatman.stand.png`
-
-```text
-CHARACTER: A Boatman (file name boatman), a townsperson met in The Festival Square (Questeria). What they say: "Canal ride? A copper to the harbour, two if you talk." "The canals run all the way down to the sea." "Don't lean over the side. The fish here are nosy." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Youth (youth): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/youth.moves.png`
-
-```text
-CHARACTER: A Youth (file name youth), a townsperson met in The Festival Square (Questeria). What they say: "There's a barrow up the old road. Haunted, probably." "Dared my brother to go in. He came back very fast." "They say a king's buried in it. Or a cook. Somebody important." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Traveller (traveller): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/traveller.moves.png`
-
-```text
-CHARACTER: A Traveller (file name traveller), a townsperson met in The Festival Square (Questeria) and The Fork (The Old Road). What they say: "Long road out there." "Bandits on the Mirewood road, they say." "Questeria's grand. Shame about the prices." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Town Crier (town-crier): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/town-crier.moves.png`
-
-```text
-CHARACTER: The Town Crier (file name town-crier), a townsperson met in The Festival Square (Questeria). What they say: "Hear ye! The Watch is hiring. Again." "Hear ye! Lost: one green book, brass corners. Ask Osric." "Hear ye! That's all. My throat's gone." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Guild Student (guild-student): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/guild-student.moves.png`
-
-```text
-CHARACTER: A Guild Student (file name guild-student), a townsperson met in The Festival Square (Questeria). What they say: "Three years at the Guild and I can light a candle. Mostly." "Don't tell the Archmage you saw me out here." "I'm not lost. I'm taking the long way to the Spire." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Courtier (courtier): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier.moves.png`
-
-```text
-CHARACTER: A Courtier (file name courtier), a townsperson met in The Sunspire Steps (Questeria). What they say: "One does not simply walk onto the terrace. Oh. You did." "Lord Chancellor Crane hosts a supper tonight. You're not invited." "The Princess missed council again. Riding, apparently." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Palace Gardener (gardener): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/gardener.moves.png`
-
-```text
-CHARACTER: The Palace Gardener (file name gardener), a townsperson met in The Sunspire Steps (Questeria). What they say: "Mind the roses. They're older than you." "Thirty years I've clipped these hedges. They still argue." "The King likes the pink ones. He says they look surprised." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Pilgrim (pilgrim): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/pilgrim.stand.png`
-
-```text
-CHARACTER: A Pilgrim (file name pilgrim), a townsperson met in The Sunspire Steps (Questeria). What they say: "Listen for the temple bells at dusk." "I walked from the river farms to pray here." "The bells were sweeter last year, they tell me." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Acolyte (acolyte-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/acolyte-a.stand.png`
-
-```text
-CHARACTER: An Acolyte (file name acolyte-a), a townsperson met in The Sunspire Steps (Questeria). What they say: "Sun's blessing on you, traveller." "The bells ring at dusk. Probably. Mostly." "Mind the steps. Sister Hesper just swept them." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Acolyte (acolyte-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/acolyte-b.stand.png`
-
-```text
-CHARACTER: An Acolyte (file name acolyte-b), a townsperson met in The Sunspire Steps (Questeria). What they say: "The temple's open to all. Even the muddy." "We pray for the soldiers sent east. Every morning." "Shh. The new bellringer is practising. Badly." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Guild Clerk (guild-clerk): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/guild-clerk.stand.png`
-
-```text
-CHARACTER: A Guild Clerk (file name guild-clerk), a townsperson met in The Sunspire Steps (Questeria). What they say: "Guild business only. Have you got guild business?" "Masons, merchants and mages. The mages never fill in forms." "The Arcanum Spire sends a runner every hour lately." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Maid (maid): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/maid.moves.png`
-
-```text
-CHARACTER: A Maid (file name maid), a townsperson met in The Sunspire Steps (Questeria). What they say: "The guildhall's busy today." "Mages tracking ash on my clean floors again." "Polish, sweep, polish. Then the mages come back." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Lantern Seller (lantern-seller): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/lantern-seller.stand.png`
-
-```text
-CHARACTER: A Lantern Seller (file name lantern-seller), a townsperson met in The Lantern Market (Questeria). What they say: "Lanterns! The market's named for them, you know." "Light one at dusk and the whole street glows." "Paper, glass or brass. Brass lasts. Paper's prettier." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Cheesemonger (gossip-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/gossip-a.stand.png`
-
-```text
-CHARACTER: A Cheesemonger (file name gossip-a), a townsperson met in The Lantern Market (Questeria). What they say: "Cheese from the river farms! Smells worse than it tastes!" "Chancellor Crane's got a new carriage. Gold wheels, if you please." "The Princess bought a wedge off me once. Paid double." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Fruit Seller (gossip-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/gossip-b.stand.png`
-
-```text
-CHARACTER: A Fruit Seller (file name gossip-b), a townsperson met in The Lantern Market (Questeria). What they say: "Apples, pears, river plums!" "Plums are late. The Mirewood farms say the bees went odd." "Don't squeeze the pears. They bruise like courtiers." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Seamstress (seamstress): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/seamstress.stand.png`
-
-```text
-CHARACTER: The Seamstress (file name seamstress), a townsperson met in The Lantern Market (Questeria). What they say: "Pink's in this year. It's always in." "The Princess wears riding leathers. Nobody can stop her." "Mind the pins. I count them." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Washerwoman (washerwoman): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/washerwoman.stand.png`
-
-```text
-CHARACTER: A Washerwoman (file name washerwoman), a townsperson met in The Lantern Market (Questeria). What they say: "Out the way, love, wet sheets coming through." "Palace linen. You'd think kings sweat gold." "Canal water's for washing, not drinking. Learned that the hard way." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Child (child): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/child.moves.png`
-
-```text
-CHARACTER: A Child (file name child), a townsperson met in The Lantern Market (Questeria). What they say: "Bet you can't catch me." "You're slow! Slower than my gran!" "Are you an adventurer? Have you killed a dragon?" (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Lamplighter (lamp-lighter): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/lamp-lighter.moves.png`
-
-```text
-CHARACTER: A Lamplighter (file name lamp-lighter), a townsperson met in The Lantern Market (Questeria). What they say: "Two hundred and twelve lanterns, every dusk." "Somebody keeps pinching the brass ones." "Mind the ladder. It's got a temper." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Farmhand (farmhand): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/farmhand.moves.png`
-
-```text
-CHARACTER: A Farmhand (file name farmhand), a townsperson met in The Thornbridge Gate (Questeria). What they say: "First time in the capital? Me too." "The river farms are too quiet, my da says." "Everything's so clean here. I keep wiping my boots." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Farmer's Wife (farmwife): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/farmwife.stand.png`
-
-```text
-CHARACTER: The Farmer's Wife (file name farmwife), a townsperson met in The Farmland (The Old Road). What they say: "Eggs, milk or advice? The advice is free." "The windmill's been turning since my gran's day." "Wipe your boots if you're coming in." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Miller (miller): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/miller.stand.png`
-
-```text
-CHARACTER: The Miller (file name miller), a townsperson met in The Farmland (The Old Road). What they say: "Flour for the Rising Loaf, every morning." "Good wind today. The sails haven't stopped." "Don't stand under the sails. They don't stop for anyone." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### The Farmer (farmer): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/farmer.moves.png`
-
-```text
-CHARACTER: The Farmer (file name farmer), a townsperson met in The Farmland (The Old Road). What they say: "Wheat's in early. The sun's been kind." "The scarecrow does nothing. The crow likes him." "Walk round the field, not through it." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Girl (girl): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/girl.moves.png`
-
-```text
-CHARACTER: A Girl (file name girl), a townsperson met in The Farmland (The Old Road). What they say: "I'm picking flowers for my mum." "There's a frog in the pond. He's called Sir Ribbit." "Are you going to the Mirewood? Mum says not to." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Woodcutter (woodcutter): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/woodcutter.stand.png`
-
-```text
-CHARACTER: A Woodcutter (file name woodcutter), a townsperson met in The Fork (The Old Road). What they say: "Sawed it through at first light. Took four of us." "Two of the lads went on into the Mirewood for oak. Not back yet." "Past here the trees have gone wrong. You'll see." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Angler (angler): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/angler.stand.png`
-
-```text
-CHARACTER: An Angler (file name angler), a townsperson met in The Fork (The Old Road). What they say: "Shh. They're biting." "Caught a pike here once. This big. Bigger." "The stream comes down from the hills. Clean as anything." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Young Man (walker-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/walker-a.stand.png`
-
-```text
-CHARACTER: A Young Man (file name walker-a), a townsperson met in The Fork (The Old Road). What they say: "Lovely day for it." "We walk out to the oak every rest day." "She says the oak's older than the city. I believe her." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Young Woman (walker-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/walker-b.stand.png`
-
-```text
-CHARACTER: A Young Woman (file name walker-b), a townsperson met in The Fork (The Old Road). What they say: "Don't mind him. He's in love with the oak." "Bring a picnic next time. Everyone does." "Watch the road past the fork. Bandits, they say." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Sailor (sailor): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/sailor.stand.png`
-
-```text
-CHARACTER: A Sailor (file name sailor), a townsperson met in The Bar (The Rusty Anvil). What they say: "Don't stare at the big one. He notices." "Used to be the King's man, they say. Look at him now." "Three ships in and not one of them paying." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Dockhand (dockhand-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/dockhand-a.stand.png`
-
-```text
-CHARACTER: A Dockhand (file name dockhand-a), a townsperson met in The Bar (The Rusty Anvil). What they say: "Shift's over when the ale's gone. Ale's never gone." "The Watch doesn't come in here. Nobody asked them to." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Dockhand (dockhand-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/dockhand-b.stand.png`
-
-```text
-CHARACTER: A Dockhand (file name dockhand-b), a townsperson met in The Bar (The Rusty Anvil). What they say: "He held Greywatch, you know. The big one. Forty men." "Buy him a drink and he'll tell you about it. Then he'll cry." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Ship's Captain (ship-captain): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/ship-captain.stand.png`
-
-```text
-CHARACTER: A Ship's Captain (file name ship-captain), a townsperson met in The Chandler's. What they say: "Wax, rope, oil. And the patience to pay for them." "Three weeks to the southern isles, if the wind's honest." "Chandlers are the only honest pirates in this city." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Courtier (courtier-1): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier-1.stand.png`
-
-```text
-CHARACTER: A Courtier (file name courtier-1), a townsperson met in The Great Hall (Sunspire Keep). What they say: "The King's in a good mood. Don't spoil it." "Velvet in this heat. I ask you." "The Chancellor's watching. He's always watching." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Lady of the Court (courtier-2): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier-2.stand.png`
-
-```text
-CHARACTER: A Lady of the Court (file name courtier-2), a townsperson met in The Great Hall (Sunspire Keep). What they say: "Heroes, apparently. They look tired." "Is that blood on your boot? How thrilling." "The Princess rode in at dawn again. Unchaperoned." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Courtier (courtier-3): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier-3.stand.png`
-
-```text
-CHARACTER: A Courtier (file name courtier-3), a townsperson met in The Great Hall (Sunspire Keep). What they say: "Forty years of peace, and they want a war." "The Chancellor says it's nothing. The Chancellor's usually right." "Mind the carpet. It's older than your grandmother." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Scribe of the Court (courtier-4): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier-4.stand.png`
-
-```text
-CHARACTER: A Scribe of the Court (file name courtier-4), a townsperson met in The Great Hall (Sunspire Keep). What they say: "I write down what the King says. All of it." "Today's been a lot of writing." "Doomward, Greywatch, Hollowed. My quill's never been so busy." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Courtier (courtier-5): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/courtier-5.stand.png`
-
-```text
-CHARACTER: A Courtier (file name courtier-5), a townsperson met in The Great Hall (Sunspire Keep). What they say: "Bow lower. No, lower. Oh, never mind." "I came for the gossip. There's so much of it today." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Captain of the Guard (captain): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/captain.stand.png`
-
-```text
-CHARACTER: A Captain of the Guard (file name captain), a townsperson met in The Great Hall (Sunspire Keep). What they say: "Greywatch holds. Greywatch always holds." "Forty men a company, and half the companies on paper." "Don't touch the markers. Took me all morning." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Lieutenant (officer): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/officer.stand.png`
-
-```text
-CHARACTER: A Lieutenant (file name officer), a townsperson met in The Great Hall (Sunspire Keep). What they say: "The Captain's been at that table since dawn." "Red markers are them. Blue are us. There are more red ones every week." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Refugee (refugee-a): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-a.stand.png`
-
-```text
-CHARACTER: A Refugee (file name refugee-a), a townsperson met in The Tents (Thornbridge). What they say: "Three weeks walking. My boots gave up in the first." "They burned the mill at Ashford. Then the houses." "The bread's gone by noon. Every day." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Doomward Farmer (refugee-b): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-b.stand.png`
-
-```text
-CHARACTER: A Doomward Farmer (file name refugee-b), a townsperson met in The Tents (Thornbridge). What they say: "We had a farm. Forty acres. Now I've a blanket." "The Watch won't look at us. Like we're weather." "Ash on everything, back home. Even the snow." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### An Old Woman (refugee-c): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-c.stand.png`
-
-```text
-CHARACTER: An Old Woman (file name refugee-c), a townsperson met in The Tents (Thornbridge). What they say: "I was born in Doomward. I'll not die in a field." "Sit, love. There's no chairs, but sit." "My grandson's still back there. Somewhere." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Child (refugee-d): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-d.moves.png`
-
-```text
-CHARACTER: A Child (file name refugee-d), a townsperson met in The Tents (Thornbridge). What they say: "Are you a soldier? You don't look like a soldier." "Mum says the city's made of gold inside." "I'm not hungry. I'm just saying I'm not." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Cook (refugee-e): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-e.stand.png`
-
-```text
-CHARACTER: A Cook (file name refugee-e), a townsperson met in The Tents (Thornbridge). What they say: "Turnip stew. It was turnip stew yesterday too." "There's always enough for one more spoon." "Don't ask what's in it. I didn't." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Refugee (refugee-f): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-f.stand.png`
-
-```text
-CHARACTER: A Refugee (file name refugee-f), a townsperson met in The Tents (Thornbridge). What they say: "They've let the merchants through all morning." "A wall that big, and no room behind it." "I carried that girl forty miles. Now we wait." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Refugee (refugee-g): standing
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-g.stand.png`
-
-```text
-CHARACTER: A Refugee (file name refugee-g), a townsperson met in The Tents (Thornbridge). What they say: "Mira's been at it since dawn. She'll drop before she stops." "My brother's on that cot. He's better than he was." "Thank you for coming out. Nobody comes out." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (standing NPC): one picture, 1536 x 1024 pixels, landscape. 4 columns by 1 row of equal cells, 384 x 1024 each, not drawn. One whole figure in each cell, centred, all four exactly the same size (about 430 pixels tall) with their feet on the same invisible floor line 60 pixels above the bottom. Three-quarter view turned towards the viewer and FACING RIGHT, the way townsfolk stand in a fantasy MMO town. In order:
-1. STAND: relaxed and natural, in character, holding what they hold.
-2. BREATHE: the same as 1, eyes half-closed in a blink, shoulders a touch raised.
-3. TALK: the same stance, one hand gesturing, mouth open as if speaking.
-4. STEP: one walking step, the near foot forward, for when a scene moves them.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Boy (refugee-h): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/refugee-h.moves.png`
-
-```text
-CHARACTER: A Boy (file name refugee-h), a townsperson met in The Tents (Thornbridge). What they say: "Is that a real sword?" "We saw grey men on the road. They didn't talk." "Mum says don't go near the trees." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Water Carrier (water-carrier): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/water-carrier.moves.png`
-
-```text
-CHARACTER: A Water Carrier (file name water-carrier), a townsperson met in The Tents (Thornbridge). What they say: "Water from the river. Boil it first, Mira says." "Forty trips a day. The river's not getting any closer." "Don't drink from the low end. The horses got there first." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Shepherd (shepherd): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/shepherd.moves.png`
-
-```text
-CHARACTER: A Shepherd (file name shepherd), a townsperson met in The Tents (Thornbridge). What they say: "Forty sheep I had in Doomward. Now I've a crook and a blanket." "The grey men took the flock. Didn't even eat them." "If you see a ewe with one black ear, she's mine." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```
-
-
-#### A Warehand (warehand): moves
-
-- **Attach:** `tools/source/pixel/sprites-v2/npcs/tomas.stand.png` (pixel style and proportions only: a different person, so not his face or clothes)
-- **Save as:** `tools/source/pixel/sprites-v2/npcs/warehand.moves.png`
-
-```text
-CHARACTER: A Warehand (file name warehand), a townsperson met in A Warehouse. What they say: "Mind your feet. Half this is glass." "Who stacked these crates? Me. Sorry." "The Red Gulls never touch this warehouse. Funny, that." (the lines are only to show who they are: don't paint any text). Invent the person from the name, the place and the lines: their trade, their clothes, what they carry or hold, a face, hair, build and colours of their own, an ordinary friendly townsperson of a harbour-town fantasy world, no armour unless their name says so. Anyone else in the game with the same title is a different person, so don't paint a typical one. The whole figure from head to feet. They walk about, so the eight poses show them walking and running, carrying what they carry.
-
-STYLE: Pixel art in exactly the style of the attached standing townsperson (style only: a different person): crisp, hand-placed square pixels, each pixel one flat colour, 3 to 4 tone cel shading, soft light from the upper left, a clean one-pixel outline in deep brown-plum (never black), bright storybook-fantasy colours, warm and friendly. Appealing faces: large clear eyes with a white highlight, a small simple nose, a small mouth, smooth skin shading with no speckles. Slightly stylised proportions: the head is about one fifth of the figure's whole height, so the face reads when small. The same face, hair, colours and clothes in every pose.
-
-SHEET (moves): one picture, 1536 x 1024 pixels, landscape. Think of it as 4 columns by 2 rows of equal cells, 384 x 512 each, but do not draw the cells. One whole figure in each cell, centred in it, all eight exactly the same size (about 400 pixels from the soles to the top of the head) with their feet on the same invisible floor line 40 pixels above the bottom of the cell. Side-on three-quarter view, FACING RIGHT, in every cell. In reading order (top row left to right, then the bottom row):
-1. STAND: relaxed, weight on both feet, arms loose, weapon held low or at rest.
-2. BREATHE: the same as 1 with the chest a little raised and the shoulders up a touch (an idle breath; tiny difference).
-3. WALK A: near (right) foot forward, heel down, far foot behind on its toes; arms swinging opposite.
-4. WALK B: passing: legs together under the body, the far knee lifted; the body a little higher.
-5. WALK C: far (left) foot forward, heel down, near foot behind on its toes; arms swinging opposite.
-6. WALK D: passing again: legs together, the near knee lifted; the body a little higher.
-7. RUN: a long running stride, leaning forward, one foot off the ground, arms pumping.
-8. TALK: standing, one hand raised and open as if explaining, head tilted a little up.
-
-The background is flat pure magenta #FF00FF everywhere, with nothing else on it.
-
-AVOID: black anywhere (shadows are deep plum, violet or brown; black cloth is painted dusk plum-grey); text, numbers, labels, borders, frames or grid lines; a ground shadow; scenery; gradients or texture in the background; blur, soft brushwork, anti-aliasing into the background; a 3D or photographic look; anything cropped by a cell's edge; a second character; changing the design, colours or size between poses; any other game's characters, names or logos.
-```

@@ -352,8 +352,9 @@ LOOK_TEXT = {
              "leather forearm guards, scale-trimmed thighs, plain boots",
     "robe": "layered mage robes: a long deep-blue robe to the ankles, a wide sash, wide sleeves with gold "
             "cuffs, a high collar worn open, soft slippers",
-    "hide": "rough tanned hide and fur: a fur-trimmed hide vest with bone toggles, a fur wrap over the "
-            "shoulders, hide wrist wraps, hide trousers, fur-topped boots",
+    "hide": "rough dark-brown hide and grey-brown fur: a fur-trimmed hide vest with bone toggles, a fur wrap "
+            "over the shoulders, hide wrist wraps, hide trousers, fur-topped boots (no tan, cream or peach fur, "
+            "above all next to the neck and face)",
     "clothes": "plain travelling clothes with no armour: a cream linen shirt with an open collar under a "
                "brown leather travelling jerkin, a belt, sturdy trousers, boots",
     "padded": "a quilted padded gambeson in faded red-brown with rows of stitching, rolled sleeves, cloth "
@@ -386,7 +387,8 @@ BOW_ROD_TEXT = (
 BADGE_TEXT = (
     "THE MARKER BADGE: a small pure green #00FF00 square, about 26 x 26 pixels, one flat colour with no "
     "outline, on the outside of the other forearm (the shield arm), in every cell where that forearm can "
-    "be seen. Nothing else is cyan or green except where the background is stated."
+    "be seen. It stays on that same forearm in every cell, the TALK cell too: it never moves to the other "
+    "arm. Nothing else is cyan or green except where the background is stated."
 )
 
 LOOK_SHEET_TEXT = {
@@ -459,10 +461,11 @@ WEAPON_TEXT = {
 }
 
 HELM_TEXT = {
-    "cap": "a close-fitting brown leather cap that covers the hair, with a small stitched seam; the face "
-           "and ears stay clear",
-    "full": "a plain iron helm with a rounded crown, a nasal bar and cheek guards that covers the hair; "
-            "the face stays clear",
+    "cap": "a close-fitting dark brown leather cap that covers the hair, with a short stiff brim at the front, "
+           "a stitched seam over the crown and a darker band round the edge, so it reads as a cap and not as "
+           "hair; the face and ears stay clear",
+    "full": "a plain iron helm in neutral cool steel greys (no pink, purple or warm tint) with a rounded crown, "
+            "a nasal bar and cheek guards that covers the hair; the face stays clear",
     "circlet": "a slim silver circlet with one small blue gem, sitting on the hairline",
 }
 
@@ -476,13 +479,27 @@ def look_reference(look, base):
     return path if os.path.exists(os.path.join(ROOT, path)) else None
 
 
+#: A look's head has to match the hero-head template the hair is cut on, in the exact skin tones.
+LOOK_HEAD = (
+    "THE HEAD'S SIZE AND PLACE: the attached hero-head template (a grey figure with a peach bald head in "
+    "each pose) shows how big the head is and where it sits on the shoulders. Paint this hero's head the "
+    "same size, shape and height as the template's peach head in the matching pose (on the bow sheet, as "
+    "in the template's first pose), the face turned the same way: not smaller, not bigger, not turned "
+    "more toward the viewer. The game puts the player's hairstyle on top, cut to fit that head.\n"
+    "SKIN AND EYES EXACTLY: every skin pixel (face, ears, neck, hands, any bare arm) is one of the four "
+    "skin colours above exactly, as if picked with an eyedropper: no warmer, oranger or pinker peach, no "
+    "in-between shades, no blending into the outline. Irises exactly #3C78D2. Nothing that isn't skin is "
+    "in those colours or close to them (no tan or peach leather, fur or cloth)."
+)
+
+
 def look_cards(w, looks):
     """Four cards (moves and three fight sets) for each look and base."""
     for look in looks:
         for base, tmpl in (("male", "a man"), ("female", "a woman")):
             who = (f"CHARACTER: the hero, {tmpl} of average build in their twenties, wearing the {look} "
                    f"armour look: {LOOK_TEXT[look]}. No cloak, no cape, no hood, no helmet. No class: nothing "
-                   f"that marks a fighter, a mage or an archer beyond the armour.\n{HERO_HEAD}")
+                   f"that marks a fighter, a mage or an archer beyond the armour.\n{HERO_HEAD}\n{LOOK_HEAD}")
             style = STYLE.replace("The same face, hair, colours and clothes as the portrait, in every pose.",
                                   "The same face and clothes in every pose.").replace(
                 "the attached dialogue portrait", "the attached dialogue portrait (style only)")
@@ -494,7 +511,9 @@ def look_cards(w, looks):
                 att += (f" and `{armour}` (design reference only: how the armour is built; it's front-facing "
                         f"on black, so don't copy its pose or background)")
             for sheet in gear_table.LOOK_SHEETS:
-                a = att + ("" if sheet == "moves" else ", and the moves picture once you have it")
+                head = f"{SOURCES}/hero-hair/templates/hero-head-{base}.{'moves' if sheet == 'moves' else 'fight'}.png"
+                a = att + f" and `{head}` (the head's size and place)"
+                a += "" if sheet == "moves" else ", and the moves picture once you have it"
                 w(card(f"{look} look, {base}: {sheet}", a, f"{SOURCES}/looks/look-{look}-{base}.{sheet}.png",
                        prompt(who, BOW_ROD_TEXT if sheet == "fight-bow" else ROD_TEXT, BADGE_TEXT, style,
                               LOOK_SHEET_TEXT[sheet], MAGENTA, AVOID)))
