@@ -305,11 +305,36 @@ def pixelate(rgba, colours, fixed=(), marked=None):
         best = np.where(better, candidate, best)
         best_score = np.where(better, score, best_score)
     best = tidy(best)
+    # Dark pixels (eyes, outlines) and the fixed colours stay as they are.
+    keep = luma < DARK_LUMA
+    keep[first_fixed:] = True
+    best = chunk(best, keep)
     out = np.zeros(best.shape + (4,), np.uint8)
     ok = best >= 0
     out[..., :3][ok] = pal[best[ok]].astype(np.uint8)
     out[..., 3][ok] = 255
     return out
+
+
+def chunk(index, keep):
+    """Makes busy texture a bit chunkier: a pixel that matches none of its four neighbours takes the
+    colour most of its eight neighbours share, if at least three do. tidy only does this when three of
+    the four sides agree, which ChatGPT's finer detail gets past. keep says which colours never change."""
+    h, w = index.shape
+    p = np.pad(index, 1, constant_values=-1)
+    around = [p[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+    alone = index >= 0
+    for side in (p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]):
+        alone &= side != index
+    alone &= ~keep[np.maximum(index, 0)]
+    best = np.full(index.shape, -1, np.int32)
+    most = np.zeros(index.shape, np.int32)
+    for c in around:
+        count = sum((o == c).astype(np.int32) for o in around)
+        better = (c >= 0) & (count > most)
+        best = np.where(better, c, best)
+        most = np.where(better, count, most)
+    return np.where(alone & (most >= 3), best, index)
 
 
 def frame_heads(strip, frames):
