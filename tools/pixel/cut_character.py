@@ -121,6 +121,11 @@ T_KEY = (255, 0, 255)
 MARKER_SPECK = 20
 #: How far round a marker is painted out too, for its blended edge (picture pixels).
 MARKER_EDGE = 2
+#: An iris's size in picture pixels, and how far round it the ring that has to be face reaches.
+EYE_SIZE = (3, 600)
+EYE_RING = 3
+#: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
+EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
 HEAD_ROUND = 3
 #: How far (texels) the talk frame's badge can be from the walking frames' before it's taken as on the wrong arm.
@@ -269,10 +274,12 @@ def place(keyed, masks, per, cols, rows, marks=None):
     return sk.unpremultiply(strip), marked, placements
 
 
-def pixelate(rgba, colours, fixed=(), marked=None):
+def pixelate(rgba, colours, fixed=(), marked=None, wins=()):
     """pixel art at half the size (cut_pixel_room.pixelate's way), with fixed colours: a pixel marked
     with a fixed colour's number is that colour exactly, and the palette's other colours are chosen
-    from the rest, so nothing else ever lands on a fixed one. Returns uint8 RGBA."""
+    from the rest, so nothing else ever lands on a fixed one. wins: the fixed colours (by place in fixed)
+    that take a pixel whenever any of its block is marked with them, after the tidying too: an iris is a
+    pixel or two across, so a majority vote would lose it to the skin round it. Returns uint8 RGBA."""
     h, w = rgba.shape[:2]
     h -= h % ART
     w -= w % ART
@@ -315,6 +322,11 @@ def pixelate(rgba, colours, fixed=(), marked=None):
     keep = luma < DARK_LUMA
     keep[first_fixed:] = True
     best = chunk(best, keep)
+    for k in wins:
+        hit = np.zeros(best.shape, bool)
+        for c in cells:
+            hit |= c == first_fixed + k
+        best = np.where(hit, first_fixed + k, best)
     out = np.zeros(best.shape + (4,), np.uint8)
     ok = best >= 0
     out[..., :3][ok] = pal[best[ok]].astype(np.uint8)
@@ -409,12 +421,13 @@ def frame_heads(strip, frames):
 
 
 def clean_iris(strip, heads, pal_fixed_from):
-    """The iris colour anywhere but in a head goes to the colour round it, so only eyes recolour."""
+    """The iris colour anywhere but where eyes are goes to the colour round it, so only eyes recolour. Eyes
+    sit in the head's upper part: the head box reaches down past the chin, where collars and gems are."""
     fw = FRAME[0]
     iris = (strip[..., 0] == IRIS[0]) & (strip[..., 1] == IRIS[1]) & (strip[..., 2] == IRIS[2]) & (strip[..., 3] > 0)
     allowed = np.zeros(iris.shape, bool)
     for f, (x, y, w, h) in enumerate(heads):
-        allowed[max(0, y - 2):y + h + 2, f * fw + max(0, x - 2):f * fw + x + w + 2] = True
+        allowed[max(0, y - 2):y + int(round(h * EYE_DEPTH)) + 1, f * fw + max(0, x - 2):f * fw + x + w + 2] = True
     stray = iris & ~allowed
     if stray.any():
         # Each stray takes the nearest colour of a pixel that isn't one.
@@ -450,19 +463,35 @@ def hero_marks(picture, keyed, masks):
     alpha = keyed[..., 3] > 0
     skin = skin_marks(rgb, alpha)
     m = skin.copy()
-    # The iris: blue inside each figure's head.
-    for fm in masks:
-        hb = head_box((skin >= 0) & fm)
-        if hb is None:
-            continue
-        hx0, hy0, hx1, hy1 = hb
-        pad = max(4, (hx1 - hx0) // 6)
-        region = np.zeros(alpha.shape, bool)
-        region[max(0, hy0 - pad):hy1 + pad, max(0, hx0 - pad):hx1 + pad] = True
-        r, g, b = (rgb[..., i].astype(int) for i in range(3))
-        blue = (b > r + 40) & (b > g + 12) & region & fm & (skin < 0)
-        m[blue] = len(SKIN)
+    m[eyes_of(rgb, alpha & (skin < 0))] = len(SKIN)
     return m
+
+
+def eyes_of(rgb, where):
+    """The irises: small blue patches ringed mostly by face (skin-coloured or dark outline pixels). The ring
+    is what tells an eye from a blue gem on armour or a blue robe, wherever the head is."""
+    r, g, b = (rgb[..., i].astype(int) for i in range(3))
+    blue = where & (b > r + 40) & (b > g + 12)
+    labels, n = ndi.label(blue, structure=np.ones((3, 3), bool))
+    eyes = np.zeros(blue.shape, bool)
+    if n == 0:
+        return eyes
+    # Skin hue: red over green over blue, but not so yellow as gold or brass trim.
+    facey = (r > 120) & (r - g > 25) & (g > b) & (g - b < 75) & (r - b > 40)
+    dark = (0.299 * r + 0.587 * g + 0.114 * b) < DARK_LUMA
+    for i, sl in enumerate(ndi.find_objects(labels), start=1):
+        y0, x0 = max(0, sl[0].start - EYE_RING), max(0, sl[1].start - EYE_RING)
+        box_ = (slice(y0, sl[0].stop + EYE_RING), slice(x0, sl[1].stop + EYE_RING))
+        one = labels[box_] == i
+        if not EYE_SIZE[0] <= one.sum() <= EYE_SIZE[1]:
+            continue
+        ring = ndi.binary_dilation(one, iterations=EYE_RING) & ~one & ~blue[box_]
+        if not ring.any():
+            continue
+        skin_part = (facey[box_] & ring).sum() / ring.sum()
+        if skin_part >= 0.35 and ((facey[box_] | dark[box_]) & ring).sum() / ring.sum() >= 0.6:
+            eyes[box_] |= one
+    return eyes
 
 
 def cut_figure(ident, paths, kind, table):
@@ -498,7 +527,7 @@ def cut_figure(ident, paths, kind, table):
     work = np.concatenate(strips, axis=1)
     marked = np.concatenate(marks, axis=1)
     fixed = SKIN + [IRIS] if hero else ()
-    strip = pixelate(work, COLOURS, fixed, marked if hero else None)
+    strip = pixelate(work, COLOURS, fixed, marked if hero else None, wins=(len(SKIN),) if hero else ())
     frames = strip.shape[1] // FRAME[0]
     info = {"frames": frames, "sheets": [name for name, *_ in read], "height": tall}
     if hero:
@@ -680,7 +709,7 @@ def cut_look(ident, paths):
                 offhand[-8 + MOVES.index("talk")] = list(offhand[-8]) if offhand[-8] is not None else None
     work = np.concatenate(strips, axis=1)
     marked = np.concatenate(marks_all, axis=1)
-    strip = pixelate(work, COLOURS, SKIN + [IRIS], marked)
+    strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),))
     frames = strip.shape[1] // FRAME[0]
     heads = frame_heads(strip, frames)
     strip = clean_iris(strip, heads, None)

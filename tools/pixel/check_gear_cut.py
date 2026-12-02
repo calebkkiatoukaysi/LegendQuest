@@ -32,6 +32,8 @@ FEET_SRC = CELL_H - 40
 TALL_SRC = 400
 ROD_LONG, ROD_HALF = 130, 5
 LEATHER = (120, 80, 50)
+#: The warmer peach ChatGPT paints the male looks' skin in, light to shade: 35 to 40 off the fixed tones.
+WARM = [(248, 160, 104), (228, 130, 90), (205, 112, 82)]
 CLOTH = (70, 90, 130)
 
 failures = []
@@ -332,6 +334,37 @@ def main():
     wrong = [(f, h) for f, h in enumerate(info["heads"][:16]) if f != 14 and abs(h[0] + h[2] / 2 - head_x) > 3 or abs(h[1] + h[3] / 2 - head_y) > 4]
     check(not wrong, "a fist raised against the head doesn't move the head box (head about %d, %.0f): %s"
           % (head_x, head_y, wrong))
+
+    # A hero as ChatGPT paints the male looks: the face in a warmer peach than the fixed tones, small blue
+    # eyes, hands in the exact tones lower down, and a blue gem on the leather chest.
+    img = blank()
+    for f in range(8):
+        cx, top = (f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC
+        feet = (f // 4) * CELL_H + FEET_SRC
+        disk(img, cx, top + 40, 40, WARM[0])
+        rect(img, cx - 40, top + 45, cx + 40, top + 80, WARM[1])
+        rect(img, cx - 40, top + 62, cx + 40, top + 80, WARM[2])
+        rect(img, cx + 14, top + 32, cx + 19, top + 37, (60, 110, 205))
+        rect(img, cx - 60, top + 80, cx + 60, feet - 150, LEATHER)
+        rect(img, cx - 6, top + 115, cx + 6, top + 127, (40, 90, 220))
+        rect(img, cx - 50, feet - 150, cx - 10, feet, CLOTH)
+        rect(img, cx + 10, feet - 150, cx + 50, feet, CLOTH)
+        disk(img, cx - 70, top + 175, 15, cc.SKIN[1])
+        disk(img, cx + 70, top + 175, 15, cc.SKIN[1])
+        rod(img, cx + 70, top + 175, 60, gt.ROD)
+        disk(img, cx - 62, top + 140, 10, gt.BADGE)
+    save(img, os.path.join(bad, "look-robe-male.moves.png"))
+    strip, info = cc.cut_look("look-robe-male", {"moves": os.path.join(bad, "look-robe-male.moves.png")})
+    iris = ((strip[..., 0] == cc.IRIS[0]) & (strip[..., 1] == cc.IRIS[1]) & (strip[..., 2] == cc.IRIS[2])
+            & (strip[..., 3] > 0))
+    fw = cc.FRAME[0]
+    eyes = [int(iris[:, f * fw:(f + 1) * fw].sum()) for f in range(8)]
+    check(all(eyes), "small blue eyes in an off-tone face come through on every walking frame: %s" % eyes)
+    picture, keyed, masks = cc.read_sheet(os.path.join(bad, "look-robe-male.moves.png"), 4, 2)
+    marks = cc.hero_marks(picture, keyed, masks)
+    gem = [int(marks[int(top) + 121, int(cx)]) for cx, top in
+           (((f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC) for f in range(8))]
+    check(all(m != len(cc.SKIN) for m in gem), "a blue gem on the leather chest isn't marked as an eye: %s" % gem)
 
     print("townsfolk")
     walker = manifest.get("sheets", {}).get("walker")
