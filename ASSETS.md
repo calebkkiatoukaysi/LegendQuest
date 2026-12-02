@@ -8372,8 +8372,8 @@ Content/People/v2/look-chain-female.png - built by tools/pixel/cut_character.py 
 Content/People/v2/look-chain-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-chain-shirt-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-chain-shirt-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-clothes-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-clothes-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
-Content/People/v2/look-hide-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-hide-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-leather-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/look-leather-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
