@@ -99,6 +99,7 @@ public static partial class PeopleSelfTests
         Check("swing-turns", SwingTurns);
         Check("bare-has-no-weapon", BareHasNoWeapon);
         Check("gear-report", GearReportNotes);
+        Check("hair-keeps-face-clear", HairKeepsFaceClear);
 
         PeopleArt.InMemory.Clear();
         PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));

@@ -539,9 +539,11 @@ public static class PeopleArt
         GripPoint?[] grips = Pick(info.Grips, from);
         OffHandPoint?[] offHand = Pick(info.OffHand, from);
 
+        // The face is noted before recolouring, while its skin and eyes are still the fixed colours.
+        (bool[] face, bool[] eyes) = FaceOf(pixels, info.Skin, info.Eyes);
         Recolour(pixels, info.Skin, recipe.Skin, info.Eyes, recipe.Eyes);
         if (recipe.HairId is not null && Pixels("hair-" + recipe.HairId) is (Color[] hair, int hairWidth) && hairWidth == w)
-            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour);
+            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes);
         if (gear.Helm is not null && Pixels(gear.Helm) is (Color[] helm, int helmWidth) && helmWidth == w)
             LayHead(pixels, w, frames, heads, helm, Helms[gear.Helm["helm-".Length..]], null);
 
@@ -624,19 +626,59 @@ public static class PeopleArt
         return (pixels, sheet.Texture.Width);
     }
 
-    /// <summary>Lays a head layer (hair, tinted, or a helmet as painted) on each frame, lined up with the frame's head by the top middle.</summary>
-    private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint)
+    /// <summary>How far across the head box (from the back) the face starts, and how far down the brow is when a frame shows no eyes.</summary>
+    private const float FaceFront = 0.45f, BrowDepth = 0.35f;
+
+    /// <summary>Which pixels of a sheet are its fixed skin tones or eye colour (the face and the eyes), and which are the eyes.</summary>
+    internal static (bool[] Face, bool[] Eyes) FaceOf(Color[] pixels, Color[] fixedSkin, Color[] fixedEyes)
+    {
+        var face = new bool[pixels.Length];
+        var eyes = new bool[pixels.Length];
+        for (int p = 0; p < pixels.Length; p++)
+        {
+            Color c = pixels[p];
+            if (c.A < 255) continue;
+            if (fixedEyes is not null && Array.Exists(fixedEyes, e => e.R == c.R && e.G == c.G && e.B == c.B)) face[p] = eyes[p] = true;
+            else if (fixedSkin is not null && Array.Exists(fixedSkin, s => s.R == c.R && s.G == c.G && s.B == c.B)) face[p] = true;
+        }
+        return (face, eyes);
+    }
+
+    /// <summary>
+    /// Lays a head layer (hair, tinted, or a helmet as painted) on each frame, lined up with the frame's head by
+    /// the top middle. Given the face, hair is left off it: the skin and eyes in the front part of the head
+    /// from the brow down, so a long hairstyle never covers the face. The fringe and the hair at the back stay.
+    /// </summary>
+    private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint,
+        bool[] face = null, bool[] eyes = null)
     {
         for (int f = 0; f < frames && f < layerInfo.Frames; f++)
         {
             Point by = Point.Zero;
+            Rectangle clear = Rectangle.Empty;
             if (heads is not null && layerInfo.Heads is not null && f < heads.Length && f < layerInfo.Heads.Length)
             {
                 Rectangle to = heads[f], from = layerInfo.Heads[f];
                 by = new Point(to.Center.X - from.Center.X, to.Top - from.Top);
+                if (face is not null && to.Width > 0)
+                {
+                    int left = to.X + (int)MathF.Ceiling(to.Width * FaceFront);
+                    int brow = Brow(eyes, width, f, to) ?? to.Y + (int)MathF.Ceiling(to.Height * BrowDepth);
+                    clear = new Rectangle(left, brow, Math.Max(0, to.Right - left), Math.Max(0, to.Bottom - brow));
+                }
             }
-            Lay(pixels, layer, width, _frame, f, by, tint);
+            Lay(pixels, layer, width, _frame, f, by, tint, face, clear);
         }
+    }
+
+    /// <summary>The row above a frame's highest eye pixel inside its head box, or null if it shows no eyes.</summary>
+    private static int? Brow(bool[] eyes, int width, int f, Rectangle head)
+    {
+        if (eyes is null) return null;
+        for (int y = Math.Max(0, head.Y); y < Math.Min(_frame.Y, head.Bottom); y++)
+            for (int x = Math.Max(0, head.X); x < Math.Min(_frame.X, head.Right); x++)
+                if (eyes[y * width + f * _frame.X + x]) return y - 1;
+        return null;
     }
 
     /// <summary>
@@ -688,7 +730,8 @@ public static class PeopleArt
     }
 
     /// <summary>Draws one frame of a layer, offset, over a sheet frame. A grey layer is tinted with the colour; without one it's copied as painted.</summary>
-    private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color? colour)
+    private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color? colour,
+        bool[] keep = null, Rectangle keepIn = default)
     {
         int x0 = f * frame.X;
         for (int y = 0; y < frame.Y; y++)
@@ -698,6 +741,7 @@ public static class PeopleArt
                 if (g.A < 255) continue;
                 int tx = x + by.X, ty = y + by.Y;
                 if (tx < 0 || ty < 0 || tx >= frame.X || ty >= frame.Y) continue;
+                if (keep is not null && keep[ty * width + x0 + tx] && keepIn.Contains(tx, ty)) continue;
                 into[ty * width + x0 + tx] = colour is Color c ? Tint(g, c) : g;
             }
     }
