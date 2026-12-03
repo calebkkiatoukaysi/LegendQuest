@@ -1065,7 +1065,10 @@ def helmet_mask(rgb, template, heads):
     magenta = np.sqrt(((rgb - np.array(T_KEY)) ** 2).sum(axis=2)) < 90
     outside = np.sqrt(((template - np.array(T_KEY)) ** 2).sum(axis=2)) < 30
     differs = np.abs(rgb - template).sum(axis=2) > 45
-    skin = (skin_marks(rgb, ~magenta) >= 0) | (np.sqrt(((rgb - np.array(T_HEAD)) ** 2).sum(axis=2)) < 40)
+    # Only the two light tones count as skin here. A brown leather cap touching the face is near the
+    # deep tones and joins the face's patch, so it was thrown away as skin (helm-cap-female).
+    marks = skin_marks(rgb, ~magenta)
+    skin = (marks == 0) | (marks == 1) | (np.sqrt(((rgb - np.array(T_HEAD)) ** 2).sum(axis=2)) < 40)
     h, w = magenta.shape
     helm = np.zeros((h, w), bool)
     for f, (hx0, hy0, hx1, hy1) in enumerate(heads):
@@ -1213,7 +1216,8 @@ def register(out):
                      "written by tools/pixel/cut_character.py." % MANIFEST)
         for path in sources:
             a.append("%s - %s, made in ChatGPT with built-in image generation (or written by "
-                     "tools/pixel/cut_character.py, for the hair templates). Cut into Content/People/v2."
+                     "tools/pixel/cut_character.py, for the hair templates and the portrait armour offsets). Cut into "
+                     "Content/People/v2."
                      % (sk.relative(path), sk.SUPPLIED))
         a.append(A_END)
     rewrite(ASSETS, A_BEGIN, A_END, a, None)

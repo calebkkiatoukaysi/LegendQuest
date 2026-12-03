@@ -16,6 +16,8 @@ sprites_v2_templates.py):
 - outfits-<base>-<n>.png: four classes' collars and shoulders on the 2 x 2 grey template;
 - armour-hero-<base>-<n>-<k>.png: four looks of armour painted on that hero portrait, 2 x 2 (square, or
   1536 x 1024 which is cropped to the middle square), looks in gear_table.portrait_armour_pictures()'s order.
+  How far each armour layer is moved to fit its portrait is measured once and kept in armour-offsets.json,
+  so repainting a portrait (its hair in greys, 2026-12-02) doesn't move the armour.
 
 Each picture (or each cell, blown back up to the template's size) is converted the way
 tools/pixel/portrait_kit.py converts the cast's portraits, so they match: keyed off the green,
@@ -48,6 +50,8 @@ ROOT = pk.ROOT
 TEMPLATES = os.path.join(ROOT, "tools", "source", "pixel", "templates", "front-facing")
 SOURCES = os.path.join(ROOT, "tools", "source", "pixel", "sprites-v2", "portrait-parts")
 OUT = os.path.join(ROOT, "Content", "People", "v2")
+#: Each armour layer's (dy, dx), measured once by best_offset and kept.
+OFFSETS = "armour-offsets.json"
 PORTRAITS = os.path.join(ROOT, "Content", "Portraits")
 
 SKIN = [(0xF2, 0xC2, 0x9B), (0xD9, 0x9A, 0x6C), (0xB0, 0x6E, 0x4B), (0x7A, 0x45, 0x35)]
@@ -225,6 +229,12 @@ def run(sources=SOURCES, out=OUT, manifest=None, portraits_dir=PORTRAITS):
                  "faces": {}, "layers": []}
     armour_pictures = {"armour-%s-%d" % (p, n): (p, looks) for p, n, looks in gear_table.portrait_armour_pictures()}
     armour = []
+    offsets_path = os.path.join(sources, OFFSETS)
+    offsets = {}
+    if os.path.isfile(offsets_path):
+        with open(offsets_path, encoding="utf-8") as f:
+            offsets = json.load(f)
+    measured = False
     for stale in glob.glob(os.path.join(out, "portrait-*.png")):
         os.remove(stale)
     if not os.path.isdir(sources):
@@ -249,7 +259,11 @@ def run(sources=SOURCES, out=OUT, manifest=None, portraits_dir=PORTRAITS):
                 chin = CHIN_ROW[portrait]
                 for look, cell in zip(looks, cells(load_armour(path), 2)):
                     layer = shrink_cell(cell)
-                    dy, dx = best_offset(layer, neutral, chin)
+                    name = "armour-%s-%s" % (look, portrait)
+                    if name not in offsets:
+                        offsets[name] = [int(v) for v in best_offset(layer, neutral, chin)]
+                        measured = True
+                    dy, dx = offsets[name]
                     layer = moved(layer, dy, dx)
                     layer[:chin] = 0
                     if not (layer[..., 3] > 0).any():
@@ -311,6 +325,10 @@ def run(sources=SOURCES, out=OUT, manifest=None, portraits_dir=PORTRAITS):
         except (ValueError, OSError) as e:
             print("  " + str(e))
             failed.append(stem)
+    if measured:
+        lines = ['  "%s": [%d, %d]' % (name, dy, dx) for name, (dy, dx) in sorted(offsets.items())]
+        with open(offsets_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write("{\n" + ",\n".join(lines) + "\n}\n")
     portraits["layers"].sort()
     if armour:
         portraits["armour"] = sorted(armour)
