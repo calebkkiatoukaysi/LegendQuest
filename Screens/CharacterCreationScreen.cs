@@ -312,13 +312,15 @@ public class CharacterCreationScreen : MenuScreen
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
         }
-        // The finished hero portraits have their own hairstyle, and the sprite's matches it, so the HAIR row
-        // only shows without them (then the portrait is built from layers). A finished portrait with its hair
-        // painted in greys takes any hair colour, and so does the sprite.
+        // The finished hero portraits have their own hairstyle, and the sprite's matches it. With them the HAIR
+        // row picks between the face's own and the hairstyles ChatGPT repainted it with; without them it's
+        // every hairstyle on the layered portrait. A finished portrait with its hair painted in greys takes any
+        // hair colour, and so does the sprite.
         Func<bool> hairRows = () => painted() && !PlayerPortraits.HaveHeroPortraits;
         Func<bool> hairColour = () => painted() && (!PlayerPortraits.HaveHeroPortraits
-            || PlayerPortraits.FaceTakesHairColour(_member.Look.Portrait, PeopleArt.BaseOf(_member)));
+            || PlayerPortraits.FaceTakesHairColour(_member.Look.Portrait, PeopleArt.BaseOf(_member), _member.Look.HairStyle));
         HairRow(hairRows);
+        HeroHairRow(() => painted() && PlayerPortraits.HaveHeroPortraits);
         Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairColour);
         Swatch(1, "SKIN", () => _member.Look.SkinTint, v => _member.Look.SkinTint = v, Swatches.Skin, painted);
         Swatch(1, "EYES", () => _member.Look.EyeTint, v => _member.Look.EyeTint = v, Swatches.Eyes, painted);
@@ -826,6 +828,43 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
+    /// The HAIR row with the finished hero portraits: the face's own hairstyle, then each one its portrait was
+    /// repainted with. Only shows when the face has more than one. The grid shows their portrait with each, and
+    /// is remade when the face changes, since each face has its own.
+    /// </summary>
+    private void HeroHairRow(Func<bool> painted)
+    {
+        IReadOnlyList<string> Styles() => PlayerPortraits.HeroStylesOf(_member.Look.Portrait, PeopleArt.BaseOf(_member));
+        int Get() => Math.Max(0, IndexOf(Styles(), PlayerPortraits.HeroHairStyle(_member)));
+        void Set(int v)
+        {
+            IReadOnlyList<string> styles = Styles();
+            if (styles.Count > 0) _member.Look.HairStyle = styles[LookOptions.Wrap(v, styles.Count)];
+        }
+        MenuEntry row = AddRow(1, "HAIR", () => Styles() is { Count: > 0 } styles ? styles[Get()].ToUpperInvariant() : string.Empty);
+        row.Adjusted += step =>
+        {
+            Set(Get() + step);
+            Refresh();
+        };
+        _shownWhen[row] = () => painted() && Styles().Count > 1;
+        _heroHairGrid = () =>
+        {
+            IReadOnlyList<string> styles = Styles();
+            _details[row] = new Detail(styles.Count, Get, v =>
+            {
+                Set(v);
+                Refresh();
+            }, FaceCell, (batch, box, index, alpha) => DrawPortraitWith(batch, box, alpha, look => look.HairStyle = styles[index]),
+                index => styles[index].ToUpperInvariant());
+        };
+        _heroHairGrid();
+    }
+
+    /// <summary>Remakes the hero HAIR row's grid for the face they have now.</summary>
+    private Action _heroHairGrid;
+
+    /// <summary>
     /// An EXTRAS row for one kind of extra (PartCatalog.ExtraKinds): none or any painted one, by its card
     /// name; the grid shows them wearing each. Men-only kinds (beards) only show with a male face.
     /// </summary>
@@ -1168,6 +1207,7 @@ public class CharacterCreationScreen : MenuScreen
     {
         if (page != _page || _rowAt.Count == 0) _rowsClock = 0f;
         _page = page;
+        _heroHairGrid?.Invoke();
         MenuEntries.Clear();
         _rowAt.Clear();
         foreach (MenuEntry tab in _tabs) MenuEntries.Add(tab);
@@ -1264,18 +1304,13 @@ public class CharacterCreationScreen : MenuScreen
         return (onBase == "female" ? PlayerPortraits.HeroPortraitsPerBase : 0) + n - 1;
     }
 
-    /// <summary>FACE row names: MAN 1 to 6, then WOMAN 1 to 6, each with its portrait's hairstyle when it has one.</summary>
+    /// <summary>FACE row names: MAN 1 to 6, then WOMAN 1 to 6. The HAIR row names the hairstyle.</summary>
     private static IReadOnlyList<string> PortraitNames()
     {
         var names = new List<string>();
         int men = 0, women = 0;
         foreach (string face in PlayerPortraits.HeroFaces)
-        {
-            bool man = face[5] == 'm';
-            string name = man ? "MAN " + ++men : "WOMAN " + ++women;
-            string style = PlayerPortraits.HeroHairStyleOf(face, man ? "male" : "female");
-            names.Add(style is null ? name : $"{name} - {style.ToUpperInvariant()}");
-        }
+            names.Add(face[5] == 'm' ? "MAN " + ++men : "WOMAN " + ++women);
         return names;
     }
 

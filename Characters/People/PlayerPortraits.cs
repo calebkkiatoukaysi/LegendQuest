@@ -74,6 +74,40 @@ public static class PlayerPortraits
         return $"hero-{onBase}-{index % HeroPortraitsPerBase + 1}";
     }
 
+    /// <summary>The finished hero portrait for a face and a hairstyle: the face's own, or its repaint with that
+    /// hairstyle (hero-male-1-braid) if ChatGPT painted one.</summary>
+    public static string HeroPortraitOf(string portrait, string onBase, string style)
+    {
+        string hero = HeroPortraitOf(portrait, onBase);
+        return style is { Length: > 0 } && HasHero($"{hero}-{style}") ? $"{hero}-{style}" : hero;
+    }
+
+    /// <summary>A party member's finished hero portrait, with their hairstyle if it's painted for their face.</summary>
+    public static string HeroPortrait(PartyMember member) =>
+        HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member), member.Look?.HairStyle);
+
+    /// <summary>The portrait a hairstyle repaint was made from (hero-male-1 for hero-male-1-braid). Its armour
+    /// and painted hair colour are the repaint's too.</summary>
+    public static string HeroBaseOf(string hero) =>
+        hero is not null && hero.Split('-').Length > 3 ? hero[..hero.LastIndexOf('-')] : hero;
+
+    /// <summary>The hairstyles a face's finished portrait comes in: its own first, then each repaint. Empty if there's no portrait.</summary>
+    public static IReadOnlyList<string> HeroStylesOf(string portrait, string onBase)
+    {
+        var styles = new List<string>();
+        if (HeroHairStyleOf(portrait, onBase, null) is not string own) return styles;
+        styles.Add(own);
+        string hero = HeroPortraitOf(portrait, onBase);
+        foreach (string style in PeopleArt.Hairstyles)
+            if (style != own && HasHero($"{hero}-{style}")) styles.Add(style);
+        return styles;
+    }
+
+    /// <summary>Whether a finished hero portrait is there, painted in memory or loaded from Content. The list in
+    /// portraits.json is asked first, so a missing one isn't a failed load every frame.</summary>
+    private static bool HasHero(string hero) => InMemoryHeroes.ContainsKey(hero)
+        || (Components.PortraitKit.RowsOf(hero) is not null && PeopleArt.LoadPortrait(hero) is not null);
+
     /// <summary>The hairstyle painted on each hero portrait, 1 to 6 (tools/pixel/sprites_v2_prompts.py's HERO_PORTRAITS).</summary>
     private static readonly string[] MaleHair = { "tousled", "cropped", "long", "tail", "braid", "tousled" };
     private static readonly string[] FemaleHair = { "long", "braid", "tail", "tousled", "cropped", "long" };
@@ -103,13 +137,15 @@ public static class PlayerPortraits
     public static bool HaveHeroPortraits => PeopleArt.LoadPortrait("hero-male-1") is not null;
 
     /// <summary>The hairstyle of a hero's finished portrait, so their sprite's hair matches it; null if there's no portrait.</summary>
-    public static string HeroHairStyle(PartyMember member) => HeroHairStyleOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
+    public static string HeroHairStyle(PartyMember member) => HeroHairStyleOf(member.Look?.Portrait, PeopleArt.BaseOf(member), member.Look?.HairStyle);
 
-    /// <summary>The hairstyle of the finished portrait a face picks, or null if there's no portrait.</summary>
-    public static string HeroHairStyleOf(string portrait, string onBase)
+    /// <summary>The hairstyle of the finished portrait a face and hairstyle pick (the face's own if that
+    /// hairstyle isn't painted for it), or null if there's no portrait.</summary>
+    public static string HeroHairStyleOf(string portrait, string onBase, string style = null)
     {
         string hero = HeroPortraitOf(portrait, onBase);
-        if (PeopleArt.LoadPortrait(hero) is null) return null;
+        if (!HasHero(hero)) return null;
+        if (HeroPortraitOf(portrait, onBase, style) != hero) return style;
         int n = int.Parse(hero[(hero.LastIndexOf('-') + 1)..], System.Globalization.CultureInfo.InvariantCulture);
         return (onBase == "female" ? FemaleHair : MaleHair)[n - 1];
     }
@@ -132,16 +168,17 @@ public static class PlayerPortraits
     }
 
     /// <summary>Whether a face picks a finished portrait whose hair takes any colour.</summary>
-    public static bool FaceTakesHairColour(string portrait, string onBase) => TakesHairColour(HeroPortraitOf(portrait, onBase));
+    public static bool FaceTakesHairColour(string portrait, string onBase, string style = null) =>
+        TakesHairColour(HeroPortraitOf(portrait, onBase, style));
 
     /// <summary>The colour of a hero's hair, for the portrait and the sprite: the player's pick if their portrait
     /// takes it, else as the portrait was painted. Null if there's no finished portrait.</summary>
     public static Color? HeroHairColour(PartyMember member)
     {
-        string hero = HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
-        if (!InMemoryHeroes.ContainsKey(hero) && PeopleArt.LoadPortrait(hero) is null) return null;
+        string hero = HeroPortrait(member);
+        if (!HasHero(hero)) return null;
         if (TakesHairColour(hero) && Swatches.Pick(Swatches.Hair, member.Look?.HairTint ?? 0) is Color picked) return picked;
-        return PaintedHair.TryGetValue(hero, out Color painted) ? painted : Swatches.Hair[1].Colour;
+        return PaintedHair.TryGetValue(HeroBaseOf(hero), out Color painted) ? painted : Swatches.Hair[1].Colour;
     }
 
     private static bool IsHairGrey(Color c)
@@ -230,7 +267,7 @@ public static class PlayerPortraits
         // A finished hero portrait has its own face, hair and clothes, so those layers and the beard
         // are skipped. Hair painted in the greys is tinted to the hero's hair colour. Its armour goes
         // on below the chin.
-        string hero = HeroPortraitOf(look.Portrait, onBase);
+        string hero = HeroPortrait(member);
         string[] finishedRows = InMemoryHeroes.TryGetValue(hero, out var painted) ? painted.Rows
             : PeopleArt.LoadPortrait(hero) is not null ? Components.PortraitKit.RowsOf(hero) : null;
         bool whole = finishedRows is not null;
@@ -242,7 +279,7 @@ public static class PlayerPortraits
             hairLayer = null;
             outfit = null;
             beard = null;
-            armour = ArmourOf(member, hero, Listed(parts, "armour"));
+            armour = ArmourOf(member, HeroBaseOf(hero), Listed(parts, "armour"));
             rows.AddRange(finishedRows);
         }
         else

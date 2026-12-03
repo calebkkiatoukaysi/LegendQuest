@@ -404,6 +404,7 @@ public static partial class PeopleSelfTests
         Check("hide-helm-no-hat", HideHelmNoHat);
         Check("armour-change-redraws", ArmourChangeRedraws);
         Check("grey-hair-takes-colour", GreyHairTakesColour);
+        Check("hairstyle-repaint", HairstyleRepaint);
 
         PeopleArt.InMemory.Clear();
         PlayerPortraits.InMemoryHeroes.Clear();
@@ -459,6 +460,33 @@ public static partial class PeopleSelfTests
         // Without grey hair the portrait keeps its painted colour, and so does the sprite.
         PaintPortraits($"armour-chain-{id}");
         if (PlayerPortraits.HeroHairColour(hero) == pick) return "a portrait without grey hair took the picked colour";
+        return null;
+    }
+
+    private static string HairstyleRepaint()
+    {
+        PartyMember hero = PortraitHero("chain-mail", null);
+        string id = Finished(hero);
+        PaintPortraits($"armour-chain-{id}");
+        string own = PlayerPortraits.HeroHairStyle(hero);
+        string other = Array.Find(PeopleArt.Hairstyles, s => s != own), missing = Array.FindLast(PeopleArt.Hairstyles, s => s != own && s != other);
+        // The repaint: the same portrait with its own tone, so it shows which sheet was used.
+        var repaint = new Color[Grid * Grid * FaceRows.Length];
+        Array.Fill(repaint, LeatherTone);
+        PlayerPortraits.InMemoryHeroes[$"{id}-{other}"] = (repaint, Grid, FaceRows);
+
+        IReadOnlyList<string> styles = PlayerPortraits.HeroStylesOf(hero.Look.Portrait, PeopleArt.BaseOf(hero));
+        if (styles.Count != 2 || styles[0] != own || styles[1] != other) return $"the face's hairstyles are {string.Join(", ", styles)}";
+        hero.Look.HairStyle = other;
+        PlayerPortraits.PortraitRecipe recipe = PlayerPortraits.Recipe(hero);
+        if (recipe.Sheet != $"{id}-{other}") return $"picking {other} uses {recipe.Sheet}";
+        if (PlayerPortraits.HeroHairStyle(hero) != other) return "the sprite's hair doesn't follow the repaint";
+        // The repaint wears its portrait's armour.
+        PlayerPortraits.Painted built = PlayerPortraits.Paint(recipe);
+        if (Face(built, 0, 3, 7) != ChainTone || Face(built, 0, 3, 2) != LeatherTone) return "the repaint isn't drawn with its portrait's armour";
+        // A hairstyle with no repaint keeps the face's own portrait and hair.
+        hero.Look.HairStyle = missing;
+        if (PlayerPortraits.Recipe(hero).Sheet != id || PlayerPortraits.HeroHairStyle(hero) != own) return $"{missing}, not painted, doesn't fall back to the face's own";
         return null;
     }
 
