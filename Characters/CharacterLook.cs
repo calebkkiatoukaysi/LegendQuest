@@ -70,6 +70,12 @@ public class CharacterLook
     public string HairPart { get; set; }
 
     /// <summary>
+    /// Hairstyle for the painted hero (PeopleArt.Hairstyles), on both the sprite and the portrait.
+    /// Empty means bald. Null uses HairPart, for older saves.
+    /// </summary>
+    public string HairStyle { get; set; }
+
+    /// <summary>
     /// Chosen extras by kind (see PartCatalog.ExtraKinds): extra id, or empty for none. Kinds not in
     /// here use the recipe's. Null means all come from the recipe.
     /// </summary>

@@ -11,8 +11,9 @@ namespace LegendQuest.Characters;
 /// ChatGPT's portrait parts on the front-facing templates (docs/characters-for-ChatGPT.md §7,
 /// converted by tools/pixel/cut_portrait_parts.py). Layers: the face's thirteen expressions with
 /// their skin and eyes, their class's collar and shoulders, hairstyle and beard tinted to their
-/// hair color, any hat, and ancestry ears or horns. A finished hero portrait gets its armour look
-/// below the chin (portrait-armour-&lt;look&gt;-&lt;portrait&gt;) and its helmet's hat.
+/// hair color, any hat, and ancestry ears or horns. Their armour look goes below the chin
+/// (portrait-armour-&lt;look&gt;-&lt;portrait&gt;, painted for each of the twelve hero portraits)
+/// in place of the collar.
 /// </summary>
 /// <remarks>
 /// Each look's portrait is made once and cached: a sheet with one 96 x 96 face per expression, in
@@ -41,7 +42,7 @@ public static class PlayerPortraits
         ["helm-cap"] = "cap",
     };
 
-    /// <summary>Finished hero portraits per base (hero-male-1 to 6, hero-female-1 to 6).</summary>
+    /// <summary>Hero portraits per base the armour layers were painted for (hero-male-1 to 6, hero-female-1 to 6).</summary>
     public const int HeroPortraitsPerBase = 6;
 
     /// <summary>The faces the creation screen offers: the first six men's and women's, one per hero portrait.</summary>
@@ -60,7 +61,7 @@ public static class PlayerPortraits
         }
     }
 
-    /// <summary>The finished hero portrait a face picks: its place among its base's faces, wrapped to six.</summary>
+    /// <summary>The hero portrait a face's armour layers belong to: its place among its base's faces, wrapped to six.</summary>
     public static string HeroPortraitOf(string portrait, string onBase)
     {
         string prefix = onBase == "female" ? "face-f" : "face-m";
@@ -72,57 +73,6 @@ public static class PlayerPortraits
             seen++;
         }
         return $"hero-{onBase}-{index % HeroPortraitsPerBase + 1}";
-    }
-
-    /// <summary>The hairstyle painted on each hero portrait, 1 to 6 (tools/pixel/sprites_v2_prompts.py's HERO_PORTRAITS).</summary>
-    private static readonly string[] MaleHair = { "tousled", "cropped", "long", "tail", "braid", "tousled" };
-    private static readonly string[] FemaleHair = { "long", "braid", "tail", "tousled", "cropped", "long" };
-
-    private static readonly Dictionary<string, Color?> HairColours = new(StringComparer.Ordinal);
-
-    /// <summary>Whether the finished hero portraits are in, so the portrait decides the hair.</summary>
-    public static bool HaveHeroPortraits => PeopleArt.LoadPortrait("hero-male-1") is not null;
-
-    /// <summary>The hairstyle of a hero's finished portrait, so their sprite's hair matches it; null if there's no portrait.</summary>
-    public static string HeroHairStyle(PartyMember member)
-    {
-        string onBase = PeopleArt.BaseOf(member);
-        string hero = HeroPortraitOf(member.Look?.Portrait, onBase);
-        if (PeopleArt.LoadPortrait(hero) is null) return null;
-        int n = int.Parse(hero[(hero.LastIndexOf('-') + 1)..], System.Globalization.CultureInfo.InvariantCulture);
-        return (onBase == "female" ? FemaleHair : MaleHair)[n - 1];
-    }
-
-    /// <summary>The average hair color on a hero's finished portrait (the top of the neutral face, not skin), or null.</summary>
-    public static Color? HeroHairColour(PartyMember member)
-    {
-        string hero = HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
-        if (HairColours.TryGetValue(hero, out Color? known)) return known;
-        Color? found = null;
-        if (PeopleArt.LoadPortrait(hero) is Texture2D sheet)
-        {
-            int grid = sheet.Width, rows = grid / 3;
-            var pixels = new Color[grid * rows];
-            sheet.GetData(0, new Rectangle(0, 0, grid, rows), pixels, 0, pixels.Length);
-            long r = 0, g = 0, b = 0, count = 0;
-            foreach (Color c in pixels)
-            {
-                if (c.A < 255) continue;
-                bool skin = c.R > 165 && c.G > 95 && c.R > c.G && c.G > c.B && c.R - c.B > 45;
-                if (skin) continue;
-                r += c.R;
-                g += c.G;
-                b += c.B;
-                count++;
-            }
-            // The average includes the dark outline, so it's brightened to the hair's main tone, which is
-            // what the sprite's hair layer is tinted to (PeopleArt.Tint).
-            const float Brighten = 1.3f;
-            if (count > 0)
-                found = new Color(Math.Min(255, (int)(r / count * Brighten)), Math.Min(255, (int)(g / count * Brighten)), Math.Min(255, (int)(b / count * Brighten)));
-        }
-        HairColours[hero] = found;
-        return found;
     }
 
     private static readonly Dictionary<string, (Texture2D Sheet, string[] Rows)> Made = new(StringComparer.Ordinal);
@@ -145,13 +95,9 @@ public static class PlayerPortraits
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PartyMember, Remembered> Last = new();
 
-    /// <summary>Finished hero portraits the self-tests paint in memory, with their rows. Looked at before Content/Portraits.</summary>
-    internal static readonly Dictionary<string, (Color[] Pixels, int Width, string[] Rows)> InMemoryHeroes = new(StringComparer.Ordinal);
-
     /// <summary>What a portrait is made from: the face sheet and its rows, the colours, the layers laid on it in order, and the cache key.</summary>
-    /// <param name="Sheet">The finished hero portrait (hero-female-3), or the face part (portrait-face-bright-female).</param>
-    /// <param name="Whole">Whether it's a finished hero portrait.</param>
-    internal sealed record PortraitRecipe(string Sheet, bool Whole, string[] Rows, Color? Skin, Color? Eyes, Color Hair, (string Name, bool Grey)[] Layers, string Key);
+    /// <param name="Sheet">The face part (portrait-face-bright-female).</param>
+    internal sealed record PortraitRecipe(string Sheet, string[] Rows, Color? Skin, Color? Eyes, Color Hair, (string Name, bool Grey)[] Layers, string Key);
 
     /// <summary>A portrait sheet's pixels, one face per row, before it becomes a texture.</summary>
     internal sealed record Painted(Color[] Pixels, int Width, int Height, string[] Rows);
@@ -195,44 +141,29 @@ public static class PlayerPortraits
                     hairLayer = l;
                     break;
                 }
-        string beard = BeardOf(look);
+        string beard = onBase == "male" ? BeardOf(look) : null;
         string people = PeopleOf(look, onBase);
         string outfit = $"outfit-{PeopleArt.ClassCode(member.Class)}-{onBase}";
-        string armour = null;
-
-        // A finished hero portrait has its own face, hair and clothes, so those layers and the beard
-        // are skipped. Its hair stays as painted: ChatGPT's greys aren't clean enough to recolor.
-        // Its armour goes on below the chin.
-        string hero = HeroPortraitOf(look.Portrait, onBase);
-        string[] finishedRows = InMemoryHeroes.TryGetValue(hero, out var painted) ? painted.Rows
-            : PeopleArt.LoadPortrait(hero) is not null ? Components.PortraitKit.RowsOf(hero) : null;
-        bool whole = finishedRows is not null;
+        // The armour was painted for the twelve hero portraits; the face's place among its base's faces
+        // picks which. It covers the collar, so the class outfit only goes on with no armour.
+        string armour = ArmourOf(member, HeroPortraitOf(look.Portrait, onBase), Listed(parts, "armour"));
+        if (armour is not null) outfit = null;
         var rows = new List<string>();
-        if (whole)
-        {
-            face = hero;
-            hairLayer = null;
-            outfit = null;
-            beard = null;
-            armour = ArmourOf(member, hero, Listed(parts, "armour"));
-            rows.AddRange(finishedRows);
-        }
-        else
-            foreach (JsonElement r in rowList.EnumerateArray()) rows.Add(r.GetString());
+        foreach (JsonElement r in rowList.EnumerateArray()) rows.Add(r.GetString());
 
         // Each layer over every expression: collar, armour, hair, beard, hat, ears or horns.
         var laid = new List<(string, bool)>();
         foreach ((string name, bool grey) in new[] { (outfit, false), (armour, false), (hairLayer, true), (beard, true), (hat, false), (people, false) })
             if (name is not null && (name == armour || layers.Contains(name))) laid.Add((name, grey));
         string key = string.Join("|", face, onBase, Swatches.Hex(skin), Swatches.Hex(eyes), Swatches.Hex(hair), hairLayer, beard, people, outfit, hat, armour);
-        return new PortraitRecipe(whole ? hero : $"portrait-face-{face}-{onBase}", whole, rows.ToArray(), skin, eyes, hair, laid.ToArray(), key);
+        return new PortraitRecipe($"portrait-face-{face}-{onBase}", rows.ToArray(), skin, eyes, hair, laid.ToArray(), key);
     }
 
     /// <summary>Builds a portrait's pixels from a recipe, or null if its face sheet isn't there.</summary>
     internal static Painted Paint(PortraitRecipe recipe)
     {
         if (PeopleArt.Portraits is not JsonElement parts) return null;
-        (Color[] Pixels, int Width)? face = recipe.Whole ? Finished(recipe.Sheet) : Pixels(recipe.Sheet);
+        (Color[] Pixels, int Width)? face = Pixels(recipe.Sheet);
         if (face is not (Color[] from, int grid)) return null;
         Color[] pixels = (Color[])from.Clone();
         Color[] fixedSkin = parts.TryGetProperty("skin", out JsonElement s) ? PeopleArt.Colours(s) : null;
@@ -256,7 +187,7 @@ public static class PlayerPortraits
         return new Painted(pixels, grid, pixels.Length / grid, recipe.Rows);
     }
 
-    /// <summary>The armour on a finished hero portrait: the worn look's, else the first look painted for that portrait, like the sprite. Null if none is.</summary>
+    /// <summary>The armour for a hero portrait: the worn look's, else the first look painted for that portrait, like the sprite. Null if none is.</summary>
     /// <param name="member">Who.</param>
     /// <param name="hero">Their finished portrait (hero-female-3).</param>
     /// <param name="painted">The armour layers in people.json (armour-chain-hero-female-3).</param>
@@ -284,10 +215,6 @@ public static class PlayerPortraits
         if (PeopleArt.InMemory.TryGetValue(name, out (Color[] Pixels, int Width) painted)) return painted;
         return Read(PeopleArt.Load(name));
     }
-
-    /// <summary>A finished hero portrait's pixels and width, or null.</summary>
-    private static (Color[] Pixels, int Width)? Finished(string hero) =>
-        InMemoryHeroes.TryGetValue(hero, out var painted) ? (painted.Pixels, painted.Width) : Read(PeopleArt.LoadPortrait(hero));
 
     private static (Color[] Pixels, int Width)? Read(Texture2D texture)
     {

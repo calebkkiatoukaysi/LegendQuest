@@ -425,19 +425,19 @@ public partial class LegendQuestGame
         }
 
         c.ProofPage(1);
-        int faces = c.ProofOptionCount(c.ProofFindRow("PORTRAIT"));
-        for (int face = 1; face < faces; face++)
+        int faces = c.ProofOptionCount(c.ProofFindRow("FACE"));
+        for (int face = 0; face < faces; face++)
         {
-            c.ProofPick(c.ProofFindRow("PORTRAIT"), face);
+            c.ProofPick(c.ProofFindRow("FACE"), face);
             yield return $"face-{face:00}.png";
         }
 
-        // One male and one female face. The male faces are the first half of the painted ones.
-        int men = (faces - 1) / 2;
+        // One male and one female face. The male faces are the first half.
+        int men = faces / 2;
         foreach ((int face, string who) in new[] { (Math.Min(3, men), "m"), (men + Math.Min(3, faces - 1 - men), "f") })
         {
             c.ProofPage(1);
-            c.ProofPick(c.ProofFindRow("PORTRAIT"), face);
+            c.ProofPick(c.ProofFindRow("FACE"), face);
             int hairs = c.ProofOptionCount(c.ProofFindRow("HAIR"));
             for (int hair = 0; hair < hairs; hair++)
             {
@@ -445,7 +445,7 @@ public partial class LegendQuestGame
                 yield return $"hair-{who}-{hair:00}.png";
             }
             c.ProofPick(c.ProofFindRow("HAIR"), Math.Min(12, hairs - 1));
-            foreach (string label in new[] { "SKIN", "HAIR DYE", "EYES" })
+            foreach (string label in new[] { "SKIN", "HAIR COLOUR", "EYES" })
             {
                 int swatches = c.ProofOptionCount(c.ProofFindRow(label));
                 for (int swatch = 1; swatch < swatches; swatch++)
@@ -473,18 +473,18 @@ public partial class LegendQuestGame
 
         // A bearded man with an earring, then a female face picked: the beard goes, the earring stays.
         c.ProofPage(1);
-        c.ProofPick(c.ProofFindRow("PORTRAIT"), Math.Min(5, men));
+        c.ProofPick(c.ProofFindRow("FACE"), Math.Min(5, men));
         c.ProofPage(2);
         c.ProofPick(c.ProofFindRow("BEARD"), 8);
         c.ProofPick(c.ProofFindRow("EARRINGS"), 2);
         yield return "edge-bearded-man.png";
         c.ProofPage(1);
-        c.ProofPick(c.ProofFindRow("PORTRAIT"), men + 2);
+        c.ProofPick(c.ProofFindRow("FACE"), men + 2);
         yield return "edge-then-woman-look.png";
         c.ProofPage(2);
         yield return "edge-then-woman-extras.png";
         c.ProofPage(1);
-        c.ProofPick(c.ProofFindRow("PORTRAIT"), Math.Min(5, men));
+        c.ProofPick(c.ProofFindRow("FACE"), Math.Min(5, men));
         c.ProofPage(2);
         yield return "edge-back-to-man-extras.png";
         c.ProofPick(c.ProofFindRow("BEARD"), 0);

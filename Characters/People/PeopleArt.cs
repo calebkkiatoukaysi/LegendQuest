@@ -97,6 +97,9 @@ public static class PeopleArt
         "long", "tail", "tousled", "cropped", "tail", "tail", "long", "braid", "long", "long",
     };
 
+    /// <summary>The five hero hairstyles the creation screen offers, in its order.</summary>
+    public static readonly string[] Hairstyles = { "cropped", "tousled", "long", "tail", "braid" };
+
     private sealed class Tag
     {
         public string Id;
@@ -344,9 +347,10 @@ public static class PeopleArt
         return Sheets.ContainsKey(id) ? id : null;
     }
 
-    /// <summary>A party member's hair part as a hero hairstyle, or null for none (bald or a hood).</summary>
+    /// <summary>A party member's hero hairstyle, or null for bald. Older saves only have a hair part.</summary>
     public static string HairStyleOf(CharacterLook look)
     {
+        if (look?.HairStyle is string style) return style.Length == 0 ? null : style;
         string part = look?.HairPart;
         if (part == string.Empty) return null;
         if (part is not null && part.StartsWith("hair-", StringComparison.Ordinal) &&
@@ -433,7 +437,7 @@ public static class PeopleArt
         CharacterLook l = member.Look ?? new CharacterLook();
         string extras = l.Extras is null ? "" : string.Join(",", l.Extras);
         string Layer(EquipmentSlot slot) => member.WornIn(slot)?.Layer ?? "-";
-        return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras,
+        return string.Join("|", member.Class, l.Ancestry, l.Lineage, l.Portrait, l.HairPart, HairStyleOf(l) ?? "bald", l.SkinTint, l.HairTint, l.EyeTint, l.HideHelm, extras,
             Layer(EquipmentSlot.Head), Layer(EquipmentSlot.Body), Layer(EquipmentSlot.MainHand), Layer(EquipmentSlot.OffHand), member.Pronouns);
     }
 
@@ -467,9 +471,9 @@ public static class PeopleArt
         CharacterLook look = member.Look ?? new CharacterLook();
         Color? skin = Swatches.Pick(Swatches.Skin, look.SkinTint);
         Color? eyes = Swatches.Pick(Swatches.Eyes, look.EyeTint);
-        // With a finished portrait, the hair matches it: its style and its color.
-        Color hairColour = PlayerPortraits.HeroHairColour(member) ?? Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
-        string style = gear.Hair ? PlayerPortraits.HeroHairStyle(member) ?? HairStyleOf(look) : null;
+        // The same hairstyle and colour as their portrait.
+        Color hairColour = Swatches.Pick(Swatches.Hair, look.HairTint) ?? Swatches.Hair[1].Colour;
+        string style = gear.Hair ? HairStyleOf(look) : null;
         string hairId = style is null ? null : $"{style}-{BaseOf(member)}";
         if (hairId is not null && !Hairs.ContainsKey(hairId)) hairId = AnyHair(BaseOf(member));
         float share = look.Ancestry switch { Ancestry.Stoneborn => StoneShare, Ancestry.Hearthling => HearthShare, _ => 1f };
@@ -541,9 +545,10 @@ public static class PeopleArt
 
         // The face is noted before recolouring, while its skin and eyes are still the fixed colours.
         (bool[] face, bool[] eyes) = FaceOf(pixels, info.Skin, info.Eyes);
+        byte[] tones = TonesOf(pixels, info.Skin);
         Recolour(pixels, info.Skin, recipe.Skin, info.Eyes, recipe.Eyes);
         if (recipe.HairId is not null && Pixels("hair-" + recipe.HairId) is (Color[] hair, int hairWidth) && hairWidth == w)
-            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes);
+            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes, tones);
         if (gear.Helm is not null && Pixels(gear.Helm) is (Color[] helm, int helmWidth) && helmWidth == w)
             LayHead(pixels, w, frames, heads, helm, Helms[gear.Helm["helm-".Length..]], null);
 
@@ -629,6 +634,12 @@ public static class PeopleArt
     /// <summary>How far across the head box (from the back) the face starts, and how far down the brow is when a frame shows no eyes.</summary>
     private const float FaceFront = 0.45f, BrowDepth = 0.35f;
 
+    /// <summary>How far down from the top of the head the hairline is at the front, as a share of the head's width.</summary>
+    private const float CrownFront = 0.3f;
+
+    /// <summary>The hair grey that bare crown skin turns into, for each fixed skin tone, lightest first (hair layers use 60 to 230).</summary>
+    private static readonly byte[] CrownGreys = { 150, 110, 60, 60 };
+
     /// <summary>Which pixels of a sheet are its fixed skin tones or eye colour (the face and the eyes), and which are the eyes.</summary>
     internal static (bool[] Face, bool[] Eyes) FaceOf(Color[] pixels, Color[] fixedSkin, Color[] fixedEyes)
     {
@@ -644,6 +655,25 @@ public static class PeopleArt
         return (face, eyes);
     }
 
+    /// <summary>Which fixed skin tone each pixel is, 1 for the lightest, or 0 for none.</summary>
+    internal static byte[] TonesOf(Color[] pixels, Color[] fixedSkin)
+    {
+        var tones = new byte[pixels.Length];
+        if (fixedSkin is null) return tones;
+        for (int p = 0; p < pixels.Length; p++)
+        {
+            Color c = pixels[p];
+            if (c.A < 255) continue;
+            for (int i = 0; i < fixedSkin.Length; i++)
+                if (c.R == fixedSkin[i].R && c.G == fixedSkin[i].G && c.B == fixedSkin[i].B)
+                {
+                    tones[p] = (byte)(i + 1);
+                    break;
+                }
+        }
+        return tones;
+    }
+
     /// <summary>Whether a colour is one of these, ignoring alpha. None given is never.</summary>
     private static bool SameColour(Color c, Color[] colours)
     {
@@ -657,14 +687,18 @@ public static class PeopleArt
     /// Lays a head layer (hair, tinted, or a helmet as painted) on each frame, lined up with the frame's head by
     /// the top middle. Given the face, hair is left off it: the skin and eyes in the front part of the head
     /// from the brow down, so a long hairstyle never covers the face. The fringe and the hair at the back stay.
+    /// The hair was cut on one hero's head, so on a bigger head it can leave bare skin on top: given the
+    /// skin tones, that crown takes the hair colour, shade for shade.
     /// </summary>
     private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint,
-        bool[] face = null, bool[] eyes = null)
+        bool[] face = null, bool[] eyes = null, byte[] tones = null)
     {
+        var crown = new List<(int At, Color Was, byte Tone)>();
         for (int f = 0; f < frames && f < layerInfo.Frames; f++)
         {
             Point by = Point.Zero;
             Rectangle clear = Rectangle.Empty;
+            crown.Clear();
             if (heads is not null && layerInfo.Heads is not null && f < heads.Length && f < layerInfo.Heads.Length)
             {
                 Rectangle to = heads[f], from = layerInfo.Heads[f];
@@ -674,9 +708,41 @@ public static class PeopleArt
                     int left = to.X + (int)MathF.Ceiling(to.Width * FaceFront);
                     int brow = Brow(eyes, width, f, to) ?? to.Y + (int)MathF.Ceiling(to.Height * BrowDepth);
                     clear = new Rectangle(left, brow, Math.Max(0, to.Right - left), Math.Max(0, to.Bottom - brow));
+                    // A lying head's box is wider than tall and has no top to speak of, so it's left alone.
+                    if (tones is not null && tint is not null && to.Width * 4 <= to.Height * 5)
+                        Crown(pixels, tones, width, f, to, left, brow, crown);
                 }
             }
             Lay(pixels, layer, width, _frame, f, by, tint, face, clear);
+            // What the hair didn't cover is still the colour it was.
+            foreach ((int at, Color was, byte tone) in crown)
+                if (pixels[at] == was)
+                {
+                    byte grey = CrownGreys[Math.Min(tone, CrownGreys.Length) - 1];
+                    pixels[at] = Tint(new Color(grey, grey, grey), tint.Value);
+                }
+        }
+    }
+
+    /// <summary>
+    /// The skin on top of a frame's head: in each column of the head box, from the first painted pixel down
+    /// to the brow at the back of the head, or only to the hairline at the front.
+    /// </summary>
+    private static void Crown(Color[] pixels, byte[] tones, int width, int f, Rectangle head, int front, int brow, List<(int, Color, byte)> into)
+    {
+        int x0 = f * _frame.X, hairline = (int)MathF.Ceiling(head.Width * CrownFront);
+        for (int x = Math.Max(0, head.X); x < Math.Min(_frame.X, head.Right); x++)
+        {
+            int top = -1;
+            for (int y = Math.Max(0, head.Y - 3); y < Math.Min(_frame.Y, brow) && top < 0; y++)
+                if (pixels[y * width + x0 + x].A > 0) top = y;
+            if (top < 0) continue;
+            int end = Math.Min(brow, x >= front ? top + hairline : brow);
+            for (int y = top; y < end; y++)
+            {
+                int at = y * width + x0 + x;
+                if (tones[at] > 0) into.Add((at, pixels[at], tones[at]));
+            }
         }
     }
 

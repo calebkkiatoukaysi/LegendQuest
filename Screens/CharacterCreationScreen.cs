@@ -302,7 +302,7 @@ public class CharacterCreationScreen : MenuScreen
         Func<bool> painted = () => Painted, drawn = () => !Painted;
         if (PartCatalog.PlayerFaces.Count > 0)
         {
-            MenuEntry portrait = Adjustable(1, "PORTRAIT", () => PortraitIndex(), v => _member.Look.Portrait = PlayerPortraits.HeroFaces[v], PortraitNames());
+            MenuEntry portrait = Adjustable(1, "FACE", () => PortraitIndex(), v => _member.Look.Portrait = PlayerPortraits.HeroFaces[v], PortraitNames());
             portrait.Adjusted += _ => ShowPage(_page, keep: portrait);
             IReadOnlyList<string> portraits = PortraitNames();
             _details[portrait] = new Detail(portraits.Count, PortraitIndex, v =>
@@ -312,11 +312,11 @@ public class CharacterCreationScreen : MenuScreen
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
         }
-        // With the finished portraits in, the portrait decides the hair, so there's no hair or dye row.
-        Func<bool> hairRows = () => painted() && !PlayerPortraits.HaveHeroPortraits;
-        HairRow(hairRows);
+        // Face, hair, hair colour, skin and eyes are each picked on their own; the portrait and the
+        // sprite are built from the same picks.
+        HairRow(painted);
+        Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, painted);
         Swatch(1, "SKIN", () => _member.Look.SkinTint, v => _member.Look.SkinTint = v, Swatches.Skin, painted);
-        Swatch(1, "HAIR DYE", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairRows);
         Swatch(1, "EYES", () => _member.Look.EyeTint, v => _member.Look.EyeTint = v, Swatches.Eyes, painted);
         Slider(1, "HEIGHT", () => _member.Look.HeightStep, v => _member.Look.HeightStep = v,
             CharacterLook.ShortestStep, CharacterLook.TallestStep, CharacterLook.HeightPerStep, painted);
@@ -802,19 +802,23 @@ public class CharacterCreationScreen : MenuScreen
     }
 
     /// <summary>
-    /// The HAIR row: what's on their head when nothing is worn there (hair and helm share a slot). Their
-    /// face's own painted hair, none, or any painted player hair.
+    /// The HAIR row: bald or one of the hero hairstyles, on the sprite and the portrait. The grid shows
+    /// their portrait with each.
     /// </summary>
     private void HairRow(Func<bool> painted)
     {
-        IReadOnlyList<string> hairs = PartCatalog.PlayerHairs;
-        var names = new List<string> { "OWN HAIR", "BALD" };
-        foreach (string hair in hairs)
-            names.Add(PartCatalog.NameOf(hair) ?? "HAIR " + int.Parse(hair["hair-".Length..], System.Globalization.CultureInfo.InvariantCulture));
-        int Get() => _member.Look.HairPart switch { null => 0, "" => 1, string hair => 2 + Math.Max(0, IndexOf(hairs, hair)) };
-        void Set(int v) => _member.Look.HairPart = v == 0 ? null : v == 1 ? string.Empty : hairs[v - 2];
-        // No picture grid for hair. Left and right still change it.
-        Adjustable(1, "HAIR", Get, Set, names, painted);
+        IReadOnlyList<string> styles = PeopleArt.Hairstyles;
+        var names = new List<string> { "BALD" };
+        foreach (string style in styles) names.Add(style.ToUpperInvariant());
+        int Get() => PeopleArt.HairStyleOf(_member.Look) is string style ? 1 + Math.Max(0, IndexOf(styles, style)) : 0;
+        void Set(int v) => _member.Look.HairStyle = v == 0 ? string.Empty : styles[v - 1];
+        MenuEntry row = Adjustable(1, "HAIR", Get, Set, names, painted);
+        _details[row] = new Detail(names.Count, Get, v =>
+        {
+            Set(v);
+            Refresh();
+        }, FaceCell, (batch, box, index, alpha) => DrawPortraitWith(batch, box, alpha, look => look.HairStyle = index == 0 ? string.Empty : styles[index - 1]),
+            index => names[index]);
     }
 
     /// <summary>
@@ -856,19 +860,30 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Whether their painted face is a male one (beards are men only).</summary>
     private bool OnMan => _member.Look.Portrait is string face && face.StartsWith("face-m", StringComparison.Ordinal);
 
-    /// <summary>Draws a hero portrait's neutral face in the PORTRAIT grid.</summary>
+    /// <summary>Draws each face in the FACE grid, with their hair, colours and armour.</summary>
     private void DrawFace(SpriteBatch spriteBatch, Rectangle box, int index, float alpha)
     {
         string face = PlayerPortraits.HeroFaces[index];
-        string hero = PlayerPortraits.HeroPortraitOf(face, face.StartsWith("face-f", StringComparison.Ordinal) ? "female" : "male");
-        if (PeopleArt.LoadPortrait(hero) is not Texture2D sheet)
-        {
+        if (!DrawPortraitWith(spriteBatch, box, alpha, look => look.Portrait = face))
             DrawThumbnail(spriteBatch, PartCatalog.OutfitForFace(_member.Id, face), box, alpha);
-            return;
-        }
-        // The head and shoulders of the first (neutral) cell.
+    }
+
+    /// <summary>
+    /// Draws their portrait's neutral head and shoulders with one change to their look, for a grid
+    /// cell. False if there's no portrait to draw.
+    /// </summary>
+    private bool DrawPortraitWith(SpriteBatch spriteBatch, Rectangle box, float alpha, Action<CharacterLook> change)
+    {
+        CharacterLook kept = _member.Look;
+        CharacterLook trying = kept.Copy();
+        change(trying);
+        _member.Look = trying;
+        (Texture2D Sheet, string[] Rows)? made = PlayerPortraits.For(_member);
+        _member.Look = kept;
+        if (made is not (Texture2D sheet, _)) return false;
         int grid = sheet.Width;
         spriteBatch.Draw(sheet, box, new Rectangle(grid / 6, grid / 24, grid * 2 / 3, grid * 2 / 3), Color.White * alpha);
+        return true;
     }
 
     /// <summary>Draws an outfit's grid thumbnail once it's built; until then a soft pulsing box.</summary>
@@ -1215,8 +1230,7 @@ public class CharacterCreationScreen : MenuScreen
         IReadOnlyList<string> faces = PlayerPortraits.HeroFaces;
         if (faces.Count > 0) look.Portrait = faces[_random.Next(faces.Count)];
         int Maybe(int count) => _random.Next(2) == 0 ? 0 : _random.Next(1, count + 1);
-        IReadOnlyList<string> hairs = PartCatalog.PlayerHairs;
-        if (hairs.Count > 0) look.HairPart = hairs[_random.Next(hairs.Count)];
+        look.HairStyle = PeopleArt.Hairstyles[_random.Next(PeopleArt.Hairstyles.Length)];
         // A few random extras now and then. Race ears and horns are left for the player to pick.
         look.Extras = new Dictionary<string, string>();
         bool man = look.Portrait is string face && face.StartsWith("face-m", StringComparison.Ordinal);
@@ -1237,8 +1251,7 @@ public class CharacterCreationScreen : MenuScreen
         ShowPage(_page, keep: MenuEntries.Count > 0 ? MenuEntries[Math.Min(SelectedEntry, MenuEntries.Count - 1)] : null);
     }
 
-    /// <summary>Their painted face's index on the PORTRAIT row: 0 for the paperdoll's, then each of PartCatalog.PlayerFaces.</summary>
-    /// <summary>Which of the 12 hero portraits they have (the one PlayerPortraits draws for their face).</summary>
+    /// <summary>Their face's place on the FACE row: the six men's, then the six women's.</summary>
     private int PortraitIndex()
     {
         string onBase = PeopleArt.BaseOf(_member);
@@ -1247,7 +1260,7 @@ public class CharacterCreationScreen : MenuScreen
         return (onBase == "female" ? PlayerPortraits.HeroPortraitsPerBase : 0) + n - 1;
     }
 
-    /// <summary>PORTRAIT row names: MAN 1 to 6, then WOMAN 1 to 6.</summary>
+    /// <summary>FACE row names: MAN 1 to 6, then WOMAN 1 to 6.</summary>
     private static IReadOnlyList<string> PortraitNames()
     {
         var names = new List<string>();
