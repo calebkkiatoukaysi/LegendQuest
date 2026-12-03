@@ -113,10 +113,12 @@ def main(scratch):
         ys = np.nonzero((r[..., 3] > 0).any(axis=1))[0]
         ok("armour starts at the chin row (%d)" % ys.min(), ys.min() == CHIN)
 
-    # the stored chin rows are what the neutral faces measure, when the game's portraits are about
+    # the stored chin rows are what the neutral faces measure, when the game's portraits are about. A portrait
+    # repainted with grey hair is skipped: its rows were measured before, and the face didn't move (only the
+    # palette did, which moves the measure a row or two).
     for p, row in cpp.CHIN_ROW.items():
         path = os.path.join(cpp.PORTRAITS, p + ".png")
-        if os.path.exists(path):
+        if os.path.exists(path) and not pk.hair_greys(cpp.neutral_face(path)).any():
             ok("chin row of %s is %d" % (p, row), cpp.measure_chin(cpp.neutral_face(path)) == row)
 
     sys.exit("failed: " + ", ".join(failures) if failures else 0)

@@ -72,6 +72,12 @@ BACKGROUND_SHARE = 0.5
 #: Every second picture pixel each way is enough to vote with, and four times quicker.
 STRIDE = 2
 
+#: The five greys ChatGPT paints a hero portrait's hair in (sprites_v2_prompts.py), kept exact so the game can
+#: tint the hair to the player's pick (Characters/People/PlayerPortraits.cs's HairGreys).
+HAIR_GREYS = [(230, 230, 230), (190, 190, 190), (150, 150, 150), (110, 110, 110), (60, 60, 70)]
+#: How many exact grey pixels a hero portrait needs before its hair counts as painted in them.
+HAIR_GREY_PIXELS = 2000
+
 #: Dialogue/Expressions.cs's order: a sheet's rows follow it, skipping the ones a portrait hasn't.
 EXPRESSIONS = ["neutral", "smile", "grin", "laugh", "smirk", "sad", "worried", "afraid", "angry", "cold",
                "tired", "shock", "disgust"]
@@ -156,28 +162,48 @@ def green(a):
     return (g > 140) & (g > r + 70) & (g > b + 70)
 
 
-def palette(pictures, seed):
-    """One palette for every expression of a portrait: k-means on their figures, away from the green's fringe."""
+def hair_greys(a):
+    """Where a picture is exactly one of the hair greys."""
+    found = np.zeros(a.shape[:2], bool)
+    for g in HAIR_GREYS:
+        found |= (a[..., :3] == g).all(axis=2)
+    return found
+
+
+def palette(pictures, seed, greys=False):
+    """One palette for every expression of a portrait: k-means on their figures, away from the green's fringe.
+    With greys, the hair greys are left out of the k-means and put on the end of the palette as they are. So is
+    any greenish pixel: a hero has nothing green, and the green bled into the hair's edge shows as dark green
+    specks once the hair is tinted."""
     rng = np.random.default_rng(seed)
     samples = []
     for a in pictures:
         near = ndimage.binary_dilation(green(a), iterations=3)
+        if greys:
+            r, g, b = (a[..., i].astype(np.int16) for i in range(3))
+            near |= hair_greys(a) | ((g > r + 15) & (g > b + 15))
         px = a[~near].reshape(-1, 3)
         samples.append(px[rng.choice(len(px), min(len(px), 40000), replace=False)])
     data = np.concatenate(samples).astype(np.float64)
-    colours, _ = kmeans2(data, COLOURS, minit="++", seed=seed, iter=30)
-    return np.clip(np.round(colours), 0, 255)
+    colours, _ = kmeans2(data, COLOURS - len(HAIR_GREYS) if greys else COLOURS, minit="++", seed=seed, iter=30)
+    colours = np.clip(np.round(colours), 0, 255)
+    return np.concatenate([colours, np.array(HAIR_GREYS, np.float64)]) if greys else colours
 
 
-def shrink(a, colours):
-    """The picture as GRID x GRID cells, each its majority colour (dark ones weighted), or clear."""
+def shrink(a, colours, greys=False):
+    """The picture as GRID x GRID cells, each its majority colour (dark ones weighted), or clear. With greys
+    (the palette from palette(..., greys=True)), only a picture's exact hair greys vote for those."""
     size = a.shape[0]
     sample = a[::STRIDE, ::STRIDE]
     flat = sample.reshape(-1, 3).astype(np.float64)
+    free = colours[:-len(HAIR_GREYS)] if greys else colours
     labels = np.empty(len(flat), np.int32)
     for s in range(0, len(flat), 65536):
-        d = ((flat[s:s + 65536, None, :] - colours[None]) ** 2).sum(axis=2)
+        d = ((flat[s:s + 65536, None, :] - free[None]) ** 2).sum(axis=2)
         labels[s:s + 65536] = d.argmin(axis=1)
+    if greys:
+        for k, g in enumerate(HAIR_GREYS):
+            labels[(flat == g).all(axis=1)] = len(free) + k
     labels = labels.reshape(sample.shape[:2])
     clear = len(colours)
     labels[green(sample)] = clear
@@ -222,10 +248,12 @@ def build_one(pid, pictures, seed):
     for e, a in zip(expressions, arrays):
         if a.shape[:2] != (1024, 1024):
             raise SystemExit("portrait_kit: %s is %dx%d, not 1024x1024" % (pictures[e], a.shape[1], a.shape[0]))
-    colours = palette(arrays, seed)
+    # A hero portrait whose hair is painted in the greys keeps them exact for the game to tint.
+    greys = pid.startswith("hero-") and sum(int(hair_greys(a).sum()) for a in arrays) >= HAIR_GREY_PIXELS
+    colours = palette(arrays, seed, greys)
     sheet = np.zeros((GRID * len(expressions), GRID, 4), np.uint8)
     for row, a in enumerate(arrays):
-        sheet[row * GRID:(row + 1) * GRID] = shrink(a, colours)
+        sheet[row * GRID:(row + 1) * GRID] = shrink(a, colours, greys)
     return expressions, sheet
 
 

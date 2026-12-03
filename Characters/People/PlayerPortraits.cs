@@ -78,7 +78,26 @@ public static class PlayerPortraits
     private static readonly string[] MaleHair = { "tousled", "cropped", "long", "tail", "braid", "tousled" };
     private static readonly string[] FemaleHair = { "long", "braid", "tail", "tousled", "cropped", "long" };
 
-    private static readonly Dictionary<string, Color?> HairColours = new(StringComparer.Ordinal);
+    /// <summary>The hair colour each hero portrait was painted with: the colour its mid grey stands for, measured
+    /// against the grey repaint. A hero's hair is this until the player picks a colour.</summary>
+    private static readonly Dictionary<string, Color> PaintedHair = new(StringComparer.Ordinal)
+    {
+        ["hero-male-1"] = new Color(209, 174, 168), ["hero-male-2"] = new Color(209, 173, 165), ["hero-male-3"] = new Color(209, 184, 173),
+        ["hero-male-4"] = new Color(215, 179, 168), ["hero-male-5"] = new Color(212, 175, 168), ["hero-male-6"] = new Color(208, 177, 161),
+        ["hero-female-1"] = new Color(211, 175, 169), ["hero-female-2"] = new Color(211, 177, 169), ["hero-female-3"] = new Color(204, 181, 174),
+        ["hero-female-4"] = new Color(209, 176, 163), ["hero-female-5"] = new Color(204, 179, 174), ["hero-female-6"] = new Color(204, 178, 184),
+    };
+
+    /// <summary>The five greys a hero portrait's hair is painted in (tools/pixel/portrait_kit.py's HAIR_GREYS), tinted to the hair colour.</summary>
+    internal static readonly Color[] HairGreys =
+    {
+        new(230, 230, 230), new(190, 190, 190), new(150, 150, 150), new(110, 110, 110), new(60, 60, 70),
+    };
+
+    /// <summary>The share of a neutral face in the greys before its hair counts as painted in them.</summary>
+    private const float GreyHairShare = 0.02f;
+
+    private static readonly Dictionary<string, bool> GreyHair = new(StringComparer.Ordinal);
 
     /// <summary>Whether the finished hero portraits are in, so the portrait decides the hair.</summary>
     public static bool HaveHeroPortraits => PeopleArt.LoadPortrait("hero-male-1") is not null;
@@ -95,36 +114,42 @@ public static class PlayerPortraits
         return (onBase == "female" ? FemaleHair : MaleHair)[n - 1];
     }
 
-    /// <summary>The average hair color on a hero's finished portrait (the top of the neutral face, not skin), or null.</summary>
+    /// <summary>Whether a finished hero portrait's hair is painted in the greys, so it takes any hair colour.
+    /// The two whose braid ChatGPT missed (hero-male-5, hero-female-2) aren't yet.</summary>
+    public static bool TakesHairColour(string hero)
+    {
+        if (!InMemoryHeroes.ContainsKey(hero) && GreyHair.TryGetValue(hero, out bool known)) return known;
+        bool grey = false;
+        if (Finished(hero) is (Color[] pixels, int grid))
+        {
+            int count = 0;
+            for (int i = 0; i < grid * grid && i < pixels.Length; i++)
+                if (IsHairGrey(pixels[i])) count++;
+            grey = count >= grid * grid * GreyHairShare;
+        }
+        if (!InMemoryHeroes.ContainsKey(hero)) GreyHair[hero] = grey;
+        return grey;
+    }
+
+    /// <summary>Whether a face picks a finished portrait whose hair takes any colour.</summary>
+    public static bool FaceTakesHairColour(string portrait, string onBase) => TakesHairColour(HeroPortraitOf(portrait, onBase));
+
+    /// <summary>The colour of a hero's hair, for the portrait and the sprite: the player's pick if their portrait
+    /// takes it, else as the portrait was painted. Null if there's no finished portrait.</summary>
     public static Color? HeroHairColour(PartyMember member)
     {
         string hero = HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
-        if (HairColours.TryGetValue(hero, out Color? known)) return known;
-        Color? found = null;
-        if (PeopleArt.LoadPortrait(hero) is Texture2D sheet)
-        {
-            int grid = sheet.Width, rows = grid / 3;
-            var pixels = new Color[grid * rows];
-            sheet.GetData(0, new Rectangle(0, 0, grid, rows), pixels, 0, pixels.Length);
-            long r = 0, g = 0, b = 0, count = 0;
-            foreach (Color c in pixels)
-            {
-                if (c.A < 255) continue;
-                bool skin = c.R > 165 && c.G > 95 && c.R > c.G && c.G > c.B && c.R - c.B > 45;
-                if (skin) continue;
-                r += c.R;
-                g += c.G;
-                b += c.B;
-                count++;
-            }
-            // The average includes the dark outline, so it's brightened to the hair's main tone, which is
-            // what the sprite's hair layer is tinted to (PeopleArt.Tint).
-            const float Brighten = 1.3f;
-            if (count > 0)
-                found = new Color(Math.Min(255, (int)(r / count * Brighten)), Math.Min(255, (int)(g / count * Brighten)), Math.Min(255, (int)(b / count * Brighten)));
-        }
-        HairColours[hero] = found;
-        return found;
+        if (!InMemoryHeroes.ContainsKey(hero) && PeopleArt.LoadPortrait(hero) is null) return null;
+        if (TakesHairColour(hero) && Swatches.Pick(Swatches.Hair, member.Look?.HairTint ?? 0) is Color picked) return picked;
+        return PaintedHair.TryGetValue(hero, out Color painted) ? painted : Swatches.Hair[1].Colour;
+    }
+
+    private static bool IsHairGrey(Color c)
+    {
+        if (c.A < 255) return false;
+        foreach (Color g in HairGreys)
+            if (c.R == g.R && c.G == g.G && c.B == g.B) return true;
+        return false;
     }
 
     private static readonly Dictionary<string, (Texture2D Sheet, string[] Rows)> Made = new(StringComparer.Ordinal);
@@ -203,8 +228,8 @@ public static class PlayerPortraits
         string armour = null;
 
         // A finished hero portrait has its own face, hair and clothes, so those layers and the beard
-        // are skipped. Its hair stays as painted: ChatGPT's greys aren't clean enough to recolor.
-        // Its armour goes on below the chin.
+        // are skipped. Hair painted in the greys is tinted to the hero's hair colour. Its armour goes
+        // on below the chin.
         string hero = HeroPortraitOf(look.Portrait, onBase);
         string[] finishedRows = InMemoryHeroes.TryGetValue(hero, out var painted) ? painted.Rows
             : PeopleArt.LoadPortrait(hero) is not null ? Components.PortraitKit.RowsOf(hero) : null;
@@ -213,6 +238,7 @@ public static class PlayerPortraits
         if (whole)
         {
             face = hero;
+            hair = HeroHairColour(member) ?? hair;
             hairLayer = null;
             outfit = null;
             beard = null;
@@ -240,6 +266,18 @@ public static class PlayerPortraits
         Color[] fixedSkin = parts.TryGetProperty("skin", out JsonElement s) ? PeopleArt.Colours(s) : null;
         Color[] fixedEyes = parts.TryGetProperty("eyes", out JsonElement e) ? PeopleArt.Colours(e) : null;
         PeopleArt.Recolour(pixels, fixedSkin, recipe.Skin, fixedEyes, recipe.Eyes);
+        // A finished portrait's grey hair takes the hair colour, and stays over the armour, as it was painted.
+        bool[] hairAt = null;
+        if (recipe.Whole)
+        {
+            hairAt = new bool[pixels.Length];
+            for (int i = 0; i < pixels.Length; i++)
+                if (IsHairGrey(pixels[i]))
+                {
+                    hairAt[i] = true;
+                    pixels[i] = PeopleArt.Tint(pixels[i], recipe.Hair);
+                }
+        }
 
         foreach ((string name, bool grey) in recipe.Layers)
         {
@@ -252,7 +290,9 @@ public static class PlayerPortraits
                 {
                     Color c = over[i];
                     if (c.A < 255) continue;
-                    pixels[row * grid * grid + i] = grey ? PeopleArt.Tint(c, recipe.Hair) : c;
+                    int at = row * grid * grid + i;
+                    if (hairAt is not null && hairAt[at] && name.StartsWith("armour-", StringComparison.Ordinal)) continue;
+                    pixels[at] = grey ? PeopleArt.Tint(c, recipe.Hair) : c;
                 }
         }
         return new Painted(pixels, grid, pixels.Length / grid, recipe.Rows);

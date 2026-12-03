@@ -312,11 +312,14 @@ public class CharacterCreationScreen : MenuScreen
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
         }
-        // The finished hero portraits have their own hair, and the sprite's matches it, so the hair rows
-        // only show without them (then the portrait is built from layers).
+        // The finished hero portraits have their own hairstyle, and the sprite's matches it, so the HAIR row
+        // only shows without them (then the portrait is built from layers). A finished portrait with its hair
+        // painted in greys takes any hair colour, and so does the sprite.
         Func<bool> hairRows = () => painted() && !PlayerPortraits.HaveHeroPortraits;
+        Func<bool> hairColour = () => painted() && (!PlayerPortraits.HaveHeroPortraits
+            || PlayerPortraits.FaceTakesHairColour(_member.Look.Portrait, PeopleArt.BaseOf(_member)));
         HairRow(hairRows);
-        Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairRows);
+        Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairColour);
         Swatch(1, "SKIN", () => _member.Look.SkinTint, v => _member.Look.SkinTint = v, Swatches.Skin, painted);
         Swatch(1, "EYES", () => _member.Look.EyeTint, v => _member.Look.EyeTint = v, Swatches.Eyes, painted);
         Slider(1, "HEIGHT", () => _member.Look.HeightStep, v => _member.Look.HeightStep = v,

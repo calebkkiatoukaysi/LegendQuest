@@ -403,6 +403,7 @@ public static partial class PeopleSelfTests
         Check("cap-and-helm-hats", CapAndHelmHats);
         Check("hide-helm-no-hat", HideHelmNoHat);
         Check("armour-change-redraws", ArmourChangeRedraws);
+        Check("grey-hair-takes-colour", GreyHairTakesColour);
 
         PeopleArt.InMemory.Clear();
         PlayerPortraits.InMemoryHeroes.Clear();
@@ -430,6 +431,35 @@ public static partial class PeopleSelfTests
             if (Face(built, r, 3, 2) != FaceTone(r)) return $"the face on expression {FaceRows[r]} changed above the chin";
         }
         return built.Rows.Length == FaceRows.Length ? null : $"expected {FaceRows.Length} rows, got {built.Rows.Length}";
+    }
+
+    private static string GreyHairTakesColour()
+    {
+        PartyMember hero = PortraitHero("chain-mail", null);
+        string id = Finished(hero);
+        PaintPortraits($"armour-chain-{id}");
+        // Hair in the mid grey on top, and one strand hanging over the chain.
+        Color grey = PlayerPortraits.HairGreys[1];
+        Color[] face = PlayerPortraits.InMemoryHeroes[id].Pixels;
+        for (int r = 0; r < FaceRows.Length; r++)
+            foreach ((int x, int y) in new[] { (2, 0), (3, 0), (0, 7) })
+                face[(r * Grid + y) * Grid + x] = grey;
+        Color pick = Swatches.Pick(Swatches.Hair, 4).Value;
+        hero.Look.HairTint = 4;
+        if (PlayerPortraits.HeroHairColour(hero) != pick) return "the picked hair colour isn't the hero's";
+        PlayerPortraits.Painted built = PlayerPortraits.Paint(PlayerPortraits.Recipe(hero));
+        Color want = PeopleArt.Tint(grey, pick);
+        for (int r = 0; r < FaceRows.Length; r++)
+        {
+            if (Face(built, r, 2, 0) != want) return $"the grey hair on expression {FaceRows[r]} isn't tinted";
+            if (Face(built, r, 0, 7) != want) return $"the chain covers the hair on expression {FaceRows[r]}";
+            if (Face(built, r, 1, 7) != ChainTone) return $"the chain beside the hair is gone on expression {FaceRows[r]}";
+            if (Face(built, r, 3, 2) != FaceTone(r)) return $"the face on expression {FaceRows[r]} changed";
+        }
+        // Without grey hair the portrait keeps its painted colour, and so does the sprite.
+        PaintPortraits($"armour-chain-{id}");
+        if (PlayerPortraits.HeroHairColour(hero) == pick) return "a portrait without grey hair took the picked colour";
+        return null;
     }
 
     private static string NoArmourLayerSameAsToday()
