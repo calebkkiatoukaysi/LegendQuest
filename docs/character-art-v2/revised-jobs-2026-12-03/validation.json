@@ -1,0 +1,606 @@
+{
+  "date": "2026-12-03",
+  "revised_jobs": 65,
+  "groups": {
+    "game_size_faces": 2,
+    "hair_recolours": 12,
+    "fresh_hairstyles": 48,
+    "hide_repairs": 3
+  },
+  "all_sizes_verified": true,
+  "all_selected_hashes_verified": true,
+  "status_counts": {
+    "done": 65
+  },
+  "files": [
+    {
+      "id": "hero-face--face-male",
+      "size": [
+        2048,
+        512
+      ],
+      "sha256": "7f50faf1c78d4453cc280d5210f56e4cfc9dc95c625e9fd7477b9266949de796",
+      "status": "done"
+    },
+    {
+      "id": "hero-face--face-female",
+      "size": [
+        2048,
+        512
+      ],
+      "sha256": "b5d33ad1661311f90995383ed0da1ceb7a87a4cae3f91dbf52d1b763bcbe30dd",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-1-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6ebda72d11b331ae3c4f5ed7bfa687405987898ed28f44a967f7359583128e63",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-2-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6eb00c188b87e2e841c340f7a8ce6bce7f9488b118ddae5d6d6743ec7848dbb8",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-3-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "306e303fd924f20d84e36d8b275047adabc7e331f22eac111e820511ffaa452e",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-4-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "353ad43543f492c06538f5dd6f0da5c218326622a67484f01d20a03e6e830307",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-5-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b871cd75819d46c7b8e6f310ece88fdf1e1ec009192f6598dda358ca835317f1",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-6-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1f236a4822eebae05352004bf6cab406d92a0631a9118b839e342f1b184110db",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-1-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "f663ad49d2da781c4a7bd7e6a919809de21fea68f88a13e11645392aa325577b",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-2-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "81c551a29e951997d2ca6267993b266c80783445f145027e9ef71ecab0a56c23",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-3-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "c783e46b868ad850778b37d4d5797a1fa552855e62b4acf07a379d669713f308",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-4-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "0b386628da382bcf80e555e69ad759e13c75704409a993db131edce9bebb83e8",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-5-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "e361f9a95084bfbd60422b4b5a0245462aa72671644dd96dee4b8ff23a4865ba",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-6-greys",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "c7d1fae49182b1f419e6b27226f0fa3cdc95854ee4d0f3cdf89ae45a3e9f4613",
+      "status": "done"
+    },
+    {
+      "id": "looks--look-hide-female.moves",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "2a45d38742b1a1066aace2e74efe20ec83c16fe7a18e0c82fe7945185fe31ee2",
+      "status": "done"
+    },
+    {
+      "id": "looks--look-hide-female.fight",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "f9a403bd4b89c80a07e7382504045b4d48e7667fadc07de28e57a070efeead63",
+      "status": "done"
+    },
+    {
+      "id": "looks--look-hide-female.fight-bow",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "bf2696442bc6021d5fc68a4d3fb2d65ec788ec4477b642fdae18bf786fd444c4",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-1-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "15db80640e5d350daeaf613edf2ba827931787277019a5eda378fb57cb56eaea",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-1-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b500bf6f890bd184d53e6f0e7efcba9c2823ceeb309ee9fec2548364104479ca",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-1-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "408c0752a5c32c92fcddefd6bc569a197fee1951350015598c0faa20d2a388d6",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-1-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "0e4448b0b199838f06c227be95580e7b40db1028c1dc972c96f35ac6d2c07561",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-2-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "849804f7faf1b668281f3b649e2ad7ad1b599d567af930d311292296232a7114",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-2-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "37c7dc5945903309cad02924245ec95bd483e062d04d3e44a0dbe735ff957e4e",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-2-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1668db57c64c5eb3a57d2e2dcf3cefa03450b0c0598d23e30149726781de301d",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-2-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6443b631b5c7672f871f94e2628af6283ecd06e48ad91cc746caa14303f60522",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-3-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "4dc5a88a66df9de86cc41c4b72efb09312b82b52d17a7dca1a5ba5008d17cb2d",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-3-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fa7fd8b3488c4b1b36726e48bee0ab5f778835f49718e7d7fe7974621b810f82",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-3-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "3f8d14ad166503b1f4593c817ab25c6008ec0a5d3ef96da3b424b8cca171abcd",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-3-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "dc9d0da8ad43acfc205dde83cb693dc2785f8d4d65aa17fd7deaffae961b58fa",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-4-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a3699e4f750e849b08ef0f457704a5b614df9e180f692a6f14d7222c2bcedf6b",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-4-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fd40e47358885acb34ea81954aea8d45060f121522b4ff3697de6a2639d7c670",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-4-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "f4b38ed00a6129c52100db5493550b2e2b78099e5488ed1fceb1acc7fa244ba7",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-4-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "42db26df81f91d0fab7af6f07a8fe7170c5054a7dc2a8baecbe046a9507df25a",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-5-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "dd0cd7a75f8bcb0d08c09bba8d2d499eb9c13971546fad1bfdda5062871bbc74",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-5-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "c093193e137b739139e3da19d04fb6e0875ae7c3fd2a1a91c10b6b45fe7aae23",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-5-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "35c57066bb8abc09070d88fcbc5eeef5255b2ed29ca5da825b754ab718ee57ee",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-5-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1dd98d0dd0eb1c1e96d797e4b7fbac6b6b3182555d040d27067e0fc5fda5a1bb",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-6-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fa0dfe572fa24b09a7cf2cb66bcdaf305e62cd0e2b4f35e76e2cb89810fb1321",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-6-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1eac7abbcdce3d81c21a260f573d8667da1f7abf37f4b486b212f4a14bb718be",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-6-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "895ac19fa19642d38c55186a4b3b3ca65ebd02dd3ea9a411bdafe6b0c640c591",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-male-6-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "f799009bd2757f2e8147ffeb2b77b29a59315a194569d4a7f4d5be22f00c1760",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-1-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6af11aeffc9d1f820ab439be0a77421d441e6dbc9a0efe6d7a9bc2283f1bcea5",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-1-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "76571f4f45fbde10cfe28948262b77513ac5ecc324824564cc4f94d19c3da19c",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-1-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "94bf2e518ca8d852e35e8593f761bb388e89560f76b54567e257468f61cc36af",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-1-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6fc70673e6146543c175c33f811a0a9f1fec01ffe43cd68447184b7fd13c5da0",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-2-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "0e0f5a44b80097f4e509b1b3368e8e55828e7dcd60e869cd250dbda4bb1cbdd9",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-2-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "272489491d623da440b8954a80525ad2175c9566f447f1d6d22a53a02b25bedb",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-2-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7953ae6afabf056161f5eced077bef43a8542ea099e4cdf188095e9e0950f0ca",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-2-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b8fc3df59b07560d6e006fe3094a441696a47043b0186a8a74ae1d402ea0acb1",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-3-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "5331bcac357f85ad4a5b98006bc9044d7f983d1c86aed0c12b8ba5c656995f98",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-3-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "d1cbb72a6e04ef32e5770d38a035d7a23a872624bc73cddaf2d78dc48e86c1bb",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-3-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fae0a145cb75c37e92f7db7232e33450796cc8aa89cc2853878c1f8f92ac1cef",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-3-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1482461165e424701e4622555050f84a50863a7684e734ad4dacdbc57239debe",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-4-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b70178d85e5f1f7a0572297fe0951b37a715f81e9f41d4d0a331243f90dd5eda",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-4-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "cabf3596731ea0477fe110de84a365031036478d9636c4a051480dfd5e7d738b",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-4-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "fd91aae57fae22d461aecb6abf2011363efee657c31f31ab6a191415fb8f852c",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-4-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "230c2929547a6ed1f17e9135fbad80da286cc0883778fff20d816ecfd0f64043",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-5-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "6f0a4c2646ef2240f35a9966ebb1ddcf9346fe600bf8c3d471eef7e540fb1d80",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-5-long",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "bd4837840dacaccf73930a55979da5125db7c6b9798c77a7bc8bdeed496c1e74",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-5-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "5736694b0b805930cf9e3132bc612d73ddf6a254b7b4b10de02e88c20c305151",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-5-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "c76ee8dc124eafbc4763e4db90846806314304a6c5566e4639df653e8655d16a",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-6-tousled",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "00fd037e90f5542affd6d5a35880819294c995058529f1136f85c53ac2c5ab9b",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-6-cropped",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "b12649005fd8cf7c1622f31e594ed43d5ff0d5c29472b4052ca3cafd0d514b98",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-6-tail",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "a543d8b61d7bcd420c62b208fb0d1c5bbcd96bb7f4caeaecb75575d489a00831",
+      "status": "done"
+    },
+    {
+      "id": "portraits--hero-female-6-braid",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "7ac24d991552dc6cb6e5442a7eff12c587f17bf7018ae8eed1e0b3401811f6af",
+      "status": "done"
+    }
+  ],
+  "input_reference_hashes_unchanged": 48,
+  "all_portrait_blank_cells_pure_green": true,
+  "all_hair_masks_exact_five_greys": true,
+  "all_portrait_preservation_checks_passed": true
+}
