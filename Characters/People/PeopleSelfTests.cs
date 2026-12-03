@@ -370,7 +370,6 @@ public static partial class PeopleSelfTests
     // each a flat colour. Armour layers fill the bottom two rows, hats the top row.
 
     private const int Grid = 8;
-    private const string TestFace = "portrait-face-bright-female";
     private static readonly string[] FaceRows = { "neutral", "smile" };
     private static readonly Color ChainTone = new(120, 130, 140), LeatherTone = new(140, 90, 50), HelmTone = new(90, 95, 100), CapTone = new(110, 70, 40), CircletTone = new(230, 190, 60);
 
@@ -406,6 +405,7 @@ public static partial class PeopleSelfTests
         Check("armour-change-redraws", ArmourChangeRedraws);
 
         PeopleArt.InMemory.Clear();
+        PlayerPortraits.InMemoryHeroes.Clear();
         PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));
         Console.WriteLine(problems.Count == 0
             ? "People: portraits wear the armour and helmet (" + string.Join(", ", passed) + ")."
@@ -420,7 +420,7 @@ public static partial class PeopleSelfTests
         string armour = PlayerPortraits.ArmourOf(hero, "hero-female-3", painted);
         if (armour != "armour-chain-hero-female-3") return $"chain mail on hero-female-3 picks {armour ?? "nothing"}";
 
-        // The chain layer over both expressions, the face above it kept.
+        // The whole portrait: the chain layer over both expressions, the face above it kept.
         string id = Finished(hero);
         PaintPortraits($"armour-chain-{id}", $"armour-leather-{id}");
         PlayerPortraits.Painted built = PlayerPortraits.Paint(PlayerPortraits.Recipe(hero));
@@ -440,11 +440,11 @@ public static partial class PeopleSelfTests
         PaintPortraits(id == "hero-female-3" ? "armour-chain-hero-female-4" : "armour-chain-hero-female-3");
         PlayerPortraits.PortraitRecipe recipe = PlayerPortraits.Recipe(hero);
         if (recipe.Layers.Length != 0) return "a layer is laid with no armour painted for this portrait: " + recipe.Layers[0].Name;
-        Color[] today = PeopleArt.InMemory[TestFace].Pixels;
+        Color[] today = PlayerPortraits.InMemoryHeroes[id].Pixels;
         Color[] pixels = PlayerPortraits.Paint(recipe).Pixels;
         if (pixels.Length != today.Length) return "the sheet changed size";
         for (int i = 0; i < pixels.Length; i++)
-            if (pixels[i] != today[i]) return $"pixel {i} changed from the face";
+            if (pixels[i] != today[i]) return $"pixel {i} changed from the finished portrait";
         return null;
     }
 
@@ -507,7 +507,7 @@ public static partial class PeopleSelfTests
         return member;
     }
 
-    /// <summary>The hero portrait a test hero's armour is painted for.</summary>
+    /// <summary>The finished portrait a test hero picks.</summary>
     private static string Finished(PartyMember member) => PlayerPortraits.HeroPortraitOf(member.Look?.Portrait, PeopleArt.BaseOf(member));
 
     /// <summary>The hat layer a hero's portrait gets, or null.</summary>
@@ -524,12 +524,13 @@ public static partial class PeopleSelfTests
     private static void PaintPortraits(params string[] armour)
     {
         PeopleArt.InMemory.Clear();
-        var face = new Color[Grid * Grid * FaceRows.Length];
-        for (int r = 0; r < FaceRows.Length; r++) Array.Fill(face, FaceTone(r), r * Grid * Grid, Grid * Grid);
-        PeopleArt.InMemory[TestFace] = (face, Grid);
+        PlayerPortraits.InMemoryHeroes.Clear();
         for (int n = 1; n <= PlayerPortraits.HeroPortraitsPerBase; n++)
         {
             string hero = "hero-female-" + n;
+            var face = new Color[Grid * Grid * FaceRows.Length];
+            for (int r = 0; r < FaceRows.Length; r++) Array.Fill(face, FaceTone(r), r * Grid * Grid, Grid * Grid);
+            PlayerPortraits.InMemoryHeroes[hero] = (face, Grid, FaceRows);
             foreach ((string look, Color tone) in new[] { ("chain", ChainTone), ("leather", LeatherTone) })
                 PeopleArt.InMemory[$"portrait-armour-{look}-{hero}"] = (Band(6, 7, tone), Grid);
         }

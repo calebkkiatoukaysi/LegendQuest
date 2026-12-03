@@ -312,10 +312,11 @@ public class CharacterCreationScreen : MenuScreen
                 ShowPage(_page, keep: portrait);
             }, FaceCell, DrawFace, v => portraits[v]);
         }
-        // Face, hair, hair colour, skin and eyes are each picked on their own; the portrait and the
-        // sprite are built from the same picks.
-        HairRow(painted);
-        Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, painted);
+        // The finished hero portraits have their own hair, and the sprite's matches it, so the hair rows
+        // only show without them (then the portrait is built from layers).
+        Func<bool> hairRows = () => painted() && !PlayerPortraits.HaveHeroPortraits;
+        HairRow(hairRows);
+        Swatch(1, "HAIR COLOUR", () => _member.Look.HairTint, v => _member.Look.HairTint = v, Swatches.Hair, hairRows);
         Swatch(1, "SKIN", () => _member.Look.SkinTint, v => _member.Look.SkinTint = v, Swatches.Skin, painted);
         Swatch(1, "EYES", () => _member.Look.EyeTint, v => _member.Look.EyeTint = v, Swatches.Eyes, painted);
         Slider(1, "HEIGHT", () => _member.Look.HeightStep, v => _member.Look.HeightStep = v,
@@ -1260,13 +1261,18 @@ public class CharacterCreationScreen : MenuScreen
         return (onBase == "female" ? PlayerPortraits.HeroPortraitsPerBase : 0) + n - 1;
     }
 
-    /// <summary>FACE row names: MAN 1 to 6, then WOMAN 1 to 6.</summary>
+    /// <summary>FACE row names: MAN 1 to 6, then WOMAN 1 to 6, each with its portrait's hairstyle when it has one.</summary>
     private static IReadOnlyList<string> PortraitNames()
     {
         var names = new List<string>();
         int men = 0, women = 0;
         foreach (string face in PlayerPortraits.HeroFaces)
-            names.Add(face[5] == 'm' ? "MAN " + ++men : "WOMAN " + ++women);
+        {
+            bool man = face[5] == 'm';
+            string name = man ? "MAN " + ++men : "WOMAN " + ++women;
+            string style = PlayerPortraits.HeroHairStyleOf(face, man ? "male" : "female");
+            names.Add(style is null ? name : $"{name} - {style.ToUpperInvariant()}");
+        }
         return names;
     }
 
