@@ -930,4 +930,7 @@ public static class PeopleArt
 
     /// <summary>Graphics device for the sheets.</summary>
     internal static GraphicsDevice Device => _device;
+
+    /// <summary>The content manager the sheets load with. Null before LoadContent.</summary>
+    internal static ContentManager Content => _content;
 }

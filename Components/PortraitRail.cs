@@ -115,8 +115,12 @@ public class PortraitRail
             NineSlice.Draw(spriteBatch, _panel, card, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * alpha, Layers.PanelPlate);
 
             var face = new Vector2(card.Center.X - Bust.Width * PortraitScale / 2f, card.Top + PortraitTop);
-            if (faces is not null && i < faces.Count && faces[i] is ImportedFigure art)
-                spriteBatch.Draw(art.Portrait(new Point((int)(Bust.Width * PortraitScale), (int)(Bust.Height * PortraitScale))), face, null, Color.White * faded, 0f, Vector2.Zero, 1f, SpriteEffects.None, Layers.Portrait);
+            var size = new Point((int)(Bust.Width * PortraitScale), (int)(Bust.Height * PortraitScale));
+            // Companions use their dialogue portrait. The sheet crop only fits the old sprite layout.
+            if (PlayerPortraits.CastBust(members[i].Id, size) is Texture2D cast)
+                spriteBatch.Draw(cast, face, null, Color.White * faded, 0f, Vector2.Zero, 1f, SpriteEffects.None, Layers.Portrait);
+            else if (faces is not null && i < faces.Count && faces[i] is ImportedFigure art)
+                spriteBatch.Draw(art.Portrait(size), face, null, Color.White * faded, 0f, Vector2.Zero, 1f, SpriteEffects.None, Layers.Portrait);
             else
                 spriteBatch.Draw(sheets[i], face, Bust, Color.White * faded, 0f, Vector2.Zero, PortraitScale, SpriteEffects.None, Layers.Portrait);
 

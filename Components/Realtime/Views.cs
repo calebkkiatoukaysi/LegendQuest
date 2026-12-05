@@ -13,7 +13,8 @@ namespace LegendQuest.Components.Realtime;
 /// <param name="Sheet">The sheet the face is cut from, or null.</param>
 /// <param name="Shape">The sheet's frame shape.</param>
 /// <param name="Art">Imported picture whose portrait is used instead, or null.</param>
-public sealed record PortraitView(Texture2D Sheet, WalkerShape Shape, ImportedFigure Art)
+/// <param name="Id">Who it is, so someone with a dialogue portrait shows that instead.</param>
+public sealed record PortraitView(Texture2D Sheet, WalkerShape Shape, ImportedFigure Art, string Id = null)
 {
     /// <summary>No face: an empty well.</summary>
     public static readonly PortraitView None = new(null, WalkerShape.Person, null);

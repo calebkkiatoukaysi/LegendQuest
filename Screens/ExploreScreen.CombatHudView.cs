@@ -85,7 +85,7 @@ public partial class ExploreScreen
     private FighterHudView HudOf(Fighter fighter, bool isPlayer = false)
     {
         WalkerSprite walker = FighterWalker(fighter.Id);
-        var portrait = walker is null ? PortraitView.None : new PortraitView(walker.Sheet, walker.Shape, walker.Art);
+        var portrait = walker is null ? PortraitView.None : new PortraitView(walker.Sheet, walker.Shape, walker.Art, fighter.Id);
         bool foe = fighter.Side == Side.Foes;
 
         var auras = new List<AuraView>();

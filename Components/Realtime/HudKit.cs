@@ -180,7 +180,8 @@ public class HudKit
     public static void Face(SpriteBatch spriteBatch, PortraitView portrait, Rectangle well, Color tint)
     {
         if (portrait is null) return;
-        if (portrait.Art is not null) spriteBatch.Draw(portrait.Art.Portrait(well.Size), well, tint);
+        if (Characters.PlayerPortraits.CastBust(portrait.Id, well.Size) is Texture2D cast) spriteBatch.Draw(cast, well, tint);
+        else if (portrait.Art is not null) spriteBatch.Draw(portrait.Art.Portrait(well.Size), well, tint);
         else if (portrait.Sheet is not null) spriteBatch.Draw(portrait.Sheet, well, CombatArt.FaceOf(portrait.Shape), tint);
     }
 

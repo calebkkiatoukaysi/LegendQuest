@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using LegendQuest.Components;
+using LegendQuest.Dialogue;
 
 namespace LegendQuest.Characters;
 
@@ -190,7 +192,7 @@ public static class PlayerPortraits
     }
 
     private static readonly Dictionary<string, (Texture2D Sheet, string[] Rows)> Made = new(StringComparer.Ordinal);
-    private static readonly Dictionary<(Texture2D, Point), Texture2D> Busts = new();
+    private static readonly Dictionary<(Texture2D, int, Point), Texture2D> Busts = new();
 
     /// <summary>A party member's portrait sheet and its expression rows, or null if they keep their current portrait.</summary>
     /// <param name="member">Who. Only the player and the Soul-Bound have one.</param>
@@ -386,10 +388,26 @@ public static class PlayerPortraits
     public static Texture2D Bust(ImportedFigure figure, Point size)
     {
         if (PeopleArt.MemberOf(figure) is not PartyMember member || For(member) is not (Texture2D sheet, string[] rows)) return null;
-        if (Busts.TryGetValue((sheet, size), out Texture2D bust) && !bust.IsDisposed) return bust;
+        return BustOf(sheet, 0, size);
+    }
+
+    /// <summary>A cast member's bust for the party cards, from the neutral face on their portrait sheet, or null if they have none.</summary>
+    /// <param name="id">Party member id, like sera.</param>
+    /// <param name="size">Bust size in screen pixels.</param>
+    public static Texture2D CastBust(string id, Point size)
+    {
+        if (PeopleArt.Content is null || PortraitKit.RowsOf(id) is not string[] rows) return null;
+        Texture2D sheet = PeopleArt.Content.Load<Texture2D>("Portraits/" + id);
+        return BustOf(sheet, Math.Max(0, Array.IndexOf(rows, Expressions.Neutral)), size);
+    }
+
+    /// <summary>The head and shoulders of one face on a portrait sheet, scaled to a size. Cached.</summary>
+    private static Texture2D BustOf(Texture2D sheet, int row, Point size)
+    {
+        if (Busts.TryGetValue((sheet, row, size), out Texture2D bust) && !bust.IsDisposed) return bust;
         int grid = sheet.Width;
         var face = new Color[grid * grid];
-        sheet.GetData(0, new Rectangle(0, 0, grid, grid), face, 0, face.Length);
+        sheet.GetData(0, new Rectangle(0, row * grid, grid, grid), face, 0, face.Length);
         // The head and some shoulders: the top two thirds, the middle two thirds across.
         var crop = new Rectangle(grid / 6, grid / 24, grid * 2 / 3, grid * 2 / 3);
         float scale = MathF.Max((float)size.X / crop.Width, (float)size.Y / crop.Height);
@@ -403,7 +421,7 @@ public static class PlayerPortraits
             }
         bust = new Texture2D(PeopleArt.Device, size.X, size.Y);
         bust.SetData(pixels);
-        Busts[(sheet, size)] = bust;
+        Busts[(sheet, row, size)] = bust;
         return bust;
     }
 
