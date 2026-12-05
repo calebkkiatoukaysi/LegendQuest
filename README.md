@@ -10,6 +10,10 @@ on 5e (SRD 5.1).
 What's in right now: the Prologue, Act 1 chapters 1 to 4, four side quests, 25 classes, and every
 fight on the way.
 
+**The goal:** get through the Prologue and Act 1's four chapters, then walk to Questeria's east gate
+to leave with the caravan. That ends Act 1 and shows a summary (party, side quests done, time
+played). The line under the room name always says what to do next, and **J** lists the quests.
+
 ## Running it
 
 You need the .NET 9 SDK.
@@ -97,8 +101,9 @@ dotnet build
 ```
 
 The sprite sources go in `tools/source/pixel/sprites-v2/`. The instructions for ChatGPT are in
-`docs/character-art-v2/` and `docs/characters-for-ChatGPT.md`. The heroes are bald until the hair
-layers are painted.
+`docs/character-art-v2/` and `docs/characters-for-ChatGPT.md`. The sprites are cut at two texels to
+an art pixel and drawn one texel to a screen pixel, so ChatGPT's painting keeps its detail instead of
+turning into blocks.
 
 ## Balance
 
