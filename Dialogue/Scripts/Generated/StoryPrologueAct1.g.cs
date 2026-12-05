@@ -192,7 +192,13 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = Speakers.Chapter, Line = "Prologue  ·  Two Names, One Oath",
-                Effects = new[] { DialogueEffect.Rest(), DialogueEffect.Set("prologue-done"), DialogueEffect.Travel("docks", "start") },
+                Effects = new[]
+                {
+                    DialogueEffect.Rest(),
+                    DialogueEffect.Set("prologue-done"),
+                    DialogueEffect.Objective("Walk up the pier into the city"),
+                    DialogueEffect.Travel("docks", "start"),
+                },
                 Painting = "questeria-dawn",
             },
         },
@@ -1053,6 +1059,33 @@ public static class StoryPrologueAct1
         },
     };
 
+    /// <summary>A1-C4-06 · The east gate</summary>
+    public static readonly DialogueScript A1_C4_Gate = new()
+    {
+        Id = "a1-c4-gate", Map = "questeria", Needs = new[] { "a1-c4" }, Unless = new[] { "a1-c4-gate" },
+        Nodes = new DialogueNode[]
+        {
+            new() { Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford." },
+            new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little." },
+            new() { Speaker = Origins.SoulBound, Expression = "smile", Line = "Greywatch, then. Somebody up there is still waiting on a relief." },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "This time it's coming.",
+                Options = new DialogueOption[]
+                {
+                    new() { Text = "Let's go.", Next = "go" },
+                    new() { Text = "One last look at the city first.", Next = "look" },
+                },
+            },
+            new() { Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light.", Next = "go" },
+            new()
+            {
+                Id = "go", Speaker = Speakers.Chapter, Line = "Act 1  ·  To be continued",
+                Effects = new[] { DialogueEffect.Set("a1-c4-gate"), DialogueEffect.Objective("Chapter 5 is next. Finish your side quests (J)") },
+            },
+        },
+    };
+
     /// <summary>Every script here, in the file's order.</summary>
     public static readonly IReadOnlyList<DialogueScript> All = new DialogueScript[]
     {
@@ -1079,5 +1112,6 @@ public static class StoryPrologueAct1
         A1_C4_03,
         A1_C4_04,
         A1_C4_05,
+        A1_C4_Gate,
     };
 }

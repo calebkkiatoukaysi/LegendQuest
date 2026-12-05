@@ -140,7 +140,7 @@ ODELLE: There she is. Questeria. Pretty from out here.
 ODELLE: Keep a hand on your purses once you're in.
 ODELLE: Here. Two draughts from the ship's chest, for whatever's waiting on the pier.  ~ give healing-potion · give healing-potion
 SB (smile): Look at the size of it.
-CHAPTER: Prologue  ·  Two Names, One Oath  ~ rest · set prologue-done · travel docks start
+CHAPTER: Prologue  ·  Two Names, One Oath  ~ rest · set prologue-done · objective "Walk up the pier into the city" · travel docks start
 ```
 
 **Build.** The card is spaced like the game's other chapter cards, and carries what the as-built dawn did: `rest`, since the fight leaves everyone on 1 HP; `prologue-done`, which the ship's arrival in the harbour waits for; and the travel to the docks.
@@ -560,6 +560,26 @@ BRANNOCK: Dawn, then. I'll be the one who isn't sober.  ~ join brannock · set b
 ```
 
 **Build.** Restored from the build: the `needs` and `unless`, without which talking to Brannock would play this before the audience, and again once he's joined.
+
+### A1-C4-06 · The east gate
+
+The end of what's built. Chapter 5's caravan isn't in the game yet, so this closes Act 1 for now.
+
+#### script a1-c4-gate · map `questeria` · trigger at the east gate · needs `a1-c4` · unless `a1-c4-gate`
+
+```
+NARRATOR: Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.
+BRANNOCK: Told you. Not sober. Not even a little.
+SB (smile): Greywatch, then. Somebody up there is still waiting on a relief.
+SB: This time it's coming.
+?
+  1. Let's go.  → go
+  2. One last look at the city first.  → look
+#look NARRATOR: Questeria shines behind you, white stone and gold in the early light.  → go
+#go CHAPTER: Act 1  ·  To be continued  ~ set a1-c4-gate · objective "Chapter 5 is next. Finish your side quests (J)"
+```
+
+**Build.** The trigger is at the east end of the `thornbridge-gate` room. Setting `a1-c4-gate` opens the end of act screen.
 
 ---
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework.Input;
+using LegendQuest.Dialogue.Scripts;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
 using LegendQuest.Story;
@@ -37,6 +38,22 @@ public partial class ExploreScreen
     {
         Halt();
         ScreenManager.AddScreen(new JournalScreen(_game));
+    }
+
+    /// <summary>Whether the gate scene's flag was set at the last check. Null before the first check.</summary>
+    private bool? _actEnded;
+
+    /// <summary>Opens the end of act screen the moment the east gate scene sets its flag. A loaded game that already has it doesn't.</summary>
+    private bool WatchActEnd()
+    {
+        bool now = _game.Flags.Contains(Act1Chapter4.GateDone);
+        bool opened = _actEnded == false && now;
+        _actEnded = now;
+        if (!opened) return false;
+
+        Halt();
+        ScreenManager.AddScreen(new EndOfActScreen(_game));
+        return true;
     }
 
     /// <summary>Shows a toast for each quest that started, advanced or finished since the last check.</summary>

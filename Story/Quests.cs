@@ -42,6 +42,7 @@ public static class Quests
         (Act1Chapter1.BoardRead, "Act 1, Chapter 2: The Rot in the Mirewood"),
         (Act1Chapter2.Paid, "Act 1, Chapter 3: Ashes at Thornbridge"),
         (Act1Chapter4.MessengerMet, "Act 1, Chapter 4: The Sunheart"),
+        (Act1Chapter4.GateDone, "Act 1: To be continued"),
     };
 
     private static readonly Quest[] Table =

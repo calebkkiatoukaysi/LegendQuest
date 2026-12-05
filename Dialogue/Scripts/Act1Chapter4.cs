@@ -68,6 +68,9 @@ public static class Act1Chapter4
     /// <summary>The chapter is over. The caravan for Greywatch leaves at dawn.</summary>
     public const string ChapterDone = "a1-c4";
 
+    /// <summary>Met the caravan at the east gate. The end of what's built, so it opens the end of act screen.</summary>
+    public const string GateDone = "a1-c4-gate";
+
     /// <summary>A1-C4-00: a messenger in royal livery finds you in the street and sends you to the Flagon's back booth.</summary>
     public static readonly DialogueScript Messenger = new()
     {

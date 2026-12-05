@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using LegendQuest.Dialogue;
+using LegendQuest.StateManagement;
 
 namespace LegendQuest.Screens;
 
@@ -99,8 +100,27 @@ public partial class ExploreScreen
             Read(("carter", "quests/tollroad-carter.png")),
             Wait(30),
             Shot("quests/tollroad-done.png")),
+        ("gate", _) => Seq(
+            Shot("quests/gate-start.png"),
+            Walk(900),
+            Read((Speakers.Narrator, "quests/gate-scene.png"), (Asked, "quests/gate-choice.png")),
+            WaitFor(() => ProofEndOfAct() is not null),
+            Wait(60),
+            Shot("quests/gate-end.png"),
+            Do(() => ProofEndOfAct().ExitScreen()),
+            Wait(60),
+            Shot("quests/gate-after.png"),
+            Over(() => new JournalScreen(_game), "quests/gate-journal.png")),
         _ => JournalBeats(),
     };
+
+    /// <summary>The end of act screen open over this screen, or null.</summary>
+    private EndOfActScreen ProofEndOfAct()
+    {
+        foreach (GameScreen screen in ScreenManager.GetScreens())
+            if (screen is EndOfActScreen end && !end.IsExiting) return end;
+        return null;
+    }
 
     /// <summary>Maud's ring: her hook with the INSIGHT check, the journal, the mud by the posts, the harbour brat, and returning the ring.</summary>
     private IEnumerable<ProofBeat> WidowBeats() => Seq(

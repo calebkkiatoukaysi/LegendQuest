@@ -355,3 +355,4 @@ prop barrel-flowers = 1352 687
 prop lamp-arm = 1352 773
 prop signpost-arrows = 1168 800
 trigger bark-city-east-gate = 677 600 1045 860 · bark city-east-gate
+trigger a1-c4-gate = 1100 600 1560 860 · talk a1-c4-gate · mark · when a1-c4 · unless a1-c4-gate

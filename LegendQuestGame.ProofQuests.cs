@@ -135,6 +135,10 @@ public partial class LegendQuestGame
             new("ledger", "questeria", "lantern-market", new Vector2(1760, 800), "a1-c1-01-gulls", chapterOne, new[] { "questeria", "warehouse", "questeria" }),
             // Brisk at the city gate, the charcoal-burners at the fork with Sera and Mira, then Brisk and the carter.
             new("tollroad", "questeria", "festival-square", new Vector2(2300, 800), "a1-c3-02-raid", chapterTwo, new[] { "questeria", "road", "questeria" }),
+            // The end of Act 1: walk to the east gate after Chapter 4, play the caravan scene and see the end of act screen.
+            new("gate", "questeria", "thornbridge-gate", new Vector2(500, 760), "a1-c4-02-sappers",
+                new List<string>(chapterTwo) { Act1Chapter3.ChapterDone, Act1Chapter4.MessengerMet, Act1Chapter4.AudienceDone, Act1Chapter4.ChapterDone }.ToArray(),
+                new[] { "questeria" }),
             // The journal with one quest done, two in progress and one just started.
             new("journal", "questeria", "lantern-market", new Vector2(1760, 800), "a1-c1-01-gulls",
                 new List<string>(chapterOne)

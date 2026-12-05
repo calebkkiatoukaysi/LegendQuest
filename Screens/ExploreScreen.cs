@@ -268,6 +268,7 @@ public partial class ExploreScreen : GameScreen
         foreach (TorchSprite torch in _torches) torch.Update(gameTime);
         _toast.Update(gameTime);
         WatchQuests();
+        if (WatchActEnd()) return;
         if (UpdateArrival(gameTime)) return;
         if (ResumeSavedFight()) return;
         if (PlayScenes()) return;
