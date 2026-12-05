@@ -31,9 +31,9 @@ FACE_EXACT = 0.8
 EYES = 6
 HANDS = 2
 #: How far round the grip and the off-hand point (texels) a hand is looked for.
-HAND_REACH = 5
+HAND_REACH = 5 * cc.DENSITY
 #: How big a joined patch of painted skin colour there has to be to count as a bare hand.
-HAND_SKIN = 8
+HAND_SKIN = 8 * cc.DENSITY ** 2
 #: The frames lying down, where a hand can be anywhere.
 DOWN = tuple(len(cc.MOVES) * s + cc.FIGHT.index("down") for s in (1, 2))
 

@@ -254,7 +254,7 @@ public partial class WalkerSprite
         {
             float radians = MathHelper.ToRadians(angle);
             var along = new Vector2(MathF.Cos(radians) * (left ? -1f : 1f), MathF.Sin(radians)) * scale * weapon.Length;
-            _trail.Add(at + along * 0.35f, at + along, at, left ? -radians : radians, scale, 0f);
+            _trail.Add(at + along * 0.35f, at + along, at, left ? -radians : radians, scale * PeopleArt.Density, 0f);
         }
     }
 
@@ -268,7 +268,7 @@ public partial class WalkerSprite
         Vector2 origin = sheet.Feet;
         if (left) origin.X = sheet.Frame.X - origin.X;
         SpriteEffects flip = left ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-        Vector2 scale = new Vector2(ImportedFigure.Texel * ArtSettings.ArtScale) * SquashNow;
+        Vector2 scale = new Vector2(PeopleArt.TexelSize) * SquashNow;
         if (turn < 1f) scale.X *= MathF.Max(0.2f, MathF.Abs(MathF.Cos(turn * MathF.PI)));
         // With a weapon to draw, the body comes from the sheet without it.
         bool drawsWeapon = sheet.Bare is not null;

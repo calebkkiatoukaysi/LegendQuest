@@ -6,7 +6,7 @@ Each picture is 2 x 2 cells on magenta, in gear_table.WEAPON_PICTURES order. Eac
 flat, pointing right, with a cyan dot where the hand holds it. For each one this:
 
 1. keys out the magenta, finds the cyan dot and paints it out;
-2. scales it to its length in gear_table.WEAPONS (art pixels next to a 98-pixel hero) and makes it
+2. scales it to its length in gear_table.WEAPONS (art pixels next to a 98-art-pixel hero) and makes it
    pixel art with cut_character's palette pass;
 3. turns it 16 times (22.5 degree steps, clockwise on screen) the RotSprite way: blow it up with
    Scale2x three times, turn it by nearest neighbour, then shrink it back taking each pixel's
@@ -109,9 +109,9 @@ def cut_one(name, cell, where):
     cc.paint_out([cell], out, solid & ~out)
     x0, y0, x1, y1 = cc.box(solid)
     if name.startswith("shield-"):
-        scale = gt.SHIELDS[name[len("shield-"):]] * cc.WORK / (y1 - y0)
+        scale = gt.SHIELDS[name[len("shield-"):]] * cc.WORK * cc.DENSITY / (y1 - y0)
     else:
-        scale = gt.WEAPONS[name] * cc.WORK / max(x1 - x0, y1 - y0)
+        scale = gt.WEAPONS[name] * cc.WORK * cc.DENSITY / max(x1 - x0, y1 - y0)
     sw, sh = max(2, int(round((x1 - x0) * scale))), max(2, int(round((y1 - y0) * scale)))
     small = sk.resize(sk.premultiply(cell[y0:y1, x0:x1]), sw, sh)
     pad = cc.WORK

@@ -150,6 +150,13 @@ public static class PeopleArt
     private static GraphicsDevice _device;
     private static Point _frame = new(144, 144);
     private static Vector2 _feet = new(72, 140);
+    private static int _density = 1;
+
+    /// <summary>Texels per art pixel in the sheets (people.json's density). At 2 a texel is one screen pixel, so ChatGPT's painting keeps its detail.</summary>
+    public static int Density => _density;
+
+    /// <summary>World pixels per texel: a sheet is drawn at this scale.</summary>
+    public static float TexelSize => ImportedFigure.Texel * ArtSettings.ArtScale / _density;
 
     /// <summary>The portrait parts listed in people.json (PlayerPortraits), or null if there are none.</summary>
     internal static JsonElement? Portraits { get; private set; }
@@ -193,6 +200,7 @@ public static class PeopleArt
         JsonElement root = doc.RootElement;
         if (root.TryGetProperty("frame", out JsonElement frame)) _frame = new Point(frame[0].GetInt32(), frame[1].GetInt32());
         if (root.TryGetProperty("feet", out JsonElement feet)) _feet = new Vector2(feet[0].GetSingle(), feet[1].GetSingle());
+        _density = root.TryGetProperty("density", out JsonElement density) ? Math.Max(1, density.GetInt32()) : 1;
         if (root.TryGetProperty("sheets", out JsonElement sheets))
             foreach (JsonProperty sheet in sheets.EnumerateObject()) Sheets[sheet.Name] = Info(sheet.Name, sheet.Value);
         if (root.TryGetProperty("hair", out JsonElement hairs))
@@ -554,7 +562,7 @@ public static class PeopleArt
 
         if (recipe.Share < 1f)
         {
-            int rows = (int)MathF.Round((info.Height > 0 ? info.Height : 98) * (1f - recipe.Share));
+            int rows = (int)MathF.Round((info.Height > 0 ? info.Height : 98 * _density) * (1f - recipe.Share));
             for (int f = 0; f < frames; f++)
             {
                 Dropped dropped = Shorten(pixels, w, _frame, f, rows, heads is not null && f < heads.Length ? heads[f] : Rectangle.Empty, (int)_feet.Y);
@@ -734,7 +742,7 @@ public static class PeopleArt
         for (int x = Math.Max(0, head.X); x < Math.Min(_frame.X, head.Right); x++)
         {
             int top = -1;
-            for (int y = Math.Max(0, head.Y - 3); y < Math.Min(_frame.Y, brow) && top < 0; y++)
+            for (int y = Math.Max(0, head.Y - 3 * _density); y < Math.Min(_frame.Y, brow) && top < 0; y++)
                 if (pixels[y * width + x0 + x].A > 0) top = y;
             if (top < 0) continue;
             int end = Math.Min(brow, x >= front ? top + hairline : brow);

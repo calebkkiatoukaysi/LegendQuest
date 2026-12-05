@@ -42,8 +42,8 @@ For each figure sheet it (the same way as tools/pixel/cut_creature.py):
    100 art pixels for a grown-up (ImportedArt.RoomHeight, two room pixels to an art pixel) times their
    recipe's height (Content/Characters/Parts/parts.json: Brannock and Grell 0.85, Sera 1.04);
 3. stands each on the feet line, placed across as it was placed in its cell, so a lunge stays a lunge;
-4. makes it pixel art the way the rooms are (tools/rooms/cut_pixel_room.py's majority colour per cell,
-   one palette per character), at one texel to an art pixel, the pixel kit's pixel;
+4. cuts it down to one palette per character, at DENSITY texels to an art pixel (at 1, the majority
+   colour per cell the way the rooms are, tools/rooms/cut_pixel_room.py);
 5. writes Content/People/v2/<id>.png (a row of FRAME-sized frames facing right, moves then fight, or
    the four standing frames) and Content/People/v2/people.json, which the game reads
    (Characters/People/PeopleArt.cs): the frame, the feet, how many frames each sheet has, each hero
@@ -87,17 +87,20 @@ PARTS = os.path.join(ROOT, "Content", "Characters", "Parts", "parts.json")
 MGCB = os.path.join(ROOT, "Content", "Content.mgcb")
 ASSETS = os.path.join(ROOT, "ASSETS.md")
 
-#: A frame, in texels (one texel is one art pixel, half a world pixel: the pixel kit's), and where the
-#: feet are in it. Everything a cell holds at the brief's scale (384 x 512 at four picture pixels to an
-#: art pixel is 96 x 128) fits, lying down too.
-FRAME = (144, 144)
-FEET = (72, 140)
-#: A grown-up's height in art pixels: ImportedArt.RoomHeight (196 room pixels) at two to an art pixel.
-STANDARD = 98
-#: The cutter works at twice the texels and pixelate halves it.
-WORK = ART
+#: Texels per art pixel. At 1 a grown-up was 98 texels tall and faces came out as blobs; at 2 a texel is
+#: one screen pixel in the game (PeopleArt.Density) and the painting keeps its detail.
+DENSITY = 2
+#: A frame, in texels, and where the feet are in it. Everything a cell holds at the brief's scale fits,
+#: lying down too.
+FRAME = (144 * DENSITY, 144 * DENSITY)
+FEET = (72 * DENSITY, 140 * DENSITY)
+#: A grown-up's height in texels: ImportedArt.RoomHeight (196 room pixels).
+STANDARD = 98 * DENSITY
+#: Working pixels per texel. The cutter works at two pixels to an art pixel; pixelate only halves that
+#: (the majority vote) when a texel is an art pixel.
+WORK = ART // DENSITY
 #: Colours per character.
-COLOURS = 30
+COLOURS = 30 if DENSITY == 1 else 64
 
 #: The grids, and which cell sets the scale.
 MOVES = ("stand", "breathe", "walk-a", "walk-b", "walk-c", "walk-d", "run", "talk")
@@ -142,19 +145,19 @@ HAND_LONG = 2.5
 #: far (texels) the off hand can be from the badge, and how far down the figure the knees are.
 LEARN_WIDTH = 0.7
 LEARN_DEPTH = 0.65
-OFF_REACH = 14
+OFF_REACH = 14 * DENSITY
 KNEES = 0.65
 #: How near the grip, and the off-hand point, (texels) a patch of the learned colours joins that hand.
-GRIP_JOIN = 6
-OFF_JOIN = 8
+GRIP_JOIN = 6 * DENSITY
+OFF_JOIN = 8 * DENSITY
 #: How far round a hand (texels) skin grown from it can reach: about a forearm.
-HAND_ZONE = 16
+HAND_ZONE = 16 * DENSITY
 #: How far down the head box eyes can be (lying down, the box is across the face and this still holds).
 EYE_DEPTH = 0.65
 #: How much round the head its template takes in (texels), so what's beside the head counts too.
-HEAD_ROUND = 3
+HEAD_ROUND = 3 * DENSITY
 #: How far (texels) the talk frame's badge can be from the walking frames' before it's taken as on the wrong arm.
-TALK_JUMP = 12
+TALK_JUMP = 12 * DENSITY
 #: How long a gap in the rod a fist makes (picture pixels; the brief's figures are about 400 tall).
 FIST_GAP = (8, 60)
 #: Colours per helmet.
@@ -306,9 +309,10 @@ def pixelate(rgba, colours, fixed=(), marked=None, wins=(), soft=None):
     that take a pixel whenever any of its block is marked with them, after the tidying too: an iris is a
     pixel or two across, so a majority vote would lose it to the skin round it. soft: where (in the
     output) to shrink smoothly instead, for faces: see soften. Returns uint8 RGBA."""
+    block = WORK
     h, w = rgba.shape[:2]
-    h -= h % ART
-    w -= w % ART
+    h -= h % block
+    w -= w % block
     rgba = rgba[:h, :w]
     solid = rgba[..., 3] >= SOLID
     free = solid if marked is None else solid & (marked[:h, :w] < 0)
@@ -334,7 +338,7 @@ def pixelate(rgba, colours, fixed=(), marked=None, wins=(), soft=None):
     index[~solid] = -1
     luma = pal @ np.array([0.299, 0.587, 0.114])
     weight_of = np.where(luma < DARK_LUMA, DARK_WEIGHT, 1.0)
-    cells = [index[dy::ART, dx::ART] for dy in range(ART) for dx in range(ART)]
+    cells = [index[dy::block, dx::block] for dy in range(block) for dx in range(block)]
     weights = [np.where(c < 0, 1.0, weight_of[np.maximum(c, 0)]) for c in cells]
     best = cells[0]
     best_score = np.full(best.shape, -1.0)
@@ -343,17 +347,18 @@ def pixelate(rgba, colours, fixed=(), marked=None, wins=(), soft=None):
         better = score > best_score
         best = np.where(better, candidate, best)
         best_score = np.where(better, score, best_score)
-    best = tidy(best)
-    # Dark pixels (eyes, outlines) and the fixed colours stay as they are.
-    keep = luma < DARK_LUMA
-    keep[first_fixed:] = True
-    best = chunk(best, keep)
+    if block > 1:
+        best = tidy(best)
+        # Dark pixels (eyes, outlines) and the fixed colours stay as they are.
+        keep = luma < DARK_LUMA
+        keep[first_fixed:] = True
+        best = chunk(best, keep)
     for k in wins:
         hit = np.zeros(best.shape, bool)
         for c in cells:
             hit |= c == first_fixed + k
         best = np.where(hit, first_fixed + k, best)
-    if soft is not None:
+    if soft is not None and block > 1:
         best = soften(best, cells, pal, first_fixed, len(fixed), soft[:best.shape[0], :best.shape[1]])
     out = np.zeros(best.shape + (4,), np.uint8)
     ok = best >= 0
@@ -489,7 +494,7 @@ def frame_heads(strip, frames, exact_only=False):
     walking = [(f, head_box(skin[:, f * fw:(f + 1) * fw])) for f in range(min(frames, 8))]
     walking = [(f, b) for f, b in walking if b is not None]
     if not walking:
-        return [[fw // 2 - 8, 8, 16, 18]] * frames
+        return [[fw // 2 - 8 * DENSITY, 8 * DENSITY, 16 * DENSITY, 18 * DENSITY]] * frames
     hw = int(np.median([b[2] - b[0] for _, b in walking]))
     hh = int(np.median([b[3] - b[1] for _, b in walking]))
     head_x = float(np.median([(b[0] + b[2]) / 2 for _, b in walking]))
@@ -506,7 +511,7 @@ def frame_heads(strip, frames, exact_only=False):
         part = slice(f * fw, (f + 1) * fw)
         s = skin[:, part]
         if not s.any():
-            heads.append([fw // 2 - 8, 8, 16, 18])
+            heads.append([fw // 2 - 8 * DENSITY, 8 * DENSITY, 16 * DENSITY, 18 * DENSITY])
             continue
         windows = np.lib.stride_tricks.sliding_window_view(framed(f), (th, tw))
         sums = np.einsum("ijkl,kl->ij", windows, template).astype(np.float64)
@@ -642,7 +647,7 @@ def snap_skin(strip, heads, grips, offhand, learn_from=None):
     # near it, such as a bare forearm above a glove.
     for f, p in enumerate(grips):
         if p is not None:
-            box_ = near_point(f, p, 2)
+            box_ = near_point(f, p, 2 * DENSITY)
             hands[box_] |= light[box_]
             join(f, p, GRIP_JOIN)
             zone[near_point(f, p, HAND_ZONE)] = True
@@ -687,7 +692,8 @@ def clean_iris(strip, heads, pal_fixed_from):
     iris = in_tones(strip, [IRIS])
     allowed = np.zeros(iris.shape, bool)
     for f, (x, y, w, h) in enumerate(heads):
-        allowed[max(0, y - 2):y + int(round(h * EYE_DEPTH)) + 1, f * fw + max(0, x - 2):f * fw + x + w + 2] = True
+        m = 2 * DENSITY
+        allowed[max(0, y - m):y + int(round(h * EYE_DEPTH)) + 1, f * fw + max(0, x - m):f * fw + x + w + m] = True
     stray = iris & ~allowed
     if stray.any():
         # Each stray takes the nearest colour of a pixel that isn't one.
@@ -875,7 +881,8 @@ def cut_figure(ident, paths, kind, table):
         heads = frame_heads(strip, frames)
         strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),), soft=face_area(strip, heads))
         strip = clean_iris(strip, heads, None)
-        strip = small_eyes(strip, heads)
+        if DENSITY == 1:
+            strip = small_eyes(strip, heads)
         info["heads"] = heads
         info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
         info["eyes"] = ["%02x%02x%02x" % IRIS]
@@ -1063,7 +1070,9 @@ def cut_look(ident, paths):
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),), soft=face_area(strip, heads))
     strip = snap_skin(strip, first, grips_out, offhand, learn_from=plain)
     strip = clean_iris(strip, heads, None)
-    strip = small_eyes(strip, heads)
+    # At two texels to an art pixel the painted eyes survive the cut, and they read better than redrawn ones.
+    if DENSITY == 1:
+        strip = small_eyes(strip, heads)
     strip = face_tones(strip, heads)
     info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
@@ -1114,6 +1123,19 @@ def write_template(base, hero, paths, placements, heads):
         f.write("\n")
     written.append(os.path.join(folder, "hero-head-%s.json" % base))
     return written
+
+
+def refresh_template(meta, hero, heads):
+    """Keeps a hair template's head boxes and frame in step when its own hero is cut again (the hair and
+    helmets are placed by them)."""
+    with open(meta, encoding="utf-8") as f:
+        data = json.load(f)
+    if data.get("hero") != hero:
+        return
+    data.update({"frame": list(FRAME), "feet": list(FEET), "heads": heads})
+    with open(meta, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
 
 
 def hair_mask(rgb, template):
@@ -1445,7 +1467,7 @@ def main(argv=None):
     table = heights()
     pictures = found(args.sources)
     manifest = load_manifest(args.out)
-    manifest.update({"frame": list(FRAME), "feet": list(FEET)})
+    manifest.update({"frame": list(FRAME), "feet": list(FEET), "density": DENSITY})
     sheets = manifest.setdefault("sheets", {})
     hair = manifest.setdefault("hair", {})
     gear = {name: manifest.setdefault(name, {}) for name in GEAR_SECTIONS}
@@ -1500,7 +1522,7 @@ def main(argv=None):
             sk.write_png(os.path.join(args.out, ident + ".png"), strip)
             info["kind"] = kind[:-1] if kind != "npcs" else "npc"
             sheets[ident] = info
-            print("%-28s %2d frames, %d art px tall" % (ident, frames, info["height"]))
+            print("%-28s %2d frames, %d texels tall" % (ident, frames, info["height"]))
             if kind == "heroes":
                 base = ident.rsplit("-", 1)[-1]
                 meta = os.path.join(SOURCES, "hero-hair", "templates", "hero-head-%s.json" % base)
@@ -1508,6 +1530,8 @@ def main(argv=None):
                     write_template(base, ident, paths, placements, info["heads"])
                     templated.add(base)
                     print("  wrote the %s hair template from %s" % (base, ident))
+                elif into_content and os.path.isfile(meta):
+                    refresh_template(meta, ident, info["heads"])
         except (Problem, sk.SourceError) as e:
             print("  " + str(e))
             failed.append(ident)

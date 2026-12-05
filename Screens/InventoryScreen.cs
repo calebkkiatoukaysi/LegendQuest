@@ -92,6 +92,9 @@ public class InventoryScreen : GameScreen
     /// <summary>Screen pixels per art pixel for the sprite in the pixel look: a bit smaller than the painted one, rounded to a whole number.</summary>
     private const int PixelZoom = 3;
 
+    /// <summary>Screen pixels per texel for a ChatGPT sprite cut at two texels to an art pixel (PeopleArt.Density): the old sheets used PixelZoom.</summary>
+    private const int PeopleZoom = 2;
+
     /// <summary>A ChatGPT sprite's stand/breathe swap time, and its wind-up and strike frames (moves are 0 to 7, fight 8 to 15).</summary>
     private const float PeopleBreathSeconds = 0.9f;
     private const int PeopleWindUp = 9, PeopleStrike = 10;
@@ -905,7 +908,7 @@ public class InventoryScreen : GameScreen
             if (_swingClock > 0f && people.Frames >= 16) frame = _swingClock > SwingSeconds / 2f ? PeopleWindUp : PeopleStrike;
             var cell = new Rectangle(frame * people.Frame.X, 0, people.Frame.X, people.Frame.Y);
             var at = new Vector2(MathF.Round(FigureFeet.X), MathF.Round(FigureFeet.Y));
-            spriteBatch.Draw(people.Texture, at, cell, Color.White * alpha, 0f, people.Feet, PixelZoom, SpriteEffects.None, 0f);
+            spriteBatch.Draw(people.Texture, at, cell, Color.White * alpha, 0f, people.Feet, PeopleArt.Density > 1 ? PeopleZoom : PixelZoom, SpriteEffects.None, 0f);
             return;
         }
 

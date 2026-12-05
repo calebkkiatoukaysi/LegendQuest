@@ -26,7 +26,7 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
     public static readonly string[] Sets = { "fight", "fight-bow" };
 
     /// <summary>How close the off hand must be to the weapon hand (texels) to hold a two-hander too.</summary>
-    public const float TwoHandReach = 14f;
+    public static float TwoHandReach => 14f * PeopleArt.Density;
 
     /// <summary>A weapon's or shield's pixels, the width of its picture, and its cells and grip points.</summary>
     internal sealed record Picture(Color[] Pixels, int Width, PeopleArt.GearInfo Info);
