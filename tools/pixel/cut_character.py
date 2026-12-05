@@ -299,12 +299,13 @@ def place(keyed, masks, per, cols, rows, marks=None):
     return sk.unpremultiply(strip), marked, placements
 
 
-def pixelate(rgba, colours, fixed=(), marked=None, wins=()):
+def pixelate(rgba, colours, fixed=(), marked=None, wins=(), soft=None):
     """pixel art at half the size (cut_pixel_room.pixelate's way), with fixed colours: a pixel marked
     with a fixed colour's number is that colour exactly, and the palette's other colours are chosen
     from the rest, so nothing else ever lands on a fixed one. wins: the fixed colours (by place in fixed)
     that take a pixel whenever any of its block is marked with them, after the tidying too: an iris is a
-    pixel or two across, so a majority vote would lose it to the skin round it. Returns uint8 RGBA."""
+    pixel or two across, so a majority vote would lose it to the skin round it. soft: where (in the
+    output) to shrink smoothly instead, for faces: see soften. Returns uint8 RGBA."""
     h, w = rgba.shape[:2]
     h -= h % ART
     w -= w % ART
@@ -352,11 +353,100 @@ def pixelate(rgba, colours, fixed=(), marked=None, wins=()):
         for c in cells:
             hit |= c == first_fixed + k
         best = np.where(hit, first_fixed + k, best)
+    if soft is not None:
+        best = soften(best, cells, pal, first_fixed, len(fixed), soft[:best.shape[0], :best.shape[1]])
     out = np.zeros(best.shape + (4,), np.uint8)
     ok = best >= 0
     out[..., :3][ok] = pal[best[ok]].astype(np.uint8)
     out[..., 3][ok] = 255
     return out
+
+
+#: How far (RGB distance) a face pixel's voted colour can be from its block's average before the
+#: average is used instead, and how dark a colour has to be to stand for a line on the face.
+FACE_LOST = 28
+FACE_DARK = 100
+
+
+def soften(best, cells, pal, first_fixed, n_fixed, soft):
+    """Faces shrunk smoothly: each block's colours averaged, then the nearest colour. The vote and the
+    tidying wipe out one-pixel features (the white of an eye, a nose, a mouth). With two or more skin
+    cells the block stays one of the skin tones, so it still recolours; two or more iris cells make the
+    iris. Needs the hero's fixed colours (the skin tones, then the iris)."""
+    if n_fixed < len(SKIN) + 1:
+        return best
+    stack = np.stack(cells)
+    iris = stack == first_fixed + len(SKIN)
+    iris_cells = iris.sum(axis=0)
+    count = (stack >= 0).sum(axis=0)
+    # Short of an iris, the blue is left out, or skin beside an eye averages to grey.
+    solid = (stack >= 0) & ~iris
+    rest = solid.sum(axis=0)
+    rgb = pal[np.maximum(stack, 0)] * solid[..., None]
+    mean = rgb.sum(axis=0) / np.maximum(rest, 1)[..., None]
+    skin_cells = ((stack >= first_fixed) & (stack < first_fixed + len(SKIN))).sum(axis=0)
+    free = pal[:first_fixed]
+    luma = np.array([0.299, 0.587, 0.114])
+    dark = np.flatnonzero(free @ luma < FACE_DARK)
+    hued = np.flatnonzero(skin_hue(free[:, 0], free[:, 1], free[:, 2]))
+
+    def nearest(among):
+        if len(among) == 0:
+            return np.zeros(best.shape, np.int64)
+        _, at = cKDTree(pal[among]).query(mean.reshape(-1, 3))
+        return np.asarray(among)[at].reshape(best.shape)
+
+    tones = np.arange(first_fixed, first_fixed + len(SKIN))
+    # Skin only turns into a skin tone or a dark line (lash, mouth), never a light colour of the armour's,
+    # which wouldn't change with the player's skin. A look painted off the fixed tones has its skin in
+    # skin-hued colours here, which snap_skin swaps later.
+    on_skin = nearest(np.concatenate([tones, dark]))
+    off_tone = nearest(np.unique(np.concatenate([hued, dark])))
+    voted_hued = (best >= 0) & (best < first_fixed) & np.isin(best, hued)
+    pick = np.where(skin_cells >= 1, on_skin, np.where(voted_hued, off_tone, nearest(np.arange(first_fixed))))
+    pick = np.where(iris_cells >= 2, first_fixed + len(SKIN), pick)
+    # Only where the vote lost something darker: its colour is far from the block's own average, and the
+    # average is darker. Flat skin keeps its tone, and no highlights come back, which would push the
+    # skin snapping (snap_skin) a tone darker on looks painted off the fixed tones.
+    voted = pal[np.maximum(best, 0)]
+    lost = (np.sqrt(((voted - mean) ** 2).sum(axis=-1)) > FACE_LOST) & (mean @ luma < voted @ luma)
+    use = soft & (best >= 0) & (count >= 2) & (((rest >= 1) & lost) | (iris_cells >= 2))
+    return np.where(use, pick, best)
+
+
+#: How many of its eight neighbours have to be skin for a warm pixel to count as on the face, not on a
+#: collar or strap that touches it (face_tones).
+FACE_TONES_AROUND = 4
+
+
+def face_tones(strip, heads):
+    """ChatGPT paints blush and highlights on the cheeks in warm colours that aren't the fixed skin tones,
+    so they don't change with the player's skin and show as orange spots on darker skin. A warm pixel in
+    the head box that's mostly ringed by skin takes the nearest skin tone. Only for sheets whose skin is
+    in the fixed tones."""
+    fw = FRAME[0]
+    tones = np.array(SKIN, np.float64)
+    skin = in_tones(strip, SKIN)
+    around = ndi.convolve(skin.astype(int), np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]]), mode="constant")
+    for f, (x, y, w, h) in enumerate(heads):
+        box_ = (slice(y, y + h), slice(f * fw + x, f * fw + x + w))
+        part = strip[box_]
+        rgb = part[..., :3].astype(int)
+        warm = (part[..., 3] > 0) & skin_hue(rgb[..., 0], rgb[..., 1], rgb[..., 2]) & ~in_tones(part, SKIN)
+        warm &= around[box_] >= FACE_TONES_AROUND
+        if warm.any():
+            _, near = cKDTree(tones).query(rgb[warm].astype(np.float64))
+            part[..., :3][warm] = tones[near].astype(np.uint8)
+    return strip
+
+
+def face_area(strip, heads):
+    """The head boxes, a pixel wider, as a mask over the strip."""
+    fw = FRAME[0]
+    soft = np.zeros(strip.shape[:2], bool)
+    for f, (x, y, w, h) in enumerate(heads):
+        soft[max(0, y - 1):y + h + 1, f * fw + max(0, x - 1):f * fw + x + w + 1] = True
+    return soft
 
 
 def chunk(index, keep):
@@ -477,14 +567,15 @@ def hand_patches(mask, solid, dark, heads):
     return out
 
 
-def snap_skin(strip, heads, grips, offhand):
+def snap_skin(strip, heads, grips, offhand, learn_from=None):
     """A look painted in its own skin colours, off the fixed tones, gets them: the colours are learned
     from the faces and grouped into four by lightness, and the skin joined to a face or a hand is swapped
     for the fixed tone of the same rank. It grows from the face, the grip and the off-hand point, and
     from hand-sized patches ringed by outline (an empty hand), through the learned colours, so it takes
     in the neck and any bare arm but stops at the outline round leather or fur. A fixed tone the skin
     marking put on anything else (tan fur near a tone) goes back to the nearest colour that isn't skin.
-    A sheet already in the exact tones keeps its colours, and only that clean-up runs."""
+    A sheet already in the exact tones keeps its colours, and only that clean-up runs. learn_from: the
+    strip to learn the colours from instead (the plain cut, whose faces have no extra detail)."""
     fw = FRAME[0]
     frames = strip.shape[1] // fw
     rgb = strip[..., :3].astype(int)
@@ -502,15 +593,19 @@ def snap_skin(strip, heads, grips, offhand):
         mx = int(w * (1 - LEARN_WIDTH) / 2)
         middle[y:y + max(1, int(h * LEARN_DEPTH)), f * fw + x + mx:f * fw + x + w - mx] = True
     walking = slice(0, min(frames, 8) * fw)
-    learn = middle[:, walking] & (hue | exact)[:, walking]
+    taught = strip if learn_from is None else learn_from
+    t_rgb = taught[..., :3].astype(int)
+    t_exact = in_tones(taught, SKIN)
+    t_hue = (taught[..., 3] > 0) & skin_hue(t_rgb[..., 0], t_rgb[..., 1], t_rgb[..., 2]) & ~in_tones(taught, [IRIS])
+    learn = middle[:, walking] & (t_hue | t_exact)[:, walking]
     if not learn.any():
         return strip
     # Already in the exact tones, nothing is swapped, but the clean-up below still runs.
-    sample = rgb[:, walking][learn & ~exact[:, walking]].astype(np.float64)
+    sample = t_rgb[:, walking][learn & ~t_exact[:, walking]].astype(np.float64)
     near = np.zeros(solid.shape, bool)
     rank = np.zeros(solid.shape, int)
     deepest = -1
-    if exact[:, walking][learn].mean() < EXACT_ALREADY and len(sample) >= 8:
+    if t_exact[:, walking][learn].mean() < EXACT_ALREADY and len(sample) >= 8:
         rng = np.random.default_rng(1)
         groups = min(len(SKIN), len(np.unique(sample, axis=0)))
         centres, _ = kmeans2(sample, groups, iter=20, minit="++", seed=rng)
@@ -605,8 +700,7 @@ def clean_iris(strip, heads, pal_fixed_from):
 def small_eyes(strip, heads):
     """Redraws each hero eye like the companions' (2 wide): a dark lash row, then the iris and a dark
     pupil. The painted eyes are big, so cutting them leaves 2x3 blue blocks. Thins the brow over each eye
-    to one row with skin under it. One iris pixel stays so the game can still recolour the eyes. With both
-    eyes found it adds a nose shadow and a mouth in the skin's shade tones, which the cut loses."""
+    to one row with skin under it. One iris pixel stays so the game can still recolour the eyes."""
     fw = FRAME[0]
     luma = strip[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])
     solid = strip[..., 3] > 0
@@ -627,7 +721,6 @@ def small_eyes(strip, heads):
         lash = strip[box_][dark_at].copy()
         if luma[box_][dark_at] >= DARK_LUMA:
             continue
-        placed = []
         for sl in ndi.find_objects(labels):
             r0, r1 = sl[0].start + y0, sl[0].stop + y0
             c0, c1 = sl[1].start + x0, sl[1].stop + x0
@@ -665,23 +758,7 @@ def small_eyes(strip, heads):
                 strip[top + 1, left + 1, :3] = lash[:3]
                 strip[top + 1, left + 1, 3] = 255
             luma[top, cols] = 0
-            placed.append((top, left))
-        if len(placed) == 2:
-            add_mouth(strip, placed)
     return strip
-
-
-def add_mouth(strip, eyes):
-    """A nose shadow and a mouth under a face's two eyes (lash row, left column), on skin only. The face
-    looks right, so both sit under the far (right) eye's inner edge."""
-    (t0, l0), (t1, l1) = sorted(eyes, key=lambda e: e[1])
-    top, x = max(t0, t1), l1 - 1
-    if x <= l0 + 1:
-        return
-    for (dy, dx), tone in (((2, 0), SKIN[2]), ((4, 0), SKIN[3]), ((4, 1), SKIN[3])):
-        yy, xx = top + dy, x + dx
-        if yy < strip.shape[0] and in_tones(strip[yy:yy + 1, xx:xx + 1], SKIN[:3]).any():
-            strip[yy, xx, :3] = tone
 
 
 #: How tall a fighting crouch (ready, wind-up, strike, block, hurt) stands against standing, when the
@@ -794,7 +871,9 @@ def cut_figure(ident, paths, kind, table):
     frames = strip.shape[1] // FRAME[0]
     info = {"frames": frames, "sheets": [name for name, *_ in read], "height": tall}
     if hero:
+        # The heads come from the plain cut, so the softer faces don't move them (the hair sits by them).
         heads = frame_heads(strip, frames)
+        strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),), soft=face_area(strip, heads))
         strip = clean_iris(strip, heads, None)
         strip = small_eyes(strip, heads)
         info["heads"] = heads
@@ -975,13 +1054,17 @@ def cut_look(ident, paths):
     marked = np.concatenate(marks_all, axis=1)
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),))
     frames = strip.shape[1] // FRAME[0]
-    heads = frame_heads(strip, frames)
-    snapped = snap_skin(strip, heads, grips_out, offhand)
+    first = frame_heads(strip, frames)
+    plain = strip.copy()
+    snapped = snap_skin(plain, first, grips_out, offhand)
     # Snapped, the exact tones are the skin, and tan fur or leather by the head no longer counts.
-    heads = frame_heads(snapped, frames, exact_only=snapped is not strip)
-    strip = snapped
+    heads = frame_heads(snapped, frames, exact_only=snapped is not plain)
+    # Cut again with the faces shrunk smoothly; the heads stay the plain cut's (the hair sits by them).
+    strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),), soft=face_area(strip, heads))
+    strip = snap_skin(strip, first, grips_out, offhand, learn_from=plain)
     strip = clean_iris(strip, heads, None)
     strip = small_eyes(strip, heads)
+    strip = face_tones(strip, heads)
     info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
             "grips": grips_out, "offhand": offhand}
