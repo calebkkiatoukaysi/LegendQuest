@@ -602,6 +602,88 @@ def clean_iris(strip, heads, pal_fixed_from):
     return strip
 
 
+def small_eyes(strip, heads):
+    """Redraws each hero eye like the companions' (2 wide): a dark lash row, then the iris and a dark
+    pupil. The painted eyes are big, so cutting them leaves 2x3 blue blocks. Thins the brow over each eye
+    to one row with skin under it. One iris pixel stays so the game can still recolour the eyes. With both
+    eyes found it adds a nose shadow and a mouth in the skin's shade tones, which the cut loses."""
+    fw = FRAME[0]
+    luma = strip[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])
+    solid = strip[..., 3] > 0
+    skin = in_tones(strip, SKIN)
+    for f, (x, y, w, h) in enumerate(heads):
+        y0, y1 = max(0, y - 2), y + int(round(h * EYE_DEPTH)) + 1
+        x0, x1 = f * fw + max(0, x - 2), f * fw + x + w + 2
+        box_ = (slice(y0, y1), slice(x0, x1))
+        iris = in_tones(strip[box_], [IRIS])
+        labels, n = ndi.label(iris, structure=np.ones((3, 3), bool))
+        if n == 0:
+            continue
+        face = solid[box_] & ~iris
+        if not face.any():
+            continue
+        # The lash: the darkest colour on the face.
+        dark_at = np.unravel_index(np.argmin(np.where(face, luma[box_], 999)), face.shape)
+        lash = strip[box_][dark_at].copy()
+        if luma[box_][dark_at] >= DARK_LUMA:
+            continue
+        placed = []
+        for sl in ndi.find_objects(labels):
+            r0, r1 = sl[0].start + y0, sl[0].stop + y0
+            c0, c1 = sl[1].start + x0, sl[1].stop + x0
+            bh, bw = r1 - r0, c1 - c0
+            # Fill the old eye with the skin tone most used round it.
+            ring = (slice(max(0, r0 - 2), r1 + 2), slice(max(0, c0 - 2), c1 + 2))
+            tones = [int((in_tones(strip[ring], [t]) & skin[ring]).sum()) for t in SKIN]
+            fill = np.array(SKIN[int(np.argmax(tones))] if max(tones) else SKIN[0], np.uint8)
+            old = in_tones(strip[r0:r1, c0:c1], [IRIS])
+            strip[r0:r1, c0:c1, :3][old] = fill
+            ew = min(2, bw)
+            left = c0 + (bw - ew + 1) // 2
+            top = r0 + max(0, bh - 2) // 2
+            if bh == 1:
+                top = r0 - 1
+            cols = slice(left, left + ew)
+            # Brow: in the eye's columns, the dark rows just above go; the top one moves up to leave a gap.
+            for c in range(left, left + ew):
+                above = [r for r in range(max(0, top - 4), top) if solid[r, c] and luma[r, c] < DARK_LUMA]
+                if not above:
+                    continue
+                colour = strip[above[0], c, :3].copy()
+                for r in above:
+                    strip[r, c, :3] = fill
+                    luma[r, c] = 255
+                brow = min(top - 2, max(above[0], top - 3))
+                if brow >= 0:
+                    strip[brow, c, :3] = colour
+                    luma[brow, c] = 0
+            strip[top, cols, :3] = lash[:3]
+            strip[top, cols, 3] = 255
+            strip[top + 1, left, :3] = IRIS
+            strip[top + 1, left, 3] = 255
+            if ew == 2:
+                strip[top + 1, left + 1, :3] = lash[:3]
+                strip[top + 1, left + 1, 3] = 255
+            luma[top, cols] = 0
+            placed.append((top, left))
+        if len(placed) == 2:
+            add_mouth(strip, placed)
+    return strip
+
+
+def add_mouth(strip, eyes):
+    """A nose shadow and a mouth under a face's two eyes (lash row, left column), on skin only. The face
+    looks right, so both sit under the far (right) eye's inner edge."""
+    (t0, l0), (t1, l1) = sorted(eyes, key=lambda e: e[1])
+    top, x = max(t0, t1), l1 - 1
+    if x <= l0 + 1:
+        return
+    for (dy, dx), tone in (((2, 0), SKIN[2]), ((4, 0), SKIN[3]), ((4, 1), SKIN[3])):
+        yy, xx = top + dy, x + dx
+        if yy < strip.shape[0] and in_tones(strip[yy:yy + 1, xx:xx + 1], SKIN[:3]).any():
+            strip[yy, xx, :3] = tone
+
+
 #: How tall a fighting crouch (ready, wind-up, strike, block, hurt) stands against standing, when the
 #: fight sheet's drawn at the moves sheet's scale (Valencia's, the bandit's and the Red Gull's are).
 CROUCH = 0.92
@@ -714,6 +796,7 @@ def cut_figure(ident, paths, kind, table):
     if hero:
         heads = frame_heads(strip, frames)
         strip = clean_iris(strip, heads, None)
+        strip = small_eyes(strip, heads)
         info["heads"] = heads
         info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
         info["eyes"] = ["%02x%02x%02x" % IRIS]
@@ -898,6 +981,7 @@ def cut_look(ident, paths):
     heads = frame_heads(snapped, frames, exact_only=snapped is not strip)
     strip = snapped
     strip = clean_iris(strip, heads, None)
+    strip = small_eyes(strip, heads)
     info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
             "grips": grips_out, "offhand": offhand}
