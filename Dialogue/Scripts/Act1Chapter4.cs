@@ -38,7 +38,7 @@ public static class Act1Chapter4
     /// <summary>Set in A1-C4-02 when you flirt with Kael. Read by his romance.</summary>
     public const string KaelFlirt = "kael-flirt-1";
 
-    /// <summary>Set in A1-C4-02 when Kael describes the buyer who paid in Doomward coin. Read by A1-C7-03.</summary>
+    /// <summary>Set in A1-C4-02 when Kael describes the buyer who paid in Doomward coin: a hood and good perfume. Read by sb-talk-3 once you've met Crane, and by A1-C7-03.</summary>
     public const string SpySeed = "spy-seed-1";
 
     /// <summary>Kael joined. He leaves the relic shelf.</summary>
@@ -49,6 +49,15 @@ public static class Act1Chapter4
 
     /// <summary>Set in A1-C4-03 when you back the Soul-Bound in front of the King.</summary>
     public const string BackedSbCourt = "mc-backed-sb-court";
+
+    /// <summary>Set in A1-C4-03 when you apologise to the King for the Soul-Bound.</summary>
+    public const string ApologisedAtCourt = "mc-apologised-court";
+
+    /// <summary>The Princess's regard for you. Saying nothing at court lets her speak for you, which raises it.</summary>
+    private const string ElaraRegard = "affinity-elara";
+
+    /// <summary>Where her regard gets to if she spoke for you at court: its start of 20 and the 3 that adds.</summary>
+    private const int ElaraSpokeForYou = 23;
 
     /// <summary>The audience is over. Crane waits in the great hall and the Rusty Anvil's door opens.</summary>
     public const string AudienceDone = "a1-c4-03";
@@ -62,13 +71,19 @@ public static class Act1Chapter4
     /// <summary>Set in A1-C4-05 when Brannock hears the Soul-Bound talk like a warlord. Read by Act 3's tracker.</summary>
     public const string BrannockWary = "brannock-wary-sb";
 
+    /// <summary>Set in A1-C4-05 when you ask Brannock to make sure Greywatch doesn't happen again. He starts from it in brannock-talk-1.</summary>
+    public const string BrannockAsked = "brannock-asked";
+
+    /// <summary>Set in A1-C4-05 when you tell Brannock to stay and drink. He starts from it in brannock-talk-1.</summary>
+    public const string BrannockDared = "brannock-dared";
+
     /// <summary>Brannock joined. He leaves the Anvil's corner table.</summary>
     public const string BrannockRecruited = "brannock-recruited";
 
     /// <summary>The chapter is over. The caravan for Greywatch leaves at dawn.</summary>
     public const string ChapterDone = "a1-c4";
 
-    /// <summary>Met the caravan at the east gate. The end of what's built, so it opens the end of act screen.</summary>
+    /// <summary>Met the caravan at the east gate, where it's still loading. The end of what's built, so it opens the end of act screen.</summary>
     public const string GateDone = "a1-c4-gate";
 
     /// <summary>A1-C4-00: a messenger in royal livery finds you in the street and sends you to the Flagon's back booth.</summary>
@@ -116,7 +131,8 @@ public static class Act1Chapter4
         },
     };
 
-    /// <summary>King Leon after the audience.</summary>
+    /// <summary>King Leon after the audience: one line, by whether you backed the Soul-Bound, apologised for them, or said nothing.</summary>
+    /// <remarks>Each line has its own conditions and none has a Next, so the two that don't apply are skipped.</remarks>
     public static readonly DialogueScript LeonAfter = new()
     {
         Id = "a1-c4-leon",
@@ -124,11 +140,25 @@ public static class Act1Chapter4
         Needs = new[] { AudienceDone },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "leon", Direction = "kindly, and tired", Line = "Dawn, at the east gate. Bring Aldric's report back yourselves. I'd like to see your faces when you do." },
+            new()
+            {
+                Speaker = "leon", Line = "You told me waiting costs lives. I've buried enough men to know it. Bring me Aldric's report, and don't spare the horses.",
+                Conditions = new[] { DialogueCondition.Is(BackedSbCourt) },
+            },
+            new()
+            {
+                Speaker = "leon", Line = "Your friend was rude and right, and you were sorry for it. Don't be. Bring Aldric's report back yourselves.",
+                Conditions = new[] { DialogueCondition.Is(ApologisedAtCourt) },
+            },
+            new()
+            {
+                Speaker = "leon", Direction = "kindly, and tired", Line = "Dawn, at the east gate. Bring Aldric's report back yourselves. I'd like to see your faces when you do.",
+                Conditions = new[] { DialogueCondition.Not(BackedSbCourt), DialogueCondition.Not(ApologisedAtCourt) },
+            },
         },
     };
 
-    /// <summary>Princess Elara after the audience, holding the Sunheart.</summary>
+    /// <summary>Princess Elara after the audience, holding the Sunheart. She says more if she spoke for you at court.</summary>
     public static readonly DialogueScript ElaraAfter = new()
     {
         Id = "a1-c4-elara",
@@ -136,6 +166,11 @@ public static class Act1Chapter4
         Needs = new[] { AudienceDone },
         Nodes = new DialogueNode[]
         {
+            new()
+            {
+                Speaker = "elara", Line = "You kept quiet and let me say it to him. Nobody at this court does that. Go to Greywatch and make me right.",
+                Conditions = new[] { DialogueCondition.AtLeast(ElaraRegard, ElaraSpokeForYou) },
+            },
             new() { Speaker = "elara", Direction = "turning the Sunheart in her hands", Line = "Back in the wall by tonight, and nobody the wiser. I owe you. I hate owing people. Go to Greywatch and let me pay it back." },
         },
     };

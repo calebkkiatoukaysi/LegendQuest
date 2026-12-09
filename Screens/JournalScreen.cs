@@ -257,6 +257,8 @@ public class JournalScreen : GameScreen
         {
             y = Title(spriteBatch, "THE STORY", left, y, width, alpha);
             y = Line(spriteBatch, Quests.Chapter(_game.Flags), left, y, width, Palette.Note, alpha) + SectionGap;
+            y = Label(spriteBatch, "SO FAR", left, y, alpha);
+            y = Line(spriteBatch, Quests.SoFar(_game), left, y, width, Palette.Bone, alpha) + SectionGap;
             y = Label(spriteBatch, "NOW", left, y, alpha);
             y = Line(spriteBatch, Quests.MainObjective(_game), left, y, width, Palette.Torch, alpha) + SectionGap;
             Line(spriteBatch, "Side quests never stand in the story's way. Take them when you like, and the story will wait.", left, y, width, Palette.Bone, alpha);

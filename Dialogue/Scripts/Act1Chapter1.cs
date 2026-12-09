@@ -23,6 +23,9 @@ public static class Act1Chapter1
     /// <summary>Set in A1-C1-01 when the Soul-Bound kicks Grell into the harbor.</summary>
     public const string DockCruelty = "sb-dock-cruelty";
 
+    /// <summary>Set in A1-C1-01 when you talk the thugs into giving Tomas's basket back. Tomas tells Captain Hale afterwards.</summary>
+    public const string TalkedDown = "gulls-talked-down";
+
     /// <summary>The docks scene is over.</summary>
     public const string DocksDone = "a1-c1-01";
 
@@ -37,7 +40,7 @@ public static class Act1Chapter1
         Needs = new[] { BoardRead },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "fennick", Line = "The Mirewood's past the city gate and down the old road. Bring back proof, and bring back yourselves." },
+            new() { Speaker = "fennick", Line = "Still here? City gate, old road, east. Bring yourselves back along with the proof." },
         },
     };
 }

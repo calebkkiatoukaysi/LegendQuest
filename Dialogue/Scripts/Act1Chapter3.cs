@@ -106,7 +106,7 @@ public static class Act1Chapter3
         Unless = new[] { BriskAshamed },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "brisk", Direction = "his helm under his arm", Line = "Forty of them. I counted. I stood up on that wall and I counted." },
+            new() { Speaker = "brisk", Direction = "his helm under his arm", Line = "Thirty-one of them. I counted. I stood up on that wall and I counted." },
             new() { Speaker = "brisk", Line = "The dog went over the wall at them. Didn't wait for orders. Came back with a Hollowed's boot in her teeth." },
             new()
             {
@@ -124,7 +124,7 @@ public static class Act1Chapter3
             },
             new() { Id = "orders", Speaker = "brisk", Line = "Your friend's right about that word. It tastes worse every time I say it.", Next = "go" },
             new() { Id = "next-time", Speaker = "brisk", Line = "Next time I will. Orders or no.", Next = "go" },
-            new() { Id = "better", Speaker = "brisk", Direction = "a long look", Line = "...Aye. I'll try that." },
+            new() { Id = "better", Speaker = "brisk", Direction = "a long look", Line = "Aye. I'll try that." },
             new()
             {
                 Id = "go", Speaker = "brisk", Line = "Go on. Mind yourselves.",
@@ -159,7 +159,7 @@ public static class Act1Chapter3
                 },
             },
             new() { Id = "need", Speaker = "refugee-mother", Direction = "a small laugh", Line = "Bread. Sleep. A door that shuts. In that order.", Next = DialogueScript.End },
-            new() { Id = "rest", Speaker = "refugee-mother", Line = "Nobody's said that to me in three weeks." },
+            new() { Id = "rest", Speaker = "refugee-mother", Line = "Then I'll shut my eyes. Wake me if she goes off after that dog." },
         },
     };
 
@@ -237,7 +237,7 @@ public static class Act1Chapter3
         {
             new() { Speaker = "refugee-1", Direction = "coughing", Line = "Mira sent you? Bless that girl. She'll heal the whole camp and forget to eat." },
             new() { Speaker = Speakers.Narrator, Line = "He drinks the remedy, makes a face, and drinks the rest." },
-            new() { Speaker = "refugee-1", Line = "Forty years I grew apples behind the Ember Archive. Best in the east. Then the trees grew thorns, inward, right through the fruit." },
+            new() { Speaker = "refugee-1", Line = "All my life I grew apples behind the Ember Archive. Best in the east. Then the trees grew thorns, inward, right through the fruit." },
             new() { Speaker = SoulBound, Line = "What did you do?" },
             new()
             {
@@ -262,7 +262,7 @@ public static class Act1Chapter3
             new() { Speaker = SoulBound, Line = "It's willowbark. Drink it anyway." },
             new() { Speaker = "refugee-2", Line = "My brother went out to see what the horns were. At night. He came back the next morning, grey all over, and walked straight past me." },
             new() { Speaker = "refugee-2", Line = "Didn't know my name." },
-            new() { Speaker = SoulBound, Direction = "quietly", Line = "...I'm sorry." },
+            new() { Speaker = SoulBound, Direction = "quietly", Line = "I'm sorry." },
             new()
             {
                 Speaker = "refugee-2", Line = "If you ever see a grey one with a blue ribbon round his wrist... don't tell me. Just don't tell me.",
@@ -282,7 +282,7 @@ public static class Act1Chapter3
         Marker = MarkerKind.Quest,
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "refugee-3", Line = "Mira's salve? Oh, thank the light. Careful. Careful... There." },
+            new() { Speaker = "refugee-3", Line = "Mira's salve? Oh, thank the light. Go gently on the left hand." },
             new() { Speaker = "refugee-3", Line = "I made windows for the Ember Archive. Coloured glass, the whole east wall. You could read by the light of it." },
             new() { Speaker = "refugee-3", Line = "Mira used to sit under my window and read to the children. She did all the voices." },
             new()
@@ -381,8 +381,7 @@ public static class Act1Chapter3
     private static DialogueNode[] Maleficio() => new DialogueNode[]
     {
         new() { Id = "before", Speaker = "mira", Line = "Before my teacher opened the Box. Maleficio. He wanted to end the famines in the east, and for a while he did." },
-        new() { Speaker = "mira", Line = "First he needed enough power to fix the harvest. Then enough to fix the council. Then everything after that." },
-        new() { Speaker = "mira", Line = "Every step made sense when he took it. That's the part I can't get past." },
+        new() { Speaker = "mira", Line = "He needed power to fix the harvest. Then to fix the council. Every step made sense when he took it. That's the part I can't get past." },
         new() { Speaker = SoulBound, Line = "The council, though. Maybe he wasn't wrong about the council.", Cues = new[] { StageCue.Camera("soulbound") } },
         new() { Speaker = "mira", Expression = "angry", Line = "He burned the council. In their hall. With their children at the windows." },
         new() { Speaker = SoulBound, Expression = "worried", Direction = "hands up", Line = "I didn't mean that. I meant the arguing. I'm sorry." },

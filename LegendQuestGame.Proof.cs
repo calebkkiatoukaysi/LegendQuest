@@ -70,7 +70,7 @@ public partial class LegendQuestGame
     private const int ProofNewGame = 215;
 
     /// <summary>The frame the new game flow (slots to ship) ends on, counted from its start.</summary>
-    private const int ProofNewGameEnd = 446;
+    private const int ProofNewGameEnd = 491;
 
     /// <summary>The slot the proof run breaks on purpose and then erases.</summary>
     private const int ProofBrokenSlot = 1;
@@ -648,6 +648,20 @@ public partial class LegendQuestGame
                 talk?.ProofChoose(2);
                 return null;
 
+            // The narrator's answer to it, then on to the Soul-Bound. The second advance is for a line that
+            // wasn't up yet when the first one came; once the scene's over they do nothing.
+            case 240:
+                talk?.ProofFinishLine();
+                return null;
+
+            case 241:
+                return "prologue-voice-reply.png";
+
+            case 242:
+            case 243:
+                talk?.ProofAdvance();
+                return null;
+
             // The Soul-Bound, remembered: nameless at first, then Linnet, a Sylvan, she/her.
             case 290:
                 return "create-soulbound.png";
@@ -665,8 +679,8 @@ public partial class LegendQuestGame
                 creation?.ProofBegin();
                 return null;
 
-            // The pier's two lines, Corra asking what you remember (that she always wanted more), the red
-            // moon, the oath, and the mark.
+            // The pier's two lines, Corra's two (the second asks what you remember: that she always wanted
+            // more), the narrator's answer, the red moon, the oath, and the mark.
             case 360:
             case 361:
             case 362:
@@ -678,25 +692,47 @@ public partial class LegendQuestGame
                 talk?.ProofFinishLine();
                 return null;
 
-            case 400:
-                return "prologue-memory.png";
+            case 399:
+                return "prologue-corra.png";
 
-            case 401:
-                talk?.ProofChoose(1);
+            case 400:
+                talk?.ProofAdvance();
                 return null;
 
-            case 430:
+            case 420:
                 talk?.ProofFinishLine();
                 return null;
 
+            case 422:
+                return "prologue-memory.png";
+
+            case 423:
+                talk?.ProofChoose(1);
+                return null;
+
             case 440:
-                return "prologue-red-moon.png";
+                talk?.ProofFinishLine();
+                return null;
 
             case 441:
+                return "prologue-memory-reply.png";
+
             case 442:
-            case 443:
-            case 444:
-            case 445:
+                talk?.ProofAdvance();
+                return null;
+
+            case 475:
+                talk?.ProofFinishLine();
+                return null;
+
+            case 485:
+                return "prologue-red-moon.png";
+
+            case 486:
+            case 487:
+            case 488:
+            case 489:
+            case 490:
                 talk?.ProofAdvance();
                 return null;
 

@@ -14,7 +14,7 @@ public static class KeyItems
     {
         new("herring-charm", "Driftwood Herring", "A driftwood herring with knife-cut scales, on a waxed cord."),
         new("tomas-hook", "Tomas's Lucky Hook", "A brass fish hook on a cord. Luck, he says."),
-        new("courier-letter", "Courier's Letter", "Charred paper with a cube pressed into its seal."),
+        new("courier-letter", "Courier's Letter", "A Doomward courier's letter, sealed with a black cube. It says the rot was sent ahead of an army."),
         new("black-iron-coin", "Black-Iron Coin", "A black coin stamped with a cube."),
         new("sunheart", "The Sunheart", "A gold gem with a warm light inside it."),
         new("edric-ring", "Maud's Ring", "A thin gold wedding ring, worn smooth. Inside it says 'Ring true'."),

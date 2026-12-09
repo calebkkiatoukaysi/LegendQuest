@@ -10,9 +10,10 @@ on 5e (SRD 5.1).
 What's in right now: the Prologue, Act 1 chapters 1 to 4, four side quests, 25 classes, and every
 fight on the way.
 
-**The goal:** get through the Prologue and Act 1's four chapters, then walk to Questeria's east gate
-to leave with the caravan. That ends Act 1 and shows a summary (party, side quests done, time
-played). The line under the room name always says what to do next, and **J** lists the quests.
+**The goal:** get through the Prologue and the first four chapters of Act 1, then walk to Questeria's
+east gate, where the caravan for Greywatch is loading. That's the end of what's built, and it shows a
+summary (party, side quests done, time played). The line under the room name always says what to do
+next, and **J** opens the journal: the story so far, the quests, and what's next.
 
 ## Running it
 

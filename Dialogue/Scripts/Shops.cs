@@ -236,7 +236,7 @@ public static class Shops
                     new() { Text = "I'll think about it.", Next = "think" },
                 },
             },
-            new() { Id = "pepper", Speaker = "spice-seller", Line = "Ha! Nobody ever wants just the pepper.", Next = DialogueScript.End },
+            new() { Id = "pepper", Speaker = "spice-seller", Line = "Ha. Nobody ever wants just the pepper.", Next = DialogueScript.End },
             new() { Id = "think", Speaker = "spice-seller", Line = "Think quickly. The plums are late, but they're not that late." },
         },
     };

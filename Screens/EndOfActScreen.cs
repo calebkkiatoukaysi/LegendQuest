@@ -15,8 +15,8 @@ namespace LegendQuest.Screens;
 /// </summary>
 public class EndOfActScreen : MenuScreen
 {
-    private const string Heading = "END OF ACT 1";
-    private const string Note = "THE CARAVAN LEAVES FOR GREYWATCH. CHAPTER 5 IS COMING.";
+    private const string Heading = "TO BE CONTINUED";
+    private const string Note = "THE CARAVAN IS LOADING FOR GREYWATCH. ACT 1 GOES ON IN CHAPTER 5.";
     private const string KeepLabel = "KEEP PLAYING";
     private const string TitleLabel = "QUIT TO TITLE";
 

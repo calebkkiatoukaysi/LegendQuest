@@ -50,7 +50,7 @@ public static class Townspeople
         Unless = new[] { TomasMet },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "tomas", Line = "Forty years on this harbour, and nobody's ever stood up for me. Not once. Not till you two." },
+            new() { Speaker = "tomas", Line = "Fifty years on this harbour, and you two are the first that ever stood up for me." },
             new() { Speaker = SoulBound, Line = "Somebody should have. A long time ago." },
             new()
             {
@@ -66,8 +66,8 @@ public static class Townspeople
                     new() { Text = "Will the Red Gulls come back for you?", Next = "back" },
                 },
             },
-            new() { Id = "a-day", Speaker = "tomas", Line = "Took me thirty years to get any. You'll be quicker. You've the look.", Next = "go-on" },
-            new() { Id = "caught", Speaker = "tomas", Direction = "wheezing", Line = "Ha! Biggest catch this harbour's seen all year. It counts.", Next = "go-on" },
+            new() { Id = "a-day", Speaker = "tomas", Line = "Took me half my life to get any. You'll be quicker. You've the look.", Next = "go-on" },
+            new() { Id = "caught", Speaker = "tomas", Direction = "wheezing", Line = "Ha. Biggest catch this harbour's seen all year. It counts.", Next = "go-on" },
             new() { Id = "back", Speaker = "tomas", Line = "Not this week. Next week, who knows. That's the harbour." },
             new() { Speaker = SoulBound, Direction = "quietly", Line = "Then next week they'll find us here instead." },
             new() { Id = "go-on", Speaker = "tomas", Line = "Go on up, then. The city's grand. Just remember it's got mud, same as anywhere." },
@@ -177,7 +177,7 @@ public static class Townspeople
             new() { Id = "eye-out", Speaker = "maud", Line = "Would you? Edric would have liked you. He liked anyone who'd stop.", Next = "promise" },
             new()
             {
-                Id = "engraved", Speaker = "maud", Direction = "after a while", Line = "...It's engraved inside. 'Ring true.' A bellringer's joke. He thought it was very funny.",
+                Id = "engraved", Speaker = "maud", Direction = "looking at the water", Line = "It's engraved inside. 'Ring true.' A bellringer's joke. He thought it was very funny.",
                 Effects = new[] { DialogueEffect.Set(SideQuests.WidowEngraving) }, Next = "promise",
             },
             new() { Id = "only-ring", Speaker = "maud", Line = "Nothing more, dear. Just an old woman and her ring.", Next = "promise" },
@@ -222,7 +222,7 @@ public static class Townspeople
                     },
                 },
             },
-            new() { Id = "curious", Speaker = "pip", Line = "...You're not even curious? Everybody's curious.", Next = "rats" },
+            new() { Id = "curious", Speaker = "pip", Line = "You're not even curious? Everybody's curious.", Next = "rats" },
             new() { Id = "have-to", Speaker = "pip", Line = "That's what the last one said. He came back up the stairs very fast.", Next = "rats" },
             new() { Id = "rats", Speaker = "pip", Direction = "lowering his voice", Line = "Rats. Big as cats. Eyes black as ink, all the way through." },
             new() { Speaker = "pip", Line = "They don't squeak. They don't run from the lamp. They just sit there and watch it." },
@@ -241,9 +241,9 @@ public static class Townspeople
                     },
                 },
             },
-            new() { Id = "been", Speaker = "pip", Direction = "very quietly", Line = "...Once. One of them sat on the stairs and didn't move. I dropped the lamp and ran." },
+            new() { Id = "been", Speaker = "pip", Direction = "very quietly", Line = "Once. One of them sat on the stairs and didn't move. I dropped the lamp and ran." },
             new() { Speaker = SoulBound, Line = "Smart. Running's underrated.", Next = "boot" },
-            new() { Id = "not-been", Speaker = "pip", Line = "No! Maybe. Stop looking at me like that." },
+            new() { Id = "not-been", Speaker = "pip", Line = "No. Maybe. Stop looking at me like that." },
             new()
             {
                 Id = "boot", Speaker = "pip", Line = "Bring a big boot. A really big one.",
@@ -305,9 +305,9 @@ public static class Townspeople
             new() { Id = "worth", Speaker = "osric", Direction = "a pained smile", Line = "More than I'll say out loud in a market. It's on the board. Generously.", Next = "unopened" },
             new() { Id = "last", Speaker = "osric", Line = "A boy delivering silk. A red scarf round his neck. I thought nothing of it." },
             new() { Speaker = SoulBound, Line = "A red scarf. Red Gulls, maybe.", Next = "unopened" },
-            new() { Id = "really", Speaker = "osric", Direction = "lowering his voice", Line = "...Some of my customers are very important, and very late paying. They'd rather stay unnamed." },
+            new() { Id = "really", Speaker = "osric", Direction = "lowering his voice", Line = "Some of my customers are very important, and very late paying. They'd rather stay unnamed." },
             new() { Speaker = SoulBound, Line = "Nobles who don't pay their tailor. Shocking.", Next = "unopened" },
-            new() { Id = "sums", Speaker = "osric", Line = "Sums! Only sums. Dull, dull sums. Nothing anybody would kill for." },
+            new() { Id = "sums", Speaker = "osric", Line = "Sums. Only sums. Dull, dull sums. Nothing anybody would kill for." },
             new()
             {
                 Id = "unopened", Speaker = "osric", Line = "Green, with brass corners. If you find it, bring it back unopened. Ideally.",
@@ -431,7 +431,7 @@ public static class Townspeople
                 Speaker = Speakers.Narrator, Line = "A small figure in a big coat bolts into the crowd.",
                 Effects = new[] { DialogueEffect.Set(WrenMet) }, Next = DialogueScript.End,
             },
-            new() { Id = "wrong", Speaker = "wren", Direction = "stopping, interested", Line = "...Is it?", Next = "name" },
+            new() { Id = "wrong", Speaker = "wren", Direction = "stopping, interested", Line = "Is it?", Next = "name" },
             new() { Id = "caught", Speaker = "wren", Line = "Ow! All right! I wasn't taking, I was checking. For lint." },
             new() { Id = "name", Speaker = "wren", Line = "Name's Wren. Don't tell the Watch. They're busy anyway." },
             new() { Speaker = SoulBound, Direction = "a crooked grin", Line = "Low Ring?" },
@@ -583,7 +583,7 @@ public static class Townspeople
             new() { Id = "checked", Speaker = "ilsa", Line = "Somebody did, once. He counts candles in the Spire's cellars now.", Next = "glows" },
             new() { Id = "east", Speaker = "ilsa", Direction = "lowering her voice", Line = "Copies of reports from the east. Half the senior mages went to Greywatch. Nobody tells apprentices why." },
             new() { Speaker = SoulBound, Line = "Greywatch again. Everybody's going east but us.", Next = "glows" },
-            new() { Id = "dull", Speaker = "ilsa", Line = "Inventory! Very dull. Very, very dull." },
+            new() { Id = "dull", Speaker = "ilsa", Line = "Inventory. Very dull. Very, very dull." },
             new()
             {
                 Id = "glows", Speaker = "ilsa", Line = "If you're ever up at the Arcanum Spire, don't touch anything that glows. Or hums. Or looks at you.",
@@ -623,7 +623,7 @@ public static class Townspeople
             new() { Speaker = SoulBound, Line = "What's actually wrong in there?" },
             new()
             {
-                Speaker = "tamsin", Line = "Deer that don't run. Wolves that don't eat what they kill. Two woodcutters went in last week. Their axes came back. They didn't.",
+                Speaker = "tamsin", Line = "Deer that don't run. Wolves that don't eat what they kill. Hobb and Aldous went in for oak last week, and neither's home.",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "Why not go in yourselves?", Next = "short" },

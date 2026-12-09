@@ -620,7 +620,7 @@ NARRATOR: The tide's out. Black mud, weed, and the stumps of the old jetty posts
 SB: Low water. If it's anywhere, it's in that.
 ?
   1. [PERCEPTION · WIS · adv class:rogue, class:lodgeranger] (Wade in and look.)  → pass holes · fail crab
-  2. (Let {sb} look. It's their kind of mud.)  → cove
+  2. (Let {sb} look. Cove mud is cove mud.)  → cove
 #mudlark SB: Cove kids dig the flats at low water for whatever the boats drop. If the ring was here, it's in somebody's pocket.
 {if with:sera} SERA: One child, barefoot. Came down twice and went up running.
 YOU: The girl on the boardwalk had mud to the knee.  ~ set sq-widow-searched
@@ -641,7 +641,7 @@ HARBOUR-BRAT: Might have. Finders keepers. That's the harbour's law, that is.
 #### script sq-widow-return · map `docks` · with `maud` · needs `sq-widow-ring` · unless `sq-widow-done` · marker quest · as-built
 
 ```
-MAUD: This was his. Thirty years up and down that tower, and he never once ran out of wind.  ~ take edric-ring · loot amulet-of-vigour
+MAUD: Take his amulet. Thirty years up and down that tower with it on, and he never once ran out of wind.  ~ take edric-ring · loot amulet-of-vigour
 MAUD: And something for your trouble. It isn't much, but it's yours.
 ?
   1. Thank you, Maud.  ~ gold +15  → thanks
@@ -718,7 +718,7 @@ NARRATOR: A green book with brass corners. The clasp isn't locked.
 ?
   1. (Open it.)  ~ set sq-ledger-read  → read
   2. (Leave it shut. Osric said unopened.)  → shut
-#read NARRATOR: On the last page: 'The Lord Chancellor's household. Plum silk, forty yards. Eleven months unpaid.'
+#read NARRATOR: On the last page: 'The Lord Chancellor's household. Plum silk, three bolts. Eleven months unpaid.'
 ```
 
 `sq-ledger-gulls-after` (plays when `sq-ledger-gulls` is won) is the clerk handing it over, `give osric-ledger · set sq-ledger-got`, and the same question about the clasp.
@@ -729,7 +729,7 @@ NARRATOR: A green book with brass corners. The clasp isn't locked.
 OSRIC: Was it, ah. Was it opened at all?
 ?
   1. Not by us.  → unopened
-  2. [locked sq-ledger-read] We read it. The Chancellor owes you for forty yards of silk.  → chancellor
+  2. [locked sq-ledger-read] We read it. The Chancellor owes you for three bolts of silk.  → chancellor
   3. Does it matter?  → matter
 #pay OSRIC: Here. The best cloak in my shop, and I'm not only saying that because you're standing in it.  ~ take osric-ledger · loot cloak-of-protection · gold +30 · xp +150 · set sq-ledger-done
 ```
@@ -748,7 +748,7 @@ NARRATOR: Their axes are notched, and their hands are black to the wrist.
   2. [INSIGHT · WIS · adv with:sera] Those are charcoal-burners' hands. What happened?  → pass burners · fail toll
   3. [locked gold>=3] Here's a crown each. Now give the carter his cart.  ~ gold -3  → paid
 #steel SB: Then don't.  ~ fight sq-tollroad-bandits  → end
-#burners HOB: Fernhollow. We burned charcoal on the Mirewood's edge forty years. My da before me.  ~ set sq-tollroad-burners
+#burners HOB: Fernhollow. We've burned charcoal on the Mirewood's edge since my da's day.  ~ set sq-tollroad-burners
 HOB: We took up eating.
 ?
   1. [PERSUADE · adv voice:honorable, sq-tollroad-friends] Give the carter his cargo and go home. We'll say nothing.  → pass home · fail proud

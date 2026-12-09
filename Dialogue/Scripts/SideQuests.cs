@@ -131,7 +131,7 @@ public static class SideQuests
                         },
                         OnSuccess = "holes", OnFailure = "crab",
                     },
-                    new() { Text = "(Let {sb} look. It's their kind of mud.)", Next = "cove" },
+                    new() { Text = "(Let {sb} look. Cove mud is cove mud.)", Next = "cove" },
                 },
             },
             new() { Id = "holes", Speaker = Speakers.Narrator, Line = "Round the third post the mud's been dug. Small holes, a lot of them, and bare footprints going back up the steps.", Next = "mudlark" },
@@ -201,7 +201,7 @@ public static class SideQuests
             new() { Speaker = SoulBound, Line = "Anything with writing in it. The sea comes back for it." },
             new() { Speaker = "harbour-brat", Direction = "digging in her pocket, fast", Line = "Take it, then. I don't want the sea coming round.", Next = "got" },
             new() { Id = "sold", Speaker = "harbour-brat", Line = "Pleasure doing business. Mind, I'd have taken three.", Next = "got" },
-            new() { Id = "hook", Speaker = "harbour-brat", Direction = "turning it over", Line = "A real fishing hook. Brass. Done. No backsies." },
+            new() { Id = "hook", Speaker = "harbour-brat", Direction = "turning it over", Line = "A real fishing hook, and brass. Done. No backsies." },
             new() { Speaker = SoulBound, Direction = "to {name}, quietly", Line = "Tomas would like that. Him and his luck.", Next = "got" },
             new()
             {
@@ -210,11 +210,11 @@ public static class SideQuests
             },
             new() { Speaker = "kael", Line = "Eight crowns of gold, melted down. You're giving it back. Of course you are, chief.", Conditions = new[] { DialogueCondition.With("kael") } },
             new() { Speaker = "brannock", Line = "Lass'll make a quartermaster one day. Or a pirate.", Conditions = new[] { DialogueCondition.With("brannock") } },
-            new() { Speaker = "mira", Line = "Gold worn that thin has been on one finger forty years at least.", Conditions = new[] { DialogueCondition.With("mira") } },
+            new() { Speaker = "mira", Line = "Gold worn that thin has been on one finger most of a lifetime.", Conditions = new[] { DialogueCondition.With("mira") } },
         },
     };
 
-    /// <summary>Maud with her ring back: Edric's medal, and what she'd pay you.</summary>
+    /// <summary>Maud with her ring back: Edric's amulet (the Amulet of Vigour), and what she'd pay you.</summary>
     /// <remarks>Listed before Townspeople's WidowWaiting in the catalog, so it wins.</remarks>
     public static readonly DialogueScript WidowReturn = new()
     {
@@ -230,7 +230,7 @@ public static class SideQuests
             new() { Speaker = "maud", Direction = "turning it to the light", Line = "Ring true. He said it every morning on the tower stairs. I thought it was the silliest thing." },
             new()
             {
-                Speaker = "maud", Line = "This was his. Thirty years up and down that tower, and he never once ran out of wind.",
+                Speaker = "maud", Line = "Take his amulet. Thirty years up and down that tower with it on, and he never once ran out of wind.",
                 Effects = new[] { DialogueEffect.Take(Ring), DialogueEffect.Loot("amulet-of-vigour") },
             },
             new()
@@ -560,8 +560,8 @@ public static class SideQuests
                 Options = Opening("read", "shut"),
             },
             new() { Id = "read", Speaker = Speakers.Narrator, Line = "Names and sums in a neat hand. Half the Low Ring owes Osric for a coat or two." },
-            new() { Speaker = Speakers.Narrator, Line = "On the last page: 'The Lord Chancellor's household. Plum silk, forty yards. Eleven months unpaid.'" },
-            new() { Speaker = SoulBound, Line = "Forty yards of plum silk, and a carriage with gold wheels. And his tailor waits." },
+            new() { Speaker = Speakers.Narrator, Line = "On the last page: 'The Lord Chancellor's household. Plum silk, three bolts. Eleven months unpaid.'" },
+            new() { Speaker = SoulBound, Line = "Three bolts of plum silk and a carriage with gold wheels, and his tailor waits." },
             new() { Speaker = "kael", Line = "That page is worth more than the book, chief.", Conditions = new[] { DialogueCondition.With("kael") }, Next = DialogueScript.End },
             new() { Id = "shut", Speaker = SoulBound, Line = "'Ideally,' he said. Fine. Ideally." },
         },
@@ -582,8 +582,8 @@ public static class SideQuests
                 Options = Opening("read", "shut"),
             },
             new() { Id = "read", Speaker = Speakers.Narrator, Line = "Names and sums in a neat hand. Half the Low Ring owes Osric for a coat or two." },
-            new() { Speaker = Speakers.Narrator, Line = "On the last page: 'The Lord Chancellor's household. Plum silk, forty yards. Eleven months unpaid.'" },
-            new() { Speaker = SoulBound, Line = "Forty yards of plum silk, and a carriage with gold wheels. And his tailor waits." },
+            new() { Speaker = Speakers.Narrator, Line = "On the last page: 'The Lord Chancellor's household. Plum silk, three bolts. Eleven months unpaid.'" },
+            new() { Speaker = SoulBound, Line = "Three bolts of plum silk and a carriage with gold wheels, and his tailor waits." },
             new() { Speaker = "kael", Line = "That page is worth more than the book, chief.", Conditions = new[] { DialogueCondition.With("kael") }, Next = DialogueScript.End },
             new() { Id = "shut", Speaker = SoulBound, Line = "'Ideally,' he said. Fine. Ideally." },
         },
@@ -609,14 +609,16 @@ public static class SideQuests
                     new() { Text = "Not by us.", Next = "unopened" },
                     new()
                     {
-                        Text = "We read it. The Chancellor owes you for forty yards of silk.", Next = "chancellor",
+                        Text = "We read it. The Chancellor owes you for three bolts of silk.", Next = "chancellor",
                         Conditions = new[] { DialogueCondition.Is(LedgerRead) }, Locked = true,
                     },
                     new() { Text = "Does it matter?", Next = "matter" },
                 },
             },
-            new() { Id = "unopened", Speaker = "osric", Line = "Marvellous. You've no idea. Really, no idea.", Conditions = new[] { DialogueCondition.Not(LedgerRead) }, Next = "pay" },
-            new() { Speaker = SoulBound, Direction = "not looking at you", Line = "Not by us. Course not.", Next = "pay" },
+            // If you did open it, the Soul-Bound backs the lie first. A line whose conditions fail follows its own Next,
+            // so this one has none and drops to Osric's, which is said either way.
+            new() { Id = "unopened", Speaker = SoulBound, Direction = "not looking at you", Line = "Not by us. Course not.", Conditions = new[] { DialogueCondition.Is(LedgerRead) } },
+            new() { Speaker = "osric", Line = "Marvellous. You've no idea. Really, no idea.", Next = "pay" },
             new() { Id = "chancellor", Speaker = "osric", Direction = "very quietly", Line = "Please don't say that in a market. Please don't say it anywhere." },
             new() { Speaker = "osric", Line = "He'll pay. They always pay in the end. Or they make you sorry you asked.", Next = "pay" },
             new() { Id = "matter", Speaker = "osric", Line = "In my trade, being quiet is half the price of the cloth.", Next = "pay" },
@@ -682,7 +684,7 @@ public static class SideQuests
             new() { Id = "steel", Speaker = SoulBound, Line = "Then don't.", Effects = new[] { DialogueEffect.Fight(BanditsFight) }, Next = DialogueScript.End },
             new()
             {
-                Id = "burners", Speaker = "hob", Line = "Fernhollow. We burned charcoal on the Mirewood's edge forty years. My da before me.",
+                Id = "burners", Speaker = "hob", Line = "Fernhollow. We've burned charcoal on the Mirewood's edge since my da's day.",
                 Effects = new[] { DialogueEffect.Set(TollroadBurners) },
             },
             new() { Speaker = "hob", Line = "Then the trees went black inside. Burn it and the smoke comes off green and makes you sick. Nobody buys it." },

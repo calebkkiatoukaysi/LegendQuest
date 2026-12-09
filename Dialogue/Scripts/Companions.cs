@@ -101,6 +101,9 @@ public static class Companions
     /// <summary>You backed the Soul-Bound in front of the king (A1-C4-03).</summary>
     public const string BackedAtCourt = "mc-backed-sb-court";
 
+    /// <summary>You apologised to the king for the Soul-Bound (A1-C4-03).</summary>
+    public const string ApologisedAtCourt = "mc-apologised-court";
+
     /// <summary>Chancellor Crane caught the Soul-Bound in the hall (A1-C4-04).</summary>
     public const string CraneContact = "crane-contact";
 
@@ -203,6 +206,9 @@ public static class Companions
     private static readonly DialogueCondition[] NotLoved = { DialogueCondition.Not(CrowdLoved) };
     private static readonly DialogueCondition[] Backed = { DialogueCondition.Is(BackedAtCourt) };
     private static readonly DialogueCondition[] NotBacked = { DialogueCondition.Not(BackedAtCourt) };
+    private static readonly DialogueCondition[] Apologised = { DialogueCondition.Is(ApologisedAtCourt) };
+    private static readonly DialogueCondition[] HeardOfTheBuyer = { DialogueCondition.Is(Act1Chapter4.SpySeed) };
+    private static readonly DialogueCondition[] ReadTheLedger = { DialogueCondition.Is(SideQuests.LedgerRead) };
     private static readonly DialogueCondition[] BeforeCourt = { DialogueCondition.Not(CourtDone) };
     private static readonly DialogueCondition[] AfterCourt = { DialogueCondition.Is(CourtDone) };
 
@@ -216,7 +222,7 @@ public static class Companions
         Marker = MarkerKind.Quest,
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = SoulBound, Direction = "quietly", Line = "That courier's letter. 'Let the rot soften Fable before we arrive.' I can't get it out of my head." },
+            new() { Speaker = SoulBound, Direction = "quietly", Line = "That courier's letter. 'Let the rot soften Fable before we come.' I can't get it out of my head." },
             new()
             {
                 Speaker = SoulBound, Line = "Somewhere east of here there's a man who looked at a map of this kingdom and picked which bits to rot first.",
@@ -254,7 +260,7 @@ public static class Companions
             },
             new() { Id = "right-call", Speaker = SoulBound, Conditions = PurifiedAlone, Line = "Probably. I just hate that right is so slow.", Next = "purified-end" },
             new() { Id = "backed", Speaker = SoulBound, Conditions = PurifiedAlone, Line = "No. You should do what you think's right. That's half of why I keep you around.", Next = "purified-end" },
-            new() { Id = "alone", Speaker = SoulBound, Conditions = PurifiedAlone, Direction = "after a moment", Line = "...No. You're right. That's not us. Never leave the other behind, and all that." },
+            new() { Id = "alone", Speaker = SoulBound, Conditions = PurifiedAlone, Line = "No. You're right. That's not us. I swore on a gutting knife, and then I walked off." },
             new() { Id = "purified-end", Speaker = SoulBound, Conditions = PurifiedAlone, Line = "Anyway. The forest gets to heal. That's worth two days of me sulking." },
 
             // Sera, watching from the dark.
@@ -270,9 +276,9 @@ public static class Companions
             },
             new() { Id = "job", Speaker = SoulBound, Line = "Mm. She doesn't watch you like that.", Next = "skiff" },
             new() { Id = "time", Speaker = SoulBound, Line = "Time. Fine. I'll be very charming at her. She'll hate it.", Next = "skiff" },
-            new() { Id = "sees", Speaker = SoulBound, Direction = "a beat", Line = "Like what?" },
+            new() { Id = "sees", Speaker = SoulBound, Line = "Like what?" },
             new() { Speaker = You, Line = "I don't know. That's what bothers me." },
-            new() { Speaker = SoulBound, Direction = "quietly", Line = "...You'd tell me. Wouldn't you? If you ever saw it too." },
+            new() { Speaker = SoulBound, Direction = "quietly", Line = "You'd tell me. Wouldn't you? If you ever saw it too." },
 
             // The skiff, the winter after the nets were taken.
             new() { Id = "skiff", Speaker = SoulBound, Line = "Remember the skiff? Old Bram's, the winter after they took the nets?" },
@@ -300,11 +306,11 @@ public static class Companions
                     new() { Text = "You stood up so I didn't have to. I never thanked you.", Next = "thanks", Effects = new[] { DialogueEffect.Add(Meters.Bond, 3) } },
                 },
             },
-            new() { Id = "together", Speaker = SoulBound, Direction = "a long pause", Line = "...That's a nice idea. It isn't what happened." },
+            new() { Id = "together", Speaker = SoulBound, Line = "That's a nice idea. It isn't what happened." },
             new() { Speaker = SoulBound, Line = "I'll keep it, though. In case.", Next = "home" },
             new() { Id = "big", Speaker = SoulBound, Direction = "grinning", Line = "Then we get big. Big enough that nobody takes anybody's ring ever again.", Next = "home" },
             new() { Id = "thanks", Speaker = SoulBound, Line = "You don't thank people for that. You just do it back for them, one day." },
-            new() { Speaker = SoulBound, Line = "Soul-Bound. Never leave the other behind. It goes both ways, or it's just a nice scar." },
+            new() { Speaker = SoulBound, Line = "Soul-Bound goes both ways, or it's just a nice scar." },
             new()
             {
                 Id = "home", Speaker = SoulBound, Conditions = new[] { DialogueCondition.Not(FennickPaid) },
@@ -340,12 +346,12 @@ public static class Companions
                 Options = new DialogueOption[]
                 {
                     new() { Text = "I know what you meant. You're nothing like him.", Next = "nothing", Effects = new[] { DialogueEffect.Add(Meters.Bond, 3) } },
-                    new() { Text = "I know what you meant. For a second it still sounded like him.", Next = "sounded", Effects = new[] { DialogueEffect.Add(Meters.Bond, 3) } },
+                    new() { Text = "I know. For a second it still sounded like him.", Next = "sounded", Effects = new[] { DialogueEffect.Add(Meters.Bond, 3) } },
                     new() { Text = "Mira's lost everything. Say sorry to her, not to me.", Next = "sorry", Effects = new[] { DialogueEffect.Add(Meters.Bond, 2) } },
                 },
             },
             new() { Id = "nothing", Speaker = SoulBound, Direction = "breathing out", Line = "Thank you. I needed somebody to say it.", Next = "crowd" },
-            new() { Id = "sounded", Speaker = SoulBound, Direction = "a long pause", Line = "...Yeah. It did, didn't it." },
+            new() { Id = "sounded", Speaker = SoulBound, Direction = "looking at {sb_their} hands", Line = "It did, didn't it." },
             new()
             {
                 Speaker = SoulBound, Line = "Then tell me when it does. Every time I sound like him. Promise?",
@@ -375,7 +381,7 @@ public static class Companions
             },
             new() { Id = "hope", Speaker = SoulBound, Conditions = Loved, Line = "Hope. Yes. That's what it was. That's a good word for it.", Next = "crowd-end" },
             new() { Id = "needing", Speaker = SoulBound, Conditions = Loved, Direction = "laughing, not quite", Line = "Don't start needing it. Right. Easy.", Next = "crowd-end" },
-            new() { Id = "dangerous", Speaker = SoulBound, Conditions = Loved, Line = "Says the one who's never been cold. ...Sorry. You have. You were right there with me." },
+            new() { Id = "dangerous", Speaker = SoulBound, Conditions = Loved, Line = "Says the one who's never been cold. Sorry. You have. You were right there with me." },
             new() { Id = "crowd-end", Speaker = SoulBound, Conditions = Loved, Line = "Anyway. They needed somebody, and somebody was us." },
             new() { Speaker = SoulBound, Conditions = NotLoved, Line = "And at the end, you put your hand on my shoulder, and I came back. I didn't know how far gone I was until I felt it." },
             new()
@@ -385,7 +391,8 @@ public static class Companions
             },
 
             // The Watch on the wall.
-            new() { Speaker = SoulBound, Line = "Brisk, though. Up on the wall. He isn't even a bad man. That's what gets me. He's just the shape of the job." },
+            new() { Speaker = You, Line = "And the Watch?" },
+            new() { Speaker = SoulBound, Line = "Brisk, up on that wall. He isn't even a bad man. That's what gets me. He's just the shape of the job." },
             new() { Speaker = SoulBound, Conditions = new[] { DialogueCondition.Is(BriskShoved) }, Line = "I shoved him, at the gate. A sergeant doing what he was told. I'd do it again, and I hate that I would." },
             new() { Speaker = SoulBound, Line = "Somebody higher up made the job that shape. I'd like to meet them. I'd like to ask them a few things." },
 
@@ -400,13 +407,13 @@ public static class Companions
                     new() { Text = "That's between me and Mira.", Next = "between" },
                 },
             },
-            new() { Id = "worried", Speaker = SoulBound, Line = "She's worried about him. She looks at me and sees him. ...Honestly? I'd keep an eye on me too.", Next = "inn" },
+            new() { Id = "worried", Speaker = SoulBound, Line = "She's worried about him. She looks at me and sees him. Honestly? I'd keep an eye on me too.", Next = "inn" },
             new() { Id = "lied", Speaker = SoulBound, Direction = "a small smile", Line = "Course she did. You're a terrible liar, you know. Always were. It's one of your best things.", Next = "inn" },
             new() { Id = "between", Speaker = SoulBound, Line = "Fair. People are allowed secrets. Even from me." },
             new()
             {
                 Id = "inn", Speaker = SoulBound, Conditions = new[] { DialogueCondition.Not(Summoned) },
-                Line = "Right. Enough feelings. Let's go and sit in Mira's inn, the Gilded Whatsit, and be found.",
+                Line = "Right. Enough feelings. Fennick said a name opens doors. Let's go and see who's knocking.",
                 Effects = new[] { DialogueEffect.Set(SbTalk2) },
             },
             new()
@@ -445,24 +452,25 @@ public static class Companions
 
             // How you acted in the throne room.
             new() { Id = "court", Speaker = SoulBound, Conditions = Backed, Line = "And you stood up with me. In front of the whole court. 'Waiting costs lives.' I won't forget that. Not ever." },
+            new() { Speaker = SoulBound, Conditions = Apologised, Line = "'Forgive my friend.' To a king, with the whole court listening. I heard it all the way down the stairs." },
             new()
             {
                 Speaker = SoulBound, Conditions = NotBacked, Direction = "a little stiff", Line = "In there, with the king. For a second I was out on my own.",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "You spoke out of turn to a king. I didn't know what to do.", Next = "froze", Effects = new[] { DialogueEffect.Add(Meters.Bond, 2) } },
+                    new() { Text = "You spoke out of turn to a king. I froze.", Next = "froze", Effects = new[] { DialogueEffect.Add(Meters.Bond, 2) } },
                     new() { Text = "Somebody had to keep us out of a cell.", Next = "cell" },
                 },
             },
             new() { Id = "froze", Speaker = SoulBound, Conditions = NotBacked, Line = "Neither did I. My mouth just went. Next time, kick me.", Next = "court-end" },
             new() { Id = "cell", Speaker = SoulBound, Conditions = NotBacked, Line = "Fair. I'd be terrible in a cell. All that waiting." },
-            new() { Id = "court-end", Speaker = SoulBound, Conditions = NotBacked, Line = "It's fine. We're fine. We're knights. Nearly." },
+            new() { Id = "court-end", Speaker = SoulBound, Conditions = NotBacked, Line = "It's fine. We're knights, nearly, and nobody's in a cell." },
 
             // The king who thanks you, and is weighing you up.
             new() { Speaker = SoulBound, Line = "He's a good man. I mean it. He thanked us. He bowed his head to us, in front of everyone." },
             new()
             {
-                Speaker = SoulBound, Line = "And then, same breath, he won't empty his villages on one scholar's word. Both things. Same man. How does that work?",
+                Speaker = SoulBound, Line = "And then, same breath, he won't empty his villages on a letter and a broken wall. Both things. Same man. How does that work?",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "He fought the last war. He's careful because he remembers it.", Next = "careful" },
@@ -477,6 +485,11 @@ public static class Companions
 
             // Crane in the hall.
             new() { Id = "crane", Speaker = SoulBound, Line = "Crane caught me in the hall after. Very charming. Rings on every finger. Smells like a flower stall." },
+
+            // What Kael said about his buyer in the vault, and the last page of Osric's ledger if you opened it.
+            new() { Speaker = You, Conditions = HeardOfTheBuyer, Line = "Kael's buyer wore good perfume." },
+            new() { Speaker = SoulBound, Conditions = HeardOfTheBuyer, Line = "So does half that court. I'm keeping it in mind, though." },
+            new() { Speaker = SoulBound, Conditions = ReadTheLedger, Line = "Plum silk, too. Three bolts of it and eleven months unpaid, if Osric's book has it right." },
             new()
             {
                 Speaker = SoulBound, Direction = "a small smile", Line = "He said wars need different men. And he called me Sir {sb}. 'Not yet,' he said. 'Not yet.'",
@@ -490,11 +503,11 @@ public static class Companions
             new() { Id = "snake", Speaker = SoulBound, Line = "Oh, I don't. He's a snake in silk. A snake who thinks I'm going places, though. That's a new kind of snake for me.", Next = "harrow" },
             new() { Id = "want", Speaker = SoulBound, Line = "To be liked. Everybody at court wants to be liked by somebody who's about to matter." },
             new() { Speaker = SoulBound, Direction = "hearing it", Line = "Listen to me. 'About to matter.' One speech and a promise, and I'm talking like them.", Next = "harrow" },
-            new() { Id = "right", Speaker = SoulBound, Direction = "after a moment", Line = "...Yes. Yes, they do." },
+            new() { Id = "right", Speaker = SoulBound, Direction = "not smiling now", Line = "Yes. Yes, they do." },
 
             // Harrow in the gallery.
             new() { Id = "harrow", Speaker = SoulBound, Direction = "the smile going", Line = "Something else. In the gallery, when the king said thank you. A man clapping, in a green coat. A heron on the breast." },
-            new() { Speaker = You, Line = "...Harrow's heron." },
+            new() { Speaker = You, Line = "Harrow's heron." },
             new() { Speaker = SoulBound, Line = "Lord Harrow. In the king's own hall, clapping for us. He looked straight at me and didn't know me." },
             new() { Speaker = SoulBound, Line = "Why would he? I was one of the kids on the landing. One of the ones he didn't look at." },
             new()
@@ -564,7 +577,7 @@ public static class Companions
             new() { Id = "talk", Speaker = Sera, Line = "Talk, then. Quietly. The wood listens.", Next = "reach" },
             new() { Id = "shot", Speaker = Sera, Line = "Then you haven't watched enough people who need to eat.", Next = "reach" },
             new() { Id = "paid", Speaker = Sera, Line = "Arrows and apologies. The Lodge is generous with both." },
-            new() { Id = "reach", Speaker = Sera, Line = "Sera Vantis. Warden of the Mirewood's western reach. Four leagues of trees, two streams, and one Lodge that forgets I exist." },
+            new() { Id = "reach", Speaker = Sera, Line = "Warden of the Mirewood's western reach, if you want the title. Four leagues of trees, two streams, and one Lodge that forgets I exist." },
             new()
             {
                 Speaker = Sera, Line = "Ask, if you're going to. I'll answer one.",
@@ -579,6 +592,7 @@ public static class Companions
             new() { Id = "alone", Speaker = Sera, Line = "There's Burr. A kestrel. He's off somewhere being better company than people.", Next = "count" },
             new() { Id = "wolves", Speaker = Sera, Line = "Nothing's wrong with the wolves. Something's wrong with their water. Wolves are just honest about it." },
             new() { Id = "count", Speaker = Sera, Line = "Every warden keeps a count. Old trees, dens, springs, setts. I keep mine in my head. I could walk it blind." },
+            new() { Speaker = You, Line = "And now?" },
             new() { Speaker = Sera, Line = "Three weeks ago the count started going wrong. Badgers dead in their setts. A stag standing in the stream, just standing, with black running out of its eyes." },
             new() { Speaker = Sera, Conditions = new[] { DialogueCondition.Not(CrystalDealtWith) }, Line = "Whatever's down in that quarry, I want to see it before anyone swings anything at it." },
             new() { Speaker = Sera, Conditions = new[] { DialogueCondition.Is(CrystalDealtWith) }, Line = "The quarry's quiet now. The count will take years to come right. I've got years." },
@@ -614,11 +628,11 @@ public static class Companions
                 },
             },
             new() { Id = "smiles", Speaker = Sera, Line = "No. But you don't find out which until after.", Next = "close" },
-            new() { Id = "second", Speaker = Sera, Direction = "a beat late", Line = "...That was nearly funny. Don't let it go to your head.", Next = "close" },
+            new() { Id = "second", Speaker = Sera, Direction = "the corner of her mouth moving", Line = "That was nearly funny. Don't let it go to your head.", Next = "close" },
             new() { Id = "lonely", Speaker = Sera, Line = "It's a quiet way to live. People always mix those two up.", Next = "close" },
             new()
             {
-                Id = "guessed", Speaker = Sera, Direction = "a long silence", Line = "...Some surveyors. A long time ago. Honey cakes and very good manners.",
+                Id = "guessed", Speaker = Sera, Direction = "her hand stops on the bowstring", Line = "Some surveyors. A long time ago. Honey cakes and very good manners.",
                 Effects = new[] { DialogueEffect.Set(SeraGuessed) },
             },
             new() { Speaker = Sera, Line = "I'll tell you the rest when I know you better. Maybe.", Effects = new[] { DialogueEffect.Add(SeraApproval, 3) }, Next = "close" },
@@ -627,7 +641,7 @@ public static class Companions
             new()
             {
                 Id = "close", Speaker = Sera, Conditions = new[] { DialogueCondition.Is(SeraFlirt) },
-                Line = "And you. 'Do you do this often.' I've thought of some better answers since. Don't ask me for them.",
+                Line = "And you. 'Do you do that for everyone.' I've thought of some better answers since. Don't ask me for them.",
             },
             new() { Speaker = Sera, Line = "Stay where I can see you. Both of you. Loud people walk into things.", Effects = new[] { DialogueEffect.Set(SeraTalk1) } },
         },
@@ -661,18 +675,19 @@ public static class Companions
                 },
             },
             new() { Id = "again", Speaker = Sera, Conditions = Shattered, Line = "Then we disagree, and you said so to my face. I can work with that.", Next = "stream-end" },
-            new() { Id = "fix", Speaker = Sera, Conditions = Shattered, Line = "...That's a better question than most people ever ask. Slowly. Upstream first. I'll show you.", Next = "stream-end" },
+            new() { Id = "fix", Speaker = Sera, Conditions = Shattered, Line = "That's a better question than most people ask. Slowly, and upstream first. I'll show you.", Next = "stream-end" },
             new() { Id = "fester", Speaker = Sera, Conditions = Shattered, Line = "{sb} is always very sure. I notice that about {sb_them}." },
             new() { Id = "stream-end", Speaker = Sera, Conditions = Shattered, Line = "Never mind. It's done. Done things are only good for learning from." },
 
             // The Hollins.
-            new() { Speaker = Sera, Line = "There's something I haven't told the Lodge. Or anyone." },
+            new() { Speaker = You, Line = "You didn't come over to talk about the quarry." },
+            new() { Speaker = Sera, Line = "No. There's something I haven't told the Lodge. Or anyone." },
             new() { Speaker = Sera, Conditions = new[] { DialogueCondition.Is(SeraGuessed) }, Line = "You guessed something, back in the wood. Surveyors. Here's the rest of it." },
             new() { Speaker = Sera, Line = "East of the quarry, past the black, there's a tree. A silverbark. The last one in the Mirewood." },
             new() { Speaker = Sera, Line = "There used to be a whole stand of them. The Hollins. Four hundred trees, older than your city." },
             new() { Speaker = You, Line = "Used to be?" },
             new() { Speaker = Sera, Line = "In the last war the crown needed warships. The king's surveyors came. Polite men. They brought my mother honey cakes." },
-            new() { Speaker = Sera, Line = "I showed them the way in. I was young. They were kind to me, and I was proud to be asked." },
+            new() { Speaker = Sera, Line = "I showed them the way in. I was young. They were kind to me, and I liked being asked." },
             new() { Speaker = Sera, Line = "A month later the Hollins was stumps. One tree left, because it was too young to be worth the axe." },
             new()
             {
@@ -685,7 +700,7 @@ public static class Companions
                 },
             },
             new() { Id = "young", Speaker = Sera, Line = "Young is when you learn what people are. I learned.", Next = "tree" },
-            new() { Id = "counted", Speaker = Sera, Direction = "a long look", Line = "...Yes. That's it exactly. Nobody's ever said it back to me.", Next = "tree" },
+            new() { Id = "counted", Speaker = Sera, Direction = "a long look", Line = "Yes. That's it exactly. You're the first to say it back.", Next = "tree" },
             new() { Id = "show", Speaker = Sera, Line = "Not yet. But I'll remember you asked." },
             new()
             {
@@ -714,9 +729,9 @@ public static class Companions
                     },
                 },
             },
-            new() { Id = "why-not", Speaker = Sera, Line = "Not because I think {sb} would hurt it. Because {sb} would want to help. Fast.", Next = "for-a-week" },
-            new() { Id = "keep", Speaker = Sera, Line = "Good. Not because I think {sb} would hurt it. Because {sb} would want to help. Fast.", Next = "for-a-week" },
-            new() { Id = "flirt", Speaker = Sera, Direction = "not quite looking at you", Line = "...Ask me again when it's over. I might say yes." },
+            new() { Id = "why-not", Speaker = Sera, Line = "Because {sb} would want to help it. Fast.", Next = "for-a-week" },
+            new() { Id = "keep", Speaker = Sera, Line = "Good. {sb} would want to help it. Fast.", Next = "for-a-week" },
+            new() { Id = "flirt", Speaker = Sera, Direction = "not quite looking at you", Line = "Ask me again when it's over. I might say yes." },
             new() { Speaker = Sera, Line = "And not a word to {sb}. {sb} would want to help. Fast." },
             new() { Id = "for-a-week", Speaker = Sera, Line = "That's enough talking for a week.", Effects = new[] { DialogueEffect.Set(SeraTalk2) } },
         },
@@ -745,15 +760,20 @@ public static class Companions
             new() { Id = "about", Speaker = Sera, Line = "Yes.", Next = "saw" },
             new() { Id = "dont", Speaker = Sera, Line = "I will anyway. That's what you get for keeping me around." },
             new() { Id = "saw", Speaker = Sera, Line = "I watched the people more than the fighting. The Hollowed are easy. They don't hide what they want." },
-            new() { Speaker = Sera, Line = "When {sb} said that to Mira, about the council, everyone flinched. {sb} flinched last." },
-            new() { Speaker = Sera, Line = "Like a wolf that's bitten something and only then tastes it." },
-            new() { Speaker = Sera, Conditions = Loved, Line = "And when they shouted {sb_their} name, {sb} closed {sb_their} eyes. Like stepping into a warm stream." },
+            new()
+            {
+                Speaker = Sera, Conditions = new[] { DialogueCondition.Is(Act1Chapter2.SeraNoticedSb) },
+                Line = "I've watched {sb} since the first camp. 'Who else is there?' I was past the firelight. I heard it.",
+            },
+            new() { Speaker = Sera, Line = "When {sb} said that to Mira, about the council, everyone flinched. {sb} flinched last, like a wolf that's bitten something and only then tastes it." },
+            new() { Speaker = You, Line = "And after the raid?" },
+            new() { Speaker = Sera, Conditions = Loved, Line = "They shouted {sb_their} name, and {sb} closed {sb_their} eyes. Like stepping into a warm stream." },
             new() { Speaker = Sera, Conditions = Loved, Line = "I've watched hungry things eat. That's what it looked like." },
-            new() { Speaker = Sera, Conditions = NotLoved, Line = "And your hand on {sb_their} shoulder was the only thing in that whole camp {sb} listened to." },
+            new() { Speaker = Sera, Conditions = NotLoved, Line = "Your hand on {sb_their} shoulder was the only thing in that whole camp {sb} listened to." },
             new() { Speaker = Sera, Conditions = NotLoved, Line = "I don't think you know how much weight that one hand is carrying." },
             new()
             {
-                Speaker = Sera, Line = "I'm not saying {sb} is bad. I'm saying {sb} is hungry. Those aren't the same thing. Yet.",
+                Speaker = Sera, Line = "What I saw is hunger. Hunger isn't bad. Yet.",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "You don't know {sb} like I do.", Next = "know", Effects = new[] { DialogueEffect.Add(Meters.Bond, 2) } },
@@ -772,7 +792,7 @@ public static class Companions
             new()
             {
                 Speaker = Sera, Conditions = new[] { DialogueCondition.Is(SeraFlirt2) }, Direction = "not looking at you",
-                Line = "And I do watch you. It's a different kind of watching. Don't let it go to your head.",
+                Line = "And I do watch you. It's a different kind of watching. That's all I'm saying about it.",
             },
             new() { Speaker = Sera, Line = "That's all. I've said it. Now it's yours to carry too.", Effects = new[] { DialogueEffect.Set(SeraTalk3) } },
         },
@@ -802,7 +822,7 @@ public static class Companions
                     },
                 },
             },
-            new() { Id = "time", Speaker = Mira, Line = "Thank you. Nobody's said that to me in a month. Everybody needs it now.", Next = "faces" },
+            new() { Id = "time", Speaker = Mira, Line = "Thank you. A month in that camp, and everything was wanted now.", Next = "faces" },
             new() { Id = "learn", Speaker = Mira, Line = "The Archive taught me to read. The road taught me the rest. The light was in a book I wasn't supposed to open.", Next = "faces" },
             new() { Id = "charge", Speaker = Mira, Direction = "a tired laugh", Line = "For you, a song. A bad one. I only know the hymns from home." },
             new() { Id = "faces", Speaker = Mira, Line = "Can I tell you something strange? During the raid, I kept looking at their faces. The Hollowed. Every one of them." },
@@ -817,7 +837,7 @@ public static class Companions
                 {
                     new() { Text = "If we ever see him, I'll know the hand. I promise.", Next = "promise", Effects = new[] { DialogueEffect.Add(MiraApproval, 5) } },
                     new() { Text = "Maybe he got out. Some must have.", Next = "got-out", Effects = new[] { DialogueEffect.Add(MiraApproval, 2) } },
-                    new() { Text = "The Hollowed have no memory. If he's one of them, he's already gone.", Next = "gone", Effects = new[] { DialogueEffect.Add(MiraApproval, -2) } },
+                    new() { Text = "The Hollowed don't remember. If he's one, he's already gone.", Next = "gone", Effects = new[] { DialogueEffect.Add(MiraApproval, -2) } },
                 },
             },
             new() { Id = "promise", Speaker = Mira, Direction = "quietly", Line = "Thank you. Even knowing would be a mercy. Either way.", Next = "index" },
@@ -825,6 +845,7 @@ public static class Companions
             new() { Id = "gone", Speaker = Mira, Direction = "very evenly", Line = "I know what they are. I helped write down what they are." },
             new() { Id = "index", Speaker = Mira, Line = "There's something else. When I ran, I took the Archive's index of the Box. Every note my teacher and I ever made on it." },
             new() { Speaker = Mira, Line = "Half of it. The other half is still up there, in a burned library, in the dark." },
+            new() { Speaker = You, Line = "What's in the other half?" },
             new()
             {
                 Speaker = Mira, Line = "If there's a way to bring the Hollowed back, it's in the half I left. One day I'm going back for it.",
@@ -840,7 +861,7 @@ public static class Companions
                     new() { Text = "I'll watch. I always have.", Next = "always", Effects = new[] { DialogueEffect.Add(MiraApproval, 2) } },
                 },
             },
-            new() { Id = "fire", Speaker = Mira, Line = "A fire. Not a bad fire. The kind that keeps a whole room warm, until there's no more wood, and it starts on the furniture.", Next = "king" },
+            new() { Id = "fire", Speaker = Mira, Line = "A fire. A good one, the kind that keeps a whole room warm, until there's no more wood and it starts on the furniture.", Next = "king" },
             new() { Id = "teacher", Speaker = Mira, Line = "No. I hope not. But my teacher was the best man I knew, too. That's rather the point.", Next = "king" },
             new() { Id = "always", Speaker = Mira, Line = "Then I'll stop worrying. A little. I'm out of practice at not worrying." },
             new()
@@ -879,10 +900,11 @@ public static class Companions
                     new() { Text = "Mira. Sit down first.", Next = "sit", Effects = new[] { DialogueEffect.Add(MiraApproval, 2) } },
                 },
             },
-            new() { Id = "sit", Speaker = Mira, Direction = "sitting", Line = "Yes. All right. Thank you." },
+            new() { Id = "sit", Speaker = Mira, Direction = "sitting", Line = "Yes. Thank you, I will." },
             new() { Id = "drew", Speaker = Mira, Line = "My first week at the Archive, I catalogued what came up from the lowest stacks. My teacher asked me to sketch it for the index. A box. Six faces, no seams." },
             new() { Speaker = Mira, Line = "He liked my drawing. He said it was honest." },
             new() { Speaker = Mira, Line = "Now it's on his money. My little drawing, paying for murders inside your king's walls." },
+            new() { Speaker = You, Line = "You drew a box. He opened it." },
             new() { Speaker = Mira, Line = "I read him the lid, too. Old Emberic. Nobody up there could read it but him and me, and his eyes were going." },
             new()
             {
@@ -891,14 +913,14 @@ public static class Companions
                 {
                     new() { Text = "You couldn't have known what it would do.", Next = "known", Effects = new[] { DialogueEffect.Add(MiraApproval, 2) } },
                     new() { Text = "He'd have read it himself, sooner or later.", Next = "later" },
-                    new() { Text = "You've carried this on your own for a long time. You don't have to.", Next = "carry", Effects = new[] { DialogueEffect.Add(MiraApproval, 5) } },
+                    new() { Text = "You've carried this alone a long time. You don't have to.", Next = "carry", Effects = new[] { DialogueEffect.Add(MiraApproval, 5) } },
                 },
             },
             new() { Id = "known", Speaker = Mira, Line = "Everyone says that. Archivists are supposed to know. It's the whole job.", Next = "buyer" },
             new() { Id = "later", Speaker = Mira, Line = "Later, yes. A season later. A season is a great many families.", Next = "buyer" },
-            new() { Id = "carry", Speaker = Mira, Direction = "after a long while", Line = "...I don't know how to put it down. Nobody ever taught me that." },
+            new() { Id = "carry", Speaker = Mira, Direction = "turning the coin face down", Line = "I don't know how to put it down. Nobody ever taught me that." },
             new() { Speaker = Mira, Line = "But thank you for offering to hold the other end." },
-            new() { Id = "buyer", Speaker = Mira, Line = "Whoever paid Kael is close to the crown. Perfumed, he said. Finishing school." },
+            new() { Id = "buyer", Speaker = Mira, Line = "Whoever paid Kael is close to the crown. Good perfume, he said, and hands that never carried a bag." },
             new() { Speaker = Mira, Conditions = AfterCourt, Line = "I told the king all of it. Names, dates, the coin. And I watched him weigh me like a sack of grain." },
             new()
             {
@@ -944,10 +966,10 @@ public static class Companions
                     new() { Text = "The king's sending us to Greywatch. That's something.", Next = "something", Effects = new[] { DialogueEffect.Add(MiraApproval, 2) } },
                 },
             },
-            new() { Id = "listened", Speaker = Mira, Line = "He did. 'One frightened scholar.' He listened, and then he weighed me.", Next = "brave" },
+            new() { Id = "listened", Speaker = Mira, Line = "He did. He read the letter twice. Then he looked at me, and weighed us both.", Next = "brave" },
             new() { Id = "anywhere", Speaker = Mira, Direction = "a surprised laugh", Line = "Anywhere is a long way. Greywatch will do, to start.", Next = "brave" },
             new() { Id = "something", Speaker = Mira, Line = "It is. It's a start. Starts are what I have." },
-            new() { Id = "brave", Speaker = Mira, Line = "And {sb}. 'They're already dying. Just not your villages yet.'" },
+            new() { Id = "brave", Speaker = Mira, Line = "And {sb}. 'People are already dying. They just aren't yours yet.'" },
             new() { Speaker = Mira, Line = "{sb} said it better than I did. Louder. The whole court went still." },
             new()
             {
@@ -966,13 +988,13 @@ public static class Companions
             },
             new() { Id = "why", Speaker = Mira, Line = "Because the last time I was grateful to someone for saying the brave thing, he said a braver thing every year. And I clapped. Every time.", Next = "pass" },
             new() { Id = "was-right", Speaker = Mira, Line = "{sb} was. Being right is the most dangerous thing I know.", Next = "pass" },
-            new() { Id = "crane", Speaker = Mira, Direction = "very still", Line = "...Did he. What did he say?" },
+            new() { Id = "crane", Speaker = Mira, Direction = "very still", Line = "Did he. What did he say?" },
             new() { Speaker = You, Line = "That wars need different men. And 'not yet'." },
-            new() { Speaker = Mira, Line = "That's the voice. That is exactly the voice that used to talk to my teacher. Not the Box. People. Nice people, at nice dinners." },
+            new() { Speaker = Mira, Line = "That's the voice. That is exactly the voice that used to talk to my teacher, long before the Box did. Nice people, at nice dinners." },
             new() { Id = "pass", Speaker = Mira, Line = "Greywatch, then. My teacher's army will come through that pass. I've read the maps he drew of it." },
             new() { Speaker = Mira, Conditions = new[] { DialogueCondition.Is(MiraQuestHook) }, Line = "If there are Hollowed there... a burn across the left hand. You'll remember?" },
             new() { Speaker = You, Conditions = new[] { DialogueCondition.Is(MiraQuestHook) }, Line = "I'll remember." },
-            new() { Speaker = Mira, Line = "Thank you. I'll be the one with too many books, at the back of the caravan.", Effects = new[] { DialogueEffect.Set(MiraTalk3) } },
+            new() { Speaker = Mira, Line = "Thank you. I'll pack tonight. Mostly books.", Effects = new[] { DialogueEffect.Set(MiraTalk3) } },
         },
     };
 
@@ -996,7 +1018,7 @@ public static class Companions
                     new() { Text = "You robbed the king's vault. Why should I trust you?", Next = "trust", Effects = new[] { DialogueEffect.Add(KaelApproval, -2) } },
                 },
             },
-            new() { Id = "welcome", Speaker = Kael, Line = "Properly. Gosh. Nobody's welcomed me properly since my mother, and she had a wooden spoon.", Next = "gorgeous" },
+            new() { Id = "welcome", Speaker = Kael, Line = "Properly. Gosh. The last proper welcome I got was my mother's, and she was holding a wooden spoon.", Next = "gorgeous" },
             new() { Id = "robbed", Speaker = Kael, Line = "Only a little. A spoon. It was asking for it.", Next = "gorgeous" },
             new() { Id = "trust", Speaker = Kael, Line = "You shouldn't. Trust is for people with savings." },
             new()
@@ -1006,6 +1028,7 @@ public static class Companions
             },
             new() { Speaker = Kael, Line = "You want to know why I took the job. Everybody does. 'Kael, why would a nice boy rob a king?'" },
             new() { Speaker = Kael, Line = "The honest answer is money. The honester answer is whose." },
+            new() { Speaker = You, Line = "Whose, then?" },
             new() { Speaker = Kael, Line = "There's a woman in the Low Ring called Mother Gannet. She owns Tallow Lane. Every door, every roof, every rat." },
             new() { Speaker = Kael, Line = "She's doubling the rents. Twelve families. Most of them have kids who run messages for me." },
             new() { Speaker = Kael, Line = "You might have met Wren in the market. Small, quick, tries everybody's belt. She's one of mine." },
@@ -1037,7 +1060,7 @@ public static class Companions
             },
             new() { Id = "pockets", Speaker = Kael, Direction = "a real laugh", Line = "Honest. Horrible. I like it.", Next = "reformed" },
             new() { Id = "best", Speaker = Kael, Line = "Then {sb} is the first. I'll try not to disappoint the first.", Next = "reformed" },
-            new() { Id = "worth", Speaker = Kael, Direction = "no joke, for a moment", Line = "...Steady on. You'll ruin my reputation." },
+            new() { Id = "worth", Speaker = Kael, Direction = "no joke in it", Line = "Steady on. You'll ruin my reputation." },
             new() { Id = "reformed", Speaker = Kael, Line = "Right. If anyone asks, I'm reformed. Mostly reformed. Reformed-adjacent.", Effects = new[] { DialogueEffect.Set(KaelTalk1) } },
         },
     };
@@ -1063,11 +1086,12 @@ public static class Companions
                     new() { Text = "Depends. Will you stop stealing spoons?", Next = "spoons", Effects = new[] { DialogueEffect.Add(KaelApproval, 2) } },
                 },
             },
-            new() { Id = "one-of-us", Speaker = Kael, Direction = "after a moment", Line = "...One of us. You can't just say things like that to people. Somebody might believe you.", Next = "fire" },
+            new() { Id = "one-of-us", Speaker = Kael, Direction = "the coin stops on his knuckles", Line = "One of us. You can't just say things like that to people. Somebody might believe you.", Next = "fire" },
             new() { Id = "title", Speaker = Kael, Line = "A title. Lord Pockets of the Low Ring. I'd wear it badly and often.", Next = "fire" },
-            new() { Id = "spoons", Speaker = Kael, Line = "Define stealing. Define spoons. Define stop." },
+            new() { Id = "spoons", Speaker = Kael, Line = "Define stealing. Then define spoons, and we'll see about stop." },
             new() { Id = "fire", Speaker = Kael, Line = "Here's a thing about being Emberkin in a nice city. Every time a candle tips over, somebody looks at you." },
             new() { Speaker = Kael, Line = "When I was nine, a wool warehouse burned on the Low Quay. The Watch came straight down Tallow Lane and took my mother. Three days." },
+            new() { Speaker = You, Line = "For a fire she didn't set." },
             new() { Speaker = Kael, Line = "She came back with no job and a cough. We were out of the lane by the end of the month." },
             new()
             {
@@ -1084,11 +1108,12 @@ public static class Companions
                     },
                 },
             },
-            new() { Id = "sorry", Speaker = Kael, Line = "No. It shouldn't. Thank you. Don't do it again, I'll cry on your boots, and they're nice boots.", Next = "laugh" },
+            new() { Id = "sorry", Speaker = Kael, Line = "No, it shouldn't. Thank you. Don't do it again, I'll cry on your boots, and they're nice boots.", Next = "laugh" },
+            // The act's one run of fragments (the guide allows one, for a real peak): Kael goes very short when it's serious.
             new() { Id = "is-she", Speaker = Kael, Line = "Dead. Lye-lung. I was fourteen. It's fine. It's old. It's fine.", Next = "laugh" },
             new()
             {
-                Id = "not-fine", Speaker = Kael, Direction = "the grin slipping", Line = "...No. I'm not. Her name was Ressa. Nobody's asked me her name in nine years.",
+                Id = "not-fine", Speaker = Kael, Direction = "the grin slipping", Line = "No. I'm not. Her name was Ressa. Nobody's asked me her name in nine years.",
                 Effects = new[] { DialogueEffect.Add(KaelApproval, 3) }, Next = "laugh",
             },
             new() { Id = "wonderful", Speaker = Kael, Line = "I'm wonderful. I'm always wonderful. It's my best trick." },
@@ -1097,20 +1122,20 @@ public static class Companions
                 Id = "laugh", Speaker = Kael, Line = "Anyway. Into the king's own vault and out again with my skin on. My mother would've laughed herself sick.",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "She'd have been proud of you.", Next = "proud", Effects = new[] { DialogueEffect.Add(KaelApproval, 2) } },
+                    new() { Text = "She'd have liked how you turned out.", Next = "liked", Effects = new[] { DialogueEffect.Add(KaelApproval, 2) } },
                     new()
                     {
-                        Text = "For what it's worth, I'd steal you a better past if I could.", Next = "better-past", Flirt = true,
+                        Text = "I'd steal you a better past if I could.", Next = "better-past", Flirt = true,
                         Conditions = new[] { DialogueCondition.Is(KaelFlirt), DialogueCondition.AtLeast(KaelApproval, RomanceSeed) },
                         Effects = new[] { DialogueEffect.Set(KaelFlirt2), DialogueEffect.Add(KaelApproval, 3) },
                     },
                     new() { Text = "Come on. Greywatch won't rob itself.", Next = "go" },
                 },
             },
-            new() { Id = "proud", Speaker = Kael, Line = "Proud. Of a thief. You've never met a laundress.", Next = "go" },
-            new() { Id = "better-past", Speaker = Kael, Direction = "a long pause, no grin", Line = "...That's a line. That's my kind of line. Who taught you that?" },
+            new() { Id = "liked", Speaker = Kael, Line = "A thief. She'd have boxed my ears first. You've never met a laundress.", Next = "go" },
+            new() { Id = "better-past", Speaker = Kael, Direction = "no grin", Line = "That's a line. That's my kind of line. Who taught you that?" },
             new() { Speaker = Kael, Line = "Careful, {name}. I'll start believing you, and then where will we be?" },
-            new() { Id = "go", Speaker = Kael, Line = "Greywatch, then. I'll be the one complaining at the back.", Effects = new[] { DialogueEffect.Set(KaelTalk2) } },
+            new() { Id = "go", Speaker = Kael, Line = "Greywatch, then. I hear the pockets up there are full of snow.", Effects = new[] { DialogueEffect.Set(KaelTalk2) } },
         },
     };
 
@@ -1135,14 +1160,29 @@ public static class Companions
                     new() { Text = "Came to hear about Greywatch.", Next = "greywatch" },
                 },
             },
-            new() { Id = "sober", Speaker = Brannock, Line = "Sober enough to hold a shield. Drunk enough to agree to this. That's the right amount.", Next = "tab" },
-            new() { Id = "thanks", Speaker = Brannock, Line = "Don't thank me yet. Thank me at the other end, if there is one.", Next = "tab" },
+            new() { Id = "sober", Speaker = Brannock, Line = "Sober enough to hold a shield. Drunk enough to agree to this. That's the right amount.", Next = "anvil" },
+            new() { Id = "thanks", Speaker = Brannock, Line = "Don't thank me yet. Thank me at the other end, if there is one.", Next = "anvil" },
             new() { Id = "greywatch", Speaker = Brannock, Line = "Course you did. Everybody does. Nobody wants to hear it twice. Sit, then." },
+
+            // What you said to him at the Anvil. Neither line has a Next, so the one that doesn't apply is skipped.
+            new()
+            {
+                Id = "anvil", Speaker = Brannock, Conditions = new[] { DialogueCondition.Is(Act1Chapter4.BrannockAsked) },
+                Line = "'Make sure it doesn't happen again.' I've turned that over since the Anvil. I still can't see how a man makes sure.",
+            },
+            new()
+            {
+                Speaker = Brannock, Conditions = new[] { DialogueCondition.Is(Act1Chapter4.BrannockDared) },
+                Line = "'Stay and drink. We'll manage.' The last one to insult me out of a chair was my own sergeant. It worked then, too.",
+            },
             new() { Id = "tab", Speaker = Brannock, Line = "Know who pays my tab at the Anvil? The crown. Every month a clerk comes down with a purse and doesn't look at me." },
             new() { Speaker = Brannock, Line = "Forty years of the king's money, poured down my throat. He thinks it's kindness. It's a muzzle. I drink it anyway." },
+            new() { Speaker = You, Line = "A muzzle on what?" },
             new() { Speaker = Brannock, Line = "The last war. Forty men and me, on the inner gate at Greywatch. Six days, waiting on a relief column." },
+            // "A man in a warm room" is a marked callback (the guide's warm-room): the Soul-Bound says it to Brisk and the King says it to Crane.
             new() { Speaker = Brannock, Line = "It sat at Kestrel Ford for three of them. Orders from the old Lord Chancellor. 'It might be a trap.' A man in a warm room." },
             new() { Speaker = Brannock, Line = "Fourth night, my youngest asked me if they were coming. Pim Hollis. Seventeen. Ears like jug handles." },
+            new() { Speaker = You, Line = "What did you tell him?" },
             new() { Speaker = Brannock, Line = "I said, 'They're coming, lad. Hold.' I said it to all of them. Every night." },
             new()
             {
@@ -1150,13 +1190,13 @@ public static class Companions
                 Options = new DialogueOption[]
                 {
                     new() { Text = "You couldn't have known the relief would wait.", Next = "known", Effects = new[] { DialogueEffect.Add(BrannockApproval, 2) } },
-                    new() { Text = "The ones who broke that promise were in Questeria. Not on the gate.", Next = "questeria" },
+                    new() { Text = "The ones who broke that promise weren't on the gate.", Next = "questeria" },
                     new() { Text = "(Say nothing. Let him finish.)", Next = "silence", Effects = new[] { DialogueEffect.Add(BrannockApproval, 5) } },
                 },
             },
             new() { Id = "known", Speaker = Brannock, Line = "No. But I promised anyway. That's all a captain is: a promise other men make with your mouth.", Next = "letters" },
             new() { Id = "questeria", Speaker = Brannock, Line = "That's what the king says. He pays me to agree with him.", Next = "letters" },
-            new() { Id = "silence", Speaker = Brannock, Direction = "after a while", Line = "...Most people fill the quiet. Thank you for not." },
+            new() { Id = "silence", Speaker = Brannock, Direction = "pulling a strap tight", Line = "Most people fill the quiet. Thank you for not." },
             new() { Id = "letters", Speaker = Brannock, Line = "There's a bundle in the bottom of my pack. Forty letters. One for every family. I wrote them the winter after." },
             new() { Speaker = Brannock, Line = "Never sent one. Every year I tell myself I'll walk them round. Every year there's a tankard in the way." },
             new()
@@ -1170,19 +1210,19 @@ public static class Companions
                     new() { Text = "Then send them. Before the pass.", Next = "send" },
                 },
             },
-            new() { Id = "walk", Speaker = Brannock, Line = "...We'll see. I'm not promising anything. I don't do that any more.", Next = "warlord" },
+            new() { Id = "walk", Speaker = Brannock, Line = "We'll see. I'm not promising anything. I don't do that any more.", Next = "warlord" },
             new() { Id = "rest", Speaker = Brannock, Line = "Maybe. Or maybe that's the coward's way, and you're too polite to say it.", Next = "warlord" },
-            new() { Id = "send", Speaker = Brannock, Line = "Spoken like somebody who's never had to write one. ...But you're not wrong." },
+            new() { Id = "send", Speaker = Brannock, Line = "Spoken like somebody who's never had to write one. You're not wrong, though." },
             new()
             {
                 Id = "warlord", Speaker = Brannock, Conditions = new[] { DialogueCondition.Is(BrannockWary) },
-                Line = "Your friend. 'We'll give you enough.' Every warlord I ever fought said that, near enough word for word, to men who'd been given too little.",
+                Line = "Your friend. 'We'll bring enough.' Every warlord I ever fought said that, near enough word for word, to men who'd been given too little.",
             },
-            new() { Speaker = Brannock, Conditions = new[] { DialogueCondition.Is(BrannockWary) }, Line = "I'm not saying {sb} is one. I'm saying I know the tune." },
+            new() { Speaker = Brannock, Conditions = new[] { DialogueCondition.Is(BrannockWary) }, Line = "I know the tune. That's all I'm saying about {sb}, yet." },
             new()
             {
                 Speaker = Brannock, Conditions = new[] { DialogueCondition.Not(BrannockWary) },
-                Line = "Your friend's got fire in {sb_them}. I've seen fire hold a gate. I've seen it take the gate down with it.",
+                Line = "Your friend leans forward when a fight's coming. I've had lads like that hold a gate for me. I've buried more of them.",
             },
             new()
             {
@@ -1201,7 +1241,7 @@ public static class Companions
             new() { Id = "loyal", Speaker = Brannock, Line = "Loyal to what, though? That's the only question that ever mattered.", Next = "dawn" },
             new() { Id = "eye", Speaker = Brannock, Line = "Two eyes. Old ones. They still work.", Next = "dawn" },
             new() { Id = "judging", Speaker = Brannock, Line = "I'm judging on two hundred years of sentences, little one. Most of them weren't {sb}'s." },
-            new() { Id = "dawn", Speaker = Brannock, Line = "Dawn. East gate. I'll be the one who looks like he's been hit by a cart.", Effects = new[] { DialogueEffect.Set(BrannockTalk1) } },
+            new() { Id = "dawn", Speaker = Brannock, Line = "Dawn. East gate. Bring your own breakfast. Mine's in a flask.", Effects = new[] { DialogueEffect.Set(BrannockTalk1) } },
         },
     };
 }

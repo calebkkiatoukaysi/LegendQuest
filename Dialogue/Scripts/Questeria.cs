@@ -45,7 +45,7 @@ public static class Questeria
             new() { Speaker = "innkeeper", Line = "Honest's all I've got. The flower seller at the market owes me a crate of rosewater, and my knees owe me a sit down. Fetch it for me?" },
             new()
             {
-                Speaker = You, Line = "Rosewater. Flower seller. On my way.",
+                Speaker = You, Line = "I'll fetch it. Rest your knees.",
                 Effects = new[] { DialogueEffect.Set(WorkTaken) },
             },
         },

@@ -68,16 +68,10 @@ public static class Act1Chapter2
     /// <summary>The crystal was dealt with one way or another. The black one is gone.</summary>
     public const string CrystalDealtWith = "crystal-dealt-with";
 
-    /// <summary>Set in A1-C2-02 when you side with Sera: the forest heals fully and its merchants remember it.</summary>
-    public const string SeraPurified = "sera-purified";
-
-    /// <summary>SQ-Stream hook: the crystal was shattered and the stream below the quarry runs black.</summary>
-    public const string StreamQuest = "sq-stream";
-
     /// <summary>The quarry is done. The party goes to the camp in the Mirewood.</summary>
     public const string QuarryDone = "a1-c2-02";
 
-    /// <summary>Set by the night camp: Sera watched the Soul-Bound across the fire and said nothing. Read by Act 3's tracker.</summary>
+    /// <summary>Set by the night camp: Sera watched the Soul-Bound across the fire and said nothing. She says what she heard in sera-talk-3, and Act 3's tracker reads it.</summary>
     public const string SeraNoticedSb = "sera-noticed-sb";
 
     /// <summary>The night camp is over. Fennick owes you.</summary>
@@ -100,7 +94,7 @@ public static class Act1Chapter2
                 Speaker = Speakers.Narrator, Line = "Sera lays her palm on the roots and talks to them, very low, the way you'd talk to a frightened horse. They shiver. Then, slowly, they draw apart.",
                 Effects = new[] { DialogueEffect.Set(FirstRootsParted) },
             },
-            new() { Speaker = SoulBound, Line = "...Can you teach me that?" },
+            new() { Speaker = SoulBound, Line = "Can you teach me that?" },
             new() { Speaker = "sera", Line = "No." },
         },
     };
@@ -117,11 +111,11 @@ public static class Act1Chapter2
                 Speaker = "sera", Direction = "kneeling", Line = "These ones are hurting. Give me a moment.",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "Take all the time you need.", Next = "time" },
+                    new() { Text = "Take your time. We'll wait.", Next = "time" },
                     new() { Text = "Anything we can do?", Next = "do" },
                 },
             },
-            new() { Id = "time", Speaker = "sera", Direction = "a glance up, surprised", Line = "...Thank you.", Next = "parted" },
+            new() { Id = "time", Speaker = "sera", Direction = "a glance up", Line = "Thank you.", Next = "parted" },
             new() { Id = "do", Speaker = "sera", Line = "Stand where they can see you. And don't be frightening." },
             new() { Speaker = SoulBound, Line = "I'm never frightening." },
             new() { Speaker = "sera", Direction = "not looking up", Line = "Mm." },
@@ -147,7 +141,7 @@ public static class Act1Chapter2
                 Line = "In the den, a spike of black crystal juts out of the rock, taller than a man, pulsing like a heart. Curled round its foot is a bear. Or what's left of one.",
             },
             new() { Speaker = Speakers.Narrator, Line = "She stands. She's twice your height, with thorns grown out through her hide and crystal light where her eyes should be." },
-            new() { Speaker = "sera", Direction = "very quietly", Line = "...Oh, no. Not you." },
+            new() { Speaker = "sera", Direction = "very quietly", Line = "Oh, no. Not you." },
             new() { Speaker = "sera", Line = "She's denned in this quarry ten springs running. I've watched her raise every cub." },
             new() { Speaker = SoulBound, Direction = "gently", Line = "Sera..." },
             new()
@@ -175,7 +169,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>A1-C2-04: Fennick pays the Rangers' contract, hears about the letter, and sends you to the east gate.</summary>
+    /// <summary>A1-C2-04: Fennick pays the Rangers' contract, passes on the Lodge's news, hears about the letter, and sends you to the east gate. The end of Chapter 2.</summary>
     /// <remarks>Listed before Act1Chapter1.FennickAfter in the catalog, so it wins.</remarks>
     public static readonly DialogueScript FennickPays = new()
     {
@@ -186,7 +180,7 @@ public static class Act1Chapter2
         Marker = MarkerKind.Quest,
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = "fennick", Line = "There they are! A Lodge runner came by at first light. Said the Mirewood's birds are singing again, and rangers get very emotional about birds." },
+            new() { Speaker = "fennick", Line = "There they are. A Lodge runner came by at first light. Said the Mirewood's birds are singing again, and rangers get very emotional about birds." },
             new()
             {
                 Speaker = "fennick", Line = "Said the rot's draining out of the trees like a fever breaking. Two days, they reckon, and it's gone.",
@@ -197,12 +191,18 @@ public static class Act1Chapter2
                 Speaker = "fennick", Line = "Said something about you two holding the old quarry against half the forest. Rangers exaggerate. Do rangers exaggerate?",
                 Conditions = new[] { DialogueCondition.Is(CrystalGuarded) },
             },
+            new() { Speaker = SoulBound, Line = "Not about that, they don't.", Conditions = new[] { DialogueCondition.Is(CrystalGuarded) } },
             new()
             {
-                Speaker = "fennick", Line = "Also said the stream below the quarry's running black, and the river farms drink from it. They'll be posting that one.",
+                Speaker = "fennick", Line = "Also said the stream below the quarry's running black, and the river farms are boiling their water twice.",
                 Conditions = new[] { DialogueCondition.Is(CrystalShattered) },
             },
-            new() { Speaker = SoulBound, Line = "Then we'll be taking it.", Conditions = new[] { DialogueCondition.Is(CrystalShattered) } },
+            new()
+            {
+                Speaker = SoulBound, Line = "Sera's cleaning it from the top down. Slowly. She says that word at me a lot.",
+                Conditions = new[] { DialogueCondition.Is(CrystalShattered) },
+            },
+            new() { Speaker = "fennick", Line = "And a woodcutter called Hobb walked out of the trees at dawn with no boots on, asking what day it was. The Lodge is counting him as yours." },
             new()
             {
                 Speaker = "fennick", Sound = Sfx.Coin, Line = "Triple, as promised. I'd like it noted that you didn't ask what it was.",
@@ -214,21 +214,19 @@ public static class Act1Chapter2
                 Conditions = new[] { DialogueCondition.With("sera") },
             },
             new() { Speaker = SoulBound, Line = "We found something else in there, Fennick. A Doomward courier, dead, with a letter on him. There's an army coming." },
-            new() { Speaker = "fennick", Direction = "the smile going", Line = "...I'm a questmaster. I hang paper on a board. That's a letter for the palace." },
-            new() { Speaker = "fennick", Line = "And the palace doesn't open its doors to two sellswords off the morning ship. Not yet." },
-            new() { Speaker = SoulBound, Line = "Not yet?" },
-            new() { Speaker = "fennick", Line = "Make yourselves a name, and doors open. Speaking of which. Something's wrong at the east gate." },
-            new() { Speaker = "fennick", Line = "The Watch has shut it on a crowd off the Doomward road, and Sergeant Brisk's been sent to hold it with every spear he's got. Both of them. And the dog." },
-            new() { Speaker = "fennick", Line = "Nobody's posted it, because nobody's paying. But I've a feeling it's where you'll want to be." },
+            new() { Speaker = "fennick", Direction = "the smile going", Line = "I'm a questmaster. I hang paper on a board. That's a letter for the palace, and the palace doesn't see sellswords off the morning ship." },
+            new() { Speaker = SoulBound, Line = "So who does it see?" },
+            new() { Speaker = "fennick", Line = "People with a name. Make one, and doors open. You could start at the east gate. The Watch has shut it on a crowd off the Doomward road." },
+            new() { Speaker = "fennick", Line = "Sergeant Brisk's holding it with every spear he's got. Both of them, and the dog. It isn't on my board, because nobody's paying." },
             new()
             {
                 Speaker = SoulBound, Line = "Nobody's paying. Right. Then we'll go for free.",
-                Effects = new[] { DialogueEffect.Set(Paid), DialogueEffect.Objective("See what's wrong at the east gate") },
+                Effects = new[] { DialogueEffect.Set(Paid), DialogueEffect.Objective("See what's wrong at the east gate, past the Lantern Market") },
             },
         },
     };
 
-    /// <summary>Fennick after paying: the east gate, then market gossip as the story goes on.</summary>
+    /// <summary>Fennick after paying: the east gate, the royal messenger looking for you after Thornbridge, then market gossip as the story goes on.</summary>
     public static readonly DialogueScript FennickAfterPay = new()
     {
         Id = "a1-c2-04-after",
@@ -243,8 +241,13 @@ public static class Act1Chapter2
             },
             new()
             {
-                Speaker = "fennick", Line = "Thornbridge! The whole market's talking. Half of them say you're heroes, and the other half say you're trouble.",
-                Conditions = new[] { DialogueCondition.Is(Act1Chapter3.ChapterDone), DialogueCondition.Not(Act1Chapter4.AudienceDone) },
+                Speaker = "fennick", Line = "Thornbridge. The whole market's talking, and there's a lad in royal blue by the Flagon's door asking for you by description. I said a name opens doors.",
+                Conditions = new[] { DialogueCondition.Is(Act1Chapter3.ChapterDone), DialogueCondition.Not(Act1Chapter4.SummonsDone) },
+            },
+            new()
+            {
+                Speaker = "fennick", Line = "The whole market's still talking about Thornbridge. Half of them say you're heroes, and the other half say you're trouble.",
+                Conditions = new[] { DialogueCondition.Is(Act1Chapter4.SummonsDone), DialogueCondition.Not(Act1Chapter4.AudienceDone) },
             },
             new()
             {
@@ -254,7 +257,7 @@ public static class Act1Chapter2
         },
     };
 
-    /// <summary>Ranger Tamsin once you're back from the Mirewood, and what happened to the Lodge's woodcutters.</summary>
+    /// <summary>Ranger Tamsin once you're back from the Mirewood, and what happened to the Lodge's two woodcutters: Aldous buried, Hobb home.</summary>
     /// <remarks>Listed before Townspeople's Tamsin in the catalog, so it wins.</remarks>
     public static readonly DialogueScript TamsinBack = new()
     {
@@ -266,8 +269,9 @@ public static class Act1Chapter2
         Nodes = new DialogueNode[]
         {
             new() { Speaker = "tamsin", Direction = "unfolding her arms", Line = "You came back. The Lodge says the birds came back too. I didn't believe either until now." },
-            new() { Speaker = SoulBound, Direction = "gently", Line = "We found your woodcutters. What was left of them. I'm sorry." },
-            new() { Speaker = "tamsin", Direction = "after a long breath", Line = "...Better found than wondered about. Their families will want to know. I'll tell them myself." },
+            new() { Speaker = SoulBound, Direction = "gently", Line = "One of your woodcutters didn't. Sera buried him by his stump on the quarry path. I'm sorry." },
+            new() { Speaker = "tamsin", Line = "Aldous. Better found than wondered about. I'll tell his family myself." },
+            new() { Speaker = "tamsin", Line = "Hobb walked out of the trees at dawn. No boots, half his wits, and a boy who hasn't let go of his leg since." },
             new() { Speaker = "tamsin", Line = "And you've brought Sera Vantis out of the trees. Nobody does that.", Conditions = new[] { DialogueCondition.With("sera") } },
             new() { Speaker = "sera", Line = "Tamsin. You look like a city.", Conditions = new[] { DialogueCondition.With("sera") } },
             new() { Speaker = "tamsin", Line = "And you look like you slept in a bush.", Conditions = new[] { DialogueCondition.With("sera") } },

@@ -38,8 +38,8 @@ public static class Banters
             Lines = new BanterLine[]
             {
                 new(SoulBound, "Listen. Nothing but rope creaking and somebody snoring."),
-                new(You, "Two more days of this."),
-                new(SoulBound, "Two more days, then a whole new kingdom. I can't sit still."),
+                new(You, "One more night of this."),
+                new(SoulBound, "One more night, then a whole new kingdom. I can't sit still."),
             },
         },
         new()
@@ -87,7 +87,7 @@ public static class Banters
                 new(SoulBound, "Think Grell's dried off yet?"),
                 new(You, "You didn't have to kick him in."),
                 new(SoulBound, "No. But it felt like paying back a very old debt."),
-                new(SoulBound, "...Too far? Tell me if it's too far."),
+                new(SoulBound, "Too far? Tell me if it's too far."),
             },
         },
         new()
@@ -710,7 +710,7 @@ public static class Banters
                 new(Mira, "They came out of the trees in rows. In step. I knew some of those steps."),
                 new(Sera, "You looked at every face. I watched you do it."),
                 new(Mira, "I'm looking for one face. It's a habit. A bad one."),
-                new(Sera, "It isn't a bad habit. It's a count. Wardens keep them too."),
+                new(Sera, "It's a count. Wardens keep them too."),
             },
         },
 
@@ -851,7 +851,7 @@ public static class Banters
                 new(Sera, "You count things. Pages, steps, people. I've watched you do it."),
                 new(Mira, "Habit. An archivist is just a counter with better handwriting."),
                 new(Sera, "And a warden's a counter with worse. Here's one for you. How many times did {sb} look up at the Sunspire today?"),
-                new(Mira, "...Nine."),
+                new(Mira, "Nine."),
                 new(Sera, "Eleven. You missed two."),
                 new(Mira, "I didn't miss them. I hoped I had."),
             },
@@ -867,7 +867,7 @@ public static class Banters
                 new(SoulBound, "Easy. You decide it does, and then you act surprised when it pays."),
                 new(Kael, "I walk into rooms like they're about to throw me out. Through a window, generally."),
                 new(SoulBound, "Then walk in with me. Nobody throws you out of a room I'm in."),
-                new(Kael, "...See, that. That thing you just did. Do it again some time."),
+                new(Kael, "See, that. That thing you just did. Do it again some time."),
             },
         },
         new()
@@ -881,8 +881,8 @@ public static class Banters
                 new(Kael, "Three times. You missed one. I tell you as a professional courtesy."),
                 new(Brannock, "What were you after?"),
                 new(Kael, "Nothing. I wanted to know what a man like you carries. Letters, it turns out. A lot of letters."),
-                new(Brannock, "...Stay out of the letters, lad."),
-                new(Kael, "I didn't read them. I'm a thief, not a monster."),
+                new(Brannock, "Stay out of the letters, lad."),
+                new(Kael, "I didn't read them. Even I've got a list of things I don't take."),
             },
         },
     };

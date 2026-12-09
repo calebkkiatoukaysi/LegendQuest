@@ -61,6 +61,7 @@ Some lines come back on purpose. A callback is marked `[CALLBACK name]` in the s
 | `herring` | The carved herring | P-04 (given), A3 birthday parcel, A3-C2-04 (left on the table), A3-C5-04 |
 | `proud` | "Tell Elara I was proud of her." | A3-C2-03 (Leon, dying), A3-C2-05 (you, passing it on). The only two uses of "proud" in the game |
 | `small` | "small", meaning powerless | {sb} only, once per chapter at most, and the Voice. Nobody else uses the word that way |
+| `warm-room` | "A man in a warm room", for whoever gives the order from somewhere safe | A1-C3-01 ({sb}, to Brisk), A1-C4-03 (Leon, to Crane), `brannock-talk-1` (Brannock, of the old Lord Chancellor), A1-C5-02 ({sb}) |
 
 ## 4. Pronouns and titles
 

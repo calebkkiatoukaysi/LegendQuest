@@ -1,8 +1,8 @@
 namespace LegendQuest.Dialogue.Scripts;
 
 /// <summary>
-/// The Prologue, "Two Names, One Oath": title card, the ride, the Soul-Bound remembered, the night
-/// on the Gull's Wager, the sea-wraiths, and Questeria at dawn.
+/// The Prologue, "Two Names, One Oath": title card, what brings you, the Soul-Bound remembered, the
+/// last night on the Gull's Wager, the sea-wraiths, and Questeria at dawn.
 /// </summary>
 /// <remarks>
 /// The scenes are compiled from Story/04-script-prologue-act1.md into StoryPrologueAct1 by
@@ -13,7 +13,7 @@ namespace LegendQuest.Dialogue.Scripts;
 public static class Prologue
 {
 
-    /// <summary>Set in P-04 when you warn the Soul-Bound about crowns. Read by A1-C6-04.</summary>
+    /// <summary>Set in P-04 when you warn the Soul-Bound about crowns. It opens an answer at the east gate (A1-C4-06), and A1-C6-04 reads it.</summary>
     public const string SbWarned = "sb-warned-p";
 
     /// <summary>Set when the Prologue ends and you're arriving at Questeria's harbor.</summary>

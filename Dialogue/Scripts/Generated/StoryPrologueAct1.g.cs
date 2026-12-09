@@ -41,10 +41,25 @@ public static class StoryPrologueAct1
                 Speaker = Speakers.Narrator, Line = "What brings you?",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "Doing right, even when it costs.", Effects = new[] { DialogueEffect.Speak(Voice.Honorable) } },
-                    new() { Text = "Getting paid, and getting home.", Effects = new[] { DialogueEffect.Speak(Voice.Pragmatic) } },
-                    new() { Text = "A good story, and somewhere warm to tell it.", Effects = new[] { DialogueEffect.Speak(Voice.Witty) } },
+                    new() { Text = "Doing right, even when it costs.", Effects = new[] { DialogueEffect.Speak(Voice.Honorable) }, Next = "right" },
+                    new() { Text = "Getting paid, and getting home.", Effects = new[] { DialogueEffect.Speak(Voice.Pragmatic) }, Next = "paid" },
+                    new() { Text = "A good story, and somewhere warm to tell it.", Effects = new[] { DialogueEffect.Speak(Voice.Witty) }, Next = "story" },
                 },
+            },
+            new()
+            {
+                Id = "right", Speaker = Speakers.Narrator, Line = "Then Fable has work for you, and most of it pays badly. You aren't crossing alone.",
+                Next = DialogueScript.End,
+            },
+            new()
+            {
+                Id = "paid", Speaker = Speakers.Narrator, Line = "Then Fable has work for you, and its king pays in gold. You aren't crossing alone.",
+                Next = DialogueScript.End,
+            },
+            new()
+            {
+                Id = "story", Speaker = Speakers.Narrator, Line = "Then Fable has work for you, and inns to tell it in after. You aren't crossing alone.",
+                Next = DialogueScript.End,
             },
         },
     };
@@ -57,7 +72,7 @@ public static class StoryPrologueAct1
         {
             new()
             {
-                Speaker = Speakers.Narrator, Line = "You were eight. A squall came in off the reef and turned your boat over.",
+                Speaker = Speakers.Narrator, Line = "You were eight when a squall off the Kettle Cove reef turned your boat over.",
                 Cues = new[] { StageCue.Backdrop("pier-memory") },
                 Painting = "pier-memory",
             },
@@ -68,18 +83,41 @@ public static class StoryPrologueAct1
             },
             new()
             {
-                Speaker = "corra", Line = "Well. Now you've got each other.",
+                Speaker = "corra", Line = "My only child jumps off a pier for you, and I've one dry blanket. You'll share it.",
                 Cues = new[] { StageCue.Backdrop("pier-fire") },
+            },
+            new()
+            {
+                Speaker = "corra", Line = "Well. Now you've got each other.",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "{sb} never once let me quit.", Effects = new[] { DialogueEffect.Add("bond", 5) } },
-                    new() { Text = "{sb} always wanted more than the cove had.", Effects = new[] { DialogueEffect.Add("ambition", 5) } },
-                    new() { Text = "{sb} could make me laugh with nothing to laugh at.", Effects = new[] { DialogueEffect.Add("bond", 5) } },
+                    new() { Text = "{sb} never once let me quit.", Effects = new[] { DialogueEffect.Add("bond", 5) }, Next = "quit" },
+                    new() { Text = "{sb} always wanted more than the cove had.", Effects = new[] { DialogueEffect.Add("ambition", 5) }, Next = "more" },
+                    new() { Text = "{sb} could make me laugh with nothing to laugh at.", Effects = new[] { DialogueEffect.Add("bond", 5) }, Next = "laugh" },
                 },
             },
             new()
             {
-                Speaker = Speakers.Narrator, Line = "At sixteen, under a red moon, you cut your palms with Bram's gutting knife and shook on it.",
+                Id = "quit", Speaker = Speakers.Narrator,
+                Line = "Eight years of it. Out at the lines before light in every weather, with {sb} two steps ahead and shouting.",
+                Next = "moon",
+            },
+            new()
+            {
+                Id = "more", Speaker = Speakers.Narrator,
+                Line = "Eight years of it. {sb} on the pier at dusk, counting the lord's ships going out with the cove's herring.",
+                Next = "moon",
+            },
+            new()
+            {
+                Id = "laugh", Speaker = Speakers.Narrator,
+                Line = "Eight years of it. Hungry winters, and {sb} doing the reeve's walk down the landing until your ribs hurt.",
+                Next = "moon",
+            },
+            new()
+            {
+                Id = "moon", Speaker = Speakers.Narrator,
+                Line = "At sixteen, under a red moon, you cut your palms with old Bram's gutting knife and shook on it.",
                 Cues = new[] { StageCue.Backdrop("red-moon") },
                 Painting = "red-moon",
             },
@@ -108,7 +146,12 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = Origins.SoulBound, Expression = "smile",
-                Line = "Give it till Fable. Odelle says the whole kingdom's crawling with work. Wolves, bandits, rings down wells.",
+                Line = "The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Nobody on board has ever met one.",
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound,
+                Line = "Give it till Fable. Captain Odelle says the whole kingdom's crawling with work. Wolves, bandits, rings down wells.",
             },
             new()
             {
@@ -126,10 +169,11 @@ public static class StoryPrologueAct1
             new() { Id = "gold", Speaker = Origins.SoulBound, Expression = "laugh", Line = "This is why you do the counting.", Next = "doggett" },
             new()
             {
-                Id = "doggett", Speaker = Origins.SoulBound, Direction = "looking at the water", Line = "You remember Doggett's cart? The nets going up on it?",
+                Id = "doggett", Speaker = Origins.SoulBound, Direction = "looking at the water",
+                Line = "You remember Doggett's cart? Lord Harrow's reeve, and every net in Kettle Cove going up on it?",
             },
             new() { Speaker = Origins.You, Line = "I remember." },
-            new() { Speaker = Origins.SoulBound, Line = "Mam on her knees in the mud of the landing. Harrow talking to his reeve about the weather." },
+            new() { Speaker = Origins.SoulBound, Line = "Mam on her knees in the mud of the landing. Harrow talking to Doggett about the weather." },
             new() { Speaker = Origins.SoulBound, Line = "He never looked at her once. I think about that more than I'd like." },
             new() { Speaker = Origins.SoulBound, Expression = "grin", Line = "So here's the plan. Fable. We make a name. Then a bigger one." },
             new()
@@ -163,8 +207,13 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "lookout", Line = "Wraiths! Port side! They're coming up the hull!",
-                Effects = new[] { DialogueEffect.Set("wraiths-sighted"), DialogueEffect.Fight("p-05-wraiths") },
+                Effects = new[] { DialogueEffect.Set("wraiths-sighted") },
                 Cues = new[] { StageCue.Hold("you", "neck", "herring-charm"), StageCue.Sfx("ship-bell") },
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "Nobody's ever met one, I said. Me and my mouth.",
+                Effects = new[] { DialogueEffect.Fight("p-05-wraiths") },
             },
         },
     };
@@ -184,7 +233,8 @@ public static class StoryPrologueAct1
             new() { Speaker = "odelle", Line = "Keep a hand on your purses once you're in.", Painting = "questeria-dawn" },
             new()
             {
-                Speaker = "odelle", Line = "Here. Two draughts from the ship's chest, for whatever's waiting on the pier.",
+                Speaker = "odelle",
+                Line = "Three wraiths off my rail and no hands lost. Take two draughts from the ship's chest, for whatever's waiting on the pier.",
                 Effects = new[] { DialogueEffect.Give("healing-potion"), DialogueEffect.Give("healing-potion") },
                 Painting = "questeria-dawn",
             },
@@ -196,7 +246,7 @@ public static class StoryPrologueAct1
                 {
                     DialogueEffect.Rest(),
                     DialogueEffect.Set("prologue-done"),
-                    DialogueEffect.Objective("Walk up the pier into the city"),
+                    DialogueEffect.Objective("Go ashore at Saltwind Docks"),
                     DialogueEffect.Travel("docks", "start"),
                 },
                 Painting = "questeria-dawn",
@@ -236,8 +286,13 @@ public static class StoryPrologueAct1
                     },
                 },
             },
-            new() { Id = "talked", Speaker = Speakers.Narrator, Line = "The thugs look at each other, then at the two of you, and back off down the pier." },
-            new() { Speaker = Speakers.Narrator, Line = "A minute later they're back with their bosun.", Next = "fight" },
+            new()
+            {
+                Id = "talked", Speaker = Speakers.Narrator,
+                Line = "The thugs look at each other, then at the two of you. One of them sets Tomas's basket back on the boards.",
+                Effects = new[] { DialogueEffect.Set("gulls-talked-down") },
+            },
+            new() { Speaker = "red-gull", Direction = "over his shoulder", Line = "Bosun. These two say there's no tax.", Next = "fight" },
             new() { Id = "not-talked", Speaker = "red-gull", Line = "Talk's free. The tax isn't.", Next = "fight" },
             new() { Id = "charges", Speaker = Origins.SoulBound, Line = "It's exactly our business. That's Doggett in a different hat." },
             new() { Speaker = Speakers.Narrator, Line = "{sb} is already walking over.", Next = "fight" },
@@ -293,6 +348,11 @@ public static class StoryPrologueAct1
             new() { Speaker = Origins.You, Line = "{name}. And {sb}. We came in on the Gull's Wager." },
             new()
             {
+                Speaker = "tomas", Line = "They asked first, Captain. Nicely. I've not heard that on this pier in years.",
+                Conditions = new[] { DialogueCondition.Is("gulls-talked-down") }, Effects = new[] { DialogueEffect.Add("fame", 1) },
+            },
+            new()
+            {
                 Speaker = "hale", Expression = "tired",
                 Line = "Then welcome to Questeria. I'm short of men. Half the Watch went east to Greywatch and the Low Ring's noticed.",
             },
@@ -301,7 +361,7 @@ public static class StoryPrologueAct1
             new() { Speaker = "hale", Line = "Orders. Mine come from people who don't explain them. Go and find some work." },
             new()
             {
-                Speaker = "tomas", Line = "Here. It isn't much. It's kept me off the rocks forty years.",
+                Speaker = "tomas", Line = "Here. It isn't much. It's kept me off the rocks since my first boat.",
                 Effects = new[] { DialogueEffect.Give("tomas-hook") },
             },
             new()
@@ -326,31 +386,38 @@ public static class StoryPrologueAct1
         {
             new()
             {
-                Speaker = "fennick", Line = "New faces. Good. Contracts go up here: the city's, the guilds', anyone's with coin and a problem.",
+                Speaker = "fennick", Line = "New faces. Good. Monsters on the left, bandits in the middle, lost property on the right.",
                 Cues = new[] { StageCue.Board("on") },
                 Board = true,
             },
+            new() { Speaker = Origins.SoulBound, Line = "Rats are monsters?", Board = true },
             new()
             {
                 Speaker = "fennick",
-                Line = "Monsters on the left, bandits in the middle, lost property on the right. People will put a dog in bandits if you let them.",
+                Line = "Ask the Flagon's potboy. People will put a dog in bandits if you let them. The one that glows is the Rangers' Lodge.",
                 Board = true,
             },
             new()
             {
                 Speaker = "fennick",
-                Line = "That one's the Rangers' Lodge. Something's wrong in the Mirewood. Animals biting that never bit, two woodcutters not home. They're paying triple.",
+                Line = "Something's wrong in the Mirewood. Animals biting that never bit, two woodcutters not home. They're paying triple.",
                 Board = true,
             },
             new() { Speaker = Origins.SoulBound, Line = "Triple. We'll take it.", Board = true },
             new() { Speaker = "fennick", Line = "You haven't asked what it is.", Board = true },
+            new() { Speaker = Origins.SoulBound, Line = "You said triple.", Board = true },
             new()
             {
-                Speaker = Origins.SoulBound, Line = "You said triple.",
+                Speaker = "fennick", Line = "Out of the city gate and east down the old road, then. The Lodge pays on proof, so come back with some.",
+                Board = true,
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Direction = "to you", Line = "One morning in Fable and we've a contract. A name, then a bigger one.",
                 Effects = new[]
                 {
                     DialogueEffect.Set("a1-c1-02"),
-                    DialogueEffect.Objective("Take the Rangers' contract to the Mirewood, east down the old road"),
+                    DialogueEffect.Objective("Go out of the city gate and east down the old road to the Mirewood"),
                 },
                 Board = true,
             },
@@ -365,23 +432,19 @@ public static class StoryPrologueAct1
         {
             new() { Speaker = Speakers.Chapter, Line = "Chapter 2  ·  The Rot in the Mirewood", Cues = new[] { StageCue.Tint("twilight") } },
             new() { Speaker = Origins.SoulBound, Line = "Smell that? Like a forge somebody let go out." },
+            new() { Speaker = Origins.You, Line = "Smells like someone's in trouble.", Conditions = new[] { DialogueCondition.Speaks(Voice.Honorable) } },
+            new() { Speaker = Origins.SoulBound, Line = "Then let's not be late.", Conditions = new[] { DialogueCondition.Speaks(Voice.Honorable) } },
+            new() { Speaker = Origins.You, Line = "Smells like triple pay.", Conditions = new[] { DialogueCondition.Speaks(Voice.Pragmatic) } },
+            new() { Speaker = Origins.SoulBound, Line = "That's my practical one.", Conditions = new[] { DialogueCondition.Speaks(Voice.Pragmatic) } },
+            new() { Speaker = Origins.You, Line = "Smells like your cooking.", Conditions = new[] { DialogueCondition.Speaks(Voice.Witty) } },
             new()
             {
-                Speaker = Origins.You, Line = "Smells like someone's in trouble.",
-                Conditions = new[] { DialogueCondition.Speaks(Voice.Honorable) }, Next = "honorable",
+                Speaker = Origins.SoulBound, Line = "I'll remember that next time you're hungry.",
+                Conditions = new[] { DialogueCondition.Speaks(Voice.Witty) },
             },
             new()
             {
-                Speaker = Origins.You, Line = "Smells like triple pay.",
-                Conditions = new[] { DialogueCondition.Speaks(Voice.Pragmatic) }, Next = "pragmatic",
-            },
-            new() { Speaker = Origins.You, Line = "Smells like your cooking.", Conditions = new[] { DialogueCondition.Speaks(Voice.Witty) }, Next = "witty" },
-            new() { Id = "honorable", Speaker = Origins.SoulBound, Line = "Then let's not be late.", Next = "wolves" },
-            new() { Id = "pragmatic", Speaker = Origins.SoulBound, Line = "That's my practical one.", Next = "wolves" },
-            new() { Id = "witty", Speaker = Origins.SoulBound, Line = "I'll remember that next time you're hungry.", Next = "wolves" },
-            new()
-            {
-                Id = "wolves", Speaker = Speakers.Narrator, Line = "Something moves low between the trunks. Then three more somethings.",
+                Speaker = Speakers.Narrator, Line = "Something moves low between the trunks. Then three more somethings.",
                 Effects = new[] { DialogueEffect.Fight("a1-c2-01-gloomfangs") },
                 Cues = new[] { StageCue.Sfx("wolf-howl") },
             },
@@ -427,7 +490,13 @@ public static class StoryPrologueAct1
                 Speaker = "sera",
                 Line = "The wolves aren't mad. Something in the old quarry is leaking into the roots, and anything that drinks from the stream goes wrong.",
             },
-            new() { Speaker = Origins.SoulBound, Line = "So we find it and break it." },
+            new() { Speaker = Origins.SoulBound, Line = "The Lodge is short two woodcutters." },
+            new()
+            {
+                Speaker = "sera",
+                Line = "I buried one by his stump on the quarry path. The other was a big man with a red beard. He ran east and I lost him at the stream.",
+            },
+            new() { Speaker = Origins.SoulBound, Line = "So we find what's leaking and break it." },
             new() { Speaker = "sera", Line = "We find it and find out what it is. Then we decide." },
             new()
             {
@@ -601,41 +670,25 @@ public static class StoryPrologueAct1
                     },
                 },
             },
-            new()
-            {
-                Id = "food", Speaker = Origins.SoulBound, Line = "Fine. Somebody's going to answer for this one day, though.",
-                Effects = new[] { DialogueEffect.Set("a1-c3-01"), DialogueEffect.Objective("Find the healer down by the river") }, Next = DialogueScript.End,
-            },
+            new() { Id = "food", Speaker = Origins.SoulBound, Line = "Fine. Somebody's going to answer for this one day, though.", Next = "healer" },
             new()
             {
                 Id = "let", Speaker = "brisk", Expression = "tired", Line = "The sick. Only the sick. And I never saw you.",
-                Effects = new[]
-                {
-                    DialogueEffect.Add("fame", 2),
-                    DialogueEffect.Add("bond", 3),
-                    DialogueEffect.Set("brisk-persuaded"),
-                    DialogueEffect.Set("a1-c3-01"),
-                    DialogueEffect.Objective("Find the healer down by the river"),
-                },
-                Next = DialogueScript.End,
+                Effects = new[] { DialogueEffect.Add("fame", 2), DialogueEffect.Add("bond", 3), DialogueEffect.Set("brisk-persuaded") }, Next = "healer",
             },
             new()
             {
                 Id = "shove", Speaker = Speakers.Narrator,
                 Line = "{sb} shoves the sergeant into the gatepost. A guard draws. You get between them before it goes any further.",
-                Effects = new[]
-                {
-                    DialogueEffect.Add("ambition", 3),
-                    DialogueEffect.Set("brisk-shoved"),
-                    DialogueEffect.Set("a1-c3-01"),
-                    DialogueEffect.Objective("Find the healer down by the river"),
-                },
-                Next = DialogueScript.End,
+                Effects = new[] { DialogueEffect.Add("ambition", 3), DialogueEffect.Set("brisk-shoved") }, Next = "healer",
             },
+            new() { Id = "right", Speaker = Origins.SoulBound, Expression = "shock", Line = "Who are you right now?" },
+            new() { Speaker = Origins.SoulBound, Line = "Stay with the sergeant, then. I'm taking them our bread.", Next = "healer" },
             new()
             {
-                Id = "right", Speaker = Origins.SoulBound, Expression = "shock", Line = "Who are you right now?",
-                Effects = new[] { DialogueEffect.Set("a1-c3-01"), DialogueEffect.Objective("Find the healer down by the river") }, Next = DialogueScript.End,
+                Id = "healer", Speaker = "hedda",
+                Line = "There's a healer down by the river. Mira. She hasn't sat down in three days, and she'll take any hands going.",
+                Effects = new[] { DialogueEffect.Set("a1-c3-01"), DialogueEffect.Objective("Find Mira, the healer, down by the river") },
             },
         },
     };
@@ -693,8 +746,11 @@ public static class StoryPrologueAct1
                 Id = "before", Speaker = "mira",
                 Line = "Before my teacher opened the Box. Maleficio. He wanted to end the famines in the east, and for a while he did.",
             },
-            new() { Speaker = "mira", Line = "First he needed enough power to fix the harvest. Then enough to fix the council. Then everything after that." },
-            new() { Speaker = "mira", Line = "Every step made sense when he took it. That's the part I can't get past." },
+            new()
+            {
+                Speaker = "mira",
+                Line = "He needed power to fix the harvest. Then to fix the council. Every step made sense when he took it. That's the part I can't get past.",
+            },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "The council, though. Maybe he wasn't wrong about the council.",
@@ -754,13 +810,18 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "mira", Line = "Watch {sb_them} for me?",
-                Effects = new[]
-                {
-                    DialogueEffect.Recruit("mira"),
-                    DialogueEffect.Set("mira-recruited"),
-                    DialogueEffect.Set("a1-c3"),
-                    DialogueEffect.Objective("Go back into the city; the Gilded Flagon's a good place to be found"),
-                },
+                Effects = new[] { DialogueEffect.Recruit("mira"), DialogueEffect.Set("mira-recruited") },
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Direction = "coming over",
+                Line = "Mira. We took a letter off a dead Doomward courier. It says your teacher's army is coming. Tell the palace with us.",
+            },
+            new() { Speaker = "mira", Line = "The palace shut a gate on children this morning." },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "Fennick said a name opens doors. After today we've got one. Let's go and see which.",
+                Effects = new[] { DialogueEffect.Set("a1-c3"), DialogueEffect.Objective("Take the courier's letter back to Fennick in the Lantern Market") },
             },
         },
     };
@@ -776,14 +837,25 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "elara",
-                Line = "Three nights ago someone got into the Old Crown Vault under the city and took the Sunheart. It powers the old ward-walls. Without it, the walls are just walls.",
+                Line = "Three nights ago someone took the Sunheart out of the Old Crown Vault. Nobody outside this booth knows. Without it the ward-walls are only walls.",
             },
-            new() { Speaker = "elara", Line = "My father wants it kept quiet. I want it back before anyone outside this booth knows it's gone." },
             new() { Speaker = Origins.SoulBound, Line = "Why us? You've got guards." },
+            new() { Speaker = "elara", Line = "I've got guards. I don't know which of them took it." },
             new()
             {
-                Speaker = "elara", Line = "I've got guards. I don't know which of them took it.",
-                Effects = new[] { DialogueEffect.Set("a1-c4-01"), DialogueEffect.Objective("Find the Sunheart in the Old Crown Vault, below the Sunspire") },
+                Speaker = Origins.SoulBound,
+                Line = "Then trade. This came off a dead Doomward courier in the Mirewood. There's an army coming, and your palace won't see us.",
+            },
+            new()
+            {
+                Speaker = "elara", Direction = "reading",
+                Line = "Hells. I'm keeping this. Bring the Sunheart back and I'll put you and it in front of my father myself.",
+                Effects = new[]
+                {
+                    DialogueEffect.Take("courier-letter"),
+                    DialogueEffect.Set("a1-c4-01"),
+                    DialogueEffect.Objective("Find the Sunheart in the Old Crown Vault, below the Sunspire"),
+                },
             },
         },
     };
@@ -891,7 +963,7 @@ public static class StoryPrologueAct1
                     DialogueEffect.Recruit("kael"),
                     DialogueEffect.Set("kael-recruited"),
                     DialogueEffect.Set("a1-c4-02"),
-                    DialogueEffect.Objective("Take the Sunheart to the Sunspire Keep"),
+                    DialogueEffect.Objective("Take the Sunheart to Princess Elara at the Sunspire Keep"),
                 },
             },
         },
@@ -917,22 +989,26 @@ public static class StoryPrologueAct1
             new() { Speaker = "elara", Line = "Father.", Effects = new[] { DialogueEffect.Take("sunheart") } },
             new() { Speaker = "leon", Line = "Fable is in your debt, and so am I. Thank you.", Cues = new[] { StageCue.Anim("leon", "bow-head") } },
             new() { Speaker = Origins.SoulBound, Direction = "whispering, to you", Line = "He said it. He actually said it." },
+            new() { Speaker = "elara", Line = "Read this before you thank them twice. They took it off a Doomward courier in the Mirewood." },
             new()
             {
                 Speaker = "mira",
-                Line = "Your Majesty. I'm Mira Ashgrove, of the Ember Archive. Maleficio's army is real. His Hollowed hit Thornbridge, and his agents are inside your walls.",
+                Line = "Mira Ashgrove, Majesty, of the Ember Archive. That's Maleficio's seal. The Hollowed that dug into your vault were his, and so were the ones at Thornbridge.",
             },
-            new() { Speaker = "mira", Line = "He'll come through Greywatch, and soon." },
-            new() { Speaker = "crane", Line = "A refugee's fears, Majesty. Doomward has always tended to drama." },
+            new() { Speaker = "crane", Line = "A letter and a refugee's fears, Majesty. Doomward has always tended to drama." },
             new() { Speaker = "leon", Line = "I fought the last war, Vesper. I know how wars start. Men in warm rooms calling the danger dramatic." },
-            new() { Speaker = "leon", Line = "I also know how they end. I won't empty Fable's villages of their sons on one frightened scholar's word." },
+            new() { Speaker = "leon", Line = "I also know how they end. I won't empty Fable's villages of their sons on a letter and a broken wall." },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "With respect, Majesty, people are already dying. They just aren't yours yet.",
                 Cues = new[] { StageCue.Anim("royal-guards", "step-forward") },
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "Forgive my friend. It's been a long week.", Effects = new[] { DialogueEffect.Add("bond", -2) }, Next = "forgive" },
+                    new()
+                    {
+                        Text = "Forgive my friend. It's been a long week.",
+                        Effects = new[] { DialogueEffect.Add("bond", -2), DialogueEffect.Set("mc-apologised-court") }, Next = "forgive",
+                    },
                     new()
                     {
                         Text = "{sb}'s right. Waiting costs lives.",
@@ -942,17 +1018,19 @@ public static class StoryPrologueAct1
                 },
             },
             new() { Id = "forgive", Speaker = "leon", Line = "There's nothing to forgive. I'd rather be told the truth rudely than lies politely." },
-            new() { Speaker = Origins.SoulBound, Direction = "muttering", Line = "I didn't need you to apologise for me.", Next = "decision" },
-            new() { Id = "backed", Speaker = "leon", Line = "Then show me.", Next = "decision" },
+            new() { Speaker = Origins.SoulBound, Direction = "muttering", Line = "I didn't need you to apologise for me." },
+            new() { Speaker = "leon", Line = "Here is what I'll do.", Next = "caravan" },
+            new() { Id = "backed", Speaker = "leon", Line = "Then show me. Both of you.", Next = "caravan" },
             new()
             {
                 Id = "nothing", Speaker = "elara", Line = "Let them go to Greywatch, Father. Let them see it, and come back and tell you.",
-                Effects = new[] { DialogueEffect.Add("affinity-elara", 3) }, Next = "decision",
+                Effects = new[] { DialogueEffect.Add("affinity-elara", 3) },
             },
+            new() { Speaker = "leon", Line = "My daughter's way, then.", Next = "caravan" },
             new()
             {
-                Id = "decision", Speaker = "leon",
-                Line = "Here is what I'll do. A supply caravan leaves for Greywatch Pass at dawn. Escort it, and bring me Commander Aldric's report in his own hand.",
+                Id = "caravan", Speaker = "leon",
+                Line = "A supply caravan leaves for Greywatch Pass at dawn. Escort it, and bring me Commander Aldric's report in his own hand.",
             },
             new()
             {
@@ -1023,12 +1101,13 @@ public static class StoryPrologueAct1
                     new()
                     {
                         Text = "Then come and make sure it doesn't happen again.",
-                        Effects = new[] { DialogueEffect.Add("affinity-brannock", 3) }, Next = "join",
+                        Effects = new[] { DialogueEffect.Add("affinity-brannock", 3), DialogueEffect.Set("brannock-asked") }, Next = "again",
                     },
-                    new() { Text = "Stay and drink, then. We'll manage.", Next = "manage" },
+                    new() { Text = "Stay and drink, then. We'll manage.", Effects = new[] { DialogueEffect.Set("brannock-dared") }, Next = "manage" },
                     new() { Text = "(Let {sb} answer.)", Next = "sb" },
                 },
             },
+            new() { Id = "again", Speaker = "brannock", Line = "Again. You say it like there's a way to make sure.", Next = "join" },
             new()
             {
                 Id = "manage", Speaker = "brannock", Expression = "angry", Line = "Like hell you will.",
@@ -1067,21 +1146,91 @@ public static class StoryPrologueAct1
         {
             new() { Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford." },
             new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little." },
-            new() { Speaker = Origins.SoulBound, Expression = "smile", Line = "Greywatch, then. Somebody up there is still waiting on a relief." },
             new()
             {
-                Speaker = Origins.SoulBound, Line = "This time it's coming.",
+                Speaker = "brannock", Direction = "to you",
+                Line = "Your friend's been up since before the drivers. Counting those wagons like they're {sb_their} own.",
+                Conditions = new[] { DialogueCondition.Is("brannock-wary-sb") },
+            },
+            new() { Speaker = "kael", Line = "Arrows, boots and salt pork. Half the Watch went up this road a month ago, and nobody's said what for." },
+            new()
+            {
+                Speaker = "mira",
+                Line = "For my teacher's army. It comes through Greywatch Pass, and one commander's report decides whether the king believes it.",
+            },
+            new()
+            {
+                Speaker = "sera", Line = "The stream under the quarry still runs black. I'm coming back for it.",
+                Conditions = new[] { DialogueCondition.Is("crystal-shattered") },
+            },
+            new()
+            {
+                Speaker = "sera", Line = "The quarry's quiet. The reach can spare me for one road.",
+                Conditions = new[] { DialogueCondition.Is("crystal-purified") },
+            },
+            new()
+            {
+                Speaker = Speakers.Narrator,
+                Line = "A knot of refugees has come round from the Thornbridge camp to see the wagons loaded. They're saying {sb}'s name.",
+                Conditions = new[] { DialogueCondition.Is("sb-crowd-loved") },
+            },
+            new()
+            {
+                Speaker = Speakers.Narrator,
+                Line = "Hedda has brought Lise round from the Thornbridge camp to see the wagons loaded. Lise waves with both arms.",
+                Conditions = new[] { DialogueCondition.Not("sb-crowd-loved") },
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "\"Then show me,\" the king said. All right. We'll show him.",
+                Conditions = new[] { DialogueCondition.Is("mc-backed-sb-court") },
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "One report in Aldric's own hand, and the king calls his banners. He said it in front of everyone.",
+                Conditions = new[] { DialogueCondition.Not("mc-backed-sb-court") },
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Expression = "smile", Line = "Somebody up at that pass is still waiting on a relief. This time it's coming.",
                 Options = new DialogueOption[]
                 {
-                    new() { Text = "Let's go.", Next = "go" },
-                    new() { Text = "One last look at the city first.", Next = "look" },
+                    new() { Text = "Then let's not be late.", Effects = new[] { DialogueEffect.Add("bond", 3) }, Next = "late" },
+                    new() { Text = "Six wagons is a start. It isn't a relief.", Effects = new[] { DialogueEffect.Add("bond", 2) }, Next = "start" },
+                    new()
+                    {
+                        Text = "Still holding on tighter than they did?",
+                        Conditions = new[] { DialogueCondition.Is("sb-warned-p") }, Effects = new[] { DialogueEffect.Add("bond", 3) }, Next = "tighter",
+                    },
+                    new() { Text = "(Look back at the city.)", Next = "look" },
                 },
             },
-            new() { Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light.", Next = "go" },
             new()
             {
-                Id = "go", Speaker = Speakers.Chapter, Line = "Act 1  ·  To be continued",
-                Effects = new[] { DialogueEffect.Set("a1-c4-gate"), DialogueEffect.Objective("Chapter 5 is next. Finish your side quests (J)") },
+                Id = "late", Speaker = Origins.SoulBound, Expression = "grin", Line = "Late's for relief columns. Race you to the lead wagon.",
+                Next = "wall",
+            },
+            new()
+            {
+                Id = "start", Speaker = Origins.SoulBound, Line = "Then we bring back the report and make him send the rest. Fine. A start.",
+                Next = "wall",
+            },
+            new()
+            {
+                Id = "tighter", Speaker = Origins.SoulBound, Expression = "smile", Line = "You remembered. Both hands. Count my fingers if you like.",
+                Next = "wall",
+            },
+            new() { Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light." },
+            new() { Speaker = Origins.SoulBound, Line = "It'll still be there. Come on.", Next = "wall" },
+            new()
+            {
+                Id = "wall", Speaker = Speakers.Narrator,
+                Line = "The drivers go on loading. On the wall above the gate, the Lord Chancellor is counting the wagons.",
+            },
+            new()
+            {
+                Speaker = Speakers.Chapter, Line = "End of Chapter 4  ·  The Sunheart",
+                Effects = new[] { DialogueEffect.Set("a1-c4-gate"), DialogueEffect.Objective("Finish your business in Questeria while the caravan loads") },
             },
         },
     };

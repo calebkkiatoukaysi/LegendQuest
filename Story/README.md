@@ -1,13 +1,13 @@
 # LegendQuest: story and art plan
 
-Everything needed to finish LegendQuest's main story, from the Prologue to the end of Act 3, and to rebuild the game as a mix of Baldur's Gate 3 and AdventureQuest Worlds: AQW-style painted rooms with marked shops and doors, side-view rigged characters, side-view turn-based fights in rows with NPC allies, and classes collected from trainers and people and ranked up AQW-style on top of 5e rules. It's written to be implemented by Claude working in the repo, one milestone at a time.
+Everything needed to finish LegendQuest's main story, from the Prologue to the end of Act 3, and to rebuild the game as a mix of Baldur's Gate 3 and AdventureQuest Worlds: AQW-style painted rooms with marked shops and doors, side-view rigged characters, real-time fights in the room you're in with NPC allies, and classes collected from trainers and people and ranked up AQW-style on top of 5e rules. It's written to be implemented by Claude working in the repo, one milestone at a time.
 
 ## Reading order
 
 1. **`01-build-plan.md`** — start here. What to build, in what order, how the scripts become C#, and how to know each milestone is done.
 2. **`02-writing-guide.md`** — the rules every line follows, and every character's voice. Read before touching a line.
 3. **`04`–`08`** — the content:
-   - `04-script-prologue-act1.md`: Prologue and Act 1 (Chapters 1–4 rewritten with the same ids; 5–8 new)
+   - `04-script-prologue-act1.md`: Prologue and Act 1 (the Prologue and Chapters 1–4 are in the game; 5–8 are written and not built)
    - `05-script-act2.md`: Act 2, "The Long Eclipse"
    - `06-script-act3.md`: Act 3, "Soul-Bound"
    - `07-companions.md`: camp talks, the five personal quests, romances, {sb}'s letters home, Elara, banters
@@ -27,15 +27,17 @@ You and your Soul-Bound, sworn since childhood to never leave the other behind, 
 ## Tools
 
 ```text
-python story/tools/lint_dialogue.py           # the writing guide's mechanical rules; exit 1 on errors
-python story/tools/build_registry.py          # rewrites 09-registry.md
-python story/tools/build_registry.py --check  # and exits 1 if a flag is read but never set
+python Story/tools/lint_dialogue.py           # the writing guide's mechanical rules; exit 1 on errors
+python Story/tools/build_registry.py          # rewrites 09-registry.md
+python Story/tools/build_registry.py --check  # and exits 1 if a flag is read but never set
+python tools/story/compile_scripts.py         # rewrites Dialogue/Scripts/Generated/ from 04
+python tools/story/compile_scripts.py --check # and exits 1 if the generated C# is out of date
 ```
 
-Both need only CPython 3.10+. The build plan adds the script compiler (`tools/story/compile_scripts.py`) in M1, the room tools in M3 and the rig tools in M11.
+All three need only CPython 3.10+. The lint reads the script files, so the hand-written scenes in `Dialogue/Scripts/*.cs` and the banters in `Story/Banters.cs` have to be checked against the guide by eye.
 
-## Status when handed over
+## Status
 
-- Lint: 0 errors. The warnings left are shouts in fights and a pedlar hawking, which are allowed.
-- Registry: 245 scripts, 0 problems (every flag read is set somewhere, or by code noted in the tool).
-- Nothing in the repo is changed yet. M0 copies this folder into the repo root.
+- Built: the Prologue and Act 1 Chapters 1 to 4, up to the east gate where the caravan is loading, plus the four side quests in `08` §5.3. Chapters 5 to 8 and Acts 2 and 3 are written and not built.
+- Lint: `04` to `07` have 0 errors. The warnings left are shouts in fights and a pedlar hawking, which are allowed. `08` §5.3 quotes the four built side quests in part, so the lint reports 27 jumps to labels those excerpts leave out.
+- Registry: 260 scripts, 0 problems (every flag read is set somewhere, or by code noted in the tool).

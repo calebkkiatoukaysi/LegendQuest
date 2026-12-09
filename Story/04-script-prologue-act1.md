@@ -1,8 +1,8 @@
 # Script: Prologue and Act 1
 
-This is the source of truth for every line in the Prologue and Act 1. Chapters 1 to 4 are already built in `Dialogue/Scripts/`. Rewrite those scripts' lines to match this file, keeping their ids and flags. Chapters 5 to 8 are new.
+This is the source of truth for every line in the Prologue and Act 1. The Prologue and Chapters 1 to 4 are in the game: `tools/story/compile_scripts.py` compiles them from this file into `Dialogue/Scripts/Generated/StoryPrologueAct1.g.cs`, and the scenes marked as-built are hand-written in `Dialogue/Scripts/`. Change a line here and run the compiler; never edit the generated file. Chapters 5 to 8 are written and not built yet.
 
-**Fights.** Where a scene describes a fight's layout (tiles, circles on the field, walking into a zone), `11-combat.md` §5 is what to build: fights are side-view rows in the room now, and that section restates every special fight. Who helps in each fight is `11-combat.md` §4.1.
+**Fights.** Where a scene describes a fight's layout (tiles, circles on the field, walking into a zone), `11-combat.md` §5 is what to build: fights are real-time, in the room you're in, and that section restates every special fight. Who helps in each fight is `11-combat.md` §4.1.
 
 ## How to read it
 
@@ -49,10 +49,15 @@ CARD: Most end with one broken.  ~ act =1
 NARRATOR: {name}. Nobody in Fable has heard that name yet.
 NARRATOR: What brings you?
 ?
-  1. Doing right, even when it costs.  ~ voice honorable
-  2. Getting paid, and getting home.  ~ voice pragmatic
-  3. A good story, and somewhere warm to tell it.  ~ voice witty
+  1. Doing right, even when it costs.  ~ voice honorable  → right
+  2. Getting paid, and getting home.  ~ voice pragmatic  → paid
+  3. A good story, and somewhere warm to tell it.  ~ voice witty  → story
+#right NARRATOR: Then Fable has work for you, and most of it pays badly. You aren't crossing alone.  → end
+#paid NARRATOR: Then Fable has work for you, and its king pays in gold. You aren't crossing alone.  → end
+#story NARRATOR: Then Fable has work for you, and inns to tell it in after. You aren't crossing alone.  → end
 ```
+
+Each answer gets one line back, and all three end on the same sentence, which hands over to the Soul-Bound's pass of the creation screen.
 
 ### P-03 · Creation: the Soul-Bound
 
@@ -62,20 +67,26 @@ The second pass of the creation screen starts with the name field empty, and won
 
 ```
 ! backdrop pier-memory
-NARRATOR: You were eight. A squall came in off the reef and turned your boat over.
+NARRATOR: You were eight when a squall off the Kettle Cove reef turned your boat over.
 NARRATOR: The grown-ups on the pier were still arguing about rope when {sb} jumped in.
 ! backdrop pier-fire
+CORRA: My only child jumps off a pier for you, and I've one dry blanket. You'll share it.
 CORRA: Well. Now you've got each other.
 ?
-  1. {sb} never once let me quit.  ~ bond +5
-  2. {sb} always wanted more than the cove had.  ~ ambition +5
-  3. {sb} could make me laugh with nothing to laugh at.  ~ bond +5
-! backdrop red-moon
-NARRATOR: At sixteen, under a red moon, you cut your palms with Bram's gutting knife and shook on it.
+  1. {sb} never once let me quit.  ~ bond +5  → quit
+  2. {sb} always wanted more than the cove had.  ~ ambition +5  → more
+  3. {sb} could make me laugh with nothing to laugh at.  ~ bond +5  → laugh
+#quit NARRATOR: Eight years of it. Out at the lines before light in every weather, with {sb} two steps ahead and shouting.  → moon
+#more NARRATOR: Eight years of it. {sb} on the pier at dusk, counting the lord's ships going out with the cove's herring.  → moon
+#laugh NARRATOR: Eight years of it. Hungry winters, and {sb} doing the reeve's walk down the landing until your ribs hurt.  → moon
+#moon ! backdrop red-moon
+NARRATOR: At sixteen, under a red moon, you cut your palms with old Bram's gutting knife and shook on it.
 SB [sixteen, palm out]: Never leave the other behind.   [CALLBACK oath]
 ! sigil both on
 NARRATOR: The cuts healed into a mark. It's never faded.
 ```
+
+Corra's first line says whose mother she is, and the first narrator line names the cove. Each answer gets one line of memory back before the red moon.
 
 ### P-04 · The voyage
 
@@ -87,7 +98,8 @@ The deck is walkable first, with the crew's barks as built. The scene starts at 
 ! place soulbound at bow facing right · anim soulbound lean-rail
 SB: Can't sleep either?   [CALLBACK sleep]
 YOU: Too quiet. Something's going to try to eat us.
-SB (smile): Give it till Fable. Odelle says the whole kingdom's crawling with work. Wolves, bandits, rings down wells.
+SB (smile): The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Nobody on board has ever met one.
+SB: Give it till Fable. Captain Odelle says the whole kingdom's crawling with work. Wolves, bandits, rings down wells.
 SB: And the king pays in gold and thanks. Her word. Thanks. When did anyone with a title ever thank us for anything?
 ?
   1. Don't get your hopes up. A king's a king.  → hopes
@@ -96,9 +108,9 @@ SB: And the king pays in gold and thanks. Her word. Thanks. When did anyone with
 #hopes SB: Spoken like a cove kid.  → doggett
 #different SB: Maybe. I'd like to see one, just once.  → doggett
 #gold SB (laugh): This is why you do the counting.  → doggett
-#doggett SB [looking at the water]: You remember Doggett's cart? The nets going up on it?
+#doggett SB [looking at the water]: You remember Doggett's cart? Lord Harrow's reeve, and every net in Kettle Cove going up on it?
 YOU: I remember.
-SB: Mam on her knees in the mud of the landing. Harrow talking to his reeve about the weather.
+SB: Mam on her knees in the mud of the landing. Harrow talking to Doggett about the weather.
 SB: He never looked at her once. I think about that more than I'd like.
 SB (grin): So here's the plan. Fable. We make a name. Then a bigger one.
 SB: And one day, a kingdom. Only a small one. Somewhere nobody kneels in the mud.   [CALLBACK mud]
@@ -115,12 +127,15 @@ NARRATOR: A herring, whittled from driftwood, on a waxed cord. {sb} is wearing i
 SB: For luck. Don't lose it. I'm not carving another one on a boat this size.  ~ give herring-charm
 ! hold you neck herring-charm
 ! sfx ship-bell
-LOOKOUT: Wraiths! Port side! They're coming up the hull!  ~ set wraiths-sighted · fight p-05-wraiths
+LOOKOUT: Wraiths! Port side! They're coming up the hull!  ~ set wraiths-sighted
+SB: Nobody's ever met one, I said. Me and my mouth.  ~ fight p-05-wraiths
 ```
 
 The two herrings are live items (art spec §6). Yours stays on your neck socket for the whole game unless you take it off in the inventory; {sb}'s stays on theirs until A3-C2-04.
 
-**Build.** The header has no `with`: the marked trigger at the bow starts this, and a `with` on {sb} that nothing stops would replay the voyage every time you talked to {sb}. The bell is `ship-bell`, the sound the game has. The lookout's line sets `wraiths-sighted`, which brings the wraiths up over the rail on the `gulls-wager` map.
+**Build.** The header has no `with`: the marked trigger at the bow starts this, and a `with` on {sb} that nothing stops would replay the voyage every time you talked to {sb}. The bell is `ship-bell`, the sound the game has. The lookout's line sets `wraiths-sighted`, which brings the wraiths up over the rail on the `gulls-wager` map, and {sb}'s line after it starts the fight.
+
+**Grounding.** This scene is where the player learns what the crossing is: what a sea-wraith is before one climbs the rail, that Odelle is the captain, that Harrow is the lord who owns the cove's fishing and Doggett his reeve, and that "Mam" is Corra from the memory.
 
 ### P-05 · The sea-wraiths
 
@@ -138,9 +153,9 @@ The guided fight as built. {sb}'s barks:
 ! fade out 1 · backdrop questeria-dawn · fade in 1
 ODELLE: There she is. Questeria. Pretty from out here.
 ODELLE: Keep a hand on your purses once you're in.
-ODELLE: Here. Two draughts from the ship's chest, for whatever's waiting on the pier.  ~ give healing-potion · give healing-potion
+ODELLE: Three wraiths off my rail and no hands lost. Take two draughts from the ship's chest, for whatever's waiting on the pier.  ~ give healing-potion · give healing-potion
 SB (smile): Look at the size of it.
-CHAPTER: Prologue  ·  Two Names, One Oath  ~ rest · set prologue-done · objective "Walk up the pier into the city" · travel docks start
+CHAPTER: Prologue  ·  Two Names, One Oath  ~ rest · set prologue-done · objective "Go ashore at Saltwind Docks" · travel docks start
 ```
 
 **Build.** The card is spaced like the game's other chapter cards, and carries what the as-built dawn did: `rest`, since the fight leaves everyone on 1 HP; `prologue-done`, which the ship's arrival in the harbour waits for; and the travel to the docks.
@@ -164,8 +179,8 @@ SB (angry) [low]: Are you seeing this?
   1. Let's handle it.  ~ fame +1  → fight
   2. [PERSUADE · adv class:bard, voice:honorable] Talk first.  → pass talked · fail not-talked
   3. Not our business. We only just landed.  ~ bond -3 · ambition +2  → charges
-#talked NARRATOR: The thugs look at each other, then at the two of you, and back off down the pier.
-NARRATOR: A minute later they're back with their bosun.  → fight
+#talked NARRATOR: The thugs look at each other, then at the two of you. One of them sets Tomas's basket back on the boards.  ~ set gulls-talked-down
+RED GULL [over his shoulder]: Bosun. These two say there's no tax.  → fight
 #not-talked RED GULL: Talk's free. The tax isn't.  → fight
 #charges SB: It's exactly our business. That's Doggett in a different hat.
 NARRATOR: {sb} is already walking over.  → fight
@@ -174,6 +189,8 @@ GRELL: Two off the boat, and already telling me how my harbour works. Gulls. Col
 ```
 
 **Build.** The header has no `with`: nobody on the docks map is called `red-gull` (the thugs are `gull-1` to `gull-3`, in the Red Gulls' look), and the marked trigger round them starts the scene.
+
+**Choices.** Every way in ends in the same fight, so the difference is in what's said. Talking the thugs down sets `gulls-talked-down`: they give the basket back and fetch Grell, and afterwards Tomas tells Captain Hale you asked first, which is worth a point of fame.
 
 #### script a1-c1-01-gulls-after · plays when the fight is won
 
@@ -193,11 +210,12 @@ SB (smile) [breathing out]: Right. Sorry. Old ghosts.  → hale
 #hale NARRATOR: Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.  ~ set grell-gone
 HALE: Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?
 YOU: {name}. And {sb}. We came in on the Gull's Wager.
+{if gulls-talked-down} TOMAS: They asked first, Captain. Nicely. I've not heard that on this pier in years.  ~ fame +1
 HALE (tired): Then welcome to Questeria. I'm short of men. Half the Watch went east to Greywatch and the Low Ring's noticed.
 HALE: There's honest work on the board in the Lantern Market.
 SB: Why east? What's at Greywatch?
 HALE: Orders. Mine come from people who don't explain them. Go and find some work.
-TOMAS: Here. It isn't much. It's kept me off the rocks forty years.  ~ give tomas-hook
+TOMAS: Here. It isn't much. It's kept me off the rocks since my first boat.  ~ give tomas-hook
 ! hold you belt_front tomas-hook
 SB (smile) [walking away]: Did you see his face? That's the pay. The coin's extra.  ~ set a1-c1-01 · objective "Find the quest board in the Lantern Market, up in the city" · xp +100
 ```
@@ -210,13 +228,18 @@ SB (smile) [walking away]: Did you see his face? That's the pay. The coin's extr
 
 ```
 ! board on
-FENNICK: New faces. Good. Contracts go up here: the city's, the guilds', anyone's with coin and a problem.
-FENNICK: Monsters on the left, bandits in the middle, lost property on the right. People will put a dog in bandits if you let them.
-FENNICK: That one's the Rangers' Lodge. Something's wrong in the Mirewood. Animals biting that never bit, two woodcutters not home. They're paying triple.
+FENNICK: New faces. Good. Monsters on the left, bandits in the middle, lost property on the right.
+SB: Rats are monsters?
+FENNICK: Ask the Flagon's potboy. People will put a dog in bandits if you let them. The one that glows is the Rangers' Lodge.
+FENNICK: Something's wrong in the Mirewood. Animals biting that never bit, two woodcutters not home. They're paying triple.
 SB: Triple. We'll take it.
 FENNICK: You haven't asked what it is.
-SB: You said triple.  ~ set a1-c1-02 · objective "Take the Rangers' contract to the Mirewood, east down the old road"
+SB: You said triple.
+FENNICK: Out of the city gate and east down the old road, then. The Lodge pays on proof, so come back with some.
+SB [to you]: One morning in Fable and we've a contract. A name, then a bigger one.  ~ set a1-c1-02 · objective "Go out of the city gate and east down the old road to the Mirewood"
 ```
+
+**Chapter's end.** The last two lines close Chapter 1: Fennick says where the Mirewood is, and {sb} calls back to the plan on the boat.
 
 ---
 
@@ -230,17 +253,19 @@ SB: You said triple.  ~ set a1-c1-02 · objective "Take the Rangers' contract to
 ! tint twilight
 CHAPTER: Chapter 2  ·  The Rot in the Mirewood
 SB: Smell that? Like a forge somebody let go out.
-{if voice:honorable} YOU: Smells like someone's in trouble.  → honorable
-{if voice:pragmatic} YOU: Smells like triple pay.  → pragmatic
-{if voice:witty} YOU: Smells like your cooking.  → witty
-#honorable SB: Then let's not be late.  → wolves
-#pragmatic SB: That's my practical one.  → wolves
-#witty SB: I'll remember that next time you're hungry.  → wolves
+{if voice:honorable} YOU: Smells like someone's in trouble.
+{if voice:honorable} SB: Then let's not be late.
+{if voice:pragmatic} YOU: Smells like triple pay.
+{if voice:pragmatic} SB: That's my practical one.
+{if voice:witty} YOU: Smells like your cooking.
+{if voice:witty} SB: I'll remember that next time you're hungry.
 ! sfx wolf-howl
-#wolves NARRATOR: Something moves low between the trunks. Then three more somethings.  ~ fight a1-c2-01-gloomfangs
+NARRATOR: Something moves low between the trunks. Then three more somethings.  ~ fight a1-c2-01-gloomfangs
 ```
 
 **Build.** Restored from the build: the chapter's card, which opens every chapter after the first, and the howl as the wolves come.
+
+**Voice lines.** A line whose `{if …}` fails follows its own `→`, it doesn't drop to the next line. So a run of lines that only one voice hears has no jumps: each line and its reply carry the same `{if …}` and the others are skipped one by one down to the narrator. With `→ honorable` on the first line, a pragmatic or witty player was sent to the honorable reply and never heard their own line.
 
 #### script a1-c2-01-gloomfangs-after
 
@@ -259,12 +284,16 @@ SERA: I waited to see if you'd make it worse.
 #handled SERA: You had a wolf on your back.  → name
 #name SERA: Sera Vantis. I keep this reach.
 SERA: The wolves aren't mad. Something in the old quarry is leaking into the roots, and anything that drinks from the stream goes wrong.
-SB: So we find it and break it.
+SB: The Lodge is short two woodcutters.
+SERA: I buried one by his stump on the quarry path. The other was a big man with a red beard. He ran east and I lost him at the stream.
+SB: So we find what's leaking and break it.
 SERA: We find it and find out what it is. Then we decide.
 SB (smile) [to you]: I like her. She's wrong, but I like her.  ~ join sera · set sera-recruited · set a1-c2-01 · objective "Find the old quarry deep in the Mirewood"
 ```
 
 **Build.** Restored from the build: the bowshot, and on the last line `a1-c2-01` (the edge is over; the trigger at the black-veined trees checks it) and the objective for the quarry.
+
+**The woodcutters.** Fennick's contract says two woodcutters aren't home, and this is where the player finds out: Sera has buried one (his stump, his bones and the chest of his gear are in the deep wood by the quarry door) and lost the other's tracks. The other is Hobb, who walks out of the trees once the crystal's dealt with; Fennick passes that on when he pays (`a1-c2-04`) and Tamsin names them both.
 
 **Changed (M4).** Option 1 sets `lodge-told`. Telling Sera the Lodge sent you is what brings the Lodge's wardens to the quarry lip in the Thornmother's fight (`11-combat.md` §4.1), and no line had set it. It's a flag only; no line changes.
 
@@ -327,7 +356,7 @@ NARRATOR: Past the firelight, Sera is watching {sb}. She doesn't say anything.  
 
 #### script a1-c2-04 · as-built
 
-As built (Fennick pays out). One line changes: Fennick's pay line, the one with the coin, is now `FENNICK: Triple, as promised. I'd like it noted that you didn't ask what it was.`
+As built (`Act1Chapter2.FennickPays`). Fennick pays out (`FENNICK: Triple, as promised. I'd like it noted that you didn't ask what it was.`), passes on the Lodge's news (the birds, the stream if the crystal was shattered, and Hobb the woodcutter walking out of the trees), and hears about the courier's letter. He can't take a letter to the palace and says why: nobody there sees two sellswords off the morning ship until they've made a name. Then he sends you to the east gate, which closes Chapter 2.
 
 ---
 
@@ -343,18 +372,22 @@ BRISK: Chancellor's orders. Nobody from Doomward inside the walls. Could be sick
 HEDDA (afraid): We walked three weeks. Lise hasn't eaten since yesterday.
 SB: Look at her, Sergeant. That's your spy.
 BRISK: I don't write the orders, friend.
-SB (cold) [quietly]: No. A man in a warm room writes them, and you stand out here and read them aloud.
+SB (cold) [quietly]: No. A man in a warm room writes them, and you stand out here and read them aloud.   [CALLBACK warm-room]
 ?
   1. Then we'll bring the food out to them.  ~ fame +1  → food
   2. [PERSUADE] Let the sick through. We'll answer for it.  → pass let · fail shove
   3. [needs voice:pragmatic] He's right. We don't know who's out there.  ~ bond -5 · ambition +2  → right
-#food SB: Fine. Somebody's going to answer for this one day, though.  ~ set a1-c3-01 · objective "Find the healer down by the river"  → end
-#let BRISK (tired): The sick. Only the sick. And I never saw you.  ~ fame +2 · bond +3 · set brisk-persuaded · set a1-c3-01 · objective "Find the healer down by the river"  → end
-#shove NARRATOR: {sb} shoves the sergeant into the gatepost. A guard draws. You get between them before it goes any further.  ~ ambition +3 · set brisk-shoved · set a1-c3-01 · objective "Find the healer down by the river"  → end
-#right SB (shock): Who are you right now?  ~ set a1-c3-01 · objective "Find the healer down by the river"  → end
+#food SB: Fine. Somebody's going to answer for this one day, though.  → healer
+#let BRISK (tired): The sick. Only the sick. And I never saw you.  ~ fame +2 · bond +3 · set brisk-persuaded  → healer
+#shove NARRATOR: {sb} shoves the sergeant into the gatepost. A guard draws. You get between them before it goes any further.  ~ ambition +3 · set brisk-shoved  → healer
+#right SB (shock): Who are you right now?
+SB: Stay with the sergeant, then. I'm taking them our bread.  → healer
+#healer HEDDA: There's a healer down by the river. Mira. She hasn't sat down in three days, and she'll take any hands going.  ~ set a1-c3-01 · objective "Find Mira, the healer, down by the river"
 ```
 
 **Build.** The header has no `with`: the scene plays on arrival at the gate (the `thornbridge` map's scene), and talking to Brisk plays his own lines. Restored from the build: the chapter's card; `brisk-persuaded` when the gate's talked open, which Brisk and Hedda read afterwards; and the objective for the healer.
+
+**The end of the scene.** All four answers come back to Hedda's line, so the scene never stops on {sb}'s question, and the objective is something somebody said.
 
 ### A1-C3-02 · Thornbridge Camp
 
@@ -373,8 +406,7 @@ MIRA: Mira Ashgrove. I was an archivist in Doomward, at the Ember Archive. Befor
 #flirt MIRA (smile) [tired]: Flattery won't feed anyone. Thank you, though.  → before
 #errands MIRA: Then the farmer's cough, the boy's fever and the glassblower's hands, in that order. They're down by the water.  ~ set mira-supplies · objective "Take Mira's remedies to the three sick refugees by the river"  → end
 #before MIRA: Before my teacher opened the Box. Maleficio. He wanted to end the famines in the east, and for a while he did.
-MIRA: First he needed enough power to fix the harvest. Then enough to fix the council. Then everything after that.
-MIRA: Every step made sense when he took it. That's the part I can't get past.
+MIRA: He needed power to fix the harvest. Then to fix the council. Every step made sense when he took it. That's the part I can't get past.
 ! camera soulbound
 SB: The council, though. Maybe he wasn't wrong about the council.
 MIRA (angry): He burned the council. In their hall. With their children at the windows.
@@ -410,10 +442,15 @@ SB (tired): I'm all right. I'm all right.  → mira
 SB: Nobody's coming for you. Not the Watch. Not the king. So we will.
 NARRATOR: Somebody starts saying {sb}'s name. Then the whole camp is.  → mira
 #mira MIRA [quietly, to you]: {sb} runs hot. I knew someone else who ran hot like that.
-MIRA: Watch {sb_them} for me?  ~ join mira · set mira-recruited · set a1-c3 · objective "Go back into the city; the Gilded Flagon's a good place to be found"
+MIRA: Watch {sb_them} for me?  ~ join mira · set mira-recruited
+SB [coming over]: Mira. We took a letter off a dead Doomward courier. It says your teacher's army is coming. Tell the palace with us.
+MIRA: The palace shut a gate on children this morning.
+SB: Fennick said a name opens doors. After today we've got one. Let's go and see which.  ~ set a1-c3 · objective "Take the courier's letter back to Fennick in the Lantern Market"
 ```
 
 **Build.** Restored from the build: the objective back into the city.
+
+**Chapter's end.** The last three lines close Chapter 3 and pick the courier's letter back up: Fennick said the palace wouldn't see you until you'd made a name, and now you have. The royal messenger is waiting by the Flagon's door in the Lantern Market, so the walk back to Fennick meets him.
 
 ---
 
@@ -432,11 +469,14 @@ As built.
 ```
 {if !a1-c4-00} CHAPTER: Chapter 4  ·  The Sunheart
 ELARA: Sit. Don't bow, people are watching. You're the two from Thornbridge.
-ELARA: Three nights ago someone got into the Old Crown Vault under the city and took the Sunheart. It powers the old ward-walls. Without it, the walls are just walls.
-ELARA: My father wants it kept quiet. I want it back before anyone outside this booth knows it's gone.
+ELARA: Three nights ago someone took the Sunheart out of the Old Crown Vault. Nobody outside this booth knows. Without it the ward-walls are only walls.
 SB: Why us? You've got guards.
-ELARA: I've got guards. I don't know which of them took it.  ~ set a1-c4-01 · objective "Find the Sunheart in the Old Crown Vault, below the Sunspire"
+ELARA: I've got guards. I don't know which of them took it.
+SB: Then trade. This came off a dead Doomward courier in the Mirewood. There's an army coming, and your palace won't see us.
+ELARA [reading]: Hells. I'm keeping this. Bring the Sunheart back and I'll put you and it in front of my father myself.  ~ take courier-letter · set a1-c4-01 · objective "Find the Sunheart in the Old Crown Vault, below the Sunspire"
 ```
+
+**The letter.** The courier's letter has been waiting since the quarry for somebody at the palace to read it. Elara is the first who can, so the Sunheart job is a trade: she keeps the letter, and when the gem's back she puts you and it in front of the king (A1-C4-03).
 
 **Build.** Restored from the build: `with elara` (her id on the `gilded-flagon` map; `elara-hooded` is her look there), the `needs` and `unless` that keep this to the booth and to once (without them, talking to Elara at court would play it again), the chapter's card for when the messenger hasn't found you first, and "below the Sunspire" in the objective, since nothing in the booth says where the vault's door is.
 
@@ -482,7 +522,7 @@ KAEL: Never saw a face. Hood, good perfume, talked like a man who's never carrie
 ! drop kael belt_front
 SB: You're good. You're wasted on pockets. Come with us.
 KAEL: Is that a job or a friendship? I'm only any good at one of them.
-SB: Both. You'll pick it up.  ~ give sunheart · join kael · set kael-recruited · set a1-c4-02 · objective "Take the Sunheart to the Sunspire Keep"
+SB: Both. You'll pick it up.  ~ give sunheart · join kael · set kael-recruited · set a1-c4-02 · objective "Take the Sunheart to Princess Elara at the Sunspire Keep"
 ```
 
 **Build.** Restored from the build: the coin's sound, and the objective to the keep.
@@ -499,26 +539,32 @@ ELARA: Father.  ~ take sunheart
 ! anim leon bow-head
 LEON: Fable is in your debt, and so am I. Thank you.
 SB [whispering, to you]: He said it. He actually said it.
-MIRA: Your Majesty. I'm Mira Ashgrove, of the Ember Archive. Maleficio's army is real. His Hollowed hit Thornbridge, and his agents are inside your walls.
-MIRA: He'll come through Greywatch, and soon.
-CRANE: A refugee's fears, Majesty. Doomward has always tended to drama.
-LEON: I fought the last war, Vesper. I know how wars start. Men in warm rooms calling the danger dramatic.
-LEON: I also know how they end. I won't empty Fable's villages of their sons on one frightened scholar's word.
+ELARA: Read this before you thank them twice. They took it off a Doomward courier in the Mirewood.
+MIRA: Mira Ashgrove, Majesty, of the Ember Archive. That's Maleficio's seal. The Hollowed that dug into your vault were his, and so were the ones at Thornbridge.
+CRANE: A letter and a refugee's fears, Majesty. Doomward has always tended to drama.
+LEON: I fought the last war, Vesper. I know how wars start. Men in warm rooms calling the danger dramatic.   [CALLBACK warm-room]
+LEON: I also know how they end. I won't empty Fable's villages of their sons on a letter and a broken wall.
 SB: With respect, Majesty, people are already dying. They just aren't yours yet.
 ! anim royal-guards step-forward
 ?
-  1. Forgive my friend. It's been a long week.  ~ bond -2  → forgive
+  1. Forgive my friend. It's been a long week.  ~ bond -2 · set mc-apologised-court  → forgive
   2. {sb}'s right. Waiting costs lives.  ~ bond +5 · set mc-backed-sb-court  → backed
   3. (Say nothing.)  → nothing
 #forgive LEON: There's nothing to forgive. I'd rather be told the truth rudely than lies politely.   [CALLBACK rudely]
-SB [muttering]: I didn't need you to apologise for me.  → decision
-#backed LEON: Then show me.  → decision
-#nothing ELARA: Let them go to Greywatch, Father. Let them see it, and come back and tell you.  ~ affinity-elara +3  → decision
-#decision LEON: Here is what I'll do. A supply caravan leaves for Greywatch Pass at dawn. Escort it, and bring me Commander Aldric's report in his own hand.
+SB [muttering]: I didn't need you to apologise for me.
+LEON: Here is what I'll do.  → caravan
+#backed LEON: Then show me. Both of you.  → caravan
+#nothing ELARA: Let them go to Greywatch, Father. Let them see it, and come back and tell you.  ~ affinity-elara +3
+LEON: My daughter's way, then.  → caravan
+#caravan LEON: A supply caravan leaves for Greywatch Pass at dawn. Escort it, and bring me Commander Aldric's report in his own hand.
 LEON: If it's as bad as you say, I'll call the banners. And when you come back, you'll kneel in this room and get up as Knights of Fable.
 SB: Knights.
 LEON: One more thing. Brannock Ironvein knows that pass better than anyone alive. He was my best captain. These days he's my most expensive drunk. Take him with you.  ~ set a1-c4-03 · objective "Find Brannock Ironvein at the Rusty Anvil, on the docks"
 ```
+
+**The evidence.** Elara hands her father the courier's letter, and Mira names the seal and the sappers in the vault, so the king is weighing a letter, a coin and a hole in his own cellar, and still won't call the banners without his commander's word. Crane's line is the same; it has more to wave away.
+
+**The choice.** The caravan is the same on every path, and who it belongs to isn't: the king's own plan if you apologise for {sb} (`mc-apologised-court`), a dare if you back {sb} (`mc-backed-sb-court`), and Elara's idea if you say nothing. The three are remembered afterwards: by the king and the Princess if you talk to them, by {sb} in `sb-talk-3`, and at the east gate.
 
 ### A1-C4-04 · After court
 
@@ -549,9 +595,10 @@ BRANNOCK: Greywatch.
 BRANNOCK: I held the inner gate there in the last war. Six days, forty men, waiting on a relief everyone swore was coming.
 BRANNOCK: The gate held. The men didn't.
 ?
-  1. Then come and make sure it doesn't happen again.  ~ affinity-brannock +3  → join
-  2. Stay and drink, then. We'll manage.  → manage
+  1. Then come and make sure it doesn't happen again.  ~ affinity-brannock +3 · set brannock-asked  → again
+  2. Stay and drink, then. We'll manage.  ~ set brannock-dared  → manage
   3. (Let {sb} answer.)  → sb
+#again BRANNOCK: Again. You say it like there's a way to make sure.  → join
 #manage BRANNOCK (angry): Like hell you will.  ~ affinity-brannock +2  → join
 #sb SB: You lost them because someone above you wouldn't send enough. Come with us. We'll bring enough.
 BRANNOCK [studying {sb}]: Careful, youngling. Every warlord I ever fought started out talking like that.  ~ set brannock-wary-sb  → join
@@ -561,25 +608,44 @@ BRANNOCK: Dawn, then. I'll be the one who isn't sober.  ~ join brannock · set b
 
 **Build.** Restored from the build: the `needs` and `unless`, without which talking to Brannock would play this before the audience, and again once he's joined.
 
+**The choice.** He comes whatever you say, so each answer gets its own reply and its own flag (`brannock-asked`, `brannock-dared`, `brannock-wary-sb`), and his first talk afterwards (`brannock-talk-1`) starts from whichever it was.
+
 ### A1-C4-06 · The east gate
 
-The end of what's built. Chapter 5's caravan isn't in the game yet, so this closes Act 1 for now.
+The end of what's built. Chapter 5's caravan isn't in the game yet, so the game stops here, at the end of Chapter 4, with the wagons still loading. Act 1 goes on from this gate in Chapter 5.
 
 #### script a1-c4-gate · map `questeria` · trigger at the east gate · needs `a1-c4` · unless `a1-c4-gate`
 
 ```
 NARRATOR: Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.
 BRANNOCK: Told you. Not sober. Not even a little.
-SB (smile): Greywatch, then. Somebody up there is still waiting on a relief.
-SB: This time it's coming.
+{if brannock-wary-sb} BRANNOCK [to you]: Your friend's been up since before the drivers. Counting those wagons like they're {sb_their} own.
+KAEL: Arrows, boots and salt pork. Half the Watch went up this road a month ago, and nobody's said what for.
+MIRA: For my teacher's army. It comes through Greywatch Pass, and one commander's report decides whether the king believes it.
+{if crystal-shattered} SERA: The stream under the quarry still runs black. I'm coming back for it.
+{if crystal-purified} SERA: The quarry's quiet. The reach can spare me for one road.
+{if sb-crowd-loved} NARRATOR: A knot of refugees has come round from the Thornbridge camp to see the wagons loaded. They're saying {sb}'s name.
+{if !sb-crowd-loved} NARRATOR: Hedda has brought Lise round from the Thornbridge camp to see the wagons loaded. Lise waves with both arms.
+{if mc-backed-sb-court} SB: "Then show me," the king said. All right. We'll show him.
+{if !mc-backed-sb-court} SB: One report in Aldric's own hand, and the king calls his banners. He said it in front of everyone.
+SB (smile): Somebody up at that pass is still waiting on a relief. This time it's coming.
 ?
-  1. Let's go.  → go
-  2. One last look at the city first.  → look
-#look NARRATOR: Questeria shines behind you, white stone and gold in the early light.  → go
-#go CHAPTER: Act 1  ·  To be continued  ~ set a1-c4-gate · objective "Chapter 5 is next. Finish your side quests (J)"
+  1. Then let's not be late.  ~ bond +3  → late
+  2. Six wagons is a start. It isn't a relief.  ~ bond +2  → start
+  3. [needs sb-warned-p] Still holding on tighter than they did?  ~ bond +3  → tighter
+  4. (Look back at the city.)  → look
+#late SB (grin): Late's for relief columns. Race you to the lead wagon.  → wall
+#start SB: Then we bring back the report and make him send the rest. Fine. A start.  → wall
+#tighter SB (smile): You remembered. Both hands. Count my fingers if you like.  → wall
+#look NARRATOR: Questeria shines behind you, white stone and gold in the early light.
+SB: It'll still be there. Come on.  → wall
+#wall NARRATOR: The drivers go on loading. On the wall above the gate, the Lord Chancellor is counting the wagons.
+CHAPTER: End of Chapter 4  ·  The Sunheart  ~ set a1-c4-gate · objective "Finish your business in Questeria while the caravan loads"
 ```
 
-**Build.** The trigger is at the east end of the `thornbridge-gate` room. Setting `a1-c4-gate` opens the end of act screen.
+**Build.** The trigger is at the east end of the `thornbridge-gate` room. Setting `a1-c4-gate` opens the end of act screen. Everybody's recruited by now, so Kael, Mira, Sera and Brannock speak whether they're in the party or waiting at the Flagon.
+
+**What it reads.** The scene names what's at stake (the army at the pass, the half of the Watch that went east unexplained, the report the king is waiting on, and Crane on the wall) and shows what this player did: how the crystal went (Sera), whether the camp cheered {sb} (who comes to the gate), whether you backed {sb} at court ({sb}'s line), whether Brannock heard a warlord in the Anvil, and what you said about crowns on the boat (`sb-warned-p` opens the third answer). The last choice moves Bond and gets its own reply. The card ends the chapter, and the objective is one a player who keeps playing can follow.
 
 ---
 
