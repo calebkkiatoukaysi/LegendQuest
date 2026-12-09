@@ -20,6 +20,8 @@ namespace LegendQuest;
 /// and striking. pixel/(id).png is one character at 4x: painted and pixel side by side, then the
 /// pixel figure walking, jogging, ready, winding up, striking, hurt and down. Each figure is posed
 /// by its real clip (a WalkerSprite stepped to the time), so the sheet shows what the game draws.
+/// pixel/creature-(id)-(n).png is a painted creature at room size: its ten sheet frames facing
+/// right, then left.
 /// </remarks>
 public partial class LegendQuestGame
 {
@@ -57,14 +59,18 @@ public partial class LegendQuestGame
             "watch", "hale", "brisk", "lookout", "odelle", "red-gull", "fennick", "hedda", "refugee-child", "netty", "maud", "osric", "lark", "ilsa", "wren",
         };
 
+        /// <summary>The creatures cut from ChatGPT's frames, and what their ten sheet frames are.</summary>
+        private static readonly string[] Beasts = { "sea-wraith", "gloomfang", "thornmother", "vault-construct" };
+        private static readonly string[] BeastFrames = { "stand", "step 1", "step 2", "step 3", "step 4", "wind up", "strike", "cast", "hurt", "down" };
+
         /// <summary>Background behind the figures: a room's mid tone and a darker one, to judge outlines against.</summary>
         private static readonly Color Paper = new(132, 150, 128), PaperDark = new(84, 96, 104);
 
         /// <summary>Frames a sheet is shown before its picture is taken.</summary>
         private const int Settle = 3;
 
-        /// <summary>One figure on a sheet: who, which style, which clip (null for standing), how far in, and feet position in world pixels.</summary>
-        private sealed record Cell(string Id, ArtLook Look, string Clip, float Time, Vector2 Feet, string Label)
+        /// <summary>One figure on a sheet: who, which style, which clip (null for standing), how far in, and feet position in world pixels. A creature has a sheet frame and a facing instead of a clip.</summary>
+        private sealed record Cell(string Id, ArtLook Look, string Clip, float Time, Vector2 Feet, string Label, int Frame = -1, Direction Facing = Direction.Right)
         {
             public WalkerSprite Walker;
         }
@@ -145,6 +151,22 @@ public partial class LegendQuestGame
                 }
                 _sheets.Add((id, close, cells));
             }
+
+            // The painted creatures at room size: every sheet frame facing right, then left.
+            foreach (string id in Beasts)
+            {
+                Point frame = Creatures.Get(id).Shape.Frame;
+                int across = Math.Min(5, ScreenWidth / zoom / frame.X), down = ScreenHeight / zoom / frame.Y;
+                float wide = ScreenWidth / (float)zoom / across, tall = ScreenHeight / (float)zoom / down;
+                for (int i = 0; i < 2 * BeastFrames.Length; i++)
+                {
+                    int place = i % (across * down);
+                    if (place == 0) _sheets.Add(($"creature-{id}-{i / (across * down) + 1}", zoom, new List<Cell>()));
+                    var feet = new Vector2(MathF.Round((place % across + 0.5f) * wide), MathF.Round((place / across + 1) * tall) - 6f);
+                    bool right = i < BeastFrames.Length;
+                    _sheets[^1].Cells.Add(new Cell(id, ArtLook.Pixel, null, 0f, feet, BeastFrames[i % BeastFrames.Length], i % BeastFrames.Length, right ? Direction.Right : Direction.Left));
+                }
+            }
         }
 
         /// <summary>Advances a frame, and returns the sheet name to save once it's settled.</summary>
@@ -169,6 +191,11 @@ public partial class LegendQuestGame
         /// <summary>Builds a cell's figure and steps its clip to the cell's time.</summary>
         private void Pose(Cell cell)
         {
+            if (cell.Frame >= 0)
+            {
+                cell.Walker = Beast(cell);
+                return;
+            }
             var walker = new WalkerSprite { Art = ImportedArt.Get(cell.Id), Facing = Direction.Right, Position = cell.Feet };
             walker.LoadContent(_content);
             cell.Walker = walker;
@@ -179,6 +206,22 @@ public partial class LegendQuestGame
                 if (walker.PlayMove(clip, hold: true) is null) walker.PlayMove("auto-one-hand-1", hold: true);
             }
             for (int i = 0; i < (int)MathF.Round(cell.Time * 60f) + 1; i++) walker.Update(1f / 60f);
+        }
+
+        /// <summary>A creature drawn from its sheet, showing one frame: standing, a step, or a fighting pose.</summary>
+        private WalkerSprite Beast(Cell cell)
+        {
+            Creature creature = Creatures.Get(cell.Id);
+            var walker = new WalkerSprite { Shape = creature.Shape, Sheet = _content.Load<Texture2D>(creature.Texture), Facing = cell.Facing, Position = cell.Feet };
+            walker.LoadContent(_content);
+            if (cell.Frame > 4) walker.Play((WalkerPose)(cell.Frame - 4));
+            else if (cell.Frame > 0)
+            {
+                // A step lasts 0.14 s (WalkerSprite.StepTime). Stops in the middle of this one.
+                walker.IsWalking = true;
+                walker.Update(0.14f * (cell.Frame - 0.5f));
+            }
+            return walker;
         }
 
         public override void Draw(GameTime gameTime)
