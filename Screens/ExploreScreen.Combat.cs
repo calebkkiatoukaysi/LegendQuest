@@ -644,7 +644,7 @@ public partial class ExploreScreen
         _effects.LoadContent(_content);
         _popups.LoadContent(_content);
         _banner.LoadContent(_content, pixel);
-        _log.LoadContent(_content, pixel);
+        _log.LoadContent(_content);
         _card.LoadContent(_content, pixel);
         _hud.LoadContent(_content, ScreenManager.GraphicsDevice, pixel);
         _supportBanner.LoadContent(_content, _combatArt);

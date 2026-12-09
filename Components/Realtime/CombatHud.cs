@@ -7,21 +7,23 @@ namespace LegendQuest.Components.Realtime;
 
 /// <summary>
 /// The full real-time HUD (11-combat.md §1, §7): player frame, party frames, target frame, boss
-/// frame, hotbar with cast and swing bars, nameplates, target ring and marker, and the hover
-/// tooltip. Everything is drawn from a HudView.
+/// frame, the bottom bar with the hotbar, cast and swing bars and key hints, nameplates, target ring
+/// and marker, and the hover tooltip. Everything is drawn from a HudView.
 /// </summary>
 /// <remarks>
 /// <para>
 /// The combat screen builds a HudView from the battle each frame and passes it in. Call Update once
 /// per frame, then DrawRing in a point-sampled batch before the characters (it's on the floor),
-/// DrawArt in a point-sampled batch after them, and DrawWords in a linear-sampled batch last. Each
-/// piece can still be drawn on its own; this class just lays them out together and keeps their timers.
+/// DrawArt in a point-sampled batch after them, and DrawWords in a linear-sampled batch. The tooltip
+/// goes over all of that: PlaceCard once per frame, then DrawCardArt (point-sampled) and DrawCardWords
+/// (linear). Each piece can still be drawn on its own; this class just lays them out together and
+/// keeps their timers.
 /// </para>
 /// <para>
 /// The layout depends on the view: party frames start under the player's aura rows, and the target
 /// frame moves under the boss frame when there's a boss (the view leaves the target out when it is
 /// the boss). At returns what the mouse is over (a slot, the sigil, a party row, an aura), for clicks
-/// and the tooltip. DrawWords draws the tooltip over a slot or the sigil, or by the mouse for an aura.
+/// and the tooltip. The tooltip sits over the bar for a slot or the sigil, or by the mouse for an aura.
 /// The hovered slot's Focus cost is previewed on the Focus bar.
 /// </para>
 /// </remarks>
@@ -51,6 +53,11 @@ public class CombatHud
     private const int PartyDrop = 6;
     private const int TargetDrop = 34;
 
+    /// <summary>The key hints in the bar's right wing.</summary>
+    private static readonly KeyHint[] Hints = { new("TAB", "TARGET"), new("ESC", "PAUSE") };
+
+    private readonly KeyHints _hints = new();
+
     /// <summary>Shared art, fonts and clock.</summary>
     public HudKit Kit { get; } = new();
 
@@ -65,6 +72,9 @@ public class CombatHud
     /// <summary>The hover tooltip.</summary>
     public CombatCard Card { get; } = new();
 
+    /// <summary>How visible the frames at the top are, 0 to 1. The screen fades them in as the bottom bar slides up. The bar itself doesn't fade, since it hides the strip under the raised room.</summary>
+    public float FramesShown { get; set; } = 1f;
+
     /// <summary>Loads the sheets, icon index, fonts and tooltip.</summary>
     /// <param name="content">The content manager to load with.</param>
     /// <param name="device">The graphics device.</param>
@@ -73,6 +83,7 @@ public class CombatHud
     {
         Kit.LoadContent(content, device, pixel);
         Card.LoadContent(content, pixel);
+        _hints.LoadContent(content);
     }
 
     /// <summary>Clears the health lags and hotbar flashes, for a new fight.</summary>
@@ -125,7 +136,7 @@ public class CombatHud
         if (target is not null) TargetMarker.DrawRing(spriteBatch, Kit, target.Feet, target.Width, target.Foe, alpha);
     }
 
-    /// <summary>Draws the nameplates, target marker, frames and hotbar. Use a point-sampled batch, after the characters.</summary>
+    /// <summary>Draws the nameplates, target marker, frames, and the bottom bar with the hotbar. Use a point-sampled batch, after the characters.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="view">HUD data.</param>
     /// <param name="mouse">Mouse position, for the hovered slot and its cost preview, or null.</param>
@@ -141,45 +152,79 @@ public class CombatHud
             NameplateView target = TargetPlate(view);
             if (target is not null) TargetMarker.DrawChevron(spriteBatch, Kit, new Vector2(target.Head.X, Nameplates.Top(Kit, target)), target.Foe, alpha);
         }
-        Player.DrawArt(spriteBatch, Kit, view.Player, alpha);
-        if (view.Party is not null) Party.DrawArt(spriteBatch, Kit, view.Party, alpha);
-        Boss.DrawArt(spriteBatch, Kit, view.Boss, alpha);
-        Target.DrawArt(spriteBatch, Kit, view.Target, alpha);
+        float frames = alpha * FramesShown;
+        Player.DrawArt(spriteBatch, Kit, view.Player, frames);
+        if (view.Party is not null) Party.DrawArt(spriteBatch, Kit, view.Party, frames);
+        Boss.DrawArt(spriteBatch, Kit, view.Boss, frames);
+        Target.DrawArt(spriteBatch, Kit, view.Target, frames);
         int hovered = spot.On is Part.Slot or Part.Sigil ? spot.Index : -1;
         Hotbar.DrawArt(spriteBatch, Kit, view.Slots, view.Sigil, view.Player?.Casting, view.Player?.Swing ?? -1f, hovered, alpha);
+        _hints.DrawCaps(spriteBatch, Hints, HintsAt, alpha);
     }
 
-    /// <summary>Draws the names, numbers and timers, and the tooltip for whatever the mouse is over. Use a linear-sampled batch, after DrawArt.</summary>
+    /// <summary>Draws the names, numbers, timers and key hints. Use a linear-sampled batch, after DrawArt.</summary>
     /// <param name="spriteBatch">Linear-sampled batch.</param>
     /// <param name="view">HUD data.</param>
-    /// <param name="mouse">Mouse position for the tooltip, or null for none.</param>
     /// <param name="alpha">Opacity.</param>
-    public void DrawWords(SpriteBatch spriteBatch, HudView view, Point? mouse, float alpha)
+    public void DrawWords(SpriteBatch spriteBatch, HudView view, float alpha)
     {
         if (view.Plates is not null) Plates.DrawWords(spriteBatch, Kit, view.Plates, alpha);
-        Player.DrawWords(spriteBatch, Kit, view.Player, alpha);
-        if (view.Party is not null) Party.DrawWords(spriteBatch, Kit, view.Party, alpha);
-        Boss.DrawWords(spriteBatch, Kit, view.Boss, alpha);
-        Target.DrawWords(spriteBatch, Kit, view.Target, alpha);
+        float frames = alpha * FramesShown;
+        Player.DrawWords(spriteBatch, Kit, view.Player, frames);
+        if (view.Party is not null) Party.DrawWords(spriteBatch, Kit, view.Party, frames);
+        Boss.DrawWords(spriteBatch, Kit, view.Boss, frames);
+        Target.DrawWords(spriteBatch, Kit, view.Target, frames);
         Hotbar.DrawWords(spriteBatch, Kit, view.Slots, view.Sigil, view.Player?.Casting, alpha);
+        _hints.DrawWords(spriteBatch, Hints, HintsAt, Palette.Note, alpha, outlined: false);
+    }
 
-        if (mouse is not { } m) return;
-        Spot spot = At(m, view);
+    /// <summary>
+    /// Fills and places the tooltip for whatever the mouse is over: above the bar for a slot or the sigil,
+    /// by the mouse for an aura. Hides it over anything else. Call once per frame, before DrawCardArt.
+    /// </summary>
+    /// <param name="view">HUD data.</param>
+    /// <param name="mouse">Mouse position, or null for none.</param>
+    public void PlaceCard(HudView view, Point? mouse)
+    {
+        Spot spot = mouse is { } m ? At(m, view) : Spot.Nothing;
         switch (spot.On)
         {
             case Part.Slot:
                 Hotbar.Describe(Card, view.Slots[spot.Index]);
-                Card.DrawAbove(spriteBatch, Hotbar.Slots()[spot.Index], alpha);
+                Card.PlaceAbove(OverBar(spot.Index));
                 break;
             case Part.Sigil:
                 Hotbar.Describe(Card, view.Sigil);
-                Card.DrawAbove(spriteBatch, Hotbar.Slots()[Hotbar.SigilIndex], alpha);
+                Card.PlaceAbove(OverBar(Hotbar.SigilIndex));
                 break;
             case Part.Aura:
                 AuraRow.Describe(Card, spot.Aura);
-                Card.DrawByMouse(spriteBatch, m, alpha);
+                Card.PlaceByMouse(mouse.Value);
+                break;
+            default:
+                Card.Hide();
                 break;
         }
+    }
+
+    /// <summary>Draws the tooltip's plate. Use a point-sampled batch, after DrawWords.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="alpha">Opacity.</param>
+    public void DrawCardArt(SpriteBatch spriteBatch, float alpha) => Card.DrawArt(spriteBatch, alpha);
+
+    /// <summary>Draws the tooltip's text. Use a linear-sampled batch, after DrawCardArt.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    /// <param name="alpha">Opacity.</param>
+    public void DrawCardWords(SpriteBatch spriteBatch, float alpha) => Card.DrawWords(spriteBatch, alpha);
+
+    /// <summary>Where the right wing's key hints start.</summary>
+    private Vector2 HintsAt => new(LegendQuestGame.ScreenWidth - Hotbar.WingMargin - _hints.Measure(Hints), Hotbar.HintTop);
+
+    /// <summary>The part of the bar's top edge over a slot, for a tooltip to sit above.</summary>
+    private static Rectangle OverBar(int slot)
+    {
+        Rectangle r = Hotbar.Slots()[slot];
+        return new Rectangle(r.X, Hotbar.Dock.Y, r.Width, 1);
     }
 
     /// <summary>Lays out the frames: party under the player's auras, target under the boss.</summary>
@@ -189,7 +234,7 @@ public class CombatHud
         Target.Top = view.Boss is null ? TargetFrame.DefaultTop : BossFrame.Bottom + TargetDrop;
     }
 
-    /// <summary>Screen areas the HUD covers, which block mouse clicks into the world: player frame and auras, party frames, boss frame and cast bar, target frame, and the hotbar with its swing and cast bars.</summary>
+    /// <summary>Screen areas the HUD covers, which block mouse clicks into the world: player frame and auras, party frames, boss frame and cast bar, target frame, and the bottom bar.</summary>
     /// <param name="view">HUD data.</param>
     public IEnumerable<Rectangle> Covered(HudView view) => Covered(view, false);
 
@@ -226,9 +271,7 @@ public class CombatHud
             yield return Target.Bounds;
             if (auras && Target.AuraArea(view.Target) is { IsEmpty: false } targetAuras) yield return targetAuras;
         }
-        yield return Hotbar.Panel;
-        yield return Hotbar.SwingArea;
-        yield return Hotbar.CastArea;
+        yield return Hotbar.Dock;
     }
 
     /// <summary>The target's nameplate, or null.</summary>

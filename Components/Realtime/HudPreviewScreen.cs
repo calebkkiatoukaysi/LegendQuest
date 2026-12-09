@@ -23,7 +23,8 @@ namespace LegendQuest.Components.Realtime;
 /// target, an aura tooltip), and a boss (phase 2 boss frame, an uninterruptible cast, someone down
 /// with death saves, the sigil lit, a slot glinting). Icon sheets are drawn at 2x with their ids.
 /// Everything goes through CombatHud, from a HudView built each frame like the combat screen will,
-/// with a fake mouse over a slot or aura for the tooltips.
+/// with a fake mouse over a slot or aura for the tooltips. The view is raised the way a fight raises
+/// it, so the floor's front edge sits above the bottom bar.
 /// </remarks>
 public class HudPreviewScreen : GameScreen
 {
@@ -87,15 +88,32 @@ public class HudPreviewScreen : GameScreen
         _scene = new RoomScene(room);
         _scene.LoadContent(ScreenManager.Game.Services, ScreenManager.GraphicsDevice);
         _tint = room.Tint;
-        _camera.LockTo(_scene.Bounds, (int)ZoneCatalog.RoomScale);
-        _camera.SnapTo(new Vector2(CentreX, ZoneCatalog.RoomHeight / 2f));
+        // Raised like a fight: the camera's bounds go below the room by the lift, and it sits at the bottom of them.
+        Hotbar.Drop = 0;
+        Rectangle bounds = _scene.Bounds;
+        int zoom = (int)ZoneCatalog.RoomScale;
+        bounds.Height += (int)MathF.Ceiling(Hotbar.FightLift(FloorToBottom(room)) / (float)zoom);
+        _camera.LockTo(bounds, zoom);
+        _camera.SnapTo(new Vector2(CentreX, float.MaxValue));
         Cast(State);
+    }
+
+    /// <summary>Screen pixels from the front edge of a room's floor, at its lowest, to the bottom of the room.</summary>
+    private static float FloorToBottom(RoomDefinition room)
+    {
+        float front = float.MinValue;
+        foreach (Vector2 point in room.Floor) front = MathF.Max(front, point.Y);
+        return (ZoneCatalog.RoomHeight - front) * ZoneCatalog.RoomScale;
     }
 
     /// <summary>
     /// Checks the HUD math that a screenshot can't show: slot centers hit their slots and the gaps hit
     /// nothing, aura rows and party rows hit what they draw, timers format as "12", "12s", "2.5" and
-    /// "2m", every timer font has the needed characters, and sweep frames go from empty to full.
+    /// "2m", every timer font has the needed characters, and sweep frames go from empty to full. Also
+    /// the layout: in every state nothing the HUD covers overlaps anything else it covers or leaves the
+    /// canvas, the slots and their bars are on the bottom bar, the tooltip is on the canvas, and in
+    /// every room the fight view is raised enough that the floor's front edge is above the bar and a
+    /// full party's cards end above the floor.
     /// </summary>
     /// <returns>One line per problem; empty if everything passes.</returns>
     public List<string> Check()
@@ -153,7 +171,58 @@ public class HudPreviewScreen : GameScreen
             if (!_hud.Kit.Icons.Has(id)) problems.Add($"No icon called {id}");
         Expect("fighter-fighting-style is a passive", _hud.Kit.Icons.IsPassive("fighter-fighting-style"), true);
         Expect("fighter-cleave is a passive", _hud.Kit.Icons.IsPassive("fighter-cleave"), false);
+
+        CheckLayout(problems);
         return problems;
+    }
+
+    /// <summary>Checks the layout in each state, and the fight view's lift in every room.</summary>
+    private void CheckLayout(List<string> problems)
+    {
+        var canvas = new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight);
+        Rectangle dock = Hotbar.Dock;
+        foreach (Rectangle slot in Hotbar.Slots())
+            if (!dock.Contains(slot)) problems.Add($"A hotbar slot ({slot}) isn't on the bottom bar ({dock})");
+        if (!dock.Contains(Hotbar.SwingArea)) problems.Add($"The swing bar ({Hotbar.SwingArea}) isn't on the bottom bar ({dock})");
+        if (!dock.Contains(Hotbar.CastArea)) problems.Add($"The cast bar ({Hotbar.CastArea}) isn't on the bottom bar ({dock})");
+        if (Hotbar.SwingArea.Intersects(Hotbar.CastArea)) problems.Add("The swing bar and the cast bar overlap");
+
+        Shot was = State;
+        foreach (Shot state in new[] { Shot.Fight, Shot.Card, Shot.Reach, Shot.Boss })
+        {
+            State = state;
+            Cast(state);
+            HudView view = View();
+            var covered = new List<Rectangle>(_hud.Covered(view, true));
+            for (int i = 0; i < covered.Count; i++)
+            {
+                if (!canvas.Contains(covered[i])) problems.Add($"{state}: the HUD's area {covered[i]} runs off the canvas");
+                for (int j = i + 1; j < covered.Count; j++)
+                    if (covered[i].Intersects(covered[j])) problems.Add($"{state}: the HUD's areas {covered[i]} and {covered[j]} overlap");
+            }
+
+            _hud.PlaceCard(view, Mouse(view));
+            if (_hud.Card.Area is Rectangle card && !canvas.Contains(card)) problems.Add($"{state}: the tooltip {card} runs off the canvas");
+            if (_hud.Card.Area is Rectangle over && state == Shot.Card && over.Intersects(dock)) problems.Add($"{state}: the slot's tooltip {over} covers the bottom bar");
+        }
+        State = was;
+        Cast(was);
+        _hud.Card.Hide();
+
+        Rectangle cards = PartyStrip.Area(Origins.MostInParty);
+        if (!canvas.Contains(cards)) problems.Add($"The party cards {cards} run off the canvas");
+        foreach (ZoneDefinition zone in ZoneCatalog.All)
+            foreach (RoomDefinition room in zone.Rooms)
+            {
+                float toBottom = FloorToBottom(room);
+                float front = LegendQuestGame.ScreenHeight - toBottom - Hotbar.FightLift(toBottom);
+                if (front >= dock.Y) problems.Add($"{zone.Id}/{room.Id}: in a fight the floor's front edge is at {front:0}, under the bottom bar at {dock.Y}");
+
+                float back = float.MaxValue;
+                foreach (Vector2 point in room.Floor) back = MathF.Min(back, point.Y);
+                back *= ZoneCatalog.RoomScale;
+                if (cards.Bottom > back) problems.Add($"{zone.Id}/{room.Id}: the party cards reach {cards.Bottom}, onto the floor that starts at {back:0}");
+            }
     }
 
     /// <summary>Unloads the room and the content.</summary>
@@ -223,7 +292,15 @@ public class HudPreviewScreen : GameScreen
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        _hud.DrawWords(spriteBatch, view, mouse, 1f);
+        _hud.DrawWords(spriteBatch, view, 1f);
+        spriteBatch.End();
+
+        _hud.PlaceCard(view, mouse);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _hud.DrawCardArt(spriteBatch, 1f);
+        spriteBatch.End();
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        _hud.DrawCardWords(spriteBatch, 1f);
         spriteBatch.End();
     }
 
@@ -254,7 +331,7 @@ public class HudPreviewScreen : GameScreen
         const int top = 40;
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
-        spriteBatch.Draw(kit.Pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), new Color(22, 20, 30));
+        spriteBatch.Draw(kit.Pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), Palette.EnamelDeep);
         for (int i = first; i < last; i++)
         {
             int cell = i - first;

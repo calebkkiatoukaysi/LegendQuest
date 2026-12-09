@@ -16,15 +16,15 @@ namespace LegendQuest.Components;
 /// Text comes from ItemReadout and GearComparison so every screen describes items the same way.
 /// ShowItem or ShowText builds the rows once, and they're drawn until something else is shown, so a
 /// screen only calls them when the hovered or selected item changes. The card sits to the right of
-/// the slot if there's room, otherwise to the left, so it never covers the slot. It uses the forms'
-/// panel at the party card size, with a thin edge in the rarity color. The card draws in a
-/// point-sampled batch and the text in a linear one after.
+/// the slot if there's room, otherwise to the left, so it never covers the slot. It's the same plate,
+/// font, rule under the name and short fade-in as the room's tooltip and the fight's hover card
+/// (TipLook), with a thin edge in the rarity color. The card draws in a point-sampled batch and the
+/// text in a linear one after.
 /// </remarks>
 public class ItemTooltip
 {
-    /// <summary>Card width and text inset, in screen pixels.</summary>
+    /// <summary>Card width, in screen pixels.</summary>
     private const int Width = 580;
-    private const int Inset = 22;
 
     /// <summary>Height of a gap row, as a fraction of a line.</summary>
     private const float GapShare = 0.45f;
@@ -32,11 +32,6 @@ public class ItemTooltip
     /// <summary>Distance from the slot and from the screen edges, in screen pixels.</summary>
     private const int Beside = 12;
     private const int Margin = 16;
-
-    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
-    private const int PanelFrame = 32;
-    private const int PanelCorner = 12;
-    private const float PanelScale = 2f;
 
     /// <summary>Edge thickness and brightness of its rarity color.</summary>
     private const int EdgeThickness = 2;
@@ -53,6 +48,8 @@ public class ItemTooltip
     /// <summary>The card's rows, top to bottom. Null text means a gap.</summary>
     private readonly List<(string Text, Color Colour)> _rows = new();
 
+    private readonly TipFade _fade = new();
+
     private Texture2D _panel;
     private Texture2D _pixel;
     private SpriteFont _font;
@@ -61,6 +58,9 @@ public class ItemTooltip
 
     /// <summary>Whether the card has anything to show.</summary>
     public bool Showing => _rows.Count > 0;
+
+    /// <summary>Whether there's a rule under the name: only when a line follows it.</summary>
+    private bool Ruled => _rows.Count > 1 && _rows[1].Text is not null;
 
     /// <summary>The name color for a rarity.</summary>
     public static Color RarityColour(Rarity rarity) => rarity switch
@@ -72,16 +72,23 @@ public class ItemTooltip
 
     /// <summary>Loads the panel and the font.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the edge (the screen manager's BlankTexture).</param>
+    /// <param name="pixel">One white pixel for the edge and the rule (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
-        _panel = content.Load<Texture2D>("panel");
-        _font = content.Load<SpriteFont>("spectral-detail");
+        _panel = content.Load<Texture2D>(HudPlate.Asset);
+        _font = content.Load<SpriteFont>(TipLook.Font);
         _pixel = pixel;
     }
 
-    /// <summary>Clears the card so it doesn't show.</summary>
+    /// <summary>Clears the card so it doesn't show. The next thing shown fades in.</summary>
     public void Clear()
+    {
+        Empty();
+        _fade.Hide();
+    }
+
+    /// <summary>Empties the rows for a rebuild. The fade carries on if the same thing is shown again.</summary>
+    private void Empty()
     {
         _rows.Clear();
         _height = 0;
@@ -95,7 +102,7 @@ public class ItemTooltip
     /// <param name="action">Click action, like "CLICK  ·  PUT IT ON", or null.</param>
     public void ShowItem(ItemDefinition item, PartyMember wearer, EquipmentSlot? compareIn, string price, string action)
     {
-        Clear();
+        Empty();
         _edge = RarityColour(item.Rarity);
 
         Add(item.Name.ToUpperInvariant(), _edge);
@@ -123,7 +130,7 @@ public class ItemTooltip
     /// <param name="action">Click action, or null.</param>
     public void ShowText(string title, string line, string action)
     {
-        Clear();
+        Empty();
         _edge = Palette.Note;
 
         Add(title, Palette.Bone);
@@ -139,8 +146,11 @@ public class ItemTooltip
     {
         if (!Showing) return;
 
+        // Fades in when what it shows changes. The rows are only rebuilt then, so they're the key.
+        alpha *= _fade.Step(_rows[0].Text);
         Rectangle card = Place(slot);
-        NineSlice.Draw(spriteBatch, _panel, card, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * alpha, Layers.PanelPlate);
+        HudPlate.Draw(spriteBatch, _panel, card, alpha);
+        if (Ruled) TipLook.DrawRule(spriteBatch, _pixel, card, _font.LineSpacing, alpha);
 
         Color edge = _edge * (EdgeBrightness * alpha);
         Rectangle line = card;
@@ -159,18 +169,20 @@ public class ItemTooltip
     {
         if (!Showing) return;
 
+        alpha *= _fade.Shown;
         Rectangle card = Place(slot);
-        float y = card.Top + Inset;
-        foreach ((string text, Color colour) in _rows)
+        float y = card.Top + TipLook.InsetY;
+        for (int i = 0; i < _rows.Count; i++)
         {
+            (string text, Color colour) = _rows[i];
             if (text is null)
             {
                 y += _font.LineSpacing * GapShare;
                 continue;
             }
 
-            Text.Draw(spriteBatch, _font, text, card.Left + Inset, y, colour * alpha, Palette.Shadow * alpha);
-            y += _font.LineSpacing;
+            Text.Draw(spriteBatch, _font, text, card.Left + TipLook.InsetX, y, colour * alpha, Palette.Shadow * alpha);
+            y += _font.LineSpacing + (i == 0 && Ruled ? TipLook.RuleRoom : 0);
         }
     }
 
@@ -191,7 +203,7 @@ public class ItemTooltip
     /// <summary>Adds text, wrapped to fit, and grows the card to match.</summary>
     private void Add(string text, Color colour)
     {
-        foreach (string row in Text.Wrap(text, _font, Width - Inset * 2))
+        foreach (string row in Text.Wrap(text, _font, Width - TipLook.InsetX * 2))
         {
             _rows.Add((row, colour));
             _height += _font.LineSpacing;
@@ -209,7 +221,7 @@ public class ItemTooltip
     /// <summary>The card's rectangle: right of the slot if there's room, else left, level with its top, kept on screen.</summary>
     private Rectangle Place(Rectangle slot)
     {
-        int height = _height + Inset * 2;
+        int height = _height + TipLook.InsetY * 2 + (Ruled ? TipLook.RuleRoom : 0);
         int x = slot.Right + Beside;
         if (x + Width > LegendQuestGame.ScreenWidth - Margin) x = slot.Left - Beside - Width;
         int y = Math.Clamp(slot.Top, Margin, Math.Max(Margin, LegendQuestGame.ScreenHeight - Margin - height));

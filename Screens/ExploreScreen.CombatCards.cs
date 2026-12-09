@@ -1,5 +1,4 @@
 using System.Globalization;
-using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Combat;
 using LegendQuest.Combat.Realtime;
 using LegendQuest.Components;
@@ -11,15 +10,20 @@ namespace LegendQuest.Screens;
 /// charging, their target, and what clicking them does.
 /// </summary>
 /// <remarks>
-/// The HUD draws its own cards (CombatHud.DrawWords). This one is for fighters under the mouse.
-/// The last line, in torchlight color, says what a click does.
+/// The HUD places its own card for slots and auras (CombatHud.PlaceCard). This one is for fighters
+/// under the mouse. The last line, in torchlight color, says what a click does. The fight's Draw
+/// places it once a frame and then draws its plate and words over everything else.
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Draws the hover card for the fighter under the mouse, if any. Goes in the linear-sampled screen batch.</summary>
-    private void DrawFighterCard(SpriteBatch spriteBatch, float alpha)
+    /// <summary>Fills and places the hover card for the fighter under the mouse, or hides it if there's none.</summary>
+    private void PlaceFighterCard()
     {
-        if (_hoverFighter is not Fighter fighter || _proofAutoplay && _proofAim is null) return;
+        if (_hoverFighter is not Fighter fighter || _proofAutoplay && _proofAim is null)
+        {
+            _card.Hide();
+            return;
+        }
         Fighter leader = _battle.Leader;
 
         _card.Clear();
@@ -42,6 +46,6 @@ public partial class ExploreScreen
                 : "CLICK  ·  TARGET, FOR HEALS AND HELP";
             _card.Line(does, Palette.Torch);
         }
-        _card.DrawByMouse(spriteBatch, _mouse, alpha);
+        _card.PlaceByMouse(_mouse);
     }
 }

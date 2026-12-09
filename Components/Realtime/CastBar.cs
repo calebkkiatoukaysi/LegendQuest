@@ -9,8 +9,8 @@ namespace LegendQuest.Components.Realtime;
 /// and the time left on the right.
 /// </summary>
 /// <remarks>
-/// The leader's bar fills gold, above the hotbar. An enemy's bar is orange when it can be
-/// interrupted, and grey with a small lock when it can't, so you can tell at a glance whether to
+/// The leader's bar fills gold, over the hotbar's slots. An enemy's bar is orange when it can be
+/// interrupted, and lavender with a small lock when it can't, so you can tell at a glance whether to
 /// interrupt. An interrupted cast shows full and red with INTERRUPTED for as long as the screen
 /// keeps it. A bright line marks the fill's leading edge.
 /// </remarks>
@@ -19,7 +19,7 @@ public static class CastBar
     /// <summary>Fill colors: party, interruptible enemy, uninterruptible enemy, interrupted.</summary>
     public static readonly Color PartyFill = new(240, 196, 90);
     public static readonly Color FoeFill = new(246, 132, 52);
-    public static readonly Color LockedFill = new(150, 152, 170);
+    public static readonly Color LockedFill = Palette.Faded;
     public static readonly Color StoppedFill = new(196, 46, 46);
 
     /// <summary>Text shown for an interrupted cast.</summary>

@@ -12,30 +12,33 @@ namespace LegendQuest.Components.Realtime;
 /// name, HP and Focus, downed state and death saves, and their auras to the side.
 /// </summary>
 /// <remarks>
-/// Clicking a row targets that ally (for heals), so At returns the row under the mouse. The
-/// targeted ally's row has a gold edge. When downed, the face greys, the health bar says DOWN, and
-/// death saves replace the Focus bar. When out of the fight, the whole row dims. Auras beside a row
-/// have no timers to keep rows short; hovering one shows its tooltip with the time.
+/// A row is hud.png's portrait frame with a plate beside it, the same shape as a party card outside
+/// a fight (PartyStrip). Clicking a row targets that ally (for heals), so At returns the row under
+/// the mouse. The targeted ally's row has a gold edge. When downed, the face fades, the health bar
+/// says DOWN, and death saves replace the Focus bar. When out of the fight, the whole row dims. Low
+/// health pulses. Auras beside a row have no timers to keep rows short; hovering one shows its
+/// tooltip with the time.
 /// </remarks>
 public class PartyFrames
 {
     /// <summary>Row position, size and gap, in screen pixels.</summary>
     public const int Left = PlayerFrame.Left;
     public const int Width = 262;
-    public const int RowHeight = 60;
-    public const int RowGap = 6;
+    public const int RowHeight = 66;
+    public const int RowGap = 4;
 
-    /// <summary>Row inset and face frame thickness, in screen pixels.</summary>
-    private const int Inset = 4;
-    private const int FaceEdge = 2;
+    /// <summary>Portrait frame scale, and how far the plate tucks under it, in screen pixels.</summary>
+    public const float FaceScale = 2f;
+    public const int Tuck = 6;
 
-    /// <summary>Face scale.</summary>
-    private const float FaceScale = 2f;
+    /// <summary>Top offset of the name, and of the health bar, in a row.</summary>
+    public const int NameDrop = 6;
+    public const int HealthDrop = 33;
 
     /// <summary>Health bar height, Focus bar height, and the gap between.</summary>
-    private const int HealthHeight = 14;
+    public const int HealthHeight = 14;
     private const int FocusHeight = 6;
-    private const int BarGap = 3;
+    private const int BarGap = 2;
 
     /// <summary>Max auras beside a row, and the gap between the row and them.</summary>
     private const int AurasBeside = 5;
@@ -43,12 +46,6 @@ public class PartyFrames
 
     /// <summary>Opacity of a row for someone out of the fight.</summary>
     private const float OutDim = 0.5f;
-
-    /// <summary>Face frame color. The targeted ally's uses Palette.Gold instead.</summary>
-    private static readonly Color FaceFrame = new(246, 198, 96);
-
-    /// <summary>Health bar color when downed: grey and full, with DOWN on it.</summary>
-    private static readonly Color DownBar = new(64, 58, 66);
 
     private const string Down = "DOWN";
 
@@ -98,7 +95,7 @@ public class PartyFrames
         }
     }
 
-    /// <summary>Draws each row: panel, face, bars or death saves, and auras. Use a point-sampled batch.</summary>
+    /// <summary>Draws each row: plate, face, bars or death saves, and auras. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="kit">Shared HUD art.</param>
     /// <param name="party">Party members other than the player, in row order.</param>
@@ -111,23 +108,20 @@ public class PartyFrames
             FighterHudView member = party[i];
             Rectangle row = rows[i];
             float a = alpha * (member.IsOut ? OutDim : 1f);
-            CombatStyle.DrawPanel(spriteBatch, kit.Pixel, row, a);
+            Rectangle frame = FaceFrame(row);
+            kit.Plate(spriteBatch, PlateOf(row), a);
+            if (member.IsTarget) kit.Edge(spriteBatch, PlateOf(row), 2, Palette.Gold * a);
 
-            Rectangle face = FaceWell(row);
-            Rectangle frame = face;
-            frame.Inflate(FaceEdge, FaceEdge);
-            spriteBatch.Draw(kit.Pixel, frame, (member.IsTarget ? Palette.Gold : FaceFrame) * a);
-            spriteBatch.Draw(kit.Pixel, face, HudKit.BarBack * a);
-            HudKit.Face(spriteBatch, member.Portrait, face, HudKit.FaceTint(member.IsDown, member.IsOut) * a);
-            if (member.IsTarget) kit.Edge(spriteBatch, row, 2, Palette.Gold * a);
+            kit.Art.Piece(spriteBatch, member.IsTarget ? "portrait-current" : "portrait-party", frame.Location.ToVector2(), FaceScale, Color.White * a);
+            HudKit.Face(spriteBatch, member.Portrait, FaceWell(frame), HudKit.FaceTint(member.IsDown, member.IsOut) * a);
 
-            Rectangle health = HealthBar(kit, row);
+            Rectangle health = HealthBar(row);
             float share = member.IsDown ? 0f : member.HealthShare;
             float lag = member.IsDown ? 0f : _lag.Step(member.Id, share, kit.Delta);
-            kit.Bar(spriteBatch, health, member.IsDown ? 1f : 0f, DownBar, a);
+            kit.Bar(spriteBatch, health, member.IsDown ? 1f : 0f, HudKit.DownBar, a);
             Rectangle inside = HudKit.Inside(health);
             kit.Fill(spriteBatch, inside, share, lag, HudKit.Lag, a * 0.85f);
-            kit.Fill(spriteBatch, inside, 0f, share, HudKit.PartyHealth, a);
+            kit.Fill(spriteBatch, inside, 0f, share, kit.HealthFill(HudKit.PartyHealth, share), a);
             if (member.TempHp > 0 && member.MaxHp > 0)
             {
                 float temp = (float)member.TempHp / member.MaxHp;
@@ -156,8 +150,8 @@ public class PartyFrames
             FighterHudView member = party[i];
             Rectangle row = rows[i];
             float a = alpha * (member.IsOut ? OutDim : 1f);
-            Rectangle health = HealthBar(kit, row);
-            Text.Draw(spriteBatch, kit.Words, member.Name.ToUpperInvariant(), health.X, row.Y + 1, (member.IsTarget ? Palette.Gold : Palette.Heading) * a,
+            Rectangle health = HealthBar(row);
+            Text.Draw(spriteBatch, kit.Words, member.Name.ToUpperInvariant(), health.X, row.Y + NameDrop, (member.IsTarget ? Palette.Gold : Palette.Heading) * a,
                 Palette.Shadow * a, width: health.Width);
             string hp = member.IsDown ? Down : member.Hp.ToString(CultureInfo.InvariantCulture) + " / " + member.MaxHp.ToString(CultureInfo.InvariantCulture);
             HudKit.Outlined(spriteBatch, kit.Small, hp, health.Center.ToVector2(), (member.IsDown ? Palette.Ember : Color.White) * a, a, align: 0.5f, middle: true);
@@ -168,6 +162,36 @@ public class PartyFrames
     /// <summary>Clears the health lags, for a new fight.</summary>
     public void Reset() => _lag.Clear();
 
+    /// <summary>The portrait frame of a row: hud.png's at 2x on its left end. PartyStrip's cards use the same shape.</summary>
+    public static Rectangle FaceFrame(Rectangle row)
+    {
+        Rectangle piece = CombatIcons.Piece("portrait-party");
+        int w = (int)(piece.Width * FaceScale), h = (int)(piece.Height * FaceScale);
+        return new Rectangle(row.X, row.Y + (row.Height - h) / 2, w, h);
+    }
+
+    /// <summary>The well inside a portrait frame, where the face goes.</summary>
+    public static Rectangle FaceWell(Rectangle frame)
+    {
+        int inset = (int)(CombatIcons.FrameInset * FaceScale);
+        return new Rectangle(frame.X + inset, frame.Y + inset, (int)(CombatArt.Bust.Width * FaceScale), (int)(CombatArt.Bust.Height * FaceScale));
+    }
+
+    /// <summary>The plate of a row, beside the portrait frame and tucked a little under it.</summary>
+    public static Rectangle PlateOf(Rectangle row)
+    {
+        int left = FaceFrame(row).Right - Tuck;
+        return new Rectangle(left, row.Y, row.Right - left, row.Height);
+    }
+
+    /// <summary>Health bar rectangle of a row: under the name, on the plate.</summary>
+    public static Rectangle HealthBar(Rectangle row)
+    {
+        Rectangle plate = PlateOf(row);
+        int left = plate.X + Tuck + HudPlate.Lip - 4;
+        return new Rectangle(left, row.Y + HealthDrop, plate.Right - HudPlate.Lip - left, HealthHeight);
+    }
+
     /// <summary>The auras that fit beside a row.</summary>
     private static IReadOnlyList<AuraView> Shown(IReadOnlyList<AuraView> auras)
     {
@@ -176,22 +200,6 @@ public class PartyFrames
         var shown = new AuraView[AurasBeside];
         for (int i = 0; i < AurasBeside; i++) shown[i] = auras[i];
         return shown;
-    }
-
-    /// <summary>Face rectangle: the bust at 2x on the left of the row.</summary>
-    private static Rectangle FaceWell(Rectangle row)
-    {
-        int w = (int)(CombatArt.Bust.Width * FaceScale), h = (int)(CombatArt.Bust.Height * FaceScale);
-        return new Rectangle(row.X + Inset + FaceEdge, row.Y + (row.Height - h) / 2, w, h);
-    }
-
-    /// <summary>Health bar rectangle: under the name, right of the face.</summary>
-    private static Rectangle HealthBar(HudKit kit, Rectangle row)
-    {
-        Rectangle face = FaceWell(row);
-        int left = face.Right + FaceEdge + 8;
-        int top = row.Bottom - Inset - FocusHeight - BarGap - HealthHeight - 2;
-        return new Rectangle(left, top, row.Right - Inset - 4 - left, HealthHeight);
     }
 
     /// <summary>Focus bar rectangle: under the health bar.</summary>

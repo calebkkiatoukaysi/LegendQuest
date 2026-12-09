@@ -9,6 +9,7 @@ using LegendQuest.Audio;
 using LegendQuest.Characters;
 using LegendQuest.Collisions;
 using LegendQuest.Components;
+using LegendQuest.Components.Realtime;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
 using LegendQuest.Story;
@@ -61,22 +62,22 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Y position of the heading text.</summary>
     private const float HeadingY = 14f;
     private const float Margin = 24f;
-    private const string Hint = "TAB  ·  SWITCH      ALT  ·  SHOW ALL      M  ·  ZONE MAP      ESC  ·  PAUSE";
+
+    /// <summary>Top of the key hints in the top right corner, in screen pixels.</summary>
+    private const float HintsY = 10f;
+
+    /// <summary>The keys in the top right corner. Tab is left out while you're alone, since there's nobody to switch to.</summary>
+    private static readonly KeyHint[] Hints = { new("TAB", "SWITCH"), new("ALT", "SHOW ALL"), new("M", "MAP"), new("ESC", "PAUSE") };
+    private static readonly KeyHint[] HintsAlone = { Hints[1], Hints[2], Hints[3] };
 
     /// <summary>Separator between the zone name and room name in the heading.</summary>
     private const string HeadingJoin = "  ·  ";
 
-    /// <summary>The dark smudge behind the heading and how far it extends, so it reads on a bright sky and in the barrow.</summary>
-    private static readonly Color HeadingBacking = new Color(44, 30, 82) * 0.78f;
-    private static readonly Vector2 HeadingSpread = new(28f, 12f);
+    /// <summary>How far down the screen the heading, keys and objective reach, in screen pixels. Lines people say keep below it.</summary>
+    private const int TopClear = 100;
 
-    /// <summary>The soft dark band across the top behind the heading, keys and objective, so they read over a busy sky: its darkness, how far down it stays dark (past the objective), and the fade length below that. Screen pixels.</summary>
-    private const float BandDarkness = 0.6f;
-    private const int BandSolid = 82;
-    private const int BandFade = 72;
-
-    /// <summary>How far down toasts are moved in a room, in screen pixels, so they sit below the band and never cover the objective.</summary>
-    private const float ToastDrop = 44f;
+    /// <summary>Top of a toast's text in a room, in screen pixels: below the heading, keys and objective.</summary>
+    private const float ToastTop = 128f;
 
     private readonly InputAction _pause = new(new[] { Buttons.Start, Buttons.Back }, new[] { Keys.Escape }, true);
     private readonly InputAction _walkUp = new(new[] { Buttons.DPadUp }, new[] { Keys.W, Keys.Up }, false);
@@ -121,8 +122,11 @@ public partial class ExploreScreen : GameScreen
     private AudioManager _audio;
     private SpriteFont _detailFont;
     private Texture2D _glow;
-    private Texture2D _band;
+    private Texture2D _plate;
     private bool _stepLeft;
+
+    /// <summary>The key caps for the top corner and the prompt over what you're next to.</summary>
+    private readonly KeyHints _hints = new();
 
     /// <summary>Whether Alt is held, which shows every badge, name, label and glint at once.</summary>
     private bool _showAll;
@@ -160,9 +164,10 @@ public partial class ExploreScreen : GameScreen
         _glow = _content.Load<Texture2D>("glow");
         _marks = _content.Load<Texture2D>("map-marks");
         _markers = _content.Load<Texture2D>("markers");
-        _band ??= BuildBand();
+        _plate = _content.Load<Texture2D>(HudPlate.Asset);
+        _hints.LoadContent(_content);
         _toast.LoadContent(_content);
-        _tooltip.LoadContent(_content);
+        _tooltip.LoadContent(_content, ScreenManager.BlankTexture);
         _strip.LoadContent(_content, ScreenManager.GraphicsDevice);
         _indicators.LoadContent(_content);
         LoadTutorial();
@@ -180,12 +185,11 @@ public partial class ExploreScreen : GameScreen
         _audio.PlaySong(_zone.Music);
     }
 
-    /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the top band, the baked sheets and the strip's pixel.</summary>
+    /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the baked sheets and the strip's pixel.</summary>
     public override void Unload()
     {
         _scene?.Unload();
         _pixelWorld.Dispose();
-        _band?.Dispose();
         foreach (Texture2D sheet in _sheets.Values) sheet.Dispose();
         _strip.Unload();
         _content?.Unload();
@@ -322,6 +326,7 @@ public partial class ExploreScreen : GameScreen
         }
 
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
+        if (_barUp > 0f) SlideFightBar(gameTime, false);
         Matrix lens = BeginWorld(_cueShake.Transform);
         Matrix world = _camera.Transform * lens;
         float pixel = _camera.Pixel;
@@ -360,23 +365,19 @@ public partial class ExploreScreen : GameScreen
         EndWorld(spriteBatch);
 
         // 6. Indicators: door badges, exit and stair chevrons, nameplates and glints, hidden during
-        //    the arrival or a conversation. Then the dark top band behind the heading; during the
-        //    arrival it's the letterbox bars and the card instead.
+        //    the arrival or a conversation.
         float alpha = TransitionAlpha;
         bool playing = _arriving != Arriving.None;
         bool overheads = !playing && !_talking;
         IndicatorFrame indicators = Indicators();
         if (overheads) _indicators.Draw(spriteBatch, _camera, indicators, gameTime, alpha);
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        if (!playing) spriteBatch.Draw(_band, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, _band.Height), Color.White * alpha);
-        spriteBatch.End();
-
         // 7. Overhead stuff, laid out so nothing overlaps, hidden during conversations. Markers and
         //    off-screen arrows go first, point-sampled at the room's zoom, over the darkness.
         var bubbles = new List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)>();
         var marks = new List<(Rectangle Box, MarkerKind Kind, float Phase)>();
         if (overheads) LayOutOverheads(bubbles, marks);
+        PlaceTooltip(overheads);
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (overheads)
@@ -386,38 +387,34 @@ public partial class ExploreScreen : GameScreen
         }
         spriteBatch.End();
 
-        // 8. Party cards and the sigil on their corner if a scene shows it (point-sampled), then
-        //    all the text.
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        if (!playing) _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, alpha);
-        spriteBatch.End();
-
+        // 8. The HUD's art, point-sampled: the fight's bar sliding away, the prompt's key cap, the
+        //    party cards, the objective's plate, the corner's key caps, and the sigil beside the
+        //    cards if a scene shows it. Then its words. During the arrival it's the letterbox bars
+        //    and the card instead.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        if (_barUp > 0f) Hotbar.DrawDock(spriteBatch, _hud.Kit, alpha);
+        if (!playing) DrawHudArt(spriteBatch, gameTime, overheads, alpha);
         DrawSigil(spriteBatch, alpha);
         spriteBatch.End();
 
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        if (!playing) DrawHudWords(spriteBatch, overheads, alpha);
+        spriteBatch.End();
+
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        if (!playing)
-        {
-            // The location heading, kept clear of the keys on the right. Long names ("THE OLD CROWN
-            // VAULT  ·  THE RELIC GALLERY") ran into TAB  ·  SWITCH, so it shrinks to fit.
-            float room = LegendQuestGame.ScreenWidth - Margin * 2f - _detailFont.MeasureString(Hint).X - HeadingSpread.X * 2f;
-            DrawHeading(spriteBatch, (_zone.Name + HeadingJoin + _room.Name).ToUpperInvariant(), Margin, false, alpha, room);
-            DrawHeading(spriteBatch, Hint, LegendQuestGame.ScreenWidth - Margin, true, alpha);
-            DrawObjective(spriteBatch, alpha);
-            _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);
-            DrawBubbles(spriteBatch, bubbles, alpha);
-            if (overheads) DrawPrompt(spriteBatch, alpha);
-            DrawTooltip(spriteBatch, alpha);
-        }
+        if (!playing) DrawBubbles(spriteBatch, bubbles, alpha);
         DrawArrival(spriteBatch, alpha);
         spriteBatch.End();
 
-        // 9. Toasts in their own batch, moved down below the band so long ones (the controls after
-        //    the arrival) never cover the objective.
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp,
-            transformMatrix: Matrix.CreateTranslation(0f, ToastDrop, 0f));
-        _toast.Draw(spriteBatch, alpha);
+        // 9. The toast below the heading, keys and objective, and the tooltip over everything:
+        //    its plate point-sampled, then the words.
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _tooltip.DrawCard(spriteBatch, alpha);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        _toast.Draw(spriteBatch, alpha, ToastTop);
+        _tooltip.DrawWords(spriteBatch, alpha);
         spriteBatch.End();
 
         // 10. Tutorial tip card, over the room and under any conversation.
@@ -555,36 +552,56 @@ public partial class ExploreScreen : GameScreen
         if (!Autosave()) _toast.Show(AutosaveFailedLine);
     }
 
-    /// <summary>Draws one end of the heading on its smudge.</summary>
-    /// <param name="spriteBatch">Linear-sampled batch, back to front.</param>
-    /// <param name="text">The text.</param>
-    /// <param name="x">Start x, or end x if right-aligned.</param>
-    /// <param name="rightAligned">Whether x is the right edge.</param>
+    /// <summary>The keys shown in the top right corner right now.</summary>
+    private KeyHint[] RoomHints => _walkers.Count > 1 ? Hints : HintsAlone;
+
+    /// <summary>Where the corner's keys start, so they end at the right margin.</summary>
+    private Vector2 HintsAt => new(MathF.Round(LegendQuestGame.ScreenWidth - Margin - _hints.Measure(RoomHints)), HintsY);
+
+    /// <summary>Draws the room HUD's art: the prompt's key cap, the party cards (the one under the mouse lit), the objective's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="gameTime">Frame time, for the low-health pulse.</param>
+    /// <param name="overheads">Whether you're in control: no conversation is up.</param>
     /// <param name="alpha">Screen fade.</param>
-    /// <param name="width">Max width, or 0 for no limit. Wider text is drawn smaller.</param>
-    private void DrawHeading(SpriteBatch spriteBatch, string text, float x, bool rightAligned, float alpha, float width = 0f)
+    private void DrawHudArt(SpriteBatch spriteBatch, GameTime gameTime, bool overheads, float alpha)
     {
-        Vector2 size = _detailFont.MeasureString(text);
-        if (width > 0f && size.X > width) size.X = width;
-        float left = rightAligned ? x - size.X : x;
-        var area = new Rectangle((int)left, (int)(HeadingY - HeadingSpread.Y), (int)size.X, (int)(size.Y + HeadingSpread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, area, (int)HeadingSpread.X, HeadingBacking * alpha);
-        Text.Draw(spriteBatch, _detailFont, text, x, HeadingY, Palette.Bone * alpha, Palette.Shadow * alpha, rightAligned: rightAligned, width: width);
+        if (overheads) DrawPromptCap(spriteBatch, alpha);
+        int? hovered = overheads && IsActive ? _strip.CardAt(_mouse, _walkers.Count) : null;
+        _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, hovered, (float)gameTime.TotalGameTime.TotalSeconds, alpha);
+        DrawObjectivePlate(spriteBatch, alpha);
+        if (overheads) _hints.DrawCaps(spriteBatch, RoomHints, HintsAt, alpha);
     }
 
-    /// <summary>Builds the top band texture: one column of pixels, dark down past the objective then fading out, stretched across the screen.</summary>
-    private Texture2D BuildBand()
+    /// <summary>Draws the room HUD's words: the place's name, the corner's keys, the objective, the names and numbers on the party cards, and the prompt. Goes in a linear-sampled batch after DrawHudArt.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <param name="overheads">Whether you're in control: no conversation is up.</param>
+    /// <param name="alpha">Screen fade.</param>
+    private void DrawHudWords(SpriteBatch spriteBatch, bool overheads, float alpha)
     {
-        var texels = new Color[BandSolid + BandFade];
-        for (int y = 0; y < texels.Length; y++)
-        {
-            float t = MathHelper.Clamp((y - BandSolid) / (float)BandFade, 0f, 1f);
-            texels[y] = new Color(30, 18, 56) * (BandDarkness * (1f - t * t * (3f - 2f * t)));
-        }
+        if (overheads) DrawPromptWords(spriteBatch, alpha);
+        DrawHeading(spriteBatch, alpha);
+        if (overheads) _hints.DrawWords(spriteBatch, RoomHints, HintsAt, Palette.Bone, alpha, outlined: true);
+        DrawObjective(spriteBatch, alpha);
+        _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);
+    }
 
-        var band = new Texture2D(ScreenManager.GraphicsDevice, 1, texels.Length);
-        band.SetData(texels);
-        return band;
+    /// <summary>
+    /// Draws the place's name in the top left, outlined so it reads over any room: the zone, then the
+    /// room brighter. Just the room if the two are the same, or won't both fit beside the keys.
+    /// </summary>
+    /// <param name="spriteBatch">Linear-sampled, deferred batch.</param>
+    /// <param name="alpha">Screen fade.</param>
+    private void DrawHeading(SpriteBatch spriteBatch, float alpha)
+    {
+        string zone = _zone.Name.ToUpperInvariant() + HeadingJoin, room = _room.Name.ToUpperInvariant();
+        float zoneWidth = _detailFont.MeasureString(zone).X;
+        var at = new Vector2(Margin, HeadingY);
+        if (_zone.Name != _room.Name && Margin + zoneWidth + _detailFont.MeasureString(room).X <= HintsAt.X - Margin)
+        {
+            HudKit.Outlined(spriteBatch, _detailFont, zone, at, Palette.Note * alpha, alpha);
+            at.X += zoneWidth;
+        }
+        HudKit.Outlined(spriteBatch, _detailFont, room, at, Palette.Heading * alpha, alpha);
     }
 
     /// <summary>Sets up a party member's sprite: shadow, sheet baked with their gear, imported sprite if they have one, and footsteps.</summary>

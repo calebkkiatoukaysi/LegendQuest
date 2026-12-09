@@ -9,52 +9,88 @@ namespace LegendQuest.Components;
 /// The name of whatever the mouse is over, and an optional line under it, next to the cursor.
 /// </summary>
 /// <remarks>
-/// Shows below-right of the cursor, flipping sides near the screen edge so it's never cut off. Uses
-/// the same backing as the toasts (Text.DrawBacking). In combat the second line will be the hit
-/// chance and damage.
+/// Shows below-right of the cursor, flipping sides near the screen edge and kept on the canvas. It's
+/// the same plate, font, rule and short fade-in as the item tooltip and the fight's hover card
+/// (TipLook). Call Show or Hide once per frame, then DrawCard in a point-sampled batch and DrawWords
+/// in a linear one.
 /// </remarks>
 public class Tooltip
 {
-    /// <summary>Offset from the cursor, in screen pixels.</summary>
-    private static readonly Vector2 Offset = new(28f, 30f);
-
-    /// <summary>How far the backing extends past the text, horizontally and vertically.</summary>
-    private static readonly Vector2 Spread = new(14f, 8f);
-
-    private static readonly Color BackingColor = new Color(48, 42, 108) * 0.88f;
+    private readonly TipFade _fade = new();
 
     private SpriteFont _font;
-    private Texture2D _glow;
+    private Texture2D _panel;
+    private Texture2D _pixel;
+    private string _name;
+    private string _detail;
 
-    /// <summary>Loads the font and the glow texture for the backing.</summary>
-    public void LoadContent(ContentManager content)
+    /// <summary>Where the tooltip is this frame, or null if it isn't showing.</summary>
+    public Rectangle? Area { get; private set; }
+
+    /// <summary>Loads the font and the plate.</summary>
+    /// <param name="content">The content manager to load with.</param>
+    /// <param name="pixel">One white pixel for the rule (the screen manager's BlankTexture).</param>
+    public void LoadContent(ContentManager content, Texture2D pixel)
     {
-        _font = content.Load<SpriteFont>("spectral-detail");
-        _glow = content.Load<Texture2D>("glow");
+        _font = content.Load<SpriteFont>(TipLook.Font);
+        _panel = content.Load<Texture2D>(HudPlate.Asset);
+        _pixel = pixel;
     }
 
-    /// <summary>Draws a tooltip by the cursor.</summary>
-    /// <param name="spriteBatch">Screen-space, back-to-front, linear-sampled batch.</param>
+    /// <summary>Shows a tooltip by the cursor this frame.</summary>
     /// <param name="mouse">Cursor position, in screen pixels.</param>
     /// <param name="name">Name of the thing.</param>
     /// <param name="detail">Line under the name, or null.</param>
-    /// <param name="alpha">Screen fade, 0 to 1.</param>
-    public void Draw(SpriteBatch spriteBatch, Point mouse, string name, string detail, float alpha)
+    /// <param name="avoid">A screen area to keep off (a toast that's up), or null.</param>
+    public void Show(Point mouse, string name, string detail, Rectangle? avoid = null)
     {
-        Vector2 nameSize = _font.MeasureString(name);
-        Vector2 detailSize = detail is null ? Vector2.Zero : _font.MeasureString(detail);
-        float width = MathF.Max(nameSize.X, detailSize.X);
-        float height = _font.LineSpacing * (detail is null ? 1 : 2);
+        _name = name;
+        _detail = detail;
+        float wide = MathF.Max(_font.MeasureString(name).X, detail is null ? 0f : _font.MeasureString(detail).X);
+        int width = (int)MathF.Ceiling(wide) + TipLook.InsetX * 2;
+        int height = _font.LineSpacing * (detail is null ? 1 : 2) + TipLook.InsetY * 2 + (detail is null ? 0 : TipLook.RuleRoom);
 
-        float x = mouse.X + Offset.X, y = mouse.Y + Offset.Y;
-        if (x + width + Spread.X * 2f > LegendQuestGame.ScreenWidth) x = mouse.X - Offset.X - width;
-        if (y + height + Spread.Y * 2f > LegendQuestGame.ScreenHeight) y = mouse.Y - Offset.Y - height;
+        int x = mouse.X + TipLook.FromMouse.X, y = mouse.Y + TipLook.FromMouse.Y;
+        if (x + width > LegendQuestGame.ScreenWidth - TipLook.Margin) x = mouse.X - TipLook.FromMouse.X - width;
+        if (y + height > LegendQuestGame.ScreenHeight - TipLook.Margin) y = mouse.Y - TipLook.FromMouse.Y - height;
+        x = Math.Clamp(x, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenWidth - TipLook.Margin - width));
+        y = Math.Clamp(y, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenHeight - TipLook.Margin - height));
+        var area = new Rectangle(x, y, width, height);
+        if (avoid is Rectangle other && other.Intersects(area)) area.Y = other.Bottom + TipLook.Margin;
+        Area = area;
+        _fade.Step(name);
+    }
 
-        var area = new Rectangle((int)x, (int)(y - Spread.Y), (int)width, (int)(height + Spread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, area, (int)Spread.X, BackingColor * alpha);
+    /// <summary>Hides the tooltip: the mouse is over nothing with a name this frame.</summary>
+    public void Hide()
+    {
+        Area = null;
+        _fade.Hide();
+    }
 
-        Text.Draw(spriteBatch, _font, name, x, y, Palette.Bone * alpha, Palette.Shadow * alpha);
-        if (detail is not null)
-            Text.Draw(spriteBatch, _font, detail, x, y + _font.LineSpacing, Palette.Note * alpha, Palette.Shadow * alpha);
+    /// <summary>Draws the plate and the rule under the name. Use a point-sampled batch, before DrawWords.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
+    public void DrawCard(SpriteBatch spriteBatch, float alpha)
+    {
+        if (Area is not Rectangle area) return;
+
+        float shown = alpha * _fade.Shown;
+        HudPlate.Draw(spriteBatch, _panel, area, shown);
+        if (_detail is not null) TipLook.DrawRule(spriteBatch, _pixel, area, _font.LineSpacing, shown);
+    }
+
+    /// <summary>Draws the name and the line under it. Use a linear-sampled batch, after DrawCard.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled batch.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
+    public void DrawWords(SpriteBatch spriteBatch, float alpha)
+    {
+        if (Area is not Rectangle area) return;
+
+        float shown = alpha * _fade.Shown;
+        float x = area.X + TipLook.InsetX, y = area.Y + TipLook.InsetY;
+        Text.Draw(spriteBatch, _font, _name, x, y, Palette.Bone * shown, Palette.Shadow * shown);
+        if (_detail is not null)
+            Text.Draw(spriteBatch, _font, _detail, x, y + _font.LineSpacing + TipLook.RuleRoom, Palette.Note * shown, Palette.Shadow * shown);
     }
 }

@@ -7,8 +7,9 @@ using LegendQuest.Combat;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The Soul-Link sigil (two clasped hands) shown by a scene outside combat, on the corner of the
-/// party cards. In combat the sigil is hotbar slot 7 instead (Components/Realtime/Hotbar).
+/// The Soul-Link sigil (two clasped hands) shown by a scene outside combat, beside the first two
+/// party cards (yours and the Soul-Bound's). In combat the sigil is hotbar slot 7 instead
+/// (Components/Realtime/Hotbar).
 /// </summary>
 /// <remarks>
 /// Scene sigil cues show it (Mark and DrawMark) in the state they ask for: gold for On and Gold, gold
@@ -17,7 +18,7 @@ namespace LegendQuest.Components;
 /// </remarks>
 public class SoulLinkSigil
 {
-    /// <summary>Draw scale on the party card corner.</summary>
+    /// <summary>Draw scale beside the party cards.</summary>
     private const float MarkScale = 3f;
 
     /// <summary>Glow brightness at the low point of its pulse, relative to the peak.</summary>

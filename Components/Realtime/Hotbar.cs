@@ -7,28 +7,33 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The real-time hotbar at the bottom center (11-combat.md §1, §2.4): six slots on keys 1 to 6
-/// (auto attack, three skills, ultimate, potion) and the Soul-Link sigil on 7, with the player's
-/// cast bar and swing timer above it.
+/// The real-time hotbar (11-combat.md §1, §2.4): a bar across the bottom of the screen with six
+/// slots on keys 1 to 6 (auto attack, three skills, ultimate, potion) and the Soul-Link sigil on 7 in
+/// its middle, the swing timer over slot 1 and the player's cast bar over the rest.
 /// </summary>
 /// <remarks>
 /// <para>
+/// The bar (Dock) is one plate the full width of the screen, so nothing of the room shows beside the
+/// slots. The fight view is raised by FightLift so the floor's front edge stays above it and nobody's
+/// feet are hidden. It slides up when a fight starts and down when it ends (Drop).
+/// </para>
+/// <para>
 /// Each slot is hud.png's slot frame at 2x with the skill icon inside, the key in the top corner,
-/// and the Focus cost (or potion count) in the bottom corner. During its cooldown, a dark sweep
+/// and the Focus cost (or potion count) in the bottom corner. During its cooldown, a plum sweep
 /// goes clockwise from 12 o'clock with a pale hand on its edge and the seconds left in the middle.
 /// During the global cooldown, a lighter sweep covers every affected slot, with no number. Out of
-/// range tints a slot red, not enough Focus greys it with the cost in red, and any other reason dims
+/// range tints a slot red, not enough Focus fades it with the cost in red, and any other reason dims
 /// it. Pressing a slot flashes it, coming off cooldown plays a glint, and an armed reaction glows
 /// gold with its time left in the corner until it fires.
 /// </para>
 /// <para>
-/// The sigil on 7 is the Soul-Link: grey when the bond is broken, violet while one of the pair is
+/// The sigil on 7 is the Soul-Link: faded when the bond is broken, violet while one of the pair is
 /// down, a gold pulse while charging, and lit gold with a glow when both charges are full, with a
 /// pip per charge in the corner.
 /// </para>
 /// <para>
 /// Slots are clickable: At returns which one the mouse is over (0 to 5, or SigilIndex), and
-/// Describe fills its tooltip for CombatCard.DrawAbove.
+/// Describe fills its tooltip for CombatCard.PlaceAbove.
 /// </para>
 /// </remarks>
 public class Hotbar
@@ -43,16 +48,35 @@ public class Hotbar
     private const int Gap = 6;
     private const int SigilGap = 22;
 
-    /// <summary>Distance of the slots from the screen bottom, and how far the panel extends around them.</summary>
-    private const int BottomMargin = 14;
-    private const int PanelReach = 10;
+    /// <summary>Height of the bar across the bottom of the screen, and the slots' distance from the screen bottom.</summary>
+    public const int DockHeight = 100;
+    private const int BottomMargin = 8;
 
-    /// <summary>Swing bar and cast bar above the panel: widths, heights and the gap between.</summary>
-    private const int SwingWidth = 300;
-    private const int SwingHeight = 7;
-    private const int CastWidth = 380;
-    private const int CastHeight = 26;
-    private const int OverGap = 6;
+    /// <summary>How far the bar's plate runs past the screen's sides and bottom, so its corners are off screen.</summary>
+    private const int DockBleed = 24;
+
+    /// <summary>The strip over the slots for the swing and cast bars: its height, its gap above the slots, and the swing bar's height in it.</summary>
+    private const int StripHeight = 16;
+    private const int StripGap = 4;
+    private const int SwingHeight = 10;
+
+    /// <summary>Clear floor kept between the lowest feet and the bar, in screen pixels.</summary>
+    private const int FeetClear = 8;
+
+    /// <summary>Key hints in the bar's wings: their distance from the screen's sides, and from the bar's top.</summary>
+    public const int WingMargin = 24;
+    private const int HintDrop = 34;
+
+    /// <summary>The tray the slots sit in: how far it reaches past them, its edge width, and how deep its shade is.</summary>
+    private const int TrayReach = 14;
+    private const int TrayEdge = 2;
+    private const float TrayShade = 0.5f;
+
+    /// <summary>How far down from the bar's top the gold line is, where the gems at the tray's ends sit.</summary>
+    private const int GemDrop = 9;
+
+    /// <summary>Tint for the frame of a slot that can't be used. hud.png's own disabled frame is grey, so the normal one is drawn in lavender instead.</summary>
+    private static readonly Color FrameOff = new(176, 166, 226);
 
     /// <summary>Inset of the key and numbers from a slot's corner, in screen pixels.</summary>
     private const int CornerInset = 5;
@@ -76,9 +100,9 @@ public class Hotbar
     private const float GlowReach = 0.7f;
     private const float GlowStrength = 0.8f;
 
-    /// <summary>Icon tints: greyed for not enough Focus, dimmed when unusable, red when out of range.</summary>
-    private static readonly Color Greyed = new(92, 92, 104);
-    private static readonly Color Dimmed = new(150, 150, 162);
+    /// <summary>Icon tints: faded for not enough Focus, dimmed when unusable, red when out of range.</summary>
+    private static readonly Color Greyed = Palette.FadedDeep;
+    private static readonly Color Dimmed = new(184, 176, 224);
     private static readonly Color OutOfReach = new(255, 120, 108);
 
     /// <summary>Red overlay on an out-of-range slot.</summary>
@@ -88,8 +112,11 @@ public class Hotbar
     private readonly float[] _glint = new float[SlotCount];
     private readonly float[] _lastCooldown = new float[SlotCount];
 
-    /// <summary>The auto attack swing bar above the panel.</summary>
+    /// <summary>The auto attack swing bar over slot 1.</summary>
     public SwingTimer Swing { get; } = new();
+
+    /// <summary>How far the whole bar is lowered, in screen pixels: 0 in a fight, up to DockHeight while it slides in or out.</summary>
+    public static int Drop { get; set; }
 
     /// <summary>Slot rectangles on screen: the six slots, then the sigil.</summary>
     public static Rectangle[] Slots()
@@ -97,29 +124,62 @@ public class Hotbar
         var slots = new Rectangle[SlotCount + 1];
         int width = SlotCount * SlotSize + (SlotCount - 1) * Gap + SigilGap + SlotSize;
         int x = (LegendQuestGame.ScreenWidth - width) / 2;
-        int y = LegendQuestGame.ScreenHeight - BottomMargin - SlotSize;
+        int y = LegendQuestGame.ScreenHeight - BottomMargin - SlotSize + Drop;
         for (int i = 0; i < SlotCount; i++, x += SlotSize + Gap) slots[i] = new Rectangle(x, y, SlotSize, SlotSize);
         slots[SigilIndex] = new Rectangle(x - Gap + SigilGap, y, SlotSize, SlotSize);
         return slots;
     }
 
-    /// <summary>The panel behind the slots.</summary>
-    public static Rectangle Panel
+    /// <summary>The bar across the bottom of the screen that the slots sit on.</summary>
+    public static Rectangle Dock => new(0, LegendQuestGame.ScreenHeight - DockHeight + Drop, LegendQuestGame.ScreenWidth, DockHeight);
+
+    /// <summary>Top of a row of key hints in the bar's wings.</summary>
+    public static int HintTop => Dock.Y + HintDrop;
+
+    /// <summary>Swing bar area: over slot 1.</summary>
+    public static Rectangle SwingArea
+    {
+        get
+        {
+            Rectangle first = Slots()[0];
+            return new Rectangle(first.X, first.Y - StripGap - StripHeight + (StripHeight - SwingHeight) / 2, first.Width, SwingHeight);
+        }
+    }
+
+    /// <summary>Player cast bar area: over slots 2 to 7.</summary>
+    public static Rectangle CastArea
     {
         get
         {
             Rectangle[] slots = Slots();
-            int left = slots[0].X - PanelReach, right = slots[SigilIndex].Right + PanelReach;
-            int top = slots[0].Y - PanelReach;
-            return new Rectangle(left, top, right - left, LegendQuestGame.ScreenHeight - top + 2);
+            return new Rectangle(slots[1].X, slots[1].Y - StripGap - StripHeight, slots[SigilIndex].Right - slots[1].X, StripHeight);
         }
     }
 
-    /// <summary>Swing bar area: just above the panel, centered.</summary>
-    public static Rectangle SwingArea => new((LegendQuestGame.ScreenWidth - SwingWidth) / 2, Panel.Y - OverGap - SwingHeight, SwingWidth, SwingHeight);
+    /// <summary>
+    /// How far a fight raises the view so the floor's front edge clears the bar, in screen pixels.
+    /// </summary>
+    /// <param name="floorToBottom">Screen pixels from the floor's front edge to the bottom of the room as normally drawn.</param>
+    public static int FightLift(float floorToBottom) => Math.Max(0, DockHeight + FeetClear - (int)MathF.Floor(floorToBottom));
 
-    /// <summary>Player cast bar area: above the swing bar, centered.</summary>
-    public static Rectangle CastArea => new((LegendQuestGame.ScreenWidth - CastWidth) / 2, SwingArea.Y - OverGap - CastHeight, CastWidth, CastHeight);
+    /// <summary>Draws the bar alone, at its current Drop: its plate, the shaded tray the slots sit in, and a gem at each end of the tray. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="kit">Shared HUD art.</param>
+    /// <param name="alpha">Opacity.</param>
+    public static void DrawDock(SpriteBatch spriteBatch, HudKit kit, float alpha)
+    {
+        Rectangle dock = Dock;
+        kit.Plate(spriteBatch, new Rectangle(dock.X - DockBleed, dock.Y, dock.Width + DockBleed * 2, dock.Height + DockBleed), alpha);
+
+        Rectangle[] slots = Slots();
+        int left = slots[0].X - TrayReach, right = slots[SigilIndex].Right + TrayReach;
+        var tray = new Rectangle(left, dock.Y + HudPlate.Rim, right - left, dock.Height - HudPlate.Rim);
+        spriteBatch.Draw(kit.Pixel, tray, Palette.EnamelDeep * (TrayShade * alpha));
+        spriteBatch.Draw(kit.Pixel, new Rectangle(tray.X - TrayEdge, tray.Y, TrayEdge, tray.Height), Palette.Plum * alpha);
+        spriteBatch.Draw(kit.Pixel, new Rectangle(tray.Right, tray.Y, TrayEdge, tray.Height), Palette.Plum * alpha);
+        HudPlate.DrawGem(spriteBatch, kit.Panel, new Point(tray.X - TrayEdge / 2, dock.Y + GemDrop), alpha);
+        HudPlate.DrawGem(spriteBatch, kit.Panel, new Point(tray.Right + TrayEdge / 2, dock.Y + GemDrop), alpha);
+    }
 
     /// <summary>The slot under the mouse: 0 to 5, SigilIndex for the sigil, or -1.</summary>
     /// <param name="mouse">Mouse position, in screen pixels.</param>
@@ -172,7 +232,7 @@ public class Hotbar
         Swing.Update(swing, seconds);
     }
 
-    /// <summary>Draws the panel, slots, icons, sweeps, tints, flashes, glints, sigil, cast bar and swing. Use a point-sampled batch.</summary>
+    /// <summary>Draws the bar, slots, icons, sweeps, tints, flashes, glints, sigil, cast bar and swing. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="kit">Shared HUD art.</param>
     /// <param name="slots">The six slots.</param>
@@ -183,7 +243,7 @@ public class Hotbar
     /// <param name="alpha">Opacity.</param>
     public void DrawArt(SpriteBatch spriteBatch, HudKit kit, IReadOnlyList<SlotView> slots, SoulLinkView sigil, CastView cast, float swing, int hovered, float alpha)
     {
-        CombatStyle.DrawPanel(spriteBatch, kit.Pixel, Panel, alpha);
+        DrawDock(spriteBatch, kit, alpha);
         Swing.DrawArt(spriteBatch, kit, SwingArea, swing, alpha);
         if (cast is not null) CastBar.DrawArt(spriteBatch, kit, CastArea, cast, false, alpha);
 
@@ -294,13 +354,13 @@ public class Hotbar
     {
         bool empty = slot?.IconId is null;
         bool armed = slot is { Armed: > 0f };
-        string frame = empty ? "hotbar-disabled"
+        bool off = empty || !armed && !slot.Usable && !slot.Cooling && !slot.Global;
+        string frame = off ? "hotbar-normal"
             : armed ? "hotbar-selected"
-            : !slot.Usable && !slot.Cooling && !slot.Global ? "hotbar-disabled"
             : hovered || _glint[index] > 0f ? "hotbar-hover"
             : "hotbar-normal";
         float push = _press[index] > 0f || slot is { Pressed: > 0f } ? 1f : 0f;
-        kit.Art.Piece(spriteBatch, frame, new Vector2(r.X, r.Y + push), Scale, Color.White * alpha);
+        kit.Art.Piece(spriteBatch, frame, new Vector2(r.X, r.Y + push), Scale, (off ? FrameOff : Color.White) * alpha);
         if (empty) return;
 
         int inset = (int)(Combat.CombatIcons.FrameInset * Scale);
@@ -331,7 +391,7 @@ public class Hotbar
     {
         if (sigil is null)
         {
-            kit.Art.Piece(spriteBatch, "hotbar-disabled", r.Location.ToVector2(), Scale, Color.White * alpha);
+            kit.Art.Piece(spriteBatch, "hotbar-normal", r.Location.ToVector2(), Scale, FrameOff * alpha);
             return;
         }
 
@@ -342,12 +402,13 @@ public class Hotbar
             spriteBatch.Draw(kit.Glow, glow, Palette.Gold * (GlowStrength * kit.Pulse(0.8f, 0.55f) * alpha));
         }
         float push = _press[SigilIndex] > 0f || sigil.Pressed > 0f ? 1f : 0f;
-        string frame = sigil.Broken ? "hotbar-disabled" : sigil.Ready ? "hotbar-selected" : hovered ? "hotbar-hover" : "hotbar-normal";
-        kit.Art.Piece(spriteBatch, frame, new Vector2(r.X, r.Y + push), Scale, Color.White * alpha);
+        string frame = sigil.Broken ? "hotbar-normal" : sigil.Ready ? "hotbar-selected" : hovered ? "hotbar-hover" : "hotbar-normal";
+        kit.Art.Piece(spriteBatch, frame, new Vector2(r.X, r.Y + push), Scale, (sigil.Broken ? FrameOff : Color.White) * alpha);
 
         string state = sigil.Broken ? "soul-link-broken" : sigil.Strained ? "soul-link-violet" : sigil.Charge == 0 ? "soul-link-pulse" : "soul-link-gold";
         int inset = (int)(Combat.CombatIcons.FrameInset * Scale);
-        Color tint = sigil.Ready || sigil.Broken || sigil.Strained ? Color.White : new Color(200, 190, 170);
+        // The broken sigil is grey on the sheet, so it's tinted lavender like the other things that are off.
+        Color tint = sigil.Broken ? FrameOff : sigil.Ready || sigil.Strained ? Color.White : new Color(200, 190, 170);
         kit.Art.Piece(spriteBatch, state, new Vector2(r.X + inset, r.Y + inset + push), Scale, tint * alpha);
 
         float flash = MathF.Max(_press[SigilIndex] / PressSeconds, sigil.Pressed);

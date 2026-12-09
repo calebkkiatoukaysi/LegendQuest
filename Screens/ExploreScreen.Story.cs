@@ -37,8 +37,12 @@ public partial class ExploreScreen
     private const string ShipProp = "ship";
     private const string RailProp = "gangplank";
 
-    /// <summary>Y position of the objective text, under the zone name.</summary>
-    private const float ObjectiveY = 50f;
+    /// <summary>The objective's plate under the place's name: its top and height, the scale of its "!", the gap before its words, and the widest the words go before they're drawn smaller. Screen pixels.</summary>
+    private const int ObjectiveY = 50;
+    private const int ObjectiveHeight = 48;
+    private const float ObjectiveBangScale = 2f;
+    private const int ObjectiveGap = 6;
+    private const float ObjectiveWidth = 900f;
 
     /// <summary>Frames for the docked ship and its near rail with the plank down, as tools/generate_harbour.py makes them.</summary>
     private const int ShipMoored = 0;
@@ -354,15 +358,35 @@ public partial class ExploreScreen
         _chapterCard.Draw(spriteBatch, FirstChapter, _game.Meter(Meters.Act), shown);
     }
 
-    /// <summary>Draws the objective under the zone name, on its smudge.</summary>
+    /// <summary>The objective's plate, sized to its words, or null if there's no objective to show.</summary>
+    private Rectangle? ObjectivePlate()
+    {
+        if (string.IsNullOrEmpty(_game.Objective) || _arriving != Arriving.None) return null;
+
+        float words = MathF.Min(ObjectiveWidth, _detailFont.MeasureString(_game.Objective.ToUpperInvariant()).X);
+        int width = ObjectiveWordsLeft + (int)MathF.Ceiling(words) + HudPlate.Lip + ObjectiveGap;
+        return new Rectangle(PartyStrip.Left, ObjectiveY, width, ObjectiveHeight);
+    }
+
+    /// <summary>How far in from the plate's left the objective's words start: past the "!".</summary>
+    private static int ObjectiveWordsLeft => HudPlate.Lip + (int)(MarkerCell * ObjectiveBangScale) - ObjectiveGap;
+
+    /// <summary>Draws the objective's plate and the gold "!" on it, the same one a quest giver has. Goes in a point-sampled batch.</summary>
+    private void DrawObjectivePlate(SpriteBatch spriteBatch, float alpha)
+    {
+        if (ObjectivePlate() is not Rectangle plate) return;
+
+        HudPlate.Draw(spriteBatch, _plate, plate, alpha);
+        var bang = new Vector2(plate.X + HudPlate.Rim, plate.Center.Y - MarkerCell * ObjectiveBangScale / 2f);
+        spriteBatch.Draw(_markers, bang, Cell(BangColumn, MarkerKind.Quest), Color.White * alpha, 0f, Vector2.Zero, ObjectiveBangScale, SpriteEffects.None, 0f);
+    }
+
+    /// <summary>Draws the objective's words on its plate, in gold under the place's name. Goes in a linear-sampled batch after DrawObjectivePlate.</summary>
     private void DrawObjective(SpriteBatch spriteBatch, float alpha)
     {
-        if (string.IsNullOrEmpty(_game.Objective) || _arriving != Arriving.None) return;
+        if (ObjectivePlate() is not Rectangle plate) return;
 
-        string text = _game.Objective.ToUpperInvariant();
-        Vector2 size = _detailFont.MeasureString(text);
-        var area = new Rectangle((int)Margin, (int)(ObjectiveY - HeadingSpread.Y), (int)size.X, (int)(size.Y + HeadingSpread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, area, (int)HeadingSpread.X, HeadingBacking * alpha);
-        Text.Draw(spriteBatch, _detailFont, text, Margin, ObjectiveY, Palette.Torch * alpha, Palette.Shadow * alpha);
+        Text.Draw(spriteBatch, _detailFont, _game.Objective.ToUpperInvariant(), plate.X + ObjectiveWordsLeft, plate.Center.Y - _detailFont.LineSpacing / 2f + 1f,
+            Palette.Torch * alpha, Palette.Shadow * alpha, width: ObjectiveWidth);
     }
 }

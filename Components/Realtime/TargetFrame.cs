@@ -9,15 +9,19 @@ namespace LegendQuest.Components.Realtime;
 /// cast bar while casting, and auras underneath.
 /// </summary>
 /// <remarks>
-/// AC sits at the end of the line under the name. An enemy gets a red frame and red health; an ally
-/// targeted for a heal gets the party frame and green. When a boss is up, its wide frame takes the
-/// top center and the HUD moves this frame below it (via Top), for an add or ally target.
+/// AC sits at the end of the line under the name. An enemy gets a red frame, red health and a red
+/// line along the top of the plate; an ally targeted for a heal gets the party frame and green. When
+/// a boss is up, its wide frame takes the top center and the HUD moves this frame below it (via Top),
+/// for an add or ally target.
 /// </remarks>
 public class TargetFrame : FighterFrame
 {
     /// <summary>Frame width and default top, in screen pixels.</summary>
     public const int Width = 440;
     public const int DefaultTop = 16;
+
+    /// <summary>Thickness of the colored line along the top of the plate, in screen pixels.</summary>
+    private const int AccentHeight = 2;
 
     /// <summary>Frame top, in screen pixels. Moved under the boss frame when there is one.</summary>
     public int Top { get; set; } = DefaultTop;
@@ -30,6 +34,14 @@ public class TargetFrame : FighterFrame
 
     /// <inheritdoc />
     protected override string PortraitPiece(FighterHudView fighter) => fighter.Foe ? "portrait-foe" : "portrait-party";
+
+    /// <inheritdoc />
+    protected override void DrawAccent(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)
+    {
+        Rectangle b = Bounds;
+        Color colour = fighter.Foe ? HudKit.FoeHealth : HudKit.PartyHealth;
+        spriteBatch.Draw(kit.Pixel, new Rectangle(b.X + HudPlate.Rim, b.Y + HudPlate.Rim, b.Width - HudPlate.Rim * 2, AccentHeight), colour * alpha);
+    }
 
     /// <inheritdoc />
     protected override void DrawUnder(SpriteBatch spriteBatch, HudKit kit, FighterHudView fighter, float alpha)

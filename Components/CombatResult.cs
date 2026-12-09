@@ -11,8 +11,9 @@ namespace LegendQuest.Components;
 /// The end-of-fight panel: VICTORY with XP, gold and loot, or DEFEAT, and ENTER to continue.
 /// </summary>
 /// <remarks>
-/// Shows over the dimmed map after the last hit plays. It stays up for a minimum time so the click
-/// that won the fight doesn't also close it. Loot is drawn like the inventory, and it's already in
+/// Shows over the dimmed map after the last hit plays, on the forms' panel at the forms' size. It
+/// stays up for a minimum time so the click that won the fight doesn't also close it, and the ENTER
+/// key cap lights up once it can be closed. Loot is drawn like the inventory, and it's already in
 /// the bag by now. It animates in: the panel drops in, the heading pops over rotating rays, lines
 /// come in one by one, loot pops in with a glint, and level-ups glow and twinkle.
 /// </remarks>
@@ -20,7 +21,7 @@ public class CombatResult
 {
     /// <summary>Panel width and inset, in screen pixels.</summary>
     private const int Width = 660;
-    private const int Inset = 28;
+    private const int Inset = 34;
 
     /// <summary>Fade-in time, and the minimum time before a key can close it, in seconds.</summary>
     private const float FadeInSeconds = 0.4f;
@@ -39,7 +40,9 @@ public class CombatResult
     /// <summary>How much the map behind is darkened.</summary>
     private const float Veil = 0.5f;
 
-    private const string ContinueLine = "ENTER  ·  CONTINUE";
+    /// <summary>The key that closes it, and how faint it is until it can.</summary>
+    private static readonly KeyHint[] ContinueHints = { new("ENTER", "CONTINUE") };
+    private const float WaitingDim = 0.45f;
 
     /// <summary>How far above its spot the panel starts (screen pixels), and how long the drop takes.</summary>
     private const float DropPixels = 48f, DropSeconds = 0.45f;
@@ -60,10 +63,12 @@ public class CombatResult
     private readonly ItemIcons _icons = new();
     private readonly List<(string Text, Color Colour)> _lines = new();
     private readonly List<(ItemDefinition Item, int Count)> _loot = new();
+    private readonly KeyHints _hints = new();
 
     private SpriteFont _title;
     private SpriteFont _font;
     private Texture2D _pixel;
+    private Texture2D _panel;
     private string _heading;
     private Color _headingColour;
     private float _clock;
@@ -74,14 +79,16 @@ public class CombatResult
     /// <summary>Whether it can be closed: up long enough and everything has animated in.</summary>
     public bool Ready => Showing && _clock >= MathF.Max(ReadySeconds, LootStart + _loot.Count * LootStagger + PopSeconds);
 
-    /// <summary>Loads the fonts and item icons.</summary>
+    /// <summary>Loads the fonts, the panel, the key cap and item icons.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the veil and panel (the screen manager's BlankTexture).</param>
+    /// <param name="pixel">One white pixel for the veil and rays (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
         _title = content.Load<SpriteFont>("spectral-title");
         _font = content.Load<SpriteFont>("spectral-ui");
+        _panel = content.Load<Texture2D>(HudPlate.Asset);
         _icons.LoadContent(content);
+        _hints.LoadContent(content);
         _pixel = pixel;
     }
 
@@ -116,7 +123,7 @@ public class CombatResult
         if (Showing) _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
-    /// <summary>Draws the veil, panel, and loot slots and icons. Use a point-sampled batch.</summary>
+    /// <summary>Draws the veil, panel, loot slots and icons, and the ENTER key cap. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Screen-space, point-sampled, deferred batch.</param>
     /// <param name="alpha">Screen fade.</param>
     public void DrawArt(SpriteBatch spriteBatch, float alpha)
@@ -127,8 +134,9 @@ public class CombatResult
         spriteBatch.Draw(_pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), Palette.Veil * (Veil * shown));
         Rectangle panel = Panel();
         DrawRays(spriteBatch, panel, shown);
-        CombatStyle.DrawPanel(spriteBatch, _pixel, panel, shown);
+        HudPlate.Draw(spriteBatch, _panel, panel, shown, HudPlate.FormScale);
         DrawCelebrations(spriteBatch, panel, shown);
+        _hints.DrawCaps(spriteBatch, ContinueHints, HintsAt(panel), shown * (Ready ? 1f : WaitingDim));
 
         for (int i = 0; i < _loot.Count; i++)
         {
@@ -254,9 +262,12 @@ public class CombatResult
             Text.Draw(spriteBatch, _font, "x" + _loot[i].Count, slot.Right - 4, slot.Bottom - _font.LineSpacing, Palette.Gold * shown, Palette.Shadow * shown, rightAligned: true);
         }
 
-        Color prompt = (Ready ? Palette.Torch : Palette.Note) * shown;
-        Text.Draw(spriteBatch, _font, ContinueLine, panel.Center.X, panel.Bottom - Inset - _font.LineSpacing, prompt, Palette.Shadow * shown, centred: true);
+        _hints.DrawWords(spriteBatch, ContinueHints, HintsAt(panel), Ready ? Palette.Torch : Palette.Note, shown * (Ready ? 1f : WaitingDim), outlined: false);
     }
+
+    /// <summary>Where the ENTER key cap goes: centered along the bottom of the panel.</summary>
+    private Vector2 HintsAt(Rectangle panel) =>
+        new(MathF.Round(panel.Center.X - _hints.Measure(ContinueHints) / 2f), panel.Bottom - Inset - KeyHints.Height + 6f);
 
     /// <summary>Overall fade-in, 0 to 1.</summary>
     private float Shown(float alpha) => MathHelper.Clamp(_clock / FadeInSeconds, 0f, 1f) * alpha;
@@ -269,7 +280,7 @@ public class CombatResult
     {
         int heading = (int)(_title.LineSpacing * HeadingScale);
         int loot = LootRows == 0 ? 0 : LootRows * (ItemIcons.Size + LootGap) + PartGap;
-        int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + _font.LineSpacing;
+        int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + (int)KeyHints.Height;
         // Drops in from a bit above and settles.
         float drop = (1f - BackOut(MathHelper.Clamp(_clock / DropSeconds, 0f, 1f))) * DropPixels;
         return new Rectangle((LegendQuestGame.ScreenWidth - Width) / 2, (LegendQuestGame.ScreenHeight - height) / 2 - (int)MathF.Round(drop), Width, height);

@@ -11,21 +11,25 @@ namespace LegendQuest.Components.Realtime;
 /// its auras.
 /// </summary>
 /// <remarks>
-/// Pips are diamonds: past phases dark red, the current one gold and pulsing, future ones hollow.
+/// Pips are diamonds: past phases rose, the current one gold and pulsing, future ones hollow.
 /// The phase name ("ENRAGED") goes before them. The health bar has the same damage lag as the other
 /// frames, with the percent in the middle and the HP on the right. The cast bar is centered under
-/// the frame and a third of the screen wide, so a boss's big wind-up is easy to see.
+/// the frame and a quarter of the screen wide, so a boss's big wind-up is easy to see. Its auras
+/// go in the space left of the cast bar, four to a row, so the two never overlap. A red line along
+/// the top of the plate marks it as the foe that matters.
 /// </remarks>
 public class BossFrame
 {
     /// <summary>Frame width, top and height, in screen pixels.</summary>
     public const int Width = 760;
     public const int Top = 12;
-    public const int Height = 72;
+    public const int Height = 78;
 
     /// <summary>Inner inset, health bar height, and the cast bar's size and gap below the frame.</summary>
-    private const int Inset = 12;
+    private const int Inset = HudPlate.Lip;
     private const int HealthHeight = 20;
+    private const int NameDrop = 7;
+    private const int AccentHeight = 3;
     private const int CastWidth = 420;
     private const int CastHeight = 22;
     private const int CastDrop = 8;
@@ -35,13 +39,13 @@ public class BossFrame
     private const int PipGap = 8;
     private const float BreatheRate = 1.2f;
 
-    /// <summary>Auras per row under the frame.</summary>
-    private const int AurasPerRow = 8;
+    /// <summary>Auras per row under the frame: as many as fit left of the cast bar.</summary>
+    private const int AurasPerRow = 4;
 
     /// <summary>Pip colors: done, current, upcoming.</summary>
-    private static readonly Color PipDone = new(120, 30, 36);
-    private static readonly Color PipNow = new(255, 214, 110);
-    private static readonly Color PipToCome = new(40, 36, 56);
+    private static readonly Color PipDone = Palette.BlossomDeep;
+    private static readonly Color PipNow = Palette.Gold;
+    private static readonly Color PipToCome = HudKit.BarBack;
 
     private readonly HealthLag _lag = new();
 
@@ -68,7 +72,7 @@ public class BossFrame
         return i >= 0 ? boss.Fighter.Auras[i] : null;
     }
 
-    /// <summary>Draws the panel, pips, health bar with ticks, cast bar and auras. Use a point-sampled batch.</summary>
+    /// <summary>Draws the plate, pips, health bar with ticks, cast bar and auras. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="kit">Shared HUD art.</param>
     /// <param name="boss">The boss, or null for none.</param>
@@ -78,8 +82,8 @@ public class BossFrame
         if (boss is null) return;
         FighterHudView fighter = boss.Fighter;
         Rectangle bounds = Bounds;
-        CombatStyle.DrawPanel(spriteBatch, kit.Pixel, bounds, alpha);
-        spriteBatch.Draw(kit.Pixel, new Rectangle(bounds.X + 2, bounds.Y + 2, bounds.Width - 4, 2), CombatStyle.FoeHealth * (0.5f * alpha));
+        kit.Plate(spriteBatch, bounds, alpha);
+        spriteBatch.Draw(kit.Pixel, new Rectangle(bounds.X + HudPlate.Rim, bounds.Y + HudPlate.Rim, bounds.Width - HudPlate.Rim * 2, AccentHeight), HudKit.FoeHealth * alpha);
 
         for (int i = 0; i < boss.Phases; i++)
         {
@@ -120,7 +124,7 @@ public class BossFrame
         FighterHudView fighter = boss.Fighter;
         Rectangle bounds = Bounds;
         string name = fighter.Name.ToUpperInvariant();
-        float nameY = bounds.Y + 2;
+        float nameY = bounds.Y + NameDrop;
         Text.Draw(spriteBatch, kit.Words, name, bounds.X + Inset, nameY, Palette.Gold * alpha, Palette.Shadow * alpha);
         Vector2 first = PipCentre(0, boss.Phases);
         if (boss.Title is not null)
@@ -166,7 +170,7 @@ public class BossFrame
     {
         Rectangle b = Bounds;
         float right = b.Right - Inset - Pip / 2f - 2f;
-        return new Vector2(right - (count - 1 - index) * (Pip + PipGap), b.Y + Inset + Pip / 2f + 2f);
+        return new Vector2(right - (count - 1 - index) * (Pip + PipGap), b.Y + Inset + Pip / 2f + 6f);
     }
 
     /// <summary>Draws a diamond (a square rotated 45 degrees), `size` across its points.</summary>

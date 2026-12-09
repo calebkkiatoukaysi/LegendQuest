@@ -13,7 +13,7 @@ namespace LegendQuest.Components.Realtime;
 /// <remarks>
 /// Loaded once by the combat screen and passed to each component, so frames, hotbar and nameplates
 /// all use the same sheets and fonts. HUD text also appears over the world, so small numbers
-/// (timers, costs, stacks) get a full dark outline instead of the drop shadow used elsewhere. An
+/// (timers, costs, stacks) get a full plum outline instead of the drop shadow used elsewhere. An
 /// outline reads on both bright icons and grass.
 /// </remarks>
 public class HudKit
@@ -23,20 +23,28 @@ public class HudKit
     public const string TimerFont = "spectral-timer";
     public const string SmallFont = "spectral-small";
 
-    /// <summary>Bar background and edge colors.</summary>
-    public static readonly Color BarBack = new(44, 36, 92);
-    public static readonly Color BarEdge = new(42, 22, 62);
+    /// <summary>Bar background and edge colors: an enamel well with a plum edge.</summary>
+    public static readonly Color BarBack = Palette.BarWell;
+    public static readonly Color BarEdge = Palette.Plum;
 
     /// <summary>Bar fill colors: party health, enemy health, Focus, temp HP, and the damage lag.</summary>
-    public static readonly Color PartyHealth = CombatStyle.PartyHealth;
-    public static readonly Color FoeHealth = CombatStyle.FoeHealth;
+    public static readonly Color PartyHealth = Palette.Health;
+    public static readonly Color FoeHealth = Palette.FoeHealth;
     public static readonly Color Focus = new(78, 150, 240);
     public static readonly Color TempHp = new(168, 214, 255);
     public static readonly Color Lag = new(255, 214, 150);
 
     /// <summary>Edge colors for buffs and debuffs.</summary>
-    public static readonly Color Good = new(110, 206, 104);
-    public static readonly Color Bad = new(226, 72, 58);
+    public static readonly Color Good = Palette.Health;
+    public static readonly Color Bad = Palette.FoeHealth;
+
+    /// <summary>A health bar that's full of nothing: someone down. Lavender, with DOWN on it.</summary>
+    public static readonly Color DownBar = Palette.FadedDeep;
+
+    /// <summary>Health share under which a bar pulses, the pulse rate, and how far it brightens.</summary>
+    public const float LowHealth = 0.3f;
+    private const float LowRate = 1.6f;
+    private const float LowGlow = 0.45f;
 
     /// <summary>Outline thickness, in screen pixels.</summary>
     private const float OutlineReach = 1f;
@@ -49,6 +57,9 @@ public class HudKit
 
     /// <summary>One white pixel.</summary>
     public Texture2D Pixel { get; private set; }
+
+    /// <summary>panel.png, for the plates.</summary>
+    public Texture2D Panel { get; private set; }
 
     /// <summary>Soft round glow texture.</summary>
     public Texture2D Glow { get; private set; }
@@ -74,6 +85,7 @@ public class HudKit
         Art.LoadContent(content);
         Icons.LoadContent(content, device);
         Pixel = pixel;
+        Panel = content.Load<Texture2D>(HudPlate.Asset);
         Glow = content.Load<Texture2D>("glow");
         TargetRing = content.Load<Texture2D>("target-ring");
         Words = content.Load<SpriteFont>(WordsFont);
@@ -103,18 +115,45 @@ public class HudKit
         return MathF.Max(0f, MathF.Ceiling(seconds * 10f) / 10f).ToString("0.0", CultureInfo.InvariantCulture);
     }
 
-    /// <summary>Draws a bar: dark background, fill up to a fraction, lit top row, and dark edge.</summary>
+    /// <summary>Draws the plate a frame, row or bar sits on. Use a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Point-sampled batch.</param>
+    /// <param name="area">Plate area, in screen pixels.</param>
+    /// <param name="alpha">Opacity.</param>
+    public void Plate(SpriteBatch spriteBatch, Rectangle area, float alpha) => HudPlate.Draw(spriteBatch, Panel, area, alpha);
+
+    /// <summary>A health fill's color this frame: its own, or pulsing brighter when health is low.</summary>
+    /// <param name="fill">The bar's color.</param>
+    /// <param name="share">Health, 0 to 1.</param>
+    public Color HealthFill(Color fill, float share) => HealthFill(fill, share, Clock);
+
+    /// <summary>A health fill's color at a time, for HUD pieces with their own clock (the party cards).</summary>
+    /// <param name="fill">The bar's color.</param>
+    /// <param name="share">Health, 0 to 1.</param>
+    /// <param name="clock">Time, in seconds.</param>
+    public static Color HealthFill(Color fill, float share, float clock) =>
+        share > 0f && share <= LowHealth ? Color.Lerp(fill, Color.White, LowGlow * (0.5f - 0.5f * MathF.Cos(clock * LowRate * MathHelper.TwoPi))) : fill;
+
+    /// <summary>Draws a bar: enamel well, fill up to a fraction, lit top row, and plum edge.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>
     /// <param name="area">Bar area including the edge, in screen pixels.</param>
     /// <param name="share">Fill amount, 0 to 1.</param>
     /// <param name="fill">Fill color.</param>
     /// <param name="alpha">Opacity.</param>
-    public void Bar(SpriteBatch spriteBatch, Rectangle area, float share, Color fill, float alpha)
+    public void Bar(SpriteBatch spriteBatch, Rectangle area, float share, Color fill, float alpha) => Bar(spriteBatch, Pixel, area, share, fill, alpha);
+
+    /// <summary>Draws a bar with a given pixel, for HUD pieces outside a fight (the party cards).</summary>
+    /// <param name="spriteBatch">The SpriteBatch to render with.</param>
+    /// <param name="pixel">One white pixel.</param>
+    /// <param name="area">Bar area including the edge, in screen pixels.</param>
+    /// <param name="share">Fill amount, 0 to 1.</param>
+    /// <param name="fill">Fill color.</param>
+    /// <param name="alpha">Opacity.</param>
+    public static void Bar(SpriteBatch spriteBatch, Texture2D pixel, Rectangle area, float share, Color fill, float alpha)
     {
-        spriteBatch.Draw(Pixel, area, BarEdge * alpha);
+        spriteBatch.Draw(pixel, area, BarEdge * alpha);
         Rectangle inside = Inside(area);
-        spriteBatch.Draw(Pixel, inside, BarBack * alpha);
-        Fill(spriteBatch, inside, 0f, share, fill, alpha);
+        spriteBatch.Draw(pixel, inside, BarBack * alpha);
+        Fill(spriteBatch, pixel, inside, 0f, share, fill, alpha);
     }
 
     /// <summary>Fills part of a bar's inside between two fractions, with a lit top and shaded bottom.</summary>
@@ -124,17 +163,20 @@ public class HudKit
     /// <param name="to">End, 0 to 1.</param>
     /// <param name="fill">Fill color.</param>
     /// <param name="alpha">Opacity.</param>
-    public void Fill(SpriteBatch spriteBatch, Rectangle inside, float from, float to, Color fill, float alpha)
+    public void Fill(SpriteBatch spriteBatch, Rectangle inside, float from, float to, Color fill, float alpha) => Fill(spriteBatch, Pixel, inside, from, to, fill, alpha);
+
+    /// <summary>Fills part of a bar's inside with a given pixel.</summary>
+    private static void Fill(SpriteBatch spriteBatch, Texture2D pixel, Rectangle inside, float from, float to, Color fill, float alpha)
     {
         int left = inside.X + (int)MathF.Round(inside.Width * MathHelper.Clamp(from, 0f, 1f));
         int right = inside.X + (int)MathF.Round(inside.Width * MathHelper.Clamp(to, 0f, 1f));
         if (right <= left) return;
         var part = new Rectangle(left, inside.Y, right - left, inside.Height);
-        spriteBatch.Draw(Pixel, part, fill * alpha);
+        spriteBatch.Draw(pixel, part, fill * alpha);
         if (inside.Height >= 4)
         {
-            spriteBatch.Draw(Pixel, new Rectangle(part.X, part.Y, part.Width, Math.Max(1, inside.Height / 4)), Color.Lerp(fill, Color.White, 0.35f) * alpha);
-            spriteBatch.Draw(Pixel, new Rectangle(part.X, part.Bottom - 1, part.Width, 1), Color.Lerp(fill, Color.Black, 0.35f) * alpha);
+            spriteBatch.Draw(pixel, new Rectangle(part.X, part.Y, part.Width, Math.Max(1, inside.Height / 4)), Color.Lerp(fill, Color.White, 0.35f) * alpha);
+            spriteBatch.Draw(pixel, new Rectangle(part.X, part.Bottom - 1, part.Width, 1), Color.Lerp(fill, Palette.Plum, 0.4f) * alpha);
         }
     }
 
@@ -150,7 +192,7 @@ public class HudKit
         spriteBatch.Draw(Pixel, new Rectangle(area.Right - thickness, area.Top + thickness, thickness, area.Height - thickness * 2), colour);
     }
 
-    /// <summary>Draws text with a dark outline all around it.</summary>
+    /// <summary>Draws text with a plum outline all around it.</summary>
     /// <param name="spriteBatch">Linear-sampled batch.</param>
     /// <param name="font">The font.</param>
     /// <param name="text">The text.</param>
@@ -164,7 +206,7 @@ public class HudKit
         if (string.IsNullOrEmpty(text)) return;
         Vector2 size = font.MeasureString(text);
         var position = new Vector2(MathF.Round(at.X - size.X * align), MathF.Round(at.Y - (middle ? font.LineSpacing / 2f : 0f)));
-        Color outline = new Color(30, 14, 50) * (0.85f * alpha);
+        Color outline = Palette.Outline * alpha;
         for (int dy = -1; dy <= 1; dy++)
             for (int dx = -1; dx <= 1; dx++)
                 if (dx != 0 || dy != 0)
@@ -172,7 +214,7 @@ public class HudKit
         spriteBatch.DrawString(font, text, position, colour);
     }
 
-    /// <summary>Draws a face into a well: the bust from their sheet, or their imported portrait. Darker if down or out.</summary>
+    /// <summary>Draws a face into a well: the bust from their sheet, or their imported portrait. Tinted lavender if down or out.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="portrait">Face source.</param>
     /// <param name="well">The well, in screen pixels.</param>
@@ -185,8 +227,8 @@ public class HudKit
         else if (portrait.Sheet is not null) spriteBatch.Draw(portrait.Sheet, well, CombatArt.FaceOf(portrait.Shape, portrait.Sheet), tint);
     }
 
-    /// <summary>Face tint: white normally, grey when down, dark when out of the fight.</summary>
+    /// <summary>Face tint: white normally, lavender when down, deeper lavender when out of the fight.</summary>
     /// <param name="down">Whether they're down.</param>
     /// <param name="out">Whether they're out of the fight.</param>
-    public static Color FaceTint(bool down, bool @out) => @out ? new Color(70, 70, 80) : down ? new Color(140, 130, 140) : Color.White;
+    public static Color FaceTint(bool down, bool @out) => @out ? new Color(122, 110, 176) : down ? new Color(176, 162, 214) : Color.White;
 }

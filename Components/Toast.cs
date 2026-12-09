@@ -13,7 +13,9 @@ namespace LegendQuest.Components;
 /// <remarks>
 /// Shows one at a time, in order. A new one cuts the current one short so a queue doesn't pile up.
 /// Long messages (like a room description) wrap onto centered rows. It sits on the soft backing from
-/// Text.DrawBacking so it reads over both bright and dark backgrounds.
+/// Text.DrawBacking so it reads over both bright and dark backgrounds, like the banner and the lines
+/// people say. A screen with a HUD says where its top goes, so it stays clear of the frames (Area
+/// says what it would cover there).
 /// </remarks>
 public class Toast
 {
@@ -25,16 +27,14 @@ public class Toast
     private const float HoldSeconds = 1.6f;
     private const float SecondsPerLetter = 0.04f;
 
-    /// <summary>Top of the text, in screen pixels. Under the map name.</summary>
-    private const float Top = 84f;
+    /// <summary>Top of the text unless the screen says otherwise, in screen pixels. Under the map name.</summary>
+    public const float Top = 84f;
 
-    /// <summary>Max row width before wrapping, in screen pixels.</summary>
-    private const float RowWidth = 1240f;
+    /// <summary>Max row width before wrapping, in screen pixels. Narrow enough to stay off the party cards down the left side.</summary>
+    private const float RowWidth = 960f;
 
     /// <summary>How far the backing extends past the text, horizontally and vertically, in screen pixels.</summary>
     private static readonly Vector2 Spread = new(70f, 26f);
-
-    private static readonly Color BackingColor = new Color(48, 42, 108) * 0.88f;
 
     private readonly Queue<string> _waiting = new();
 
@@ -83,24 +83,37 @@ public class Toast
         if (_clock >= Length(_line)) _line = null;
     }
 
+    /// <summary>Screen area the current message covers with its text at a given height, backing included, or null if none is up.</summary>
+    /// <param name="top">Top of the text, in screen pixels.</param>
+    public Rectangle? Area(float top = Top)
+    {
+        if (_line is null) return null;
+        Rectangle text = TextArea(top);
+        return new Rectangle(text.X - (int)Spread.X, text.Y, text.Width + (int)Spread.X * 2, text.Height);
+    }
+
     /// <summary>Draws the current message, if any, centered row by row.</summary>
-    /// <param name="spriteBatch">Screen-space, back-to-front, linear-sampled batch.</param>
+    /// <param name="spriteBatch">Screen-space, linear-sampled batch, deferred or back to front.</param>
     /// <param name="alpha">Screen fade, 0 to 1.</param>
-    public void Draw(SpriteBatch spriteBatch, float alpha)
+    /// <param name="top">Top of the text, in screen pixels.</param>
+    public void Draw(SpriteBatch spriteBatch, float alpha, float top = Top)
     {
         if (_line is null) return;
 
         float shown = MathF.Min(1f, MathF.Min(_clock / FadeInSeconds, (Length(_line) - _clock) / FadeOutSeconds)) * alpha;
+        Text.DrawBacking(spriteBatch, _glow, TextArea(top), (int)Spread.X, Palette.Backing * shown);
+
+        for (int i = 0; i < _rows.Count; i++)
+            Text.DrawCentered(spriteBatch, _font, _rows[i], top + i * _font.LineSpacing, Palette.Heading * shown, Palette.Shadow * shown);
+    }
+
+    /// <summary>The rows' area with padding above and below, which the backing's middle fills. Its round ends go past the sides.</summary>
+    private Rectangle TextArea(float top)
+    {
         float widest = 0f;
         foreach (string row in _rows) widest = MathF.Max(widest, _font.MeasureString(row).X);
         float height = _rows.Count * _font.LineSpacing;
-
-        var area = new Rectangle((int)(LegendQuestGame.ScreenWidth / 2f - widest / 2f), (int)(Top - Spread.Y),
-            (int)widest, (int)(height + Spread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, area, (int)Spread.X, BackingColor * shown);
-
-        for (int i = 0; i < _rows.Count; i++)
-            Text.DrawCentered(spriteBatch, _font, _rows[i], Top + i * _font.LineSpacing, Palette.Heading * shown, Palette.Shadow * shown);
+        return new Rectangle((int)(LegendQuestGame.ScreenWidth / 2f - widest / 2f), (int)(top - Spread.Y), (int)widest, (int)(height + Spread.Y * 2f));
     }
 
     /// <summary>Total display time for a message, fades included.</summary>

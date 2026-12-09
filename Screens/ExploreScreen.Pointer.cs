@@ -103,7 +103,7 @@ public partial class ExploreScreen
         }
 
         // Party cards are in front of the room, so check them first.
-        if (_strip.CardAt(_mouse, _walkers.Count, _game.Leader) is int card)
+        if (_strip.CardAt(_mouse, _walkers.Count) is int card)
         {
             _preview = null;
             DescribeMember(card);
@@ -346,10 +346,11 @@ public partial class ExploreScreen
             0f, new Vector2(MarkSize / 2f), 1f, SpriteEffects.None, 0f);
     }
 
-    /// <summary>Draws the tooltip, if the mouse is over something that has one.</summary>
-    private void DrawTooltip(SpriteBatch spriteBatch, float alpha)
+    /// <summary>Shows the tooltip by the mouse for this frame if it's over something that has one, and hides it otherwise.</summary>
+    /// <param name="inControl">Whether you're in control: nothing's playing and no conversation is up.</param>
+    private void PlaceTooltip(bool inControl)
     {
-        if (_tipName is null) return;
-        _tooltip.Draw(spriteBatch, _mouse, _tipName.ToUpperInvariant(), _tipDetail?.ToUpperInvariant(), alpha);
+        if (_tipName is null || !inControl || !IsActive) _tooltip.Hide();
+        else _tooltip.Show(_mouse, _tipName.ToUpperInvariant(), _tipDetail?.ToUpperInvariant(), _toast.Area(ToastTop));
     }
 }

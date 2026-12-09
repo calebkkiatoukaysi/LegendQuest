@@ -24,7 +24,7 @@ public enum PopupKind
     /// <summary>A damage or healing over time tick: smaller, in the element's color.</summary>
     Tick,
 
-    /// <summary>MISS, DODGE or BLOCK: grey, smaller, no pop.</summary>
+    /// <summary>MISS, DODGE or BLOCK: lavender, smaller, no pop.</summary>
     Avoided,
 
     /// <summary>Any other text or number, in a given color (used by the old screen).</summary>
@@ -40,8 +40,8 @@ public enum PopupKind
 /// Each popup is pinned to a world point and follows its owner if they move. It's drawn in screen
 /// space at native size so it stays crisp. It pops in, rises while easing out, and fades at the end.
 /// Numbers use spectral-number, words use the UI font. Colors follow the usual convention: white for
-/// damage dealt, gold and bigger for crits, red for damage taken, green with "+" for heals, grey for
-/// misses, and smaller tinted numbers for ticks. At most MostPerTarget show over one character; past
+/// damage dealt, gold and bigger for crits, red for damage taken, green with "+" for heals, lavender
+/// for misses, and smaller tinted numbers for ticks. At most MostPerTarget show over one character; past
 /// that, new numbers are added into the newest one of the same kind. Numbers can be turned off in
 /// the options (Shown), but words always show.
 /// </para>
@@ -142,7 +142,7 @@ public class DamagePopups
     public static readonly Color CriticalColour = new(255, 204, 64);
     public static readonly Color TakenColour = new(240, 64, 52);
     public static readonly Color HealColour = new(96, 228, 110);
-    public static readonly Color AvoidedColour = new(176, 176, 184);
+    public static readonly Color AvoidedColour = Palette.Note;
 
     private readonly List<Popup> _popups = new();
     private readonly Dictionary<string, int> _fans = new();

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Characters;
+using LegendQuest.Components;
 using LegendQuest.Dialogue;
 using LegendQuest.Story;
 using LegendQuest.World;
@@ -52,9 +53,11 @@ public partial class ExploreScreen
     /// <summary>Gap between overhead items when one moves out of another's way, in screen pixels.</summary>
     private const int BubbleGap = 2;
 
-    /// <summary>How far the dark smudge behind an overhead line extends past it, horizontally and vertically.</summary>
+    /// <summary>How far the soft backing behind an overhead line extends past it, horizontally and vertically.</summary>
     private static readonly Vector2 LineSpread = new(14f, 10f);
-    private static readonly Color LineBacking = new Color(48, 42, 108) * 0.88f;
+
+    /// <summary>Gap kept between an overhead line or prompt and the party cards, in screen pixels.</summary>
+    private const int CardsClear = 10;
 
     /// <summary>The current banter, its current line, time shown and duration, and its text with tokens filled in.</summary>
     private Banter _banter;
@@ -262,14 +265,25 @@ public partial class ExploreScreen
 
             var box = new Rectangle((int)(head.X - width / 2f - LineSpread.X), (int)(head.Y - PromptGap - height - LineSpread.Y),
                 (int)(width + LineSpread.X * 2f), (int)(height + LineSpread.Y * 2f));
-            // Keep it off the screen edge, same margin as the heading.
+            // Keep it off the screen edge, same margin as the heading, and off the party cards.
             box.X = Math.Clamp(box.X, (int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width);
-            // A line pushed up into the heading's band is dropped, since it can't be read there.
-            // Only chatter ever gets pushed that far.
+            box = ClearOfCards(box);
+            // A line pushed up into the heading, keys and objective is dropped, since it would
+            // cover them. Only chatter ever gets pushed that far.
             Rectangle placed = MakeRoom(box, taken);
-            if (placed.Top < BandSolid) continue;
+            if (placed.Top < TopClear) continue;
             bubbles.Add((placed, rows, colour, shown));
         }
+    }
+
+    /// <summary>Moves a box sideways off the party cards in the top left, if it's on them.</summary>
+    /// <param name="box">The box, in screen pixels.</param>
+    private Rectangle ClearOfCards(Rectangle box)
+    {
+        Rectangle cards = PartyStrip.Area(_walkers.Count);
+        cards.Inflate(CardsClear, CardsClear);
+        if (cards.Intersects(box)) box.X = cards.Right;
+        return box;
     }
 
     /// <summary>Moves a box up past anything it overlaps, then marks its area as taken.</summary>
@@ -293,7 +307,7 @@ public partial class ExploreScreen
         return box;
     }
 
-    /// <summary>Draws each overhead line on its smudge, fading in and out. Party lines use the torchlight color, same as speaker names in conversations.</summary>
+    /// <summary>Draws each overhead line on its soft backing, fading in and out. Party lines use the torchlight color, same as speaker names in conversations.</summary>
     /// <param name="spriteBatch">Linear-sampled batch, back to front.</param>
     /// <param name="bubbles">Layout from LayOutOverheads.</param>
     /// <param name="alpha">Screen fade.</param>
@@ -303,7 +317,7 @@ public partial class ExploreScreen
         {
             float fade = shown * alpha;
             var area = new Rectangle(box.X + (int)LineSpread.X, box.Y, box.Width - (int)LineSpread.X * 2, box.Height);
-            Text.DrawBacking(spriteBatch, _glow, area, (int)LineSpread.X, LineBacking * fade);
+            Text.DrawBacking(spriteBatch, _glow, area, (int)LineSpread.X, Palette.Backing * fade);
 
             for (int i = 0; i < rows.Count; i++)
                 Text.Draw(spriteBatch, _detailFont, rows[i], box.Center.X, box.Y + LineSpread.Y + i * _detailFont.LineSpacing,

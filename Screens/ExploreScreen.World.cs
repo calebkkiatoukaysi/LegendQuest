@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Input;
 using LegendQuest.Characters;
 using LegendQuest.Collisions;
 using LegendQuest.Components;
+using LegendQuest.Components.Realtime;
 using LegendQuest.Dialogue;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
@@ -54,8 +55,17 @@ public partial class ExploreScreen
     private const float StairDepth = 10f;
 
     /// <summary>Prompt text for a door that opens, and one that's locked.</summary>
-    private const string EnterPrompt = "E  ·  ENTER";
-    private const string LockedPrompt = "E  ·  LOCKED";
+    private const string EnterPrompt = "ENTER";
+    private const string LockedPrompt = "LOCKED";
+
+    /// <summary>The key that talks to, uses or goes through whatever you're next to.</summary>
+    private const string UseKey = "E";
+
+    /// <summary>How far the name sits into the key cap's row under it, in screen pixels. The font has room above its letters.</summary>
+    private const int PromptTuck = 4;
+
+    /// <summary>The prompt's key and action word as a hint row, by action word, so one isn't made every frame.</summary>
+    private readonly Dictionary<string, KeyHint[]> _promptHints = new();
 
     private readonly InputAction _use = new(new[] { Buttons.A }, new[] { Keys.E, Keys.Space, Keys.Enter }, true);
     private readonly InputAction _openMap = new(new[] { Buttons.Y }, new[] { Keys.M }, true);
@@ -557,7 +567,7 @@ public partial class ExploreScreen
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(zone).Name.ToUpperInvariant(), next);
     }
 
-    /// <summary>The prompt over whatever you're next to: its name, the key and action word, and the top-center point on screen.</summary>
+    /// <summary>The prompt over whatever you're next to: its name, the action word for the E key, and the top-center point on screen.</summary>
     /// <remarks>Not shown over someone who's already saying something, since their line goes there.</remarks>
     /// <returns>The prompt, or null if there's nothing to prompt for.</returns>
     private (string Name, string Use, Vector2 Top)? Prompting()
@@ -565,7 +575,7 @@ public partial class ExploreScreen
         if (_nearNpc is Npc npc)
         {
             if (npc.Line is not null || SayingBanter(npc.Walker)) return null;
-            return (npc.Definition.Name.ToUpperInvariant(), "E  ·  TALK", HeadOnScreen(npc.Walker));
+            return (npc.Definition.Name.ToUpperInvariant(), TalkPrompt, HeadOnScreen(npc.Walker));
         }
 
         if (_nearDoor is RoomDoor door)
@@ -578,7 +588,7 @@ public partial class ExploreScreen
         {
             WalkerSprite walker = _walkers[member];
             if (SayingBanter(walker)) return null;
-            return (_game.Party[member].Name.ToUpperInvariant(), "E  ·  TALK", HeadOnScreen(walker));
+            return (_game.Party[member].Name.ToUpperInvariant(), TalkPrompt, HeadOnScreen(walker));
         }
 
         if (_near is not MapInteractable thing) return null;
@@ -587,31 +597,49 @@ public partial class ExploreScreen
         foreach ((MapInteractable each, PropSprite drawn) in _things)
             if (each == thing) sprite = drawn;
         if (sprite is null) return null;
-        return (thing.Name.ToUpperInvariant(), "E  ·  " + thing.Prompt, _camera.ToScreen(thing.Foot - new Vector2(0f, sprite.Size.Y)));
+        return (thing.Name.ToUpperInvariant(), thing.Prompt, _camera.ToScreen(thing.Foot - new Vector2(0f, sprite.Size.Y)));
     }
 
-    /// <summary>Screen area the prompt takes up, so overhead lines and markers avoid it.</summary>
+    /// <summary>The action word for talking to someone.</summary>
+    private const string TalkPrompt = "TALK";
+
+    /// <summary>The E key and an action word as a row of key hints.</summary>
+    private KeyHint[] PromptHints(string use)
+    {
+        if (!_promptHints.TryGetValue(use, out KeyHint[] hints)) _promptHints[use] = hints = new[] { new KeyHint(UseKey, use) };
+        return hints;
+    }
+
+    /// <summary>Screen area the prompt takes up, so overhead lines and markers avoid it: the name over the key cap and action word, kept on screen and off the party cards.</summary>
     /// <returns>The area, or null if there's no prompt.</returns>
     private Rectangle? PromptBox()
     {
         if (Prompting() is not { } prompt) return null;
 
-        float width = MathF.Max(_detailFont.MeasureString(prompt.Name).X, _detailFont.MeasureString(prompt.Use).X);
-        float height = _detailFont.LineSpacing * 2f;
-        return new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)width, (int)height);
+        float width = MathF.Max(_detailFont.MeasureString(prompt.Name).X, _hints.Measure(PromptHints(prompt.Use)));
+        float height = _detailFont.LineSpacing - PromptTuck + KeyHints.Height;
+        var box = new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)MathF.Ceiling(width), (int)height);
+        box.X = Math.Clamp(box.X, (int)Margin, Math.Max((int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width));
+        return ClearOfCards(box);
     }
 
-    /// <summary>Draws the name of whatever you're next to above it, plus the key and action word, on the same smudge as speech.</summary>
-    private void DrawPrompt(SpriteBatch spriteBatch, float alpha)
+    /// <summary>Where the prompt's key cap row starts: centered along the bottom of its box.</summary>
+    private Vector2 PromptKeyAt(Rectangle box, string use) =>
+        new(MathF.Round(box.Center.X - _hints.Measure(PromptHints(use)) / 2f), box.Bottom - KeyHints.Height);
+
+    /// <summary>Draws the E key cap under the name of whatever you're next to. Goes in a point-sampled batch.</summary>
+    private void DrawPromptCap(SpriteBatch spriteBatch, float alpha)
+    {
+        if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
+        _hints.DrawCaps(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box, prompt.Use), alpha);
+    }
+
+    /// <summary>Draws the name of whatever you're next to above it, and the action word beside the key cap, outlined so they read over any room. Goes in a linear-sampled batch after DrawPromptCap.</summary>
+    private void DrawPromptWords(SpriteBatch spriteBatch, float alpha)
     {
         if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
 
-        box.Inflate(0, (int)LineSpread.Y);
-        Text.DrawBacking(spriteBatch, _glow, box, (int)LineSpread.X, LineBacking * alpha);
-
-        float y = prompt.Top.Y - PromptGap - _detailFont.LineSpacing * 2f;
-        Text.Draw(spriteBatch, _detailFont, prompt.Name, prompt.Top.X, y, Palette.Bone * alpha, Palette.Shadow * alpha, centred: true);
-        Text.Draw(spriteBatch, _detailFont, prompt.Use, prompt.Top.X, y + _detailFont.LineSpacing,
-            Palette.Torch * alpha, Palette.Shadow * alpha, centred: true);
+        HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f);
+        _hints.DrawWords(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box, prompt.Use), Palette.Torch, alpha, outlined: true);
     }
 }

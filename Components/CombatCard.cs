@@ -7,49 +7,59 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The tooltip card in combat. Shows an ability on the hotbar (cost, range, effect, uses left,
-/// and why it can't be used) or a creature on the map (health, AC, conditions, and what the
-/// selected ability would do to it).
+/// The hover card in combat. Shows an ability on the hotbar (cost, range, effect, uses left,
+/// and why it can't be used), an aura, or a fighter in the room (health, AC, what they're casting,
+/// and what clicking them does).
 /// </summary>
 /// <remarks>
-/// Rebuilt row by row each frame, then drawn as a panel sized to its widest row (up to a limit).
-/// Goes above hotbar items, and below-right of the mouse on the map, flipped to stay on screen.
+/// Rebuilt row by row each frame something is hovered, then placed (above a hotbar slot, or
+/// below-right of the mouse, flipped to stay on screen and moved off anything in Avoid), then drawn
+/// in two passes: the plate point-sampled, the rows linear. It's the same plate, font, gold rule
+/// under the title and short fade-in as the room's tooltip and the item tooltip. Call Hide on a frame
+/// nothing is hovered, so the next card fades in again.
 /// </remarks>
 public class CombatCard
 {
-    /// <summary>Max card width and text inset, in screen pixels.</summary>
+    /// <summary>Max card width, in screen pixels.</summary>
     private const int MostWidth = 470;
-    private const int Inset = 14;
 
     /// <summary>Height of a gap row, as a fraction of a line.</summary>
     private const float GapShare = 0.4f;
 
-    /// <summary>Distance from the anchor, offset from the mouse, and screen-edge margin, in screen pixels.</summary>
+    /// <summary>Distance from the anchor, in screen pixels.</summary>
     private const int Beside = 10;
-    private static readonly Point FromMouse = new(26, 28);
-    private const int Margin = 12;
 
     /// <summary>The card's rows, top to bottom. Null text means a gap.</summary>
     private readonly List<(string Text, Color Colour)> _rows = new();
 
+    private readonly TipFade _fade = new();
+
     private SpriteFont _font;
+    private Texture2D _panel;
     private Texture2D _pixel;
     private float _width;
     private float _height;
 
+    /// <summary>Where the card is this frame, or null if it isn't showing.</summary>
+    public Rectangle? Area { get; private set; }
+
+    /// <summary>Screen areas the card keeps off (a banner across the screen). Set before placing.</summary>
+    public List<Rectangle> Avoid { get; } = new();
+
     /// <summary>Whether the card has any rows.</summary>
     public bool Showing => _rows.Count > 0;
 
-    /// <summary>Loads the font.</summary>
+    /// <summary>Loads the font and the plate.</summary>
     /// <param name="content">The content manager to load with.</param>
-    /// <param name="pixel">One white pixel for the panel (the screen manager's BlankTexture).</param>
+    /// <param name="pixel">One white pixel for the rule under the title (the screen manager's BlankTexture).</param>
     public void LoadContent(ContentManager content, Texture2D pixel)
     {
-        _font = content.Load<SpriteFont>("spectral-detail");
+        _font = content.Load<SpriteFont>(TipLook.Font);
+        _panel = content.Load<Texture2D>(HudPlate.Asset);
         _pixel = pixel;
     }
 
-    /// <summary>Clears the card.</summary>
+    /// <summary>Clears the card's rows.</summary>
     public void Clear()
     {
         _rows.Clear();
@@ -57,11 +67,19 @@ public class CombatCard
         _height = 0f;
     }
 
+    /// <summary>Clears the card and its place: nothing is hovered this frame.</summary>
+    public void Hide()
+    {
+        Clear();
+        Area = null;
+        _fade.Hide();
+    }
+
     /// <summary>Adds a line of text, wrapped to fit.</summary>
     public void Line(string text, Color colour)
     {
         if (string.IsNullOrEmpty(text)) return;
-        foreach (string row in Text.Wrap(text, _font, MostWidth - Inset * 2))
+        foreach (string row in Text.Wrap(text, _font, MostWidth - TipLook.InsetX * 2))
         {
             _rows.Add((row, colour));
             _width = MathF.Max(_width, _font.MeasureString(row).X);
@@ -77,52 +95,83 @@ public class CombatCard
         _height += _font.LineSpacing * GapShare;
     }
 
-    /// <summary>Draws the card centered above an anchor rectangle, kept on screen.</summary>
-    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <summary>Places the card centered above an anchor rectangle, kept on screen.</summary>
     /// <param name="anchor">What the card is about, in screen pixels.</param>
-    /// <param name="alpha">Screen fade.</param>
-    public void DrawAbove(SpriteBatch spriteBatch, Rectangle anchor, float alpha)
+    public void PlaceAbove(Rectangle anchor)
     {
         Point size = Size();
-        Draw(spriteBatch, new Point(anchor.Center.X - size.X / 2, anchor.Top - Beside - size.Y), alpha);
+        Place(new Point(anchor.Center.X - size.X / 2, anchor.Top - Beside - size.Y));
     }
 
-    /// <summary>Draws the card below-right of the mouse, flipped to stay on screen.</summary>
-    /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
+    /// <summary>Places the card below-right of the mouse, flipped to stay on screen.</summary>
     /// <param name="mouse">Mouse position, in screen pixels.</param>
-    /// <param name="alpha">Screen fade.</param>
-    public void DrawByMouse(SpriteBatch spriteBatch, Point mouse, float alpha)
+    public void PlaceByMouse(Point mouse)
     {
         Point size = Size();
-        int x = mouse.X + FromMouse.X, y = mouse.Y + FromMouse.Y;
-        if (x + size.X > LegendQuestGame.ScreenWidth - Margin) x = mouse.X - FromMouse.X - size.X;
-        if (y + size.Y > LegendQuestGame.ScreenHeight - Margin) y = mouse.Y - FromMouse.Y - size.Y;
-        Draw(spriteBatch, new Point(x, y), alpha);
+        int x = mouse.X + TipLook.FromMouse.X, y = mouse.Y + TipLook.FromMouse.Y;
+        if (x + size.X > LegendQuestGame.ScreenWidth - TipLook.Margin) x = mouse.X - TipLook.FromMouse.X - size.X;
+        if (y + size.Y > LegendQuestGame.ScreenHeight - TipLook.Margin) y = mouse.Y - TipLook.FromMouse.Y - size.Y;
+        Place(new Point(x, y));
     }
 
-    /// <summary>Card size including insets.</summary>
-    private Point Size() => new((int)MathF.Ceiling(_width) + Inset * 2, (int)MathF.Ceiling(_height) + Inset * 2);
-
-    /// <summary>Draws the panel and rows at a point, clamped onto the screen.</summary>
-    private void Draw(SpriteBatch spriteBatch, Point at, float alpha)
+    /// <summary>Draws the card's plate and the rule under its title. Use a point-sampled batch, after everything it covers.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="alpha">Screen fade.</param>
+    public void DrawArt(SpriteBatch spriteBatch, float alpha)
     {
-        if (!Showing) return;
+        if (Area is not Rectangle area) return;
 
-        Point size = Size();
-        int x = Math.Clamp(at.X, Margin, LegendQuestGame.ScreenWidth - Margin - size.X);
-        int y = Math.Clamp(at.Y, Margin, LegendQuestGame.ScreenHeight - Margin - size.Y);
-        CombatStyle.DrawPanel(spriteBatch, _pixel, new Rectangle(x, y, size.X, size.Y), alpha);
+        float shown = alpha * _fade.Shown;
+        HudPlate.Draw(spriteBatch, _panel, area, shown);
+        if (_rows.Count > 1) TipLook.DrawRule(spriteBatch, _pixel, area, _font.LineSpacing, shown);
+    }
 
-        float row = y + Inset;
-        foreach ((string text, Color colour) in _rows)
+    /// <summary>Draws the card's rows. Use a linear-sampled batch, after DrawArt.</summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled batch.</param>
+    /// <param name="alpha">Screen fade.</param>
+    public void DrawWords(SpriteBatch spriteBatch, float alpha)
+    {
+        if (Area is not Rectangle area) return;
+
+        float shown = alpha * _fade.Shown;
+        float row = area.Y + TipLook.InsetY;
+        for (int i = 0; i < _rows.Count; i++)
         {
+            (string text, Color colour) = _rows[i];
             if (text is null)
             {
                 row += _font.LineSpacing * GapShare;
                 continue;
             }
-            Text.Draw(spriteBatch, _font, text, x + Inset, row, colour * alpha, Palette.Shadow * alpha);
-            row += _font.LineSpacing;
+            Text.Draw(spriteBatch, _font, text, area.X + TipLook.InsetX, row, colour * shown, Palette.Shadow * shown);
+            row += _font.LineSpacing + (i == 0 ? TipLook.RuleRoom : 0);
         }
+    }
+
+    /// <summary>Card size including insets.</summary>
+    private Point Size() => new((int)MathF.Ceiling(_width) + TipLook.InsetX * 2, (int)MathF.Ceiling(_height) + TipLook.InsetY * 2 + (_rows.Count > 1 ? TipLook.RuleRoom : 0));
+
+    /// <summary>Settles the card at a point: clamped onto the screen, moved off anything in Avoid, and its fade stepped.</summary>
+    private void Place(Point at)
+    {
+        if (!Showing)
+        {
+            Hide();
+            return;
+        }
+
+        Point size = Size();
+        int margin = TipLook.Margin;
+        int mostX = Math.Max(margin, LegendQuestGame.ScreenWidth - margin - size.X), mostY = Math.Max(margin, LegendQuestGame.ScreenHeight - margin - size.Y);
+        var area = new Rectangle(Math.Clamp(at.X, margin, mostX), Math.Clamp(at.Y, margin, mostY), size.X, size.Y);
+        foreach (Rectangle other in Avoid)
+        {
+            if (!other.Intersects(area)) continue;
+            // Under it if there's room, else over it.
+            int under = other.Bottom + Beside, over = other.Top - Beside - size.Y;
+            area.Y = under <= mostY ? under : Math.Max(margin, over);
+        }
+        Area = area;
+        _fade.Step(_rows[0].Text);
     }
 }

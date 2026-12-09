@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace LegendQuest.Components.Realtime;
 
 /// <summary>
-/// The auto attack swing timer: a thin bar above the hotbar that fills as the swing comes around
+/// The auto attack swing timer: a thin bar over slot 1 that fills as the swing comes around
 /// and flashes when it lands, so you can time skills between swings.
 /// </summary>
 /// <remarks>
@@ -15,7 +15,7 @@ namespace LegendQuest.Components.Realtime;
 public class SwingTimer
 {
     /// <summary>Fill color, and the landing flash duration and brightness.</summary>
-    public static readonly Color Fill = new(170, 186, 222);
+    public static readonly Color Fill = new(196, 214, 255);
     private const float FlashSeconds = 0.22f;
     private const float FlashStrength = 0.9f;
 
@@ -23,7 +23,7 @@ public class SwingTimer
     private const float WrapDrop = 0.5f;
 
     /// <summary>Bar opacity when there's no swing.</summary>
-    private const float Idle = 0.35f;
+    private const float Idle = 0.5f;
 
     private float _last = -1f;
     private float _flash;

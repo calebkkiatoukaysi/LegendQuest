@@ -18,7 +18,7 @@ public class PlayerFrame : FighterFrame
     /// <summary>Frame position and width, in screen pixels.</summary>
     public const int Left = 16;
     public const int Top = 16;
-    public const int Width = 372;
+    public const int Width = 380;
 
     /// <summary>Focus per tick mark, and space on the right of the bar for its number.</summary>
     private const int FocusTick = 10;

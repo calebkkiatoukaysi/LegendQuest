@@ -519,7 +519,7 @@ public partial class ExploreScreen
     private Npc ProofNpc(string id) => _npcs.Find(npc => npc.Definition.Id == id) ?? throw Missing("person", id);
 
     /// <summary>Center of a party card, on screen.</summary>
-    private Point ProofCard(int index) => _strip.ProofCard(index, _game.Leader);
+    private Point ProofCard(int index) => _strip.ProofCard(index);
 
     /// <summary>The zone map open over this screen, or null.</summary>
     private ZoneMapScreen ProofMap()

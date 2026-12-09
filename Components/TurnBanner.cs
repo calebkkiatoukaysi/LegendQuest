@@ -10,7 +10,7 @@ namespace LegendQuest.Components;
 /// or whose turn it is, with a line under it.
 /// </summary>
 /// <remarks>
-/// A dark band on the soft backing with thin rules above and below, gold for the party and orange
+/// A band of the soft backing with thin rules above and below, gold for the party and orange
 /// for enemies. It slides in, holds long enough to read, and fades, without pausing anything: the
 /// fight keeps going under it. A new one replaces the current one.
 /// </remarks>
@@ -37,8 +37,6 @@ public class TurnBanner
 
     /// <summary>Rule length relative to the text width.</summary>
     private const float RuleShare = 1.2f;
-
-    private static readonly Color BackingColour = new Color(48, 42, 108) * 0.88f;
 
     /// <summary>Rule brightness relative to the heading.</summary>
     private const float RuleStrength = 0.8f;
@@ -144,7 +142,7 @@ public class TurnBanner
         float top = MiddleY - height / 2f;
 
         var area = new Rectangle((int)(x - width / 2f), (int)(top - Spread.Y), (int)width, (int)(height + Spread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, area, (int)Spread.X, BackingColour * shown);
+        Text.DrawBacking(spriteBatch, _glow, area, (int)Spread.X, Palette.Backing * shown);
 
         int rule = (int)(width * RuleShare);
         Color ruleColour = _colour * (RuleStrength * shown);

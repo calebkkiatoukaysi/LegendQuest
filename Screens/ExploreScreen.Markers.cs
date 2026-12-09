@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Characters;
+using LegendQuest.Components;
 using LegendQuest.World;
 
 namespace LegendQuest.Screens;
@@ -41,9 +42,10 @@ public partial class ExploreScreen
     /// <summary>How far above a trigger's center its "!" floats, in art pixels.</summary>
     private const float MarkerOverArea = 6f;
 
-    /// <summary>Where off-screen arrows go, in screen pixels: inset from the sides, and the top (below the top band) and bottom limits.</summary>
+    /// <summary>Where off-screen arrows go, in screen pixels: inset from the sides, and the top (below the heading and keys) and bottom limits. On the left they also keep this far below the party cards.</summary>
     private const int ArrowInset = 40;
     private const int ArrowTop = 150;
+    private const int ArrowBelowCards = 32;
 
     /// <summary>Arrow draw scale, and how far they nudge toward their target, in screen pixels.</summary>
     private const float ArrowScale = 3f;
@@ -110,7 +112,7 @@ public partial class ExploreScreen
     {
         _plated.Clear();
         var plates = new List<(string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile)>();
-        // The NPC you're next to already has their name in the prompt (DrawPrompt), so skip the nameplate.
+        // The NPC you're next to already has their name in the prompt (DrawPromptWords), so skip the nameplate.
         Npc prompted = _nearNpc is Npc near && Prompting() is not null ? near : null;
         foreach (Npc npc in _npcs)
         {
@@ -179,6 +181,7 @@ public partial class ExploreScreen
     private void DrawArrows(SpriteBatch spriteBatch, GameTime gameTime, float alpha)
     {
         float nudge = (0.5f - 0.5f * MathF.Cos((float)gameTime.TotalGameTime.TotalSeconds * MarkerBobRate)) * ArrowNudge;
+        int belowCards = Math.Max(ArrowTop, PartyStrip.Area(_walkers.Count).Bottom + ArrowBelowCards);
 
         foreach ((WalkerSprite walker, Vector2 spot, MarkerKind kind) in _marked)
         {
@@ -187,7 +190,7 @@ public partial class ExploreScreen
 
             bool left = screen.X < LegendQuestGame.ScreenWidth / 2f;
             float x = left ? ArrowInset - nudge : LegendQuestGame.ScreenWidth - ArrowInset + nudge;
-            float y = Math.Clamp(screen.Y, ArrowTop, LegendQuestGame.ScreenHeight - ArrowInset);
+            float y = Math.Clamp(screen.Y, left ? belowCards : ArrowTop, LegendQuestGame.ScreenHeight - ArrowInset);
             spriteBatch.Draw(_markers, new Vector2(MathF.Round(x), MathF.Round(y)), Cell(ArrowColumn, kind), Color.White * alpha,
                 0f, new Vector2(MarkerCell / 2f), ArrowScale, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
         }

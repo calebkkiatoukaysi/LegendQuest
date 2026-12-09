@@ -13,7 +13,7 @@ namespace LegendQuest.Components.Realtime;
 /// Drawn in screen space at head positions from the screen, so they don't scale with the world.
 /// Enemies have a red bar and a soft red name (brighter red if clicking them starts a fight); the
 /// party has green and bone. The target's plate is brighter with gold brackets, and the rest are
-/// slightly faded so it stands out. A downed fighter's bar is grey with DOWN. While Alt is held,
+/// slightly faded so it stands out. A downed fighter's bar is lavender with DOWN. While Alt is held,
 /// the screen passes in HP numbers to show under the bar. The telegraph icon sits above the name
 /// in an orange box that pulses faster as the bar fills.
 /// </remarks>
@@ -31,7 +31,7 @@ public class Nameplates
     private const int WarnHeight = 5;
 
     /// <summary>Opacity of non-target plates.</summary>
-    private const float Others = 0.8f;
+    private const float Others = 0.88f;
 
     /// <summary>Telegraph color, and its pulse rate when the bar is empty and when full.</summary>
     private static readonly Color Warning = new(255, 140, 50);
@@ -41,7 +41,7 @@ public class Nameplates
     /// <summary>Name colors (enemy, and enemy that starts a fight when clicked), and the downed bar color.</summary>
     private static readonly Color FoeName = CombatStyle.FoeLine;
     private static readonly Color HostileName = new(255, 110, 96);
-    private static readonly Color DownBar = new(110, 104, 112);
+    private static readonly Color DownBar = HudKit.DownBar;
 
     private const string Down = "DOWN";
 
