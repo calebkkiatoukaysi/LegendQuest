@@ -182,7 +182,7 @@ public class HudKit
         if (portrait is null) return;
         if (Characters.PlayerPortraits.CastBust(portrait.Id, well.Size) is Texture2D cast) spriteBatch.Draw(cast, well, tint);
         else if (portrait.Art is not null) spriteBatch.Draw(portrait.Art.Portrait(well.Size), well, tint);
-        else if (portrait.Sheet is not null) spriteBatch.Draw(portrait.Sheet, well, CombatArt.FaceOf(portrait.Shape), tint);
+        else if (portrait.Sheet is not null) spriteBatch.Draw(portrait.Sheet, well, CombatArt.FaceOf(portrait.Shape, portrait.Sheet), tint);
     }
 
     /// <summary>Face tint: white normally, grey when down, dark when out of the fight.</summary>

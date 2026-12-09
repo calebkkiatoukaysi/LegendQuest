@@ -60,16 +60,19 @@ public class CombatArt
     public void Condition(SpriteBatch spriteBatch, ConditionId condition, Vector2 at, float scale, float alpha) =>
         spriteBatch.Draw(Conditions, at, CombatIcons.Condition(condition), Color.White * alpha, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-    /// <summary>Returns the face rectangle on a character's sheet.</summary>
-    public static Rectangle FaceOf(WalkerShape shape)
+    /// <summary>Returns the face rectangle on a character's sheet, in the sheet's texels.</summary>
+    /// <param name="shape">The sheet's frame shape.</param>
+    /// <param name="sheet">The sheet. A painted creature's has four texels per art pixel.</param>
+    public static Rectangle FaceOf(WalkerShape shape, Texture2D sheet)
     {
         if (shape.Frame == WalkerShape.Person.Frame) return Bust;
 
+        int texels = WalkerSprite.TexelsOf(sheet, shape);
         int width = (int)shape.Figure.X;
         int height = Math.Min((int)shape.Figure.Y, width * Bust.Height / Bust.Width);
         int left = (int)(shape.Feet.X - shape.Figure.X / 2f);
         int top = (int)(shape.Feet.Y - shape.Figure.Y);
-        return new Rectangle(left, top, width, height);
+        return new Rectangle(left * texels, top * texels, width * texels, height * texels);
     }
 
     /// <summary>Loads one sheet and checks its size.</summary>
