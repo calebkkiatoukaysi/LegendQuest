@@ -35,6 +35,12 @@ public sealed class Painting
     /// <summary>Glint tint, the color of the light they reflect.</summary>
     public Color GlintColour { get; init; } = Color.White;
 
+    /// <summary>Area for the rising sparks or dust, on the front layer. Empty for none.</summary>
+    public Rectangle Motes { get; init; }
+
+    /// <summary>The colour of the rising sparks or dust.</summary>
+    public Color MoteColour { get; init; } = new(255, 183, 87);
+
     /// <summary>Feet positions for the two figures seen from behind: you, then the Soul-Bound. Empty for none.</summary>
     public IReadOnlyList<Vector2> Figures { get; init; } = Array.Empty<Vector2>();
 

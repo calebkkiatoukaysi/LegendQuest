@@ -19,6 +19,39 @@ public static class Paintings
 {
     private static readonly Dictionary<string, Painting> Table = new()
     {
+        ["pier-fire"] = new()
+        {
+            Layers = new[] { ("boards", 0.3f) },
+            Rain = 65,
+            Motes = new Rectangle(224, 81, 20, 29),
+        },
+
+        ["docks-watch"] = new()
+        {
+            Layers = new[] { ("boardwalk", 0.38f) },
+            Water = new Rectangle(11, 178, 100, 42),
+            WaterLayer = "boardwalk",
+            Glints = 8,
+            GlintColour = new Color(255, 219, 160),
+        },
+
+        ["thornbridge-after"] = new()
+        {
+            Layers = new[] { ("camp", 0.32f) },
+            Motes = new Rectangle(92, 125, 24, 33),
+        },
+
+        ["heart-of-thorns"] = new()
+        {
+            Layers = new[] { ("crystal", 0.24f) },
+            Motes = new Rectangle(193, 46, 78, 61),
+            MoteColour = new Color(239, 109, 247),
+            Water = new Rectangle(164, 165, 103, 37),
+            WaterLayer = "crystal",
+            Glints = 6,
+            GlintColour = new Color(154, 198, 248),
+        },
+
         ["greywatch-vigil"] = new()
         {
             Layers = new[] { ("gate", 0.35f) },

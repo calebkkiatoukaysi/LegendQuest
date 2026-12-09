@@ -10,6 +10,10 @@ for source, target in {
     "east-gate-city": "east-gate-city-view",
     "greywatch-vigil": "greywatch-vigil-gate",
     "sunheart-theft": "sunheart-theft-vault",
+    "pier-fire": "pier-fire-boards",
+    "heart-of-thorns": "heart-of-thorns-crystal",
+    "docks-watch": "docks-watch-boardwalk",
+    "thornbridge-after": "thornbridge-after-camp",
 }.items():
     with Image.open(sources / f"{source}.png") as painting:
         # Preserve the ratio and frame the landmarks above the dialogue panel.

@@ -52,6 +52,13 @@ public static partial class PeopleSelfTests
             ("paladin-raise-shield", "fight", "one-hand", 0.21f, 12),
             ("lodge-ranger-rain-of-arrows", "fight-bow", "bow", 0.71f, 11),
             ("lodge-ranger-rain-of-arrows", "fight-bow", "bow", 1.24f, 8),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.31f, 10),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.37f, 9),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.44f, 12),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.47f, 10),
+            ("lodge-ranger-hunters-mark", "fight-bow", "bow", 0.21f, 7),
+            ("wizard-fireball", "fight", "crossbow", 0.76f, 11),
+            ("paladin-raise-shield", "fight-bow", "bow", 0.21f, 8),
         };
         foreach (var (skill, set, weapon, time, expected) in checks)
         {

@@ -64,7 +64,7 @@ The second pass of the creation screen starts with the name field empty, and won
 ! backdrop pier-memory
 NARRATOR: You were eight. A squall came in off the reef and turned your boat over.
 NARRATOR: The grown-ups on the pier were still arguing about rope when {sb} jumped in.
-! backdrop pier-fire
+! fade out 0.45 · backdrop pier-fire · fade in 0.65
 CORRA: Well. Now you've got each other.
 ?
   1. {sb} never once let me quit.  ~ bond +5
@@ -190,7 +190,9 @@ SB (cold): That's what they always say. Only coin. Only the nets. Only a tax.
 SB (smile) [breathing out]: Right. Sorry. Old ghosts.  → hale
 #kicked NARRATOR: {sb} puts a boot on Grell's chest and shoves him off the pier. He comes up spitting.  ~ set grell-gone  → hale
 #watch SB: The Watch. Fine. Let's see what the Watch is worth here.  → hale
-#hale NARRATOR: Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.  ~ set grell-gone
+#hale ! fade out 0.3 · backdrop docks-watch · fade in 0.55
+NARRATOR: Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.  ~ set grell-gone
+! fade out 0.3 · backdrop off · fade in 0.45 · anim hale talk-open
 HALE: Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?
 YOU: {name}. And {sb}. We came in on the Gull's Wager.
 HALE (tired): Then welcome to Questeria. I'm short of men. Half the Watch went east to Greywatch and the Low Ring's noticed.
@@ -288,9 +290,10 @@ SB [low]: An army. Coming here. And the palace is planning a festival.  ~ object
 The game calls this `a1-c2-02-thornmother-after`, the scene the Thornmother's fight plays when it's won, and ids don't change.
 
 ```
-! anim sera kneel
+! anim sera kneel · fade out 0.35 · backdrop heart-of-thorns · fade in 0.55
 SERA: If we break it, the rot goes into the stream all at once. Everything downstream drinks it.
 SERA: If I draw it out slowly, it takes two days. Maybe three.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB: Two days of wolves eating woodcutters. Break it now and clean the stream after.
 ?
   1. Sera's way. We purify it.  ~ affinity-sera +5 · set crystal-purified  → purify
@@ -397,7 +400,9 @@ Barks in the raid:
 #### script a1-c3-02-raid-after
 
 ```
+! fade out 0.4 · backdrop thornbridge-after · fade in 0.65
 NARRATOR: The Watch comes out of the gate as the last of the Hollowed falls.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB (angry): You stood on your wall and watched.
 BRISK: We had orders—
 SB: Say "orders" one more time.

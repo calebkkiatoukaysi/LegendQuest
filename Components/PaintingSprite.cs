@@ -123,7 +123,13 @@ public class PaintingSprite
         {
             var layers = new List<(string, Texture2D, float)>();
             foreach ((string layer, float depth) in Paintings.Get(id).Layers)
-                layers.Add((layer, content.Load<Texture2D>("Paintings/" + id + "-" + layer), depth));
+            {
+                string asset = $"Paintings/{id}-{layer}";
+                Texture2D texture = content.Load<Texture2D>(asset);
+                if (texture.Width != CanvasWidth || texture.Height != CanvasHeight)
+                    throw new InvalidOperationException($"{asset} must be {CanvasWidth}x{CanvasHeight}, got {texture.Width}x{texture.Height}.");
+                layers.Add((layer, texture, depth));
+            }
             _loaded[id] = layers;
         }
         _weather = content.Load<Texture2D>("Paintings/weather");
@@ -190,6 +196,7 @@ public class PaintingSprite
             if (name == painting.WaterLayer) DrawGlints(spriteBatch, painting, depth, alpha);
             if (name == painting.FiguresLayer) DrawFigures(spriteBatch, id, painting, depth, alpha);
             if (name == painting.LanternLayer) DrawLantern(spriteBatch, painting, depth, alpha);
+            if (i == layers.Count - 1 && !painting.Motes.IsEmpty) DrawMotes(spriteBatch, painting, depth, alpha);
         }
 
         DrawRain(spriteBatch, painting, lightning, alpha);
@@ -261,6 +268,24 @@ public class PaintingSprite
             var at = new Vector2(water.Left + Hash(i, round, GlintSeed + 1) * water.Width - GlintCell / 2,
                 water.Top + Hash(i, round, GlintSeed + 2) * water.Height - GlintCell / 2);
             DrawArt(spriteBatch, _glint, new Rectangle(frame * GlintCell, 0, GlintCell, GlintCell), at, depth, painting.GlintColour * (strength * alpha));
+        }
+    }
+
+    /// <summary>Rising points of light. Each stays aligned to the art pixel grid as the layer sways.</summary>
+    private void DrawMotes(SpriteBatch spriteBatch, Painting painting, float depth, float alpha)
+    {
+        Rectangle area = painting.Motes;
+        const int seed = 83;
+        for (int i = 0; i < 14; i++)
+        {
+            float cycle = _clock / (1.8f + Hash(i, 0, seed)) + Hash(i, 1, seed);
+            int turn = (int)cycle;
+            float life = cycle - turn;
+            float x = area.Left + Hash(i, turn, seed + 1) * (area.Width - 6)
+                + 3 + 3 * MathF.Sin(life * MathHelper.TwoPi);
+            float y = area.Bottom - life * area.Height;
+            float glow = MathF.Sin(life * MathF.PI) * (0.4f + Hash(i, turn, seed + 2) * 0.4f);
+            DrawArt(spriteBatch, _weather, FlashCell, new Vector2(x, y), depth, painting.MoteColour * (glow * alpha));
         }
     }
 

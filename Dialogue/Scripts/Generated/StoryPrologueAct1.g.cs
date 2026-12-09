@@ -69,7 +69,8 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "corra", Line = "Well. Now you've got each other.",
-                Cues = new[] { StageCue.Backdrop("pier-fire") },
+                Cues = new[] { StageCue.Fade("out", "0.45"), StageCue.Backdrop("pier-fire"), StageCue.Fade("in", "0.65") },
+                Painting = "pier-fire",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "{sb} never once let me quit.", Effects = new[] { DialogueEffect.Add("bond", 5) } },
@@ -288,8 +289,14 @@ public static class StoryPrologueAct1
             {
                 Id = "hale", Speaker = Speakers.Narrator, Line = "Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.",
                 Effects = new[] { DialogueEffect.Set("grell-gone") },
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("docks-watch"), StageCue.Fade("in", "0.55") },
+                Painting = "docks-watch",
             },
-            new() { Speaker = "hale", Line = "Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?" },
+            new()
+            {
+                Speaker = "hale", Line = "Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45"), StageCue.Anim("hale", "talk-open") },
+            },
             new() { Speaker = Origins.You, Line = "{name}. And {sb}. We came in on the Gull's Wager." },
             new()
             {
@@ -474,12 +481,20 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "sera", Line = "If we break it, the rot goes into the stream all at once. Everything downstream drinks it.",
-                Cues = new[] { StageCue.Anim("sera", "kneel") },
+                Cues = new[]
+                {
+                    StageCue.Anim("sera", "kneel"),
+                    StageCue.Fade("out", "0.35"),
+                    StageCue.Backdrop("heart-of-thorns"),
+                    StageCue.Fade("in", "0.55"),
+                },
+                Painting = "heart-of-thorns",
             },
-            new() { Speaker = "sera", Line = "If I draw it out slowly, it takes two days. Maybe three." },
+            new() { Speaker = "sera", Line = "If I draw it out slowly, it takes two days. Maybe three.", Painting = "heart-of-thorns" },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "Two days of wolves eating woodcutters. Break it now and clean the stream after.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
                 Options = new DialogueOption[]
                 {
                     new()
@@ -721,8 +736,17 @@ public static class StoryPrologueAct1
         Id = "a1-c3-02-raid-after", Map = "thornbridge",
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = Speakers.Narrator, Line = "The Watch comes out of the gate as the last of the Hollowed falls." },
-            new() { Speaker = Origins.SoulBound, Expression = "angry", Line = "You stood on your wall and watched." },
+            new()
+            {
+                Speaker = Speakers.Narrator, Line = "The Watch comes out of the gate as the last of the Hollowed falls.",
+                Cues = new[] { StageCue.Fade("out", "0.4"), StageCue.Backdrop("thornbridge-after"), StageCue.Fade("in", "0.65") },
+                Painting = "thornbridge-after",
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Expression = "angry", Line = "You stood on your wall and watched.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
+            },
             new() { Speaker = "brisk", Line = "We had orders—" },
             new()
             {

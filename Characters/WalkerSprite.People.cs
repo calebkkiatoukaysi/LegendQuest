@@ -130,17 +130,18 @@ public partial class WalkerSprite
         if (name.StartsWith("victory", StringComparison.Ordinal) || name is "cheer" or "clap" or "dance" or "crown-self") return PVictory;
         if (IsTalk(name)) return PTalk;
         if (set == "fight-bow" && weapon == "bow" && BowFrame(clip, name, t, length) is int bow) return bow;
-        if (weapon == "crossbow" && clip.IsAction && clip.FirstEvent(MotionEvent.Release) is float shot)
+        if (weapon == "crossbow" && name.StartsWith("auto-crossbow-", StringComparison.Ordinal)
+            && clip.FirstEvent(MotionEvent.Release) is float shot)
             return AfterRecovery(clip, t, length) ? PReady : t < shot ? PWindUp : PStrike;
         if (name.StartsWith("windup", StringComparison.Ordinal) || name.StartsWith("telegraph", StringComparison.Ordinal)) return PWindUp;
         if (name is "cast" or "channel" or "chant" or "heal" or "drain" or "mend") return PSpecial;
         if (clip.IsAction || name is "throw-combat" or "pommel-strike" or "tackle")
-            return ActionFrame(clip, name, t, length);
+            return ActionFrame(clip, name, t, length, set == "fight-bow");
         return null;
     }
 
     /// <summary>Plays the painted poses around the rig's authored hit, release and recovery cues.</summary>
-    private static int ActionFrame(Clip clip, string name, float t, float length)
+    private static int ActionFrame(Clip clip, string name, float t, float length, bool bowSet)
     {
         float? hit = clip.FirstEvent(MotionEvent.Hit);
         float? release = clip.FirstEvent(MotionEvent.Release);
@@ -159,10 +160,16 @@ public partial class WalkerSprite
         float impact = release ?? hit ?? effect ?? length * 0.4f;
         if (AfterRecovery(clip, t, length)) return PReady;
 
-        if (guard) return t < impact ? PWindUp : PBlock;
+        if (guard) return bowSet ? PReady : t < impact ? PWindUp : PBlock;
         bool cast = gathersMagic || (release.HasValue && !hit.HasValue
             && (name.StartsWith("skill-", StringComparison.Ordinal) || name.StartsWith("foe-", StringComparison.Ordinal)));
-        if (cast) return t < impact ? PWindUp : PSpecial;
+        if (cast)
+        {
+            // On a bow strip "special" is an overhead shot. Keep the bow down
+            // when the action is a spell, a shout or a command to the hawk.
+            if (bowSet) return t < impact ? PReady : PTalk;
+            return t < impact ? PWindUp : PSpecial;
+        }
 
         float previousHit = float.NegativeInfinity;
         foreach (MotionEvent cue in clip.Events)
@@ -193,14 +200,26 @@ public partial class WalkerSprite
         const int Draw = PWindUp, Loose = PStrike, Volley = PSpecial, FullDraw = PBlock;
         if (name == "loose-bow") return Loose;
         if (name is "draw-bow" || name.StartsWith("telegraph", StringComparison.Ordinal)) return t < length * 0.6f ? Draw : FullDraw;
-        if (!clip.IsAction && !name.StartsWith("skill-", StringComparison.Ordinal)) return null;
-        float? release = clip.FirstEvent(MotionEvent.Release) ?? clip.FirstEvent(MotionEvent.Fx);
-        if (release is not float r) return null;
-        bool high = name.Contains("volley", StringComparison.Ordinal) || name.Contains("rain-of-arrows", StringComparison.Ordinal);
+        bool high = name == "skill-lodge-ranger-rain-of-arrows";
+        if (!high && name != "skill-lodge-ranger-volley" && !name.StartsWith("auto-bow-", StringComparison.Ordinal))
+            return null;
         if (AfterRecovery(clip, t, length)) return PReady;
-        if (t < r * 0.6f) return Draw;
-        if (t < r) return high ? Volley : FullDraw;
-        return high ? Volley : Loose;
+
+        float previous = 0f;
+        foreach (MotionEvent cue in clip.Events)
+        {
+            if (cue.Name != MotionEvent.Release) continue;
+            if (t < cue.Time)
+            {
+                // Leave each arrow visible briefly, then nock and draw the next.
+                float gap = cue.Time - previous;
+                if (previous > 0f && t - previous < gap * 0.25f) return Loose;
+                if (t - previous < gap * 0.6f) return Draw;
+                return high ? Volley : FullDraw;
+            }
+            previous = cue.Time;
+        }
+        return previous == 0f ? null : high ? Volley : Loose;
     }
 
     /// <summary>Standing: stand and breathe in turn, slowly. In a fight with no clip saying otherwise, the ready stance.</summary>
