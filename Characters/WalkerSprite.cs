@@ -277,8 +277,9 @@ public partial class WalkerSprite
     public bool HasPoses => Sheet is not null && Sheet.Width >= (1 + WalkFrames + Poses) * Shape.Frame.X * SheetTexels;
 
     /// <summary>
-    /// Sheet texels per shape art pixel: 1 for the old sheets, 2 for creatures cut at the kit's finer
-    /// pixel (tools/pixel/cut_creature.py). Worked out from the sheet height, which is always four rows.
+    /// Sheet texels per shape art pixel: 1 for the old sheets, 4 for the painted creatures
+    /// (tools/pixel/cut_creature.py), which is one texel per screen pixel in a room. Worked out from
+    /// the sheet height, which is always four rows.
     /// </summary>
     private int SheetTexels => Sheet is null ? 1 : Math.Max(1, Sheet.Height / (Rows * Shape.Frame.Y));
 

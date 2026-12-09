@@ -11,9 +11,10 @@ namespace LegendQuest.Characters;
 /// <remarks>
 /// Each sheet is Content/Creatures/(id).png with the usual layout (ten columns, four facing rows)
 /// but its own frame size, feet centered at the bottom, two pixels up. The sea-wraith, gloomfang,
-/// Thornmother and vault construct are cut by tools/pixel/cut_creature.py at two texels per art
-/// pixel. The Hollowed are drawn by tools/generate_creatures.py and use a person's shape. For now
-/// they stand around and stroll like townsfolk.
+/// Thornmother and vault construct are cut by tools/pixel/cut_creature.py at four texels per art
+/// pixel, which is one texel per screen pixel in a room, like the people's sheets. The Hollowed are
+/// drawn by tools/generate_creatures.py and use a person's shape. For now they stand around and
+/// stroll like townsfolk.
 /// </remarks>
 public static class Creatures
 {
