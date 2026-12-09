@@ -269,6 +269,14 @@ public partial class WalkerSprite
         if (left) origin.X = sheet.Frame.X - origin.X;
         SpriteEffects flip = left ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         Vector2 scale = new Vector2(PeopleArt.TexelSize) * SquashNow;
+        // Painted sheets hold one ready pose. Let it breathe on the class clip's
+        // clock, anchored at the boots. Share the scale with weapons and flashes.
+        if (frame == PReady && CurrentClip(out Clip ready, out float elapsed)
+            && Bare(ready.Name).StartsWith("ready", StringComparison.Ordinal) && ready.Length > 0f)
+        {
+            float cycle = 0.5f - 0.5f * MathF.Cos(MathHelper.TwoPi * elapsed / ready.Length);
+            scale.Y *= 1f + 0.025f * cycle;
+        }
         if (turn < 1f) scale.X *= MathF.Max(0.2f, MathF.Abs(MathF.Cos(turn * MathF.PI)));
         // With a weapon to draw, the body comes from the sheet without it.
         bool drawsWeapon = sheet.Bare is not null;

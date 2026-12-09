@@ -568,6 +568,7 @@ The end of what's built. Chapter 5's caravan isn't in the game yet, so this clos
 #### script a1-c4-gate · map `questeria` · trigger at the east gate · needs `a1-c4` · unless `a1-c4-gate`
 
 ```
+! fade out 0.5 · backdrop east-gate-dawn · fade in 0.8
 NARRATOR: Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.
 BRANNOCK: Told you. Not sober. Not even a little.
 SB (smile): Greywatch, then. Somebody up there is still waiting on a relief.
@@ -575,7 +576,9 @@ SB: This time it's coming.
 ?
   1. Let's go.  → go
   2. One last look at the city first.  → look
+! fade out 0.35 · backdrop east-gate-city · fade in 0.55
 #look NARRATOR: Questeria shines behind you, white stone and gold in the early light.  → go
+! fade out 0.35 · backdrop east-gate-dawn · fade in 0.55
 #go CHAPTER: Act 1  ·  To be continued  ~ set a1-c4-gate · objective "Chapter 5 is next. Finish your side quests (J)"
 ```
 

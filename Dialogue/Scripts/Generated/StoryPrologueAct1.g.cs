@@ -1065,23 +1065,41 @@ public static class StoryPrologueAct1
         Id = "a1-c4-gate", Map = "questeria", Needs = new[] { "a1-c4" }, Unless = new[] { "a1-c4-gate" },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford." },
-            new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little." },
-            new() { Speaker = Origins.SoulBound, Expression = "smile", Line = "Greywatch, then. Somebody up there is still waiting on a relief." },
+            new()
+            {
+                Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.",
+                Cues = new[] { StageCue.Fade("out", "0.5"), StageCue.Backdrop("east-gate-dawn"), StageCue.Fade("in", "0.8") },
+                Painting = "east-gate-dawn",
+            },
+            new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little.", Painting = "east-gate-dawn" },
+            new()
+            {
+                Speaker = Origins.SoulBound, Expression = "smile", Line = "Greywatch, then. Somebody up there is still waiting on a relief.",
+                Painting = "east-gate-dawn",
+            },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "This time it's coming.",
+                Painting = "east-gate-dawn",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "Let's go.", Next = "go" },
                     new() { Text = "One last look at the city first.", Next = "look" },
                 },
             },
-            new() { Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light.", Next = "go" },
+            new()
+            {
+                Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light.",
+                Next = "go",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("east-gate-city"), StageCue.Fade("in", "0.55") },
+                Painting = "east-gate-city",
+            },
             new()
             {
                 Id = "go", Speaker = Speakers.Chapter, Line = "Act 1  ·  To be continued",
                 Effects = new[] { DialogueEffect.Set("a1-c4-gate"), DialogueEffect.Objective("Chapter 5 is next. Finish your side quests (J)") },
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("east-gate-dawn"), StageCue.Fade("in", "0.55") },
+                Painting = "east-gate-dawn",
             },
         },
     };

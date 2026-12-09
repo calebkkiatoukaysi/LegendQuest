@@ -19,6 +19,16 @@ public static class Paintings
 {
     private static readonly Dictionary<string, Painting> Table = new()
     {
+        ["east-gate-dawn"] = new()
+        {
+            Layers = new[] { ("road", 0.3f) },
+        },
+
+        ["east-gate-city"] = new()
+        {
+            Layers = new[] { ("view", 0.25f) },
+        },
+
         // P-03: the pier in the storm where you met, a boat capsized, a child running for the end of the
         // pier. Rain, lightning out at sea on the right, and the lantern swinging.
         ["pier-memory"] = new()
