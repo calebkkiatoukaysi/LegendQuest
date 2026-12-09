@@ -19,6 +19,16 @@ public static class Paintings
 {
     private static readonly Dictionary<string, Painting> Table = new()
     {
+        ["greywatch-vigil"] = new()
+        {
+            Layers = new[] { ("gate", 0.35f) },
+        },
+
+        ["sunheart-theft"] = new()
+        {
+            Layers = new[] { ("vault", 0.2f) },
+        },
+
         ["east-gate-dawn"] = new()
         {
             Layers = new[] { ("road", 0.3f) },

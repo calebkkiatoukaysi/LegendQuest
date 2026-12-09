@@ -1848,6 +1848,32 @@
 /processorParam:Version=3.8.5.1
 /build:Paintings/east-gate-dawn-road.png
 
+#begin Paintings/greywatch-vigil-gate.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Paintings/greywatch-vigil-gate.png
+
+#begin Paintings/sunheart-theft-vault.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Paintings/sunheart-theft-vault.png
+
 #begin Paintings/east-gate-city-view.png
 /importer:TextureImporter
 /processor:TextureProcessor

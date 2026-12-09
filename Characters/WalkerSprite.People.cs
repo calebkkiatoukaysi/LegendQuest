@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Characters.Motion;
+using MotionEvent = LegendQuest.Characters.ClipEvent;
 
 namespace LegendQuest.Characters;
 
@@ -121,7 +122,7 @@ public partial class WalkerSprite
         if (name is "walk" or "march-in-place") return Stride(clip, t, false);
         if (name is "jog" or "run") return Stride(clip, t, true);
         if (name.StartsWith("ready", StringComparison.Ordinal) || name == "dodge") return PReady;
-        if (name == "block" || name.Contains("shield-wall", StringComparison.Ordinal) || name.Contains("raise-shield", StringComparison.Ordinal)) return PBlock;
+        if (name == "block") return PBlock;
         if (name.StartsWith("hurt", StringComparison.Ordinal) || name is "stagger" or "grabbed" or "tackled" or "frozen" or "touch-burn") return PHurt;
         if (name is "die" or "collapse" or "fall" or "knockdown") return t < length * 0.3f ? PHurt : PDown;
         if (name is "downed" or "slump" or "fall-kneel") return PDown;
@@ -129,20 +130,58 @@ public partial class WalkerSprite
         if (name.StartsWith("victory", StringComparison.Ordinal) || name is "cheer" or "clap" or "dance" or "crown-self") return PVictory;
         if (IsTalk(name)) return PTalk;
         if (set == "fight-bow" && weapon == "bow" && BowFrame(clip, name, t, length) is int bow) return bow;
-        if (weapon == "crossbow" && clip.IsAction && clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) is float shot)
-            return t < shot ? PWindUp : PStrike;
+        if (weapon == "crossbow" && clip.IsAction && clip.FirstEvent(MotionEvent.Release) is float shot)
+            return AfterRecovery(clip, t, length) ? PReady : t < shot ? PWindUp : PStrike;
         if (name.StartsWith("windup", StringComparison.Ordinal) || name.StartsWith("telegraph", StringComparison.Ordinal)) return PWindUp;
         if (name is "cast" or "channel" or "chant" or "heal" or "drain" or "mend") return PSpecial;
         if (clip.IsAction || name is "throw-combat" or "pommel-strike" or "tackle")
-        {
-            float? hit = clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Hit);
-            float? cast = clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) ?? clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Fx);
-            bool skill = name.StartsWith("skill-", StringComparison.Ordinal) || name.StartsWith("foe-", StringComparison.Ordinal);
-            if (skill && cast is float c) return t < c * 0.6f ? PWindUp : PSpecial;
-            return t < (hit ?? length * 0.4f) ? PWindUp : PStrike;
-        }
+            return ActionFrame(clip, name, t, length);
         return null;
     }
+
+    /// <summary>Plays the painted poses around the rig's authored hit, release and recovery cues.</summary>
+    private static int ActionFrame(Clip clip, string name, float t, float length)
+    {
+        float? hit = clip.FirstEvent(MotionEvent.Hit);
+        float? release = clip.FirstEvent(MotionEvent.Release);
+        bool guard = name.Contains("shield-wall", StringComparison.Ordinal)
+            || name.EndsWith("raise-shield", StringComparison.Ordinal)
+            || name is "skill-bulwark-hold" or "skill-watchblade-hold-the-line";
+        bool gathersMagic = false;
+        float? effect = null;
+        foreach (MotionEvent cue in clip.Events)
+        {
+            if (cue.Name != MotionEvent.Fx) continue;
+            if (cue.Arg is "glow-hands" or "glow-hand") gathersMagic = true;
+            if (cue.Time > 0f && effect is null) effect = cue.Time;
+        }
+
+        float impact = release ?? hit ?? effect ?? length * 0.4f;
+        if (AfterRecovery(clip, t, length)) return PReady;
+
+        if (guard) return t < impact ? PWindUp : PBlock;
+        bool cast = gathersMagic || (release.HasValue && !hit.HasValue
+            && (name.StartsWith("skill-", StringComparison.Ordinal) || name.StartsWith("foe-", StringComparison.Ordinal)));
+        if (cast) return t < impact ? PWindUp : PSpecial;
+
+        float previousHit = float.NegativeInfinity;
+        foreach (MotionEvent cue in clip.Events)
+        {
+            if (cue.Name != MotionEvent.Hit) continue;
+            if (t < cue.Time)
+            {
+                // Between hits, hold impact briefly and then wind up for the next blow.
+                float betweenHits = cue.Time - previousHit;
+                return t - previousHit < MathF.Min(0.12f, betweenHits * 0.5f) ? PStrike : PWindUp;
+            }
+            previousHit = cue.Time;
+        }
+        return t < impact && float.IsNegativeInfinity(previousHit) ? PWindUp : PStrike;
+    }
+
+    private static bool AfterRecovery(Clip clip, float t, float length) =>
+        !clip.Loop && clip.FirstEvent("recover") is float recover && recover < length
+        && t >= recover + (length - recover) * 0.4f;
 
     /// <summary>
     /// A bow move on the bow set: draw, then full draw until the arrow leaves, then loose. A volley
@@ -155,9 +194,10 @@ public partial class WalkerSprite
         if (name == "loose-bow") return Loose;
         if (name is "draw-bow" || name.StartsWith("telegraph", StringComparison.Ordinal)) return t < length * 0.6f ? Draw : FullDraw;
         if (!clip.IsAction && !name.StartsWith("skill-", StringComparison.Ordinal)) return null;
-        float? release = clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) ?? clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Fx);
+        float? release = clip.FirstEvent(MotionEvent.Release) ?? clip.FirstEvent(MotionEvent.Fx);
         if (release is not float r) return null;
         bool high = name.Contains("volley", StringComparison.Ordinal) || name.Contains("rain-of-arrows", StringComparison.Ordinal);
+        if (AfterRecovery(clip, t, length)) return PReady;
         if (t < r * 0.6f) return Draw;
         if (t < r) return high ? Volley : FullDraw;
         return high ? Volley : Loose;

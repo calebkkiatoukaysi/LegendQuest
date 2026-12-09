@@ -432,9 +432,12 @@ As built.
 ```
 {if !a1-c4-00} CHAPTER: Chapter 4  ·  The Sunheart
 ELARA: Sit. Don't bow, people are watching. You're the two from Thornbridge.
+! fade out 0.4 · backdrop sunheart-theft · fade in 0.65
 ELARA: Three nights ago someone got into the Old Crown Vault under the city and took the Sunheart. It powers the old ward-walls. Without it, the walls are just walls.
 ELARA: My father wants it kept quiet. I want it back before anyone outside this booth knows it's gone.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB: Why us? You've got guards.
+! anim elara talk-open
 ELARA: I've got guards. I don't know which of them took it.  ~ set a1-c4-01 · objective "Find the Sunheart in the Old Crown Vault, below the Sunspire"
 ```
 
@@ -546,8 +549,11 @@ CRANE: Not yet.  ~ ambition +5 · set crane-contact · set a1-c4-04
 BRANNOCK: If the king sent you, tell him I'm busy. If you're buying, sit down.
 SB: Greywatch Pass. Dawn. The king says you know it.
 BRANNOCK: Greywatch.
+! fade out 0.45 · backdrop greywatch-vigil · fade in 0.7
 BRANNOCK: I held the inner gate there in the last war. Six days, forty men, waiting on a relief everyone swore was coming.
 BRANNOCK: The gate held. The men didn't.
+! fade out 0.35 · backdrop off · fade in 0.55 · anim brannock sigh
+BRANNOCK: I still count them when I can't sleep.
 ?
   1. Then come and make sure it doesn't happen again.  ~ affinity-brannock +3  → join
   2. Stay and drink, then. We'll manage.  → manage

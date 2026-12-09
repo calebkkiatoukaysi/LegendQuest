@@ -8,6 +8,8 @@ paintings = root / "Content/Paintings"
 for source, target in {
     "east-gate-dawn": "east-gate-dawn-road",
     "east-gate-city": "east-gate-city-view",
+    "greywatch-vigil": "greywatch-vigil-gate",
+    "sunheart-theft": "sunheart-theft-vault",
 }.items():
     with Image.open(sources / f"{source}.png") as painting:
         # Preserve the ratio and frame the landmarks above the dialogue panel.

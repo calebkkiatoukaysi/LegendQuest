@@ -777,13 +777,24 @@ public static class StoryPrologueAct1
             {
                 Speaker = "elara",
                 Line = "Three nights ago someone got into the Old Crown Vault under the city and took the Sunheart. It powers the old ward-walls. Without it, the walls are just walls.",
+                Cues = new[] { StageCue.Fade("out", "0.4"), StageCue.Backdrop("sunheart-theft"), StageCue.Fade("in", "0.65") },
+                Painting = "sunheart-theft",
             },
-            new() { Speaker = "elara", Line = "My father wants it kept quiet. I want it back before anyone outside this booth knows it's gone." },
-            new() { Speaker = Origins.SoulBound, Line = "Why us? You've got guards." },
+            new()
+            {
+                Speaker = "elara", Line = "My father wants it kept quiet. I want it back before anyone outside this booth knows it's gone.",
+                Painting = "sunheart-theft",
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "Why us? You've got guards.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
+            },
             new()
             {
                 Speaker = "elara", Line = "I've got guards. I don't know which of them took it.",
                 Effects = new[] { DialogueEffect.Set("a1-c4-01"), DialogueEffect.Objective("Find the Sunheart in the Old Crown Vault, below the Sunspire") },
+                Cues = new[] { StageCue.Anim("elara", "talk-open") },
             },
         },
     };
@@ -1014,10 +1025,14 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "brannock", Line = "I held the inner gate there in the last war. Six days, forty men, waiting on a relief everyone swore was coming.",
+                Cues = new[] { StageCue.Fade("out", "0.45"), StageCue.Backdrop("greywatch-vigil"), StageCue.Fade("in", "0.7") },
+                Painting = "greywatch-vigil",
             },
+            new() { Speaker = "brannock", Line = "The gate held. The men didn't.", Painting = "greywatch-vigil" },
             new()
             {
-                Speaker = "brannock", Line = "The gate held. The men didn't.",
+                Speaker = "brannock", Line = "I still count them when I can't sleep.",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.55"), StageCue.Anim("brannock", "sigh") },
                 Options = new DialogueOption[]
                 {
                     new()
