@@ -25,8 +25,8 @@ namespace LegendQuest.Characters;
 /// right (SideOnly). The sheets keep all four rows, but up and down are never used.
 /// <para>
 /// Someone with an imported picture (Art, from ImportedArt) is drawn with it instead of a sheet
-/// frame, mirrored to face left, and animated with transforms where a sheet has frames: a slow
-/// breath, a bob and lean when walking, leaning forward to strike, back to wind up, cast or get
+/// frame, mirrored to face left, and animated with transforms where a sheet has frames: a bob
+/// and lean when walking, leaning forward to strike, back to wind up, cast or get
 /// hit, and lying down when Downed. Play, Nudge, Flash and Opacity work the same, so fights and
 /// scenes don't need to know which kind it is. The click box, shadow and height come from the
 /// picture (Figure, ShadowSize and Size).
@@ -63,12 +63,8 @@ public partial class WalkerSprite
     private static readonly Color ShadowColor = new Color(0, 0, 0) * 0.5f;
 
 
-    /// <summary>An imported picture's breathing: how much taller it gets at the top of a breath, and breath length in seconds.</summary>
-    private const float Breath = 0.012f;
-    private const float BreathSeconds = 3.4f;
-
     /// <summary>
-    /// A parts figure plays clips (ClipLibrary) on its skeleton: idle breathes, moving jogs (party
+    /// A parts figure plays clips (ClipLibrary) on its skeleton: idle stands still, moving jogs (party
     /// pace) or walks when slower (a stroll), each fighting pose plays its move for the weapon held, and
     /// cutscenes can play any clip by name (PlayClip). In a fight, idle is the ready stance.
     /// </summary>
@@ -91,9 +87,6 @@ public partial class WalkerSprite
     /// <summary>Near hand glow while casting: its color, and its size relative to the figure's height.</summary>
     private static readonly Color CastGlow = new(255, 226, 150);
     private const float CastGlowSize = 0.28f;
-
-    /// <summary>Breath offset between each new walker and the last, as a share of a breath, so a crowd doesn't breathe in sync.</summary>
-    private const float BreathSpacing = 0.618034f;
 
     /// <summary>An imported picture walking: bob height between footfalls in world pixels, and forward lean and side sway in radians.</summary>
     private const float WalkBob = 1.25f;
@@ -125,9 +118,6 @@ public partial class WalkerSprite
 
     /// <summary>Weapon smear: how much longer the weapon is drawn along its blade at the fastest point of a trail window, and the rotation speed (degrees per second) that counts as fastest.</summary>
     private const float SmearMost = 0.45f, SmearFull = 1400f;
-
-    /// <summary>Walkers made so far, for picking the next one's breath offset.</summary>
-    private static int _made;
 
     private Texture2D _shadow;
     private float _clock;
@@ -214,9 +204,6 @@ public partial class WalkerSprite
     private bool _clipSteps;
     private Vector2[] _joints, _at;
     private readonly List<ImportedFigure.Piece> _order = new();
-
-    /// <summary>How far through a breath an imported picture is, in seconds.</summary>
-    private float _breath = _made++ * BreathSpacing % 1f * BreathSeconds;
 
     /// <summary>The pixel look's sprite frame and what it last drew: the figure, clip and step, the beat, and the squash, swings and smear at the time.</summary>
     private PixelPoser _poser;
@@ -790,15 +777,13 @@ public partial class WalkerSprite
             spriteBatch.Draw(white, feet, source, overlay, lean, origin, squash, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep / 2f));
     }
 
-    /// <summary>Pose for a figure without clips from its current move (CreatureMotion), or breathing if it has none.</summary>
+    /// <summary>Pose for a figure without clips from its current move (CreatureMotion), or at rest if it has none.</summary>
     private CreaturePose CreaturePoseNow()
     {
-        if (_move is not null) return CreatureMotion.Pose(_moveKind, _moveTime, _move.Length, _breath);
-        if (_pose == WalkerPose.None && !IsWalking) return CreatureMotion.Pose(CreatureMotion.Move.Idle, 0f, 1f, _breath);
-        return CreaturePose.Rest;
+        return _move is not null ? CreatureMotion.Pose(_moveKind, _moveTime, _move.Length) : CreaturePose.Rest;
     }
 
-    /// <summary>Draws the imported picture at the feet: mirrored facing left, breathing, bobbing and leaning when walking, leaning into its pose, and lying back as it falls.</summary>
+    /// <summary>Draws the imported picture at the feet: mirrored facing left, bobbing and leaning when walking, leaning into its pose, and lying back as it falls.</summary>
     /// <param name="spriteBatch">The SpriteBatch to draw with, in world space. Point-sampled.</param>
     /// <param name="feet">Feet position, snapped to screen pixels.</param>
     /// <param name="pixel">One screen pixel in world pixels, for snapping the bob and lift.</param>
@@ -813,7 +798,7 @@ public partial class WalkerSprite
         float stride = _clock / (StepTime * WalkFrames) * MathHelper.TwoPi;
         float bob = IsWalking ? WalkBob * MathF.Abs(MathF.Sin(stride)) : 0f;
         float lean = _lean + posed.Lean + (IsWalking ? WalkLean + WalkSway * MathF.Sin(stride) : 0f);
-        float stretch = MathHelper.Lerp(1f + _stretch + Breath * MathF.Sin(_breath / BreathSeconds * MathHelper.TwoPi), 1f, fall);
+        float stretch = MathHelper.Lerp(1f + _stretch, 1f, fall);
         float rotation = (left ? -1f : 1f) * MathHelper.Lerp(lean, -MathHelper.PiOver2, fall);
         ImportedFigure body = Body;
         float rest = fall * MathF.Min(body.Feet.X, body.Picture.Height * LyingRest) * ImportedFigure.Texel;
@@ -1107,7 +1092,7 @@ public partial class WalkerSprite
         if (_glow <= 0.01f) return;
         int hand = skeleton.IndexOf("hand_near");
         if (hand < 0) return;
-        float size = body.Size.Y * CastGlowSize * (0.85f + 0.15f * MathF.Sin(_breath * 9f));
+        float size = body.Size.Y * CastGlowSize * (0.85f + 0.15f * MathF.Sin(_posedClock * 9f));
         spriteBatch.Draw(_shadow, place(_at[hand]), null, CastGlow * (_glow * 0.75f * Opacity), 0f, new Vector2(_shadow.Width, _shadow.Height) / 2f,
             size / _shadow.Width, SpriteEffects.None, MathF.Max(0f, layerDepth - PieceStep));
     }
@@ -1233,8 +1218,8 @@ public partial class WalkerSprite
             ?? ClipLibrary.Get($"ready-{WeaponKind}", body.Base)
             ?? ClipLibrary.Get(ReadyClip, body.Base) : null) ?? ClipLibrary.Get(IdleClip, body.Base);
 
-        // A moving clip plays at their actual pace so the feet stay planted.
-        float pace = 1f;
+        // A moving clip plays at their actual pace so the feet stay planted. Idle holds its first pose: nobody breathes.
+        float pace = clip is not null && Bare(clip.Name) == IdleClip ? 0f : 1f;
         if (clip is { Speed: > 0f } && _groundSpeed > InPlace && body.RigPx > 0f)
             pace = Math.Clamp(_groundSpeed / (clip.Speed * body.RigPx * ImportedFigure.Texel), MinPace, MaxPace);
         if (clip == _move) pace = _moveSpeed;
@@ -1387,11 +1372,10 @@ public partial class WalkerSprite
         return false;
     }
 
-    /// <summary>Breathes, and eases an imported picture's lean and stretch toward its pose, and down to lying when Downed or back up when not.</summary>
+    /// <summary>Eases an imported picture's lean and stretch toward its pose, and down to lying when Downed or back up when not.</summary>
     /// <param name="seconds">Time since the last update.</param>
     private void Settle(float seconds)
     {
-        _breath = (_breath + seconds) % BreathSeconds;
         float toward = 1f - MathF.Exp(-PoseRate * seconds);
         _lean += (LeanOf(_pose) - _lean) * toward;
         _glow += ((_pose == WalkerPose.Cast ? 1f : 0f) - _glow) * toward;

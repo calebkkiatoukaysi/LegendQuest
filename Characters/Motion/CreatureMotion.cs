@@ -35,7 +35,7 @@ public readonly record struct CreaturePose(int Column, Vector2 Offset, Vector2 S
 /// <item><b>block, dodge</b>: braced in the wind-up frame and pushed back, or a hop back.</item>
 /// <item><b>knockdown, getup</b>: tips back from the hurt frame onto the downed frame ("land"), and back up.</item>
 /// <item><b>die</b>: flinch, slide back and tip over onto the downed frame ("land"), hold, then fade out ("fx" death-motes).</item>
-/// <item><b>idle and ready</b>: breathing, a slow swell.</item>
+/// <item><b>idle and ready</b>: standing still.</item>
 /// </list>
 /// </remarks>
 public static class CreatureMotion
@@ -46,7 +46,7 @@ public static class CreatureMotion
     /// <summary>Kinds of move.</summary>
     public enum Move
     {
-        /// <summary>Breathing.</summary>
+        /// <summary>Standing still.</summary>
         Idle,
 
         /// <summary>A held wind-up.</summary>
@@ -96,7 +96,7 @@ public static class CreatureMotion
 
     /// <summary>
     /// The move kind for a clip name: telegraph-*, attacks (auto-*, skill-*, foe-*, strike, attack),
-    /// hurt, block, dodge, knockdown, getup, downed, die, cast and channel. Anything else is breathing.
+    /// hurt, block, dodge, knockdown, getup, downed, die, cast and channel. Anything else is standing still.
     /// </summary>
     public static Move Kind(string name)
     {
@@ -152,10 +152,8 @@ public static class CreatureMotion
     /// <param name="kind">The move.</param>
     /// <param name="time">Seconds into it.</param>
     /// <param name="length">Length of the move.</param>
-    /// <param name="breath">Seconds into the creature's breathing cycle.</param>
-    public static CreaturePose Pose(Move kind, float time, float length, float breath)
+    public static CreaturePose Pose(Move kind, float time, float length)
     {
-        float swell = 1f + 0.018f * MathF.Sin(breath / 2.4f * MathHelper.TwoPi);
         switch (kind)
         {
             case Move.Telegraph:
@@ -226,7 +224,7 @@ public static class CreatureMotion
                 return fall with { Alpha = 1f - fade * fade };
             }
             default:
-                return new CreaturePose(-1, Vector2.Zero, new Vector2(1f + (swell - 1f) * 0.4f, swell), 0f, Color.Transparent, 1f);
+                return CreaturePose.Rest;
         }
     }
 

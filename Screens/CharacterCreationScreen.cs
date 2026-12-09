@@ -33,7 +33,7 @@ namespace LegendQuest.Screens;
 /// They stand on the ship's main deck (the Prologue's room, with its sky, sea and lanterns moving)
 /// drawn the way rooms draw them, in their class's starting gear. The sprite is built large off the
 /// main thread (PartCatalog.LargeWhenReady) and fades in over the previous one when ready, so changes
-/// never stall a frame. It breathes, walks, attacks and casts (F), turns around (R), and shows its
+/// never stall a frame. It walks, attacks and casts (F), turns around (R), and shows its
 /// original painted colors while V is held. Without a painted face the paperdoll is shown instead,
 /// turning, with its own rows. The name is typed into the box on the top-left card (click it or press
 /// Tab), next to their face. Grid thumbnails are also built off the main thread

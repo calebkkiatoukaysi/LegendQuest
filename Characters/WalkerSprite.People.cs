@@ -13,7 +13,8 @@ namespace LegendQuest.Characters;
 /// The skeleton still plays every clip, fires its events and samples the weapon trail, so fight
 /// timing is exactly the same. Only the picture changes. Frames follow the brief: moves (stand,
 /// breathe, walk A to D, run, talk) and fight (ready, wind-up, strike, special, block, hurt, down,
-/// victory), or a townsperson's stand, blink, talk and step. Standing alternates stand and breathe.
+/// victory), or a townsperson's stand, blink, talk and step. Standing still shows the stand frame only:
+/// the breathe and blink frames are whole repaints, so swapping to them made the figure jump.
 /// Walking steps through A to D with footfalls on A and C. Jogging and running use the run frame on
 /// each footfall between the walk's passing frames. Gestures use talk. A fighting move shows
 /// wind-up until its hit lands ("hit") and strike after, or for a casting skill ("release", "fx")
@@ -28,9 +29,6 @@ public partial class WalkerSprite
 
     /// <summary>A townsperson's four frames.</summary>
     private const int TStand = 0, TBlink = 1, TTalk = 2, TStep = 3;
-
-    /// <summary>How long a blink shows, once per breath.</summary>
-    private const float BlinkSeconds = 0.16f;
 
     /// <summary>For a moves-only sheet, which moves frame stands in for each fight frame.</summary>
     private static readonly int[] MovesOnly = { PStand, PStand, PRun, PTalk, PStand, PStand, PStand, PTalk };
@@ -60,12 +58,12 @@ public partial class WalkerSprite
         return Math.Clamp(frame, 0, sheet.Frames - 1);
     }
 
-    /// <summary>A townsperson's frame: step while walking, talk during a gesture, blink once per breath, otherwise stand.</summary>
+    /// <summary>A townsperson's frame: step while walking, talk during a gesture, otherwise stand.</summary>
     private int StandingFrame()
     {
         if (IsWalking) return (int)(_clock / (StepTime * 2f)) % 2 == 0 ? TStep : TStand;
         if (CurrentClip(out Clip clip, out _) && IsTalk(Bare(clip.Name))) return TTalk;
-        return _breath < BlinkSeconds ? TBlink : TStand;
+        return TStand;
     }
 
     private bool CurrentClip(out Clip clip, out float time)
@@ -163,8 +161,8 @@ public partial class WalkerSprite
         return high ? Volley : Loose;
     }
 
-    /// <summary>Standing: stand and breathe in turn, slowly. In a fight with no clip saying otherwise, the ready stance.</summary>
-    private int Idle() => InFight ? PReady : _breath < BreathSeconds / 2f ? PStand : PBreathe;
+    /// <summary>Standing still. In a fight with no clip saying otherwise, the ready stance.</summary>
+    private int Idle() => InFight ? PReady : PStand;
 
     /// <summary>The walk frame for how far through its cycle the clip is: contact on each footfall (A, then C), passing in between. When running, the run frame on each footfall instead.</summary>
     private static int Stride(Clip clip, float t, bool running)

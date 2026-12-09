@@ -86,7 +86,7 @@ public class InventoryScreen : GameScreen
     /// <summary>Change feedback: swing duration for a new weapon (wind-up first half, strike second), and the gold glow behind them.</summary>
     private const float SwingSeconds = 0.5f;
 
-    /// <summary>Painted sprite settings: standard adult height, breathing amount and period, and lean back and through a swing (radians).</summary>
+    /// <summary>Painted sprite settings: standard adult height, and lean back and through a swing (radians).</summary>
     private const int PaintedHeight = 330;
 
     /// <summary>Screen pixels per art pixel for the sprite in the pixel look: a bit smaller than the painted one, rounded to a whole number.</summary>
@@ -95,11 +95,8 @@ public class InventoryScreen : GameScreen
     /// <summary>Screen pixels per texel for a ChatGPT sprite cut at two texels to an art pixel (PeopleArt.Density): the old sheets used PixelZoom.</summary>
     private const int PeopleZoom = 2;
 
-    /// <summary>A ChatGPT sprite's stand/breathe swap time, and its wind-up and strike frames (moves are 0 to 7, fight 8 to 15).</summary>
-    private const float PeopleBreathSeconds = 0.9f;
+    /// <summary>A ChatGPT sprite's wind-up and strike frames (moves are 0 to 7, fight 8 to 15).</summary>
     private const int PeopleWindUp = 9, PeopleStrike = 10;
-    private const float PaintedBreath = 0.008f;
-    private const float PaintedBreathSeconds = 3.4f;
     private const float PaintedSwingLean = 0.08f;
     private const float GlowSeconds = 0.8f;
     private static readonly Point GlowSize = new(300, 380);
@@ -894,17 +891,17 @@ public class InventoryScreen : GameScreen
     }
 
     /// <summary>
-    /// Draws the full-length sprite in their gear: the painted sprite if they have a painted body (breathing,
-    /// leaning into a swing of a new weapon), otherwise the paperdoll, turning in place and walking, or
+    /// Draws the full-length sprite in their gear: the painted sprite if they have a painted body (leaning
+    /// into a swing of a new weapon), otherwise the paperdoll, turning in place and walking, or
     /// facing you and swinging.
     /// </summary>
     private void DrawFigure(SpriteBatch spriteBatch, float alpha)
     {
-        // Anyone with a ChatGPT sprite is drawn from it: standing and breathing, or winding up and
+        // Anyone with a ChatGPT sprite is drawn from it: standing still, or winding up and
         // striking when a new weapon goes on.
         if (_selected < _faces.Count && PeopleArt.SheetFor(_faces[_selected]) is PeopleSheet people)
         {
-            int frame = (int)(_turnClock / PeopleBreathSeconds) % 2;
+            int frame = 0;
             if (_swingClock > 0f && people.Frames >= 16) frame = _swingClock > SwingSeconds / 2f ? PeopleWindUp : PeopleStrike;
             var cell = new Rectangle(frame * people.Frame.X, 0, people.Frame.X, people.Frame.Y);
             var at = new Vector2(MathF.Round(FigureFeet.X), MathF.Round(FigureFeet.Y));
@@ -930,9 +927,8 @@ public class InventoryScreen : GameScreen
         else if (outfit is null) _standing = null;
         if (_standing is { HasBody: true } standing)
         {
-            float breath = 1f + PaintedBreath * MathF.Sin(_turnClock / PaintedBreathSeconds * MathHelper.TwoPi);
             float lean = _swingClock <= 0f ? 0f : _swingClock > SwingSeconds / 2f ? -PaintedSwingLean : PaintedSwingLean;
-            spriteBatch.Draw(standing.Picture, FigureFeet, null, Color.White * alpha, lean, standing.Feet, new Vector2(1f, breath), SpriteEffects.None, 0f);
+            spriteBatch.Draw(standing.Picture, FigureFeet, null, Color.White * alpha, lean, standing.Feet, Vector2.One, SpriteEffects.None, 0f);
             return;
         }
 
