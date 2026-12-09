@@ -8,13 +8,15 @@ namespace LegendQuest.Components;
 
 /// <summary>
 /// Draws a row of keys as key caps with their labels, and the mouse as a mouse with the right
-/// button lit. Used by the tutorial cards and HOW TO PLAY.
+/// button lit. Used by the tutorial cards, HOW TO PLAY, the tab strips and the hint bars.
 /// </summary>
 /// <remarks>
 /// keycaps.png has one cap (nine-sliced to fit its label) and three mice: left button lit, right,
 /// and wheel. A key's name is the text on its cap ("E", "TAB", "F1-F4"); Click, RightClick and
-/// Wheel are the mouse. Caps draw in a point-sampled batch and labels in a linear one after. Labels
-/// are ink with no shadow, like the d20's numbers, since a shadow on ivory just smudges.
+/// Wheel are the mouse; Up, Down, Left and Right are the arrow keys, drawn as a cap with an arrow on
+/// it (the font's ">" turned to point the right way, since the font has no arrows). Caps draw in a
+/// point-sampled batch and labels in a linear one after. Labels are ink with no shadow, like the
+/// d20's numbers, since a shadow on ivory just smudges.
 /// </remarks>
 public class KeyCaps
 {
@@ -26,6 +28,17 @@ public class KeyCaps
 
     /// <summary>Key name for the mouse wheel.</summary>
     public const string Wheel = "WHEEL";
+
+    /// <summary>Key names for the arrow keys.</summary>
+    public const string Up = "UP";
+    public const string Down = "DOWN";
+    public const string Left = "LEFT";
+    public const string Right = "RIGHT";
+
+    /// <summary>Width of an arrow key's cap on screen, the size of its arrow as a fraction of the font's, and the character it's made from.</summary>
+    private const float ArrowCap = 39f;
+    private const float ArrowScale = 1.25f;
+    private const char ArrowGlyph = '>';
 
     /// <summary>Frame size in keycaps.png (art pixels) and the cap's nine-slice corner. Must match KEYCAP and KEYCAP_CORNER in tools/generate_ui.py.</summary>
     private const int FrameSize = 14;
@@ -50,17 +63,33 @@ public class KeyCaps
         [Wheel] = 3,
     };
 
+    /// <summary>How far each arrow key's arrow is turned from pointing right, in radians.</summary>
+    private static readonly Dictionary<string, float> ArrowTurns = new()
+    {
+        [Right] = 0f,
+        [Down] = MathHelper.PiOver2,
+        [Left] = MathHelper.Pi,
+        [Up] = MathHelper.Pi + MathHelper.PiOver2,
+    };
+
     private Texture2D _sheet;
     private SpriteFont _font;
 
+    /// <summary>Where the arrow's character is on the font's texture.</summary>
+    private Rectangle _arrow;
+
     /// <summary>Cap height on screen.</summary>
     public static float Height => FrameSize * Scale;
+
+    /// <summary>Middle of the cap's face below its top, on screen. Words beside a cap center on this, so they share its letters' line.</summary>
+    public static float FaceMiddle => (FaceTop + FaceBottom + 1) * Scale / 2f;
 
     /// <summary>Loads the cap sheet and the label font.</summary>
     public void LoadContent(ContentManager content)
     {
         _sheet = content.Load<Texture2D>("keycaps");
         _font = content.Load<SpriteFont>("spectral-detail");
+        _arrow = _font.GetGlyphs()[ArrowGlyph].BoundsInTexture;
     }
 
     /// <summary>Width of a row of caps on screen, gaps included.</summary>
@@ -107,24 +136,32 @@ public class KeyCaps
     public void DrawLetters(SpriteBatch spriteBatch, IReadOnlyList<string> keys, Vector2 at, float alpha)
     {
         float x = MathF.Round(at.X);
-        float middle = MathF.Round(at.Y) + (FaceTop + FaceBottom + 1) * Scale / 2f;
+        float top = MathF.Round(Text.CentredOn(_font, MathF.Round(at.Y) + FaceMiddle));
         foreach (string key in keys)
         {
             float width = Width(key);
-            if (!MouseFrames.ContainsKey(key))
+            if (ArrowTurns.TryGetValue(key, out float turn))
+            {
+                // The arrow is the character's own picture, turned about its middle on the cap's face.
+                var middle = new Vector2(MathF.Round(x + width / 2f), MathF.Round(at.Y) + FaceMiddle);
+                spriteBatch.Draw(_font.Texture, middle, _arrow, Palette.Ink * alpha, turn, new Vector2(_arrow.Width / 2f, _arrow.Height / 2f),
+                    ArrowScale, SpriteEffects.None, Layers.ButtonLabel);
+            }
+            else if (!MouseFrames.ContainsKey(key))
             {
                 Vector2 size = _font.MeasureString(key);
-                var position = new Vector2(MathF.Round(x + (width - size.X) / 2f), MathF.Round(middle - size.Y / 2f));
+                var position = new Vector2(MathF.Round(x + (width - size.X) / 2f), top);
                 spriteBatch.DrawString(_font, key, position, Palette.Ink * alpha, 0f, Vector2.Zero, 1f, SpriteEffects.None, Layers.ButtonLabel);
             }
             x += width + Gap;
         }
     }
 
-    /// <summary>Width of one key on screen. A mouse is its frame width; a cap is its label plus padding, at least two corners wide.</summary>
+    /// <summary>Width of one key on screen. A mouse is its frame width; an arrow key is a fixed size; any other cap is its label plus padding, at least two corners wide.</summary>
     private float Width(string key)
     {
         if (MouseFrames.ContainsKey(key)) return FrameSize * Scale;
+        if (ArrowTurns.ContainsKey(key)) return ArrowCap;
         return MathF.Max(MathF.Round(_font.MeasureString(key).X + LetterRoom * 2f), CornerSize * 2 * Scale);
     }
 }

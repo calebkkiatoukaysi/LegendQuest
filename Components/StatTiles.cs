@@ -10,16 +10,11 @@ namespace LegendQuest.Components;
 /// sheet's six ability scores.
 /// </summary>
 /// <remarks>
-/// Uses the forms' panel at the party card size, like the tutorial card, so it looks like its own
+/// Uses the forms' plate (FormPanel.DrawPlate), like the tutorial card, so it looks like its own
 /// plate on the big panel. Tiles draw in a point-sampled batch and text in a linear one after.
 /// </remarks>
 public class StatTiles
 {
-    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
-    private const int PanelFrame = 32;
-    private const int PanelCorner = 12;
-    private const float PanelScale = 2f;
-
     /// <summary>Label top offset, and how far the number and the under line are pulled up, in screen pixels. The fonts' line spacing has extra space below the letters.</summary>
     private const float NameTop = 8f;
     private const float NumberTuck = 6f;
@@ -48,7 +43,7 @@ public class StatTiles
     /// <param name="tile">Tile area, in screen pixels.</param>
     /// <param name="alpha">Screen fade, 0 to 1.</param>
     public void DrawTile(SpriteBatch spriteBatch, Rectangle tile, float alpha) =>
-        NineSlice.Draw(spriteBatch, _panel, tile, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * alpha, Layers.PanelPlate);
+        FormPanel.DrawPlate(spriteBatch, _panel, tile, Color.White * alpha, Layers.PanelPlate);
 
     /// <summary>Draws a tile's label, number and under line, centered. Use a linear-sampled batch, after DrawTile.</summary>
     /// <param name="spriteBatch">The SpriteBatch to render with.</param>

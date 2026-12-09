@@ -29,20 +29,15 @@ public class TutorialPanel
     private const int Inset = 30;
 
     /// <summary>Gap under the title and above the keys, in screen pixels.</summary>
-    private const float TitleGap = 4f;
-    private const float KeysGap = 10f;
+    private const float TitleGap = Ui.Hair;
+    private const float KeysGap = Ui.Small;
 
     /// <summary>Margin from the screen edges, and the top offset that clears the objective text, in screen pixels.</summary>
-    private const int Margin = 24;
+    private const int Margin = Ui.Margin;
     private const int UnderObjective = 100;
 
     /// <summary>Space the party cards take at the bottom of the screen, from the raised card's top (PartyStrip's margin, card and raise), in screen pixels.</summary>
     private const int StripRoom = 182;
-
-    /// <summary>Panel nine-slice settings, same as PartyStrip's cards: frame size, corner size, and a smaller scale than the forms.</summary>
-    private const int PanelFrame = 32;
-    private const int PanelCorner = 12;
-    private const float PanelScale = 2f;
 
     /// <summary>Fade-in and fade-out times, slide distance, and the pause before the next tip.</summary>
     private const float FadeInSeconds = 0.3f;
@@ -59,9 +54,6 @@ public class TutorialPanel
     private const float EdgeRest = 0.35f;
     private const float EdgeSettleSeconds = 1.2f;
 
-    /// <summary>Screen darkening behind a blocking tip.</summary>
-    private const float BlockingVeil = 0.45f;
-
     /// <summary>Text beside the close key.</summary>
     private const string GotIt = "GOT IT";
 
@@ -69,7 +61,7 @@ public class TutorialPanel
     private static readonly IReadOnlyList<string> GotItKeys = new[] { "ENTER" };
 
     /// <summary>Gap between the ENTER cap and GOT IT, in screen pixels.</summary>
-    private const float GotItGap = 10f;
+    private const float GotItGap = Ui.Tight;
 
     private readonly InputAction _gotIt = new(new[] { Buttons.X }, new[] { Keys.Enter }, true);
     private readonly KeyCaps _keys = new();
@@ -174,10 +166,10 @@ public class TutorialPanel
         if (_tip.Blocking)
         {
             spriteBatch.Draw(_pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), null,
-                Palette.Veil * (BlockingVeil * shown), 0f, Vector2.Zero, SpriteEffects.None, Layers.Veil);
+                Palette.Veil * (Ui.Veil * shown), 0f, Vector2.Zero, SpriteEffects.None, Layers.Veil);
         }
 
-        NineSlice.Draw(spriteBatch, _panel, card, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * shown, Layers.PanelPlate);
+        FormPanel.DrawPlate(spriteBatch, _panel, card, Color.White * shown, Layers.PanelPlate);
         DrawEdge(spriteBatch, card, Palette.Gold * (EdgeBrightness() * shown));
 
         _keys.DrawCaps(spriteBatch, _tip.Keys, KeysAt(card), shown);
@@ -207,7 +199,7 @@ public class TutorialPanel
         _keys.DrawLetters(spriteBatch, _tip.Keys, KeysAt(card), shown);
         Vector2 gotIt = GotItAt(card);
         _keys.DrawLetters(spriteBatch, GotItKeys, gotIt, shown);
-        Text.Draw(spriteBatch, _font, GotIt, gotIt.X + _keys.Measure(GotItKeys) + GotItGap, gotIt.Y + (KeyCaps.Height - _font.LineSpacing) / 2f,
+        Text.Draw(spriteBatch, _font, GotIt, gotIt.X + _keys.Measure(GotItKeys) + GotItGap, Text.CentredOn(_font, gotIt.Y + KeyCaps.FaceMiddle),
             Palette.Note * shown, Palette.Shadow * shown);
     }
 

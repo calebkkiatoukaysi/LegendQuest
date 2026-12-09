@@ -35,32 +35,43 @@ namespace LegendQuest.Screens;
 /// the action line about armor the class isn't trained in. Q and E change the selected member, like the
 /// other sheets.
 /// </para>
+/// <para>
+/// The left of the panel is the two lists under the trainer's name; the right is the selected class,
+/// with what Enter does on a strip along its bottom that can also be clicked. The row the keys are on
+/// has a gold marker and the one under the mouse a fainter fill. The class list scrolls if someone
+/// knows more classes than fit.
+/// </para>
 /// </remarks>
 public class ClassTrainerScreen : GameScreen
 {
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
+    /// <summary>The panel, and where its contents end above the hint bar.</summary>
+    private static readonly Rectangle Panel = FormLayout.Full;
+    private static readonly int ContentBottom = Panel.Bottom - Ui.Padding - HintBar.Room;
 
-    /// <summary>The panel and its three columns: party, classes, and selected class.</summary>
-    private static readonly Rectangle Panel = new(40, 24, 1520, 820);
-    private static readonly Rectangle WhoColumn = new(80, 190, 300, 610);
-    private static readonly Rectangle ClassColumn = new(400, 190, 400, 610);
-    private static readonly Rectangle DetailColumn = new(830, 160, 690, 640);
+    /// <summary>Its three columns: party and classes under the heading on the left, and the selected class down the right.</summary>
+    private static readonly Rectangle WhoColumn = new(Panel.Left + Ui.Padding, 176, 300, ContentBottom - 176);
+    private static readonly Rectangle ClassColumn = new(WhoColumn.Right + Ui.Section, 176, 400, ContentBottom - 176);
+    private static readonly Rectangle DetailColumn = new(ClassColumn.Right + Ui.Padding + Ui.Tight, Panel.Top + Ui.Padding,
+        Panel.Right - Ui.Padding - ClassColumn.Right - Ui.Padding - Ui.Tight, ContentBottom - Panel.Top - Ui.Padding);
 
     /// <summary>Row heights for the party and class lists, and the gap between rows.</summary>
     private const int WhoRow = 80, ClassRow = 92, RowGap = 6;
-
-    /// <summary>Y of the bottom line, and how long a status message stays up.</summary>
-    private const float HintTop = 856f;
-    private const float SayingSeconds = 3.5f;
-    private const float SayingFade = 0.5f;
 
     /// <summary>Lines of skill description shown under the list, and the name's indent from its icon.</summary>
     private const int DescriptionLines = 3;
     private const int IconRoom = 30;
 
+    /// <summary>Height of the strip along the bottom of the detail column that says what Enter does.</summary>
+    private const int ActionHeight = Ui.RowHeight;
+
     private const string Separator = "  ·  ";
-    private const string TrainerHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  LEARN OR SWITCH      ESC  ·  LEAVE";
-    private const string ClassesHint = "UP  DOWN  ·  CLASS      LEFT  RIGHT  ·  SKILL      Q  E  ·  WHO      ENTER  ·  SWITCH      K  ·  CLOSE";
+
+    private static readonly KeyHint[] TrainerHints = { new("CLASS", KeyCaps.Up, KeyCaps.Down), new("SKILL", KeyCaps.Left, KeyCaps.Right), KeyHint.Close };
+    private static readonly KeyHint[] ClassesHints = { new("CLASS", KeyCaps.Up, KeyCaps.Down), new("SKILL", KeyCaps.Left, KeyCaps.Right), new("CLOSE", "K", "ESC") };
+
+    /// <summary>The keys that change the selected member, drawn beside the WHO heading, and the key on the action strip.</summary>
+    private static readonly string[] WhoKeys = { "Q", "E" };
+    private static readonly string[] ActKey = { "ENTER" };
 
     /// <summary>The rank each of a kit's seven skills unlocks at, in ClassKit.All order.</summary>
     private static readonly int[] OpensAt =
@@ -87,6 +98,8 @@ public class ClassTrainerScreen : GameScreen
     private readonly SaveData _game;
     private readonly TrainerDefinition _trainer;
     private readonly FormPanel _panel = new();
+    private readonly HintBar _hintBar = new();
+    private readonly KeyCaps _keys = new();
     private readonly HudIcons _icons = new();
 
     private ContentManager _content;
@@ -99,13 +112,13 @@ public class ClassTrainerScreen : GameScreen
     private int _member;
     private int _picked;
 
-    /// <summary>The action line's area, for clicking.</summary>
-    private Rectangle _actionArea;
+    /// <summary>The first class row in view, and the rows the mouse is over in each list, or -1.</summary>
+    private int _classScroll;
+    private int _hoverWho = -1;
+    private int _hoverClass = -1;
 
-    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
-    private string _saying;
-    private Color _sayingColour;
-    private float _sayingAge;
+    /// <summary>Whether the mouse is over the action strip.</summary>
+    private bool _hoverAction;
 
     /// <summary>Raised when someone's class or weapons changed, so the map can redress them.</summary>
     public event Action Changed;
@@ -120,8 +133,9 @@ public class ClassTrainerScreen : GameScreen
     public ClassTrainerScreen(SaveData game, TrainerDefinition trainer, int member)
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
         _game = game;
         _trainer = trainer;
         _member = Math.Clamp(member, 0, game.Party.Count - 1);
@@ -140,6 +154,7 @@ public class ClassTrainerScreen : GameScreen
     {
         int at = _classes.IndexOf(id);
         if (at >= 0) _picked = at;
+        RevealClass();
     }
 
     /// <summary>Does what Enter would, for the proof run.</summary>
@@ -151,6 +166,8 @@ public class ClassTrainerScreen : GameScreen
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
         _audio = ScreenManager.Game.Services.GetService<Audio.AudioManager>();
         _panel.LoadContent(_content, ScreenManager.GraphicsDevice);
+        _hintBar.LoadContent(_content);
+        _keys.LoadContent(_content);
         _icons.LoadContent(_content, ScreenManager.GraphicsDevice);
         _font = _content.Load<SpriteFont>("spectral-ui");
         _detailFont = _content.Load<SpriteFont>("spectral-detail");
@@ -177,53 +194,80 @@ public class ClassTrainerScreen : GameScreen
         if (_left.Occurred(input)) _skill = ByRank[(Array.IndexOf(ByRank, _skill) + ByRank.Length - 1) % ByRank.Length];
         if (_right.Occurred(input)) _skill = ByRank[(Array.IndexOf(ByRank, _skill) + 1) % ByRank.Length];
 
+        // The mouse lights the row it's over; a click picks it. The wheel scrolls the class list.
         Point mouse = input.MousePosition;
-        if (input.MouseMoved || input.IsNewLeftClick)
+        _hoverWho = -1;
+        _hoverClass = -1;
+        for (int i = 0; i < _game.Party.Count; i++)
+            if (WhoRect(i).Contains(mouse)) _hoverWho = i;
+        for (int i = _classScroll; i < _classes.Count && i < _classScroll + ClassesShown; i++)
+            if (ClassRect(i).Contains(mouse)) _hoverClass = i;
+        _hoverAction = ActionArea().Contains(mouse);
+        if (input.WheelTurn != 0 && ClassColumn.Contains(mouse))
+            _classScroll = Math.Clamp(_classScroll - input.WheelTurn, 0, Math.Max(0, _classes.Count - ClassesShown));
+
+        if (input.IsNewLeftClick && _hoverWho >= 0 && _hoverWho != _member) PickMember(_hoverWho);
+        if (input.IsNewLeftClick && _hoverClass >= 0 && _hoverClass != _picked) PickClass(_hoverClass);
+        if ((input.MouseMoved || input.IsNewLeftClick) && PickedClass is ClassId shown)
         {
-            for (int i = 0; i < _game.Party.Count; i++)
-                if (WhoRect(i).Contains(mouse) && input.IsNewLeftClick && i != _member) PickMember(i);
-            for (int i = 0; i < _classes.Count; i++)
-                if (ClassRect(i).Contains(mouse) && input.IsNewLeftClick && i != _picked) PickClass(i);
-            if (PickedClass is ClassId shown)
-                foreach ((SkillDefinition _, float top, bool _, int index) in SkillRows(shown))
-                    if (new Rectangle(DetailColumn.Left, (int)top, DetailColumn.Width, _detailFont.LineSpacing).Contains(mouse)) _skill = index;
-            if (input.IsNewLeftClick && _actionArea.Contains(mouse))
-            {
-                Act();
-                return;
-            }
+            foreach ((SkillDefinition _, float top, bool _, int index) in SkillRows(shown))
+                if (new Rectangle(DetailColumn.Left, (int)top, DetailColumn.Width, _detailFont.LineSpacing).Contains(mouse)) _skill = index;
+        }
+        if (input.IsNewLeftClick && _hoverAction)
+        {
+            Act();
+            return;
         }
 
         if (_act.Occurred(input)) Act();
     }
 
-    /// <summary>Updates the bottom line's timer.</summary>
+    /// <summary>Updates the hint bar's timer.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
-        _sayingAge += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _hintBar.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
     }
 
-    /// <summary>Draws the veil, panel, row backings and skill icons, then all the text.</summary>
+    /// <summary>Draws the veil, panel, row fills, skill icons, action strip and key caps, then all the text.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch batch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        KeyHint[] hints = _trainer is not null ? TrainerHints : ClassesHints;
+        Vector2 footer = HintBar.FooterOf(Panel);
+        Matrix rise = Rise;
+        (_, _, bool canDo) = Action();
+        Rectangle action = ActionArea();
 
-        batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(batch, alpha, FormPanel.FullVeil);
+        batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
+        _panel.DrawVeil(batch, alpha, Ui.FullVeil);
         _panel.Draw(batch, Panel, alpha);
-        for (int i = 0; i < _game.Party.Count; i++) Backing(batch, WhoRect(i), i == _member, alpha);
-        for (int i = 0; i < _classes.Count; i++) Backing(batch, ClassRect(i), i == _picked, alpha);
+        _panel.Fill(batch, new Rectangle(ClassColumn.Right + (Ui.Padding + Ui.Tight) / 2, DetailColumn.Top, 2, DetailColumn.Height), Palette.Trim * (0.5f * alpha));
+        for (int i = 0; i < _game.Party.Count; i++) _panel.DrawRow(batch, WhoRect(i), i == _member, i == _hoverWho, alpha);
+        for (int i = _classScroll; i < _classes.Count && i < _classScroll + ClassesShown; i++)
+            _panel.DrawRow(batch, ClassRect(i), i == _picked, i == _hoverClass, alpha);
+        ScrollBar.Draw(batch, ScreenManager.BlankTexture, new Rectangle(ClassColumn.Right + ScrollBar.Gap / 2, ClassColumn.Top, ScrollBar.Width, ClassColumn.Height),
+            _classScroll, ClassesShown, _classes.Count, alpha);
+        DrawSkillRow(batch, alpha);
         DrawIcons(batch, alpha);
+        if (PickedClass is not null)
+        {
+            _panel.DrawRow(batch, action, canDo, canDo && _hoverAction, alpha);
+            if (canDo) _keys.DrawCaps(batch, ActKey, ActKeyAt(action), alpha);
+        }
+        if (_game.Party.Count > 1) _keys.DrawCaps(batch, WhoKeys, WhoKeysAt(), alpha);
+        _hintBar.DrawCaps(batch, hints, footer, alpha);
         batch.End();
 
-        batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
         DrawHeader(batch, alpha);
         DrawWho(batch, alpha);
         DrawClasses(batch, alpha);
         DrawDetail(batch, alpha);
-        DrawBottomLine(batch, alpha);
+        if (PickedClass is not null && canDo) _keys.DrawLetters(batch, ActKey, ActKeyAt(action), alpha);
+        if (_game.Party.Count > 1) _keys.DrawLetters(batch, WhoKeys, WhoKeysAt(), alpha);
+        _hintBar.DrawWords(batch, hints, footer, alpha, width: Panel.Width - Ui.Padding * 2);
         batch.End();
     }
 
@@ -242,7 +286,16 @@ public class ClassTrainerScreen : GameScreen
     {
         if (index < 0 || index >= _classes.Count || index == _picked) return;
         _picked = index;
+        RevealClass();
         _audio?.Play(Sfx.MenuMove);
+    }
+
+    /// <summary>Scrolls the class list just enough to show the selected class.</summary>
+    private void RevealClass()
+    {
+        if (_picked < _classScroll) _classScroll = _picked;
+        else if (_picked >= _classScroll + ClassesShown) _classScroll = _picked - ClassesShown + 1;
+        _classScroll = Math.Clamp(_classScroll, 0, Math.Max(0, _classes.Count - ClassesShown));
     }
 
     /// <summary>Fills the middle list: the trainer's classes, or everything the selected member knows.</summary>
@@ -261,11 +314,12 @@ public class ClassTrainerScreen : GameScreen
             was = Member.Class;
         }
         _picked = was is ClassId keep && _classes.IndexOf(keep) is int at && at >= 0 ? at : 0;
+        RevealClass();
     }
 
     // Actions.
 
-    /// <summary>What Enter does for the selected member and class: the text, its color, and whether it's allowed.</summary>
+    /// <summary>What Enter does for the selected member and class: the text for the action strip, its color, and whether it's allowed.</summary>
     private (string Text, Color Colour, bool CanDo) Action()
     {
         if (PickedClass is not ClassId id) return ("Nothing to learn here.", Palette.Note, false);
@@ -278,12 +332,12 @@ public class ClassTrainerScreen : GameScreen
             if (taught.Price > _game.Gold) return ($"{Gold(taught.Price)} to learn, and the party has {Gold(_game.Gold)}.", Palette.Ember, false);
             string price = taught.Price > 0 ? " FOR " + Gold(taught.Price).ToUpperInvariant() : " (FREE)";
             string trial = taught.Trial is not null ? ", THEN THE TRIAL" : string.Empty;
-            return ($"ENTER  ·  {Member.Name.ToUpperInvariant()} LEARNS IT{price}{trial}", Palette.Gold, true);
+            return ($"{Member.Name.ToUpperInvariant()} LEARNS IT{price}{trial}", Palette.Gold, true);
         }
-        if (taught?.Trial is string trialId && !TrialWon(trialId)) return ("ENTER  ·  TAKE THE TRIAL", Palette.Gold, true);
+        if (taught?.Trial is string trialId && !TrialWon(trialId)) return ("TAKE THE TRIAL", Palette.Gold, true);
         if (Member.Class == id) return ($"{Member.Name} is a {kind.Name} now.", Palette.Note, false);
-        if (ClassChange.ArmourWarning(Member, id) is string warning) return ("ENTER  ·  SWITCH ANYWAY. " + warning, Palette.Ember, true);
-        return ($"ENTER  ·  SWITCH {Member.Name.ToUpperInvariant()} TO {kind.Name.ToUpperInvariant()}", Palette.Gold, true);
+        if (ClassChange.ArmourWarning(Member, id) is string warning) return ("SWITCH ANYWAY. " + warning, Palette.Ember, true);
+        return ($"SWITCH {Member.Name.ToUpperInvariant()} TO {kind.Name.ToUpperInvariant()}", Palette.Gold, true);
     }
 
     /// <summary>Does what the action line says.</summary>
@@ -355,16 +409,31 @@ public class ClassTrainerScreen : GameScreen
 
     private static Rectangle WhoRect(int i) => new(WhoColumn.Left, WhoColumn.Top + i * (WhoRow + RowGap), WhoColumn.Width, WhoRow);
 
-    private static Rectangle ClassRect(int i) => new(ClassColumn.Left, ClassColumn.Top + i * (ClassRow + RowGap), ClassColumn.Width, ClassRow);
+    /// <summary>A class row's box at the current scroll.</summary>
+    private Rectangle ClassRect(int i) => new(ClassColumn.Left, ClassColumn.Top + (i - _classScroll) * (ClassRow + RowGap), ClassColumn.Width, ClassRow);
 
-    /// <summary>Draws a row's backing: enamel, brighter with a gold trim when selected.</summary>
-    private void Backing(SpriteBatch batch, Rectangle row, bool picked, float alpha)
+    /// <summary>How many class rows fit in their column.</summary>
+    private static int ClassesShown => (ClassColumn.Height + RowGap) / (ClassRow + RowGap);
+
+    /// <summary>The action strip: along the bottom of the detail column.</summary>
+    private static Rectangle ActionArea() => new(DetailColumn.Left, DetailColumn.Bottom - ActionHeight, DetailColumn.Width, ActionHeight);
+
+    /// <summary>Where the ENTER cap goes on the action strip.</summary>
+    private static Vector2 ActKeyAt(Rectangle action) => new(action.Left + Ui.RowInset, action.Center.Y - KeyCaps.Height / 2f);
+
+    /// <summary>Where the Q and E caps go: at the right end of the WHO heading's line.</summary>
+    private Vector2 WhoKeysAt() => new(WhoColumn.Right - _keys.Measure(WhoKeys), WhoColumn.Top - Ui.Tight - KeyCaps.Height);
+
+    /// <summary>Draws the fill behind the skill whose description is showing.</summary>
+    private void DrawSkillRow(SpriteBatch batch, float alpha)
     {
-        if (row.Bottom > Panel.Bottom - FormPanel.Padding) return;
-        Texture2D pixel = ScreenManager.BlankTexture;
-        batch.Draw(pixel, row, (picked ? Palette.EnamelLight * 0.55f : Palette.Enamel * 0.35f) * alpha);
-        if (!picked) return;
-        batch.Draw(pixel, new Rectangle(row.Left, row.Top, 4, row.Height), Palette.Trim * alpha);
+        if (PickedClass is not ClassId id) return;
+        foreach ((SkillDefinition _, float top, bool _, int index) in SkillRows(id))
+        {
+            if (index != _skill) continue;
+            var row = new Rectangle(DetailColumn.Left - Ui.Tight, (int)top, DetailColumn.Width + Ui.Tight * 2, _detailFont.LineSpacing);
+            _panel.DrawRow(batch, row, true, false, alpha);
+        }
     }
 
     /// <summary>Draws each skill's icon before its name, greyed while still locked.</summary>
@@ -373,7 +442,7 @@ public class ClassTrainerScreen : GameScreen
         if (PickedClass is not ClassId id) return;
         float scale = MathF.Min(1f, (_detailFont.LineSpacing - 2f) / _icons.Size);
         foreach ((SkillDefinition skill, float y, bool locked, _) in SkillRows(id))
-            _icons.Draw(batch, skill.Id, new Vector2(DetailColumn.Left, y + 2), scale, (locked ? Color.Gray * 0.45f : Color.White) * alpha);
+            _icons.Draw(batch, skill.Id, new Vector2(DetailColumn.Left, y + 2), scale, (locked ? Palette.Locked : Color.White) * alpha);
     }
 
     /// <summary>Row position for each of the selected class's seven skills, and whether it's still locked for the selected member.</summary>
@@ -395,46 +464,49 @@ public class ClassTrainerScreen : GameScreen
 
     // Drawing.
 
-    /// <summary>Draws the trainer's name and location (or CLASSES and whose), and the party's gold.</summary>
+    /// <summary>Draws the trainer's name and location (or CLASSES and whose) over the two lists, and the party's gold in the panel's top right corner.</summary>
     private void DrawHeader(SpriteBatch batch, float alpha)
     {
-        float top = Panel.Top + FormPanel.Padding;
+        float middle = (WhoColumn.Left + ClassColumn.Right) / 2f, room = ClassColumn.Right - WhoColumn.Left;
         string title = _trainer?.Name.ToUpperInvariant() ?? "CLASSES";
         string under = _trainer?.Place ?? "Switch any time outside a fight. Ranks stay with the class.";
-        Text.Draw(batch, _font, title, Panel.Center.X, top, Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
-        Text.Draw(batch, _detailFont, under, Panel.Center.X, top + _font.LineSpacing, Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
-        Text.Draw(batch, _detailFont, Gold(_game.Gold).ToUpperInvariant(), Panel.Right - FormPanel.Padding, top, Palette.Gold * alpha, Palette.FormShadow * alpha, rightAligned: true);
+        Text.Draw(batch, _font, title, middle, FormLayout.HeadingTop(Panel, _font), Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true, width: room);
+        Text.Draw(batch, _detailFont, under, middle, FormLayout.NoteTop(Panel, _font, _detailFont), Palette.Note * alpha, Palette.FormShadow * alpha, centred: true, width: room);
+        Text.Draw(batch, _detailFont, Gold(_game.Gold).ToUpperInvariant(), Panel.Right - Ui.Padding, Text.CentredOn(_detailFont, Panel.Top + Ui.Padding + Text.Caps(_font).Height / 2f),
+            Palette.Gold * alpha, Palette.FormShadow * alpha, rightAligned: true);
     }
 
     /// <summary>Draws the party list: names with class and rank, and from a trainer, whether they know the selected class.</summary>
     private void DrawWho(SpriteBatch batch, float alpha)
     {
-        Text.Draw(batch, _detailFont, "WHO", WhoColumn.Left, WhoColumn.Top - _detailFont.LineSpacing - 4, Palette.Heading * alpha, Palette.FormShadow * alpha);
+        Text.Draw(batch, _detailFont, "WHO", WhoColumn.Left, ListHeadTop(), Palette.Trim * alpha, Palette.FormShadow * alpha);
         for (int i = 0; i < _game.Party.Count; i++)
         {
             PartyMember member = _game.Party[i];
             Rectangle row = WhoRect(i);
-            Color name = i == _member ? Palette.Torch : Palette.Bone;
-            Text.Draw(batch, _detailFont, member.Name, row.Left + 12, row.Top + 6, name * alpha, Palette.Shadow * alpha, width: row.Width - 24);
+            Color name = i == _member ? Palette.Heading : Palette.Bone;
+            Text.Draw(batch, _detailFont, member.Name, row.Left + Ui.RowInset, row.Top + 6, name * alpha, Palette.Shadow * alpha, width: row.Width - Ui.RowInset * 2, dots: true);
             string what = $"{ClassCatalog.Get(member.Class).Name}, rank {member.Rank}";
             if (_trainer is not null && PickedClass is ClassId id)
                 what = member.Knows(id) ? $"Knows it  ·  rank {member.RankIn(id)}" : what;
-            Text.Draw(batch, _detailFont, what, row.Left + 12, row.Top + 6 + _detailFont.LineSpacing, Palette.Note * alpha, Palette.Shadow * alpha, width: row.Width - 24);
+            Text.Draw(batch, _detailFont, what, row.Left + Ui.RowInset, row.Top + 6 + _detailFont.LineSpacing, Palette.Note * alpha, Palette.Shadow * alpha, width: row.Width - Ui.RowInset * 2, dots: true);
         }
     }
+
+    /// <summary>Y of the small heading over each list: its letters level with the Q and E caps.</summary>
+    private float ListHeadTop() => Text.CentredOn(_detailFont, WhoColumn.Top - Ui.Tight - KeyCaps.Height + KeyCaps.FaceMiddle);
 
     /// <summary>Draws the class list: name and role, and the price or the member's rank in it.</summary>
     private void DrawClasses(SpriteBatch batch, float alpha)
     {
         string heading = _trainer is not null ? "TEACHES" : $"{Member.Name.ToUpperInvariant()} KNOWS";
-        Text.Draw(batch, _detailFont, heading, ClassColumn.Left, ClassColumn.Top - _detailFont.LineSpacing - 4, Palette.Heading * alpha, Palette.FormShadow * alpha);
-        for (int i = 0; i < _classes.Count; i++)
+        Text.Draw(batch, _detailFont, heading, ClassColumn.Left, ListHeadTop(), Palette.Trim * alpha, Palette.FormShadow * alpha);
+        for (int i = _classScroll; i < _classes.Count && i < _classScroll + ClassesShown; i++)
         {
             Rectangle row = ClassRect(i);
-            if (row.Bottom > Panel.Bottom - FormPanel.Padding) break;
             ClassDefinition kind = ClassCatalog.Get(_classes[i]);
-            Color name = i == _picked ? Palette.Torch : Palette.Heading;
-            Text.Draw(batch, _font, kind.Name, row.Left + 12, row.Top + 4, name * alpha, Palette.Shadow * alpha, width: row.Width - 24);
+            Color name = i == _picked ? Palette.Heading : Palette.Bone;
+            Text.Draw(batch, _font, kind.Name, row.Left + Ui.RowInset, row.Top + 4, name * alpha, Palette.Shadow * alpha, width: row.Width - Ui.RowInset * 2);
 
             string status;
             Color colour = Palette.Note;
@@ -444,22 +516,18 @@ public class ClassTrainerScreen : GameScreen
             else if (taught is not null) (status, colour) = (taught.Price > 0 ? Gold(taught.Price) : "Free", Palette.Gold);
             else status = kind.Role;
             if (taught?.Trial is not null && !Member.Knows(kind.Id)) status += "  ·  and a trial";
-            Text.Draw(batch, _detailFont, status, row.Left + 12, row.Top + 6 + _font.LineSpacing, colour * alpha, Palette.Shadow * alpha, width: row.Width - 24);
+            Text.Draw(batch, _detailFont, status, row.Left + Ui.RowInset, row.Top + ClassRow - _detailFont.LineSpacing - 4, colour * alpha, Palette.Shadow * alpha, width: row.Width - Ui.RowInset * 2);
         }
     }
 
-    /// <summary>Draws the selected class: name, role and HP, training, seven skills, and the action line.</summary>
+    /// <summary>Draws the selected class: name, role and HP, training, seven skills, the picked skill's description, and the words on the action strip.</summary>
     private void DrawDetail(SpriteBatch batch, float alpha)
     {
-        if (PickedClass is not ClassId id)
-        {
-            _actionArea = Rectangle.Empty;
-            return;
-        }
+        if (PickedClass is not ClassId id) return;
         ClassDefinition kind = ClassCatalog.Get(id);
-        float x = DetailColumn.Left, y = DetailColumn.Top, width = DetailColumn.Width;
+        float x = DetailColumn.Left, y = DetailColumn.Top - Text.Caps(_font).Top, width = DetailColumn.Width;
 
-        Text.Draw(batch, _font, kind.Name.ToUpperInvariant(), x, y, Palette.Heading * alpha, Palette.Shadow * alpha);
+        Text.Draw(batch, _font, kind.Name.ToUpperInvariant(), x, y, Palette.Heading * alpha, Palette.Shadow * alpha, width: width - 220f);
         y += _font.LineSpacing;
         string hp = kind.HpModifier == 0 ? string.Empty : Separator + (kind.HpModifier > 0 ? "+" : "") + kind.HpModifier.ToString(CultureInfo.InvariantCulture) + "% hit points";
         Text.Draw(batch, _detailFont, kind.Role + hp, x, y, Palette.Note * alpha, Palette.Shadow * alpha, width: width);
@@ -471,13 +539,13 @@ public class ClassTrainerScreen : GameScreen
 
         int rank = Member.Knows(id) ? Member.RankIn(id) : 0;
         string skills = rank > 0 ? $"SKILLS  ·  {Member.Name.ToUpperInvariant()} IS RANK {rank}" : "SKILLS  ·  LEARNED AT RANK 1";
-        Text.Draw(batch, _detailFont, skills, x, SkillsTop() - _detailFont.LineSpacing - 4, Palette.Heading * alpha, Palette.Shadow * alpha);
+        Text.Draw(batch, _detailFont, skills, x, SkillsTop() - _detailFont.LineSpacing - 4, Palette.Trim * alpha, Palette.Shadow * alpha);
 
         float bottom = 0f;
         SkillDefinition described = null;
         foreach ((SkillDefinition skill, float top, bool locked, int index) in SkillRows(id))
         {
-            Color name = index == _skill ? Palette.Torch : locked ? Palette.Note : Palette.Bone;
+            Color name = index == _skill ? Palette.Heading : locked ? Palette.Note : Palette.Bone;
             Text.Draw(batch, _detailFont, skill.Name, x + IconRoom, top, name * alpha, Palette.Shadow * alpha);
             Text.Draw(batch, _detailFont, locked ? $"RANK {OpensAtOf(id, skill)}" : Tag(skill), x + width, top, (locked ? Palette.Note : Palette.Gold) * alpha, Palette.Shadow * alpha, rightAligned: true);
             if (index == _skill) described = skill;
@@ -488,25 +556,23 @@ public class ClassTrainerScreen : GameScreen
         if (described is not null)
         {
             List<string> rows = Text.Wrap(described.Description.Replace("⁺", string.Empty), _detailFont, width);
-            float line = bottom + 6;
+            float line = bottom + Ui.Tight;
             for (int i = 0; i < Math.Min(DescriptionLines, rows.Count); i++)
             {
-                string text = i == DescriptionLines - 1 && rows.Count > DescriptionLines ? rows[i].TrimEnd('.', ',', ' ') + "..." : rows[i];
-                Text.Draw(batch, _detailFont, text, x, line, Palette.Narration * alpha, Palette.Shadow * alpha);
+                // The last line takes whatever's left, cut short if it's too much.
+                bool last = i == DescriptionLines - 1 && rows.Count > DescriptionLines;
+                string text = last ? string.Join(" ", rows.GetRange(i, rows.Count - i)) : rows[i];
+                Text.Draw(batch, _detailFont, text, x, line, Palette.Narration * alpha, Palette.Shadow * alpha, width: width, dots: last);
                 line += _detailFont.LineSpacing;
             }
-            bottom = line;
         }
 
-        (string actionText, Color colour, _) = Action();
-        float actionTop = Math.Max(bottom + 10, DetailColumn.Bottom - _detailFont.LineSpacing * 2);
-        List<string> wrapped = Text.Wrap(actionText, _detailFont, width);
-        _actionArea = new Rectangle((int)x, (int)actionTop, (int)width, _detailFont.LineSpacing * wrapped.Count);
-        foreach (string row in wrapped)
-        {
-            Text.Draw(batch, _detailFont, row, x, actionTop, colour * alpha, Palette.Shadow * alpha);
-            actionTop += _detailFont.LineSpacing;
-        }
+        // What Enter does, on the strip: after the ENTER cap if it can be done, on its own if not.
+        (string actionText, Color colour, bool canDo) = Action();
+        Rectangle action = ActionArea();
+        float left = action.Left + Ui.RowInset + (canDo ? _keys.Measure(ActKey) + Ui.Small : 0f);
+        Text.Draw(batch, _detailFont, actionText, left, Text.CentredOn(_detailFont, action.Center.Y), colour * alpha, Palette.Shadow * alpha,
+            width: action.Right - Ui.RowInset - left);
     }
 
     /// <summary>The rank a skill in a class's kit unlocks at.</summary>
@@ -559,25 +625,8 @@ public class ClassTrainerScreen : GameScreen
         return string.Join(Separator, parts);
     }
 
-    /// <summary>Draws the bottom line: the latest status message, fading back to the key hints.</summary>
-    private void DrawBottomLine(SpriteBatch batch, float alpha)
-    {
-        if (_saying is not null && _sayingAge < SayingSeconds)
-        {
-            float shown = MathHelper.Clamp((SayingSeconds - _sayingAge) / SayingFade, 0f, 1f) * alpha;
-            Text.DrawCentered(batch, _detailFont, _saying, HintTop, _sayingColour * shown, Palette.FormShadow * shown);
-            return;
-        }
-        Text.DrawCentered(batch, _detailFont, _trainer is not null ? TrainerHint : ClassesHint, HintTop, Palette.Note * alpha, Palette.FormShadow * alpha);
-    }
-
-    /// <summary>Shows a message on the bottom line for a few seconds.</summary>
-    private void Say(string line, Color colour)
-    {
-        _saying = line;
-        _sayingColour = colour;
-        _sayingAge = 0f;
-    }
+    /// <summary>Shows a message on the hint bar for a few seconds.</summary>
+    private void Say(string line, Color colour) => _hintBar.Say(line, colour);
 
     private static string Gold(int amount) => amount.ToString(CultureInfo.InvariantCulture) + " gold";
 }

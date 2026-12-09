@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using LegendQuest.Components;
 using LegendQuest.Save;
 using LegendQuest.StateManagement;
 using LegendQuest.World;
@@ -22,42 +23,37 @@ public class TitleScreen : MenuScreen
     private const string LoadLabel = "LOAD";
     private const string OptionsLabel = "OPTIONS";
     private const string ExitLabel = "EXIT";
-    private const string Hint = "ARROWS  ·  ENTER  ·  ESC TO LEAVE";
 
     private const float TitleY = 48f;
-    private const float HintY = 858f;
 
     /// <summary>Y position of the button row (on the terrace, in front of the balustrade) and the gap between buttons.</summary>
-    private const float ButtonRowY = 806f;
-    private const float ButtonGap = 30f;
+    private const float ButtonRowY = 782f;
+    private const float ButtonGap = Ui.Section;
 
-    /// <summary>Title fade in/out time.</summary>
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.5);
-
-    // Title text is the warm gold of the terrace lamps, with a tight night-blue shadow and its own
-    // soft dark backing so the spire and clouds don't swallow it. The serif is thin, so a wider
-    // shadow ghosts around the strokes.
+    // Title text is the warm gold of the terrace lamps, with a tight plum shadow and its own soft
+    // violet backing so the spire and clouds don't swallow it. The serif is thin, so a wider shadow
+    // ghosts around the strokes.
     private static readonly Color TitleColor = new(255, 238, 196);
-    private static readonly Color TitleShadow = new(26, 22, 64);
-    private static readonly Color TitleBacking = new Color(14, 12, 40) * 0.55f;
+    private static readonly Color TitleBacking = Palette.Veil * 0.55f;
     private static readonly Vector2 TitleSpread = new(80f, 4f);
 
-    /// <summary>The bottom hint and its soft dark backing so it reads on the pale terrace: color, darkness, and how far the backing extends.</summary>
-    private static readonly Color HintColor = new(236, 224, 214);
-    private static readonly Color HintBacking = new Color(44, 30, 82) * 0.6f;
-    private static readonly Vector2 HintSpread = new(30f, 8f);
+    /// <summary>The soft violet backing behind the hint bar so it reads on the pale terrace, and how far it extends past the bar.</summary>
+    private static readonly Color HintBacking = Palette.Veil * 0.6f;
+    private static readonly Vector2 HintSpread = new(30f, 6f);
+
+    private static readonly KeyHint[] Hints = { new("MOVE", KeyCaps.Left, KeyCaps.Right), KeyHint.Choose, new("QUIT", "ESC") };
 
     private readonly MenuEntry _continue;
+    private readonly HintBar _hintBar = new();
 
     private SpriteFont _titleFont;
-    private SpriteFont _detailFont;
     private Texture2D _glow;
 
     /// <summary>Builds the five entries.</summary>
     public TitleScreen()
     {
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        TransitionOnTime = Ui.Slow;
+        TransitionOffTime = Ui.Slow;
 
         // Torchlight color goes into the game, ember leaves it, and bone is for the ones that don't commit you to anything.
         var newGame = new MenuEntry(NewGameLabel, Palette.Torch);
@@ -85,8 +81,8 @@ public class TitleScreen : MenuScreen
         base.Activate();
 
         _titleFont = Content.Load<SpriteFont>("spectral-title");
-        _detailFont = Content.Load<SpriteFont>("spectral-detail");
         _glow = Content.Load<Texture2D>("glow");
+        _hintBar.LoadContent(Content);
 
         LayOutRow(new Vector2(LegendQuestGame.ScreenWidth / 2f, ButtonRowY), ButtonGap);
         RefreshContinue();
@@ -98,23 +94,30 @@ public class TitleScreen : MenuScreen
     /// <summary>Escape on the title closes the game.</summary>
     protected override void OnCancel() => ScreenManager.Game.Exit();
 
-    /// <summary>Draws the title over the sky, the hint on the terrace, then the button row.</summary>
+    /// <summary>Draws the title over the sky, the hint bar along the bottom of the terrace, then the button row.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        var hintsAt = new Vector2(LegendQuestGame.ScreenWidth / 2f, LegendQuestGame.ScreenHeight - Ui.Margin - HintBar.Height);
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
         Vector2 title = _titleFont.MeasureString(Title);
         var titleArea = new Rectangle((int)((LegendQuestGame.ScreenWidth - title.X) / 2f), (int)(TitleY + TitleSpread.Y),
             (int)title.X, (int)(title.Y - TitleSpread.Y * 2f));
         Text.DrawBacking(spriteBatch, _glow, titleArea, (int)TitleSpread.X, TitleBacking * alpha);
-        Text.DrawCentered(spriteBatch, _titleFont, Title, TitleY, TitleColor * alpha, TitleShadow * alpha);
-        Vector2 hint = _detailFont.MeasureString(Hint);
-        var backing = new Rectangle((int)((LegendQuestGame.ScreenWidth - hint.X) / 2f), (int)(HintY - HintSpread.Y),
-            (int)hint.X, (int)(hint.Y + HintSpread.Y * 2f));
+        Text.DrawCentered(spriteBatch, _titleFont, Title, TitleY, TitleColor * alpha, Palette.Plum * alpha);
+        float hints = _hintBar.Measure(Hints);
+        var backing = new Rectangle((int)(hintsAt.X - hints / 2f), (int)(hintsAt.Y - HintSpread.Y), (int)hints, (int)(HintBar.Height + HintSpread.Y * 2f));
         Text.DrawBacking(spriteBatch, _glow, backing, (int)HintSpread.X, HintBacking * alpha);
-        Text.DrawCentered(spriteBatch, _detailFont, Hint, HintY, HintColor * alpha, Palette.Shadow * alpha);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _hintBar.DrawCaps(spriteBatch, Hints, hintsAt, alpha);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        _hintBar.DrawWords(spriteBatch, Hints, hintsAt, alpha);
         spriteBatch.End();
 
         base.Draw(gameTime);
@@ -152,7 +155,7 @@ public class TitleScreen : MenuScreen
         Begin(latest.Data);
     }
 
-    /// <summary>Goes to the game's map, with its name shown on the black in between.</summary>
+    /// <summary>Goes to the game's map, with its name shown on the plum in between.</summary>
     /// <param name="game">The new or loaded game.</param>
     private void Begin(SaveData game) =>
         LoadingScreen.Load(ScreenManager, ZoneCatalog.Get(game.ZoneId).Name.ToUpperInvariant(), new ExploreScreen(game));

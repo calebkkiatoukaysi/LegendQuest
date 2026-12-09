@@ -153,7 +153,7 @@ public partial class ExploreScreen
         spriteBatch.End();
 
         DrawTutorial(spriteBatch, alpha);
-        ScreenManager.FadeBackBufferToBlack(TransitionPosition);
+        ScreenManager.FadeBackBufferToPlum(TransitionPosition);
     }
 
     /// <summary>

@@ -15,7 +15,8 @@ namespace LegendQuest.Components;
 /// Adapted from The Black Box's. All the file handling is in SaveSystem; this just draws what it
 /// returns. What can be picked depends on why it was opened: a new game only goes in a numbered
 /// slot, and a full slot asks before it's overwritten. SaveSlotScreen puts it on the screen stack
-/// and handles the keyboard.
+/// and handles the keyboard. It's laid out by FormLayout like the other forms, and an error shows on
+/// the hint bar for a while in place of the hints.
 /// </remarks>
 public class SaveSlotMenu
 {
@@ -30,53 +31,33 @@ public class SaveSlotMenu
     /// <summary>Full slot text while waiting for the second click to start a new game over it.</summary>
     private const string ReplaceNote = "PICK IT AGAIN TO START OVER IT";
 
-    private const int PanelWidth = 940;
-    private const int SlotWidth = 620;
-    private const int EraseWidth = 170;
+    private const int SlotWidth = 640;
+    private const int EraseWidth = 168;
 
-    /// <summary>Height of a slot button.</summary>
-    /// <remarks>Spectral's line height is much taller than its letters, so at 84 the name and summary touched the edges.</remarks>
-    private const int SlotHeight = 100;
+    /// <summary>Height of a slot button: room for its name and summary, measured by their letters.</summary>
+    private const int SlotHeight = 84;
 
-    /// <summary>Gap between a slot and its erase button.</summary>
-    private const int EraseGap = 16;
-
-    /// <summary>Gap between slot rows. Tighter than The Black Box's, since there are five rows now.</summary>
-    private const int RowGap = 10;
-
-    /// <summary>Gap under the heading, and above the back button.</summary>
-    private const int HeadingGap = 22;
-
-    /// <summary>Gap between the back button and the error line.</summary>
-    private const int StatusGap = 12;
+    /// <summary>How long an error stays on the hint bar, in seconds.</summary>
+    private const float ErrorSeconds = 8f;
 
     /// <summary>Keyboard row index for the back button, under the slots.</summary>
     private const int BackRow = SaveSystem.SlotCount;
 
-    private readonly FormPanel _panel = new();
-    private readonly SlotPurpose _purpose;
+    private static readonly KeyHint[] Hints = { KeyHint.Move, KeyHint.Choose, new("ERASE", KeyCaps.Right), KeyHint.Back };
 
-    private SpriteFont _font;
-    private SpriteFont _detailFont;
+    private readonly FormLayout _form = new();
+    private readonly SlotPurpose _purpose;
 
     private SaveSlot[] _slots;
     private ButtonSprite[] _slotButtons;
     private ButtonSprite[] _eraseButtons;
     private ButtonSprite _backButton;
 
-    private Rectangle _panelBounds;
-
-    /// <summary>Top of the error line, set in LayOut.</summary>
-    private float _statusY;
-
     /// <summary>Slot whose erase button is waiting for a second click, or -1.</summary>
     private int _confirmingErase = -1;
 
     /// <summary>Full slot waiting for a second click to start a new game over it, or -1.</summary>
     private int _confirmingReplace = -1;
-
-    /// <summary>Error from the last action, or null.</summary>
-    private string _status;
 
     /// <summary>Keyboard selection: the row (a slot or the back button) and column (slot or its erase button).</summary>
     private int _focusRow;
@@ -104,9 +85,7 @@ public class SaveSlotMenu
     /// <summary>Loads the panel, fonts and every control.</summary>
     public void LoadContent(ContentManager content, GraphicsDevice graphicsDevice)
     {
-        _panel.LoadContent(content, graphicsDevice);
-        _font = content.Load<SpriteFont>("spectral-ui");
-        _detailFont = content.Load<SpriteFont>("spectral-detail");
+        _form.LoadContent(content, graphicsDevice);
 
         _slotButtons = new ButtonSprite[SaveSystem.SlotCount];
         _eraseButtons = new ButtonSprite[SaveSystem.SlotCount];
@@ -140,7 +119,7 @@ public class SaveSlotMenu
 
         _confirmingErase = -1;
         _confirmingReplace = -1;
-        _status = null;
+        _form.Hints.Hush();
         IsOpen = true;
 
         // Start on the first row with something to do.
@@ -163,10 +142,12 @@ public class SaveSlotMenu
         Closed?.Invoke();
     }
 
-    /// <summary>Updates every control.</summary>
+    /// <summary>Updates every control, and the error line's timer.</summary>
     public void Update(GameTime gameTime, InputState input)
     {
         if (!IsOpen) return;
+
+        _form.Hints.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
         for (int i = 0; i < _slotButtons.Length; i++)
         {
@@ -237,37 +218,40 @@ public class SaveSlotMenu
         Press();
     }
 
-    /// <summary>Draws the veil, the panel and everything on it. Call it in its own batch.</summary>
+    /// <summary>Draws the veil, the panel, every plate and the hint bar's key caps. Use a point-sampled, back-to-front batch, before DrawWords.</summary>
     /// <remarks>Still draws when closed so it can fade out after a slot is picked. The screen decides when it's open.</remarks>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="spriteBatch">Point-sampled batch.</param>
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch)
+    public void DrawPlates(GameTime gameTime, SpriteBatch spriteBatch)
     {
-        _panel.DrawVeil(spriteBatch, Opacity);
-        _panel.Draw(spriteBatch, _panelBounds, Opacity);
-
-        string heading = _purpose == SlotPurpose.NewGame ? NewGameHeading : LoadHeading;
-        Text.Draw(spriteBatch, _font, heading, _panelBounds.Center.X, _panelBounds.Top + FormPanel.Padding,
-            Palette.Heading * Opacity, Palette.FormShadow * Opacity, centred: true);
+        _form.DrawPanel(spriteBatch, Hints, Opacity);
 
         for (int i = 0; i < _slotButtons.Length; i++)
         {
             _slotButtons[i].Opacity = Opacity;
             _eraseButtons[i].Opacity = Opacity;
 
-            _slotButtons[i].Draw(gameTime, spriteBatch);
-            if (_eraseButtons[i].Enabled) _eraseButtons[i].Draw(gameTime, spriteBatch);
+            _slotButtons[i].DrawPlate(gameTime, spriteBatch);
+            if (_eraseButtons[i].Enabled) _eraseButtons[i].DrawPlate(gameTime, spriteBatch);
         }
 
         _backButton.Opacity = Opacity;
-        _backButton.Draw(gameTime, spriteBatch);
+        _backButton.DrawPlate(gameTime, spriteBatch);
+    }
 
-        // The status row always has space in the layout, so an error doesn't shift the form.
-        if (_status is not null)
+    /// <summary>Draws the heading, every label, and the hints or an error in their place. Use a linear-sampled batch, after DrawPlates.</summary>
+    /// <param name="spriteBatch">Linear-sampled batch.</param>
+    public void DrawWords(SpriteBatch spriteBatch)
+    {
+        string heading = _purpose == SlotPurpose.NewGame ? NewGameHeading : LoadHeading;
+        _form.DrawWords(spriteBatch, heading, null, Palette.Heading, Hints, Opacity);
+
+        for (int i = 0; i < _slotButtons.Length; i++)
         {
-            Text.Draw(spriteBatch, _detailFont, _status, _panelBounds.Center.X, _statusY,
-                Palette.Ember * Opacity, Palette.FormShadow * Opacity, centred: true);
+            _slotButtons[i].DrawLabel(spriteBatch);
+            if (_eraseButtons[i].Enabled) _eraseButtons[i].DrawLabel(spriteBatch);
         }
+        _backButton.DrawLabel(spriteBatch);
     }
 
     /// <summary>Whether a slot can be picked for this form's purpose.</summary>
@@ -323,7 +307,7 @@ public class SaveSlotMenu
         {
             _confirmingReplace = slot;
             _slotButtons[slot].Sublabel = ReplaceNote;
-            _status = null;
+            _form.Hints.Hush();
             return;
         }
 
@@ -345,17 +329,17 @@ public class SaveSlotMenu
         {
             _confirmingErase = slot;
             _eraseButtons[slot].Label = ConfirmLabel;
-            _status = null;
+            _form.Hints.Hush();
             return;
         }
 
         if (!SaveSystem.Delete(slot))
         {
-            _status = "COULD NOT ERASE " + _slots[slot].Name + " -- " + SaveSystem.LastError;
+            _form.Hints.Say("COULD NOT ERASE " + _slots[slot].Name + ". " + SaveSystem.LastError, Palette.Ember, ErrorSeconds);
             return;
         }
 
-        _status = null;
+        _form.Hints.Hush();
         Refresh();
 
         // The erase button is gone now that the slot is empty, so move the selection off it.
@@ -393,41 +377,27 @@ public class SaveSlotMenu
         return true;
     }
 
-    /// <summary>Sizes the panel to its contents and places every control.</summary>
+    /// <summary>Sizes the panel round the slots and BACK, and places every control.</summary>
     /// <remarks>Must run after LoadContent, because the back button sizes itself to its label.</remarks>
     private void LayOut()
     {
         int rows = _slotButtons.Length;
-        int rowsHeight = rows * SlotHeight + (rows - 1) * RowGap;
-
-        int headingHeight = _font.LineSpacing;
-        int statusHeight = _detailFont.LineSpacing;
-
-        int panelHeight = FormPanel.Padding + headingHeight + HeadingGap
-            + rowsHeight + HeadingGap + _backButton.Size.Y + StatusGap + statusHeight + FormPanel.Padding;
-
-        _panelBounds = new Rectangle(
-            (LegendQuestGame.ScreenWidth - PanelWidth) / 2,
-            (LegendQuestGame.ScreenHeight - panelHeight) / 2,
-            PanelWidth,
-            panelHeight);
+        int rowsHeight = rows * SlotHeight + (rows - 1) * Ui.Tight;
+        _form.Fit(Ui.FormWidth, rowsHeight + Ui.Section + _backButton.Size.Y, note: false);
 
         // Each row is a slot plus its erase button, centered as a pair.
-        int rowWidth = SlotWidth + EraseGap + EraseWidth;
-        int left = _panelBounds.Center.X - rowWidth / 2;
-        int top = _panelBounds.Top + FormPanel.Padding + headingHeight + HeadingGap;
+        Rectangle body = _form.Body;
+        int rowWidth = SlotWidth + Ui.Small + EraseWidth;
+        int left = body.Center.X - rowWidth / 2;
 
         for (int i = 0; i < rows; i++)
         {
-            float centreY = top + i * (SlotHeight + RowGap) + SlotHeight / 2f;
+            float centreY = body.Top + i * (SlotHeight + Ui.Tight) + SlotHeight / 2f;
 
             _slotButtons[i].Center = new Vector2(left + SlotWidth / 2f, centreY);
-            _eraseButtons[i].Center = new Vector2(left + SlotWidth + EraseGap + EraseWidth / 2f, centreY);
+            _eraseButtons[i].Center = new Vector2(left + SlotWidth + Ui.Small + EraseWidth / 2f, centreY);
         }
 
-        float backTop = top + rowsHeight + HeadingGap;
-        _backButton.Center = new Vector2(_panelBounds.Center.X, backTop + _backButton.Size.Y / 2f);
-
-        _statusY = backTop + _backButton.Size.Y + StatusGap;
+        _backButton.Center = new Vector2(body.Center.X, body.Bottom - _backButton.Size.Y / 2f);
     }
 }

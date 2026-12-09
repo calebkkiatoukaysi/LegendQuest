@@ -20,8 +20,6 @@ namespace LegendQuest.Screens;
 /// </remarks>
 public class SaveSlotScreen : GameScreen
 {
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.25);
-
     private readonly SaveSlotMenu _menu;
 
     private readonly InputAction _up = new(new[] { Buttons.DPadUp, Buttons.LeftThumbstickUp }, new[] { Keys.Up, Keys.W }, true);
@@ -45,8 +43,9 @@ public class SaveSlotScreen : GameScreen
     public SaveSlotScreen(SlotPurpose purpose)
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
         _menu = new SaveSlotMenu(purpose);
         _menu.SlotChosen += (slot, game) =>
@@ -96,15 +95,19 @@ public class SaveSlotScreen : GameScreen
         _menu.Update(gameTime, input);
     }
 
-    /// <summary>Draws the form, faded with the transition.</summary>
+    /// <summary>Draws the form, faded and risen with the transition: plates point-sampled, then words smooth.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
 
         _menu.Opacity = TransitionAlpha;
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _menu.Draw(gameTime, spriteBatch);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        _menu.DrawPlates(gameTime, spriteBatch);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        _menu.DrawWords(spriteBatch);
         spriteBatch.End();
     }
 

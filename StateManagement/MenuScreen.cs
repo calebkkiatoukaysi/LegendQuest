@@ -16,6 +16,8 @@ namespace LegendQuest.StateManagement;
 /// <remarks>
 /// Up and down always move. Left and right move too since the title's entries are in a row,
 /// unless the entry is adjustable, then they change it instead (that's how the volume sliders work).
+/// Clicking an adjustable entry changes it too: back on its left arrow, on anywhere else. Enter
+/// steps it on.
 /// </remarks>
 public abstract class MenuScreen : GameScreen
 {
@@ -70,10 +72,11 @@ public abstract class MenuScreen : GameScreen
         {
             entry.LoadContent(Content);
 
-            // Adjustable entries change with left and right, so they don't play the confirm sound on Enter.
+            // An adjustable entry steps when it's pressed: back if the mouse is on its left arrow, otherwise on.
             entry.Plate.Clicked += () =>
             {
                 if (!entry.IsAdjustable) Audio?.Play(Sfx.MenuConfirm);
+                else Adjust(entry, entry.Plate.ArrowAt(ScreenManager.Input.MousePosition));
             };
         }
     }
@@ -130,8 +133,10 @@ public abstract class MenuScreen : GameScreen
         }
         else if (_menuSelect.Occurred(input))
         {
-            // Goes through the plate so it presses in like it was clicked.
-            if (selected.Plate.Enabled) selected.Plate.Activate();
+            // Goes through the plate so it presses in like it was clicked. A row just steps on.
+            if (!selected.Plate.Enabled) { }
+            else if (selected.IsAdjustable) Adjust(selected, 1);
+            else selected.Plate.Activate();
         }
         else if (_menuCancel.Occurred(input))
         {
@@ -153,14 +158,18 @@ public abstract class MenuScreen : GameScreen
         if (!IsActive) _wasActive = false;
     }
 
-    /// <summary>Draws the entries. Screens draw their own stuff first and then call this.</summary>
+    /// <summary>Draws the entries: plates point-sampled, then labels smooth. Screens draw their own stuff first and then call this.</summary>
     /// <param name="gameTime">The frame's timing.</param>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        foreach (MenuEntry entry in _menuEntries) entry.Draw(this, gameTime, spriteBatch);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        foreach (MenuEntry entry in _menuEntries) entry.DrawPlate(this, gameTime, spriteBatch);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        foreach (MenuEntry entry in _menuEntries) entry.DrawLabel(spriteBatch);
         spriteBatch.End();
     }
 

@@ -30,18 +30,14 @@ namespace LegendQuest.Screens;
 /// <para>The world tab is the old map screen's, with zones instead of maps: a zone appears once you've
 /// entered any of its rooms, and its waypoint once you've found it. Inside a building, which isn't on
 /// the world map, your position is the zone you entered from.</para>
+/// <para>The two tabs are a tab strip with the Tab key's cap beside it, and one view fades in over the
+/// other. The room or place the keys are on has a bright frame and the one under the mouse a fainter
+/// one; a click goes there. The hint bar in the footer says what Enter would do.</para>
 /// </remarks>
 public class ZoneMapScreen : GameScreen
 {
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
-
-    /// <summary>Panel size in screen pixels, same as the map screen's.</summary>
-    private const int PanelWidth = 1380;
-    private const int PanelHeight = 860;
-
-    /// <summary>Gap between the two tab names at the top, and between them and the content below.</summary>
-    private const float TabGap = 90f;
-    private const float AreaGap = 18f;
+    /// <summary>Gap between the tab strip and the content below, and between the content and the hint bar.</summary>
+    private const int AreaGap = Ui.Gap;
 
     /// <summary>Thumbnail size in its own pixels. Must match what tools/rooms/generate_room_placeholders.py writes; others get stretched to it.</summary>
     private static readonly Point ThumbSize = new(200, 113);
@@ -90,11 +86,12 @@ public class ZoneMapScreen : GameScreen
     private const float NameDrop = 22f;
     private static readonly Vector2 WaypointOver = new(0f, -34f);
 
-    /// <summary>Tint for unvisited rooms, and the plate color for rooms without a thumbnail.</summary>
-    private static readonly Color Unvisited = new(96, 88, 140);
-    private static readonly Color Blank = new(48, 42, 108);
+    /// <summary>Tint for unvisited rooms (a periwinkle wash, not a dark one), and the plate color for rooms without a thumbnail.</summary>
+    private static readonly Color Unvisited = Palette.EnamelLight;
+    private static readonly Color Blank = Palette.Enamel;
 
-    /// <summary>Thumbnail border colors: your room, the selected one, and the rest.</summary>
+    /// <summary>Thumbnail border colors: the room under the mouse, and the rest. Your room's is torchlight and the selected one's is cream.</summary>
+    private static readonly Color HoverEdge = Palette.Bone * 0.55f;
     private static readonly Color OtherEdge = Palette.Plum * 0.9f;
 
     private const string WorldName = "THE WORLD";
@@ -106,13 +103,16 @@ public class ZoneMapScreen : GameScreen
     private const string WestLeaving = "< {0}";
     private const string EastLeaving = "{0} >";
 
-    private const string JumpHint = "ARROWS  ·  CHOOSE      ENTER  ·  GO TO {0}      TAB  ·  THE WORLD      M  ·  CLOSE";
-    private const string HereHint = "YOU'RE HERE      TAB  ·  THE WORLD      M  ·  CLOSE";
-    private const string UnvisitedHint = "YOU HAVEN'T BEEN THERE YET      TAB  ·  THE WORLD      M  ·  CLOSE";
-    private const string BusyHint = "NOT IN THE MIDDLE OF THIS      TAB  ·  THE WORLD      M  ·  CLOSE";
-    private const string WorldHint = "TAB  ·  {0}      M  ·  CLOSE";
-    private const string TravelHint = "ARROWS  ·  CHOOSE      ENTER  ·  TRAVEL TO {0}      ESC  ·  STAY";
-    private const string NowhereHint = "THERE'S NO OTHER WAYPOINT FOUND YET      ESC  ·  CLOSE";
+    private const string JumpHint = "GO TO {0}";
+    private const string HereHint = "YOU'RE HERE";
+    private const string UnvisitedHint = "YOU HAVEN'T BEEN THERE YET";
+    private const string BusyHint = "NOT IN THE MIDDLE OF THIS";
+    private const string TravelHint = "TRAVEL TO {0}";
+    private const string NowhereHint = "THERE'S NO OTHER WAYPOINT FOUND YET";
+
+    private static readonly KeyHint ChooseHint = new("CHOOSE", KeyCaps.Left, KeyCaps.Right);
+    private static readonly KeyHint CloseHint = new("CLOSE", "M", "ESC");
+    private static readonly KeyHint StayHint = new("STAY", "ESC");
 
     private readonly InputAction _close = new(new[] { Buttons.B, Buttons.Y, Buttons.Back }, new[] { Keys.Escape, Keys.M }, true);
     private readonly InputAction _switch = new(new[] { Buttons.LeftShoulder, Buttons.RightShoulder }, new[] { Keys.Tab }, true);
@@ -129,10 +129,11 @@ public class ZoneMapScreen : GameScreen
     private readonly List<ZoneDefinition> _destinations = new();
     private readonly ZoneDefinition _place;
     private readonly FormPanel _panel = new();
+    private readonly HintBar _hintBar = new();
+    private readonly TabStrip _tabs;
 
     private ContentManager _content;
     private AudioManager _audio;
-    private SpriteFont _font;
     private SpriteFont _detailFont;
     private Texture2D _marks;
     private Texture2D _markers;
@@ -142,13 +143,22 @@ public class ZoneMapScreen : GameScreen
 
     private Rectangle _panelBounds;
     private Rectangle _area;
-    private Rectangle _hereTab;
-    private Rectangle _worldTab;
     private Rectangle[] _thumbBounds;
     private float _thumbScale;
     private MapView _view;
     private int _selectedRoom;
     private int _selected;
+
+    /// <summary>The room and the travel destination the mouse is over, or -1.</summary>
+    private int _hoveredRoom = -1;
+    private int _hovered = -1;
+
+    /// <summary>How far the fade from the last tab to this one has got, 0 to 1.</summary>
+    private float _switched = 1f;
+
+    /// <summary>The hint bar's hints, and what they were built for, so they're only rebuilt when that changes.</summary>
+    private KeyHint[] _hints;
+    private (MapView View, int Room, int Place) _hintsFor = (MapView.Here, -1, -1);
 
     /// <summary>Raised when a room is picked to jump to, with its id in this zone. Whoever opened the map does the jump.</summary>
     public event Action<string> JumpTo;
@@ -167,16 +177,20 @@ public class ZoneMapScreen : GameScreen
     public ZoneMapScreen(SaveData game, string zone, string room, bool travelling)
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
         _game = game;
         _zone = ZoneCatalog.Get(zone);
+        _tabs = new TabStrip(new[] { _zone.Name.ToUpperInvariant(), WorldName }, after: new[] { "TAB" });
+        _tabs.Picked += tab => Show((MapView)tab);
         _here = _zone.Room(room);
         _travelling = travelling;
         _rooms = Arrange(_zone);
         _selectedRoom = _rooms.FindIndex(placed => placed.Room == _here);
         _view = travelling ? MapView.World : MapView.Here;
+        _tabs.Open = (int)_view;
 
         // Each connection once, from the room earlier in the list.
         for (int i = 0; i < _rooms.Count; i++)
@@ -205,7 +219,8 @@ public class ZoneMapScreen : GameScreen
         _audio = ScreenManager.Game.Services.GetService<AudioManager>();
 
         _panel.LoadContent(_content, ScreenManager.GraphicsDevice);
-        _font = _content.Load<SpriteFont>("spectral-ui");
+        _hintBar.LoadContent(_content);
+        _tabs.LoadContent(_content, ScreenManager.BlankTexture);
         _detailFont = _content.Load<SpriteFont>("spectral-detail");
         _marks = _content.Load<Texture2D>("map-marks");
         _markers = _content.Load<Texture2D>("markers");
@@ -236,11 +251,13 @@ public class ZoneMapScreen : GameScreen
             return;
         }
 
-        Rectangle otherTab = _view == MapView.Here ? _worldTab : _hereTab;
-        if (_switch.Occurred(input) || input.IsNewLeftClick && otherTab.Contains(input.MousePosition))
+        // The tab strip raises Picked on a click, which changes the view.
+        MapView was = _view;
+        _tabs.Update(gameTime, input);
+        if (_view != was) return;
+        if (_switch.Occurred(input))
         {
-            _view = _view == MapView.Here ? MapView.World : MapView.Here;
-            _audio.Play(Sfx.OptionChange);
+            Show(_view == MapView.Here ? MapView.World : MapView.Here);
             return;
         }
 
@@ -248,26 +265,54 @@ public class ZoneMapScreen : GameScreen
         else HandleWorld(input);
     }
 
-    /// <summary>Draws the veil and panel, then the current tab, then the tab names and the hint.</summary>
+    /// <summary>Runs the transition and the fade between tabs.</summary>
+    public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
+    {
+        base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
+        _switched = MathF.Min(1f, _switched + (float)gameTime.ElapsedGameTime.TotalSeconds / Ui.SwitchSeconds);
+    }
+
+    /// <summary>Draws the veil, panel and tab strip, then the current tab (with the last one fading out under it), then the hint bar.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        float coming = alpha * Ui.EaseOut(_switched), going = alpha - coming;
+        KeyHint[] hints = Hints();
+        Vector2 footer = HintBar.FooterOf(_panelBounds);
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        _panel.DrawVeil(spriteBatch, alpha, Ui.FullVeil);
         _panel.Draw(spriteBatch, _panelBounds, alpha);
+        _tabs.Opacity = alpha;
+        _tabs.DrawPlates(gameTime, spriteBatch);
+        _hintBar.DrawCaps(spriteBatch, hints, footer, alpha);
         spriteBatch.End();
 
-        if (_view == MapView.Here) DrawRooms(gameTime, spriteBatch, alpha);
+        if (going > 0f) DrawView(gameTime, spriteBatch, _view == MapView.Here ? MapView.World : MapView.Here, going);
+        DrawView(gameTime, spriteBatch, _view, coming);
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        _tabs.DrawLabels(spriteBatch);
+        _hintBar.DrawWords(spriteBatch, hints, footer, alpha);
+        spriteBatch.End();
+    }
+
+    /// <summary>Switches tab, fading it in over the last.</summary>
+    private void Show(MapView view)
+    {
+        if (view == _view) return;
+        _view = view;
+        _tabs.Open = (int)view;
+        _switched = 0f;
+        _audio.Play(Sfx.OptionChange);
+    }
+
+    /// <summary>Draws one of the two tabs' contents.</summary>
+    private void DrawView(GameTime gameTime, SpriteBatch spriteBatch, MapView view, float alpha)
+    {
+        if (view == MapView.Here) DrawRooms(gameTime, spriteBatch, alpha);
         else DrawWorld(spriteBatch, alpha);
-
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        DrawTab(spriteBatch, _zone.Name.ToUpperInvariant(), _hereTab, _view == MapView.Here, alpha);
-        DrawTab(spriteBatch, WorldName, _worldTab, _view == MapView.World, alpha);
-        Text.Draw(spriteBatch, _detailFont, HintLine(), _panelBounds.Center.X, _panelBounds.Bottom - FormPanel.Padding - _detailFont.LineSpacing,
-            Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
-        spriteBatch.End();
     }
 
     /// <summary>For the proof run, which can't press keys: jumps to a room.</summary>
@@ -286,32 +331,34 @@ public class ZoneMapScreen : GameScreen
         Go();
     }
 
-    /// <summary>Selecting a room with the mouse or arrows, and jumping to it with a click or Enter if allowed.</summary>
+    /// <summary>Selecting a room with the arrows or a click (the mouse lights the one it's over), and jumping to it with the click or Enter if allowed.</summary>
     private void HandleRooms(InputState input)
     {
         int was = _selectedRoom;
-        int? pointedAt = RoomAt(input.MousePosition);
-        if (input.MouseMoved && pointedAt is int hovered) _selectedRoom = hovered;
+        _hoveredRoom = RoomAt(input.MousePosition) ?? -1;
+        bool clicked = input.IsNewLeftClick && _hoveredRoom >= 0;
+        if (clicked) _selectedRoom = _hoveredRoom;
         if (_previous.Occurred(input)) _selectedRoom = (_selectedRoom + _rooms.Count - 1) % _rooms.Count;
         if (_next.Occurred(input)) _selectedRoom = (_selectedRoom + 1) % _rooms.Count;
         if (_selectedRoom != was) _audio.Play(Sfx.MenuMove);
 
-        if ((_go.Occurred(input) || input.IsNewLeftClick && pointedAt == _selectedRoom) && CanGoTo(_selectedRoom)) Jump();
+        if ((_go.Occurred(input) || clicked) && CanGoTo(_selectedRoom)) Jump();
     }
 
-    /// <summary>Selecting a travel destination with the mouse or arrows, and going there, when opened from a waypoint.</summary>
+    /// <summary>Selecting a travel destination with the arrows or a click, and going there, when opened from a waypoint.</summary>
     private void HandleWorld(InputState input)
     {
         if (_destinations.Count == 0) return;
 
         int was = _selected;
-        int? pointedAt = DestinationAt(input.MousePosition);
-        if (input.MouseMoved && pointedAt is int hovered) _selected = hovered;
+        _hovered = DestinationAt(input.MousePosition) ?? -1;
+        bool clicked = input.IsNewLeftClick && _hovered >= 0;
+        if (clicked) _selected = _hovered;
         if (_previous.Occurred(input)) _selected = (_selected + _destinations.Count - 1) % _destinations.Count;
         if (_next.Occurred(input)) _selected = (_selected + 1) % _destinations.Count;
         if (_selected != was) _audio.Play(Sfx.MenuMove);
 
-        if (_go.Occurred(input) || input.IsNewLeftClick && pointedAt == _selected) Go();
+        if (_go.Occurred(input) || clicked) Go();
     }
 
     /// <summary>Closes the map and reports the room to jump to.</summary>
@@ -330,21 +377,27 @@ public class ZoneMapScreen : GameScreen
         TravelTo?.Invoke(_destinations[_selected].Id);
     }
 
-    /// <summary>The bottom hint: the keys for this tab, and whether you can go to the selected room.</summary>
-    private string HintLine()
+    /// <summary>The hint bar for this tab and selection: the keys to choose, what Enter would do or why it can't, and how to close. Rebuilt only when the tab or selection changes.</summary>
+    private KeyHint[] Hints()
     {
+        var built = (_view, _selectedRoom, _selected);
+        if (_hints is not null && built == _hintsFor) return _hints;
+        _hintsFor = built;
+
         if (_view == MapView.World)
         {
-            if (!_travelling) return string.Format(CultureInfo.InvariantCulture, WorldHint, _zone.Name.ToUpperInvariant());
-            if (_destinations.Count == 0) return NowhereHint;
-            return string.Format(CultureInfo.InvariantCulture, TravelHint, _destinations[_selected].Name.ToUpperInvariant());
+            if (!_travelling) return _hints = new[] { CloseHint };
+            if (_destinations.Count == 0) return _hints = new[] { new KeyHint(NowhereHint), CloseHint };
+            string to = string.Format(CultureInfo.InvariantCulture, TravelHint, _destinations[_selected].Name.ToUpperInvariant());
+            return _hints = new[] { ChooseHint, new KeyHint(to, "ENTER"), StayHint };
         }
 
         RoomDefinition picked = _rooms[_selectedRoom].Room;
-        if (picked == _here) return HereHint;
-        if (!Visited(picked)) return UnvisitedHint;
-        if (!CanJump) return BusyHint;
-        return string.Format(CultureInfo.InvariantCulture, JumpHint, picked.Name.ToUpperInvariant());
+        KeyHint what = picked == _here ? new KeyHint(HereHint)
+            : !Visited(picked) ? new KeyHint(UnvisitedHint)
+            : !CanJump ? new KeyHint(BusyHint)
+            : new KeyHint(string.Format(CultureInfo.InvariantCulture, JumpHint, picked.Name.ToUpperInvariant()), "ENTER");
+        return _hints = new[] { ChooseHint, what, CloseHint };
     }
 
     /// <summary>Draws the zone's rooms: thumbnails, connecting dots, borders, badges and "!"s, your position, and names and zone exits under them.</summary>
@@ -353,7 +406,7 @@ public class ZoneMapScreen : GameScreen
         float time = (float)gameTime.TotalGameTime.TotalSeconds;
         bool whole = _thumbScale == MathF.Floor(_thumbScale);
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, whole ? SamplerState.PointClamp : SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, whole ? SamplerState.PointClamp : SamplerState.LinearClamp, transformMatrix: Rise);
         for (int i = 0; i < _rooms.Count; i++)
         {
             Color tint = Visited(_rooms[i].Room) ? Color.White : Unvisited;
@@ -362,13 +415,13 @@ public class ZoneMapScreen : GameScreen
         }
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
         foreach ((int from, int to) in _joins) DrawJoin(spriteBatch, from, to, alpha);
         for (int i = 0; i < _rooms.Count; i++)
         {
             RoomDefinition room = _rooms[i].Room;
             Rectangle thumb = _thumbBounds[i];
-            Color edge = room == _here ? Palette.Torch : i == _selectedRoom ? Palette.Bone : OtherEdge;
+            Color edge = i == _selectedRoom ? Palette.Bone : room == _here ? Palette.Torch : i == _hoveredRoom ? HoverEdge : OtherEdge;
             DrawFrame(spriteBatch, thumb, edge * alpha);
 
             if (Visited(room)) DrawBadges(spriteBatch, room, thumb, alpha);
@@ -383,7 +436,7 @@ public class ZoneMapScreen : GameScreen
         }
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
         for (int i = 0; i < _rooms.Count; i++)
         {
             RoomDefinition room = _rooms[i].Room;
@@ -455,7 +508,7 @@ public class ZoneMapScreen : GameScreen
     /// <summary>Draws the world map: a mark for every visited place, roads between them, known but unvisited places, waypoints, and your position.</summary>
     private void DrawWorld(SpriteBatch spriteBatch, float alpha)
     {
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
         foreach (ZoneDefinition zone in ZoneCatalog.All)
         {
             if (!Discovered(zone) || zone.World is null) continue;
@@ -476,24 +529,20 @@ public class ZoneMapScreen : GameScreen
         if (_destinations.Count > 0) DrawMark(spriteBatch, MapMark.Selected, PlaceOf(_destinations[_selected]), alpha);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
         foreach (ZoneDefinition zone in ZoneCatalog.All)
         {
             if (!Discovered(zone) || zone.World is null) continue;
 
             bool picked = _destinations.Count > 0 && _destinations[_selected] == zone;
-            Color colour = picked ? Palette.Torch : zone == _place ? Palette.Heading : Palette.Bone;
+            bool under = _hovered >= 0 && _hovered < _destinations.Count && _destinations[_hovered] == zone;
+            Color colour = picked ? Palette.Torch : under ? Color.White : zone == _place ? Palette.Heading : Palette.Bone;
             Vector2 at = PlaceOf(zone);
             Text.Draw(spriteBatch, _detailFont, zone.Name.ToUpperInvariant(), at.X, at.Y + NameDrop,
                 colour * alpha, Palette.FormShadow * alpha, centred: true);
         }
         spriteBatch.End();
     }
-
-    /// <summary>Draws a tab name: bright if it's the current tab, dim if not.</summary>
-    private void DrawTab(SpriteBatch spriteBatch, string name, Rectangle tab, bool up, float alpha) =>
-        Text.Draw(spriteBatch, _font, name, tab.Center.X, tab.Top, (up ? Palette.Heading : Palette.Note) * alpha,
-            Palette.FormShadow * alpha, centred: true);
 
     /// <summary>Draws a dotted road between two places, stopping short of each.</summary>
     private void DrawRoad(SpriteBatch spriteBatch, Vector2 from, Vector2 to, float alpha)
@@ -606,26 +655,17 @@ public class ZoneMapScreen : GameScreen
         }
     }
 
-    /// <summary>Centers the panel, positions the tabs, content area and hint inside it, and fits the rooms into the area.</summary>
+    /// <summary>Places the panel, the tab strip at its top, the content area under that and above the hint bar, and fits the rooms into the area.</summary>
     private void LayOut()
     {
-        _panelBounds = new Rectangle(
-            (LegendQuestGame.ScreenWidth - PanelWidth) / 2,
-            (LegendQuestGame.ScreenHeight - PanelHeight) / 2,
-            PanelWidth,
-            PanelHeight);
+        _panelBounds = FormLayout.Full;
 
-        int tabsTop = _panelBounds.Top + FormPanel.Padding;
-        Vector2 here = _font.MeasureString(_zone.Name.ToUpperInvariant());
-        Vector2 world = _font.MeasureString(WorldName);
-        float left = _panelBounds.Center.X - (here.X + TabGap + world.X) / 2f;
+        int tabsTop = _panelBounds.Top + Ui.Padding;
+        _tabs.LayOut(_panelBounds.Center.X, tabsTop);
 
-        _hereTab = new Rectangle((int)left, tabsTop, (int)here.X, _font.LineSpacing);
-        _worldTab = new Rectangle((int)(left + here.X + TabGap), tabsTop, (int)world.X, _font.LineSpacing);
-
-        int areaTop = (int)(tabsTop + _font.LineSpacing + AreaGap);
-        int areaBottom = (int)(_panelBounds.Bottom - FormPanel.Padding - _detailFont.LineSpacing - AreaGap);
-        _area = new Rectangle(_panelBounds.Left + FormPanel.Padding, areaTop, PanelWidth - FormPanel.Padding * 2, areaBottom - areaTop);
+        int areaTop = tabsTop + TabStrip.Height + AreaGap;
+        int areaBottom = (int)HintBar.FooterOf(_panelBounds).Y - AreaGap;
+        _area = new Rectangle(_panelBounds.Left + Ui.Padding, areaTop, _panelBounds.Width - Ui.Padding * 2, areaBottom - areaTop);
 
         LayOutRooms();
     }

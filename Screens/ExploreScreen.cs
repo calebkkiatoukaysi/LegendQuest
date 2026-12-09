@@ -423,7 +423,7 @@ public partial class ExploreScreen : GameScreen
         // 10. Tutorial tip card, over the room and under any conversation.
         DrawTutorial(spriteBatch, alpha);
 
-        ScreenManager.FadeBackBufferToBlack(MathF.Max(TransitionPosition, _roomFade));
+        ScreenManager.FadeBackBufferToPlum(MathF.Max(TransitionPosition, _roomFade));
     }
 
     /// <summary>Builds the current room: painting, walking, props, objects, NPCs, campers, what's open, and the camera.</summary>

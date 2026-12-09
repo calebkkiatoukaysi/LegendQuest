@@ -27,8 +27,9 @@ namespace LegendQuest.Screens;
 /// the narrator remembers them, the game is saved to its slot, and the ship sets sail. Rows are split
 /// across tabs: WHO (name, race, class), LOOK (painted face, skin, hair, eyes, height and build),
 /// EXTRAS, and ARMOR (Base and Trim dye for their gear, and whether the helm and cape show). Left and
-/// right change a row, Q and E change the tab. The selected row shows all its options below the rows
-/// (face thumbnails, swatches or a slider) to click on.
+/// right change a row (or a click on its arrows), Q and E change the tab (or the keys can walk onto
+/// the tab strip). The selected row shows all its options below the rows (face thumbnails, swatches
+/// or a slider) to click on. The keys are on the hint bar in the panel's footer.
 /// <para>
 /// They stand on the ship's main deck (the Prologue's room, with its sky, sea and lanterns moving)
 /// drawn the way rooms draw them, in their class's starting gear. The sprite is built large off the
@@ -53,11 +54,19 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>Left inset of the text under the name card (scores and the Soul-Bound line).</summary>
     private const float SoulBoundInset = 14f;
-    private const string Note = "LEFT / RIGHT TO CHANGE  ·  Q / E FOR TABS  ·  TAB TO NAME";
-    private const string TypingNote = "TYPE THE NAME  ·  ENTER WHEN IT'S DONE";
-    private const string NeedsNameNote = "THEY NEED A NAME  ·  CLICK THE NAME BOX TO TYPE IT";
+    private const string NeedsNameNote = "THEY NEED A NAME. CLICK THE NAME BOX TO TYPE IT.";
     private const string NamePlaceholder = "Click to type a name";
     private const string DefaultName = "Wanderer";
+
+    /// <summary>How long an error stays on the hint bar, in seconds.</summary>
+    private const float ErrorSeconds = 8f;
+
+    private static readonly KeyHint[] Hints = { KeyHint.Change, new("TABS", "Q", "E") };
+    private static readonly KeyHint[] TypingHints = { new("TYPE THE NAME"), new("DONE", "ENTER") };
+
+    /// <summary>The key that starts typing the name, and the one that ends it, drawn at the end of the name box.</summary>
+    private static readonly string[] NameKey = { "TAB" };
+    private static readonly string[] NameDoneKey = { "ENTER" };
 
     /// <summary>The tabs, in order.</summary>
     private static readonly string[] Tabs = { "WHO", "LOOK", "EXTRAS", "ARMOR" };
@@ -65,39 +74,48 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Max name length. Long enough for most names, short enough to fit on a party card.</summary>
     private const int NameLength = 12;
 
-    /// <summary>The options panel on the right, and the name and portrait card at the top left over the deck.</summary>
-    private static readonly Rectangle OptionsPanel = new(980, 30, 590, 840);
-    private static readonly Rectangle NameCard = new(40, 30, 560, 176);
+    /// <summary>The options panel down the right of the canvas, and the name and portrait card at the top left over the deck.</summary>
+    private const int PanelWidth = 576;
+    private static readonly Rectangle OptionsPanel = new(LegendQuestGame.ScreenWidth - Ui.Margin - PanelWidth, Ui.FullTop, PanelWidth, Ui.FullHeight);
+    private static readonly Rectangle NameCard = new(Ui.Margin, Ui.FullTop, 520, 176);
 
     /// <summary>On the card: the portrait well, the label above the name box, the box, and the line below it.</summary>
-    private static readonly Rectangle PortraitWell = new(64, 56, 120, 124);
-    private static readonly Vector2 NameLabelAt = new(206f, 58f);
-    private static readonly Rectangle NameBox = new(204, 86, 372, 54);
-    private const float SummaryGap = 12f;
+    private static readonly Rectangle PortraitWell = new(NameCard.Left + 24, NameCard.Top + 26, 120, 124);
+    private static readonly Vector2 NameLabelAt = new(NameCard.Left + 166f, NameCard.Top + 28f);
+    private static readonly Rectangle NameBox = new(NameCard.Left + 164, NameCard.Top + 56, 332, 54);
+    private const float SummaryGap = Ui.Small;
 
     /// <summary>Name text inset in its box, caret blink speed, and caret width.</summary>
-    private const float NameInset = 16f;
+    private const float NameInset = Ui.RowInset;
     private const float CaretSeconds = 0.53f;
     private const int CaretWidth = 3;
 
-    /// <summary>Sizes for the tabs above the rows, the rows, and the three buttons along the bottom.</summary>
-    private static readonly Point TabSize = new(132, 48);
-    private const float TabGap = 8f;
-    private const float TabsY = 140f;
-    private static readonly Point RowSize = new(540, 46);
-    private const float RowGap = 8f;
-    private const float RowsTop = 186f;
-    private static readonly Point ButtonSize = new(170, 52);
-    private const float ButtonGap = 14f;
-    private const float ButtonsY = 776f;
+    /// <summary>
+    /// Layout down the panel: the tab strip under the heading, the rows under that, and the three
+    /// buttons above the hint bar. Rows are as wide as the panel inside its padding.
+    /// </summary>
+    private const int Inner = PanelWidth - Ui.Padding * 2;
+    private const int TabWidth = (Inner - Ui.Tight * 3) / 4;
+    private static readonly Point RowSize = new(Inner, Ui.RowHeight);
+    private const float RowGap = Ui.Tight;
+    private static readonly Point ButtonSize = new((Inner - Ui.Small * 2) / 3, Ui.RowHeight);
+    private const float ButtonGap = Ui.Small;
+    private static readonly float ButtonsY = OptionsPanel.Bottom - Ui.Padding - HintBar.Room - Ui.RowHeight / 2f;
+
+    /// <summary>Size of the tab and button labels, as a fraction of the font, so they all match.</summary>
+    private const float SmallLabel = 0.7f;
 
     /// <summary>Row intro animation when a tab opens: fade and rise duration, and rise distance.</summary>
-    private const float RowsInSeconds = 0.2f;
-    private const float RowsRise = 12f;
+    private const float RowsInSeconds = Ui.SwitchSeconds;
+    private const float RowsRise = Ui.Small;
 
-    /// <summary>Full-length paperdoll scale over art pixels, and where the feet go on the deck for either sprite.</summary>
+    /// <summary>
+    /// Full-length paperdoll scale over art pixels, and where the feet go on the deck for either sprite:
+    /// far enough left of the panel that a sword held out in a swing stops short of it, and far enough
+    /// right of the name card that a tall head with horns doesn't go behind it.
+    /// </summary>
     private const float FigureScale = 11f;
-    private static readonly Vector2 FigureFeet = new(665f, 800f);
+    private static readonly Vector2 FigureFeet = new(610f, 800f);
 
     /// <summary>The paperdoll's face crop for the card (head and shoulders of the down-facing frame), and its size.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
@@ -117,7 +135,7 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>The deck background: the Prologue's ship zone and room, the spawn they stand on, and how much it's dimmed so they stand out.</summary>
     private const string DeckZone = "gulls-wager", DeckRoom = "deck", DeckSpot = "start";
-    private static readonly Color DeckVeil = new Color(10, 12, 30) * 0.28f;
+    private static readonly Color DeckVeil = Palette.Veil * 0.28f;
 
     /// <summary>A grid thumbnail still being built: a soft pulsing box.</summary>
     private const float WaitingPulse = 3f;
@@ -140,12 +158,12 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>
     /// The sprite stands in the open deck between the name card and the panel, so nothing on their head
-    /// (horns, antlers, tall ears) goes behind the card and a hand held out to cast stops short of the
-    /// panel. Scores go under the card; the preview keys under their feet, no wider than the gap; each on
-    /// a soft dark backing.
+    /// (horns, antlers, tall ears) goes behind the card and a hand or sword held out stops short of the
+    /// panel. Scores go under the card; the preview keys under their feet as key caps; each on a soft
+    /// violet backing.
     /// </summary>
-    private const float ScoresBelow = 12f, PreviewKeysY = 846f, PreviewKeysWidth = 400f;
-    private static readonly Rectangle UnderThem = new(485, 842, 360, 34);
+    private const float ScoresBelow = Ui.Small;
+    private static readonly float PreviewKeysY = LegendQuestGame.ScreenHeight - Ui.Margin - HintBar.Height;
     private const int UnderThemEnds = 40;
 
     /// <summary>Color row swatch: size, gap after it, and frame.</summary>
@@ -153,10 +171,9 @@ public class CharacterCreationScreen : MenuScreen
     private const float ChipGap = 10f;
     private const int ChipFrame = 2;
 
-    /// <summary>Row text layout: inset from the plate ends, label width, arrow gap, and text scales for the label and value (fraction of the font).</summary>
-    private const float RowEnds = 30f, RowLabelWidth = 150f, RowArrowGap = 24f;
-    private const float RowLabelSize = 0.62f, RowValueSize = 0.78f;
-    private static readonly Color ShadowColor = new Color(30, 14, 50) * 0.45f;
+    /// <summary>Width kept on a row for its name, in screen pixels. The value gets the rest.</summary>
+    private const float RowNameRoom = 136f;
+    private static readonly Color ShadowColor = Palette.Shade * 0.45f;
 
     /// <summary>How long they face each direction before turning, and the length of a step.</summary>
     private const float TurnSeconds = 2.2f;
@@ -164,8 +181,6 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>Turn order: down, right, up, left, so it looks like turning in place.</summary>
     private static readonly Direction[] Turning = { Direction.Down, Direction.Right, Direction.Up, Direction.Left };
-
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.4);
 
     private readonly InputAction _previousTab = new(new[] { Buttons.LeftShoulder }, new[] { Keys.Q }, true);
     private readonly InputAction _nextTab = new(new[] { Buttons.RightShoulder }, new[] { Keys.E }, true);
@@ -176,15 +191,16 @@ public class CharacterCreationScreen : MenuScreen
     private readonly PartyMember _member;
     private readonly Paperdoll _paperdoll = new();
     private readonly FormPanel _panel = new();
+    private readonly HintBar _hintBar = new();
+    private readonly HintBar _previewBar = new();
+    private readonly KeyCaps _keys = new();
+    private readonly TabStrip _tabStrip = new(Tabs, tabWidth: TabWidth);
     private readonly Camera2D _camera = new(new Point(LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight));
     private RoomScene _deck;
     private Color _deckTint = Color.White;
     private readonly Random _random = new();
     private readonly StringBuilder _name = new();
     private readonly List<(MenuEntry Row, string Label, Func<string> Value)> _rows = new();
-
-    /// <summary>Each row's current value text, rewritten whenever something changes (Refresh).</summary>
-    private readonly Dictionary<MenuEntry, string> _rowValue = new();
     private readonly List<List<MenuEntry>> _pages = new() { new(), new(), new(), new() };
 
     /// <summary>Rows that are only sometimes shown, and when: painted sprite rows with a painted face, paperdoll rows without.</summary>
@@ -248,8 +264,12 @@ public class CharacterCreationScreen : MenuScreen
     private int _page;
     private bool _typing;
     private bool _busy;
-    private string _status;
-    private float _noteY;
+
+    /// <summary>The preview keys under the figure, rebuilt when what they say changes, and the hint naming the option under the mouse.</summary>
+    private KeyHint[] _previewHints;
+    private (PreviewAction Action, bool Comparing) _previewHintsFor;
+    private KeyHint[] _hoverHint;
+    private (Detail Grid, int Index) _hoverHintFor;
 
     /// <summary>Starts a new game in a slot: the Prologue's first card, then character creation for you.</summary>
     /// <param name="screens">The screen manager.</param>
@@ -274,8 +294,8 @@ public class CharacterCreationScreen : MenuScreen
         _soulBound = soulBound;
         _member = soulBound ? game.Member(Origins.SoulBound) : game.You;
         _name.Append(_member.Name);
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        TransitionOnTime = Ui.Slow;
+        TransitionOffTime = Ui.Slow;
 
         if (soulBound)
             Adjustable(0, "PRONOUNS", () => (int)_member.Pronouns, v => _member.Pronouns = (Pronouns)v, new[] { "THEY / THEM", "HE / HIM", "SHE / HER" });
@@ -351,10 +371,11 @@ public class CharacterCreationScreen : MenuScreen
         Adjustable(3, "LEGS COLOUR", () => _member.Look.LegsColour, v => _member.Look.LegsColour = v, LookOptions.LegsColours, drawn);
         Adjustable(3, "CLOAK", () => _member.Look.Cloak, v => _member.Look.Cloak = v, LookOptions.Cloaks, drawn);
 
+        // Each tab is an entry round one of the strip's plates, so the keys can walk onto it; the strip draws it.
         for (int i = 0; i < Tabs.Length; i++)
         {
             int page = i;
-            var tab = new MenuEntry(Tabs[i], Palette.Bone, TabSize);
+            var tab = new MenuEntry(_tabStrip.Plates[i]);
             tab.Selected += () => ShowPage(page);
             _tabs.Add(tab);
         }
@@ -377,6 +398,10 @@ public class CharacterCreationScreen : MenuScreen
         base.Activate();
 
         _panel.LoadContent(Content, ScreenManager.GraphicsDevice);
+        _hintBar.LoadContent(Content);
+        _previewBar.LoadContent(Content);
+        _keys.LoadContent(Content);
+        _tabStrip.LoadContent(Content, ScreenManager.BlankTexture);
         _paperdoll.LoadContent(Content);
         LoadDeck();
         _font = Content.Load<SpriteFont>("spectral-ui");
@@ -541,6 +566,7 @@ public class CharacterCreationScreen : MenuScreen
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
         float seconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
         _clock += seconds;
+        _hintBar.Update(seconds);
         _deck?.Update(gameTime);
         UpdateFigure(seconds);
         UpdateRows(seconds);
@@ -619,9 +645,10 @@ public class CharacterCreationScreen : MenuScreen
         float alpha = TransitionAlpha;
 
         // 1. The ship deck with its moving sky, sea and lanterns, dimmed a bit so the character stands out.
+        //    It comes up out of plum, like every fade.
         if (_deck is not null)
         {
-            Color tint = Color.Lerp(Color.Black, _deckTint, alpha);
+            Color tint = Color.Lerp(Palette.Fade, _deckTint, alpha);
             _deck.DrawBack(gameTime, spriteBatch, _camera, tint);
             _deck.DrawFront(spriteBatch, _camera, tint);
         }
@@ -642,72 +669,123 @@ public class CharacterCreationScreen : MenuScreen
             spriteBatch.End();
         }
 
-        // 3. The card with their face and the name box, and the panel on the right.
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.Draw(spriteBatch, NameCard, alpha);
-        _panel.Draw(spriteBatch, OptionsPanel, alpha);
-        DrawBust(spriteBatch, alpha);
-        DrawCloseUp(spriteBatch, alpha);
-        DrawNameBox(spriteBatch, alpha);
-        spriteBatch.End();
-
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        string heading = _soulBound ? SoulBoundHeading : YouHeading;
-        Text.Draw(spriteBatch, _font, heading, OptionsPanel.Center.X, OptionsPanel.Top + FormPanel.Padding,
-            Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true, width: OptionsPanel.Width - FormPanel.Padding * 2f);
-        DrawName(spriteBatch, alpha);
-        Text.Draw(spriteBatch, _detailFont, "NAME", NameLabelAt.X, NameLabelAt.Y, Palette.Note * alpha, Palette.FormShadow * alpha);
-        Text.Draw(spriteBatch, _detailFont, Summary(), NameBox.X + 2f, NameBox.Bottom + SummaryGap,
-            Palette.Bone * alpha, Palette.FormShadow * alpha, width: NameBox.Width);
-
-        spriteBatch.End();
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        if (_preview.DrawsArt) Text.DrawBacking(spriteBatch, _glow, UnderThem, UnderThemEnds, Palette.Ink * (0.9f * alpha));
-        // Under the card: their scores, and under those the Soul-Bound line.
+        // 3. The soft backings behind the words drawn straight on the deck: the scores, the Soul-Bound
+        //    line, and the preview keys.
+        KeyHint[] hints = PanelHints();
+        KeyHint[] preview = PreviewHints();
+        Vector2 footer = HintBar.FooterOf(OptionsPanel);
+        var previewAt = new Vector2(FigureFeet.X, PreviewKeysY);
         float scoresY = NameCard.Bottom + ScoresBelow, lineY = scoresY + _detailFont.LineSpacing + 6f;
+
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        if (_preview.DrawsArt)
+        {
+            float keys = _previewBar.Measure(preview);
+            Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(previewAt.X - keys / 2f), (int)previewAt.Y - 4, (int)keys, HintBar.Height + 8),
+                UnderThemEnds, Palette.Backing * alpha);
+        }
         float scoresWidth = MathF.Min(NameCard.Width - SoulBoundInset * 2f, _detailFont.MeasureString(Scores()).X);
         Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)scoresY - 4, (int)scoresWidth + 12, _detailFont.LineSpacing + 8),
-            UnderThemEnds, Palette.Ink * (0.9f * alpha));
+            UnderThemEnds, Palette.Backing * alpha);
         if (_soulBound)
         {
             float width = _detailFont.MeasureString(SoulBoundLine).X;
             Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)lineY - 4, (int)width + 12, _detailFont.LineSpacing + 8),
-                UnderThemEnds, Palette.Ink * (0.7f * alpha));
+                UnderThemEnds, Palette.Backing * (0.8f * alpha));
         }
         spriteBatch.End();
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
 
+        // 4. The card with their face and the name box, the panel on the right, and everything pixel art
+        //    on them: the tab strip, the rows (a new tab's fade in as they rise into place), the buttons
+        //    and the key caps.
+        float rowsIn = Eased(_rowsClock / RowsInSeconds);
+        string[] nameKey = _typing ? NameDoneKey : NameKey;
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _panel.Draw(spriteBatch, NameCard, alpha);
+        _panel.Draw(spriteBatch, OptionsPanel, alpha);
+        DrawNameBox(spriteBatch, alpha);
+        _keys.DrawCaps(spriteBatch, nameKey, NameKeyAt(nameKey), alpha);
+        _tabStrip.Opacity = alpha;
+        _tabStrip.DrawPlates(gameTime, spriteBatch);
+        foreach (MenuEntry entry in MenuEntries)
+        {
+            if (_tabs.Contains(entry)) continue;
+            entry.Plate.Opacity = alpha * (_rowAt.ContainsKey(entry) ? rowsIn : 1f);
+            entry.Plate.DrawPlate(gameTime, spriteBatch);
+        }
+        _hintBar.DrawCaps(spriteBatch, hints, footer, alpha);
+        if (_preview.DrawsArt) _previewBar.DrawCaps(spriteBatch, preview, previewAt, alpha);
+        spriteBatch.End();
+
+        // 5. Their face on the card, the close-up, the rows' swatches and the option grid, in draw order.
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        DrawBust(spriteBatch, alpha);
+        DrawCloseUp(spriteBatch, alpha);
+        DrawChips(spriteBatch);
+        spriteBatch.End();
+
+        // 6. All the words.
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        string heading = _soulBound ? SoulBoundHeading : YouHeading;
+        Text.Draw(spriteBatch, _font, heading, OptionsPanel.Center.X, FormLayout.HeadingTop(OptionsPanel, _font),
+            Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true, width: Inner);
+        DrawName(spriteBatch, alpha);
+        _keys.DrawLetters(spriteBatch, nameKey, NameKeyAt(nameKey), alpha);
+        Text.Draw(spriteBatch, _detailFont, "NAME", NameLabelAt.X, NameLabelAt.Y, Palette.Note * alpha, Palette.FormShadow * alpha);
+        Text.Draw(spriteBatch, _detailFont, Summary(), NameBox.X + 2f, NameBox.Bottom + SummaryGap,
+            Palette.Bone * alpha, Palette.FormShadow * alpha, width: NameBox.Width);
+
+        // Under the card: their scores, and under those the Soul-Bound line.
         if (_soulBound)
             Text.Draw(spriteBatch, _detailFont, SoulBoundLine, NameCard.Left + SoulBoundInset, lineY,
                 Palette.Narration * alpha, Palette.FormShadow * alpha);
         Text.Draw(spriteBatch, _detailFont, Scores(), NameCard.Left + SoulBoundInset, scoresY,
             Palette.Bone * alpha, Palette.FormShadow * alpha, width: NameCard.Width - SoulBoundInset * 2f);
-        if (_preview.DrawsArt)
-            Text.Draw(spriteBatch, _detailFont, PreviewKeys(), FigureFeet.X, PreviewKeysY,
-                Palette.Bone * alpha, Palette.FormShadow * alpha, centred: true, width: PreviewKeysWidth);
-        Text.Draw(spriteBatch, _detailFont, About(), OptionsPanel.Center.X, ButtonsY - ButtonSize.Y / 2f - 18f - _detailFont.LineSpacing,
-            Palette.Narration * alpha, Palette.FormShadow * alpha, centred: true, width: RowSize.X);
+        Text.Draw(spriteBatch, _detailFont, About(), OptionsPanel.Center.X, ButtonsY - ButtonSize.Y / 2f - Ui.Small - _detailFont.LineSpacing,
+            Palette.Narration * alpha, Palette.FormShadow * alpha, centred: true, width: Inner);
 
-        string note = _status ?? (_typing ? TypingNote : HoveredName() ?? Note);
-        Text.Draw(spriteBatch, _detailFont, note, OptionsPanel.Center.X, _noteY,
-            (_status is null ? Palette.Note : Palette.Ember) * alpha, Palette.FormShadow * alpha, centred: true, width: RowSize.X);
-        spriteBatch.End();
-
-        // The rows (a new tab's rows fade in as they rise into place); tabs and buttons as normal.
-        float rowsIn = Eased(_rowsClock / RowsInSeconds);
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _tabStrip.DrawLabels(spriteBatch);
         foreach (MenuEntry entry in MenuEntries)
-        {
-            entry.Plate.Opacity = alpha * (_rowAt.ContainsKey(entry) ? rowsIn : 1f);
-            entry.Plate.Draw(gameTime, spriteBatch);
-        }
+            if (!_tabs.Contains(entry)) entry.Plate.DrawLabel(spriteBatch);
+        _hintBar.DrawWords(spriteBatch, hints, footer, alpha, width: Inner);
+        if (_preview.DrawsArt) _previewBar.DrawWords(spriteBatch, preview, previewAt, alpha);
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        DrawRows(spriteBatch, alpha);
         DrawDetail(spriteBatch, alpha);
         spriteBatch.End();
     }
+
+    /// <summary>The hint bar in the panel's footer: how to finish typing while the name is being typed, the name of the option under the mouse, otherwise the keys that change a row and the tab.</summary>
+    private KeyHint[] PanelHints()
+    {
+        if (_typing) return TypingHints;
+        if (_hovered < 0 || ShownDetail() is not Detail detail) return Hints;
+
+        if (_hoverHint is null || _hoverHintFor != (detail, _hovered))
+        {
+            _hoverHintFor = (detail, _hovered);
+            _hoverHint = new[] { new KeyHint(detail.Name(_hovered), KeyCaps.Click) };
+        }
+        return _hoverHint;
+    }
+
+    /// <summary>The preview keys under the figure: what F does next, turning, and comparing. Rebuilt only when what they say changes.</summary>
+    private KeyHint[] PreviewHints()
+    {
+        if (_previewHints is null || _previewHintsFor != (_action, _comparing))
+        {
+            _previewHintsFor = (_action, _comparing);
+            _previewHints = new KeyHint[]
+            {
+                new(_action.ToString().ToUpperInvariant(), "F"), new("TURN", "R"), new(_comparing ? "AS PAINTED" : "COMPARE", "V"),
+            };
+        }
+        return _previewHints;
+    }
+
+    /// <summary>Where the key that starts or ends typing goes: inside the name box, at its right end.</summary>
+    private Vector2 NameKeyAt(string[] key) => new(NameBox.Right - Ui.Tight - _keys.Measure(key), NameBox.Center.Y - KeyCaps.Height / 2f);
 
     /// <summary>
     /// Draws the painted sprite on the deck: the walker, built large in their gear and dye (original colors
@@ -735,40 +813,31 @@ public class CharacterCreationScreen : MenuScreen
         spriteBatch.End();
     }
 
-    /// <summary>Draws the name box: a deep enamel well, with a gold frame while typing or hovered.</summary>
+    /// <summary>Draws the name box: a well set into the card, with a gold frame while typing or a cream one under the mouse.</summary>
     private void DrawNameBox(SpriteBatch spriteBatch, float alpha)
     {
-        spriteBatch.Draw(ScreenManager.BlankTexture, NameBox, Palette.EnamelDeep * (0.92f * alpha));
+        _panel.Fill(spriteBatch, NameBox, Palette.Well * alpha);
         Color frame = _typing ? Palette.Gold : _onNameBox ? Palette.Bone : Palette.Note * 0.7f;
-        Frame(spriteBatch, NameBox, _typing ? 3 : 2, frame * alpha);
+        _panel.Frame(spriteBatch, NameBox, _typing ? 3 : 2, frame * alpha);
     }
 
-    /// <summary>Draws the name in its box with a blinking caret while typing, or the placeholder when it's empty.</summary>
+    /// <summary>Draws the name in its box with a blinking caret while typing, or the placeholder when it's empty. A long name shrinks to keep clear of the key cap at the box's end.</summary>
     private void DrawName(SpriteBatch spriteBatch, float alpha)
     {
         string name = Typed();
-        float y = NameBox.Center.Y - _font.LineSpacing / 2f;
         float x = NameBox.X + NameInset;
+        float room = NameKeyAt(_typing ? NameDoneKey : NameKey).X - Ui.Small - x;
         if (name.Length == 0 && !_typing)
         {
-            Text.Draw(spriteBatch, _detailFont, NamePlaceholder, x, NameBox.Center.Y - _detailFont.LineSpacing / 2f,
-                Palette.Note * alpha, Color.Transparent);
+            Text.Draw(spriteBatch, _detailFont, NamePlaceholder, x, Text.CentredOn(_detailFont, NameBox.Center.Y),
+                Palette.Note * alpha, Color.Transparent, width: room);
             return;
         }
-        Text.Draw(spriteBatch, _font, name, x, y, Palette.Heading * alpha, Palette.FormShadow * alpha);
+        float width = _font.MeasureString(name).X, fit = MathF.Min(1f, room / MathF.Max(1f, width));
+        Text.Draw(spriteBatch, _font, name, x, Text.CentredOn(_font, NameBox.Center.Y, fit), Palette.Heading * alpha, Palette.FormShadow * alpha, scale: fit);
         if (_typing && (int)(_clock / CaretSeconds) % 2 == 0)
-        {
-            float width = _font.MeasureString(name).X;
-            spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle((int)(x + width + 3f), NameBox.Y + 11, CaretWidth, NameBox.Height - 22), Palette.Gold * alpha);
-        }
+            spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle((int)(x + width * fit + 3f), NameBox.Y + 11, CaretWidth, NameBox.Height - 22), Palette.Gold * alpha);
     }
-
-    /// <summary>The preview key hints below it: what F does next, turning, and comparing.</summary>
-    private string PreviewKeys() =>
-        "F  " + _action.ToString().ToUpperInvariant() + "   ·   R  TURN   ·   V  " + (_comparing ? "AS PAINTED" : "COMPARE");
-
-    /// <summary>Name of the grid item under the mouse, for the note; null if none.</summary>
-    private string HoveredName() => _hovered >= 0 && ShownDetail() is Detail detail ? "CLICK  ·  " + detail.Name(_hovered) : null;
 
     /// <summary>Draws the option grid: each item, the selected one with a bright frame and the hovered one with a pale frame.</summary>
     private void DrawDetail(SpriteBatch spriteBatch, float alpha)
@@ -782,7 +851,7 @@ public class CharacterCreationScreen : MenuScreen
             Rectangle box = boxes[i];
             if (box.IsEmpty) continue;
             shown = shown.IsEmpty ? box : Rectangle.Union(shown, box);
-            spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.FormShadow * alpha);
+            spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.Well * alpha);
             detail.DrawItem(spriteBatch, new Rectangle(box.X + ChipFrame, box.Y + ChipFrame, box.Width - ChipFrame * 2, box.Height - ChipFrame * 2), i, alpha);
             if (i == current) Frame(spriteBatch, box, PickedFrame, Palette.Torch * alpha);
             else if (i == _hovered) Frame(spriteBatch, box, HoverFrame, Palette.Bone * alpha);
@@ -955,45 +1024,19 @@ public class CharacterCreationScreen : MenuScreen
             new Vector2(0.5f, 0.5f), new Vector2(across - 6f, 3f), SpriteEffects.None, 0f);
     }
 
-    /// <summary>Draws each color row's swatch with a frame: the selected color, or an empty frame for as painted.</summary>
-    private void DrawRows(SpriteBatch spriteBatch, float alpha)
+    /// <summary>Draws each color row's swatch in the space its plate keeps before the value: the selected color, or an empty box with a line through it for as painted.</summary>
+    private void DrawChips(SpriteBatch spriteBatch)
     {
-        foreach ((MenuEntry row, string label, Func<string> value) in _rows)
+        foreach ((MenuEntry row, Func<Color?> chip) in _chips)
         {
             if (!_rowAt.ContainsKey(row)) continue;
-            Rectangle plate = row.Plate.Bounds;
-            float fade = row.Plate.Opacity, middle = plate.Center.Y;
-            bool lit = row.Plate.Focused;
-            Color name = (lit ? Palette.Heading : Palette.Note) * fade, shown = (lit ? Color.White : Palette.Bone) * fade, arrow = (lit ? Palette.Torch : Palette.Note * 0.8f) * fade;
-
-            RowText(spriteBatch, label, plate.Left + RowEnds, middle, RowLabelWidth, RowLabelSize, name, fade, -1);
-            float from = plate.Left + RowEnds + RowLabelWidth + RowArrowGap, to = plate.Right - RowEnds;
-            RowText(spriteBatch, "<", from, middle, RowArrowGap, RowValueSize, arrow, fade, -1);
-            RowText(spriteBatch, ">", to, middle, RowArrowGap, RowValueSize, arrow, fade, 1);
-            from += RowArrowGap;
-            to -= RowArrowGap;
-            if (_chips.TryGetValue(row, out Func<Color?> chip))
-            {
-                // The color row's swatch gets its own spot before the name, so no name runs under it.
-                var box = new Rectangle((int)from, (int)(middle - ChipSize.Y / 2f), ChipSize.X, ChipSize.Y);
-                spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.FormShadow * fade);
-                var inside = new Rectangle(box.X + ChipFrame, box.Y + ChipFrame, box.Width - ChipFrame * 2, box.Height - ChipFrame * 2);
-                DrawSwatch(spriteBatch, inside, chip(), fade);
-                from += ChipSize.X + ChipGap;
-            }
-            RowText(spriteBatch, _rowValue.TryGetValue(row, out string says) ? says : value(), (from + to) / 2f, middle, to - from, RowValueSize, shown, fade, 0);
+            Rectangle value = row.Plate.ValueArea;
+            float fade = row.Plate.Opacity;
+            var box = new Rectangle(value.Left, value.Center.Y - ChipSize.Y / 2 - 2, ChipSize.X, ChipSize.Y);
+            spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.Shade * (0.7f * fade));
+            var inside = new Rectangle(box.X + ChipFrame, box.Y + ChipFrame, box.Width - ChipFrame * 2, box.Height - ChipFrame * 2);
+            DrawSwatch(spriteBatch, inside, chip(), fade);
         }
-    }
-
-    /// <summary>Draws a row's text, at most `size` of the font and shrunk to fit `most` wide, centered vertically on a line: starting at x (-1), centered on it (0), or ending at it (1).</summary>
-    private void RowText(SpriteBatch spriteBatch, string text, float x, float middle, float most, float size, Color colour, float fade, int align)
-    {
-        if (string.IsNullOrEmpty(text)) return;
-        Vector2 measured = _font.MeasureString(text);
-        float scale = MathF.Min(size, most / measured.X);
-        var at = new Vector2(MathF.Round(align == 0 ? x - measured.X * scale / 2f : align > 0 ? x - measured.X * scale : x), MathF.Round(middle - _font.LineSpacing * scale / 2f));
-        spriteBatch.DrawString(_font, text, at + Palette.ShadowOffset, Palette.LabelShadow * fade, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-        spriteBatch.DrawString(_font, text, at, colour, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
     }
 
     /// <summary>Escape works like BACK.</summary>
@@ -1135,7 +1178,9 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Adds a row with a value between arrows, on a tab.</summary>
     private MenuEntry AddRow(int page, string label, Func<string> value)
     {
-        var row = new MenuEntry(string.Empty, Palette.Torch, RowSize);
+        var row = new MenuEntry(label, Palette.Torch, RowSize);
+        row.Plate.Value = string.Empty;
+        row.Plate.NameRoom = RowNameRoom;
         _pages[page].Add(row);
         _rows.Add((row, label, value));
         return row;
@@ -1160,6 +1205,7 @@ public class CharacterCreationScreen : MenuScreen
         var names = new string[list.Count + 1];
         for (int i = 0; i < names.Length; i++) names[i] = Swatches.NameOf(list, i);
         MenuEntry row = Adjustable(page, label, get, set, names, shown);
+        row.Plate.ValueInset = ChipSize.X + ChipGap;
         _chips[row] = () => Swatches.Pick(list, get());
         _details[row] = new Detail(names.Length, get, set, ChipCell,
             (batch, box, index, alpha) => DrawSwatch(batch, box, Swatches.Pick(list, index), alpha), index => names[index]);
@@ -1189,10 +1235,12 @@ public class CharacterCreationScreen : MenuScreen
             }, index => Name(least + index)) { OneLine = true };
     }
 
-    /// <summary>Adds one of the bottom buttons.</summary>
+    /// <summary>Adds one of the bottom buttons, its label the same size as the tabs'.</summary>
     private void AddButton(string label, Color accent, Action picked)
     {
         var button = new MenuEntry(label, accent, ButtonSize);
+        button.Plate.LabelScale = SmallLabel;
+        button.Plate.LabelInset = ButtonSprite.RimInset;
         button.Selected += picked;
         _buttons.Add(button);
     }
@@ -1211,7 +1259,7 @@ public class CharacterCreationScreen : MenuScreen
         MenuEntries.Clear();
         _rowAt.Clear();
         foreach (MenuEntry tab in _tabs) MenuEntries.Add(tab);
-        float y = RowsTop;
+        float y = _rowsTop;
         foreach (MenuEntry row in _pages[page])
         {
             if (_shownWhen.TryGetValue(row, out Func<bool> shown) && !shown()) continue;
@@ -1223,7 +1271,7 @@ public class CharacterCreationScreen : MenuScreen
         _rowsBottom = y - RowGap;
         foreach (MenuEntry button in _buttons) MenuEntries.Add(button);
 
-        for (int i = 0; i < _tabs.Count; i++) _tabs[i].Plate.Accent = i == page ? Palette.Torch : Palette.Bone;
+        _tabStrip.Open = page;
         int kept = keep is null ? -1 : MenuEntries.IndexOf(keep);
         SelectedEntry = kept >= 0 ? kept : _tabs.Count;
 
@@ -1325,7 +1373,7 @@ public class CharacterCreationScreen : MenuScreen
     private void StartTyping()
     {
         _typing = true;
-        _status = null;
+        _hintBar.Hush();
         Refresh();
     }
 
@@ -1371,7 +1419,7 @@ public class CharacterCreationScreen : MenuScreen
         string name = Typed().Trim();
         if (_soulBound && name.Length == 0)
         {
-            _status = NeedsNameNote;
+            _hintBar.Say(NeedsNameNote, Palette.Ember, ErrorSeconds);
             Audio.Play(Sfx.MenuBack);
             return;
         }
@@ -1399,7 +1447,7 @@ public class CharacterCreationScreen : MenuScreen
     {
         if (!SaveSystem.Write(_slot, _game))
         {
-            _status = "COULD NOT WRITE THE SLOT -- " + SaveSystem.LastError;
+            _hintBar.Say("COULD NOT WRITE THE SLOT. " + SaveSystem.LastError, Palette.Ember, ErrorSeconds);
             return;
         }
 
@@ -1412,33 +1460,31 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Rebakes the sprite and updates every row's value text.</summary>
     private void Refresh()
     {
-        foreach ((MenuEntry row, string _, Func<string> value) in _rows) _rowValue[row] = value();
+        foreach ((MenuEntry row, string _, Func<string> value) in _rows) row.Plate.Value = value();
 
         if (ScreenManager is null || _font is null) return;
         _sheet?.Dispose();
         _sheet = _paperdoll.Compose(ScreenManager.GraphicsDevice, _member.Look, Paperdoll.GearOf(_member));
     }
 
-    /// <summary>Lays out the tabs under the heading, each tab's rows down the panel, and the buttons along the bottom.</summary>
+    /// <summary>Lays out the tab strip under the heading, where each tab's rows start below it, and the buttons along the bottom above the hint bar.</summary>
     private void LayOut()
     {
-        float width = _tabs.Count * TabSize.X + (_tabs.Count - 1) * TabGap;
-        float left = OptionsPanel.Center.X - width / 2f;
-        foreach (MenuEntry tab in _tabs)
-        {
-            tab.Plate.Center = new Vector2(left + TabSize.X / 2f, TabsY);
-            left += TabSize.X + TabGap;
-        }
+        float tabsTop = OptionsPanel.Top + Ui.Padding + FormLayout.HeadHeight(_font, null) + Ui.Section;
+        _tabStrip.LayOut(OptionsPanel.Center.X, tabsTop);
+        _rowsTop = tabsTop + TabStrip.Height + Ui.Gap;
 
-        width = _buttons.Count * ButtonSize.X + (_buttons.Count - 1) * ButtonGap;
-        left = OptionsPanel.Center.X - width / 2f;
+        float width = _buttons.Count * ButtonSize.X + (_buttons.Count - 1) * ButtonGap;
+        float left = OptionsPanel.Center.X - width / 2f;
         foreach (MenuEntry button in _buttons)
         {
             button.Plate.Center = new Vector2(left + ButtonSize.X / 2f, ButtonsY);
             left += ButtonSize.X + ButtonGap;
         }
-        _noteY = ButtonsY + ButtonSize.Y / 2f + 10f;
     }
+
+    /// <summary>Y where a tab's rows start, under the tab strip.</summary>
+    private float _rowsTop;
 
     /// <summary>Draws the full-length paperdoll walking in place and turning, for characters with no painted body (DrawPreview handles those that have one).</summary>
     private void DrawFigure(SpriteBatch spriteBatch, float alpha)
@@ -1460,8 +1506,8 @@ public class CharacterCreationScreen : MenuScreen
         if (_page is not (1 or 2) || !ShowsPainted || _shown is null) return;
         int top = (int)(NameCard.Bottom + ScoresBelow + (_detailFont.LineSpacing + 6f) * (_soulBound ? 2 : 1) + CloseUpBelow);
         var well = new Rectangle(NameCard.Left, top, CloseUpSize, CloseUpSize);
-        spriteBatch.Draw(ScreenManager.BlankTexture, well, Palette.Ink * (0.92f * alpha));
-        Frame(spriteBatch, well, 2, Palette.Gold * (0.8f * alpha));
+        spriteBatch.Draw(ScreenManager.BlankTexture, well, Palette.Enamel * alpha);
+        Frame(spriteBatch, well, 2, Palette.Trim * alpha);
         var inside = new Rectangle(well.X + 4, well.Y + 4, well.Width - 8, well.Height - 8);
         spriteBatch.End();
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
@@ -1473,8 +1519,8 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>Draws their face in the card's well: the painted one from their sprite, or the paperdoll's scaled up.</summary>
     private void DrawBust(SpriteBatch spriteBatch, float alpha)
     {
-        spriteBatch.Draw(ScreenManager.BlankTexture, PortraitWell, Palette.Ink * (0.92f * alpha));
-        Frame(spriteBatch, PortraitWell, 2, Palette.Gold * (0.8f * alpha));
+        spriteBatch.Draw(ScreenManager.BlankTexture, PortraitWell, Palette.EnamelDeep * (0.5f * alpha));
+        Frame(spriteBatch, PortraitWell, 2, Palette.Trim * alpha);
         var inside = new Rectangle(PortraitWell.X + 4, PortraitWell.Y + 4, PortraitWell.Width - 8, PortraitWell.Height - 8);
         if (ShowsPainted)
         {

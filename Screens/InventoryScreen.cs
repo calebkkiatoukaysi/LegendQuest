@@ -31,28 +31,22 @@ namespace LegendQuest.Screens;
 /// ItemReadout and GearComparison. The sprite is rebaked from the paperdoll as soon as anything changes,
 /// and Changed tells the map so the party sprites match. Campers can be viewed but not changed, since
 /// their gear is at the Flagon with them. Arrow keys move between slots, bag and key items by screen
-/// position, Q and E change the selected member, Tab changes the page, and I or C on its own page closes
-/// it, matching how it was opened.
+/// position, Q and E change the selected member (their caps sit either side of the name), Tab changes
+/// the page (its cap sits beside the tab strip), and I or C on its own page closes it, matching how it
+/// was opened. The page's footer has the hint bar, where a line about what just happened shows for a
+/// few seconds. A new page fades in over the last.
 /// </remarks>
 public class InventoryScreen : GameScreen
 {
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
-
-    /// <summary>The two panels: the selected member, and the page with the bag or sheet.</summary>
-    private static readonly Rectangle MemberPanel = new(140, 24, 620, 820);
-    private static readonly Rectangle PagePanel = new(780, 24, 790, 820);
-
-    /// <summary>Y of the bottom line (key hints or status messages).</summary>
-    private const float HintTop = 856f;
-
-    /// <summary>Name offset from the top of the member panel. The rest of the panel is measured from its top too.</summary>
-    private const int NameTop = FormPanel.Padding;
+    /// <summary>The two panels, side by side right of the portrait rail and as tall as the canvas allows: the selected member, and the page with the bag or sheet.</summary>
+    private static readonly Rectangle MemberPanel = new(136, Ui.FullTop, 620, Ui.FullHeight);
+    private static readonly Rectangle PagePanel = new(MemberPanel.Right + Ui.Gap, Ui.FullTop, LegendQuestGame.ScreenWidth - Ui.Margin - MemberPanel.Right - Ui.Gap, Ui.FullHeight);
 
     /// <summary>Slot layout around the sprite: column inset from the panel sides, first row Y, row gap, and the Y of the feet slot below them.</summary>
-    private const int SlotInset = 44;
-    private const int SlotsTop = 166;
-    private const int SlotGap = 22;
-    private const int FeetSlotTop = 548;
+    private const int SlotInset = Ui.Padding + Ui.Hair;
+    private const int SlotsTop = 170;
+    private const int SlotGap = 28;
+    private const int FeetSlotTop = 568;
 
     /// <summary>Slots in the left and right columns, top to bottom, with the feet slot below. The main hand is on the left, the side it's on when they face you.</summary>
     private static readonly EquipmentSlot[] LeftColumn = { EquipmentSlot.Head, EquipmentSlot.Cloak, EquipmentSlot.Body, EquipmentSlot.MainHand };
@@ -60,10 +54,10 @@ public class InventoryScreen : GameScreen
 
     /// <summary>The full-length sprite: scale over art pixels, feet Y in the panel, feet position (centered between the slots), and the shadow.</summary>
     private const float FigureScale = 7f;
-    private const float FeetTop = 518f;
+    private const float FeetTop = 538f;
     private static readonly Vector2 FigureFeet = new(MemberPanel.Center.X, MemberPanel.Top + FeetTop);
     private static readonly Point ShadowSize = new(140, 30);
-    private static readonly Color ShadowColor = new Color(30, 14, 50) * 0.45f;
+    private static readonly Color ShadowColor = Palette.Shade * 0.45f;
 
     /// <summary>Paperdoll frame size and the feet point in it, in art pixels. Must match the paperdoll sheets (spec 6.5).</summary>
     private const int FrameWidth = 32;
@@ -103,33 +97,32 @@ public class InventoryScreen : GameScreen
     private static readonly Color GlowColour = new Color(240, 200, 104) * 0.4f;
 
     /// <summary>The HP, AC and speed tiles below them: Y in the panel, count, and gap.</summary>
-    private const int TilesTop = 636;
+    private const int TilesTop = 668;
     private const int TileCount = 3;
-    private const int TileGap = 10;
+    private const int TileGap = Ui.Tight;
 
-    /// <summary>Bag grid: columns, visible rows, and top Y on the page. The character sheet starts there too.</summary>
+    /// <summary>Bag grid: columns, visible rows, and top Y on the page, under the tab strip. The character sheet starts there too.</summary>
     private const int GridColumns = 9;
     private const int GridRows = 5;
-    private const int GridTop = 106;
+    private const int GridTop = Ui.Padding + Ui.RowHeight + Ui.Section + Ui.Gap;
 
     /// <summary>Gold and key items below the bag: the gold row's Y on the page, and the key items' two columns.</summary>
-    private const int GoldTop = 500;
+    private const int GoldTop = GridTop + GridRows * (ItemIcons.Size + Ui.Hair) + Ui.Gap;
     private const int KeyColumns = 2;
     private const int KeyWidth = 340;
-
-    /// <summary>Gap between the two page tabs.</summary>
-    private const float TabGap = 90f;
-
-    /// <summary>How long a status message stays on the bottom line, and how long it takes to fade back to the key hints.</summary>
-    private const float SayingSeconds = 3.5f;
-    private const float SayingFade = 0.5f;
 
     private const string BagTab = "THE BAG";
     private const string SheetTab = "CHARACTER";
     private const string KeyItemsHeading = "KEY ITEMS";
     private const string NoKeyItems = "Nothing yet.";
-    private const string BagHint = "ENTER  ·  USE      Q  E  ·  WHO      TAB  ·  SHEET      I  ·  CLOSE";
-    private const string SheetHint = "UP  DOWN  ·  ABILITIES      Q  E  ·  WHO      K  ·  CLASSES      TAB  ·  BAG      C  ·  CLOSE";
+
+    private static readonly KeyHint[] BagHints = { new("USE", "ENTER"), new("CLOSE", "I", "ESC") };
+    private static readonly KeyHint[] SheetHints = { new("SKILLS", KeyCaps.Up, KeyCaps.Down), new("CLASSES", "K"), new("CLOSE", "C", "ESC") };
+
+    /// <summary>The keys that change who's shown, drawn either side of their name.</summary>
+    private static readonly string[] PreviousKey = { "Q" };
+    private static readonly string[] NextKey = { "E" };
+
     private const string PutOn = "CLICK  ·  PUT IT ON";
     private const string Drink = "CLICK  ·  DRINK IT";
     private const string TakeOff = "CLICK  ·  TAKE IT OFF";
@@ -175,6 +168,9 @@ public class InventoryScreen : GameScreen
     private readonly StatTiles _statTiles = new();
     private readonly CharacterSheet _sheet = new();
     private readonly TutorialPanel _tutorialPanel = new();
+    private readonly HintBar _hintBar = new();
+    private readonly KeyCaps _keys = new();
+    private readonly TabStrip _tabs = new(new[] { BagTab, SheetTab }, after: new[] { "TAB" });
     private readonly Random _random = new();
 
     private ContentManager _content;
@@ -191,8 +187,9 @@ public class InventoryScreen : GameScreen
     private InventoryPage _page;
     private int _selected;
     private int _hoveredCard = -1;
-    private Rectangle _bagTab;
-    private Rectangle _sheetTab;
+
+    /// <summary>How far the fade from the last page to this one has got, 0 to 1.</summary>
+    private float _switched = 1f;
 
     /// <summary>Keyboard focus (a slot, a bag slot or a key item), whether its tooltip is showing, what the tooltip was built for (so it's only rebuilt when that changes), and where it goes, or null.</summary>
     private InventorySpot _spot = InventorySpot.Bag;
@@ -213,11 +210,6 @@ public class InventoryScreen : GameScreen
     private float _swingClock;
     private float _glowClock;
 
-    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
-    private string _saying;
-    private Color _sayingColour;
-    private float _sayingAge;
-
     /// <summary>Raised when anyone's gear or HP changes, so the map can redress them.</summary>
     public event Action Changed;
 
@@ -227,11 +219,14 @@ public class InventoryScreen : GameScreen
     public InventoryScreen(SaveData game, InventoryPage page)
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
         _game = game;
         _page = page;
+        _tabs.Open = (int)page;
+        _tabs.Picked += tab => ShowPage((InventoryPage)tab);
         _members.AddRange(game.Party);
         _members.AddRange(game.Camp);
         _partyCount = game.Party.Count;
@@ -259,6 +254,9 @@ public class InventoryScreen : GameScreen
         _statTiles.LoadContent(_content);
         _sheet.LoadContent(_content, ScreenManager.GraphicsDevice);
         _tutorialPanel.LoadContent(_content, pixel);
+        _hintBar.LoadContent(_content);
+        _keys.LoadContent(_content);
+        _tabs.LoadContent(_content, pixel);
         _grid.LoadContent(pixel);
         _font = _content.Load<SpriteFont>("spectral-ui");
         _detailFont = _content.Load<SpriteFont>("spectral-detail");
@@ -325,7 +323,7 @@ public class InventoryScreen : GameScreen
         for (int i = 0; i < _pickMember.Length && i < _partyCount; i++)
             if (_pickMember[i].Occurred(input)) Pick(i);
 
-        if (HandleMouse(input)) return;
+        if (HandleMouse(gameTime, input)) return;
         HandleKeys(input);
     }
 
@@ -341,71 +339,82 @@ public class InventoryScreen : GameScreen
         _turnClock += seconds;
         _swingClock = MathF.Max(0f, _swingClock - seconds);
         _glowClock = MathF.Max(0f, _glowClock - seconds);
-        _sayingAge += seconds;
+        _switched = MathF.Min(1f, _switched + seconds / Ui.SwitchSeconds);
+        _hintBar.Update(seconds);
         _tipBeside = PlaceTip();
         _tutorialPanel.Update(gameTime, _tutorials, IsActive);
     }
 
-    /// <summary>Draws the veil and panels, portraits, slots and page, the sprite with its shadow and glow, all text, then the tooltip and tip card on top.</summary>
+    /// <summary>Draws the veil and panels, portraits, slots, tab strip and page, the sprite with its shadow and glow, all text and hints, then the tooltip and tip card on top. While the page changes, the last one fades out under the new one.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        float coming = alpha * Ui.EaseOut(_switched), going = alpha - coming;
+        InventoryPage other = _page == InventoryPage.Bag ? InventoryPage.Character : InventoryPage.Bag;
+        KeyHint[] hints = _page == InventoryPage.Bag ? BagHints : SheetHints;
+        Vector2 footer = HintBar.FooterOf(PagePanel);
+        Matrix rise = Rise;
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha, FormPanel.FullVeil);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
+        _panel.DrawVeil(spriteBatch, alpha, Ui.FullVeil);
         _panel.Draw(spriteBatch, MemberPanel, alpha);
         _panel.Draw(spriteBatch, PagePanel, alpha);
         _rail.DrawCards(spriteBatch, _members, _sheets, _partyCount, _selected, _hoveredCard, alpha, _faces);
         DrawSlots(spriteBatch, alpha);
         foreach (Rectangle tile in _tiles) _statTiles.DrawTile(spriteBatch, tile, alpha);
-        if (_page == InventoryPage.Bag) _grid.DrawCells(spriteBatch, _icons, _spot == InventorySpot.Bag ? _index : -1, alpha);
-        else _sheet.DrawTiles(spriteBatch, alpha);
+        _tabs.Opacity = alpha;
+        _tabs.DrawPlates(gameTime, spriteBatch);
+        if (going > 0f) DrawPagePlates(spriteBatch, other, going);
+        DrawPagePlates(spriteBatch, _page, coming);
+        if (_members.Count > 1)
+        {
+            _keys.DrawCaps(spriteBatch, PreviousKey, PreviousKeyAt(), alpha);
+            _keys.DrawCaps(spriteBatch, NextKey, NextKeyAt(), alpha);
+        }
+        _hintBar.DrawCaps(spriteBatch, hints, footer, alpha);
         spriteBatch.End();
 
         // The shadow is the glow texture squashed flat, and the change glow is the same texture drawn
         // additively, so both need smoothing.
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
         spriteBatch.Draw(_glow, new Rectangle((int)FigureFeet.X - ShadowSize.X / 2, (int)FigureFeet.Y - ShadowSize.Y / 2, ShadowSize.X, ShadowSize.Y),
             ShadowColor * alpha);
         spriteBatch.End();
 
         if (_glowClock > 0f)
         {
-            spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp);
+            spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp, transformMatrix: rise);
             var glow = new Rectangle((int)FigureFeet.X - GlowSize.X / 2, (int)FigureFeet.Y - GlowSize.Y + ShadowSize.Y, GlowSize.X, GlowSize.Y);
             spriteBatch.Draw(_glow, glow, GlowColour * (alpha * _glowClock / GlowSeconds));
             spriteBatch.End();
         }
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
         DrawFigure(spriteBatch, alpha);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
         DrawHeader(spriteBatch, alpha);
         DrawTileWords(spriteBatch, alpha);
-        DrawTab(spriteBatch, BagTab, _bagTab, _page == InventoryPage.Bag, alpha);
-        DrawTab(spriteBatch, SheetTab, _sheetTab, _page == InventoryPage.Character, alpha);
-        if (_page == InventoryPage.Bag)
-        {
-            _grid.DrawWords(spriteBatch, _detailFont, alpha);
-            DrawGoldAndKeys(spriteBatch, alpha);
-        }
-        else
-        {
-            _sheet.DrawWords(spriteBatch, alpha);
-        }
+        _tabs.DrawLabels(spriteBatch);
+        if (going > 0f) DrawPageWords(spriteBatch, other, going);
+        DrawPageWords(spriteBatch, _page, coming);
         _rail.DrawWords(spriteBatch, _members.Count, _partyCount, alpha);
-        DrawBottomLine(spriteBatch, alpha);
+        if (_members.Count > 1)
+        {
+            _keys.DrawLetters(spriteBatch, PreviousKey, PreviousKeyAt(), alpha);
+            _keys.DrawLetters(spriteBatch, NextKey, NextKeyAt(), alpha);
+        }
+        _hintBar.DrawWords(spriteBatch, hints, footer, alpha, width: PagePanel.Width - Ui.Padding * 2);
         spriteBatch.End();
 
         if (_tipBeside is Rectangle beside)
         {
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
             _tooltip.DrawCard(spriteBatch, beside, alpha);
             spriteBatch.End();
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
             _tooltip.DrawWords(spriteBatch, beside, alpha);
             spriteBatch.End();
         }
@@ -420,7 +429,7 @@ public class InventoryScreen : GameScreen
 
     /// <summary>Mouse handling: member portraits, page tabs, bag scrolling, abilities on the sheet, and hovering or clicking slots, bag items or key items.</summary>
     /// <returns>True if it did something that ends this frame's input.</returns>
-    private bool HandleMouse(InputState input)
+    private bool HandleMouse(GameTime gameTime, InputState input)
     {
         Point mouse = input.MousePosition;
         _hoveredCard = PortraitRail.CardAt(mouse, _members.Count, _partyCount);
@@ -431,11 +440,10 @@ public class InventoryScreen : GameScreen
             return true;
         }
 
-        if (input.IsNewLeftClick && (_bagTab.Contains(mouse) && _page != InventoryPage.Bag || _sheetTab.Contains(mouse) && _page != InventoryPage.Character))
-        {
-            ShowPage(_page == InventoryPage.Bag ? InventoryPage.Character : InventoryPage.Bag);
-            return true;
-        }
+        // The tab strip raises Picked on a click, which changes the page.
+        InventoryPage was = _page;
+        _tabs.Update(gameTime, input);
+        if (_page != was) return true;
 
         if (_page == InventoryPage.Bag && input.WheelTurn != 0 && _grid.Bounds.Contains(mouse)) _grid.ScrollBy(-input.WheelTurn);
         if (_page == InventoryPage.Character && input.MouseMoved && _sheet.PickAt(mouse)) _audio.Play(Sfx.MenuMove);
@@ -715,10 +723,12 @@ public class InventoryScreen : GameScreen
         _audio.Play(Sfx.MenuMove);
     }
 
-    /// <summary>Switches page. The tooltip hides until something on it is pointed at.</summary>
+    /// <summary>Switches page, fading it in over the last. The tooltip hides until something on it is pointed at.</summary>
     private void ShowPage(InventoryPage page)
     {
+        if (page != _page) _switched = 0f;
         _page = page;
+        _tabs.Open = (int)page;
         _showTip = false;
         if (page == InventoryPage.Character) _sheet.Show(Member, SheetArea());
         _audio.Play(Sfx.OptionChange);
@@ -742,13 +752,8 @@ public class InventoryScreen : GameScreen
         if (_spot == InventorySpot.KeyItem && _index >= KeysShown()) FocusSlot(EquipmentSlot.MainHand);
     }
 
-    /// <summary>Shows a message on the bottom line for a few seconds, in place of the key hints.</summary>
-    private void Say(string line, Color colour)
-    {
-        _saying = line;
-        _sayingColour = colour;
-        _sayingAge = 0f;
-    }
+    /// <summary>Shows a message on the hint bar for a few seconds, in place of the key hints.</summary>
+    private void Say(string line, Color colour) => _hintBar.Say(line, colour);
 
     /// <summary>Bakes a member's sheet from the paperdoll in their current gear.</summary>
     /// <returns>A new sheet, which this screen disposes.</returns>
@@ -839,18 +844,51 @@ public class InventoryScreen : GameScreen
     /// <summary>How many key items fit on the page, two per row, above its bottom edge.</summary>
     private int KeysShown()
     {
-        int rows = (PagePanel.Bottom - FormPanel.Padding - KeyRect(0).Top) / _detailFont.LineSpacing;
+        int rows = (PageBottom - KeyRect(0).Top) / _detailFont.LineSpacing;
         return Math.Min(_keyItems.Count, rows * KeyColumns);
     }
 
-    /// <summary>The character sheet's area on its page: below the tabs, as wide as the bag.</summary>
+    /// <summary>Y where a page's contents end: above the hint bar in the footer.</summary>
+    private static int PageBottom => (int)HintBar.FooterOf(PagePanel).Y - Ui.Gap;
+
+    /// <summary>The character sheet's area on its page: below the tabs, as wide as the bag, down to the footer.</summary>
     private Rectangle SheetArea()
     {
         Rectangle grid = _grid.Bounds;
-        return new Rectangle(grid.Left, grid.Top, grid.Width, PagePanel.Bottom - FormPanel.Padding - grid.Top);
+        return new Rectangle(grid.Left, grid.Top, grid.Width, PageBottom - grid.Top);
     }
 
-    /// <summary>Positions the slots, the tiles below them, and the page tabs.</summary>
+    /// <summary>Where the Q cap goes: at the left of the member panel, level with the name.</summary>
+    private Vector2 PreviousKeyAt() => new(MemberPanel.Left + Ui.Padding, NameMiddle() - KeyCaps.FaceMiddle);
+
+    /// <summary>Where the E cap goes: at the right of the member panel, level with the name.</summary>
+    private Vector2 NextKeyAt() => new(MemberPanel.Right - Ui.Padding - _keys.Measure(NextKey), NameMiddle() - KeyCaps.FaceMiddle);
+
+    /// <summary>Y of the middle of the name's letters at the top of the member panel.</summary>
+    private float NameMiddle() => MemberPanel.Top + Ui.Padding + Text.Caps(_font).Height / 2f;
+
+    /// <summary>Draws what's under a page's words: the bag's slots, or the sheet's tiles, icons and picked row.</summary>
+    private void DrawPagePlates(SpriteBatch spriteBatch, InventoryPage page, float alpha)
+    {
+        if (page == InventoryPage.Bag) _grid.DrawCells(spriteBatch, _icons, _spot == InventorySpot.Bag ? _index : -1, alpha);
+        else _sheet.DrawTiles(spriteBatch, _panel, alpha);
+    }
+
+    /// <summary>Draws a page's words: the bag's counts, gold and key items, or the sheet.</summary>
+    private void DrawPageWords(SpriteBatch spriteBatch, InventoryPage page, float alpha)
+    {
+        if (page == InventoryPage.Bag)
+        {
+            _grid.DrawWords(spriteBatch, _detailFont, alpha);
+            DrawGoldAndKeys(spriteBatch, alpha);
+        }
+        else
+        {
+            _sheet.DrawWords(spriteBatch, alpha);
+        }
+    }
+
+    /// <summary>Positions the slots, the tiles below them, and the tab strip.</summary>
     private void LayOut()
     {
         int left = MemberPanel.Left + SlotInset, right = MemberPanel.Right - SlotInset - ItemIcons.Size;
@@ -862,15 +900,11 @@ public class InventoryScreen : GameScreen
         }
         _slots[EquipmentSlot.Feet] = new Rectangle((int)FigureFeet.X - ItemIcons.Size / 2, MemberPanel.Top + FeetSlotTop, ItemIcons.Size, ItemIcons.Size);
 
-        int width = (MemberPanel.Width - FormPanel.Padding * 2 - TileGap * (TileCount - 1)) / TileCount;
+        int width = (MemberPanel.Width - Ui.Padding * 2 - TileGap * (TileCount - 1)) / TileCount;
         for (int i = 0; i < TileCount; i++)
-            _tiles.Add(new Rectangle(MemberPanel.Left + FormPanel.Padding + i * (width + TileGap), MemberPanel.Top + TilesTop, width, _statTiles.Height));
+            _tiles.Add(new Rectangle(MemberPanel.Left + Ui.Padding + i * (width + TileGap), MemberPanel.Top + TilesTop, width, _statTiles.Height));
 
-        int tabsTop = PagePanel.Top + FormPanel.Padding;
-        Vector2 bag = _font.MeasureString(BagTab), sheet = _font.MeasureString(SheetTab);
-        float tabsLeft = PagePanel.Center.X - (bag.X + TabGap + sheet.X) / 2f;
-        _bagTab = new Rectangle((int)tabsLeft, tabsTop, (int)bag.X, _font.LineSpacing);
-        _sheetTab = new Rectangle((int)(tabsLeft + bag.X + TabGap), tabsTop, (int)sheet.X, _font.LineSpacing);
+        _tabs.LayOut(PagePanel.Center.X, PagePanel.Top + Ui.Padding);
     }
 
     /// <summary>Draws the equipment slots: each well (highlighted when focused, gold where the focused bag item would go), then the equipped item, or an outline of what goes there if empty.</summary>
@@ -948,10 +982,10 @@ public class InventoryScreen : GameScreen
     private void DrawHeader(SpriteBatch spriteBatch, float alpha)
     {
         PartyMember member = Member;
-        float y = MemberPanel.Top + NameTop;
-        Text.Draw(spriteBatch, _font, member.Name.ToUpperInvariant(), MemberPanel.Center.X, y, Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
+        Text.Draw(spriteBatch, _font, member.Name.ToUpperInvariant(), MemberPanel.Center.X, FormLayout.HeadingTop(MemberPanel, _font),
+            Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
 
-        y += _font.LineSpacing;
+        float y = FormLayout.NoteTop(MemberPanel, _font, _detailFont);
         string summary = member.Look.Ancestry.ToString().ToUpperInvariant() + "  ·  " + ClassCatalog.Get(member.Class).Name.ToUpperInvariant()
             + "  ·  LEVEL " + member.Level.ToString(CultureInfo.InvariantCulture);
         Text.Draw(spriteBatch, _detailFont, summary, MemberPanel.Center.X, y, Palette.Bone * alpha, Palette.FormShadow * alpha, centred: true);
@@ -971,10 +1005,6 @@ public class InventoryScreen : GameScreen
         _statTiles.DrawWords(spriteBatch, _tiles[1], "AC", CombatStats.ArmourClassOf(member).ToString(CultureInfo.InvariantCulture), null, Palette.Note, alpha);
         _statTiles.DrawWords(spriteBatch, _tiles[2], "SPEED", ItemReadout.Metres(CombatStats.SpeedOf(member)) + " M", null, Palette.Note, alpha);
     }
-
-    /// <summary>Draws a page tab name: bright if it's the current page, dim if not.</summary>
-    private void DrawTab(SpriteBatch spriteBatch, string name, Rectangle tab, bool up, float alpha) =>
-        Text.Draw(spriteBatch, _font, name, tab.Center.X, tab.Top, (up ? Palette.Heading : Palette.Note) * alpha, Palette.FormShadow * alpha, centred: true);
 
     /// <summary>Draws the party's gold and the key items under their heading, two per row, with the focused one in torchlight color.</summary>
     private void DrawGoldAndKeys(SpriteBatch spriteBatch, float alpha)
@@ -1000,18 +1030,5 @@ public class InventoryScreen : GameScreen
             Text.Draw(spriteBatch, _detailFont, KeyItems.Get(_keyItems[i]).Name, key.Left, key.Top, (focused ? Palette.Torch : Palette.Gold) * alpha,
                 Palette.FormShadow * alpha);
         }
-    }
-
-    /// <summary>Draws the bottom line: the latest status message, fading back to this page's key hints.</summary>
-    private void DrawBottomLine(SpriteBatch spriteBatch, float alpha)
-    {
-        if (_saying is not null && _sayingAge < SayingSeconds)
-        {
-            float shown = MathHelper.Clamp((SayingSeconds - _sayingAge) / SayingFade, 0f, 1f) * alpha;
-            Text.DrawCentered(spriteBatch, _detailFont, _saying, HintTop, _sayingColour * shown, Palette.FormShadow * shown);
-            return;
-        }
-
-        Text.DrawCentered(spriteBatch, _detailFont, _page == InventoryPage.Bag ? BagHint : SheetHint, HintTop, Palette.Note * alpha, Palette.FormShadow * alpha);
     }
 }

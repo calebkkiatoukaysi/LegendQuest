@@ -38,9 +38,13 @@ public class MenuEntry
     /// <param name="text">Its text.</param>
     /// <param name="accent">The light in its groove. See ButtonSprite.</param>
     /// <param name="size">Its size, or default to fit the text.</param>
-    public MenuEntry(string text, Color accent, Point size = default)
+    public MenuEntry(string text, Color accent, Point size = default) : this(new ButtonSprite(text, Vector2.Zero, accent, size)) { }
+
+    /// <summary>Creates an entry around a plate something else owns and draws, like a tab on a strip, so the keys can still reach it.</summary>
+    /// <param name="plate">The plate.</param>
+    public MenuEntry(ButtonSprite plate)
     {
-        Plate = new ButtonSprite(text, Vector2.Zero, accent, size);
+        Plate = plate;
         Plate.Clicked += OnSelectEntry;
     }
 
@@ -64,13 +68,17 @@ public class MenuEntry
         Plate.Update(gameTime, input);
     }
 
-    /// <summary>Draws the plate, faded with the menu's transition.</summary>
+    /// <summary>Draws the plate, faded with the menu's transition. Before DrawLabel.</summary>
     /// <param name="screen">The menu it's on.</param>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="spriteBatch">The SpriteBatch to draw with. Point-sampled.</param>
-    public void Draw(MenuScreen screen, GameTime gameTime, SpriteBatch spriteBatch)
+    public void DrawPlate(MenuScreen screen, GameTime gameTime, SpriteBatch spriteBatch)
     {
         Plate.Opacity = screen.TransitionAlpha;
-        Plate.Draw(gameTime, spriteBatch);
+        Plate.DrawPlate(gameTime, spriteBatch);
     }
+
+    /// <summary>Draws the label. After DrawPlate.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with. Linear-sampled, so a shrunk label stays smooth.</param>
+    public void DrawLabel(SpriteBatch spriteBatch) => Plate.DrawLabel(spriteBatch);
 }

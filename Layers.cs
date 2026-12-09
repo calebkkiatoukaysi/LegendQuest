@@ -18,8 +18,11 @@ public static class Layers
     /// <summary>The soft shadow under a panel: above the veil, below the panel.</summary>
     public const float PanelShadow = 0.55f;
 
-    /// <summary>The torchlit border around the card of the character you control.</summary>
+    /// <summary>The torchlit border around the card of the character you control, and the fill behind a list row.</summary>
     public const float Selection = 0.45f;
+
+    /// <summary>The marker on a picked list row, above its fill.</summary>
+    public const float RowMarker = 0.40f;
 
     /// <summary>A portrait on a card, above the card.</summary>
     public const float Portrait = 0.30f;
@@ -35,6 +38,9 @@ public static class Layers
 
     /// <summary>The light from a button's groove, above its plate.</summary>
     public const float ButtonAccent = 0.17f;
+
+    /// <summary>Something drawn on a button's face, like a row's arrows: above its light, under its label.</summary>
+    public const float ButtonGlyph = 0.165f;
 
     /// <summary>Offset drop shadow behind a button's label.</summary>
     public const float ButtonLabelShadow = 0.16f;

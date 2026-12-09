@@ -19,22 +19,17 @@ namespace LegendQuest.Components;
 /// </remarks>
 public class PortraitRail
 {
-    /// <summary>Position of the first card, in screen pixels.</summary>
-    private const int Left = 28;
-    private const int Top = 30;
+    /// <summary>Position of the first card, in screen pixels: in the canvas margin, level with the panels.</summary>
+    private const int Left = Ui.Margin;
+    private const int Top = Ui.FullTop;
 
     /// <summary>Card size and the gap between cards.</summary>
     private const int CardWidth = 96;
     private const int CardHeight = 100;
-    private const int CardGap = 8;
+    private const int CardGap = Ui.Tight;
 
     /// <summary>Space above the camp cards for the "AT CAMP" label.</summary>
-    private const int CampRoom = 40;
-
-    /// <summary>Panel nine-slice settings, same as PartyStrip's cards.</summary>
-    private const int PanelFrame = 32;
-    private const int PanelCorner = 12;
-    private const float PanelScale = 2f;
+    private const int CampRoom = Ui.Padding;
 
     /// <summary>Face crop on a sheet, same as PartyStrip's: head and shoulders of the front-facing standing frame, in art pixels.</summary>
     private static readonly Rectangle Bust = new(4, 3, 24, 26);
@@ -58,7 +53,6 @@ public class PortraitRail
     /// <summary>Label over the camp cards.</summary>
     private const string CampLine = "AT CAMP";
 
-    private static readonly Color BarBack = new(44, 36, 92);
     private static readonly Color BarFill = new(232, 84, 96);
 
     private Texture2D _panel;
@@ -112,7 +106,7 @@ public class PortraitRail
         {
             Rectangle card = Card(i, partyCount);
             float faded = alpha * (i >= partyCount ? CampAlpha : 1f);
-            NineSlice.Draw(spriteBatch, _panel, card, Point.Zero, PanelFrame, PanelCorner, PanelScale, Color.White * alpha, Layers.PanelPlate);
+            FormPanel.DrawPlate(spriteBatch, _panel, card, Color.White * alpha, Layers.PanelPlate);
 
             var face = new Vector2(card.Center.X - Bust.Width * PortraitScale / 2f, card.Top + PortraitTop);
             var size = new Point((int)(Bust.Width * PortraitScale), (int)(Bust.Height * PortraitScale));
@@ -127,7 +121,7 @@ public class PortraitRail
             PartyMember member = members[i];
             var bar = new Rectangle(card.Left + BarInset, card.Bottom - BarBottom - BarHeight, card.Width - BarInset * 2, BarHeight);
             float health = member.MaxHp > 0 ? MathHelper.Clamp((float)member.Hp / member.MaxHp, 0f, 1f) : 0f;
-            spriteBatch.Draw(_pixel, bar, BarBack * alpha);
+            spriteBatch.Draw(_pixel, bar, Palette.Well * alpha);
             spriteBatch.Draw(_pixel, new Rectangle(bar.Left, bar.Top, (int)MathF.Round(bar.Width * health), bar.Height), BarFill * faded);
 
             if (i == selected) DrawEdge(spriteBatch, card, Palette.Gold * alpha);

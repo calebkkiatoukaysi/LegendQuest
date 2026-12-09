@@ -18,18 +18,17 @@ namespace LegendQuest.Screens;
 /// The tips are the manual. Every tip in TutorialCatalog is here under its topic, written once, so a
 /// tip you closed too fast or never saw (tips off) can always be found again, and the two never
 /// disagree. Pages are laid out when the screen opens: each topic's tips fill the left column, then
-/// the right, then go onto a new page if needed. The tabs at the top jump to a topic's first page;
-/// left/right (or Q/E, or the shoulder buttons) turn pages, wrapping around. It's a popup over the
-/// pause menu, like the options.
+/// the right, then go onto a new page if needed. The tab strip at the top jumps to a topic's first
+/// page; left/right (or Q/E, or the shoulder buttons) turn pages, wrapping around, and a new page
+/// fades in over the last. It's a popup over the pause menu, like the options.
 /// </remarks>
 public class HelpScreen : MenuScreen
 {
     private const string Heading = "HOW TO PLAY";
-    private const string Note = "LEFT AND RIGHT TURN THE PAGE";
     private const string BackLabel = "BACK";
 
-    /// <summary>Page counter format, in the bottom right corner.</summary>
-    private const string PageCounter = "{0} / {1}";
+    /// <summary>Page counter format, in the bottom left corner.</summary>
+    private const string PageCounter = "PAGE {0} OF {1}";
 
     /// <summary>The first tab, for the controls. Each tip topic gets a tab after it.</summary>
     private const string ControlsTab = "KEYS";
@@ -38,23 +37,16 @@ public class HelpScreen : MenuScreen
     private const string KeyboardHeading = "KEYBOARD AND MOUSE";
     private const string PadHeading = "GAMEPAD";
 
-    /// <summary>Panel inset from the sides and top, in screen pixels. It covers nearly the whole screen.</summary>
-    private static readonly Point PanelInset = new(48, 16);
-
-    /// <summary>Tab size, gap between tabs, and space below the heading above them.</summary>
-    private static readonly Point TabSize = new(230, 54);
-    private const float TabGap = 10f;
-    private const float HeadingGap = 10f;
-
-    /// <summary>Gap between the tabs and the page, and between the page and BACK.</summary>
-    private const float PageGap = 20f;
+    /// <summary>Width of every tab, and the size of BACK in the footer.</summary>
+    private const int TabWidth = 190;
+    private static readonly Point BackSize = new(150, Ui.RowHeight);
 
     /// <summary>The two tip columns: the gap between them, and between one tip and the next.</summary>
-    private const float ColumnGap = 48f;
-    private const float TipGap = 12f;
+    private const float ColumnGap = Ui.Padding;
+    private const float TipGap = Ui.Small;
 
     /// <summary>Gap between a tip's title and its keys when they share a row.</summary>
-    private const float KeysBeside = 20f;
+    private const float KeysBeside = Ui.Section;
 
     /// <summary>X positions of the three control columns from the page's left edge, in screen pixels.</summary>
     private const float KeysColumn = 440f;
@@ -64,7 +56,7 @@ public class HelpScreen : MenuScreen
     private const float LeastControlGap = 2f;
     private const float MostControlGap = 12f;
 
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
+    private static readonly KeyHint[] Hints = { new("TURN THE PAGE", KeyCaps.Left, KeyCaps.Right), KeyHint.Back };
 
     /// <summary>Tab label per topic, in TipTopic order.</summary>
     private static readonly Dictionary<TipTopic, string> TopicTabs = new()
@@ -106,7 +98,9 @@ public class HelpScreen : MenuScreen
 
     private readonly FormPanel _panel = new();
     private readonly KeyCaps _keys = new();
-    private readonly List<ButtonSprite> _tabs = new();
+    private readonly HintBar _hintBar = new();
+    private readonly List<string> _tabNames = new();
+    private TabStrip _tabs;
 
     /// <summary>Each page, laid out once: its tab, its text (position and color), and its rows of key caps.</summary>
     private readonly List<int> _pageTabs = new();
@@ -117,8 +111,11 @@ public class HelpScreen : MenuScreen
     private SpriteFont _detailFont;
     private Rectangle _panelBounds;
     private Rectangle _page;
-    private float _footY;
     private int _shown;
+
+    /// <summary>The page being faded out from under the new one, and how far the fade has got, 0 to 1.</summary>
+    private int _leaving;
+    private float _switched = 1f;
 
     /// <summary>Checks every topic has a tab.</summary>
     /// <remarks>Throws on purpose, so a topic added to TipTopic but not here fails at startup instead of its tips silently going missing.</remarks>
@@ -132,15 +129,26 @@ public class HelpScreen : MenuScreen
     public HelpScreen()
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
-        var back = new MenuEntry(BackLabel, Palette.Bone);
+        var back = new MenuEntry(BackLabel, Palette.Bone, BackSize);
+        back.Plate.LabelScale = 0.7f;
         back.Selected += ExitScreen;
         MenuEntries.Add(back);
 
-        AddTab(ControlsTab);
-        foreach (TipTopic topic in Enum.GetValues<TipTopic>()) AddTab(TopicTabs[topic]);
+        _tabNames.Add(ControlsTab);
+        foreach (TipTopic topic in Enum.GetValues<TipTopic>()) _tabNames.Add(TopicTabs[topic]);
+        _tabs = new TabStrip(_tabNames, new[] { "Q" }, new[] { "E" }, TabWidth);
+        _tabs.Picked += tab =>
+        {
+            int first = _pageTabs.IndexOf(tab);
+            if (first < 0) return;
+
+            Audio.Play(Sfx.MenuMove);
+            Show(first);
+        };
     }
 
     /// <summary>Loads the form, fonts, key caps and tabs, and lays out every page.</summary>
@@ -150,14 +158,16 @@ public class HelpScreen : MenuScreen
 
         _panel.LoadContent(Content, ScreenManager.GraphicsDevice);
         _keys.LoadContent(Content);
+        _hintBar.LoadContent(Content);
         _font = Content.Load<SpriteFont>("spectral-ui");
         _detailFont = Content.Load<SpriteFont>("spectral-detail");
-        foreach (ButtonSprite tab in _tabs) tab.LoadContent(Content);
+        _tabs.LoadContent(Content, ScreenManager.BlankTexture);
 
         LayOut();
         LayOutControls();
         foreach (TipTopic topic in Enum.GetValues<TipTopic>()) LayOutTopic(topic);
         Show(0);
+        _switched = 1f;
     }
 
     /// <summary>BACK and Escape, then page turning and tabs.</summary>
@@ -169,36 +179,46 @@ public class HelpScreen : MenuScreen
         if (_previousPage.Occurred(input)) Turn(-1);
         else if (_nextPage.Occurred(input)) Turn(1);
 
-        foreach (ButtonSprite tab in _tabs) tab.Update(gameTime, input);
+        _tabs.Update(gameTime, input);
     }
 
-    /// <summary>Draws the veil, panel, tabs and key caps, then the text, then BACK.</summary>
+    /// <summary>Runs the transition and the fade between pages.</summary>
+    public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
+    {
+        base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
+        _switched = MathF.Min(1f, _switched + (float)gameTime.ElapsedGameTime.TotalSeconds / Ui.SwitchSeconds);
+    }
+
+    /// <summary>Draws the veil, panel, tab strip and key caps, then the text and hints, then BACK. While a page turns, the last one fades out under the new one.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        float coming = alpha * Ui.EaseOut(_switched), going = alpha - coming;
+        Vector2 footer = HintBar.FooterOf(_panelBounds);
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        _panel.DrawVeil(spriteBatch, alpha, Ui.FullVeil);
         _panel.Draw(spriteBatch, _panelBounds, alpha);
-        foreach (ButtonSprite tab in _tabs)
-        {
-            tab.Opacity = alpha;
-            tab.Draw(gameTime, spriteBatch);
-        }
-        foreach ((IReadOnlyList<string> keys, Vector2 at) in _pageCaps[_shown]) _keys.DrawCaps(spriteBatch, keys, at, alpha);
+        _tabs.Opacity = alpha;
+        _tabs.DrawPlates(gameTime, spriteBatch);
+        if (going > 0f)
+            foreach ((IReadOnlyList<string> keys, Vector2 at) in _pageCaps[_leaving]) _keys.DrawCaps(spriteBatch, keys, at, going);
+        foreach ((IReadOnlyList<string> keys, Vector2 at) in _pageCaps[_shown]) _keys.DrawCaps(spriteBatch, keys, at, coming);
+        _hintBar.DrawCaps(spriteBatch, Hints, footer, alpha);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        Text.Draw(spriteBatch, _font, Heading, _panelBounds.Center.X, _panelBounds.Top + FormPanel.Padding,
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        Text.Draw(spriteBatch, _font, Heading, _panelBounds.Center.X, FormLayout.HeadingTop(_panelBounds, _font),
             Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
-        foreach ((string text, Vector2 at, Color colour) in _pageWords[_shown])
-            Text.Draw(spriteBatch, _detailFont, text, at.X, at.Y, colour * alpha, Palette.FormShadow * alpha);
-        foreach ((IReadOnlyList<string> keys, Vector2 at) in _pageCaps[_shown]) _keys.DrawLetters(spriteBatch, keys, at, alpha);
+        _tabs.DrawLabels(spriteBatch);
+        if (going > 0f) DrawPage(spriteBatch, _leaving, going);
+        DrawPage(spriteBatch, _shown, coming);
 
-        Text.Draw(spriteBatch, _detailFont, Note, _page.Left, _footY, Palette.Note * alpha, Palette.FormShadow * alpha);
+        _hintBar.DrawWords(spriteBatch, Hints, footer, alpha);
         string counter = string.Format(CultureInfo.InvariantCulture, PageCounter, _shown + 1, _pageTabs.Count);
-        Text.Draw(spriteBatch, _detailFont, counter, _page.Right, _footY, Palette.Note * alpha, Palette.FormShadow * alpha, rightAligned: true);
+        Text.Draw(spriteBatch, _detailFont, counter, _page.Left, Text.CentredOn(_detailFont, footer.Y + KeyCaps.FaceMiddle),
+            Palette.Note * alpha, Palette.FormShadow * alpha);
         spriteBatch.End();
 
         base.Draw(gameTime);
@@ -207,20 +227,12 @@ public class HelpScreen : MenuScreen
     /// <summary>For the proof run, which can't press keys: shows a page by index from 0, wrapping past the last.</summary>
     internal void ProofPage(int page) => Show(page % _pageTabs.Count);
 
-    /// <summary>Adds a tab that jumps to its first page when clicked.</summary>
-    private void AddTab(string label)
+    /// <summary>Draws one page's text and the letters on its key caps.</summary>
+    private void DrawPage(SpriteBatch spriteBatch, int page, float alpha)
     {
-        int index = _tabs.Count;
-        var tab = new ButtonSprite(label, Vector2.Zero, Palette.Bone, TabSize);
-        tab.Clicked += () =>
-        {
-            int first = _pageTabs.IndexOf(index);
-            if (first < 0 || first == _shown) return;
-
-            Audio.Play(Sfx.MenuMove);
-            Show(first);
-        };
-        _tabs.Add(tab);
+        foreach ((string text, Vector2 at, Color colour) in _pageWords[page])
+            Text.Draw(spriteBatch, _detailFont, text, at.X, at.Y, colour * alpha, Palette.FormShadow * alpha);
+        foreach ((IReadOnlyList<string> keys, Vector2 at) in _pageCaps[page]) _keys.DrawLetters(spriteBatch, keys, at, alpha);
     }
 
     /// <summary>Turns a page forward or back, wrapping around.</summary>
@@ -231,36 +243,34 @@ public class HelpScreen : MenuScreen
         Show((_shown + step + _pageTabs.Count) % _pageTabs.Count);
     }
 
-    /// <summary>Shows a page and highlights its tab in torchlight color.</summary>
+    /// <summary>Shows a page, fading it in over the one that was up, and opens its tab.</summary>
     private void Show(int page)
     {
-        _shown = page;
-        for (int i = 0; i < _tabs.Count; i++)
+        if (page != _shown)
         {
-            _tabs[i].Accent = i == _pageTabs[page] ? Palette.Torch : Palette.Bone;
-            _tabs[i].Focused = i == _pageTabs[page];
+            _leaving = _shown;
+            _switched = 0f;
         }
+        _shown = page;
+        _tabs.Open = _pageTabs[page];
     }
 
-    /// <summary>Places the panel, the tabs under the heading, BACK at the bottom, and the page in between.</summary>
+    /// <summary>Places the panel, the tab strip under the heading, the hints and BACK in the footer, and the page in between.</summary>
     private void LayOut()
     {
-        _panelBounds = new Rectangle(PanelInset.X, PanelInset.Y,
-            LegendQuestGame.ScreenWidth - PanelInset.X * 2, LegendQuestGame.ScreenHeight - PanelInset.Y * 2);
+        _panelBounds = FormLayout.Full;
 
-        float tabsTop = _panelBounds.Top + FormPanel.Padding + _font.LineSpacing + HeadingGap;
-        float row = _tabs.Count * TabSize.X + (_tabs.Count - 1) * TabGap;
-        for (int i = 0; i < _tabs.Count; i++)
-            _tabs[i].Center = new Vector2(_panelBounds.Center.X - row / 2f + i * (TabSize.X + TabGap) + TabSize.X / 2f, tabsTop + TabSize.Y / 2f);
+        float tabsTop = _panelBounds.Top + Ui.Padding + FormLayout.HeadHeight(_font, null) + Ui.Section;
+        _tabs.LayOut(_panelBounds.Center.X, tabsTop);
 
+        // BACK sits at the right end of the footer, level with the hint bar.
+        Vector2 footer = HintBar.FooterOf(_panelBounds);
         ButtonSprite back = MenuEntries[0].Plate;
-        float backTop = _panelBounds.Bottom - FormPanel.Padding - back.Size.Y;
-        LayOutColumn(new Vector2(_panelBounds.Center.X, backTop + back.Size.Y / 2f), 0f);
-        _footY = backTop + (back.Size.Y - _detailFont.LineSpacing) / 2f;
+        back.Center = new Vector2(_panelBounds.Right - Ui.Padding - back.Size.X / 2f, footer.Y + HintBar.Height / 2f);
 
-        int top = (int)(tabsTop + TabSize.Y + PageGap);
-        _page = new Rectangle(_panelBounds.Left + FormPanel.Padding, top,
-            _panelBounds.Width - FormPanel.Padding * 2, (int)(backTop - PageGap) - top);
+        int top = (int)(tabsTop + TabStrip.Height + Ui.Section);
+        _page = new Rectangle(_panelBounds.Left + Ui.Padding, top,
+            _panelBounds.Width - Ui.Padding * 2, (int)(footer.Y - Ui.Section) - top);
     }
 
     /// <summary>Lays out the controls page: actions down the left, their key caps, and the gamepad column, under headings, with rows spread down the page.</summary>
@@ -292,7 +302,7 @@ public class HelpScreen : MenuScreen
     /// <summary>Lays out a topic's pages: each tip's title in gold with its keys beside it (or below if they don't fit) and its text under that, filling the left column, then the right, then a new page.</summary>
     private void LayOutTopic(TipTopic topic)
     {
-        int tab = _tabs.FindIndex(each => each.Label == TopicTabs[topic]);
+        int tab = _tabNames.IndexOf(TopicTabs[topic]);
         float width = (_page.Width - ColumnGap) / 2f;
         float rowHeight = MathF.Max(_detailFont.LineSpacing, KeyCaps.Height);
 

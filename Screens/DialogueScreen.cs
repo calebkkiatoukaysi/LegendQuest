@@ -17,8 +17,8 @@ using LegendQuest.World;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// Conversation popup: the scene dims, the speaker's portrait and name show on the panel, the line
-/// types out, and a question's options are numbered under it.
+/// Conversation popup: the scene dims, the speaker's portrait shows on the panel with their name on a
+/// plate over its top edge, the line types out, and a question's options are numbered under it.
 /// </summary>
 /// <remarks>
 /// It only displays what DialogueRunner says; the runner has the rules. A check opens the dice overlay
@@ -32,18 +32,30 @@ namespace LegendQuest.Screens;
 /// moves while it's open unless a line's stage cues move it: a CutsceneDirector plays each line's cues
 /// on the map before the line shows, and the script's closing cues after the last line. While cues
 /// play the panel is hidden, and Escape or a click skips them. Their fade is drawn here, over the
-/// painting and under the panel.
+/// painting and under the panel, in plum like every fade.
+/// <para>
+/// The answer the keys are on has a lit row and a gold chevron; the one under the mouse has a
+/// fainter row, and a click picks it. An answer with a skill check shows the check in a chip at the
+/// end of its row, and a locked one shows what it needs the same way. A timed question has a bar
+/// draining over the answers. The keys to go on or choose are key caps in the panel's corner.
+/// </para>
 /// </remarks>
 public class DialogueScreen : GameScreen
 {
-    private const string NextHint = "ENTER  ·  NEXT";
-    private const string LastHint = "ENTER  ·  DONE";
-    private const string ChooseHint = "1-4 OR CLICK  ·  CHOOSE";
+    private static readonly KeyHint[] NextHints = { new("NEXT", "ENTER", KeyCaps.Click) };
+    private static readonly KeyHint[] LastHints = { new("DONE", "ENTER", KeyCaps.Click) };
 
-    /// <summary>Panel position: across the bottom, as tall as its contents.</summary>
-    private const int PanelLeft = 170;
-    private const int PanelWidth = 1260;
-    private const int PanelBottom = 870;
+    /// <summary>The hint under a question, by how many answers it has.</summary>
+    private static readonly KeyHint[][] ChooseHints =
+    {
+        new KeyHint[] { new("CHOOSE", "1", KeyCaps.Click) }, new KeyHint[] { new("CHOOSE", "1-2", KeyCaps.Click) },
+        new KeyHint[] { new("CHOOSE", "1-3", KeyCaps.Click) }, new KeyHint[] { new("CHOOSE", "1-4", KeyCaps.Click) },
+    };
+
+    /// <summary>Panel position: across the bottom, as tall as its contents. The inset is the panel's own, so the portrait's frame sits snug in its border.</summary>
+    private const int PanelWidth = Ui.WideWidth;
+    private const int PanelLeft = (LegendQuestGame.ScreenWidth - PanelWidth) / 2;
+    private const int PanelBottom = LegendQuestGame.ScreenHeight - Ui.Margin;
     private const int Inset = 30;
 
     /// <summary>The portrait well: a 96 art pixel pixel portrait at 3x (docs/pixel-art-brief.md §1), and its frame.</summary>
@@ -54,10 +66,27 @@ public class DialogueScreen : GameScreen
     private const int TextLeft = Inset + PortraitSize + PortraitFrame + 26;
     private const int TextWidth = PanelWidth - TextLeft - Inset;
 
-    /// <summary>Option row layout: height, text offset past the number and icon, and icon size on screen.</summary>
-    private const int OptionRow = 36;
-    private const int OptionIndent = 70;
+    /// <summary>Option row layout: height, how far the row's fill reaches left of the text column, and from the column's left the number, the icon and the answer.</summary>
+    private const int OptionRow = 40;
+    private const int RowReach = 12;
+    private const int NumberIndent = 30;
+    private const int IconIndent = 56;
+    private const int OptionIndent = 90;
     private const int IconSize = 24;
+
+    /// <summary>Gap above the answers, and the extra a timed question's bar takes there.</summary>
+    private const int OptionsGap = Ui.Small;
+    private const int ClockRoom = Ui.Small;
+
+    /// <summary>The name plate over the panel's top edge: its height, how far its left end sits left of the text column, and the gap between the name and the delivery.</summary>
+    private const int PlateHeight = FormPanel.PlateLeast;
+    private const int PlateReach = 14;
+    private const int PlatePadding = FormPanel.PlateEdge + Ui.Small;
+
+    /// <summary>The chevron beside the answer the keys are on: the east one in indicators.png. Cell size, its row, and draw scale.</summary>
+    private const int ChevronCell = 18;
+    private const int ChevronRow = 2;
+    private const float ChevronScale = 2f;
 
     /// <summary>The face crop on a sheet: head and shoulders of the down-facing frame.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
@@ -66,23 +95,21 @@ public class DialogueScreen : GameScreen
     private const int IconCell = 12;
     private enum Icon { Die, Heart, Lock, Honorable, Pragmatic, Witty }
 
-    /// <summary>How dark the scene gets behind the panel, and behind a card.</summary>
-    private static readonly Color Veil = new Color(44, 30, 82) * 0.3f;
-    private static readonly Color CardVeil = new Color(36, 24, 70) * 0.84f;
+    /// <summary>How much the scene dims behind the panel, and behind a card.</summary>
+    private static readonly Color Veil = Palette.Veil * Ui.Veil;
+    private static readonly Color CardVeil = Palette.Veil * Ui.FullVeil;
 
     /// <summary>Card text: short ones use the title font, long ones wrap in the UI font.</summary>
     private const int ShortCard = 26;
     private const int CardWidth = 1100;
 
-    /// <summary>Height of the hint under a card above the bottom of the screen.</summary>
-    private const float CardHintRise = 60f;
 
     /// <summary>Tint for a voice's portrait: the force violet from combat, at 70%, so they read as heard but not present.</summary>
     private static readonly Color VoiceTint = new Color(178, 142, 255) * 0.7f;
 
-    /// <summary>The timer bar for a timed question, and its color.</summary>
+    /// <summary>The timer bar for a timed question: its height, and the share of the time left at which it turns from gold to ember.</summary>
     private const int ClockHeight = 6;
-    private static readonly Color ClockColor = new(222, 182, 98);
+    private const float ClockLow = 0.25f;
 
     /// <summary>Fade time for a painting behind the lines.</summary>
     private const float PaintingFade = 0.6f;
@@ -96,8 +123,6 @@ public class DialogueScreen : GameScreen
         [TextSpeed.Instant] = float.PositiveInfinity,
     };
 
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
-
     private readonly InputAction _next = new(new[] { Buttons.A }, new[] { Keys.Enter, Keys.Space, Keys.E }, true);
     private readonly InputAction _up = new(new[] { Buttons.DPadUp }, new[] { Keys.Up, Keys.W }, true);
     private readonly InputAction _down = new(new[] { Buttons.DPadDown }, new[] { Keys.Down, Keys.S }, true);
@@ -109,6 +134,8 @@ public class DialogueScreen : GameScreen
     private readonly Func<string, (string Name, Texture2D Sheet, ImportedFigure Art)> _speaker;
     private readonly ICutsceneStage _stage;
     private readonly FormPanel _panel = new();
+    private readonly HintBar _hintBar = new();
+    private readonly Chip _chip = new();
     private readonly PaintingSprite _paintings = new();
     private readonly Paperdoll _paperdoll = new();
     private readonly QuestBoardSprite _board = new();
@@ -122,11 +149,15 @@ public class DialogueScreen : GameScreen
     private SpriteFont _detailFont;
     private SpriteFont _titleFont;
     private Texture2D _icons;
+    private Texture2D _chevrons;
     private List<string> _wrapped = new();
     private IReadOnlyList<ShownOption> _options = new ShownOption[0];
     private DialogueNode _shownNode;
     private float _shown;
     private int _selected;
+
+    /// <summary>The answer the mouse is over, or -1. It's lit fainter than the one the keys are on.</summary>
+    private int _hovered = -1;
     private float _clock;
     private bool _waiting;
     private string _painting;
@@ -160,8 +191,9 @@ public class DialogueScreen : GameScreen
         _runner = new DialogueRunner(script, game, random);
 
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
     }
 
     /// <summary>Loads the panel, fonts, icons, chapter card and paintings (with you two baked in if needed), and starts the first line's cues.</summary>
@@ -172,6 +204,8 @@ public class DialogueScreen : GameScreen
         _director = new CutsceneDirector(_stage, _game, _audio, _runner.Script.Id);
         _director.Backdrop += ShowBackdrop;
         _panel.LoadContent(_content, ScreenManager.GraphicsDevice);
+        _hintBar.LoadContent(_content);
+        _chip.LoadContent(_content, ScreenManager.BlankTexture);
         _portraits = new PortraitKit(_content);
         _paintings.LoadContent(_content);
         if (ShowsFigures()) BakeFigures();
@@ -182,6 +216,7 @@ public class DialogueScreen : GameScreen
         _detailFont = _content.Load<SpriteFont>("spectral-detail");
         _titleFont = _content.Load<SpriteFont>("spectral-title");
         _icons = _content.Load<Texture2D>("dialogue-icons");
+        _chevrons = _content.Load<Texture2D>("indicators");
 
         Settle();
         _paintingAlpha = _painting is null ? 0f : 1f;
@@ -230,12 +265,10 @@ public class DialogueScreen : GameScreen
             return;
         }
 
+        // The mouse lights the answer it's over without moving the keys' selection; a click picks it.
         int hovered = OptionAt(input.MousePosition);
-        if (hovered >= 0 && input.MouseMoved && hovered != _selected)
-        {
-            _selected = hovered;
-            _audio.Play(Sfx.MenuMove);
-        }
+        if (hovered >= 0 && hovered != _hovered) _audio.Play(Sfx.MenuMove);
+        _hovered = hovered;
         if (input.IsNewLeftClick && hovered >= 0) Choose(hovered);
         else if (_next.Occurred(input)) Choose(_selected);
     }
@@ -292,6 +325,8 @@ public class DialogueScreen : GameScreen
         }
         spriteBatch.Draw(ScreenManager.BlankTexture, screen, (card && _painting is null ? CardVeil : Veil) * alpha);
         spriteBatch.End();
+        KeyHint[] hints = Hints();
+        Vector2 cardHints = new(LegendQuestGame.ScreenWidth / 2f, LegendQuestGame.ScreenHeight - Ui.Padding - HintBar.Height);
 
         if (node.Board)
         {
@@ -303,23 +338,36 @@ public class DialogueScreen : GameScreen
         // The cue fade covers all of that, and fades with the screen as it closes, not before.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (_director.Blackout > 0f)
-            spriteBatch.Draw(ScreenManager.BlankTexture, screen, Color.Black * (_director.Blackout * (IsExiting ? alpha : 1f)));
+            spriteBatch.Draw(ScreenManager.BlankTexture, screen, Palette.Fade * (_director.Blackout * (IsExiting ? alpha : 1f)));
+        spriteBatch.End();
 
         // While the dice are up, or while cues play, the panel would be empty, so it isn't drawn.
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
         Rectangle panel = PanelBounds(node);
         if (!card && shown)
         {
             _panel.Draw(spriteBatch, panel, alpha);
             DrawPortrait(spriteBatch, node, panel, alpha);
-            DrawIcons(spriteBatch, node, panel, alpha);
+            DrawNamePlate(spriteBatch, node, panel, alpha);
+            DrawOptionPlates(spriteBatch, node, panel, alpha);
             DrawClock(spriteBatch, node, panel, alpha);
+            if (hints is not null) _hintBar.DrawCaps(spriteBatch, hints, HintsAt(panel), alpha, align: 1f);
+        }
+        else if (_lineUp && card && hints is not null)
+        {
+            _hintBar.DrawCaps(spriteBatch, hints, cardHints, alpha);
         }
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
         if (_lineUp && node.Speaker == Speakers.Chapter) DrawChapter(spriteBatch, alpha);
         else if (_lineUp && card) DrawCard(spriteBatch, alpha);
         else if (shown) DrawWords(spriteBatch, node, panel, alpha);
+        if (_lineUp && card && hints is not null) _hintBar.DrawWords(spriteBatch, hints, cardHints, alpha);
+        else if (!card && shown && hints is not null) _hintBar.DrawWords(spriteBatch, hints, HintsAt(panel), alpha, align: 1f);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         _toast.Draw(spriteBatch, alpha);
         spriteBatch.End();
     }
@@ -438,6 +486,7 @@ public class DialogueScreen : GameScreen
         _lineUp = true;
         _options = _runner.Options();
         _selected = FirstOpen();
+        _hovered = -1;
         _shown = 0f;
         _clock = 0f;
         _wrapped = Text.Wrap(TextTokens.Fill(node.Line, _game), _font, IsCard(node) ? CardWidth : TextWidth);
@@ -592,12 +641,26 @@ public class DialogueScreen : GameScreen
     private Rectangle PanelBounds(DialogueNode node)
     {
         int rows = node.Painting is null && !node.Board ? Math.Max(3, _wrapped.Count) : Math.Max(1, _wrapped.Count);
-        int options = _options.Count == 0 ? 0 : 12 + _options.Count * OptionRow;
-        int height = Inset + 4 + LineTop(node) + rows * _font.LineSpacing + options + _detailFont.LineSpacing;
+        int options = _options.Count == 0 ? 0 : OptionsGap + (Timed(node) ? ClockRoom : 0) + _options.Count * OptionRow;
+        int height = LineTop(node) + rows * _font.LineSpacing + options + Ui.Tight + HintBar.Height + Inset;
         int portrait = PortraitSize + Inset * 2;
         if (node.Speaker != Speakers.Narrator) height = Math.Max(height, portrait);
         return new Rectangle(PanelLeft, PanelBottom - height, PanelWidth, height);
     }
+
+    /// <summary>Whether a line is a timed question.</summary>
+    private bool Timed(DialogueNode node) => node.Seconds > 0f && _options.Count > 0;
+
+    /// <summary>The hints for the line as it stands: none while it types, how to choose under a question, otherwise how to go on.</summary>
+    private KeyHint[] Hints()
+    {
+        if (_shown < Length()) return null;
+        if (_options.Count > 0) return ChooseHints[Math.Min(_options.Count, ChooseHints.Length) - 1];
+        return NextIsLast() ? LastHints : NextHints;
+    }
+
+    /// <summary>Where the hint bar ends on the panel: its bottom right corner, inside the inset.</summary>
+    private static Vector2 HintsAt(Rectangle panel) => new(panel.Right - Inset, panel.Bottom - Inset - HintBar.Height);
 
     /// <summary>
     /// Draws the speaker's portrait in its frame on the left of the panel: their pixel portrait at the
@@ -626,78 +689,144 @@ public class DialogueScreen : GameScreen
         else if (sheet is not null) spriteBatch.Draw(sheet, face, Bust, tint * alpha);
     }
 
-    /// <summary>Draws the icon next to each option that has one: a die for a check, a heart for flirting, the voice icon for a voice, a lock for other requirements.</summary>
-    private void DrawIcons(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
+    /// <summary>The speaker's name (none for a voice) and how the line is delivered, as the name plate shows them. Both empty for the narrator.</summary>
+    private (string Name, string Delivery) PlateWords(DialogueNode node)
+    {
+        if (node.Speaker == Speakers.Narrator) return (string.Empty, string.Empty);
+        string name = Speakers.VoiceOf(node.Speaker) is null ? TextTokens.Fill(_speaker(node.Speaker).Name, _game).ToUpperInvariant() : string.Empty;
+        string delivery = node.Direction is null ? string.Empty : TextTokens.Fill(node.Direction, _game);
+        return (name, delivery);
+    }
+
+    /// <summary>The name plate's area: over the panel's top edge, starting just left of the text, as wide as its words. Empty if there's nothing to say on it.</summary>
+    private Rectangle PlateBounds(DialogueNode node, Rectangle panel)
+    {
+        (string name, string delivery) = PlateWords(node);
+        if (name.Length == 0 && delivery.Length == 0) return Rectangle.Empty;
+
+        float words = _detailFont.MeasureString(name).X + _detailFont.MeasureString(delivery).X + (name.Length > 0 && delivery.Length > 0 ? Ui.Gap : 0);
+        return new Rectangle(panel.Left + WordsLeft(node) - PlateReach, panel.Top - PlateHeight / 2, (int)MathF.Ceiling(words) + PlatePadding * 2, PlateHeight);
+    }
+
+    /// <summary>Draws the plate the speaker's name sits on.</summary>
+    private void DrawNamePlate(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
+    {
+        Rectangle plate = PlateBounds(node, panel);
+        if (!plate.IsEmpty) _panel.DrawPlate(spriteBatch, plate, alpha);
+    }
+
+    /// <summary>An answer's row on the panel: from just left of the text column to the panel's inset.</summary>
+    private Rectangle OptionBounds(Rectangle panel, DialogueNode node, int index) =>
+        new(panel.Left + WordsLeft(node) - RowReach, OptionTop(panel, node) + index * OptionRow, panel.Right - Inset - (panel.Left + WordsLeft(node) - RowReach), OptionRow - 2);
+
+    /// <summary>The words in an answer's chip, or null if it has none: its check and DC, or what it needs if it's locked.</summary>
+    private static string ChipWords(ShownOption option)
+    {
+        if (!option.Open) return option.Reason;
+        return option.Option.Check is DialogueCheck check ? check.Label.ToUpperInvariant() + "  " + check.Dc : null;
+    }
+
+    /// <summary>Where an answer's chip goes: at the right end of its row.</summary>
+    private Vector2 ChipAt(Rectangle row, string words) =>
+        new(row.Right - Ui.Tight - _chip.Measure(words, icon: true), row.Top + (row.Height - Chip.Height) / 2);
+
+    /// <summary>
+    /// Draws what sits under the answers' words: the lit row and chevron for the one the keys are on, a
+    /// fainter row for the one under the mouse, each answer's icon (a heart for flirting, the voice's
+    /// icon for a voice), and its chip (a die for a check, a lock for something it needs).
+    /// </summary>
+    private void DrawOptionPlates(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
         if (_shown < Length()) return;
         for (int i = 0; i < _options.Count; i++)
         {
-            if (IconFor(_options[i]) is not Icon icon) continue;
-            var at = new Rectangle(panel.Left + WordsLeft(node) + 34, OptionTop(panel, node) + i * OptionRow + (OptionRow - IconSize) / 2, IconSize, IconSize);
-            var source = new Rectangle((int)icon * IconCell, 0, IconCell, IconCell);
-            spriteBatch.Draw(_icons, at, source, Color.White * (_options[i].Open ? alpha : alpha * 0.5f));
+            ShownOption option = _options[i];
+            Rectangle row = OptionBounds(panel, node, i);
+            bool picked = i == _selected, hovered = i == _hovered;
+            if (picked || hovered) _panel.DrawRow(spriteBatch, row, picked, hovered, alpha);
+            if (picked)
+            {
+                var chevron = new Rectangle(0, ChevronRow * ChevronCell, ChevronCell, ChevronCell);
+                var at = new Vector2(row.Left + Ui.Marker + 2, row.Center.Y - ChevronCell * ChevronScale / 2f);
+                spriteBatch.Draw(_chevrons, at, chevron, Color.White * alpha, 0f, Vector2.Zero, ChevronScale, SpriteEffects.None, 0f);
+            }
+
+            float dim = option.Open ? alpha : alpha * 0.5f;
+            Icon? icon = IconFor(option);
+            if (icon is Icon inline && inline is not (Icon.Die or Icon.Lock))
+            {
+                var well = new Rectangle(panel.Left + WordsLeft(node) + IconIndent, row.Center.Y - IconSize / 2, IconSize, IconSize);
+                spriteBatch.Draw(_icons, well, new Rectangle((int)inline * IconCell, 0, IconCell, IconCell), Color.White * dim);
+            }
+
+            if (ChipWords(option) is not string words) continue;
+            Icon mark = option.Open ? Icon.Die : Icon.Lock;
+            _chip.DrawPlate(spriteBatch, ChipAt(row, words), words, option.Open ? Palette.Trim : Palette.Note * 0.6f, alpha,
+                _icons, new Rectangle((int)mark * IconCell, 0, IconCell, IconCell));
         }
     }
 
-    /// <summary>A timed question: the timer bar draining along the top of the panel.</summary>
+    /// <summary>A timed question: the timer bar draining in its track above the answers, gold until the last of the time, then ember.</summary>
     private void DrawClock(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
-        if (node.Seconds <= 0f || _options.Count == 0 || _shown < Length()) return;
+        if (!Timed(node) || _shown < Length()) return;
         float left = MathHelper.Clamp(1f - _clock / node.Seconds, 0f, 1f);
-        var bar = new Rectangle(panel.Left + Inset, panel.Top - ClockHeight - 6, (int)((panel.Width - Inset * 2) * left), ClockHeight);
-        spriteBatch.Draw(ScreenManager.BlankTexture, bar, ClockColor * alpha);
+        Rectangle first = OptionBounds(panel, node, 0);
+        var track = new Rectangle(first.Left, first.Top - ClockRoom, first.Width, ClockHeight);
+        spriteBatch.Draw(ScreenManager.BlankTexture, track, Palette.Well * alpha);
+        spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle(track.X, track.Y, (int)(track.Width * left), track.Height),
+            (left > ClockLow ? Palette.Torch : Palette.Ember) * alpha);
     }
 
-    /// <summary>Draws the speaker's name (none for a voice) and delivery, the line as far as it's typed, the options once it's done, and the hint.</summary>
+    /// <summary>Draws the speaker's name (none for a voice) and delivery on the plate, the line as far as it's typed, and the answers with their chips once it's done.</summary>
     private void DrawWords(SpriteBatch spriteBatch, DialogueNode node, Rectangle panel, float alpha)
     {
         bool narrator = node.Speaker == Speakers.Narrator;
-        float left = panel.Left + WordsLeft(node), top = panel.Top + Inset - 4f;
+        float left = panel.Left + WordsLeft(node);
 
-        if (!narrator)
+        Rectangle plate = PlateBounds(node, panel);
+        if (!plate.IsEmpty)
         {
-            float after = left;
-            if (Speakers.VoiceOf(node.Speaker) is null)
-            {
-                string name = TextTokens.Fill(_speaker(node.Speaker).Name, _game).ToUpperInvariant();
-                Text.Draw(spriteBatch, _detailFont, name, left, top, Palette.Torch * alpha, Palette.FormShadow * alpha);
-                after += _detailFont.MeasureString(name).X + 18f;
-            }
-            if (node.Direction is not null)
-                Text.Draw(spriteBatch, _detailFont, TextTokens.Fill(node.Direction, _game), after, top, Palette.Note * alpha, Palette.FormShadow * alpha);
+            (string name, string delivery) = PlateWords(node);
+            float x = plate.Left + PlatePadding, y = Text.CentredOn(_detailFont, plate.Center.Y);
+            Text.Draw(spriteBatch, _detailFont, name, x, y, Palette.Torch * alpha, Palette.FormShadow * alpha);
+            if (name.Length > 0) x += _detailFont.MeasureString(name).X + Ui.Gap;
+            Text.Draw(spriteBatch, _detailFont, delivery, x, y, Palette.Note * alpha, Palette.FormShadow * alpha);
         }
 
         int letters = (int)_shown;
-        float y = panel.Top + LineTop(node);
+        float lineY = panel.Top + LineTop(node);
         Color words = narrator ? Palette.Narration : Palette.Bone;
         foreach (string row in _wrapped)
         {
             string part = letters >= row.Length ? row : row[..Math.Max(0, letters)];
-            Text.Draw(spriteBatch, _font, part, left, y, words * alpha, Palette.FormShadow * alpha);
+            Text.Draw(spriteBatch, _font, part, left, lineY, words * alpha, Palette.FormShadow * alpha);
             letters -= row.Length + 1;
-            y += _font.LineSpacing;
+            lineY += _font.LineSpacing;
         }
 
-        bool typed = _shown >= Length();
-        if (typed)
+        if (_shown < Length()) return;
+        for (int i = 0; i < _options.Count; i++)
         {
-            for (int i = 0; i < _options.Count; i++)
-            {
-                ShownOption option = _options[i];
-                float rowY = OptionTop(panel, node) + i * OptionRow + (OptionRow - _detailFont.LineSpacing) / 2f;
-                Color colour = !option.Open ? Palette.Note : i == _selected ? Palette.Torch : Palette.Bone;
-                string text = (i + 1) + ".";
-                Text.Draw(spriteBatch, _detailFont, text, panel.Left + WordsLeft(node), rowY, colour * alpha, Palette.FormShadow * alpha);
-                string said = TextTokens.Fill(option.Option.Text, _game);
-                if (!option.Open) said += "   [" + option.Reason + "]";
-                else if (option.Option.Check is DialogueCheck check) said = "[" + check.Label + " DC " + check.Dc + "]  " + said;
-                Text.Draw(spriteBatch, _detailFont, said, panel.Left + WordsLeft(node) + OptionIndent, rowY, colour * alpha, Palette.FormShadow * alpha);
-            }
-        }
+            ShownOption option = _options[i];
+            Rectangle row = OptionBounds(panel, node, i);
+            float rowY = Text.CentredOn(_detailFont, row.Center.Y);
+            bool picked = i == _selected;
+            Color colour = !option.Open ? Palette.Note : picked ? Palette.Heading : Palette.Bone;
+            Text.Draw(spriteBatch, _detailFont, (i + 1).ToString(), left + NumberIndent, rowY,
+                (!option.Open ? Palette.Note : picked ? Palette.Torch : Palette.Note) * alpha, Palette.FormShadow * alpha);
 
-        string hint = !typed ? string.Empty : _options.Count > 0 ? ChooseHint : NextIsLast() ? LastHint : NextHint;
-        Text.Draw(spriteBatch, _detailFont, hint, panel.Right - Inset, panel.Bottom - Inset - _detailFont.LineSpacing + 6f,
-            Palette.Note * alpha, Palette.FormShadow * alpha, rightAligned: true);
+            // The answer keeps clear of its chip, shrinking a little if it has to.
+            float end = row.Right - Ui.Small;
+            if (ChipWords(option) is string chip)
+            {
+                Vector2 at = ChipAt(row, chip);
+                _chip.DrawWords(spriteBatch, at, chip, option.Open ? Palette.Torch : Palette.Note, alpha, icon: true);
+                end = at.X - Ui.Small;
+            }
+            Text.Draw(spriteBatch, _detailFont, TextTokens.Fill(option.Option.Text, _game), left + OptionIndent, rowY, colour * alpha, Palette.FormShadow * alpha,
+                width: end - (left + OptionIndent));
+        }
     }
 
     /// <summary>Draws a card: the line big in the middle of the screen.</summary>
@@ -718,46 +847,36 @@ public class DialogueScreen : GameScreen
                 y += _font.LineSpacing;
             }
         }
-        DrawCardHint(spriteBatch, alpha);
     }
 
     /// <summary>Draws a chapter card: the act over the chapter name, on its smudge in the middle of the screen.</summary>
-    private void DrawChapter(SpriteBatch spriteBatch, float alpha)
-    {
+    private void DrawChapter(SpriteBatch spriteBatch, float alpha) =>
         _chapterCard.Draw(spriteBatch, TextTokens.Fill(_shownNode.Line, _game), _game.Meter(Meters.Act), alpha);
-        DrawCardHint(spriteBatch, alpha);
-    }
-
-    /// <summary>Draws the hint under a card at the bottom of the screen: the key to continue, or that it's the end.</summary>
-    private void DrawCardHint(SpriteBatch spriteBatch, float alpha) =>
-        Text.DrawCentered(spriteBatch, _detailFont, NextIsLast() ? LastHint : NextHint, LegendQuestGame.ScreenHeight - CardHintRise,
-            Palette.Note * alpha, Palette.Shadow * alpha);
 
     /// <summary>Whether a line shows as a card (big in the middle, no panel): a card or a chapter card.</summary>
     private static bool IsCard(DialogueNode node) => node.Speaker is Speakers.Card or Speakers.Chapter;
 
-    /// <summary>Y offset of the line in the panel: below the speaker's name, or at the top for the narrator over a painting, who has no name.</summary>
-    private int LineTop(DialogueNode node)
+    /// <summary>Y offset of the line in the panel: clear of the name plate's lower half, or right at the top for the narrator over a painting, where the panel is kept small.</summary>
+    private static int LineTop(DialogueNode node)
     {
         bool named = node.Speaker != Speakers.Narrator || node.Painting is null;
-        return Inset - 4 + (named ? _detailFont.LineSpacing + 8 : 0);
+        return Inset - 4 + (named ? Ui.Tight : 0);
     }
 
     /// <summary>X offset of the text and options in the panel: past the portrait, or near the edge for the narrator, who has none.</summary>
     private static int WordsLeft(DialogueNode node) => node.Speaker == Speakers.Narrator ? Inset * 2 : TextLeft;
 
-    /// <summary>Y where the options start on the panel: below the line.</summary>
+    /// <summary>Y where the options start on the panel: below the line, and below the timer bar if the question has one.</summary>
     private int OptionTop(Rectangle panel, DialogueNode node) =>
-        panel.Top + LineTop(node) + Math.Max(1, _wrapped.Count) * _font.LineSpacing + 12;
+        panel.Top + LineTop(node) + Math.Max(1, _wrapped.Count) * _font.LineSpacing + OptionsGap + (Timed(node) ? ClockRoom : 0);
 
     /// <summary>The option under the mouse, or -1.</summary>
     private int OptionAt(Point mouse)
     {
         if (_shownNode is null || _options.Count == 0) return -1;
         Rectangle panel = PanelBounds(_shownNode);
-        int top = OptionTop(panel, _shownNode);
         for (int i = 0; i < _options.Count; i++)
-            if (new Rectangle(panel.Left + WordsLeft(_shownNode), top + i * OptionRow, TextWidth, OptionRow).Contains(mouse)) return i;
+            if (OptionBounds(panel, _shownNode, i).Contains(mouse)) return i;
         return -1;
     }
 

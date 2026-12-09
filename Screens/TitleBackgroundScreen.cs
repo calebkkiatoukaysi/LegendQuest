@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Audio;
+using LegendQuest.Components;
 using LegendQuest.Particles;
 using LegendQuest.StateManagement;
 
@@ -92,9 +93,6 @@ public class TitleBackgroundScreen : GameScreen
     private const float PetalGap = 0.35f;
     private const float SparkleGap = 0.22f;
 
-    /// <summary>Scene fade in/out time.</summary>
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.8);
-
     private readonly PetalParticleSystem _petals = new(MaxPetals);
     private readonly SparkleParticleSystem _sparkles = new(MaxSparkles);
     private readonly Vector2[] _stars = new Vector2[Stars];
@@ -120,8 +118,8 @@ public class TitleBackgroundScreen : GameScreen
     /// <remarks>Seeded, so the stars are in the same spots every time.</remarks>
     public TitleBackgroundScreen()
     {
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        TransitionOnTime = Ui.Slow;
+        TransitionOffTime = Ui.Slow;
 
         var random = new Random(StarSeed);
         for (int i = 0; i < Stars; i++)
@@ -231,7 +229,7 @@ public class TitleBackgroundScreen : GameScreen
         _petals.Draw(spriteBatch, Matrix.Identity);
         _sparkles.Draw(spriteBatch, Matrix.Identity);
 
-        ScreenManager.FadeBackBufferToBlack(TransitionPosition);
+        ScreenManager.FadeBackBufferToPlum(TransitionPosition);
     }
 
     /// <summary>An island's current bob offset.</summary>

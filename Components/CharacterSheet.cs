@@ -28,8 +28,8 @@ public class CharacterSheet
     private const int SpellDcBase = 8;
 
     /// <summary>Gaps between score tiles, between sections and under a heading, in screen pixels.</summary>
-    private const int TileGap = 8;
-    private const int SectionGap = 16;
+    private const int TileGap = Ui.Tight;
+    private const int SectionGap = Ui.Gap;
     private const int HeadingGap = 2;
 
     /// <summary>X offsets of the to-hit and damage columns from the sheet's left edge.</summary>
@@ -110,17 +110,28 @@ public class CharacterSheet
         return false;
     }
 
-    /// <summary>Draws the score tiles and skill icons. Use a point-sampled batch, before DrawWords.</summary>
-    public void DrawTiles(SpriteBatch spriteBatch, float alpha)
+    /// <summary>Draws the score tiles, the picked skill's row, and the skill icons. Use a point-sampled batch, before DrawWords.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to render with.</param>
+    /// <param name="panel">The screen's panel art, for the picked row's fill.</param>
+    /// <param name="alpha">Screen fade, 0 to 1.</param>
+    public void DrawTiles(SpriteBatch spriteBatch, FormPanel panel, float alpha)
     {
         foreach ((Rectangle tile, _, _, _) in _scores) _tiles.DrawTile(spriteBatch, tile, alpha);
 
-        // Skill icons, dimmed if the rank isn't reached yet.
+        // The picked skill's row, reaching a little past the text each side.
+        if (_picked < _abilities.Count)
+        {
+            Rectangle picked = _abilities[_picked].Row;
+            picked.Inflate(Ui.Tight, 0);
+            panel.DrawRow(spriteBatch, picked, true, false, alpha);
+        }
+
+        // Skill icons, faded if the rank isn't reached yet.
         float scale = MathF.Min(1f, (_detailFont.LineSpacing - 2f) / _icons.Size);
         foreach ((Rectangle row, SkillDefinition skill, bool locked) in _abilities)
         {
             float drop = (row.Height - _icons.Size * scale) / 2f;
-            _icons.Draw(spriteBatch, skill.Id, new Vector2(row.Left, MathF.Round(row.Top + drop)), scale, (locked ? Color.Gray * 0.45f : Color.White) * alpha);
+            _icons.Draw(spriteBatch, skill.Id, new Vector2(row.Left, MathF.Round(row.Top + drop)), scale, (locked ? Palette.Locked : Color.White) * alpha);
         }
     }
 
@@ -136,7 +147,7 @@ public class CharacterSheet
         for (int i = 0; i < _abilities.Count; i++)
         {
             (Rectangle row, SkillDefinition skill, bool locked) = _abilities[i];
-            Color colour = i == _picked ? Palette.Torch : locked ? Palette.Note : Palette.Bone;
+            Color colour = i == _picked ? Palette.Heading : locked ? Palette.Note : Palette.Bone;
             Text.Draw(spriteBatch, _detailFont, skill.Name, row.Left + IconRoom, row.Top, colour * alpha, Palette.Shadow * alpha);
         }
 

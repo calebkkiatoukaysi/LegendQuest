@@ -139,14 +139,14 @@ public class ScreenManager : DrawableGameComponent
     /// <returns>A copy, so it's safe to exit screens while looping over it.</returns>
     public GameScreen[] GetScreens() => _screens.ToArray();
 
-    /// <summary>Draws black over the whole screen. Used for fades.</summary>
+    /// <summary>Draws plum over the whole screen. Used for fades between rooms, fights and the title, so nothing fades to black.</summary>
     /// <param name="alpha">Opacity, 0 to 1.</param>
-    public void FadeBackBufferToBlack(float alpha)
+    public void FadeBackBufferToPlum(float alpha)
     {
         if (alpha <= 0f) return;
 
         SpriteBatch.Begin();
-        SpriteBatch.Draw(BlankTexture, GraphicsDevice.Viewport.Bounds, Color.Black * alpha);
+        SpriteBatch.Draw(BlankTexture, GraphicsDevice.Viewport.Bounds, Palette.Fade * alpha);
         SpriteBatch.End();
     }
 }

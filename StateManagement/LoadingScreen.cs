@@ -5,6 +5,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using LegendQuest.Components;
 
 namespace LegendQuest.StateManagement;
 
@@ -14,7 +15,8 @@ namespace LegendQuest.StateManagement;
 /// </summary>
 /// <remarks>
 /// Same as the sample, except the "Loading..." text is optional and set by me, so moving between
-/// maps can show a line on the black screen (like the door in The Black Box).
+/// maps can show a line in between (like the door in The Black Box). The screen in between is plum,
+/// the same plum every screen fades through, with the line in cream over a short gold rule.
 /// </remarks>
 public class LoadingScreen : GameScreen
 {
@@ -22,7 +24,10 @@ public class LoadingScreen : GameScreen
     private const float LineFadeSeconds = 0.6f;
     private const float LineHoldSeconds = 1.4f;
 
-    private static readonly Color LineColor = new(170, 158, 150);
+    /// <summary>The gold rule under the line: its width and thickness, and the gap above it, in screen pixels.</summary>
+    private const int RuleWidth = 220;
+    private const int RuleHeight = 2;
+    private const int RuleGap = 6;
 
     private readonly GameScreen[] _screensToLoad;
     private readonly string _line;
@@ -89,22 +94,27 @@ public class LoadingScreen : GameScreen
         ScreenManager.Game.ResetElapsedTime();
     }
 
-    /// <summary>Checks if it's the only screen left, and draws the line if there is one.</summary>
-    /// <remarks>Checked in Draw like the sample, so the old screens' last fade frame gets drawn first.</remarks>
+    /// <summary>Checks if it's the only screen left. From then on it fills the screen with plum, and draws the line if there is one.</summary>
+    /// <remarks>Checked in Draw like the sample, so the old screens' last fade frame gets drawn first. They fade to the same plum, so nothing jumps.</remarks>
     /// <param name="gameTime">The frame's timing.</param>
     public override void Draw(GameTime gameTime)
     {
         if (ScreenState == ScreenState.Active && ScreenManager.GetScreens().Length == 1)
             _otherScreensAreGone = true;
 
-        if (_font is null || !_otherScreensAreGone) return;
+        if (!_otherScreensAreGone) return;
+
+        ScreenManager.FadeBackBufferToPlum(1f);
+        if (_font is null) return;
 
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float y = (LegendQuestGame.ScreenHeight - _font.LineSpacing) / 2f;
+        float alpha = Ui.EaseOut(_held / LineFadeSeconds);
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        float alpha = MathF.Min(1f, _held / LineFadeSeconds);
-        Text.DrawCentered(spriteBatch, _font, _line, y, LineColor * alpha, Palette.Shadow * alpha);
+        Text.DrawCentered(spriteBatch, _font, _line, y, Palette.Heading * alpha, Palette.Shadow * alpha);
+        var rule = new Rectangle((LegendQuestGame.ScreenWidth - RuleWidth) / 2, (int)(y + _font.LineSpacing) + RuleGap, RuleWidth, RuleHeight);
+        spriteBatch.Draw(ScreenManager.BlankTexture, rule, null, Palette.Trim * alpha, 0f, Vector2.Zero, SpriteEffects.None, Layers.Text);
         spriteBatch.End();
     }
 }

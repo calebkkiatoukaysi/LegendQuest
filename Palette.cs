@@ -30,6 +30,25 @@ public static class Palette
     /// <summary>The veil forms put over the screen. Twilight violet so the room dims to dusk instead of going dark.</summary>
     public static readonly Color Veil = new(44, 30, 82);
 
+    /// <summary>What the screen fades through between rooms, scenes and the title, instead of black.</summary>
+    public static readonly Color Fade = new(58, 34, 82);
+
+    /// <summary>Deep plum for drop shadows under panels, figures and dice. Scale it down to soften it.</summary>
+    public static readonly Color Shade = new(30, 14, 50);
+
+    /// <summary>The fill behind the row the keys are on, and the fainter one under the mouse.</summary>
+    public static readonly Color RowPicked = new Color(128, 122, 210) * 0.7f;
+    public static readonly Color RowHover = new Color(128, 122, 210) * 0.32f;
+
+    /// <summary>The fill behind a row that's just sitting in a list.</summary>
+    public static readonly Color RowPlain = new Color(48, 42, 108) * 0.4f;
+
+    /// <summary>A well set into a panel: a name box, a chip, a bar's empty track.</summary>
+    public static readonly Color Well = new Color(48, 42, 108) * 0.85f;
+
+    /// <summary>The tint for a skill icon that isn't unlocked yet. Lavender, so it fades instead of going grey.</summary>
+    public static readonly Color Locked = new Color(206, 198, 240) * 0.45f;
+
     /// <summary>Panel enamel fill (ENAMEL in tools/ui_theme.py), a deeper shade, and its light lip.</summary>
     public static readonly Color Enamel = new(86, 80, 168);
     public static readonly Color EnamelDeep = new(48, 42, 108);

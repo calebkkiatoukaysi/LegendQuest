@@ -12,7 +12,7 @@ namespace LegendQuest.Components;
 /// </summary>
 /// <remarks>
 /// The camera looks straight down from high up, so perspective is mild, and at height 0 one unit
-/// is one canvas pixel. A die closer to the camera looks bigger, and its shadow (a darkened glow)
+/// is one canvas pixel. A die closer to the camera looks bigger, and its shadow (a glow in deep plum)
 /// moves down-right away from a light at the top left, spreading and fading.
 /// Dice are rendered to their own target at 2x with a depth buffer, then scaled down with smoothing
 /// for clean edges, with an ink outline to match the art.
@@ -220,7 +220,7 @@ public sealed class DiceTable : IDisposable
             (Vector2 at, float lift, _) = Pose(i);
             float dark = ShadowDarkness / (1f + lift * ShadowFade) * (Landed && !_dice[i].Kept ? DroppedAlpha : 1f);
             Vector2 size = ShadowSize * Radius * (1f + lift * ShadowSpread);
-            spriteBatch.Draw(_glow, at + ShadowOffset + ShadowLean * lift, null, Color.Black * (dark * alpha), 0f, glowMiddle,
+            spriteBatch.Draw(_glow, at + ShadowOffset + ShadowLean * lift, null, Palette.Shade * (dark * alpha), 0f, glowMiddle,
                 size / new Vector2(_glow.Width, _glow.Height), SpriteEffects.None, 0f);
         }
 

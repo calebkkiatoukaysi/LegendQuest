@@ -23,36 +23,28 @@ namespace LegendQuest.Screens;
 /// (ShopDefinition.Price, a markup over the item's value, and Offer, half), and Trade moves the gold
 /// and items. Anything sold here goes on the end of the shelf until you leave, at the price you got,
 /// so a misclick can be bought back for free. Tooltips compare gear against a party member (Q and E
-/// pick who), same as the inventory. Things you can't afford are greyed with the price in red. Only the
-/// bag can be sold from; equipped gear has to be taken off in the inventory first.
+/// pick who, with their caps either side of the name), same as the inventory. Things you can't afford
+/// are greyed with the price in red. Only the bag can be sold from; equipped gear has to be taken off in
+/// the inventory first. The hint bar is in the panel's footer, where a line about each trade shows for
+/// a few seconds.
 /// </remarks>
 public class ShopScreen : GameScreen
 {
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.2);
+    /// <summary>The panel, the whole canvas inside its margins, split down the middle: shelf on the left, bag on the right.</summary>
+    private static readonly Rectangle Panel = FormLayout.Full;
 
-    /// <summary>The panel, nearly full screen, split down the middle: shelf on the left, bag on the right.</summary>
-    private static readonly Rectangle Panel = new(40, 24, 1520, 820);
-
-    /// <summary>The center divider: inset from the panel's top and bottom, thickness, and color.</summary>
-    private const int DividerInset = 60;
+    /// <summary>The center divider: thickness, and color.</summary>
     private const int DividerWidth = 2;
-    private static readonly Color DividerColour = new Color(240, 200, 104) * 0.25f;
+    private static readonly Color DividerColour = Palette.Trim * 0.5f;
 
-    /// <summary>Y of the bottom line (key hints or status messages).</summary>
-    private const float HintTop = 856f;
-
-    /// <summary>Grid layout for both sides: columns, visible rows, space for the price under each slot, and the top offset.</summary>
+    /// <summary>Grid layout for both sides: columns, visible rows, space for the price under each slot, and the top offset (the same as the inventory's bag).</summary>
     private const int GridColumns = 8;
     private const int GridRows = 5;
     private const int PriceHeight = 28;
-    private const int GridTop = 150;
+    private const int GridTop = Ui.Padding + Ui.RowHeight + Ui.Section + Ui.Gap;
 
-    /// <summary>Y of the "comparing against" line under the bag.</summary>
-    private const int CompareTop = 690;
-
-    /// <summary>How long a status message stays on the bottom line, and how long it takes to fade back to the key hints.</summary>
-    private const float SayingSeconds = 3.5f;
-    private const float SayingFade = 0.5f;
+    /// <summary>Y of the "comparing against" line under the bag, from the panel's top.</summary>
+    private const int CompareTop = GridTop + GridRows * (ItemIcons.Size + PriceHeight + Ui.Hair) + Ui.Gap;
 
     /// <summary>A markup this close to 1 counts as a fair price.</summary>
     private const float FairTolerance = 0.001f;
@@ -60,8 +52,17 @@ public class ShopScreen : GameScreen
     private const string BagHeading = "THE BAG";
     private const string FairPrices = "FAIR PRICES";
     private const string PricesLine = "PRICES AT {0}% OF WHAT THINGS ARE WORTH";
-    private const string CompareLine = "MEASURED AGAINST {0}  ·  Q  E";
-    private const string Hint = "CLICK  ·  BUY OR SELL      SHIFT  ·  ALL OF IT      TAB  ·  SIDES      Q  E  ·  WHO      ESC  ·  LEAVE";
+    private const string CompareLine = "MEASURED AGAINST {0}";
+
+    private static readonly KeyHint[] Hints =
+    {
+        new("BUY OR SELL", "ENTER", KeyCaps.Click), new("ALL OF IT", "SHIFT"), new("SIDES", "TAB"), KeyHint.Close,
+    };
+
+    /// <summary>The keys that change who gear is measured against, drawn either side of their name.</summary>
+    private static readonly string[] PreviousKey = { "Q" };
+    private static readonly string[] NextKey = { "E" };
+
     private const string BuyAction = "CLICK  ·  BUY";
     private const string SellAction = "CLICK  ·  SELL";
     private const string SellAllAction = "CLICK  ·  SELL ONE    SHIFT  ·  ALL";
@@ -84,6 +85,8 @@ public class ShopScreen : GameScreen
     private readonly FormPanel _panel = new();
     private readonly ItemIcons _icons = new();
     private readonly ItemTooltip _tooltip = new();
+    private readonly HintBar _hintBar = new();
+    private readonly KeyCaps _keys = new();
 
     /// <summary>Items sold here this visit, shown at the end of the shelf at the price they sold for, plus its wrapper for adding and removing.</summary>
     private readonly List<ItemStack> _soldHere = new();
@@ -113,11 +116,6 @@ public class ShopScreen : GameScreen
     /// <summary>Whether anything was bought, for whoever opened the shop.</summary>
     private bool _bought;
 
-    /// <summary>The status message for the bottom line, its color, and how long it's been up.</summary>
-    private string _saying;
-    private Color _sayingColour;
-    private float _sayingAge;
-
     /// <summary>Raised when the shop closes, with whether anything was bought.</summary>
     public event Action<bool> Closed;
 
@@ -127,8 +125,9 @@ public class ShopScreen : GameScreen
     public ShopScreen(ShopDefinition shop, SaveData game)
     {
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
         _shop = shop;
         _game = game;
@@ -145,6 +144,8 @@ public class ShopScreen : GameScreen
         _panel.LoadContent(_content, ScreenManager.GraphicsDevice);
         _icons.LoadContent(_content);
         _tooltip.LoadContent(_content, ScreenManager.BlankTexture);
+        _hintBar.LoadContent(_content);
+        _keys.LoadContent(_content);
         _shelf.LoadContent(ScreenManager.BlankTexture);
         _bagGrid.LoadContent(ScreenManager.BlankTexture);
         _font = _content.Load<SpriteFont>("spectral-ui");
@@ -200,39 +201,65 @@ public class ShopScreen : GameScreen
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
-        _sayingAge += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _hintBar.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
         _tipBeside = PlaceTip();
     }
 
-    /// <summary>Draws the veil, panel and divider, both grids, headings, gold and bottom line, then the tooltip.</summary>
+    /// <summary>Draws the veil, panel and divider, both grids, headings, gold and the hint bar, then the tooltip.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
+        Vector2 footer = HintBar.FooterOf(Panel);
+        Matrix rise = Rise;
+        (Vector2 previous, Vector2 next, string compare) = CompareRow();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha, FormPanel.FullVeil);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
+        _panel.DrawVeil(spriteBatch, alpha, Ui.FullVeil);
         _panel.Draw(spriteBatch, Panel, alpha);
-        spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle(Panel.Center.X - DividerWidth / 2, Panel.Top + DividerInset, DividerWidth, Panel.Height - DividerInset * 2),
+        int dividerTop = Panel.Top + GridTop, dividerBottom = (int)footer.Y - Ui.Section;
+        spriteBatch.Draw(ScreenManager.BlankTexture, new Rectangle(Panel.Center.X - DividerWidth / 2, dividerTop, DividerWidth, dividerBottom - dividerTop),
             DividerColour * alpha);
         _shelf.DrawCells(spriteBatch, _icons, _side == ShopSide.Shelf ? _index : -1, alpha);
         _bagGrid.DrawCells(spriteBatch, _icons, _side == ShopSide.Bag ? _index : -1, alpha);
+        if (_game.Party.Count > 1)
+        {
+            _keys.DrawCaps(spriteBatch, PreviousKey, previous, alpha);
+            _keys.DrawCaps(spriteBatch, NextKey, next, alpha);
+        }
+        _hintBar.DrawCaps(spriteBatch, Hints, footer, alpha);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
         DrawHeadings(spriteBatch, alpha);
         _shelf.DrawWords(spriteBatch, _detailFont, alpha);
         _bagGrid.DrawWords(spriteBatch, _detailFont, alpha);
-        DrawBottomLine(spriteBatch, alpha);
+        Text.Draw(spriteBatch, _detailFont, compare, Panel.Right - Panel.Width / 4f, Text.CentredOn(_detailFont, previous.Y + KeyCaps.FaceMiddle),
+            Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
+        if (_game.Party.Count > 1)
+        {
+            _keys.DrawLetters(spriteBatch, PreviousKey, previous, alpha);
+            _keys.DrawLetters(spriteBatch, NextKey, next, alpha);
+        }
+        _hintBar.DrawWords(spriteBatch, Hints, footer, alpha, width: Panel.Width - Ui.Padding * 2);
         spriteBatch.End();
 
         if (_tipBeside is not Rectangle beside) return;
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: rise);
         _tooltip.DrawCard(spriteBatch, beside, alpha);
         spriteBatch.End();
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: rise);
         _tooltip.DrawWords(spriteBatch, beside, alpha);
         spriteBatch.End();
+    }
+
+    /// <summary>The line under the bag saying who gear is measured against, and where the Q and E caps go either side of it.</summary>
+    private (Vector2 Previous, Vector2 Next, string Line) CompareRow()
+    {
+        string line = string.Format(CultureInfo.InvariantCulture, CompareLine, _game.Party[_compare].Name.ToUpperInvariant());
+        float middle = Panel.Right - Panel.Width / 4f, half = _detailFont.MeasureString(line).X / 2f + Ui.Gap;
+        float top = Panel.Top + CompareTop;
+        return (new Vector2(middle - half - _keys.Measure(PreviousKey), top), new Vector2(middle + half, top), line);
     }
 
     /// <summary>Mouse handling: the wheel scrolls the grid under it, and hovering or clicking a slot on either side.</summary>
@@ -420,13 +447,8 @@ public class ShopScreen : GameScreen
     /// <summary>A gold amount as text: "15 gold".</summary>
     private static string Gold(int amount) => amount.ToString(CultureInfo.InvariantCulture) + " gold";
 
-    /// <summary>Shows a message on the bottom line for a few seconds, in place of the key hints.</summary>
-    private void Say(string line, Color colour)
-    {
-        _saying = line;
-        _sayingColour = colour;
-        _sayingAge = 0f;
-    }
+    /// <summary>Shows a message on the hint bar for a few seconds, in place of the key hints.</summary>
+    private void Say(string line, Color colour) => _hintBar.Say(line, colour);
 
     /// <summary>Where the tooltip goes, if one is showing. Rebuilds it first if its item changed.</summary>
     /// <returns>The slot it's next to, or null for no tooltip.</returns>
@@ -468,11 +490,11 @@ public class ShopScreen : GameScreen
         _tooltip.ShowItem(onShelf, member, onShelf.SlotOn(member.Equipment), line, price > _game.Gold ? null : BuyAction);
     }
 
-    /// <summary>Draws the shop name over the shelf with its price level below, and the bag heading over the bag with the party's gold below and the comparison member under the bag.</summary>
+    /// <summary>Draws the shop name over the shelf with its price level below, and the bag heading over the bag with the party's gold below.</summary>
     private void DrawHeadings(SpriteBatch spriteBatch, float alpha)
     {
         float left = Panel.Left + Panel.Width / 4f, right = Panel.Right - Panel.Width / 4f;
-        float top = Panel.Top + FormPanel.Padding, under = top + _font.LineSpacing;
+        float top = FormLayout.HeadingTop(Panel, _font), under = FormLayout.NoteTop(Panel, _font, _detailFont);
 
         Text.Draw(spriteBatch, _font, _shop.Name.ToUpperInvariant(), left, top, Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
         string prices = MathF.Abs(_shop.BuyMarkup - 1f) < FairTolerance
@@ -482,21 +504,5 @@ public class ShopScreen : GameScreen
 
         Text.Draw(spriteBatch, _font, BagHeading, right, top, Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
         Text.Draw(spriteBatch, _detailFont, Gold(_game.Gold).ToUpperInvariant(), right, under, Palette.Gold * alpha, Palette.FormShadow * alpha, centred: true);
-
-        string compare = string.Format(CultureInfo.InvariantCulture, CompareLine, _game.Party[_compare].Name.ToUpperInvariant());
-        Text.Draw(spriteBatch, _detailFont, compare, right, Panel.Top + CompareTop, Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
-    }
-
-    /// <summary>Draws the bottom line: the latest status message, fading back to the key hints.</summary>
-    private void DrawBottomLine(SpriteBatch spriteBatch, float alpha)
-    {
-        if (_saying is not null && _sayingAge < SayingSeconds)
-        {
-            float shown = MathHelper.Clamp((SayingSeconds - _sayingAge) / SayingFade, 0f, 1f) * alpha;
-            Text.DrawCentered(spriteBatch, _detailFont, _saying, HintTop, _sayingColour * shown, Palette.FormShadow * shown);
-            return;
-        }
-
-        Text.DrawCentered(spriteBatch, _detailFont, Hint, HintTop, Palette.Note * alpha, Palette.FormShadow * alpha);
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Components;
@@ -13,7 +14,7 @@ namespace LegendQuest.Screens;
 /// (RETRY THE FIGHT, RETRY ON STORY, WIN THIS FIGHT) and QUIT TO TITLE over the room.
 /// </summary>
 /// <remarks>
-/// A popup, so the fight stays drawn behind the veil. Uses the pause menu's form, with the game over
+/// A popup, so the fight stays drawn behind the full veil. Uses the pause menu's form (FormLayout), with the game over
 /// sting outside fights (in a fight the defeat jingle already played). RETRY THE FIGHT loads the most
 /// recently written slot, which is the autosave from just before the fight unless you've saved since;
 /// a save made at a fight's start restarts that fight fresh with the same allies. It's disabled if no
@@ -32,13 +33,9 @@ public class GameOverScreen : MenuScreen
     private const string WinLabel = "WIN THIS FIGHT";
     private const string TitleLabel = "QUIT TO TITLE";
 
-    private const int PanelWidth = 760;
-    private const float EntryGap = 16f;
-    private const float HeadingGap = 26f;
+    private static readonly KeyHint[] Hints = { KeyHint.Move, KeyHint.Choose };
 
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.8);
-
-    private readonly FormPanel _panel = new();
+    private readonly FormLayout _form = new();
     private readonly MenuEntry _load;
     private readonly MenuEntry _story;
 
@@ -48,11 +45,6 @@ public class GameOverScreen : MenuScreen
     /// <summary>The lost fight, for the proof run.</summary>
     internal string ProofFight => _fight;
 
-    private SpriteFont _font;
-    private SpriteFont _detailFont;
-    private Rectangle _panelBounds;
-    private float _noteY;
-
     /// <summary>Builds the menu.</summary>
     /// <param name="fight">The lost fight's encounter id, or null.</param>
     /// <param name="options">The difficulty's options (RetryState.Options); None for just LOAD LAST SAVE.</param>
@@ -61,8 +53,9 @@ public class GameOverScreen : MenuScreen
     {
         _fight = fight;
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Slow;
+        TransitionOffTime = Ui.Slow;
 
         _load = new MenuEntry(options.HasFlag(LossOptions.Retry) ? RetryLabel : LoadLabel, Palette.Torch);
         _load.Selected += LoadLastSave;
@@ -96,36 +89,32 @@ public class GameOverScreen : MenuScreen
     {
         base.Activate();
 
-        _panel.LoadContent(Content, ScreenManager.GraphicsDevice);
-        _font = Content.Load<SpriteFont>("spectral-ui");
-        _detailFont = Content.Load<SpriteFont>("spectral-detail");
+        _form.LoadContent(Content, ScreenManager.GraphicsDevice);
         _load.Plate.Enabled = SaveSystem.Latest() is not null;
         if (_story is not null) _story.Plate.Enabled = _load.Plate.Enabled;
         if (!_load.Plate.Enabled) SelectedEntry = MenuEntries.Count - 1;
 
-        LayOut();
+        var plates = new List<ButtonSprite>();
+        foreach (MenuEntry entry in MenuEntries) plates.Add(entry.Plate);
+        _form.FitColumn(Ui.NarrowWidth, plates);
         if (_fight is null) Audio.Play(Sfx.GameOver);
     }
 
     /// <summary>Escape does nothing here: there's nothing to go back to.</summary>
     protected override void OnCancel() { }
 
-    /// <summary>Draws the veil, the panel and its text, then the entries.</summary>
+    /// <summary>Draws the veil, the panel, its text and hints, then the entries.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha);
-        _panel.Draw(spriteBatch, _panelBounds, alpha);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        _form.DrawPanel(spriteBatch, Hints, alpha, Ui.FullVeil);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        Text.Draw(spriteBatch, _font, Heading, _panelBounds.Center.X, _panelBounds.Top + FormPanel.Padding,
-            Palette.Ember * alpha, Palette.FormShadow * alpha, centred: true);
-        Text.Draw(spriteBatch, _detailFont, Note, _panelBounds.Center.X, _noteY,
-            Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        _form.DrawWords(spriteBatch, Heading, Note, Palette.Ember, Hints, alpha);
         spriteBatch.End();
 
         base.Draw(gameTime);
@@ -172,25 +161,4 @@ public class GameOverScreen : MenuScreen
     /// <summary>Goes back to the title through the loading screen, so everything under this fades out first.</summary>
     private void QuitToTitle() =>
         LoadingScreen.Load(ScreenManager, null, new TitleBackgroundScreen(), new TitleScreen());
-
-    /// <summary>Sizes the panel to fit everything and centers it.</summary>
-    private void LayOut()
-    {
-        float entries = -EntryGap;
-        foreach (MenuEntry entry in MenuEntries) entries += entry.Plate.Size.Y + EntryGap;
-
-        int height = (int)MathF.Round(FormPanel.Padding + _font.LineSpacing + HeadingGap / 2f
-            + _detailFont.LineSpacing + HeadingGap + entries + FormPanel.Padding);
-
-        _panelBounds = new Rectangle(
-            (LegendQuestGame.ScreenWidth - PanelWidth) / 2,
-            (LegendQuestGame.ScreenHeight - height) / 2,
-            PanelWidth,
-            height);
-
-        _noteY = _panelBounds.Top + FormPanel.Padding + _font.LineSpacing + HeadingGap / 2f;
-
-        float top = _noteY + _detailFont.LineSpacing + HeadingGap;
-        LayOutColumn(new Vector2(_panelBounds.Center.X, top + entries / 2f), EntryGap);
-    }
 }

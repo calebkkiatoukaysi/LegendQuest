@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,21 +11,22 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The options form: three volumes, text speed, difficulty, tutorial tips, combat display (screen
-/// shake, hit flashes, damage numbers) and full screen, shown over whatever opened it. Left and right
-/// change a value.
+/// The options form, shown over whatever opened it, in four sections side by side: SOUND (three
+/// volumes), GAME (text speed, difficulty, tutorial tips), FIGHTS (screen shake, hit flashes, damage
+/// numbers) and SCREEN (full screen, art style). Each row has its name on the left and its value on
+/// the right between two arrows. Left and right change a value, and so does clicking it.
 /// </summary>
 /// <remarks>
 /// Volume changes are heard right away since AudioManager reads the settings every frame. The file is
 /// only written when the form closes, not on every press. Same as The Black Box, plus dialogue text
 /// speed and difficulty (Story, Balanced, Tactician). Difficulty can't be changed mid-fight; if opened
-/// from the pause menu in a fight, its row says so. The three combat settings (Story/11-combat.md §7.3)
-/// apply immediately, even in a fight.
+/// from the pause menu in a fight, its row is faded and the note under the heading says why. The three
+/// combat settings (Story/11-combat.md §7.3) apply immediately, even in a fight. The keys go down
+/// the left column, then the right, then BACK.
 /// </remarks>
 public class OptionsScreen : MenuScreen
 {
     private const string Heading = "OPTIONS";
-    private const string Note = "LEFT AND RIGHT TO CHANGE ONE";
     private const string MasterLabel = "MASTER";
     private const string MusicLabel = "MUSIC";
     private const string SoundLabel = "SOUND";
@@ -42,14 +44,17 @@ public class OptionsScreen : MenuScreen
     /// <summary>Volume change per press.</summary>
     private const float VolumeStep = 0.1f;
 
-    private const int PanelWidth = 760;
-    private static readonly Point EntrySize = new(560, 52);
-    private const float EntryGap = 6f;
-    private const float HeadingGap = 20f;
+    /// <summary>A row's size, the room on it for its name, and the gap between the two columns.</summary>
+    private static readonly Point RowSize = new(600, Ui.RowHeight);
+    private const float NameRoom = 236f;
+    private const int ColumnGap = Ui.Padding;
 
-    private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.25);
+    /// <summary>Height of a section's heading above its rows, and the gap between its words and the rule beside them.</summary>
+    private const int SectionHead = 34;
 
-    private readonly FormPanel _panel = new();
+    private static readonly KeyHint[] Hints = { KeyHint.Move, KeyHint.Change, KeyHint.Back };
+
+    private readonly FormLayout _form = new();
     private readonly MenuEntry _master;
     private readonly MenuEntry _music;
     private readonly MenuEntry _sound;
@@ -61,36 +66,41 @@ public class OptionsScreen : MenuScreen
     private readonly MenuEntry _numbers;
     private readonly MenuEntry _display;
     private readonly MenuEntry _look;
+    private readonly MenuEntry _back;
 
-    private SpriteFont _font;
+    /// <summary>The sections: name, rows, and which column they're in.</summary>
+    private readonly List<(string Name, MenuEntry[] Rows, int Column)> _sections = new();
+
+    /// <summary>Where each section's heading is drawn: its words' top left, and the right end of its rule.</summary>
+    private readonly List<(string Name, Vector2 At, int RuleRight)> _heads = new();
+
     private SpriteFont _detailFont;
-    private Rectangle _panelBounds;
-    private float _noteY;
 
     /// <summary>Whether difficulty is locked because a fight is on.</summary>
     private readonly bool _lockDifficulty;
 
-    /// <summary>Builds the eleven adjustable entries and BACK.</summary>
+    /// <summary>Builds the eleven rows in their sections, and BACK.</summary>
     /// <param name="lockDifficulty">Whether a fight is on, so difficulty can't change.</param>
     public OptionsScreen(bool lockDifficulty = false)
     {
         _lockDifficulty = lockDifficulty;
         IsPopup = true;
-        TransitionOnTime = FadeTime;
-        TransitionOffTime = FadeTime;
+        Rises = true;
+        TransitionOnTime = Ui.Quick;
+        TransitionOffTime = Ui.Quick;
 
-        _master = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _music = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _sound = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _textSpeed = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _difficulty = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _tips = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _shake = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _flashes = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _numbers = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _display = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        _look = new MenuEntry(string.Empty, Palette.Torch, EntrySize);
-        var back = new MenuEntry(BackLabel, Palette.Bone);
+        _master = Row(MasterLabel);
+        _music = Row(MusicLabel);
+        _sound = Row(SoundLabel);
+        _textSpeed = Row(TextSpeedLabel);
+        _difficulty = Row(DifficultyLabel);
+        _tips = Row(TipsLabel);
+        _shake = Row(ShakeLabel);
+        _flashes = Row(FlashesLabel);
+        _numbers = Row(NumbersLabel);
+        _display = Row(DisplayLabel);
+        _look = Row(LookLabel);
+        _back = new MenuEntry(BackLabel, Palette.Bone);
 
         _master.Adjusted += step => ChangeVolume(v => Audio.Settings.MasterVolume = v, Audio.Settings.MasterVolume, step);
         _music.Adjusted += step => ChangeVolume(v => Audio.Settings.MusicVolume = v, Audio.Settings.MusicVolume, step);
@@ -103,20 +113,17 @@ public class OptionsScreen : MenuScreen
         _numbers.Adjusted += _ => ToggleNumbers();
         _display.Adjusted += _ => ToggleFullScreen();
         _look.Adjusted += _ => ToggleLook();
-        back.Selected += Close;
+        _back.Selected += Close;
 
-        MenuEntries.Add(_master);
-        MenuEntries.Add(_music);
-        MenuEntries.Add(_sound);
-        MenuEntries.Add(_textSpeed);
-        MenuEntries.Add(_difficulty);
-        MenuEntries.Add(_tips);
-        MenuEntries.Add(_shake);
-        MenuEntries.Add(_flashes);
-        MenuEntries.Add(_numbers);
-        MenuEntries.Add(_display);
-        if (!Mannequins.On) MenuEntries.Add(_look);
-        MenuEntries.Add(back);
+        _sections.Add(("SOUND", new[] { _master, _music, _sound }, 0));
+        _sections.Add(("GAME", new[] { _textSpeed, _difficulty, _tips }, 0));
+        _sections.Add(("FIGHTS", new[] { _shake, _flashes, _numbers }, 1));
+        _sections.Add(("SCREEN", Mannequins.On ? new[] { _display } : new[] { _display, _look }, 1));
+
+        // Keyboard order: down the left column, down the right, then BACK.
+        foreach ((_, MenuEntry[] rows, _) in _sections)
+            foreach (MenuEntry row in rows) MenuEntries.Add(row);
+        MenuEntries.Add(_back);
     }
 
     /// <summary>Loads the form and centers it on screen.</summary>
@@ -124,8 +131,7 @@ public class OptionsScreen : MenuScreen
     {
         base.Activate();
 
-        _panel.LoadContent(Content, ScreenManager.GraphicsDevice);
-        _font = Content.Load<SpriteFont>("spectral-ui");
+        _form.LoadContent(Content, ScreenManager.GraphicsDevice);
         _detailFont = Content.Load<SpriteFont>("spectral-detail");
         _difficulty.Plate.Enabled = !_lockDifficulty;
 
@@ -140,25 +146,38 @@ public class OptionsScreen : MenuScreen
         Close();
     }
 
-    /// <summary>Draws the veil, panel, heading and note, then the entries.</summary>
+    /// <summary>Draws the veil, panel, heading, section headings and hints, then the rows.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
         float alpha = TransitionAlpha;
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _panel.DrawVeil(spriteBatch, alpha);
-        _panel.Draw(spriteBatch, _panelBounds, alpha);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: Rise);
+        _form.DrawPanel(spriteBatch, Hints, alpha);
+        foreach ((string name, Vector2 at, int ruleRight) in _heads)
+        {
+            int left = (int)(at.X + _detailFont.MeasureString(name).X) + Ui.Small;
+            int middle = (int)(at.Y + Text.Caps(_detailFont).Top + Text.Caps(_detailFont).Height / 2f);
+            _form.Art.Fill(spriteBatch, new Rectangle(left, middle, ruleRight - left, 2), Palette.Trim * (0.4f * alpha));
+        }
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        Text.Draw(spriteBatch, _font, Heading, _panelBounds.Center.X, _panelBounds.Top + FormPanel.Padding,
-            Palette.Heading * alpha, Palette.FormShadow * alpha, centred: true);
-        Text.Draw(spriteBatch, _detailFont, _lockDifficulty ? LockedNote : Note, _panelBounds.Center.X, _noteY,
-            Palette.Note * alpha, Palette.FormShadow * alpha, centred: true);
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: Rise);
+        _form.DrawWords(spriteBatch, Heading, _lockDifficulty ? LockedNote : null, Palette.Heading, Hints, alpha);
+        foreach ((string name, Vector2 at, _) in _heads)
+            Text.Draw(spriteBatch, _detailFont, name, at.X, at.Y, Palette.Trim * alpha, Palette.FormShadow * alpha);
         spriteBatch.End();
 
         base.Draw(gameTime);
+    }
+
+    /// <summary>Makes one row: its name on the left, its value filled in by Relabel.</summary>
+    private static MenuEntry Row(string name)
+    {
+        var row = new MenuEntry(name, Palette.Torch, RowSize);
+        row.Plate.Value = string.Empty;
+        row.Plate.NameRoom = NameRoom;
+        return row;
     }
 
     /// <summary>Changes a volume by one step and updates its label.</summary>
@@ -243,26 +262,22 @@ public class OptionsScreen : MenuScreen
         Relabel();
     }
 
-    /// <summary>Updates every entry's label with its value.</summary>
+    /// <summary>Updates every row's value.</summary>
     private void Relabel()
     {
         Settings settings = Audio.Settings;
-        _master.Text = Row(MasterLabel, Percent(settings.MasterVolume));
-        _music.Text = Row(MusicLabel, Percent(settings.MusicVolume));
-        _sound.Text = Row(SoundLabel, Percent(settings.SfxVolume));
-        _textSpeed.Text = Row(TextSpeedLabel, settings.Typing.ToString().ToUpperInvariant());
-        string mode = settings.Mode.ToString().ToUpperInvariant();
-        _difficulty.Text = _lockDifficulty ? DifficultyLabel + "   " + mode : Row(DifficultyLabel, mode);
-        _tips.Text = Row(TipsLabel, settings.TutorialTips ? "ON" : "OFF");
-        _shake.Text = Row(ShakeLabel, settings.Shake.ToString().ToUpperInvariant());
-        _flashes.Text = Row(FlashesLabel, settings.HitFlashes ? "ON" : "OFF");
-        _numbers.Text = Row(NumbersLabel, settings.DamageNumbers ? "ON" : "OFF");
-        _display.Text = Row(DisplayLabel, settings.FullScreen ? "FULL SCREEN" : "WINDOW");
-        _look.Text = Row(LookLabel, settings.Look == ArtLook.Pixel ? "PIXEL ART" : "PAINTED");
+        _master.Plate.Value = Percent(settings.MasterVolume);
+        _music.Plate.Value = Percent(settings.MusicVolume);
+        _sound.Plate.Value = Percent(settings.SfxVolume);
+        _textSpeed.Plate.Value = settings.Typing.ToString().ToUpperInvariant();
+        _difficulty.Plate.Value = settings.Mode.ToString().ToUpperInvariant();
+        _tips.Plate.Value = settings.TutorialTips ? "ON" : "OFF";
+        _shake.Plate.Value = settings.Shake.ToString().ToUpperInvariant();
+        _flashes.Plate.Value = settings.HitFlashes ? "ON" : "OFF";
+        _numbers.Plate.Value = settings.DamageNumbers ? "ON" : "OFF";
+        _display.Plate.Value = settings.FullScreen ? "FULL SCREEN" : "WINDOW";
+        _look.Plate.Value = settings.Look == ArtLook.Pixel ? "PIXEL ART" : "PAINTED";
     }
-
-    /// <summary>An entry label: the name, then the value between arrows.</summary>
-    private static string Row(string name, string value) => name + "   <  " + value + "  >";
 
     /// <summary>A volume as a whole percent.</summary>
     private static string Percent(float value) =>
@@ -275,24 +290,34 @@ public class OptionsScreen : MenuScreen
         ExitScreen();
     }
 
-    /// <summary>Sizes the panel to fit the heading, entries and note, and centers it.</summary>
+    /// <summary>Sizes the panel round the two columns and BACK, and places every section's heading and rows.</summary>
     private void LayOut()
     {
-        float entries = -EntryGap;
-        foreach (MenuEntry entry in MenuEntries) entries += entry.Plate.Size.Y + EntryGap;
+        int[] heights = new int[2];
+        foreach ((_, MenuEntry[] rows, int column) in _sections)
+            heights[column] += (heights[column] > 0 ? Ui.Section : 0) + SectionHead + rows.Length * (RowSize.Y + Ui.Tight) - Ui.Tight;
 
-        int height = (int)MathF.Round(FormPanel.Padding + _font.LineSpacing + HeadingGap
-            + entries + HeadingGap + _detailFont.LineSpacing + FormPanel.Padding);
+        int columns = Math.Max(heights[0], heights[1]);
+        _form.Fit(Ui.WideWidth, columns + Ui.Section + _back.Plate.Size.Y, note: _lockDifficulty);
 
-        _panelBounds = new Rectangle(
-            (LegendQuestGame.ScreenWidth - PanelWidth) / 2,
-            (LegendQuestGame.ScreenHeight - height) / 2,
-            PanelWidth,
-            height);
+        Rectangle body = _form.Body;
+        int left = body.Center.X - RowSize.X - ColumnGap / 2;
+        float[] y = { body.Top, body.Top };
+        _heads.Clear();
+        foreach ((string name, MenuEntry[] rows, int column) in _sections)
+        {
+            int x = left + column * (RowSize.X + ColumnGap);
+            if (y[column] > body.Top) y[column] += Ui.Section;
+            _heads.Add((name, new Vector2(x + Ui.Hair, y[column] - Text.Caps(_detailFont).Top + Ui.Hair), x + RowSize.X));
+            y[column] += SectionHead;
+            foreach (MenuEntry row in rows)
+            {
+                row.Plate.Center = new Vector2(x + RowSize.X / 2f, y[column] + RowSize.Y / 2f);
+                y[column] += RowSize.Y + Ui.Tight;
+            }
+            y[column] -= Ui.Tight;
+        }
 
-        float top = _panelBounds.Top + FormPanel.Padding + _font.LineSpacing + HeadingGap;
-        LayOutColumn(new Vector2(_panelBounds.Center.X, top + entries / 2f), EntryGap);
-
-        _noteY = top + entries + HeadingGap;
+        _back.Plate.Center = new Vector2(body.Center.X, body.Bottom - _back.Plate.Size.Y / 2f);
     }
 }

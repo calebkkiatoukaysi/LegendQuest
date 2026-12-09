@@ -4,6 +4,7 @@
 
 using System;
 using Microsoft.Xna.Framework;
+using LegendQuest.Components;
 
 namespace LegendQuest.StateManagement;
 
@@ -25,8 +26,14 @@ public abstract class GameScreen
     /// <summary>Where the screen is in its transition. 0 is fully on and 1 is fully off.</summary>
     protected float TransitionPosition { get; set; } = 1;
 
-    /// <summary>The alpha for the transition. 1 when fully on, 0 when fully off.</summary>
-    public float TransitionAlpha => 1f - TransitionPosition;
+    /// <summary>The alpha for the transition, eased so a screen comes up fast and settles. 1 when fully on, 0 when fully off.</summary>
+    public float TransitionAlpha => Ui.EaseOut(1f - TransitionPosition);
+
+    /// <summary>Whether the screen's contents rise into place as it fades in, and sink as it fades out. Popups set it.</summary>
+    protected bool Rises { get; set; }
+
+    /// <summary>The transform for the screen's batches while it transitions: moved down by what's left of the rise, in whole pixels so pixel art stays sharp.</summary>
+    protected Matrix Rise => Matrix.CreateTranslation(0f, Rises ? MathF.Round((1f - TransitionAlpha) * Ui.Rise) : 0f, 0f);
 
     /// <summary>The current state of the screen.</summary>
     public ScreenState ScreenState { get; set; } = ScreenState.TransitionOn;

@@ -19,11 +19,7 @@ namespace LegendQuest.Components;
 public class ItemGrid
 {
     /// <summary>Gap between slots, in screen pixels.</summary>
-    private const int Gap = 4;
-
-    /// <summary>Scroll bar width and its gap from the slots, in screen pixels.</summary>
-    private const int BarWidth = 4;
-    private const int BarGap = 8;
+    private const int Gap = Ui.Hair;
 
     /// <summary>Count text inset from the slot's right edge, and its height above the bottom, in screen pixels.</summary>
     private const float CountInset = 6f;
@@ -34,10 +30,6 @@ public class ItemGrid
 
     /// <summary>Icon opacity for a greyed-out slot.</summary>
     private const float DimAlpha = 0.4f;
-
-    /// <summary>Scroll bar track and thumb colors.</summary>
-    private static readonly Color BarTrack = new(48, 42, 108);
-    private static readonly Color BarThumb = new(246, 198, 96);
 
     private readonly List<GridEntry> _entries = new();
     private readonly Point _origin;
@@ -169,14 +161,9 @@ public class ItemGrid
             if (i < _entries.Count) icons.DrawItem(spriteBatch, cell, _entries[i].Item, alpha * (_entries[i].Dim ? DimAlpha : 1f));
         }
 
-        if (TotalRows <= _rows) return;
-
         Rectangle bounds = Bounds;
-        var track = new Rectangle(bounds.Right + BarGap, bounds.Top, BarWidth, bounds.Height);
-        int thumbTop = track.Top + track.Height * Scroll / TotalRows;
-        int thumbHeight = track.Height * _rows / TotalRows;
-        spriteBatch.Draw(_pixel, track, BarTrack * alpha);
-        spriteBatch.Draw(_pixel, new Rectangle(track.X, thumbTop, BarWidth, thumbHeight), BarThumb * alpha);
+        ScrollBar.Draw(spriteBatch, _pixel, new Rectangle(bounds.Right + ScrollBar.Gap, bounds.Top, ScrollBar.Width, bounds.Height),
+            Scroll, _rows, TotalRows, alpha);
     }
 
     /// <summary>Draws the stack counts and the labels. Use a linear-sampled batch, after DrawCells.</summary>
