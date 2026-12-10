@@ -346,7 +346,7 @@ The tutorial fight (`p-05-wraiths`) teaches one thing at a time, pausing the fig
 
 ### 7.3 Options
 
-Screen shake (full, reduced, off), hit flashes (on, off), damage numbers (on, off), and combat speed in the proof run only.
+Screen shake (full, reduced, off), hit flashes (on, off), damage numbers (on, off). There's no combat speed setting: fights play at 0.8 of the engine's speed (`ExploreScreen.FightClock`), so swings, cooldowns and numbers read calmer while every number in these tables stays as written. Only the proof run can speed that up.
 
 ---
 

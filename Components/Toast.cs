@@ -23,9 +23,9 @@ public class Toast
     private const float FadeInSeconds = 0.2f;
     private const float FadeOutSeconds = 0.5f;
 
-    /// <summary>Base display time, plus extra per letter so long messages can be read.</summary>
-    private const float HoldSeconds = 1.6f;
-    private const float SecondsPerLetter = 0.04f;
+    /// <summary>Base display time, plus extra per letter so long messages can be read. Same as the lines people say over their heads (Npc).</summary>
+    private const float HoldSeconds = 2.2f;
+    private const float SecondsPerLetter = 0.05f;
 
     /// <summary>Top of the text unless the screen says otherwise, in screen pixels. Under the map name.</summary>
     public const float Top = 84f;

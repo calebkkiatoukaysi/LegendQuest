@@ -40,8 +40,8 @@ public partial class ExploreScreen
     /// <summary>Beyond this distance from their spot, a follower pathfinds instead of walking straight.</summary>
     private const float CatchUpDistance = 72f;
 
-    /// <summary>Speed multiplier for a follower who has fallen behind.</summary>
-    private const float CatchUpSpeed = 1.35f;
+    /// <summary>Speed multiplier for a follower who has fallen behind. Twice walking is a jog, so they hurry to catch up and walk again once they have.</summary>
+    private const float CatchUpSpeed = 2f;
 
     /// <summary>How long a follower can be stuck before pathfinding around the obstacle.</summary>
     private const float StuckSeconds = 0.5f;

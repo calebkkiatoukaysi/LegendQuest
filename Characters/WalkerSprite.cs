@@ -64,9 +64,9 @@ public partial class WalkerSprite
 
 
     /// <summary>
-    /// A parts figure plays clips (ClipLibrary) on its skeleton: idle stands still, moving jogs (party
-    /// pace) or walks when slower (a stroll), each fighting pose plays its move for the weapon held, and
-    /// cutscenes can play any clip by name (PlayClip). In a fight, idle is the ready stance.
+    /// A parts figure plays clips (ClipLibrary) on its skeleton: idle stands still, moving walks (room
+    /// pace) or jogs when faster (catching up, fights), each fighting pose plays its move for the
+    /// weapon held, and cutscenes can play any clip by name (PlayClip). In a fight, idle is the ready stance.
     /// </summary>
     private const string IdleClip = "idle", ReadyClip = "ready", JogClip = "jog", StrollClip = "walk";
 
@@ -76,7 +76,8 @@ public partial class WalkerSprite
     /// sped up or slowed to match the actual speed against the pace their feet were made for, so the
     /// feet don't slide, clamped to MinPace and MaxPace. When walking in place (InPlace or slower, like
     /// the character screen) the clip plays at normal speed. Speed is eased over SpeedSettle seconds,
-    /// and a jump bigger than MaxGroundSpeed (a door, a cut) doesn't count as walking.
+    /// and a jump bigger than MaxGroundSpeed (a door, a cut) doesn't count as walking. The room's walk
+    /// speed (ExploreScreen.WalkSpeed) is under StrollUnder, so the party walks in rooms.
     /// </summary>
     private const float JogFrom = 40f, StrollUnder = 34f, InPlace = 3f, MinPace = 0.6f, MaxPace = 1.7f;
     private const float SpeedSettle = 0.1f, MaxGroundSpeed = 300f;

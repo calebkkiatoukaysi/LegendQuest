@@ -35,8 +35,8 @@ namespace LegendQuest.Screens;
 public partial class ExploreScreen : GameScreen
 {
     /// <summary>Walk speed, in art pixels per second.</summary>
-    /// <remarks>About 3.5 tiles a second. The Black Box's 230 screen pixels was nearly 5, which looks like running at this scale.</remarks>
-    private const float WalkSpeed = 56f;
+    /// <remarks>2 tiles a second (128 screen pixels), so a screen takes 12.5 s to cross. It's under WalkerSprite's stroll speed so the party plays the walk, not the jog. It used to be 56, which jogged everywhere.</remarks>
+    private const float WalkSpeed = 32f;
 
     /// <summary>Smallest push (squared) that counts as walking, so stick drift doesn't move anyone.</summary>
     private const float MinimumPush = 0.04f;
@@ -47,8 +47,8 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Zone fade in/out time.</summary>
     private static readonly TimeSpan FadeTime = TimeSpan.FromSeconds(0.8);
 
-    /// <summary>Fade out and fade in time when changing rooms within a zone, in seconds.</summary>
-    private const float RoomFadeSeconds = 0.25f;
+    /// <summary>Fade out and fade in time when changing rooms within a zone, in seconds. Same as any whole scene's fade (Ui.Slow).</summary>
+    private static readonly float RoomFadeSeconds = (float)Ui.Slow.TotalSeconds;
 
     /// <summary>Footsteps: volume, pitch variation, and pan range.</summary>
     private const float StepVolume = 0.8f;

@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using LegendQuest.Combat;
 using LegendQuest.Combat.Realtime;
@@ -23,13 +24,17 @@ public partial class ExploreScreen
 
     /// <summary>Lets the party AI control the leader too, so the fight plays itself.</summary>
     /// <param name="on">Whether autoplay is on.</param>
-    /// <param name="speed">Speed multiplier over real time (1 for the proof run's screenshots).</param>
+    /// <param name="speed">Speed multiplier over the fight clock, at least 1 (1 for the proof run's screenshots, so they show fights at the speed a player sees them).</param>
     internal void ProofAutoplay(bool on = true, float speed = 1f)
     {
         _proofAutoplay = on;
-        _combatSpeed = MathHelper.Max(speed, 1f);
+        _combatSpeed = FightClock * MathHelper.Max(speed, 1f);
         if (_battle is not null) _battle.LeaderAutoplay = on;
     }
+
+    /// <summary>Drawn frames the proof run takes to play some fight time at the fight clock.</summary>
+    /// <param name="fightSeconds">Fight time, in seconds.</param>
+    private static int ProofFightFrames(float fightSeconds) => (int)MathF.Round(fightSeconds / ProofFrameSeconds / FightClock);
 
     /// <summary>Moves the fake mouse to the middle of a fighter's sprite.</summary>
     /// <param name="id">Fighter id: an origin id, a room NPC id, or a spawned foe's ("sea-wraith-1").</param>

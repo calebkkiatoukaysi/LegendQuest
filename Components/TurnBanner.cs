@@ -16,9 +16,9 @@ namespace LegendQuest.Components;
 /// </remarks>
 public class TurnBanner
 {
-    /// <summary>Slide-in, hold and fade-out times, in seconds.</summary>
+    /// <summary>Slide-in, hold and fade-out times, in seconds. A fight runs these on its clock, so the hold is 1.25 s of real time, enough to read a fight's name and the line under it.</summary>
     private const float InSeconds = 0.18f;
-    private const float HoldSeconds = 0.75f;
+    private const float HoldSeconds = 1f;
     private const float OutSeconds = 0.3f;
 
     /// <summary>Slide-in distance, in screen pixels.</summary>

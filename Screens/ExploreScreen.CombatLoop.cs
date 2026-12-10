@@ -19,8 +19,10 @@ namespace LegendQuest.Screens;
 /// wait until it's over. The engine owns positions. The screen keeps its own "shown" clock and steps
 /// the engine until it's one tick ahead, so sprites are interpolated between the last two ticks and
 /// events play when the shown clock reaches their tick. Damage is stamped with the tick of the clip's
-/// impact, so the number, flash and sparks show on the frame the weapon lands. In the proof run the
-/// clock advances exactly 1/60 s per drawn frame (lockstep), so captured frames are evenly spaced.
+/// impact, so the number, flash and sparks show on the frame the weapon lands. The shown clock runs at
+/// FightClock against real time, so a fight plays out a bit slower than the engine's numbers. In the
+/// proof run it advances exactly one 1/60 s frame at that speed per drawn frame (lockstep), so captured
+/// frames are evenly spaced.
 /// </para>
 /// <para>
 /// Each sprite plays its own clips (ExploreScreen.CombatCues), so any number can swing at once. Hit-stop
@@ -31,7 +33,14 @@ namespace LegendQuest.Screens;
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Delay after a win or loss before the end panel shows, so the last hit and victory poses are seen.</summary>
+    /// <summary>
+    /// Fight seconds per real second. Under 1 so fights read calmer: swings, cooldowns, hit-stop,
+    /// numbers and the end hold all take a quarter longer. Skill data and balance don't change, since
+    /// the engine and the simulator count fight time.
+    /// </summary>
+    private const float FightClock = 0.8f;
+
+    /// <summary>Delay after a win or loss before the end panel shows, so the last hit and victory poses are seen. In fight time, so 2 s at the fight clock.</summary>
     private const float EndHoldSeconds = 1.6f;
 
     /// <summary>How long the end panel waits before closing itself in the proof run, in fight time. Only kicks in if the run hasn't closed it after its screenshot (ExploreScreen.ProofFights), so they never race.</summary>
@@ -81,9 +90,9 @@ public partial class ExploreScreen
     /// <summary>Time since the fight ended, for when the panel shows.</summary>
     private float _endClock;
 
-    /// <summary>Whether the proof run has the party AI driving the leader, and the fight speed multiplier.</summary>
+    /// <summary>Whether the proof run has the party AI driving the leader, and fight seconds per real second (FightClock unless the proof run speeds it up).</summary>
     private bool _proofAutoplay;
-    private float _combatSpeed = 1f;
+    private float _combatSpeed = FightClock;
 
     /// <summary>The proof run's frame count, set once per drawn frame (LegendQuestGame.Proof), and the last one the fight advanced for.</summary>
     internal static int ProofFrame { get; set; }
@@ -118,7 +127,7 @@ public partial class ExploreScreen
         _moves.Clear();
         _cueMarks.Clear();
         _proofAutoplay = false;
-        _combatSpeed = 1f;
+        _combatSpeed = FightClock;
     }
 
     /// <summary>Slides a sprite to a point, walking.</summary>
@@ -178,7 +187,8 @@ public partial class ExploreScreen
         _banner.Update(time);
         _log.Update(time);
         _sigil.Update(time);
-        _result.Update(time);
+        // The end panel is a popup, so it eases in on real time like the menus, not the fight clock.
+        _result.Update(gameTime);
         _hudView = BuildHudView();
         ChimeReady(_hudView);
         _hud.Update(time, _hudView);

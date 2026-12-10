@@ -85,8 +85,9 @@ public partial class ExploreScreen
     /// <summary>Frames for the character sheet screenshot, including opening and closing it.</summary>
     private const int ArenaSheetFrames = 70;
 
-    /// <summary>Frames the party walks back from a beaten field, out of its respawn range.</summary>
-    private const int ArenaStepBack = 150;
+    /// <summary>How far the party walks back from a beaten field, out of its respawn range, in art pixels, and the frames that takes at walking speed.</summary>
+    private const float ArenaStepBackDistance = 140f;
+    private const int ArenaStepBack = (int)(ArenaStepBackDistance / WalkSpeed * 60f);
 
     /// <summary>Frames the party rests after that, before the kneeling screenshot.</summary>
     private const int ArenaRestFrames = 240;
@@ -97,11 +98,12 @@ public partial class ExploreScreen
     /// <summary>Earliest and latest fight time for the busy screenshot, in fight ms, and how busy it has to be.</summary>
     private const int ArenaBusyFrom = 4000, ArenaBusyLatest = 25000, ArenaBusyCount = 5;
 
-    /// <summary>Frame recording length, and how often it saves a frame.</summary>
-    private const int ArenaFilmFrames = 216, ArenaFilmEvery = 2;
+    /// <summary>Frame recording length (3.6 s of fight time), and how often it saves a frame.</summary>
+    private static readonly int ArenaFilmFrames = ProofFightFrames(3.6f);
+    private const int ArenaFilmEvery = 2;
 
-    /// <summary>Recording length for one skill or foe move, in frames (1.5 s). Longer than any skill clip; the longest is My Father's Sword at 1.383 s.</summary>
-    private const int ArenaSkillFilmFrames = 90;
+    /// <summary>Recording length for one skill or foe move, in frames: 1.5 s of fight time. Longer than any skill clip; the longest is My Father's Sword at 1.383 s.</summary>
+    private static readonly int ArenaSkillFilmFrames = ProofFightFrames(1.5f);
 
     /// <summary>How close another fighter can be to the leader, across and in front (room px), for a leader skill to be recorded. Any closer and they'd be drawn over the move.</summary>
     private const float ArenaFilmClearAcross = 36f, ArenaFilmClearInFront = 60f;

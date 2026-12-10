@@ -30,9 +30,9 @@ namespace LegendQuest.Screens;
 /// </remarks>
 public partial class ExploreScreen
 {
-    /// <summary>Earliest frame a fight screenshot can be taken, and the latest it waits for a busy moment.</summary>
-    private const int ProofShotFrom = 240;
-    private const int ProofShotLatest = 1800;
+    /// <summary>Earliest frame a fight screenshot can be taken, and the latest it waits for a busy moment: 4 s and 30 s of fight time.</summary>
+    private static readonly int ProofShotFrom = ProofFightFrames(4f);
+    private static readonly int ProofShotLatest = ProofFightFrames(30f);
 
     /// <summary>How busy a moment must be for the fight screenshot: fighters mid-move plus floating numbers (ProofBusy).</summary>
     private const int ProofShotBusy = 5;

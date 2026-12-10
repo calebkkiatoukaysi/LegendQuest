@@ -345,7 +345,7 @@ public partial class ExploreScreen
         Shot("map-world-travel.png"),
         Do(() => ProofMap().ProofTravel("questeria")));
 
-    /// <summary>Walk distance into the road, in art pixels: a bit under a second.</summary>
+    /// <summary>Walk distance into the road, in art pixels: a bit over a second.</summary>
     private const float ProofRoadWalk = 37f;
 
     /// <summary>The barrow: the steps in from daylight, darkness further in, the cold, the hall, the locked tomb door, the stuck stone door, the lever and the door it opens, the side room chest, the zone map, a torch, pausing, then quitting to title.</summary>
