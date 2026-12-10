@@ -8258,7 +8258,7 @@ tools/source/pixel/templates/front-facing/portrait-layer-male.png, tools/source/
 <!-- people v2: written by tools/pixel/cut_character.py; don't edit between these two lines -->
 ## Character sprites (the new art direction)
 
-Each character's own sprite, painted whole by ChatGPT in the style of their dialogue portrait (docs/characters-for-ChatGPT.md), supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation; cut by tools/pixel/cut_character.py (keyed off magenta, scaled by the standing figure to the character's height, stood on the feet line, made pixel art at one texel to an art pixel). Released for Legend Quest by its owner.
+Each character's own sprite, painted whole by ChatGPT in the style of their dialogue portrait (docs/characters-for-ChatGPT.md), supplied by Caleb Kiatoukaysi for Legend Quest, made in ChatGPT with built-in image generation; cut by tools/pixel/cut_character.py (keyed off magenta, scaled by the standing figure to the character's height, stood on the feet line, shrunk to two texels to an art pixel in full colour with soft edges). Released for Legend Quest by its owner.
 
 Content/People/v2/acolyte-a.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/acolyte-b.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8332,37 +8332,69 @@ Content/People/v2/helm-circlet-female.png - built by tools/pixel/cut_character.p
 Content/People/v2/helm-circlet-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/helm-full-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/helm-full-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-bard-female-marks.png - where the skin (red) and the iris (blue) are on hero-bard-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-bard-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-bard-male-marks.png - where the skin (red) and the iris (blue) are on hero-bard-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-bard-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-battlemage-female-marks.png - where the skin (red) and the iris (blue) are on hero-battlemage-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-battlemage-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-battlemage-male-marks.png - where the skin (red) and the iris (blue) are on hero-battlemage-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-battlemage-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-bulwark-female-marks.png - where the skin (red) and the iris (blue) are on hero-bulwark-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-bulwark-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-bulwark-male-marks.png - where the skin (red) and the iris (blue) are on hero-bulwark-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-bulwark-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-cleric-female-marks.png - where the skin (red) and the iris (blue) are on hero-cleric-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-cleric-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-cleric-male-marks.png - where the skin (red) and the iris (blue) are on hero-cleric-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-cleric-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-deckhand-female-marks.png - where the skin (red) and the iris (blue) are on hero-deckhand-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-deckhand-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-deckhand-male-marks.png - where the skin (red) and the iris (blue) are on hero-deckhand-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-deckhand-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-druid-female-marks.png - where the skin (red) and the iris (blue) are on hero-druid-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-druid-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-druid-male-marks.png - where the skin (red) and the iris (blue) are on hero-druid-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-druid-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-ember-mender-female-marks.png - where the skin (red) and the iris (blue) are on hero-ember-mender-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-ember-mender-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-ember-mender-male-marks.png - where the skin (red) and the iris (blue) are on hero-ember-mender-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-ember-mender-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-fighter-female-marks.png - where the skin (red) and the iris (blue) are on hero-fighter-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-fighter-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-fighter-male-marks.png - where the skin (red) and the iris (blue) are on hero-fighter-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-fighter-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-lanerunner-female-marks.png - where the skin (red) and the iris (blue) are on hero-lanerunner-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-lanerunner-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-lanerunner-male-marks.png - where the skin (red) and the iris (blue) are on hero-lanerunner-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-lanerunner-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-lodge-ranger-female-marks.png - where the skin (red) and the iris (blue) are on hero-lodge-ranger-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-lodge-ranger-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-lodge-ranger-male-marks.png - where the skin (red) and the iris (blue) are on hero-lodge-ranger-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-lodge-ranger-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-netcaster-female-marks.png - where the skin (red) and the iris (blue) are on hero-netcaster-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-netcaster-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-netcaster-male-marks.png - where the skin (red) and the iris (blue) are on hero-netcaster-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-netcaster-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-paladin-female-marks.png - where the skin (red) and the iris (blue) are on hero-paladin-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-paladin-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-paladin-male-marks.png - where the skin (red) and the iris (blue) are on hero-paladin-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-paladin-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-rogue-female-marks.png - where the skin (red) and the iris (blue) are on hero-rogue-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-rogue-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-rogue-male-marks.png - where the skin (red) and the iris (blue) are on hero-rogue-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-rogue-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-warlock-female-marks.png - where the skin (red) and the iris (blue) are on hero-warlock-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-warlock-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-warlock-male-marks.png - where the skin (red) and the iris (blue) are on hero-warlock-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-warlock-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-watchblade-female-marks.png - where the skin (red) and the iris (blue) are on hero-watchblade-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-watchblade-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-watchblade-male-marks.png - where the skin (red) and the iris (blue) are on hero-watchblade-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-watchblade-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-wizard-female-marks.png - where the skin (red) and the iris (blue) are on hero-wizard-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-wizard-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/hero-wizard-male-marks.png - where the skin (red) and the iris (blue) are on hero-wizard-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/hero-wizard-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hesper.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/hob.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
@@ -8379,25 +8411,45 @@ Content/People/v2/lamp-lighter.png - built by tools/pixel/cut_character.py or to
 Content/People/v2/lantern-seller.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/lark.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/leon.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-female-marks.png - where the skin (red) and the iris (blue) are on look-chain-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-chain-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-male-marks.png - where the skin (red) and the iris (blue) are on look-chain-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-chain-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-shirt-female-marks.png - where the skin (red) and the iris (blue) are on look-chain-shirt-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-chain-shirt-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-chain-shirt-male-marks.png - where the skin (red) and the iris (blue) are on look-chain-shirt-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-chain-shirt-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-clothes-female-marks.png - where the skin (red) and the iris (blue) are on look-clothes-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-clothes-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-clothes-male-marks.png - where the skin (red) and the iris (blue) are on look-clothes-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-clothes-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-hide-female-marks.png - where the skin (red) and the iris (blue) are on look-hide-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-hide-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-hide-male-marks.png - where the skin (red) and the iris (blue) are on look-hide-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-hide-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-leather-female-marks.png - where the skin (red) and the iris (blue) are on look-leather-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-leather-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-leather-male-marks.png - where the skin (red) and the iris (blue) are on look-leather-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-leather-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-padded-female-marks.png - where the skin (red) and the iris (blue) are on look-padded-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-padded-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-padded-male-marks.png - where the skin (red) and the iris (blue) are on look-padded-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-padded-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-plate-female-marks.png - where the skin (red) and the iris (blue) are on look-plate-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-plate-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-plate-male-marks.png - where the skin (red) and the iris (blue) are on look-plate-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-plate-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-robe-female-marks.png - where the skin (red) and the iris (blue) are on look-robe-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-robe-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-robe-male-marks.png - where the skin (red) and the iris (blue) are on look-robe-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-robe-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-scale-female-marks.png - where the skin (red) and the iris (blue) are on look-scale-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-scale-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-scale-male-marks.png - where the skin (red) and the iris (blue) are on look-scale-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-scale-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-studded-female-marks.png - where the skin (red) and the iris (blue) are on look-studded-female.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-studded-female.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
+Content/People/v2/look-studded-male-marks.png - where the skin (red) and the iris (blue) are on look-studded-male.png, for recolouring; written with it by tools/pixel/cut_character.py.
 Content/People/v2/look-studded-male.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/lookout.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.
 Content/People/v2/mags.png - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py from the pictures in tools/source/pixel/sprites-v2 named for it.

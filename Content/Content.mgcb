@@ -15745,6 +15745,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/helm-full-male.png
 
+#begin People/v2/hero-bard-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-bard-female-marks.png
+
 #begin People/v2/hero-bard-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15757,6 +15770,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-bard-female.png
+
+#begin People/v2/hero-bard-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-bard-male-marks.png
 
 #begin People/v2/hero-bard-male.png
 /importer:TextureImporter
@@ -15771,6 +15797,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-bard-male.png
 
+#begin People/v2/hero-battlemage-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-battlemage-female-marks.png
+
 #begin People/v2/hero-battlemage-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15783,6 +15822,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-battlemage-female.png
+
+#begin People/v2/hero-battlemage-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-battlemage-male-marks.png
 
 #begin People/v2/hero-battlemage-male.png
 /importer:TextureImporter
@@ -15797,6 +15849,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-battlemage-male.png
 
+#begin People/v2/hero-bulwark-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-bulwark-female-marks.png
+
 #begin People/v2/hero-bulwark-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15809,6 +15874,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-bulwark-female.png
+
+#begin People/v2/hero-bulwark-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-bulwark-male-marks.png
 
 #begin People/v2/hero-bulwark-male.png
 /importer:TextureImporter
@@ -15823,6 +15901,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-bulwark-male.png
 
+#begin People/v2/hero-cleric-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-cleric-female-marks.png
+
 #begin People/v2/hero-cleric-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15835,6 +15926,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-cleric-female.png
+
+#begin People/v2/hero-cleric-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-cleric-male-marks.png
 
 #begin People/v2/hero-cleric-male.png
 /importer:TextureImporter
@@ -15849,6 +15953,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-cleric-male.png
 
+#begin People/v2/hero-deckhand-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-deckhand-female-marks.png
+
 #begin People/v2/hero-deckhand-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15861,6 +15978,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-deckhand-female.png
+
+#begin People/v2/hero-deckhand-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-deckhand-male-marks.png
 
 #begin People/v2/hero-deckhand-male.png
 /importer:TextureImporter
@@ -15875,6 +16005,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-deckhand-male.png
 
+#begin People/v2/hero-druid-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-druid-female-marks.png
+
 #begin People/v2/hero-druid-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15887,6 +16030,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-druid-female.png
+
+#begin People/v2/hero-druid-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-druid-male-marks.png
 
 #begin People/v2/hero-druid-male.png
 /importer:TextureImporter
@@ -15901,6 +16057,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-druid-male.png
 
+#begin People/v2/hero-ember-mender-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-ember-mender-female-marks.png
+
 #begin People/v2/hero-ember-mender-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15913,6 +16082,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-ember-mender-female.png
+
+#begin People/v2/hero-ember-mender-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-ember-mender-male-marks.png
 
 #begin People/v2/hero-ember-mender-male.png
 /importer:TextureImporter
@@ -15927,6 +16109,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-ember-mender-male.png
 
+#begin People/v2/hero-fighter-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-fighter-female-marks.png
+
 #begin People/v2/hero-fighter-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15939,6 +16134,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-fighter-female.png
+
+#begin People/v2/hero-fighter-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-fighter-male-marks.png
 
 #begin People/v2/hero-fighter-male.png
 /importer:TextureImporter
@@ -15953,6 +16161,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-fighter-male.png
 
+#begin People/v2/hero-lanerunner-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-lanerunner-female-marks.png
+
 #begin People/v2/hero-lanerunner-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15965,6 +16186,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-lanerunner-female.png
+
+#begin People/v2/hero-lanerunner-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-lanerunner-male-marks.png
 
 #begin People/v2/hero-lanerunner-male.png
 /importer:TextureImporter
@@ -15979,6 +16213,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-lanerunner-male.png
 
+#begin People/v2/hero-lodge-ranger-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-lodge-ranger-female-marks.png
+
 #begin People/v2/hero-lodge-ranger-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -15991,6 +16238,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-lodge-ranger-female.png
+
+#begin People/v2/hero-lodge-ranger-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-lodge-ranger-male-marks.png
 
 #begin People/v2/hero-lodge-ranger-male.png
 /importer:TextureImporter
@@ -16005,6 +16265,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-lodge-ranger-male.png
 
+#begin People/v2/hero-netcaster-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-netcaster-female-marks.png
+
 #begin People/v2/hero-netcaster-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16017,6 +16290,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-netcaster-female.png
+
+#begin People/v2/hero-netcaster-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-netcaster-male-marks.png
 
 #begin People/v2/hero-netcaster-male.png
 /importer:TextureImporter
@@ -16031,6 +16317,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-netcaster-male.png
 
+#begin People/v2/hero-paladin-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-paladin-female-marks.png
+
 #begin People/v2/hero-paladin-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16043,6 +16342,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-paladin-female.png
+
+#begin People/v2/hero-paladin-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-paladin-male-marks.png
 
 #begin People/v2/hero-paladin-male.png
 /importer:TextureImporter
@@ -16057,6 +16369,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-paladin-male.png
 
+#begin People/v2/hero-rogue-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-rogue-female-marks.png
+
 #begin People/v2/hero-rogue-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16069,6 +16394,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-rogue-female.png
+
+#begin People/v2/hero-rogue-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-rogue-male-marks.png
 
 #begin People/v2/hero-rogue-male.png
 /importer:TextureImporter
@@ -16083,6 +16421,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-rogue-male.png
 
+#begin People/v2/hero-warlock-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-warlock-female-marks.png
+
 #begin People/v2/hero-warlock-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16095,6 +16446,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-warlock-female.png
+
+#begin People/v2/hero-warlock-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-warlock-male-marks.png
 
 #begin People/v2/hero-warlock-male.png
 /importer:TextureImporter
@@ -16109,6 +16473,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-warlock-male.png
 
+#begin People/v2/hero-watchblade-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-watchblade-female-marks.png
+
 #begin People/v2/hero-watchblade-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16121,6 +16498,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-watchblade-female.png
+
+#begin People/v2/hero-watchblade-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-watchblade-male-marks.png
 
 #begin People/v2/hero-watchblade-male.png
 /importer:TextureImporter
@@ -16135,6 +16525,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-watchblade-male.png
 
+#begin People/v2/hero-wizard-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-wizard-female-marks.png
+
 #begin People/v2/hero-wizard-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16147,6 +16550,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-wizard-female.png
+
+#begin People/v2/hero-wizard-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-wizard-male-marks.png
 
 #begin People/v2/hero-wizard-male.png
 /importer:TextureImporter
@@ -16356,6 +16772,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/leon.png
 
+#begin People/v2/look-chain-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-chain-female-marks.png
+
 #begin People/v2/look-chain-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16368,6 +16797,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-chain-female.png
+
+#begin People/v2/look-chain-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-chain-male-marks.png
 
 #begin People/v2/look-chain-male.png
 /importer:TextureImporter
@@ -16382,6 +16824,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-chain-male.png
 
+#begin People/v2/look-chain-shirt-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-chain-shirt-female-marks.png
+
 #begin People/v2/look-chain-shirt-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16394,6 +16849,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-chain-shirt-female.png
+
+#begin People/v2/look-chain-shirt-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-chain-shirt-male-marks.png
 
 #begin People/v2/look-chain-shirt-male.png
 /importer:TextureImporter
@@ -16408,6 +16876,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-chain-shirt-male.png
 
+#begin People/v2/look-clothes-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-clothes-female-marks.png
+
 #begin People/v2/look-clothes-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16420,6 +16901,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-clothes-female.png
+
+#begin People/v2/look-clothes-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-clothes-male-marks.png
 
 #begin People/v2/look-clothes-male.png
 /importer:TextureImporter
@@ -16434,6 +16928,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-clothes-male.png
 
+#begin People/v2/look-hide-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-hide-female-marks.png
+
 #begin People/v2/look-hide-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16446,6 +16953,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-hide-female.png
+
+#begin People/v2/look-hide-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-hide-male-marks.png
 
 #begin People/v2/look-hide-male.png
 /importer:TextureImporter
@@ -16460,6 +16980,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-hide-male.png
 
+#begin People/v2/look-leather-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-leather-female-marks.png
+
 #begin People/v2/look-leather-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16472,6 +17005,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-leather-female.png
+
+#begin People/v2/look-leather-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-leather-male-marks.png
 
 #begin People/v2/look-leather-male.png
 /importer:TextureImporter
@@ -16486,6 +17032,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-leather-male.png
 
+#begin People/v2/look-padded-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-padded-female-marks.png
+
 #begin People/v2/look-padded-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16498,6 +17057,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-padded-female.png
+
+#begin People/v2/look-padded-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-padded-male-marks.png
 
 #begin People/v2/look-padded-male.png
 /importer:TextureImporter
@@ -16512,6 +17084,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-padded-male.png
 
+#begin People/v2/look-plate-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-plate-female-marks.png
+
 #begin People/v2/look-plate-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16524,6 +17109,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-plate-female.png
+
+#begin People/v2/look-plate-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-plate-male-marks.png
 
 #begin People/v2/look-plate-male.png
 /importer:TextureImporter
@@ -16538,6 +17136,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-plate-male.png
 
+#begin People/v2/look-robe-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-robe-female-marks.png
+
 #begin People/v2/look-robe-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16550,6 +17161,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-robe-female.png
+
+#begin People/v2/look-robe-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-robe-male-marks.png
 
 #begin People/v2/look-robe-male.png
 /importer:TextureImporter
@@ -16564,6 +17188,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-robe-male.png
 
+#begin People/v2/look-scale-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-scale-female-marks.png
+
 #begin People/v2/look-scale-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16576,6 +17213,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-scale-female.png
+
+#begin People/v2/look-scale-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-scale-male-marks.png
 
 #begin People/v2/look-scale-male.png
 /importer:TextureImporter
@@ -16590,6 +17240,19 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-scale-male.png
 
+#begin People/v2/look-studded-female-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-studded-female-marks.png
+
 #begin People/v2/look-studded-female.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -16602,6 +17265,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:People/v2/look-studded-female.png
+
+#begin People/v2/look-studded-male-marks.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/look-studded-male-marks.png
 
 #begin People/v2/look-studded-male.png
 /importer:TextureImporter
