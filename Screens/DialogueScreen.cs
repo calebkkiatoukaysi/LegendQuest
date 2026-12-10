@@ -637,12 +637,14 @@ public class DialogueScreen : GameScreen
     }
 
     /// <summary>The panel rectangle: tall enough for the name, line and options, from the bottom of the screen up.</summary>
-    /// <remarks>Without a painting there's always room for three rows of text, so it doesn't jump around between lines. Over a painting or the quest board it's only as tall as the line, so as much of the background shows as possible.</remarks>
+    /// <remarks>Without a painting there's always room for three rows of text (or the line and its answers, if that's more), so it doesn't jump around between lines. Over a painting or the quest board it's only as tall as the line, so as much of the background shows as possible.</remarks>
     private Rectangle PanelBounds(DialogueNode node)
     {
-        int rows = node.Painting is null && !node.Board ? Math.Max(3, _wrapped.Count) : Math.Max(1, _wrapped.Count);
+        // The answers count toward the three rows, so a short question isn't left with a blank band under them.
         int options = _options.Count == 0 ? 0 : OptionsGap + (Timed(node) ? ClockRoom : 0) + _options.Count * OptionRow;
-        int height = LineTop(node) + rows * _font.LineSpacing + options + Ui.Tight + HintBar.Height + Inset;
+        int words = Math.Max(1, _wrapped.Count) * _font.LineSpacing + options;
+        if (node.Painting is null && !node.Board) words = Math.Max(words, 3 * _font.LineSpacing);
+        int height = LineTop(node) + words + Ui.Tight + HintBar.Height + Inset;
         int portrait = PortraitSize + Inset * 2;
         if (node.Speaker != Speakers.Narrator) height = Math.Max(height, portrait);
         return new Rectangle(PanelLeft, PanelBottom - height, PanelWidth, height);
@@ -723,7 +725,7 @@ public class DialogueScreen : GameScreen
     private static string ChipWords(ShownOption option)
     {
         if (!option.Open) return option.Reason;
-        return option.Option.Check is DialogueCheck check ? check.Label.ToUpperInvariant() + "  " + check.Dc : null;
+        return option.Option.Check is DialogueCheck check ? check.Label.ToUpperInvariant() + "  DC " + check.Dc : null;
     }
 
     /// <summary>Where an answer's chip goes: at the right end of its row.</summary>

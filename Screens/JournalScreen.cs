@@ -239,8 +239,9 @@ public class JournalScreen : GameScreen
     /// <summary>Line spacing for the lines under a row's title.</summary>
     private float UnderLine => _detailFont.LineSpacing * UnderScale;
 
-    /// <summary>Y where the list and the page start, under the heading.</summary>
-    private int ListTop => (int)(_bounds.Top + Ui.Padding + FormLayout.HeadHeight(_font, null) + Ui.Section);
+    /// <summary>Y of the gold rule under the heading, and where the list and the page start below it.</summary>
+    private int RuleTop => (int)(_bounds.Top + Ui.Padding + FormLayout.HeadHeight(_font, null) + Ui.Gap);
+    private int ListTop => RuleTop + Ui.Gap;
 
     /// <summary>Y where the list and the page end, above the hint bar.</summary>
     private int ListBottom => (int)HintBar.FooterOf(_bounds).Y - Ui.Section;
@@ -265,7 +266,7 @@ public class JournalScreen : GameScreen
         else if (_selected >= _scroll + RowsShown) _scroll = _selected - RowsShown + 1;
     }
 
-    /// <summary>Draws each row in view's fill (bright with a gold marker for the selected one, faint for the one under the mouse), the scroll bar, and the divider between the list and the page.</summary>
+    /// <summary>Draws each row in view's fill (bright with a gold marker for the selected one, faint for the one under the mouse), the scroll bar, the divider between the list and the page, and the rule under the heading.</summary>
     private void DrawRowPlates(SpriteBatch spriteBatch, float alpha)
     {
         for (int i = _scroll; i < _rows.Count && i < _scroll + RowsShown; i++)
@@ -276,6 +277,7 @@ public class JournalScreen : GameScreen
             _scroll, RowsShown, _rows.Count, alpha);
 
         _panel.Fill(spriteBatch, new Rectangle(listRight + ColumnGap / 2, ListTop, 2, ListBottom - ListTop), Palette.Trim * (0.5f * alpha));
+        _panel.Fill(spriteBatch, new Rectangle(_bounds.Left + Ui.Padding, RuleTop, _bounds.Width - Ui.Padding * 2, 2), Palette.Trim * (0.5f * alpha));
     }
 
     /// <summary>Draws the gold chevrons that say the page goes on above or below what's showing.</summary>

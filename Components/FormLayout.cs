@@ -147,11 +147,11 @@ public class FormLayout
     /// <param name="font">The heading font.</param>
     /// <param name="noteFont">The note font.</param>
     public static float NoteTop(Rectangle panel, SpriteFont font, SpriteFont noteFont) =>
-        panel.Top + Ui.Padding + Text.Caps(font).Height + Ui.Small - Text.Caps(noteFont).Top;
+        panel.Top + Ui.Padding + Text.Caps(font).Height + Ui.Gap - Text.Caps(noteFont).Top;
 
     /// <summary>Height of a panel's heading and note together, from the top of the heading's capitals to the bottom of the note's.</summary>
     /// <param name="font">The heading font.</param>
     /// <param name="noteFont">The note font, or null if there's no note.</param>
     public static float HeadHeight(SpriteFont font, SpriteFont noteFont) =>
-        Text.Caps(font).Height + (noteFont is null ? 0f : Ui.Small + Text.Caps(noteFont).Height);
+        Text.Caps(font).Height + (noteFont is null ? 0f : Ui.Gap + Text.Caps(noteFont).Height);
 }

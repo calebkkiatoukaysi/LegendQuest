@@ -48,6 +48,9 @@ public class HintBar
     private float _sayingAge;
     private float _sayingFor;
 
+    /// <summary>Color of the hints' words. The soft note color on a panel; a bar drawn straight over a scene sets it brighter.</summary>
+    public Color Words { get; set; } = Palette.Note;
+
     /// <summary>Height of the bar on screen: one key cap.</summary>
     public static int Height => (int)KeyCaps.Height;
 
@@ -136,7 +139,7 @@ public class HintBar
         {
             _keys.DrawLetters(spriteBatch, hint.Keys, new Vector2(x, at.Y), alpha);
             float words = hint.Keys.Length == 0 ? x : x + _keys.Measure(hint.Keys) + WordGap;
-            Text.Draw(spriteBatch, _font, hint.Does, words, wordsY, (hint.Keys.Length == 0 ? Palette.Bone : Palette.Note) * alpha, Palette.FormShadow * alpha);
+            Text.Draw(spriteBatch, _font, hint.Does, words, wordsY, (hint.Keys.Length == 0 ? Palette.Bone : Words) * alpha, Palette.FormShadow * alpha);
             x += Width(hint) + HintGap;
         }
     }

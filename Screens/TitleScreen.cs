@@ -1,4 +1,3 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Components;
@@ -38,16 +37,19 @@ public class TitleScreen : MenuScreen
     private static readonly Vector2 TitleSpread = new(80f, 4f);
 
     /// <summary>The soft violet backing behind the hint bar so it reads on the pale terrace, and how far it extends past the bar.</summary>
-    private static readonly Color HintBacking = Palette.Veil * 0.6f;
-    private static readonly Vector2 HintSpread = new(30f, 6f);
+    private static readonly Color HintBacking = Palette.Veil * 0.85f;
+    private static readonly Vector2 HintSpread = new(34f, 8f);
 
     private static readonly KeyHint[] Hints = { new("MOVE", KeyCaps.Left, KeyCaps.Right), KeyHint.Choose, new("QUIT", "ESC") };
 
     private readonly MenuEntry _continue;
-    private readonly HintBar _hintBar = new();
+    private readonly HintBar _hintBar = new() { Words = Palette.Bone };
 
     private SpriteFont _titleFont;
     private Texture2D _glow;
+
+    /// <summary>How much of the hint bar shows, 0 to 1. It fades out while a form is open over the title, since the keys are the form's then.</summary>
+    private float _hintsShown = 1f;
 
     /// <summary>Builds the five entries.</summary>
     public TitleScreen()
@@ -94,11 +96,19 @@ public class TitleScreen : MenuScreen
     /// <summary>Escape on the title closes the game.</summary>
     protected override void OnCancel() => ScreenManager.Game.Exit();
 
+    /// <summary>Runs the transition, and fades the hint bar out while something else has the keys.</summary>
+    public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
+    {
+        base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
+        float step = (float)(gameTime.ElapsedGameTime.TotalSeconds / Ui.Quick.TotalSeconds);
+        _hintsShown = MathHelper.Clamp(_hintsShown + (IsActive ? step : -step), 0f, 1f);
+    }
+
     /// <summary>Draws the title over the sky, the hint bar along the bottom of the terrace, then the button row.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
-        float alpha = TransitionAlpha;
+        float alpha = TransitionAlpha, hintAlpha = alpha * _hintsShown;
         var hintsAt = new Vector2(LegendQuestGame.ScreenWidth / 2f, LegendQuestGame.ScreenHeight - Ui.Margin - HintBar.Height);
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
@@ -109,15 +119,15 @@ public class TitleScreen : MenuScreen
         Text.DrawCentered(spriteBatch, _titleFont, Title, TitleY, TitleColor * alpha, Palette.Plum * alpha);
         float hints = _hintBar.Measure(Hints);
         var backing = new Rectangle((int)(hintsAt.X - hints / 2f), (int)(hintsAt.Y - HintSpread.Y), (int)hints, (int)(HintBar.Height + HintSpread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, backing, (int)HintSpread.X, HintBacking * alpha);
+        Text.DrawBacking(spriteBatch, _glow, backing, (int)HintSpread.X, HintBacking * hintAlpha);
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _hintBar.DrawCaps(spriteBatch, Hints, hintsAt, alpha);
+        _hintBar.DrawCaps(spriteBatch, Hints, hintsAt, hintAlpha);
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        _hintBar.DrawWords(spriteBatch, Hints, hintsAt, alpha);
+        _hintBar.DrawWords(spriteBatch, Hints, hintsAt, hintAlpha);
         spriteBatch.End();
 
         base.Draw(gameTime);

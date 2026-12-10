@@ -1,7 +1,6 @@
 // Adapted from the Game State Management sample from Microsoft XNA Game Studio 4.0
 // Archived at https://github.com/SimonDarksideJ/GameStateManagementSample
 
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;

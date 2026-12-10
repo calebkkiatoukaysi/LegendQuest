@@ -20,9 +20,7 @@ namespace LegendQuest.Components;
 /// </remarks>
 public class ButtonSprite
 {
-    /// <summary>Label colors (normal and disabled) and how much it shifts toward the accent when lit.</summary>
-    private static readonly Color LabelCold = new(252, 246, 236);
-    private static readonly Color LabelDisabled = new(206, 198, 240);
+    /// <summary>How much the label shifts toward the accent when lit. It's cream until then, or the note color on a button that can't be used.</summary>
     private const float LabelLitBlend = 0.55f;
 
     /// <summary>The detail line is dimmer than the label and lights up less.</summary>
@@ -39,8 +37,8 @@ public class ButtonSprite
     /// <summary>Space kept between a shrunk label and the corner art, in screen pixels.</summary>
     private const float LabelClearance = 10f;
 
-    /// <summary>The least a label keeps clear of the plate's ends: just its rim.</summary>
-    public const float RimInset = 14f;
+    /// <summary>The least a label keeps clear of the plate's ends: its rim and the studs in its corners.</summary>
+    public const float RimInset = 18f;
 
     /// <summary>Rows in the sheet (one per animation state).</summary>
     private const int SheetRows = 4;
@@ -91,8 +89,9 @@ public class ButtonSprite
     /// <summary>How far the plate's face sits above its middle, in screen pixels. The frame has a lip along the bottom.</summary>
     private const float FaceLift = 2f;
 
-    /// <summary>Row text: inset from the plate's ends, and the sizes of the name and the value as fractions of the font.</summary>
+    /// <summary>Row text: inset from the plate's ends, the gap kept between words and an arrow, and the sizes of the name and the value as fractions of the font.</summary>
     private const float RowEnds = 28f;
+    private const float RowGap = 8f;
     private const float NameScale = 0.62f;
     private const float ValueScale = 0.78f;
 
@@ -328,7 +327,7 @@ public class ButtonSprite
         if (string.IsNullOrEmpty(Label)) return;
 
         // The label shifts toward the accent color on hover.
-        Color cold = !Enabled ? LabelDisabled : Quiet ? Palette.Note : LabelCold;
+        Color cold = Enabled && !Quiet ? Palette.Bone : Palette.Note;
         Color lit = Color.Lerp(cold, Color.Lerp(Accent, Color.White, LabelLitBlend), _kindle);
         float fade = Opacity * (Enabled ? 1f : 0.8f);
         float middle = plate.Center.Y - FaceLift;
@@ -404,21 +403,22 @@ public class ButtonSprite
     {
         float fade = Opacity * (Enabled ? 1f : 0.8f);
         float middle = plate.Center.Y - FaceLift;
-        Color name = Color.Lerp(Enabled ? Palette.Note : LabelDisabled, Palette.Heading, _kindle);
-        Color value = Color.Lerp(Enabled ? Palette.Bone : LabelDisabled, Color.White, _kindle);
+        Color name = Color.Lerp(Enabled ? Color.Lerp(Palette.Note, Palette.Bone, 0.5f) : Palette.Note, Palette.Heading, _kindle);
+        Color value = Color.Lerp(Enabled ? Palette.Bone : Palette.Note, Color.White, _kindle);
 
         if (!string.IsNullOrEmpty(Label))
         {
-            float fit = MathF.Min(NameScale, NameRoom / _font.MeasureString(Label).X);
+            float fit = MathF.Min(NameScale, (NameRoom - RowGap) / _font.MeasureString(Label).X);
             DrawLine(spriteBatch, _font, Label, plate.Left + RowEnds, Text.CentredOn(_font, middle, fit), name, fit, fade, -1);
         }
         if (string.IsNullOrEmpty(Value)) return;
 
+        // The value sits in the middle of what's left between the arrows, clear of both.
         Rectangle area = ValueArea;
-        float room = area.Width - ValueInset;
+        float room = area.Width - ValueInset - RowGap * 2f;
         if (room <= 0f) return;
         float size = MathF.Min(ValueScale, room / _font.MeasureString(Value).X);
-        DrawLine(spriteBatch, _font, Value, area.Left + ValueInset + room / 2f + (plate.X - Bounds.X), Text.CentredOn(_font, middle, size), value, size, fade, 0);
+        DrawLine(spriteBatch, _font, Value, area.Left + ValueInset + RowGap + room / 2f + (plate.X - Bounds.X), Text.CentredOn(_font, middle, size), value, size, fade, 0);
     }
 
     /// <summary>Scale for a line: the label's scale, or smaller if that doesn't fit a fixed-size plate.</summary>

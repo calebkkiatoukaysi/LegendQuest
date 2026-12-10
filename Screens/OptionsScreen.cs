@@ -44,10 +44,10 @@ public class OptionsScreen : MenuScreen
     /// <summary>Volume change per press.</summary>
     private const float VolumeStep = 0.1f;
 
-    /// <summary>A row's size, the room on it for its name, and the gap between the two columns.</summary>
-    private static readonly Point RowSize = new(600, Ui.RowHeight);
-    private const float NameRoom = 236f;
+    /// <summary>The gap between the two columns, a row's size (half the panel inside its padding), and the room on it for its name.</summary>
     private const int ColumnGap = Ui.Padding;
+    private static readonly Point RowSize = new((Ui.WideWidth - Ui.Padding * 2 - ColumnGap) / 2, Ui.RowHeight);
+    private const float NameRoom = 228f;
 
     /// <summary>Height of a section's heading above its rows, and the gap between its words and the rule beside them.</summary>
     private const int SectionHead = 34;

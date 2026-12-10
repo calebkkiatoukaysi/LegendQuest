@@ -77,12 +77,12 @@ public class CharacterCreationScreen : MenuScreen
     /// <summary>The options panel down the right of the canvas, and the name and portrait card at the top left over the deck.</summary>
     private const int PanelWidth = 576;
     private static readonly Rectangle OptionsPanel = new(LegendQuestGame.ScreenWidth - Ui.Margin - PanelWidth, Ui.FullTop, PanelWidth, Ui.FullHeight);
-    private static readonly Rectangle NameCard = new(Ui.Margin, Ui.FullTop, 520, 176);
+    private static readonly Rectangle NameCard = new(Ui.Margin, Ui.FullTop, 500, 176);
 
     /// <summary>On the card: the portrait well, the label above the name box, the box, and the line below it.</summary>
     private static readonly Rectangle PortraitWell = new(NameCard.Left + 24, NameCard.Top + 26, 120, 124);
     private static readonly Vector2 NameLabelAt = new(NameCard.Left + 166f, NameCard.Top + 28f);
-    private static readonly Rectangle NameBox = new(NameCard.Left + 164, NameCard.Top + 56, 332, 54);
+    private static readonly Rectangle NameBox = new(NameCard.Left + 164, NameCard.Top + 56, 312, 54);
     private const float SummaryGap = Ui.Small;
 
     /// <summary>Name text inset in its box, caret blink speed, and caret width.</summary>
@@ -102,8 +102,8 @@ public class CharacterCreationScreen : MenuScreen
     private const float ButtonGap = Ui.Small;
     private static readonly float ButtonsY = OptionsPanel.Bottom - Ui.Padding - HintBar.Room - Ui.RowHeight / 2f;
 
-    /// <summary>Size of the tab and button labels, as a fraction of the font, so they all match.</summary>
-    private const float SmallLabel = 0.7f;
+    /// <summary>Size of the three buttons' labels, as a fraction of the font: the biggest that fits RANDOM, so they all match.</summary>
+    private const float SmallLabel = 0.6f;
 
     /// <summary>Row intro animation when a tab opens: fade and rise duration, and rise distance.</summary>
     private const float RowsInSeconds = Ui.SwitchSeconds;
@@ -111,11 +111,12 @@ public class CharacterCreationScreen : MenuScreen
 
     /// <summary>
     /// Full-length paperdoll scale over art pixels, and where the feet go on the deck for either sprite:
-    /// far enough left of the panel that a sword held out in a swing stops short of it, and far enough
-    /// right of the name card that a tall head with horns doesn't go behind it.
+    /// far enough left of the panel that a sword or staff held out stops short of it whichever way they
+    /// face (the widest hero frame reaches 405 screen pixels from the feet), and far enough right of the
+    /// name card that a tall head with horns doesn't go behind it.
     /// </summary>
     private const float FigureScale = 11f;
-    private static readonly Vector2 FigureFeet = new(610f, 800f);
+    private static readonly Vector2 FigureFeet = new(595f, 800f);
 
     /// <summary>The paperdoll's face crop for the card (head and shoulders of the down-facing frame), and its size.</summary>
     private static readonly Rectangle Bust = new(4, 4, 24, 24);
@@ -166,9 +167,9 @@ public class CharacterCreationScreen : MenuScreen
     private static readonly float PreviewKeysY = LegendQuestGame.ScreenHeight - Ui.Margin - HintBar.Height;
     private const int UnderThemEnds = 40;
 
-    /// <summary>Color row swatch: size, gap after it, and frame.</summary>
+    /// <summary>Color row swatch: size, its gap after the row's left arrow, and frame.</summary>
     private static readonly Point ChipSize = new(28, 28);
-    private const float ChipGap = 10f;
+    private const int ChipLead = 6;
     private const int ChipFrame = 2;
 
     /// <summary>Width kept on a row for its name, in screen pixels. The value gets the rest.</summary>
@@ -192,7 +193,7 @@ public class CharacterCreationScreen : MenuScreen
     private readonly Paperdoll _paperdoll = new();
     private readonly FormPanel _panel = new();
     private readonly HintBar _hintBar = new();
-    private readonly HintBar _previewBar = new();
+    private readonly HintBar _previewBar = new() { Words = Palette.Bone };
     private readonly KeyCaps _keys = new();
     private readonly TabStrip _tabStrip = new(Tabs, tabWidth: TabWidth);
     private readonly Camera2D _camera = new(new Point(LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight));
@@ -1032,7 +1033,7 @@ public class CharacterCreationScreen : MenuScreen
             if (!_rowAt.ContainsKey(row)) continue;
             Rectangle value = row.Plate.ValueArea;
             float fade = row.Plate.Opacity;
-            var box = new Rectangle(value.Left, value.Center.Y - ChipSize.Y / 2 - 2, ChipSize.X, ChipSize.Y);
+            var box = new Rectangle(value.Left + ChipLead, value.Center.Y - ChipSize.Y / 2 - 2, ChipSize.X, ChipSize.Y);
             spriteBatch.Draw(ScreenManager.BlankTexture, box, Palette.Shade * (0.7f * fade));
             var inside = new Rectangle(box.X + ChipFrame, box.Y + ChipFrame, box.Width - ChipFrame * 2, box.Height - ChipFrame * 2);
             DrawSwatch(spriteBatch, inside, chip(), fade);
@@ -1205,7 +1206,7 @@ public class CharacterCreationScreen : MenuScreen
         var names = new string[list.Count + 1];
         for (int i = 0; i < names.Length; i++) names[i] = Swatches.NameOf(list, i);
         MenuEntry row = Adjustable(page, label, get, set, names, shown);
-        row.Plate.ValueInset = ChipSize.X + ChipGap;
+        row.Plate.ValueInset = ChipLead + ChipSize.X;
         _chips[row] = () => Swatches.Pick(list, get());
         _details[row] = new Detail(names.Length, get, set, ChipCell,
             (batch, box, index, alpha) => DrawSwatch(batch, box, Swatches.Pick(list, index), alpha), index => names[index]);

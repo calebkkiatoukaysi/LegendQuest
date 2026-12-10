@@ -35,9 +35,8 @@ public class KeyCaps
     public const string Left = "LEFT";
     public const string Right = "RIGHT";
 
-    /// <summary>Width of an arrow key's cap on screen, the size of its arrow as a fraction of the font's, and the character it's made from.</summary>
+    /// <summary>Width of an arrow key's cap on screen, and the character its arrow is made from, in the heavier menu font so it's as bold as the letters.</summary>
     private const float ArrowCap = 39f;
-    private const float ArrowScale = 1.25f;
     private const char ArrowGlyph = '>';
 
     /// <summary>Frame size in keycaps.png (art pixels) and the cap's nine-slice corner. Must match KEYCAP and KEYCAP_CORNER in tools/generate_ui.py.</summary>
@@ -75,7 +74,8 @@ public class KeyCaps
     private Texture2D _sheet;
     private SpriteFont _font;
 
-    /// <summary>Where the arrow's character is on the font's texture.</summary>
+    /// <summary>The texture the arrow's character is on, and where.</summary>
+    private Texture2D _arrowSheet;
     private Rectangle _arrow;
 
     /// <summary>Cap height on screen.</summary>
@@ -89,7 +89,9 @@ public class KeyCaps
     {
         _sheet = content.Load<Texture2D>("keycaps");
         _font = content.Load<SpriteFont>("spectral-detail");
-        _arrow = _font.GetGlyphs()[ArrowGlyph].BoundsInTexture;
+        SpriteFont heavy = content.Load<SpriteFont>("spectral-ui");
+        _arrowSheet = heavy.Texture;
+        _arrow = heavy.GetGlyphs()[ArrowGlyph].BoundsInTexture;
     }
 
     /// <summary>Width of a row of caps on screen, gaps included.</summary>
@@ -144,8 +146,8 @@ public class KeyCaps
             {
                 // The arrow is the character's own picture, turned about its middle on the cap's face.
                 var middle = new Vector2(MathF.Round(x + width / 2f), MathF.Round(at.Y) + FaceMiddle);
-                spriteBatch.Draw(_font.Texture, middle, _arrow, Palette.Ink * alpha, turn, new Vector2(_arrow.Width / 2f, _arrow.Height / 2f),
-                    ArrowScale, SpriteEffects.None, Layers.ButtonLabel);
+                spriteBatch.Draw(_arrowSheet, middle, _arrow, Palette.Ink * alpha, turn, new Vector2(_arrow.Width / 2f, _arrow.Height / 2f),
+                    1f, SpriteEffects.None, Layers.ButtonLabel);
             }
             else if (!MouseFrames.ContainsKey(key))
             {

@@ -289,7 +289,7 @@ public class HelpScreen : MenuScreen
         float gap = MathHelper.Clamp(spare / Controls.Length, LeastControlGap, MostControlGap);
         foreach ((string what, string[] keys, string pad) in Controls)
         {
-            float textY = y + (KeyCaps.Height - _detailFont.LineSpacing) / 2f;
+            float textY = Text.CentredOn(_detailFont, y + KeyCaps.FaceMiddle);
             words.Add((what.ToUpperInvariant(), new Vector2(_page.Left, textY), Palette.Bone));
             caps.Add((keys, new Vector2(keysX, y)));
             if (pad.Length > 0) words.Add((pad.ToUpperInvariant(), new Vector2(padX, textY), Palette.Note));
@@ -335,8 +335,9 @@ public class HelpScreen : MenuScreen
             }
 
             float x = _page.Left + column * (width + ColumnGap);
-            words.Add((title, new Vector2(x, y + (rowHeight - _detailFont.LineSpacing) / 2f), Palette.Gold));
-            if (beside && keys > 0f) caps.Add((tip.Keys, new Vector2(x + width - keys, y + (rowHeight - KeyCaps.Height) / 2f)));
+            float capsY = y + (rowHeight - KeyCaps.Height) / 2f;
+            words.Add((title, new Vector2(x, Text.CentredOn(_detailFont, capsY + KeyCaps.FaceMiddle)), Palette.Gold));
+            if (beside && keys > 0f) caps.Add((tip.Keys, new Vector2(x + width - keys, capsY)));
             y += rowHeight;
 
             foreach (string line in rows)

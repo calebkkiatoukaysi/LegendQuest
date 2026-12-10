@@ -107,15 +107,6 @@ public class TabStrip
         }
     }
 
-    /// <summary>Total width of the strip on screen, key caps included.</summary>
-    public float Width()
-    {
-        float tabs = _tabs.Count * _tabs[0].Size.X + (_tabs.Count - 1) * TabGap;
-        float before = _before.Length > 0 ? _keys.Measure(_before) + KeyGap : 0f;
-        float after = _after.Length > 0 ? _keys.Measure(_after) + KeyGap : 0f;
-        return before + tabs + after;
-    }
-
     /// <summary>Places the strip, with its tabs centered on a point. Call after LoadContent.</summary>
     /// <param name="centreX">Center of the tabs, in screen pixels. The key caps go either side.</param>
     /// <param name="top">Top of the tabs.</param>
@@ -136,12 +127,6 @@ public class TabStrip
     public void Update(GameTime gameTime, InputState input)
     {
         foreach (ButtonSprite tab in _tabs) tab.Update(gameTime, input);
-    }
-
-    /// <summary>Clears any hover or half-finished click, when the screen gets focus back.</summary>
-    public void Reset()
-    {
-        foreach (ButtonSprite tab in _tabs) tab.Reset();
     }
 
     /// <summary>Draws the plates, the bar under the open tab, the frame round a focused one, and the key caps. Use a point-sampled batch, before DrawLabels.</summary>
