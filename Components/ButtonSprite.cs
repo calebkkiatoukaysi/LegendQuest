@@ -38,7 +38,7 @@ public class ButtonSprite
     private const float LabelClearance = 10f;
 
     /// <summary>The least a label keeps clear of the plate's ends: its rim and the studs in its corners.</summary>
-    public const float RimInset = 18f;
+    public const float RimInset = 22f;
 
     /// <summary>Rows in the sheet (one per animation state).</summary>
     private const int SheetRows = 4;

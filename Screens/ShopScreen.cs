@@ -41,7 +41,7 @@ public class ShopScreen : GameScreen
     private const int GridColumns = 8;
     private const int GridRows = 5;
     private const int PriceHeight = 28;
-    private const int GridTop = Ui.Padding + Ui.RowHeight + Ui.Section + Ui.Gap;
+    private const int GridTop = Ui.Padding + TabStrip.Height + Ui.Gap;
 
     /// <summary>Y of the "comparing against" line under the bag, from the panel's top.</summary>
     private const int CompareTop = GridTop + GridRows * (ItemIcons.Size + PriceHeight + Ui.Hair) + Ui.Gap;

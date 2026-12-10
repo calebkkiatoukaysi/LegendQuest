@@ -48,9 +48,12 @@ public class ClassTrainerScreen : GameScreen
     private static readonly Rectangle Panel = FormLayout.Full;
     private static readonly int ContentBottom = Panel.Bottom - Ui.Padding - HintBar.Room;
 
+    /// <summary>Y where the two lists start: under the heading, its note, and the lists' own small headings.</summary>
+    private const int ListsTop = 200;
+
     /// <summary>Its three columns: party and classes under the heading on the left, and the selected class down the right.</summary>
-    private static readonly Rectangle WhoColumn = new(Panel.Left + Ui.Padding, 176, 300, ContentBottom - 176);
-    private static readonly Rectangle ClassColumn = new(WhoColumn.Right + Ui.Section, 176, 400, ContentBottom - 176);
+    private static readonly Rectangle WhoColumn = new(Panel.Left + Ui.Padding, ListsTop, 300, ContentBottom - ListsTop);
+    private static readonly Rectangle ClassColumn = new(WhoColumn.Right + Ui.Section, ListsTop, 400, ContentBottom - ListsTop);
     private static readonly Rectangle DetailColumn = new(ClassColumn.Right + Ui.Padding + Ui.Tight, Panel.Top + Ui.Padding,
         Panel.Right - Ui.Padding - ClassColumn.Right - Ui.Padding - Ui.Tight, ContentBottom - Panel.Top - Ui.Padding);
 
@@ -415,8 +418,20 @@ public class ClassTrainerScreen : GameScreen
     /// <summary>How many class rows fit in their column.</summary>
     private static int ClassesShown => (ClassColumn.Height + RowGap) / (ClassRow + RowGap);
 
-    /// <summary>The action strip: along the bottom of the detail column.</summary>
-    private static Rectangle ActionArea() => new(DetailColumn.Left, DetailColumn.Bottom - ActionHeight, DetailColumn.Width, ActionHeight);
+    /// <summary>The action strip: along the bottom of the detail column, taller if what it says needs a second line.</summary>
+    private Rectangle ActionArea()
+    {
+        int height = ActionHeight;
+        if (_detailFont is not null && PickedClass is not null)
+        {
+            (string text, _, bool canDo) = Action();
+            height = Math.Max(height, Text.Wrap(text, _detailFont, ActionRoom(canDo)).Count * _detailFont.LineSpacing + Ui.Small);
+        }
+        return new Rectangle(DetailColumn.Left, DetailColumn.Bottom - height, DetailColumn.Width, height);
+    }
+
+    /// <summary>Width the action strip's words get: the strip inside its insets, less the ENTER cap if it shows.</summary>
+    private float ActionRoom(bool canDo) => DetailColumn.Width - Ui.RowInset * 2 - (canDo ? _keys.Measure(ActKey) + Ui.Small : 0f);
 
     /// <summary>Where the ENTER cap goes on the action strip.</summary>
     private static Vector2 ActKeyAt(Rectangle action) => new(action.Left + Ui.RowInset, action.Center.Y - KeyCaps.Height / 2f);
@@ -567,12 +582,17 @@ public class ClassTrainerScreen : GameScreen
             }
         }
 
-        // What Enter does, on the strip: after the ENTER cap if it can be done, on its own if not.
+        // What Enter does, on the strip: after the ENTER cap if it can be done, on its own if not, wrapped if it's long.
         (string actionText, Color colour, bool canDo) = Action();
         Rectangle action = ActionArea();
-        float left = action.Left + Ui.RowInset + (canDo ? _keys.Measure(ActKey) + Ui.Small : 0f);
-        Text.Draw(batch, _detailFont, actionText, left, Text.CentredOn(_detailFont, action.Center.Y), colour * alpha, Palette.Shadow * alpha,
-            width: action.Right - Ui.RowInset - left);
+        float left = action.Right - Ui.RowInset - ActionRoom(canDo);
+        List<string> said = Text.Wrap(actionText, _detailFont, ActionRoom(canDo));
+        float lineY = Text.CentredOn(_detailFont, action.Center.Y - (said.Count - 1) * _detailFont.LineSpacing / 2f);
+        foreach (string row in said)
+        {
+            Text.Draw(batch, _detailFont, row, left, lineY, colour * alpha, Palette.Shadow * alpha);
+            lineY += _detailFont.LineSpacing;
+        }
     }
 
     /// <summary>The rank a skill in a class's kit unlocks at.</summary>

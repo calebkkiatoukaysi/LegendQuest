@@ -104,7 +104,7 @@ public class InventoryScreen : GameScreen
     /// <summary>Bag grid: columns, visible rows, and top Y on the page, under the tab strip. The character sheet starts there too.</summary>
     private const int GridColumns = 9;
     private const int GridRows = 5;
-    private const int GridTop = Ui.Padding + Ui.RowHeight + Ui.Section + Ui.Gap;
+    private const int GridTop = Ui.Padding + TabStrip.Height + Ui.Gap;
 
     /// <summary>Gold and key items below the bag: the gold row's Y on the page, and the key items' two columns.</summary>
     private const int GoldTop = GridTop + GridRows * (ItemIcons.Size + Ui.Hair) + Ui.Gap;
@@ -117,7 +117,7 @@ public class InventoryScreen : GameScreen
     private const string NoKeyItems = "Nothing yet.";
 
     private static readonly KeyHint[] BagHints = { new("USE", "ENTER"), new("CLOSE", "I", "ESC") };
-    private static readonly KeyHint[] SheetHints = { new("SKILLS", KeyCaps.Up, KeyCaps.Down), new("CLASSES", "K"), new("CLOSE", "C", "ESC") };
+    private static readonly KeyHint[] SheetHints = { new("SKILLS", KeyCaps.Left, KeyCaps.Right, KeyCaps.Up, KeyCaps.Down), new("CLASSES", "K"), new("CLOSE", "C", "ESC") };
 
     /// <summary>The keys that change who's shown, drawn either side of their name.</summary>
     private static readonly string[] PreviousKey = { "Q" };
@@ -467,7 +467,7 @@ public class InventoryScreen : GameScreen
         return true;
     }
 
-    /// <summary>Keyboard handling: up and down the abilities on the sheet; around the slots, bag and key items on the bag page, with Enter to use the focused one.</summary>
+    /// <summary>Keyboard handling: around the skills on the sheet; around the slots, bag and key items on the bag page, with Enter to use the focused one.</summary>
     private void HandleKeys(InputState input)
     {
         int across = (_right.Occurred(input) ? 1 : 0) - (_left.Occurred(input) ? 1 : 0);
@@ -475,7 +475,7 @@ public class InventoryScreen : GameScreen
 
         if (_page == InventoryPage.Character)
         {
-            if (down != 0 && _sheet.Step(down)) _audio.Play(Sfx.MenuMove);
+            if ((across != 0 || down != 0) && _sheet.Move(across, across == 0 ? down : 0)) _audio.Play(Sfx.MenuMove);
             return;
         }
 

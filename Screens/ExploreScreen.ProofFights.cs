@@ -221,7 +221,7 @@ public partial class ExploreScreen
     private const string ProofShop = "forge";
 
     /// <summary>The help page about combat, counted from the first.</summary>
-    private const int ProofHelpCombatPage = 4;
+    private const int ProofHelpCombatPage = 5;
 
     /// <summary>The tip the run shows for its screenshot: the one about party conversations.</summary>
     private const string ProofTipShown = "explore-companion";

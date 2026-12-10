@@ -14,13 +14,16 @@ using LegendQuest.Rules;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The character sheet on the inventory's right page: level, class, XP, ancestry, proficiency,
-/// the six ability scores and saves, attacks, and the class skills with their costs and unlock ranks.
+/// The character sheet on the inventory's right page: ancestry, role and XP, the six ability scores
+/// and saves, proficiency and attacks, and the class skills, with the picked one's cost and
+/// description under them.
 /// </summary>
 /// <remarks>
 /// Numbers come from the same places combat uses (CombatStats, LevelTable, SkillCatalog), so they
-/// always match. A skill row can be picked with keys or mouse to show its description at the bottom.
-/// Anything that doesn't fit is left off. Tiles draw in a point-sampled batch, text in a linear one.
+/// always match. The skills sit in two columns so all seven fit with room under them for the picked
+/// one's cost and description; keys or the mouse pick one. Level and class aren't repeated here,
+/// since they're under the name on the left. Anything that still doesn't fit is left off. Tiles draw
+/// in a point-sampled batch, text in a linear one.
 /// </remarks>
 public class CharacterSheet
 {
@@ -47,13 +50,16 @@ public class CharacterSheet
     /// <summary>Skill icons, the same ones the hotbar uses.</summary>
     private readonly HudIcons _icons = new();
 
-    /// <summary>Space before a skill name for its icon, in screen pixels.</summary>
+    /// <summary>Space before a skill name for its icon, the number of skill columns, and the gap between them, in screen pixels.</summary>
     private const int IconRoom = 30;
-    private readonly List<(string Text, float X, float Y, Color Colour, bool Big, bool Right)> _words = new();
+    private const int SkillColumns = 2;
+    private const int ColumnGap = Ui.Section;
+    private readonly List<(string Text, float X, float Y, Color Colour, bool Right)> _words = new();
     private readonly List<(Rectangle Tile, string Name, string Number, string Under)> _scores = new();
-    private readonly List<(Rectangle Row, SkillDefinition Skill, bool Locked)> _abilities = new();
 
-    private SpriteFont _font;
+    /// <summary>The skills, left to right then down: each one's cell, whether it's still locked, and the rank that opens it.</summary>
+    private readonly List<(Rectangle Row, SkillDefinition Skill, bool Locked, int Opens)> _abilities = new();
+
     private SpriteFont _detailFont;
     private Rectangle _area;
     private float _detailTop;
@@ -64,7 +70,6 @@ public class CharacterSheet
     {
         _tiles.LoadContent(content);
         _icons.LoadContent(content, device);
-        _font = content.Load<SpriteFont>("spectral-ui");
         _detailFont = content.Load<SpriteFont>("spectral-detail");
     }
 
@@ -87,13 +92,15 @@ public class CharacterSheet
     /// <summary>Picks the first skill.</summary>
     public void PickFirst() => _picked = 0;
 
-    /// <summary>Moves the pick up or down the skill list, wrapping around.</summary>
-    /// <param name="step">-1 up, 1 down.</param>
-    /// <returns>True if there's more than one skill.</returns>
-    public bool Step(int step)
+    /// <summary>Moves the pick one skill across or one row up or down, stopping at the edges of the list.</summary>
+    /// <param name="across">-1 left, 1 right, 0 neither.</param>
+    /// <param name="down">-1 up, 1 down, 0 neither.</param>
+    /// <returns>True if the pick moved.</returns>
+    public bool Move(int across, int down)
     {
-        if (_abilities.Count < 2) return false;
-        _picked = (_picked + step + _abilities.Count) % _abilities.Count;
+        int next = _picked + across + down * SkillColumns;
+        if (next < 0 || next >= _abilities.Count || next == _picked) return false;
+        _picked = next;
         return true;
     }
 
@@ -128,7 +135,7 @@ public class CharacterSheet
 
         // Skill icons, faded if the rank isn't reached yet.
         float scale = MathF.Min(1f, (_detailFont.LineSpacing - 2f) / _icons.Size);
-        foreach ((Rectangle row, SkillDefinition skill, bool locked) in _abilities)
+        foreach ((Rectangle row, SkillDefinition skill, bool locked, _) in _abilities)
         {
             float drop = (row.Height - _icons.Size * scale) / 2f;
             _icons.Draw(spriteBatch, skill.Id, new Vector2(row.Left, MathF.Round(row.Top + drop)), scale, (locked ? Palette.Locked : Color.White) * alpha);
@@ -138,23 +145,30 @@ public class CharacterSheet
     /// <summary>Draws all the text, highlighting the picked skill and showing its description. Use a linear-sampled batch, after DrawTiles.</summary>
     public void DrawWords(SpriteBatch spriteBatch, float alpha)
     {
-        foreach ((string text, float x, float y, Color colour, bool big, bool right) in _words)
-            Text.Draw(spriteBatch, big ? _font : _detailFont, text, x, y, colour * alpha, Palette.Shadow * alpha, rightAligned: right);
+        foreach ((string text, float x, float y, Color colour, bool right) in _words)
+            Text.Draw(spriteBatch, _detailFont, text, x, y, colour * alpha, Palette.Shadow * alpha, rightAligned: right);
 
         foreach ((Rectangle tile, string name, string number, string under) in _scores)
             _tiles.DrawWords(spriteBatch, tile, name, number, under, Palette.Gold, alpha);
 
         for (int i = 0; i < _abilities.Count; i++)
         {
-            (Rectangle row, SkillDefinition skill, bool locked) = _abilities[i];
+            (Rectangle row, SkillDefinition skill, bool locked, _) = _abilities[i];
             Color colour = i == _picked ? Palette.Heading : locked ? Palette.Note : Palette.Bone;
-            Text.Draw(spriteBatch, _detailFont, skill.Name, row.Left + IconRoom, row.Top, colour * alpha, Palette.Shadow * alpha);
+            Text.Draw(spriteBatch, _detailFont, skill.Name, row.Left + IconRoom, row.Top, colour * alpha, Palette.Shadow * alpha,
+                width: row.Width - IconRoom, dots: true);
         }
 
         if (_picked >= _abilities.Count) return;
 
+        // Under the list: what the picked skill costs (or the rank that opens it), then what it does.
+        (_, SkillDefinition picked, bool shut, int opens) = _abilities[_picked];
         float top = _detailTop;
-        foreach (string row in Text.Wrap(_abilities[_picked].Skill.Description, _detailFont, _area.Width))
+        if (top + _detailFont.LineSpacing > _area.Bottom) return;
+        Text.Draw(spriteBatch, _detailFont, shut ? $"OPENS AT RANK {opens}" : Tag(picked), _area.Left, top,
+            (shut ? Palette.Note : Palette.Gold) * alpha, Palette.Shadow * alpha);
+        top += _detailFont.LineSpacing;
+        foreach (string row in Text.Wrap(picked.Description, _detailFont, _area.Width))
         {
             if (top + _detailFont.LineSpacing > _area.Bottom) break;
             Text.Draw(spriteBatch, _detailFont, row, _area.Left, top, Palette.Narration * alpha, Palette.Shadow * alpha);
@@ -162,17 +176,13 @@ public class CharacterSheet
         }
     }
 
-    /// <summary>Lays out level and class, then ancestry, role (if it fits) and XP to next level.</summary>
+    /// <summary>Lays out one line: ancestry and role (if it fits) on the left, XP to next level on the right.</summary>
     /// <returns>Y where the next section starts.</returns>
     private float LayOutHeader(PartyMember member, float y)
     {
         ClassDefinition kind = ClassCatalog.Get(member.Class);
-        string level = "LEVEL " + member.Level.ToString(CultureInfo.InvariantCulture) + "  " + kind.Name.ToUpperInvariant();
-        Word(level, _area.Left, y, Palette.Heading, big: true);
-        y += _font.LineSpacing;
 
-        // XP goes on the right of the second line. The role is only shown if there's room,
-        // since another line would push the last skill off the sheet.
+        // The role is only shown if there's room beside the XP.
         string who = member.Look.Ancestry + Separator + kind.Role, next = ToNextLevel(member);
         if (_detailFont.MeasureString(who + Separator + next).X > _area.Width) who = member.Look.Ancestry.ToString();
         Word(who, _area.Left, y, Palette.Note);
@@ -265,18 +275,20 @@ public class CharacterSheet
         Word(next, _area.Right, y, Palette.Note, right: true);
         y = Heading($"SKILLS  ·  RANK {member.Rank}  ·  {points} CP", y);
         IReadOnlyList<SkillDefinition> kit = SkillCatalog.Kit(member.Class).All;
+        int width = (_area.Width - ColumnGap * (SkillColumns - 1)) / SkillColumns, line = _detailFont.LineSpacing;
         for (int i = 0; i < kit.Count; i++)
         {
             SkillDefinition skill = kit[i];
             if (skill is null) continue;
-            if (y + _detailFont.LineSpacing > _area.Bottom) break;
+
+            // Left to right, then down a row.
+            int column = _abilities.Count % SkillColumns, row = _abilities.Count / SkillColumns;
+            if (y + (row + 1) * line > _area.Bottom) break;
             int opens = i < OpensAt.Length ? OpensAt[i] : 1;
-            bool locked = member.Rank < opens;
-            _abilities.Add((new Rectangle(_area.Left, (int)y, _area.Width, _detailFont.LineSpacing), skill, locked));
-            Word(locked ? $"RANK {opens}" : Tag(skill), _area.Right, y, Palette.Note, right: true);
-            y += _detailFont.LineSpacing;
+            _abilities.Add((new Rectangle(_area.Left + column * (width + ColumnGap), (int)y + row * line, width, line), skill, member.Rank < opens, opens));
         }
-        _detailTop = y + HeadingGap * 2;
+        int rows = (_abilities.Count + SkillColumns - 1) / SkillColumns;
+        _detailTop = y + rows * line + Ui.Tight;
     }
 
     /// <summary>A skill's kind, Focus cost and cooldown, like "BONUS  ·  20 FOCUS  ·  12 S".</summary>
@@ -307,12 +319,11 @@ public class CharacterSheet
     }
 
     /// <summary>Adds text to the sheet if it fits above the bottom of the area.</summary>
-    private void Word(string text, float x, float y, Color colour, bool big = false, bool right = false, bool centred = false)
+    private void Word(string text, float x, float y, Color colour, bool right = false, bool centred = false)
     {
-        SpriteFont font = big ? _font : _detailFont;
-        if (y + font.LineSpacing > _area.Bottom) return;
+        if (y + _detailFont.LineSpacing > _area.Bottom) return;
 
-        float left = centred ? x - font.MeasureString(text).X / 2f : x;
-        _words.Add((text, left, y, colour, big, right));
+        float left = centred ? x - _detailFont.MeasureString(text).X / 2f : x;
+        _words.Add((text, left, y, colour, right));
     }
 }

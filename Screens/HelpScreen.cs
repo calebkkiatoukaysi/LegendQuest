@@ -17,10 +17,11 @@ namespace LegendQuest.Screens;
 /// <remarks>
 /// The tips are the manual. Every tip in TutorialCatalog is here under its topic, written once, so a
 /// tip you closed too fast or never saw (tips off) can always be found again, and the two never
-/// disagree. Pages are laid out when the screen opens: each topic's tips fill the left column, then
-/// the right, then go onto a new page if needed. The tab strip at the top jumps to a topic's first
-/// page; left/right (or Q/E, or the shoulder buttons) turn pages, wrapping around, and a new page
-/// fades in over the last. It's a popup over the pause menu, like the options.
+/// disagree. Pages are laid out when the screen opens: the controls take as many pages as they need,
+/// and each topic's tips fill the left column, then the right, then go onto a new page if needed.
+/// The tab strip at the top jumps to a topic's first page; left/right (or Q/E, or the shoulder
+/// buttons) turn pages, wrapping around, and a new page fades in over the last. It's a popup over
+/// the pause menu, like the options.
 /// </remarks>
 public class HelpScreen : MenuScreen
 {
@@ -48,13 +49,12 @@ public class HelpScreen : MenuScreen
     /// <summary>Gap between a tip's title and its keys when they share a row.</summary>
     private const float KeysBeside = Ui.Section;
 
-    /// <summary>X positions of the three control columns from the page's left edge, in screen pixels.</summary>
-    private const float KeysColumn = 440f;
-    private const float PadColumn = 880f;
+    /// <summary>X positions of the keys and gamepad columns from the page's left edge, in screen pixels. What a control does wraps to stay left of its keys.</summary>
+    private const float KeysColumn = 600f;
+    private const float PadColumn = 1000f;
 
-    /// <summary>Min and max gap between control rows, in screen pixels. The actual gap spreads the rows over the page.</summary>
-    private const float LeastControlGap = 2f;
-    private const float MostControlGap = 12f;
+    /// <summary>Gap between control rows, in screen pixels.</summary>
+    private const float ControlGap = Ui.Tight;
 
     private static readonly KeyHint[] Hints = { new("TURN THE PAGE", KeyCaps.Left, KeyCaps.Right), KeyHint.Back };
 
@@ -273,27 +273,46 @@ public class HelpScreen : MenuScreen
             _panelBounds.Width - Ui.Padding * 2, (int)(footer.Y - Ui.Section) - top);
     }
 
-    /// <summary>Lays out the controls page: actions down the left, their key caps, and the gamepad column, under headings, with rows spread down the page.</summary>
+    /// <summary>
+    /// Lays out the controls pages: what each control does down the left (wrapped if it's long), its key
+    /// caps, and the gamepad column, under headings. The controls that don't fit on one page go onto
+    /// the next, under the same headings.
+    /// </summary>
     private void LayOutControls()
     {
-        var words = new List<(string Text, Vector2 At, Color Colour)>();
-        var caps = new List<(IReadOnlyList<string> Keys, Vector2 At)>();
-
         float keysX = _page.Left + KeysColumn;
         float padX = _page.Left + PadColumn;
-        words.Add((KeyboardHeading, new Vector2(keysX, _page.Top), Palette.Note));
-        words.Add((PadHeading, new Vector2(padX, _page.Top), Palette.Note));
+        float line = _detailFont.LineSpacing;
 
-        float y = _page.Top + _detailFont.LineSpacing + TipGap;
-        float spare = _page.Bottom - y - Controls.Length * KeyCaps.Height;
-        float gap = MathHelper.Clamp(spare / Controls.Length, LeastControlGap, MostControlGap);
+        List<(string Text, Vector2 At, Color Colour)> words = null;
+        List<(IReadOnlyList<string> Keys, Vector2 At)> caps = null;
+        float y = 0f;
         foreach ((string what, string[] keys, string pad) in Controls)
         {
-            float textY = Text.CentredOn(_detailFont, y + KeyCaps.FaceMiddle);
-            words.Add((what.ToUpperInvariant(), new Vector2(_page.Left, textY), Palette.Bone));
-            caps.Add((keys, new Vector2(keysX, y)));
+            List<string> rows = Text.Wrap(what.ToUpperInvariant(), _detailFont, KeysColumn - Ui.Padding);
+            float height = MathF.Max(KeyCaps.Height, rows.Count * line);
+
+            // A new page, with its headings, at the start and whenever the next control won't fit.
+            if (words is null || y + height > _page.Bottom)
+            {
+                if (words is not null) AddPage(0, words, caps);
+                words = new List<(string Text, Vector2 At, Color Colour)>
+                {
+                    (KeyboardHeading, new Vector2(keysX, _page.Top), Palette.Trim),
+                    (PadHeading, new Vector2(padX, _page.Top), Palette.Trim),
+                };
+                caps = new List<(IReadOnlyList<string> Keys, Vector2 At)>();
+                y = _page.Top + line + TipGap;
+            }
+
+            // The caps and the gamepad's words sit level with the middle of what the control does.
+            float capsY = y + (height - KeyCaps.Height) / 2f;
+            float textY = Text.CentredOn(_detailFont, capsY + KeyCaps.FaceMiddle);
+            for (int i = 0; i < rows.Count; i++)
+                words.Add((rows[i], new Vector2(_page.Left, textY + (i - (rows.Count - 1) / 2f) * line), Palette.Bone));
+            caps.Add((keys, new Vector2(keysX, capsY)));
             if (pad.Length > 0) words.Add((pad.ToUpperInvariant(), new Vector2(padX, textY), Palette.Note));
-            y += KeyCaps.Height + gap;
+            y += height + ControlGap;
         }
 
         AddPage(0, words, caps);

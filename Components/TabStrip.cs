@@ -26,7 +26,7 @@ public class TabStrip
 
     /// <summary>Size of a tab's name as a fraction of the font, and the padding each side of the widest name when the tabs size themselves.</summary>
     private const float NameScale = 0.7f;
-    private const int NamePadding = 26;
+    private const int NamePadding = 34;
 
     /// <summary>The bar under the open tab: its gap below the plate, and how far it's inset from the plate's ends.</summary>
     private const int BarGap = 6;
@@ -59,7 +59,7 @@ public class TabStrip
     public IReadOnlyList<ButtonSprite> Plates => _tabs;
 
     /// <summary>Height of the strip on screen: a tab and the bar under it.</summary>
-    public static int Height => Ui.RowHeight + BarGap + Ui.Marker;
+    public const int Height = Ui.RowHeight + BarGap + Ui.Marker;
 
     /// <summary>Creates a strip.</summary>
     /// <param name="names">The tabs' names, left to right.</param>

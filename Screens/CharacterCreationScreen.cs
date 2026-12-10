@@ -103,7 +103,7 @@ public class CharacterCreationScreen : MenuScreen
     private static readonly float ButtonsY = OptionsPanel.Bottom - Ui.Padding - HintBar.Room - Ui.RowHeight / 2f;
 
     /// <summary>Size of the three buttons' labels, as a fraction of the font: the biggest that fits RANDOM, so they all match.</summary>
-    private const float SmallLabel = 0.6f;
+    private const float SmallLabel = 0.58f;
 
     /// <summary>Row intro animation when a tab opens: fade and rise duration, and rise distance.</summary>
     private const float RowsInSeconds = Ui.SwitchSeconds;
@@ -682,18 +682,15 @@ public class CharacterCreationScreen : MenuScreen
         if (_preview.DrawsArt)
         {
             float keys = _previewBar.Measure(preview);
-            Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(previewAt.X - keys / 2f), (int)previewAt.Y - 4, (int)keys, HintBar.Height + 8),
+            Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(previewAt.X - keys / 2f), (int)previewAt.Y - Ui.Small, (int)keys, HintBar.Height + Ui.Small * 2),
                 UnderThemEnds, Palette.Backing * alpha);
         }
         float scoresWidth = MathF.Min(NameCard.Width - SoulBoundInset * 2f, _detailFont.MeasureString(Scores()).X);
-        Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)scoresY - 4, (int)scoresWidth + 12, _detailFont.LineSpacing + 8),
+        // One backing behind both lines, tall enough that the words sit in its solid middle.
+        float wordsWidth = MathF.Max(scoresWidth, _soulBound ? _detailFont.MeasureString(SoulBoundLine).X : 0f);
+        float wordsHeight = _detailFont.LineSpacing + (_soulBound ? _detailFont.LineSpacing + 6f : 0f);
+        Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)scoresY - Ui.Small, (int)wordsWidth + 12, (int)wordsHeight + Ui.Small * 2),
             UnderThemEnds, Palette.Backing * alpha);
-        if (_soulBound)
-        {
-            float width = _detailFont.MeasureString(SoulBoundLine).X;
-            Text.DrawBacking(spriteBatch, _glow, new Rectangle((int)(NameCard.Left + SoulBoundInset) - 6, (int)lineY - 4, (int)width + 12, _detailFont.LineSpacing + 8),
-                UnderThemEnds, Palette.Backing * (0.8f * alpha));
-        }
         spriteBatch.End();
 
         // 4. The card with their face and the name box, the panel on the right, and everything pixel art
@@ -734,7 +731,7 @@ public class CharacterCreationScreen : MenuScreen
         _keys.DrawLetters(spriteBatch, nameKey, NameKeyAt(nameKey), alpha);
         Text.Draw(spriteBatch, _detailFont, "NAME", NameLabelAt.X, NameLabelAt.Y, Palette.Note * alpha, Palette.FormShadow * alpha);
         Text.Draw(spriteBatch, _detailFont, Summary(), NameBox.X + 2f, NameBox.Bottom + SummaryGap,
-            Palette.Bone * alpha, Palette.FormShadow * alpha, width: NameBox.Width);
+            Palette.Bone * alpha, Palette.FormShadow * alpha, width: NameBox.Width - Ui.Tight);
 
         // Under the card: their scores, and under those the Soul-Bound line.
         if (_soulBound)
