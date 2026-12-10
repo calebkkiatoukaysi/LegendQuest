@@ -130,12 +130,19 @@ KEY_RIM = 3
 #: too, as far as EYE_GROW picture pixels from it.
 EYE_COOL = (30, 0.3)
 EYE_GROW = 6
-#: The neck: how near the face's light colours it is painted (RGB distance), how far from the face it can
-#: start (picture pixels: the jaw's outline is between), and the most it can be against the head box:
-#: its longer side, its shorter side, its area.
-NECK_NEAR = 40.0
+#: The neck's colours against the face's two light tones: how much dimmer its red can be, how much less
+#: and more red over green, and how much less and more green over blue.
+NECK_DIM = 20
+NECK_WARM = (15, 45)
+NECK_YELLOW = (20, 25)
+#: How far from the face the neck can start (picture pixels: the jaw's outline is between), and the
+#: most it can be against the head box: along the body, across it, and its area.
 NECK_GAP = 6
-NECK_SIZE = (1.2, 0.85, 0.7)
+NECK_SIZE = (1.6, 0.9, 0.8)
+#: The red a face is shaded with: at least this red, this much over green and over blue. And how wide a
+#: gap in the skin (picture pixels, each side) a line of it can lie in.
+SKIN_RED = (140, 50, 40)
+SKIN_LINE = 4
 
 #: The grids, and which cell sets the scale.
 MOVES = ("stand", "breathe", "walk-a", "walk-b", "walk-c", "walk-d", "run", "talk")
@@ -953,48 +960,76 @@ def with_blush(skin, work, heads):
     return skin
 
 
+def red_shade(rgb):
+    """Where a picture is the red a face is shaded with: lips, an eyelid's crease, the chin's shadow on the neck."""
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    return (r >= SKIN_RED[0]) & (r - g >= SKIN_RED[1]) & (r - b >= SKIN_RED[2])
+
+
 def with_neck(painted, rgb, solid, lights, masks, placements, heads):
-    """The picture's skin with each figure's neck added. ChatGPT paints the neck a brighter peach than
-    the fixed tones, under the jaw's dark line, so the measured copy leaves it out and it stayed light
-    under a dark face. A patch in the face's own light colours within NECK_GAP pixels of the face is
-    neck, if it's small against the head: a fur collar or a pauldron in a skin colour is wider.
+    """The picture's skin with each figure's neck added. ChatGPT paints the neck a brighter, more orange
+    peach than the fixed tones, with the chin's red shadow across the top of it, under the jaw's dark
+    line. So the measured copy leaves it out, and it stayed light under a dark face. A patch of those
+    colours that starts within NECK_GAP pixels of the face is neck, if it's in line with the head and
+    small against it. Leather is the same kind of orange, so a patch that runs on into the armour is
+    too big and is left alone, as it was before.
     lights: the face's light colours as painted. heads: each figure's head box in its frame."""
     if not lights:
         return painted
-    near = np.zeros(solid.shape, bool)
-    for tone in lights:
-        near |= ((rgb - np.asarray(tone)) ** 2).sum(axis=-1) < NECK_NEAR ** 2
-    like = solid & near & ~painted
+    # The face's colours by how red they are over green and how green over blue. The lit neck is the
+    # same peach or a more orange one, and as bright: cream, gold and fur all fall outside.
+    warm = [float(t[0] - t[1]) for t in lights]
+    yellow = [float(t[1] - t[2]) for t in lights]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    lit = ((r >= min(float(t[0]) for t in lights) - NECK_DIM)
+           & (r - g >= min(warm) - NECK_WARM[0]) & (r - g <= max(warm) + NECK_WARM[1])
+           & (g - b >= min(yellow) - NECK_YELLOW[0]) & (g - b <= max(yellow) + NECK_YELLOW[1]))
+    like = solid & (lit | red_shade(rgb))
     out = painted.copy()
     for m, (_, _, per, left, top), (x, y, w, h) in zip(masks, placements, heads):
         bx0, by0, bx1, by1, sw, sh = shrunk(m, per)
         kx, ky = (bx1 - bx0) / sw, (by1 - by0) / sh
-        # The head box in the picture, a little wider, and the figure's own box to work in.
-        hx0, hy0 = int(bx0 + (x - left) * kx) - NECK_GAP, int(by0 + (y - top) * ky) - NECK_GAP
-        hx1, hy1 = int(bx0 + (x + w - left) * kx) + NECK_GAP, int(by0 + (y + h - top) * ky) + NECK_GAP
+        # The head box in the figure's own box of the picture.
+        hx0, hy0 = (x - left) * kx, (y - top) * ky
+        hx1, hy1 = (x + w - left) * kx, (y + h - top) * ky
         mine = (slice(by0, by1), slice(bx0, bx1))
-        face = np.zeros(solid.shape, bool)
-        face[max(0, hy0):max(0, hy1), max(0, hx0):max(0, hx1)] = True
-        face = (face & painted & m)[mine]
+        skin = (painted & m)[mine]
+        face = np.zeros(skin.shape, bool)
+        face[max(0, int(hy0) - NECK_GAP):max(0, int(hy1) + NECK_GAP), max(0, int(hx0) - NECK_GAP):max(0, int(hx1) + NECK_GAP)] = True
+        face &= skin
         if not face.any():
             continue
-        can = (like & m)[mine]
-        grown = ndi.binary_propagation(ndi.binary_dilation(face, iterations=NECK_GAP) & can, mask=can)
-        labels, n = ndi.label(grown)
-        long, short = max(w * kx, h * ky), min(w * kx, h * ky)
+        can = (like & m)[mine] & ~skin
+        labels, n = ndi.label(ndi.binary_propagation(ndi.binary_dilation(face, iterations=NECK_GAP) & can, mask=can))
+        # Along the body and across it: down and across standing, the other way lying down.
+        lying = bx1 - bx0 > by1 - by0
+        head_along, head_across = (hx1 - hx0, hy1 - hy0) if lying else (hy1 - hy0, hx1 - hx0)
         for i, sl in enumerate(ndi.find_objects(labels), start=1):
             tall, wide = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            along, across = (wide, tall) if lying else (tall, wide)
             one = labels[sl] == i
-            if max(tall, wide) <= NECK_SIZE[0] * long and min(tall, wide) <= NECK_SIZE[1] * short and one.sum() <= NECK_SIZE[2] * long * short:
+            # In line with the head: under it standing, beside it lying down.
+            middle = (sl[0].start + sl[0].stop) / 2 if lying else (sl[1].start + sl[1].stop) / 2
+            lo, hi = (hy0, hy1) if lying else (hx0, hx1)
+            if (lo <= middle <= hi and along <= NECK_SIZE[0] * head_along and across <= NECK_SIZE[1] * head_across
+                    and one.sum() <= NECK_SIZE[2] * head_along * head_across):
                 out[mine][sl] |= one
     return out
+
+
+def with_lines(painted, rgb, solid):
+    """The picture's skin with the red lines in it added: lips, an eyelid's crease, the warm line ChatGPT
+    paints under the jaw. They're skin in shadow, so they darken with a dark skin instead of staying
+    bright red on it. Only a red pixel with skin close on both sides counts (a gap in the skin that
+    closes up), so a red collar beside the neck keeps its colour."""
+    return painted | (ndi.binary_closing(painted, iterations=SKIN_LINE) & solid & red_shade(rgb))
 
 
 def soft_marks(work, measured, heads, sheets):
     """How much of each texel is skin, and how much is iris, 0 to 1. The skin is what the measured copy
     has in the fixed tones, and the blush. In the picture that's the warm pixels of those texels, and
     the warm pixels joined to them in the texels beside (an edge texel the copy took for outline can be
-    half skin), and the neck (with_neck). They're shrunk like the figures and weighed by light: a texel
+    half skin), the neck (with_neck) and the red lines (with_lines). They're shrunk like the figures and weighed by light: a texel
     half skin and half dark outline gets nearly all its light from the skin, so nearly all of it changes
     with the skin. The iris is the picture's eye pixels, only where eyes can be, weighed by area or by
     light, whichever is more, so no blue is left in a texel that's part eye white or part lash.
@@ -1017,6 +1052,7 @@ def soft_marks(work, measured, heads, sheets):
         painted = ndi.binary_propagation(to_picture(core[:, part], masks, placements) & warm,
                                          mask=to_picture(near[:, part], masks, placements) & warm)
         painted = with_neck(painted, rgb, alpha > 0, lights, masks, placements, heads[first:first + len(masks)])
+        painted = with_lines(painted, rgb, alpha > 0)
         # The iris as painted runs from navy to cyan. The eye marking only takes the blue, so the cool
         # pixels joined to it are taken in too, or the cyan part stays cyan in a brown eye.
         high, low = rgb.max(axis=-1), rgb.min(axis=-1)
