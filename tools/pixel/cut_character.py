@@ -57,7 +57,9 @@ its fixed tone) without being flattened.
 
 The head boxes, and which pixels are skin and iris, are still found on a hard-edged copy snapped to 64
 colours with the skin in the four exact tones (pixelate, snap_skin). That copy is only measured, never
-written, so the boxes are where they were before the sheets went full colour.
+written, so the boxes are where they were before the sheets went full colour. The marks add what the
+copy misses: the rest of a face painted off the tones, the neck, and the red lines a face is shaded
+with (with_blush, with_neck, with_lines). A bare hand the copy doesn't find is still not marked.
 
 A hero's head box is its biggest patch of the fixed skin tones; a hair layer's frames are cut with the
 same placement as the hero the template was made from, and the game moves each onto the head of
@@ -120,14 +122,12 @@ LUMA = np.array([0.299, 0.587, 0.114])
 #: (as a ratio, either way) a tone may be moved to land on its fixed colour.
 TONE_TEXELS = 40
 TONE_MOVE = 1.8
-#: How many times the blush rule runs: each pass takes in the warm pixels the last one closed round.
-BLUSH_PASSES = 3
 #: Texels with less light than this (0 to 255) carry no skin mark: too dark for the share to mean anything.
 MARK_DARK = 2.0
 #: How far in from the backdrop (picture pixels) a pixel can still be part backdrop.
 KEY_RIM = 3
-#: A cool pixel (blue over red by the first number, and this much saturated) joined to an iris is iris
-#: too, as far as EYE_GROW picture pixels from it.
+#: A cool pixel (blue over red by the first number, and this much saturated) within EYE_GROW picture
+#: pixels of an iris is iris too.
 EYE_COOL = (30, 0.3)
 EYE_GROW = 6
 #: The neck's colours against the face's two light tones: how much dimmer its red can be, how much less
@@ -941,23 +941,17 @@ def to_picture(texels, masks, placements):
 
 
 def with_blush(skin, work, heads):
-    """face_tones' rule on the full-colour strip: a warm texel in the head box that's mostly ringed by
-    skin is skin too (blush, a highlight), so it changes with the player's skin. A few passes, so a
-    patch of blush is taken in from its edge."""
+    """The measured skin with the rest of each face: in the head box, the warm texels joined to it.
+    That's the blush and the highlights, and on a hero ChatGPT painted warmer than the fixed tones, most
+    of the face: the measured copy only has the bits that happen to be near a tone, and the rest stayed
+    light on a dark hero. The jaw's dark line and the eyes aren't warm, so it stops at them."""
     fw = FRAME[0]
     rgb = work[..., :3].astype(int)
     warm = (work[..., 3] > 0) & skin_hue(rgb[..., 0], rgb[..., 1], rgb[..., 2])
     inside = np.zeros(skin.shape, bool)
     for f, (x, y, w, h) in enumerate(heads):
         inside[y:y + h, f * fw + x:f * fw + x + w] = True
-    skin = skin.copy()
-    for _ in range(BLUSH_PASSES):
-        around = ndi.convolve(skin.astype(int), np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]]), mode="constant")
-        more = warm & inside & ~skin & (around >= FACE_TONES_AROUND)
-        if not more.any():
-            break
-        skin |= more
-    return skin
+    return skin | ndi.binary_propagation(skin & inside, mask=(warm | skin) & inside)
 
 
 def red_shade(rgb):
@@ -1053,12 +1047,12 @@ def soft_marks(work, measured, heads, sheets):
                                          mask=to_picture(near[:, part], masks, placements) & warm)
         painted = with_neck(painted, rgb, alpha > 0, lights, masks, placements, heads[first:first + len(masks)])
         painted = with_lines(painted, rgb, alpha > 0)
-        # The iris as painted runs from navy to cyan. The eye marking only takes the blue, so the cool
-        # pixels joined to it are taken in too, or the cyan part stays cyan in a brown eye.
+        # The iris as painted runs from navy to cyan, with a cyan glint under the lash. The eye marking
+        # only takes the blue, so the cool pixels close by are taken in too, or they stay cyan in a brown eye.
         high, low = rgb.max(axis=-1), rgb.min(axis=-1)
         cool = (alpha > 0) & (rgb[..., 2] - rgb[..., 0] > EYE_COOL[0]) & (high - low > EYE_COOL[1] * high)
         eye = marks == len(SKIN)
-        eye = ndi.binary_dilation(eye, iterations=EYE_GROW, mask=cool | eye)
+        eye |= cool & ndi.binary_dilation(eye, iterations=EYE_GROW)
         light = clean[..., :3] @ LUMA
         got = carry(np.stack([light * painted, light * eye, light, alpha * eye, alpha], axis=-1), masks, placements)
         lit = got[..., 2] >= MARK_DARK
