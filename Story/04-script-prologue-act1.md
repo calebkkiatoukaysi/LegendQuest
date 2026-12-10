@@ -83,10 +83,10 @@ CORRA: Well. Now you've got each other.
 NARRATOR: At sixteen, under a red moon, you cut your palms with old Bram's gutting knife and shook on it.
 SB [sixteen, palm out]: Never leave the other behind.   [CALLBACK oath]
 ! sigil both on
-NARRATOR: The cuts healed into a mark. It's never faded.
+NARRATOR: The cuts healed into a mark. It's never faded.  ~ objective "Go forward to the bow of the Gull's Wager"
 ```
 
-Corra's first line says whose mother she is, and the first narrator line names the cove. Each answer gets one line of memory back before the red moon.
+Corra's first line says whose mother she is, and the first narrator line names the cove. Each answer gets one line of memory back before the red moon. The last line sets the first objective, so the deck has one under its name before the voyage scene starts.
 
 ### P-04 · The voyage
 

@@ -125,6 +125,7 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = Speakers.Narrator, Line = "The cuts healed into a mark. It's never faded.",
+                Effects = new[] { DialogueEffect.Objective("Go forward to the bow of the Gull's Wager") },
                 Cues = new[] { StageCue.Sigil("both", "on") },
                 Painting = "red-moon",
             },
