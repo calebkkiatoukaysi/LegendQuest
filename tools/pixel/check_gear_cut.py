@@ -167,8 +167,14 @@ def near(rgb, colour, within):
 
 
 def opaque_box(cell):
-    ys, xs = np.nonzero(cell[..., 3] > 0)
+    """The box of the texels at least half covered."""
+    ys, xs = np.nonzero(cell[..., 3] >= cc.SOLID)
     return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+
+
+def marked(marks, channel=0):
+    """Where a marks picture says skin (channel 0) or iris (2), at least half."""
+    return marks[..., channel] >= check_looks.MARKED
 
 
 def main():
@@ -287,7 +293,7 @@ def main():
         check("fight" in str(e), "three strike frames with no rod stop the cut, naming the sheet: %s" % e)
 
     # A look with only its walking sheet: the fight and bow frames are left empty.
-    strip, info = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
+    strip, _, info = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
     check(info["sheets"] == ["moves"] and info["frames"] == 24, "a walking-only look is 24 frames: %s" % info["sheets"])
     check(not strip[:, 8 * cc.FRAME[0]:, 3].any() and all(g is None for g in info["grips"][8:]),
           "its missing fight and bow sets are empty with no grips")
@@ -313,8 +319,8 @@ def main():
         disk(fight, cx + 40, top + 10, 20, cc.SKIN[0])
         rect(fight, cx + 30, top + 10, cx + 50, top + 140, cc.SKIN[1])
     save(fight, os.path.join(bad, "look-plate-male.fight.png"))
-    strip, info = cc.cut_look("look-plate-male", {"moves": os.path.join(bad, "look-plate-male.moves.png"),
-                                                  "fight": os.path.join(bad, "look-plate-male.fight.png")})
+    strip, _, info = cc.cut_look("look-plate-male", {"moves": os.path.join(bad, "look-plate-male.moves.png"),
+                                                     "fight": os.path.join(bad, "look-plate-male.fight.png")})
     per = TALL_SRC / (cc.STANDARD * cc.WORK)
     off = []
     for f, deg in enumerate(angles):
@@ -334,7 +340,8 @@ def main():
     head_x = cc.FEET[0]
     head_y = cc.FEET[1] - (FEET_SRC - (FEET_SRC - TALL_SRC + 40)) / per / cc.WORK
     # The fight sheet's drawn at the walking sheet's size, so its heads are where the walking ones are.
-    wrong = [(f, h) for f, h in enumerate(info["heads"][:16]) if f != 14 and abs(h[0] + h[2] / 2 - head_x) > 3 or abs(h[1] + h[3] / 2 - head_y) > 4]
+    wrong = [(f, h) for f, h in enumerate(info["heads"][:16])
+             if f != 14 and abs(h[0] + h[2] / 2 - head_x) > 3 * cc.DENSITY or abs(h[1] + h[3] / 2 - head_y) > 4 * cc.DENSITY]
     check(not wrong, "a fist raised against the head doesn't move the head box (head about %d, %.0f): %s"
           % (head_x, head_y, wrong))
 
@@ -368,23 +375,19 @@ def main():
             rod(img, cx + 70, top + 175, 60, gt.ROD)
         disk(img, cx - 70, top + 135, 6, gt.BADGE)
     save(img, os.path.join(bad, "look-robe-male.moves.png"))
-    strip, info = cc.cut_look("look-robe-male", {"moves": os.path.join(bad, "look-robe-male.moves.png")})
-    iris = ((strip[..., 0] == cc.IRIS[0]) & (strip[..., 1] == cc.IRIS[1]) & (strip[..., 2] == cc.IRIS[2])
-            & (strip[..., 3] > 0))
+    strip, marks, info = cc.cut_look("look-robe-male", {"moves": os.path.join(bad, "look-robe-male.moves.png")})
+    iris = marked(marks, 2)
     fw = cc.FRAME[0]
     eyes = [int(iris[:, f * fw:(f + 1) * fw].sum()) for f in range(8)]
     check(all(eyes), "small blue eyes in an off-tone face come through on every walking frame: %s" % eyes)
     picture, keyed, masks = cc.read_sheet(os.path.join(bad, "look-robe-male.moves.png"), 4, 2)
-    marks = cc.hero_marks(picture, keyed, masks)
-    gem = [int(marks[int(top) + 121, int(cx)]) for cx, top in
+    painted = cc.hero_marks(picture, keyed, masks)
+    gem = [int(painted[int(top) + 121, int(cx)]) for cx, top in
            (((f % 4 + 0.5) * CELL_W, (f // 4) * CELL_H + FEET_SRC - TALL_SRC) for f in range(8))]
     check(all(m != len(cc.SKIN) for m in gem), "a blue gem on the leather chest isn't marked as an eye: %s" % gem)
 
-    # The same hero's off-tone skin is snapped to the fixed tones where it joins the head or hands, and
-    # nothing else is.
-    exact = np.zeros(strip.shape[:2], bool)
-    for tone in cc.SKIN:
-        exact |= (strip[..., 0] == tone[0]) & (strip[..., 1] == tone[1]) & (strip[..., 2] == tone[2]) & (strip[..., 3] > 0)
+    # The same hero's off-tone skin is marked as skin where it joins the head or hands, and nothing else is.
+    exact = marked(marks)
 
     def texel(f, px, py):
         """A picture point of walking cell f in strip texels."""
@@ -393,7 +396,7 @@ def main():
                 int(round(cc.FEET[1] - (feet_ - py) / per / cc.WORK)))
 
     def share(f, px, py, r=2):
-        """How much of the texels round a picture point are in the fixed skin tones."""
+        """How much of the texels round a picture point are marked as skin."""
         x, y = texel(f, px, py)
         return float(exact[y - r:y + r + 1, x - r:x + r + 1].mean())
 
@@ -401,52 +404,52 @@ def main():
     missed = [(f, name) for f in range(8) for name, (dx, dy) in spots.items()
               if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy,
                        1 if name == "bare forearm" else 2) < 0.5]
-    check(not missed, "off-tone face, hands and a bare forearm are snapped to the fixed tones, the talk frame's "
+    check(not missed, "off-tone face, hands and a bare forearm are marked as skin, the talk frame's "
           "empty hand too: missed %s" % missed)
     leaked = [(f, name) for f in range(8) for name, (dx, dy) in
               {"bracer": (70, 140), "fur collar": (0, 88), "leather": (-30, 150)}.items()
               if share(f, (f % 4 + 0.5) * CELL_W + dx, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + dy, 1) > 0]
-    check(not leaked, "the tan bracer, fur collar and leather keep their colours: %s" % leaked)
+    check(not leaked, "the tan bracer, fur collar and leather aren't marked as skin: %s" % leaked)
+    # Its skin ends up on the fixed tones: the flat lit side of the face is one of them, not the painted peach.
+    face = [strip[texel(f, (f % 4 + 0.5) * CELL_W + 10, (f // 4) * CELL_H + FEET_SRC - TALL_SRC + 20)[::-1]][:3] for f in range(8)]
+    off = [(f, tuple(int(v) for v in c)) for f, c in enumerate(face)
+           if min(np.abs(c.astype(int) - np.array(tone)).max() for tone in cc.SKIN) > 6]
+    check(not off, "the warm peach face is moved onto a fixed tone: %s" % off)
     wide = [(f, h[2]) for f, h in enumerate(info["heads"][:8]) if h[2] > 80 / per / cc.WORK + 2]
     check(not wide, "the fur collar doesn't widen the head box: %s" % wide)
 
     # The look check passes that look, and fails it with its hands put back in the painted peach, or with
     # the talk frame's off hand on the other arm.
-    reasons, _ = check_looks.check(strip, info)
-    check(not reasons, "the look check passes the snapped look: %s" % reasons)
-    peach = strip.copy()
+    reasons, _ = check_looks.check(strip, marks, info)
+    check(not reasons, "the look check passes the marked look: %s" % reasons)
+    peach, unmarked = strip.copy(), marks.copy()
+    reach = check_looks.HAND_REACH
     for f in range(4):
         for point in (info["grips"][f], info["offhand"][f]):
             if point is not None:
                 x, y = f * fw + point[0], point[1]
-                hand = peach[y - 4:y + 5, x - 4:x + 5]
-                hand[cc.in_tones(hand, cc.SKIN)] = WARM[1] + (255,)
-    reasons, n = check_looks.check(peach, info)
-    check(any("hand" in r for r in reasons), "the look check fails hands left in the painted colour: %s" % n["hands"])
+                hand = (slice(y - reach, y + reach + 1), slice(x - reach, x + reach + 1))
+                peach[hand][marked(marks[hand])] = WARM[1] + (255,)
+                unmarked[hand] = 0
+    reasons, n = check_looks.check(peach, unmarked, info)
+    check(any("hand" in r for r in reasons), "the look check fails hands left out of the skin marks: %s" % n["hands"])
     jumped = dict(info, offhand=[list(o) if o else o for o in info["offhand"]])
     talk = cc.MOVES.index("talk")
     jumped["offhand"][talk][0] += 2 * cc.TALK_JUMP
-    reasons, _ = check_looks.check(strip, jumped)
+    reasons, _ = check_looks.check(strip, marks, jumped)
     check(any("talk" in r for r in reasons), "the look check fails a talk-frame off hand on the other arm: %s" % reasons)
 
     # A look already in the exact tones keeps its skin as it is, but its dark leather, which the skin
-    # marking takes for the deepest tone, joined to the neck, stops being skin.
-    snap = cc.snap_skin
-    cc.snap_skin = lambda strip_, *a, **k: strip_
-    try:
-        plain, _ = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
-    finally:
-        cc.snap_skin = snap
-    snapped, _ = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
-    lighter = np.zeros(plain.shape[:2], bool)
-    for tone in cc.SKIN[:3]:
-        lighter |= (plain[..., 0] == tone[0]) & (plain[..., 1] == tone[1]) & (plain[..., 2] == tone[2]) & (plain[..., 3] > 0)
-    check(lighter.any() and np.array_equal(plain[lighter], snapped[lighter]),
-          "a look already in the exact tones keeps its skin pixels as they are")
-    deepest = (snapped[..., 0] == cc.SKIN[-1][0]) & (snapped[..., 1] == cc.SKIN[-1][1]) & (snapped[..., 2] == cc.SKIN[-1][2])
+    # marking takes for the deepest tone, joined to the neck, isn't skin.
+    snapped, marks, _ = cc.cut_look("look-chain-male", {"moves": os.path.join(bad, "look-chain-male.moves.png")})
+    # The middle of the head, which is the lightest tone, and the neck under it, the next one.
+    head = snapped[int(round(cc.FEET[1] - 385 / per / cc.WORK)), cc.FEET[0] - 8:cc.FEET[0] + 8, :3].astype(int)
+    neck = snapped[int(round(cc.FEET[1] - 338 / per / cc.WORK)), cc.FEET[0] - 8:cc.FEET[0] + 8, :3].astype(int)
+    check(np.abs(head - np.array(cc.SKIN[0])).max() <= 3 and np.abs(neck - np.array(cc.SKIN[1])).max() <= 3,
+          "a look already in the exact tones keeps its skin colours as they are")
     x0 = int(round(cc.FEET[0] - 50 / per / cc.WORK))
-    body = deepest[int(round(cc.FEET[1] - 250 / per / cc.WORK)):int(round(cc.FEET[1] - 170 / per / cc.WORK)), x0:x0 + 10]
-    check(not body.any(), "dark leather the skin marking took for the deepest tone isn't skin (%d texels)" % body.sum())
+    body = marks[int(round(cc.FEET[1] - 250 / per / cc.WORK)):int(round(cc.FEET[1] - 170 / per / cc.WORK)), x0:x0 + 10, 0] > 0
+    check(not body.any(), "dark leather the skin marking took for the deepest tone isn't marked as skin (%d texels)" % body.sum())
 
     print("townsfolk")
     walker = manifest.get("sheets", {}).get("walker")
@@ -463,23 +466,25 @@ def main():
         pic = cc.sk.read_png(os.path.join(out, "weapon-%s.png" % shape))
         cw, ch = info["cell"]
         cells = [pic[:, i * cw:(i + 1) * cw] for i in range(gt.ANGLES)]
-        counts = [int((c[..., 3] > 0).sum()) for c in cells]
+        # How much is painted, soft edges counted by how solid they are: a thin blade covers a different
+        # number of texels at each angle, but the same area.
+        counts = [int(round(c[..., 3].sum() / 255.0)) for c in cells]
         check(info["angles"] == gt.ANGLES and pic.shape[1] == cw * gt.ANGLES and len(info["grips"]) == gt.ANGLES,
               "%s: 16 cells of %dx%d with a grip each" % (shape, cw, ch))
         check(all(abs(n - counts[0]) <= 0.15 * counts[0] for n in counts),
-              "%s: every rotation keeps its pixels within 15%% (%d to %d)" % (shape, min(counts), max(counts)))
+              "%s: every rotation keeps its painted area within 15%% (%d to %d)" % (shape, min(counts), max(counts)))
         if shape == "longsword":
             x0, y0, x1, y1 = opaque_box(cells[0])
-            check(abs((x1 - x0) - gt.WEAPONS["longsword"]) <= 1,
-                  "longsword is %d long, the table says %d" % (x1 - x0, gt.WEAPONS["longsword"]))
+            check(abs((x1 - x0) - gt.WEAPONS["longsword"] * cc.DENSITY) <= 1,
+                  "longsword is %d texels long, the table says %d art pixels" % (x1 - x0, gt.WEAPONS["longsword"]))
         if shape == "dagger":
             x0, y0, x1, y1 = opaque_box(cells[0])
             g = info["grips"][0]
-            check(abs(g[0] + 0.5 - x0) <= 1 and abs(g[1] + 0.5 - (y0 + y1) / 2) <= 1,
+            check(abs(g[0] + 0.5 - x0) <= cc.DENSITY and abs(g[1] + 0.5 - (y0 + y1) / 2) <= cc.DENSITY,
                   "a bar with its dot at the left: grip at angle 0 is its left end (%s, box %s)" % (g, (x0, y0, x1, y1)))
             x0, y0, x1, y1 = opaque_box(cells[4])
             g = info["grips"][4]
-            check(abs(g[0] + 0.5 - (x0 + x1) / 2) <= 1 and abs(g[1] + 0.5 - y0) <= 1,
+            check(abs(g[0] + 0.5 - (x0 + x1) / 2) <= cc.DENSITY and abs(g[1] + 0.5 - y0) <= cc.DENSITY,
                   "at 90 degrees the grip is the top end (%s, box %s)" % (g, (x0, y0, x1, y1)))
         left = near(pic[..., :3], gt.ROD, gt.MARKER_TOLERANCE) & (pic[..., 3] > 0)
         check(not left.any(), "%s: no cyan left" % shape)
@@ -499,7 +504,8 @@ def main():
         x0, y0, x1, y1 = opaque_box(pic)
         check(list(pic.shape[1::-1]) == info["cell"] and info["grip"] == [info["cell"][0] // 2, info["cell"][1] // 2],
               "%s shield: centred on its strap, grip %s in %s" % (shape, info["grip"], info["cell"]))
-        check(abs((y1 - y0) - gt.SHIELDS[shape]) <= 1, "%s shield is %d tall, the table says %d" % (shape, y1 - y0, gt.SHIELDS[shape]))
+        check(abs((y1 - y0) - gt.SHIELDS[shape] * cc.DENSITY) <= 1,
+              "%s shield is %d texels tall, the table says %d art pixels" % (shape, y1 - y0, gt.SHIELDS[shape]))
 
     print("helmets")
     helm = manifest.get("helms", {}).get("full-female")
@@ -511,7 +517,7 @@ def main():
         kept, stray, peach = [], 0, 0
         for f in range(16):
             frame = pic[:, f * cc.FRAME[0]:(f + 1) * cc.FRAME[0]]
-            solid = frame[..., 3] > 0
+            solid = frame[..., 3] >= cc.SOLID
             kept.append(int((solid & (near(frame[..., :3], helm_greys[0], 20) | near(frame[..., :3], helm_greys[1], 20))).sum()))
             x, y, w, h = meta["heads"][f]
             inside = np.zeros(solid.shape, bool)

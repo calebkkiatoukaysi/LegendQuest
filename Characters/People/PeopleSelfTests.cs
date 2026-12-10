@@ -102,6 +102,9 @@ public static partial class PeopleSelfTests
         Check("gear-report", GearReportNotes);
         Check("hair-keeps-face-clear", HairKeepsFaceClear);
         Check("hair-covers-crown", HairCoversCrown);
+        Check("marked-skin-keeps-shading", MarkedSkinKeepsShading);
+        Check("iris-keeps-shading", IrisKeepsShading);
+        Check("soft-edges-blend", SoftEdgesBlend);
 
         PeopleArt.InMemory.Clear();
         PeopleArt.ReadManifest(Path.Combine(AppContext.BaseDirectory, "Content", PeopleArt.Folder, "people.json"));
@@ -358,6 +361,9 @@ public static partial class PeopleSelfTests
             paint?.Invoke(pixels, w, f);
         }
         PeopleArt.InMemory[id] = (pixels, w);
+        // Its marks: the test skin and the test iris, wherever they're painted.
+        PeopleArt.InMemory.Remove(id + PeopleArt.MarksSuffix);
+        MarkPainted(id);
     }
 
     private static void Fill(Color[] pixels, int width, int f, int left, int top, int right, int bottom, Color colour)

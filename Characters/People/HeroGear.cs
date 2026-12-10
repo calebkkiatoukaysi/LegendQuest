@@ -139,7 +139,7 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
     private static int OffHandCell(Picture offHand, GripPoint? grip) =>
         offHand.Info.Grips.Length == 1 ? 0 : Nearest(grip?.Degrees ?? 90f, offHand.Info.Grips.Length);
 
-    /// <summary>Puts one cell of a picture on a frame with its grip point on a point. Behind, it only fills empty pixels.</summary>
+    /// <summary>Puts one cell of a picture on a frame with its grip point on a point. Behind, it only shows where the frame is clear. Soft edges blend.</summary>
     private static void Put(Color[] into, int width, Point frame, int f, Point at, Picture picture, int cell, bool behind)
     {
         Point size = picture.Info.Cell, grip = picture.Info.Grips[cell];
@@ -152,8 +152,8 @@ internal sealed record HeroGear(string Sheet, string Look, string Set, string We
                 int tx = at.X - grip.X + x, ty = at.Y - grip.Y + y;
                 if (tx < 0 || ty < 0 || tx >= frame.X || ty >= frame.Y) continue;
                 int i = ty * width + x0 + tx;
-                if (behind && into[i].A > 0) continue;
-                into[i] = c;
+                if (behind) into[i] = PeopleArt.Over(into[i], c);
+                else into[i] = c.A == 255 ? c : PeopleArt.Over(c, into[i]);
             }
     }
 }

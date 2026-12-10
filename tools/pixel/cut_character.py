@@ -16,17 +16,17 @@ The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's 
 - npcs/<id>.stand.png: 4 x 1 cells of 384 x 1024: stand, breathe (a blink), talk, step. A townsperson
   who walks about has npcs/<id>.moves.png instead, the 4 x 2 moves sheet (8 frames).
 - heroes/hero-<class>-<base>.moves.png and .fight.png: the player's and the Soul-Bound's class
-  sprites, bald, the skin in the four fixed tones and blue irises, which stay exact so the game can
-  recolour them (and the hair goes on top, below).
+  sprites, bald, the skin near the four fixed tones and blue irises, which the game recolours (and
+  the hair goes on top, below).
 - hero-hair/<style>-<base>.moves.png and .fight.png: a hairstyle painted in greys on the hair template
   this tool writes (hero-hair/templates/hero-head-<base>.<sheet>.png) once a base's first hero is cut.
-- looks/look-<look>-<base>.<moves|fight-one|fight-two|fight-bow>.png: an armour look (gear_table.py), bald
+- looks/look-<look>-<base>.<moves|fight|fight-bow>.png: an armour look (gear_table.py), bald
   like a hero, holding a cyan rod in the weapon hand and wearing a green badge on the off forearm. Cut
   to look-<look>-<base>.png, 24 frames (walking, then the fight and bow fight sets), with
   each frame's grip point and angle and off-hand point (docs/plans/gear-contract.md).
 - weapons/weapons-<n>.png: four weapons or shields, 2 x 2, cut by tools/pixel/cut_weapon.py.
-- helmets/helm-<kind>-<base>.moves.png and .fight.png: a helmet painted on the hair template, cut in
-  full colour and placed like the hair.
+- helmets/helm-<kind>-<base>.moves.png and .fight.png: a helmet painted on the hair template, placed
+  like the hair.
 - portrait-parts/*.png: the player's portrait layers (tools/pixel/cut_portrait_parts.py, run from here).
 - portraits/<id>.png: a new person's dialogue portrait, thirteen expressions on the 4 x 4 grid template;
   converted by tools/pixel/portrait_kit.py (run from here) into Content/Portraits/<id>.png like the cast's.
@@ -35,24 +35,34 @@ The pictures go under tools/source/pixel/sprites-v2/ with the names the brief's 
 sprites-v2 folder) and copies every picture under its tools/source/pixel/sprites-v2/ into the repo's
 before cutting, so one command brings a batch in.
 
-For each figure sheet it (the same way as tools/pixel/cut_creature.py):
+For each figure sheet it:
 
 1. takes the picture off its magenta and finds the figures, one per cell by where their middle is;
 2. sizes them all by the one scale that makes the standing figure the character's height: about
    100 art pixels for a grown-up (ImportedArt.RoomHeight, two room pixels to an art pixel) times their
    recipe's height (Content/Characters/Parts/parts.json: Brannock and Grell 0.85, Sera 1.04);
 3. stands each on the feet line, placed across as it was placed in its cell, so a lunge stays a lunge;
-4. cuts it down to one palette per character, at DENSITY texels to an art pixel (at 1, the majority
-   colour per cell the way the rooms are, tools/rooms/cut_pixel_room.py);
+4. shrinks it to DENSITY texels to an art pixel and keeps every colour and the soft edge the shrink
+   gives. Nothing is snapped to a palette, so the faces stay as ChatGPT painted them;
 5. writes Content/People/v2/<id>.png (a row of FRAME-sized frames facing right, moves then fight, or
    the four standing frames) and Content/People/v2/people.json, which the game reads
    (Characters/People/PeopleArt.cs): the frame, the feet, how many frames each sheet has, each hero
-   frame's head box and the exact skin and iris colours to recolour;
+   frame's head box and the skin tones and iris the game recolours from;
 6. rewrites its sections of Content/Content.mgcb and ASSETS.md (the sources' lines too).
+
+A hero or a look also gets <id>-marks.png, the same size: red is how much of a pixel is skin, blue how
+much is iris. The game recolours by those marks, so the painted shading, blush and eye stay and only
+their colour changes. The skin is moved onto the fixed tones on average (each shade's average lands on
+its fixed tone) without being flattened.
+
+The head boxes, and which pixels are skin and iris, are still found on a hard-edged copy snapped to 64
+colours with the skin in the four exact tones (pixelate, snap_skin). That copy is only measured, never
+written, so the boxes are where they were before the sheets went full colour.
 
 A hero's head box is its biggest patch of the fixed skin tones; a hair layer's frames are cut with the
 same placement as the hero the template was made from, and the game moves each onto the head of
-whichever class it's drawn on. Deterministic. Needs numpy, scipy and Pillow.
+whichever class it's drawn on. Hair is written in greys with soft edges, as light as it was painted.
+Deterministic. Needs numpy, scipy and Pillow.
 
 Written by Caleb Kiatoukaysi for Legend Quest.
 """
@@ -97,10 +107,35 @@ FEET = (72 * DENSITY, 140 * DENSITY)
 #: A grown-up's height in texels: ImportedArt.RoomHeight (196 room pixels).
 STANDARD = 98 * DENSITY
 #: Working pixels per texel. The cutter works at two pixels to an art pixel; pixelate only halves that
-#: (the majority vote) when a texel is an art pixel.
+#: (the majority vote) when a texel is an art pixel. The sheets that are written are the working
+#: strip itself, so they need DENSITY 2.
 WORK = ART // DENSITY
-#: Colours per character.
+#: Colours of the hard-edged copy the heads and skin are measured on.
 COLOURS = 30 if DENSITY == 1 else 64
+#: What a hero's or a look's marks picture is called after its sheet.
+MARKS = "-marks"
+#: Luma weights.
+LUMA = np.array([0.299, 0.587, 0.114])
+#: How many texels of a skin tone a sheet needs before that tone's average is trusted, and how far
+#: (as a ratio, either way) a tone may be moved to land on its fixed colour.
+TONE_TEXELS = 40
+TONE_MOVE = 1.8
+#: How many times the blush rule runs: each pass takes in the warm pixels the last one closed round.
+BLUSH_PASSES = 3
+#: Texels with less light than this (0 to 255) carry no skin mark: too dark for the share to mean anything.
+MARK_DARK = 2.0
+#: How far in from the backdrop (picture pixels) a pixel can still be part backdrop.
+KEY_RIM = 3
+#: A cool pixel (blue over red by the first number, and this much saturated) joined to an iris is iris
+#: too, as far as EYE_GROW picture pixels from it.
+EYE_COOL = (30, 0.3)
+EYE_GROW = 6
+#: The neck: how near the face's light colours it is painted (RGB distance), how far from the face it can
+#: start (picture pixels: the jaw's outline is between), and the most it can be against the head box:
+#: its longer side, its shorter side, its area.
+NECK_NEAR = 40.0
+NECK_GAP = 6
+NECK_SIZE = (1.2, 0.85, 0.7)
 
 #: The grids, and which cell sets the scale.
 MOVES = ("stand", "breathe", "walk-a", "walk-b", "walk-c", "walk-d", "run", "talk")
@@ -112,8 +147,6 @@ STAND = ("stand", "blink", "talk", "step")
 SKIN = [(0xF2, 0xC2, 0x9B), (0xD9, 0x9A, 0x6C), (0xB0, 0x6E, 0x4B), (0x7A, 0x45, 0x35)]
 IRIS = (0x3C, 0x78, 0xD2)
 NEAR_SKIN = 30.0
-#: The hair's greys, lightest first: what a painted grey is snapped to by its lightness.
-HAIR_GREYS = [(230, 230, 230), (190, 190, 194), (150, 150, 158), (110, 110, 120), (60, 60, 70)]
 
 #: The hair template's colours: the body flat grey, the bald head flat peach, on magenta.
 T_BODY = (128, 132, 150)
@@ -160,8 +193,6 @@ HEAD_ROUND = 3 * DENSITY
 TALK_JUMP = 12 * DENSITY
 #: How long a gap in the rod a fist makes (picture pixels; the brief's figures are about 400 tall).
 FIST_GAP = (8, 60)
-#: Colours per helmet.
-HELM_COLOURS = 12
 #: The kinds cut from gear pictures, and their people.json sections.
 GEAR_SECTIONS = ("looks", "weapons", "shields", "helms")
 
@@ -685,16 +716,21 @@ def snap_skin(strip, heads, grips, offhand, learn_from=None):
     return out
 
 
-def clean_iris(strip, heads, pal_fixed_from):
-    """The iris colour anywhere but where eyes are goes to the colour round it, so only eyes recolour. Eyes
-    sit in the head's upper part: the head box reaches down past the chin, where collars and gems are."""
+def eye_zone(shape, heads):
+    """Where eyes can be, as a mask over the strip: the head's upper part. The head box reaches down past
+    the chin, where collars and gems are."""
     fw = FRAME[0]
-    iris = in_tones(strip, [IRIS])
-    allowed = np.zeros(iris.shape, bool)
+    allowed = np.zeros(shape, bool)
     for f, (x, y, w, h) in enumerate(heads):
         m = 2 * DENSITY
         allowed[max(0, y - m):y + int(round(h * EYE_DEPTH)) + 1, f * fw + max(0, x - m):f * fw + x + w + m] = True
-    stray = iris & ~allowed
+    return allowed
+
+
+def clean_iris(strip, heads, pal_fixed_from):
+    """The iris colour anywhere but where eyes are goes to the colour round it, so only eyes recolour."""
+    iris = in_tones(strip, [IRIS])
+    stray = iris & ~eye_zone(iris.shape, heads)
     if stray.any():
         # Each stray takes the nearest colour of a pixel that isn't one.
         keep = ~iris & (strip[..., 3] > 0)
@@ -840,8 +876,200 @@ def eyes_of(rgb, where):
     return eyes
 
 
+# --------------------------------------------------------------------------- #
+# What's written: the painting in full colour, and a hero's marks
+# --------------------------------------------------------------------------- #
+
+def off_backdrop(keyed):
+    """The keyed picture with the backdrop's pink taken out of its rim: float, premultiplied. key_out
+    cuts a hard edge, and the pixels along it can still be part magenta (a pink spot in a gap between
+    hair and cheek). A rim pixel that's pinker than the least pink pixel near it is that much backdrop,
+    so that much magenta comes out of its colour and off its alpha. A purple cloak keeps its purple:
+    everything near its edge is as purple."""
+    rgb = keyed[..., :3].astype(np.float64)
+    solid = keyed[..., 3] > 0
+    spill = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    rim = solid & (ndi.distance_transform_edt(solid) <= KEY_RIM)
+    least = np.maximum(ndi.minimum_filter(np.where(solid, spill, 255.0), size=2 * KEY_RIM + 1), 0.0)
+    share = np.where(rim, np.clip((spill - least) / np.maximum(255.0 - least, 1.0), 0.0, 1.0), 0.0)
+    keep = 1.0 - share
+    clean = np.clip((rgb - share[..., None] * np.array(T_KEY, np.float64)) / np.maximum(keep, 0.05)[..., None], 0.0, 255.0)
+    alpha = keyed[..., 3] * keep
+    return np.concatenate([clean * (alpha / 255.0)[..., None], alpha[..., None]], axis=-1)
+
+
+def shrunk(m, per):
+    """A figure's box in the picture and its size on the strip, the way place sizes it."""
+    bx0, by0, bx1, by1 = box(m)
+    return bx0, by0, bx1, by1, max(2, int(round((bx1 - bx0) / per))), max(2, int(round((by1 - by0) / per)))
+
+
+def carry(layer, masks, placements):
+    """A layer over the picture (float, a value or more per pixel) shrunk onto the strip the way place
+    shrinks the figures, so each texel gets what its pixels had."""
+    fw, fh = FRAME
+    strip = np.zeros((fh, fw * len(masks), layer.shape[2]), np.float64)
+    for f, (m, (_, _, per, left, top)) in enumerate(zip(masks, placements)):
+        bx0, by0, bx1, by1, sw, sh = shrunk(m, per)
+        small = sk.resize(layer[by0:by1, bx0:bx1] * m[by0:by1, bx0:bx1, None], sw, sh)
+        x0, y0 = max(0, left), max(0, top)
+        x1, y1 = min(fw, left + sw), min(fh, top + sh)
+        if x1 > x0 and y1 > y0:
+            strip[y0:y1, f * fw + x0:f * fw + x1] = small[y0 - top:y1 - top, x0 - left:x1 - left]
+    return strip
+
+
+def to_picture(texels, masks, placements):
+    """A mask over the strip as a mask over the picture: each of a figure's pixels takes its texel's."""
+    fw, fh = FRAME
+    out = np.zeros(masks[0].shape, bool)
+    for f, (m, (_, _, per, left, top)) in enumerate(zip(masks, placements)):
+        bx0, by0, bx1, by1, sw, sh = shrunk(m, per)
+        xs = left + np.minimum((np.arange(bx1 - bx0) + 0.5) * sw / (bx1 - bx0), sw - 1).astype(int)
+        ys = top + np.minimum((np.arange(by1 - by0) + 0.5) * sh / (by1 - by0), sh - 1).astype(int)
+        inside = ((ys >= 0) & (ys < fh))[:, None] & ((xs >= 0) & (xs < fw))[None, :]
+        part = texels[:, f * fw:(f + 1) * fw][np.ix_(np.clip(ys, 0, fh - 1), np.clip(xs, 0, fw - 1))]
+        out[by0:by1, bx0:bx1] |= part & inside & m[by0:by1, bx0:bx1]
+    return out
+
+
+def with_blush(skin, work, heads):
+    """face_tones' rule on the full-colour strip: a warm texel in the head box that's mostly ringed by
+    skin is skin too (blush, a highlight), so it changes with the player's skin. A few passes, so a
+    patch of blush is taken in from its edge."""
+    fw = FRAME[0]
+    rgb = work[..., :3].astype(int)
+    warm = (work[..., 3] > 0) & skin_hue(rgb[..., 0], rgb[..., 1], rgb[..., 2])
+    inside = np.zeros(skin.shape, bool)
+    for f, (x, y, w, h) in enumerate(heads):
+        inside[y:y + h, f * fw + x:f * fw + x + w] = True
+    skin = skin.copy()
+    for _ in range(BLUSH_PASSES):
+        around = ndi.convolve(skin.astype(int), np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]]), mode="constant")
+        more = warm & inside & ~skin & (around >= FACE_TONES_AROUND)
+        if not more.any():
+            break
+        skin |= more
+    return skin
+
+
+def with_neck(painted, rgb, solid, lights, masks, placements, heads):
+    """The picture's skin with each figure's neck added. ChatGPT paints the neck a brighter peach than
+    the fixed tones, under the jaw's dark line, so the measured copy leaves it out and it stayed light
+    under a dark face. A patch in the face's own light colours within NECK_GAP pixels of the face is
+    neck, if it's small against the head: a fur collar or a pauldron in a skin colour is wider.
+    lights: the face's light colours as painted. heads: each figure's head box in its frame."""
+    if not lights:
+        return painted
+    near = np.zeros(solid.shape, bool)
+    for tone in lights:
+        near |= ((rgb - np.asarray(tone)) ** 2).sum(axis=-1) < NECK_NEAR ** 2
+    like = solid & near & ~painted
+    out = painted.copy()
+    for m, (_, _, per, left, top), (x, y, w, h) in zip(masks, placements, heads):
+        bx0, by0, bx1, by1, sw, sh = shrunk(m, per)
+        kx, ky = (bx1 - bx0) / sw, (by1 - by0) / sh
+        # The head box in the picture, a little wider, and the figure's own box to work in.
+        hx0, hy0 = int(bx0 + (x - left) * kx) - NECK_GAP, int(by0 + (y - top) * ky) - NECK_GAP
+        hx1, hy1 = int(bx0 + (x + w - left) * kx) + NECK_GAP, int(by0 + (y + h - top) * ky) + NECK_GAP
+        mine = (slice(by0, by1), slice(bx0, bx1))
+        face = np.zeros(solid.shape, bool)
+        face[max(0, hy0):max(0, hy1), max(0, hx0):max(0, hx1)] = True
+        face = (face & painted & m)[mine]
+        if not face.any():
+            continue
+        can = (like & m)[mine]
+        grown = ndi.binary_propagation(ndi.binary_dilation(face, iterations=NECK_GAP) & can, mask=can)
+        labels, n = ndi.label(grown)
+        long, short = max(w * kx, h * ky), min(w * kx, h * ky)
+        for i, sl in enumerate(ndi.find_objects(labels), start=1):
+            tall, wide = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            one = labels[sl] == i
+            if max(tall, wide) <= NECK_SIZE[0] * long and min(tall, wide) <= NECK_SIZE[1] * short and one.sum() <= NECK_SIZE[2] * long * short:
+                out[mine][sl] |= one
+    return out
+
+
+def soft_marks(work, measured, heads, sheets):
+    """How much of each texel is skin, and how much is iris, 0 to 1. The skin is what the measured copy
+    has in the fixed tones, and the blush. In the picture that's the warm pixels of those texels, and
+    the warm pixels joined to them in the texels beside (an edge texel the copy took for outline can be
+    half skin), and the neck (with_neck). They're shrunk like the figures and weighed by light: a texel
+    half skin and half dark outline gets nearly all its light from the skin, so nearly all of it changes
+    with the skin. The iris is the picture's eye pixels, only where eyes can be, weighed by area or by
+    light, whichever is more, so no blue is left in a texel that's part eye white or part lash.
+    sheets: (first frame, the picture off its backdrop, its marks, figure masks, placements) for each picture."""
+    fw = FRAME[0]
+    core = with_blush(in_tones(measured, SKIN), work, heads)
+    near = ndi.binary_dilation(core, structure=np.ones((3, 3), bool))
+    # The face's two light tones as this sheet paints them.
+    lights = []
+    for tone in SKIN[:2]:
+        band = in_tones(measured, [tone]) & (work[..., 3] == 255)
+        if band.sum() >= TONE_TEXELS:
+            lights.append(work[..., :3][band].astype(np.float64).mean(axis=0))
+    skin, iris = np.zeros(core.shape), np.zeros(core.shape)
+    for first, clean, marks, masks, placements in sheets:
+        part = slice(first * fw, (first + len(masks)) * fw)
+        alpha = clean[..., 3] / 255.0
+        rgb = (clean[..., :3] / np.maximum(alpha, 1e-6)[..., None]).astype(int)
+        warm = (alpha > 0) & (((marks >= 0) & (marks < len(SKIN))) | skin_hue(rgb[..., 0], rgb[..., 1], rgb[..., 2]))
+        painted = ndi.binary_propagation(to_picture(core[:, part], masks, placements) & warm,
+                                         mask=to_picture(near[:, part], masks, placements) & warm)
+        painted = with_neck(painted, rgb, alpha > 0, lights, masks, placements, heads[first:first + len(masks)])
+        # The iris as painted runs from navy to cyan. The eye marking only takes the blue, so the cool
+        # pixels joined to it are taken in too, or the cyan part stays cyan in a brown eye.
+        high, low = rgb.max(axis=-1), rgb.min(axis=-1)
+        cool = (alpha > 0) & (rgb[..., 2] - rgb[..., 0] > EYE_COOL[0]) & (high - low > EYE_COOL[1] * high)
+        eye = marks == len(SKIN)
+        eye = ndi.binary_dilation(eye, iterations=EYE_GROW, mask=cool | eye)
+        light = clean[..., :3] @ LUMA
+        got = carry(np.stack([light * painted, light * eye, light, alpha * eye, alpha], axis=-1), masks, placements)
+        lit = got[..., 2] >= MARK_DARK
+        skin[:, part] = np.where(lit, got[..., 0] / np.maximum(got[..., 2], MARK_DARK), 0.0)
+        iris[:, part] = np.maximum(np.where(lit, got[..., 1] / np.maximum(got[..., 2], MARK_DARK), 0.0),
+                                   np.where(got[..., 4] > 0.02, got[..., 3] / np.maximum(got[..., 4], 0.02), 0.0))
+    solid = work[..., 3] > 0
+    skin = np.where(solid, np.clip(skin, 0.0, 1.0), 0.0)
+    iris = np.where(solid & eye_zone(solid.shape, heads), np.clip(iris, 0.0, 1.0), 0.0)
+    return skin, iris
+
+
+def even_skin(work, measured, skin):
+    """The painted skin moved onto the fixed tones without flattening it. The measured copy says which
+    texels are which tone; each tone's average painted colour is moved onto its fixed colour, and the
+    colours between go along with it by how light they are. So a look ChatGPT painted warmer than the
+    fixed tones ends up on them, like the others, and the game's skin colours come out right. Only as
+    much as a texel is skin."""
+    rgb = work[..., :3].astype(np.float64)
+    nodes = []
+    for tone in SKIN:
+        band = in_tones(measured, [tone]) & (work[..., 3] == 255) & (skin > 0.9)
+        if band.sum() >= TONE_TEXELS:
+            mean = rgb[band].mean(axis=0)
+            nodes.append((float(mean @ LUMA), np.clip(np.array(tone) / np.maximum(mean, 1.0), 1 / TONE_MOVE, TONE_MOVE)))
+    if not nodes:
+        return work
+    nodes.sort(key=lambda n: n[0])
+    light = rgb @ LUMA
+    ratio = np.stack([np.interp(light, [n[0] for n in nodes], [n[1][c] for n in nodes]) for c in range(3)], axis=-1)
+    out = work.copy()
+    out[..., :3] = np.clip(np.rint(rgb * (1 + skin[..., None] * (ratio - 1))), 0, 255).astype(np.uint8)
+    return out
+
+
+def marks_picture(skin, iris):
+    """The marks as a picture: red is the skin's share of a texel, blue the iris's."""
+    out = np.zeros(skin.shape + (4,), np.uint8)
+    out[..., 0] = np.rint(skin * 255)
+    out[..., 2] = np.rint(iris * 255)
+    out[..., 3] = np.where((out[..., 0] > 0) | (out[..., 2] > 0), 255, 0)
+    return out
+
+
 def cut_figure(ident, paths, kind, table):
-    """A character's strip of frames facing right: (rgba, frames, info for people.json, placements)."""
+    """A character's strip of frames facing right: (rgba, frames, info for people.json, placements, and
+    a hero's marks picture)."""
     tall = height_of(ident, table)
     hero = kind == "heroes"
     sheets = []
@@ -860,33 +1088,41 @@ def cut_figure(ident, paths, kind, table):
     ref_name, _, _, ref_masks, _, _ = read[0]
     x0, y0, x1, y1 = box(ref_masks[0])
     per = (y1 - y0) / (tall * WORK) * (0.95 if ref_name == "fight" else 1.0)
-    strips, marks, placements = [], [], {}
+    strips, marks, placements, drawn, painted = [], [], {}, [], []
     for name, picture, keyed, masks, cols, rows in read:
         sheet_per = per
         if name == "fight" and ref_name == "moves":
             sheet_per = per * fight_scale(ref_masks, masks)
         m = hero_marks(picture, keyed, masks) if hero else None
         work, marked, place_list = place(keyed, masks, sheet_per, cols, rows, m)
+        clean = off_backdrop(keyed)
+        drawn.append((sum(s.shape[1] for s in strips) // FRAME[0], clean, m, masks, place_list))
+        painted.append(carry(clean, masks, place_list))
         strips.append(work)
         marks.append(marked)
         placements[name] = place_list
+    # The painting as it's written: every colour, soft edges.
+    sheet = sk.unpremultiply(np.concatenate(painted, axis=1))
+    frames = sheet.shape[1] // FRAME[0]
+    info = {"frames": frames, "sheets": [name for name, *_ in read], "height": tall}
+    if not hero:
+        return sheet, frames, info, placements, None
+    # A hero's heads, skin and eyes are measured on a hard-edged copy in 64 colours and the exact tones.
     work = np.concatenate(strips, axis=1)
     marked = np.concatenate(marks, axis=1)
-    fixed = SKIN + [IRIS] if hero else ()
-    strip = pixelate(work, COLOURS, fixed, marked if hero else None, wins=(len(SKIN),) if hero else ())
-    frames = strip.shape[1] // FRAME[0]
-    info = {"frames": frames, "sheets": [name for name, *_ in read], "height": tall}
-    if hero:
-        # The heads come from the plain cut, so the softer faces don't move them (the hair sits by them).
-        heads = frame_heads(strip, frames)
-        strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),), soft=face_area(strip, heads))
-        strip = clean_iris(strip, heads, None)
-        if DENSITY == 1:
-            strip = small_eyes(strip, heads)
-        info["heads"] = heads
-        info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
-        info["eyes"] = ["%02x%02x%02x" % IRIS]
-    return strip, frames, info, placements
+    fixed = SKIN + [IRIS]
+    strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),))
+    # The heads come from the plain cut, so the softer faces don't move them (the hair sits by them).
+    heads = frame_heads(strip, frames)
+    strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),), soft=face_area(strip, heads))
+    strip = clean_iris(strip, heads, None)
+    if DENSITY == 1:
+        strip = small_eyes(strip, heads)
+    info["heads"] = heads
+    info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
+    info["eyes"] = ["%02x%02x%02x" % IRIS]
+    skin, iris = soft_marks(sheet, strip, heads, drawn)
+    return even_skin(sheet, strip, skin), frames, info, placements, marks_picture(skin, iris)
 
 
 # --------------------------------------------------------------------------- #
@@ -1003,8 +1239,8 @@ def to_frame(point, placement):
 
 def cut_look(ident, paths):
     """An armour look's 24-frame strip (walking, then the fight and bow fight sets; a set
-    that isn't painted is left empty) and its people.json entry: the hero's heads, skin and eyes, and
-    each frame's grip and off-hand point."""
+    that isn't painted is left empty), its marks picture, and its people.json entry: the hero's heads,
+    skin and eyes, and each frame's grip and off-hand point."""
     read = {}
     for sheet in gt.LOOK_SHEETS:
         if sheet not in paths:
@@ -1025,10 +1261,11 @@ def cut_look(ident, paths):
     x0, y0, x1, y1 = box(read[ref][1][0])
     per = (y1 - y0) / (STANDARD * WORK) * (1.0 if ref == "moves" else 0.95)
     fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
-    strips, marks_all, grips_out, offhand = [], [], [], []
+    strips, marks_all, grips_out, offhand, drawn, painted = [], [], [], [], [], []
     for sheet in gt.LOOK_SHEETS:
         if sheet not in read:
             strips.append(np.zeros((fh, fw * 8, 4), np.uint8))
+            painted.append(np.zeros((fh, fw * 8, 4), np.float64))
             marks_all.append(np.full((fh, fw * 8), -1, np.int32))
             grips_out += [None] * 8
             offhand += [None] * 8
@@ -1038,6 +1275,9 @@ def cut_look(ident, paths):
         if sheet != "moves" and ref == "moves":
             sheet_per = per * fight_scale(read["moves"][1], masks)
         work, marked, placements = place(keyed, masks, sheet_per, 4, 2, marks)
+        clean = off_backdrop(keyed)
+        drawn.append((8 * len(strips), clean, marks, masks, placements))
+        painted.append(carry(clean, masks, placements))
         strips.append(work)
         marks_all.append(marked)
         for f in range(8):
@@ -1057,6 +1297,7 @@ def cut_look(ident, paths):
             walking = [o[0] for o in offhand[-8:-2] if o is not None]
             if talk is not None and walking and abs(talk[0] - float(np.median(walking))) > TALK_JUMP:
                 offhand[-8 + MOVES.index("talk")] = list(offhand[-8]) if offhand[-8] is not None else None
+    # The hard-edged copy the heads, skin and eyes are measured on.
     work = np.concatenate(strips, axis=1)
     marked = np.concatenate(marks_all, axis=1)
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),))
@@ -1077,7 +1318,9 @@ def cut_look(ident, paths):
     info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
             "grips": grips_out, "offhand": offhand}
-    return strip, info
+    sheet = sk.unpremultiply(np.concatenate(painted, axis=1))
+    skin, iris = soft_marks(sheet, strip, heads, drawn)
+    return even_skin(sheet, strip, skin), marks_picture(skin, iris), info
 
 
 # --------------------------------------------------------------------------- #
@@ -1183,7 +1426,8 @@ def hair_mask(rgb, template):
 
 
 def cut_hair(style, base, paths):
-    """A hairstyle's strip of frames (greys only) placed as the template's hero's, or None."""
+    """A hairstyle's strip of frames placed as the template's hero's, or None. Greys only, each pixel as
+    light as it was painted, with soft edges: the game tints a grey by its lightness."""
     folder = os.path.join(SOURCES, "hero-hair", "templates")
     meta_path = os.path.join(folder, "hero-head-%s.json" % base)
     if not os.path.isfile(meta_path):
@@ -1191,14 +1435,13 @@ def cut_hair(style, base, paths):
     with open(meta_path, encoding="utf-8") as f:
         meta = json.load(f)
     fw, fh = FRAME[0] * WORK, FRAME[1] * WORK
-    strips, marks = [], []
+    strips = []
     for sheet in ("moves", "fight"):
         if sheet not in meta["placements"]:
             continue
         template_path = os.path.join(folder, "hero-head-%s.%s.png" % (base, sheet))
         n = len(meta["placements"][sheet])
         strip = np.zeros((fh, fw * n, 4), np.float64)
-        marked = np.full((fh, fw * n), -1, np.int32)
         if sheet in paths:
             picture = sk.read_png(paths[sheet])
             if picture.shape[:2] != (1024, 1536):
@@ -1207,8 +1450,6 @@ def cut_hair(style, base, paths):
             rgb = picture[..., :3].astype(int)
             hair = hair_mask(rgb, template)
             light = rgb.mean(axis=2)
-            levels = np.array([np.mean(g) for g in HAIR_GREYS])
-            level = np.abs(light[..., None] - levels[None, None, :]).argmin(axis=-1)
             h, w = hair.shape
             for f, (bx0, by0, per, left, top) in enumerate(meta["placements"][sheet]):
                 cx0, cy0 = int((f % 4) * w / 4), int((f // 4) * h / 2)
@@ -1220,27 +1461,17 @@ def cut_hair(style, base, paths):
                 hx0, hy0, hx1, hy1 = box(mine)
                 one = np.zeros((hy1 - hy0, hx1 - hx0, 4), np.float64)
                 sub = mine[hy0:hy1, hx0:hx1]
-                one[sub, :3] = np.array(HAIR_GREYS, np.float64)[level[hy0:hy1, hx0:hx1][sub]]
+                one[sub, :3] = light[hy0:hy1, hx0:hx1][sub][:, None]
                 one[sub, 3] = 255
                 sw, sh = max(1, int(round((hx1 - hx0) / per))), max(1, int(round((hy1 - hy0) / per)))
                 small = sk.resize(sk.premultiply(one), sw, sh)
                 x = int(round(left + (hx0 - bx0) / per))
                 y = int(round(top + (hy0 - by0) / per))
                 sk.over(strip[:, f * fw:(f + 1) * fw], small, x, y)
-                ys = np.clip(((np.arange(sh) + 0.5) * per).astype(int), 0, hy1 - hy0 - 1)
-                xs = np.clip(((np.arange(sw) + 0.5) * per).astype(int), 0, hx1 - hx0 - 1)
-                lv = np.where(sub, level[hy0:hy1, hx0:hx1], -1)[np.ix_(ys, xs)]
-                X0, Y0, X1, Y1 = max(0, x), max(0, y), min(fw, x + sw), min(fh, y + sh)
-                if X1 > X0 and Y1 > Y0:
-                    marked[Y0:Y1, f * fw + X0:f * fw + X1] = np.maximum(
-                        marked[Y0:Y1, f * fw + X0:f * fw + X1], lv[Y0 - y:Y1 - y, X0 - x:X1 - x])
         strips.append(sk.unpremultiply(strip))
-        marks.append(marked)
     if not strips:
         return None
-    work = np.concatenate(strips, axis=1)
-    marked = np.concatenate(marks, axis=1)
-    out = pixelate(work, len(HAIR_GREYS), HAIR_GREYS, marked)
+    out = np.concatenate(strips, axis=1)
     frames = out.shape[1] // FRAME[0]
     return out, {"frames": frames, "hero": meta["hero"], "heads": meta["heads"]}
 
@@ -1323,7 +1554,7 @@ def cut_helmet(ident, paths):
         strips.append(sk.unpremultiply(strip))
     if not strips:
         return None
-    out = pixelate(np.concatenate(strips, axis=1), HELM_COLOURS)
+    out = np.concatenate(strips, axis=1)
     frames = out.shape[1] // FRAME[0]
     return out, {"frames": frames, "hero": meta["hero"], "heads": meta["heads"], "covers_hair": gt.HELMS[kind]}
 
@@ -1395,9 +1626,13 @@ def register(out):
              "Each character's own sprite, painted whole by ChatGPT in the style of their dialogue portrait "
              "(docs/characters-for-ChatGPT.md), %s, made in ChatGPT with built-in image generation; cut by "
              "tools/pixel/cut_character.py (keyed off magenta, scaled by the standing figure to the character's "
-             "height, stood on the feet line, made pixel art at one texel to an art pixel). Released for Legend "
-             "Quest by its owner." % sk.SUPPLIED, ""]
+             "height, stood on the feet line, shrunk to two texels to an art pixel in full colour with soft "
+             "edges). Released for Legend Quest by its owner." % sk.SUPPLIED, ""]
         for name in pngs:
+            if name.endswith(MARKS + ".png"):
+                a.append("Content/People/v2/%s - where the skin (red) and the iris (blue) are on %s, for recolouring; "
+                         "written with it by tools/pixel/cut_character.py." % (name, name.replace(MARKS, "")))
+                continue
             a.append("Content/People/v2/%s - built by tools/pixel/cut_character.py or tools/pixel/cut_portrait_parts.py "
                      "from the pictures in tools/source/pixel/sprites-v2 named for it." % name)
         if os.path.isfile(manifest):
@@ -1501,8 +1736,9 @@ def main(argv=None):
                 print("%-28s helmet, %d frames" % (ident, info["frames"]))
                 continue
             if kind == "looks":
-                strip, info = cut_look(ident, paths)
+                strip, marks, info = cut_look(ident, paths)
                 sk.write_png(os.path.join(args.out, ident + ".png"), strip)
+                sk.write_png(os.path.join(args.out, ident + MARKS + ".png"), marks)
                 gear["looks"][ident[len("look-"):]] = info
                 print("%-28s look, %d frames (%s), grips %d/%d, off hand %d/%d"
                       % (ident, info["frames"], ", ".join(info["sheets"]), sum(g is not None for g in info["grips"]),
@@ -1518,8 +1754,10 @@ def main(argv=None):
                 if problems:
                     raise Problem("; ".join(problems))
                 continue
-            strip, frames, info, placements = cut_figure(ident, paths, kind, table)
+            strip, frames, info, placements, marks = cut_figure(ident, paths, kind, table)
             sk.write_png(os.path.join(args.out, ident + ".png"), strip)
+            if marks is not None:
+                sk.write_png(os.path.join(args.out, ident + MARKS + ".png"), marks)
             info["kind"] = kind[:-1] if kind != "npcs" else "npc"
             sheets[ident] = info
             print("%-28s %2d frames, %d texels tall" % (ident, frames, info["height"]))

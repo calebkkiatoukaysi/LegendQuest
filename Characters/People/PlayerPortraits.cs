@@ -304,7 +304,7 @@ public static class PlayerPortraits
         Color[] pixels = (Color[])from.Clone();
         Color[] fixedSkin = parts.TryGetProperty("skin", out JsonElement s) ? PeopleArt.Colours(s) : null;
         Color[] fixedEyes = parts.TryGetProperty("eyes", out JsonElement e) ? PeopleArt.Colours(e) : null;
-        PeopleArt.Recolour(pixels, fixedSkin, recipe.Skin, fixedEyes, recipe.Eyes);
+        PeopleArt.RecolourExact(pixels, fixedSkin, recipe.Skin, fixedEyes, recipe.Eyes);
         // A finished portrait's grey hair takes the hair colour, and stays over the armour, as it was painted.
         bool[] hairAt = null;
         if (recipe.Whole)
@@ -323,7 +323,7 @@ public static class PlayerPortraits
             if (Pixels("portrait-" + name) is not (Color[] layer, int width) || width != grid || layer.Length < grid * grid) continue;
             var over = new Color[grid * grid];
             Array.Copy(layer, over, over.Length);
-            if (!grey) PeopleArt.Recolour(over, fixedSkin, recipe.Skin, null, null);
+            if (!grey) PeopleArt.RecolourExact(over, fixedSkin, recipe.Skin, null, null);
             for (int row = 0; row < recipe.Rows.Length; row++)
                 for (int i = 0; i < over.Length; i++)
                 {

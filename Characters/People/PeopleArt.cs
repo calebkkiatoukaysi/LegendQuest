@@ -62,7 +62,8 @@ public readonly record struct OffHandPoint(Point At, bool Front);
 /// The player and the Soul-Bound are drawn from their armour's look (look-&lt;armour&gt;-&lt;base&gt;)
 /// with their weapon, shield and helmet laid on (HeroGear). Until a look is painted they use their
 /// class's hero sheet (hero-&lt;class&gt;-&lt;base&gt;) with only the helmet. Both are painted bald
-/// in four fixed skin tones with blue eyes. The sheet is recolored to their chosen skin and eyes,
+/// with the skin on four fixed tones and blue eyes, and come with a marks sheet that says how much of
+/// each pixel is skin and iris. The sheet is recolored by those marks to their chosen skin and eyes,
 /// their hairstyle's grey layer is tinted and placed on each frame's head, and Stoneborn or
 /// Hearthling heroes are made shorter by removing rows below the head (never by scaling). Each
 /// look's sheet is made once and cached, and the one it replaces is freed.
@@ -72,6 +73,9 @@ public static class PeopleArt
 {
     /// <summary>Folder of the sheets, under Content.</summary>
     public const string Folder = "People/v2";
+
+    /// <summary>What a hero's or a look's marks sheet is called after its sheet (hero-druid-male-marks). Red is how much of a pixel is skin, blue how much is iris.</summary>
+    internal const string MarksSuffix = "-marks";
 
     /// <summary>Height of Stoneborn and Hearthling heroes relative to the sheet's adult (docs/characters-for-ChatGPT.md §2: 80 and 65 art pixels to 100).</summary>
     private const float StoneShare = 0.8f, HearthShare = 0.65f;
@@ -551,12 +555,31 @@ public static class PeopleArt
         GripPoint?[] grips = Pick(info.Grips, from);
         OffHandPoint?[] offHand = Pick(info.OffHand, from);
 
-        // The face is noted before recolouring, while its skin and eyes are still the fixed colours.
-        (bool[] face, bool[] eyes) = FaceOf(pixels, info.Skin, info.Eyes);
-        byte[] tones = TonesOf(pixels, info.Skin);
-        Recolour(pixels, info.Skin, recipe.Skin, info.Eyes, recipe.Eyes);
+        // The sheet's marks, for the same frames: how much of each pixel is skin, and how much is iris.
+        var skinAt = new byte[pixels.Length];
+        var irisAt = new byte[pixels.Length];
+        if (Pixels(gear.Sheet + MarksSuffix) is (Color[] marks, int marksWidth) && marksWidth == stripWidth && marks.Length == strip.Length)
+            for (int f = 0; f < frames; f++)
+                for (int y = 0; y < h; y++)
+                {
+                    int read = y * stripWidth + from[f] * _frame.X, write = y * w + f * _frame.X;
+                    for (int x = 0; x < _frame.X; x++)
+                    {
+                        skinAt[write + x] = marks[read + x].R;
+                        irisAt[write + x] = marks[read + x].B;
+                    }
+                }
+
+        // The crown's greys are worked out before recolouring, while the skin is still as painted.
+        (bool[] face, bool[] eyes) = FaceOf(skinAt, irisAt);
+        byte[] crown = CrownGreysOf(pixels, skinAt, info.Skin);
+        if (info.Skin is { Length: > 0 })
+        {
+            bool blueEyed = info.Eyes is { Length: > 0 };
+            Recolour(pixels, skinAt, irisAt, info.Skin[0], recipe.Skin, blueEyed ? info.Eyes[0] : default, blueEyed ? recipe.Eyes : null);
+        }
         if (recipe.HairId is not null && Pixels("hair-" + recipe.HairId) is (Color[] hair, int hairWidth) && hairWidth == w)
-            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes, tones);
+            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes, crown, skinAt);
         if (gear.Helm is not null && Pixels(gear.Helm) is (Color[] helm, int helmWidth) && helmWidth == w)
             LayHead(pixels, w, frames, heads, helm, Helms[gear.Helm["helm-".Length..]], null);
 
@@ -611,11 +634,11 @@ public static class PeopleArt
         if (WeaponLayers.TryGetValue(id, out WeaponLayer kept) && !kept.Texture.IsDisposed) return kept;
         if (Picture(id) is not HeroGear.Picture picture) return null;
         Point cell = picture.Info.Cell, grip = picture.Info.Grips[0];
-        // Cell 0 points right, so the tip is the furthest painted column.
+        // Cell 0 points right, so the tip is the furthest painted column. A soft edge pixel under half doesn't count.
         int tip = grip.X;
         for (int y = 0; y < cell.Y; y++)
             for (int x = 0; x < cell.X; x++)
-                if (picture.Pixels[y * picture.Width + x].A > 0) tip = Math.Max(tip, x);
+                if (picture.Pixels[y * picture.Width + x].A >= 128) tip = Math.Max(tip, x);
         var texture = new Texture2D(_device, picture.Width, picture.Pixels.Length / picture.Width);
         texture.SetData(picture.Pixels);
         return WeaponLayers[id] = new WeaponLayer(texture, cell, picture.Info.Grips, tip - grip.X + 1);
@@ -633,7 +656,7 @@ public static class PeopleArt
     private static (Color[] Pixels, int Width)? Pixels(string id)
     {
         if (InMemory.TryGetValue(id, out (Color[] Pixels, int Width) painted)) return painted;
-        if (Plain(id) is not PeopleSheet sheet) return null;
+        if (_content is null || Plain(id) is not PeopleSheet sheet) return null;
         var pixels = new Color[sheet.Texture.Width * sheet.Texture.Height];
         sheet.Texture.GetData(pixels);
         return (pixels, sheet.Texture.Width);
@@ -645,50 +668,59 @@ public static class PeopleArt
     /// <summary>How far down from the top of the head the hairline is at the front, as a share of the head's width.</summary>
     private const float CrownFront = 0.3f;
 
-    /// <summary>The hair grey that bare crown skin turns into, for each fixed skin tone, lightest first (hair layers use 60 to 230).</summary>
+    /// <summary>The hair grey that bare crown skin turns into, for each fixed skin tone, lightest first.</summary>
     private static readonly byte[] CrownGreys = { 150, 110, 60, 60 };
 
-    /// <summary>Which pixels of a sheet are its fixed skin tones or eye colour (the face and the eyes), and which are the eyes.</summary>
-    internal static (bool[] Face, bool[] Eyes) FaceOf(Color[] pixels, Color[] fixedSkin, Color[] fixedEyes)
+    /// <summary>A mark this strong (of 255) makes a pixel count as face or eye for the hair. A pixel this solid counts as painted.</summary>
+    private const byte Marked = 128;
+
+    /// <summary>Which pixels of a sheet are its face (skin or iris, marked at least half), and which are the eyes.</summary>
+    internal static (bool[] Face, bool[] Eyes) FaceOf(byte[] skinAt, byte[] irisAt)
     {
-        var face = new bool[pixels.Length];
-        var eyes = new bool[pixels.Length];
-        for (int p = 0; p < pixels.Length; p++)
+        var face = new bool[skinAt.Length];
+        var eyes = new bool[skinAt.Length];
+        for (int p = 0; p < skinAt.Length; p++)
         {
-            Color c = pixels[p];
-            if (c.A < 255) continue;
-            if (SameColour(c, fixedEyes)) face[p] = eyes[p] = true;
-            else if (SameColour(c, fixedSkin)) face[p] = true;
+            eyes[p] = irisAt[p] >= Marked;
+            face[p] = eyes[p] || skinAt[p] >= Marked;
         }
         return (face, eyes);
     }
 
-    /// <summary>Which fixed skin tone each pixel is, 1 for the lightest, or 0 for none.</summary>
-    internal static byte[] TonesOf(Color[] pixels, Color[] fixedSkin)
+    /// <summary>How light a colour is, 0 to 1.</summary>
+    private static float Luma(Vector3 c) => 0.299f * c.X + 0.587f * c.Y + 0.114f * c.Z;
+
+    /// <summary>
+    /// The hair grey each skin pixel would turn into as bare crown, or 0 where there's no skin. It goes by how
+    /// light the painted skin is against the fixed tones: a pixel at a tone gets that tone's grey, one between
+    /// two tones a grey between theirs.
+    /// </summary>
+    internal static byte[] CrownGreysOf(Color[] pixels, byte[] skinAt, Color[] fixedSkin)
     {
-        var tones = new byte[pixels.Length];
-        if (fixedSkin is null) return tones;
+        var greys = new byte[pixels.Length];
+        if (fixedSkin is null || fixedSkin.Length == 0) return greys;
+        var light = new float[fixedSkin.Length];
+        for (int i = 0; i < light.Length; i++) light[i] = Luma(fixedSkin[i].ToVector3());
         for (int p = 0; p < pixels.Length; p++)
         {
             Color c = pixels[p];
-            if (c.A < 255) continue;
-            for (int i = 0; i < fixedSkin.Length; i++)
-                if (c.R == fixedSkin[i].R && c.G == fixedSkin[i].G && c.B == fixedSkin[i].B)
+            if (skinAt[p] == 0 || c.A == 0) continue;
+            // Pixels are premultiplied, so a soft one is lightened back by its alpha.
+            float l = Luma(c.ToVector3());
+            if (c.A < 255) l *= 255f / c.A;
+            float grey = CrownGreys[Math.Min(light.Length, CrownGreys.Length) - 1];
+            for (int i = 0; i < light.Length; i++)
+            {
+                byte own = CrownGreys[Math.Min(i, CrownGreys.Length - 1)];
+                if (l >= light[i])
                 {
-                    tones[p] = (byte)(i + 1);
+                    grey = i == 0 ? own : MathHelper.Lerp(own, CrownGreys[Math.Min(i - 1, CrownGreys.Length - 1)], (l - light[i]) / MathF.Max(light[i - 1] - light[i], 1e-4f));
                     break;
                 }
+            }
+            greys[p] = (byte)MathF.Round(grey);
         }
-        return tones;
-    }
-
-    /// <summary>Whether a colour is one of these, ignoring alpha. None given is never.</summary>
-    private static bool SameColour(Color c, Color[] colours)
-    {
-        if (colours is null) return false;
-        foreach (Color o in colours)
-            if (o.R == c.R && o.G == c.G && o.B == c.B) return true;
-        return false;
+        return greys;
     }
 
     /// <summary>
@@ -696,17 +728,15 @@ public static class PeopleArt
     /// the top middle. Given the face, hair is left off it: the skin and eyes in the front part of the head
     /// from the brow down, so a long hairstyle never covers the face. The fringe and the hair at the back stay.
     /// The hair was cut on one hero's head, so on a bigger head it can leave bare skin on top: given the
-    /// skin tones, that crown takes the hair colour, shade for shade.
+    /// crown's greys, that skin takes the hair colour first, shade for shade, and the hair goes over it.
     /// </summary>
     private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint,
-        bool[] face = null, bool[] eyes = null, byte[] tones = null)
+        bool[] face = null, bool[] eyes = null, byte[] crown = null, byte[] skinAt = null)
     {
-        var crown = new List<(int At, Color Was, byte Tone)>();
         for (int f = 0; f < frames && f < layerInfo.Frames; f++)
         {
             Point by = Point.Zero;
             Rectangle clear = Rectangle.Empty;
-            crown.Clear();
             if (heads is not null && layerInfo.Heads is not null && f < heads.Length && f < layerInfo.Heads.Length)
             {
                 Rectangle to = heads[f], from = layerInfo.Heads[f];
@@ -717,39 +747,36 @@ public static class PeopleArt
                     int brow = Brow(eyes, width, f, to) ?? to.Y + (int)MathF.Ceiling(to.Height * BrowDepth);
                     clear = new Rectangle(left, brow, Math.Max(0, to.Right - left), Math.Max(0, to.Bottom - brow));
                     // A lying head's box is wider than tall and has no top to speak of, so it's left alone.
-                    if (tones is not null && tint is not null && to.Width * 4 <= to.Height * 5)
-                        Crown(pixels, tones, width, f, to, left, brow, crown);
+                    if (crown is not null && skinAt is not null && tint is Color hair && to.Width * 4 <= to.Height * 5)
+                        Crown(pixels, crown, skinAt, width, f, to, left, brow, hair);
                 }
             }
             Lay(pixels, layer, width, _frame, f, by, tint, face, clear);
-            // What the hair didn't cover is still the colour it was.
-            foreach ((int at, Color was, byte tone) in crown)
-                if (pixels[at] == was)
-                {
-                    byte grey = CrownGreys[Math.Min(tone, CrownGreys.Length) - 1];
-                    pixels[at] = Tint(new Color(grey, grey, grey), tint.Value);
-                }
         }
     }
 
     /// <summary>
-    /// The skin on top of a frame's head: in each column of the head box, from the first painted pixel down
-    /// to the brow at the back of the head, or only to the hairline at the front.
+    /// Gives the skin on top of a frame's head the hair colour: in each column of the head box, from the first
+    /// painted pixel down to the brow at the back of the head, or only to the hairline at the front. A pixel
+    /// that's part skin takes that much of it.
     /// </summary>
-    private static void Crown(Color[] pixels, byte[] tones, int width, int f, Rectangle head, int front, int brow, List<(int, Color, byte)> into)
+    private static void Crown(Color[] pixels, byte[] crown, byte[] skinAt, int width, int f, Rectangle head, int front, int brow, Color hair)
     {
         int x0 = f * _frame.X, hairline = (int)MathF.Ceiling(head.Width * CrownFront);
         for (int x = Math.Max(0, head.X); x < Math.Min(_frame.X, head.Right); x++)
         {
             int top = -1;
             for (int y = Math.Max(0, head.Y - 3 * _density); y < Math.Min(_frame.Y, brow) && top < 0; y++)
-                if (pixels[y * width + x0 + x].A > 0) top = y;
+                if (pixels[y * width + x0 + x].A >= Marked) top = y;
             if (top < 0) continue;
             int end = Math.Min(brow, x >= front ? top + hairline : brow);
             for (int y = top; y < end; y++)
             {
                 int at = y * width + x0 + x;
-                if (tones[at] > 0) into.Add((at, pixels[at], tones[at]));
+                if (crown[at] == 0) continue;
+                Color was = pixels[at];
+                Color dyed = Tint(new Color(crown[at], crown[at], crown[at]), hair);
+                pixels[at] = was.A == 255 && skinAt[at] == 255 ? dyed : Mix(was, dyed.ToVector3() * (was.A / 255f), skinAt[at]);
             }
         }
     }
@@ -765,10 +792,58 @@ public static class PeopleArt
     }
 
     /// <summary>
-    /// Swaps the fixed skin tones for a skin (keeping each shade's ratio to the lightest, per channel)
-    /// and the iris for the eyes. Pixels are premultiplied with hard alpha.
+    /// Recolours a hero sheet by its marks. Skin is scaled, per channel, by the picked skin over the fixed
+    /// lightest tone, so a pixel painted at that tone becomes the picked skin and the painted shading and blush
+    /// stay as they were against it. Iris becomes the picked eye colour, as light as the pixel was against
+    /// the fixed iris, so its dark rim and lighter parts stay. A pixel marked part skin or part iris changes
+    /// by that much. Pixels are premultiplied, and a soft pixel keeps its alpha.
     /// </summary>
-    internal static void Recolour(Color[] pixels, Color[] fixedSkin, Color? skin, Color[] fixedEyes, Color? eyes)
+    /// <param name="pixels">The sheet.</param>
+    /// <param name="skinAt">How much of each pixel is skin, 0 to 255.</param>
+    /// <param name="irisAt">How much of each pixel is iris, 0 to 255.</param>
+    /// <param name="fixedLight">The lightest fixed skin tone the sheet is painted in.</param>
+    /// <param name="skin">The picked skin, or null to leave it as painted.</param>
+    /// <param name="fixedIris">The iris colour the sheet is painted in.</param>
+    /// <param name="eyes">The picked eye colour, or null to leave it as painted.</param>
+    internal static void Recolour(Color[] pixels, byte[] skinAt, byte[] irisAt, Color fixedLight, Color? skin, Color fixedIris, Color? eyes)
+    {
+        if (skin is null && eyes is null) return;
+        Vector3 light = Vector3.Max(fixedLight.ToVector3(), new Vector3(1e-3f));
+        float irisLight = MathF.Max(Luma(fixedIris.ToVector3()), 1e-3f);
+        for (int p = 0; p < pixels.Length; p++)
+        {
+            Color c = pixels[p];
+            if (c.A == 0) continue;
+            if (skin is Color s && skinAt[p] > 0)
+                c = Mix(c, s.ToVector3() * (c.ToVector3() / light), skinAt[p]);
+            if (eyes is Color e && irisAt[p] > 0)
+                c = Mix(c, e.ToVector3() * (Luma(c.ToVector3()) / irisLight), irisAt[p]);
+            pixels[p] = c;
+        }
+    }
+
+    /// <summary>A premultiplied pixel moved toward a colour by a mark (255 is all the way). Its alpha stays, and no channel goes over it.</summary>
+    private static Color Mix(Color from, Vector3 to, byte by)
+    {
+        Vector3 limit = new(from.A / 255f);
+        to = Vector3.Clamp(to, Vector3.Zero, limit);
+        if (by < 255) to = Vector3.Lerp(from.ToVector3(), to, by / 255f);
+        return new Color(to) { A = from.A };
+    }
+
+    /// <summary>One premultiplied pixel over another.</summary>
+    internal static Color Over(Color top, Color under)
+    {
+        int clear = 255 - top.A;
+        return new Color((byte)(top.R + (under.R * clear + 127) / 255), (byte)(top.G + (under.G * clear + 127) / 255),
+            (byte)(top.B + (under.B * clear + 127) / 255), (byte)(top.A + (under.A * clear + 127) / 255));
+    }
+
+    /// <summary>
+    /// Swaps the portrait parts' fixed skin tones for a skin (keeping each shade's ratio to the lightest, per
+    /// channel) and their iris for the eyes. The portrait parts are cut in exact colours with hard alpha.
+    /// </summary>
+    internal static void RecolourExact(Color[] pixels, Color[] fixedSkin, Color? skin, Color[] fixedEyes, Color? eyes)
     {
         if (fixedSkin is null || fixedSkin.Length == 0) return;
         var to = new Color[fixedSkin.Length];
@@ -805,14 +880,14 @@ public static class PeopleArt
         }
     }
 
-    /// <summary>Tints a pixel of a grey layer: its lightness relative to HairMid times the color.</summary>
+    /// <summary>Tints a pixel of a grey layer: its lightness relative to HairMid times the color. The grey is premultiplied, and the tinted pixel keeps its alpha.</summary>
     internal static Color Tint(Color grey, Color colour)
     {
         float k = grey.R / HairMid;
-        return new Color(Vector3.Clamp(colour.ToVector3() * k, Vector3.Zero, Vector3.One));
+        return new Color(Vector3.Clamp(colour.ToVector3() * k, Vector3.Zero, new Vector3(grey.A / 255f))) { A = grey.A };
     }
 
-    /// <summary>Draws one frame of a layer, offset, over a sheet frame. A grey layer is tinted with the colour; without one it's copied as painted.</summary>
+    /// <summary>Draws one frame of a layer, offset, over a sheet frame. A grey layer is tinted with the colour; without one it's laid as painted. A soft edge blends.</summary>
     private static void Lay(Color[] into, Color[] layer, int width, Point frame, int f, Point by, Color? colour,
         bool[] keep = null, Rectangle keepIn = default)
     {
@@ -821,11 +896,13 @@ public static class PeopleArt
             for (int x = 0; x < frame.X; x++)
             {
                 Color g = layer[y * width + x0 + x];
-                if (g.A < 255) continue;
+                if (g.A == 0) continue;
                 int tx = x + by.X, ty = y + by.Y;
                 if (tx < 0 || ty < 0 || tx >= frame.X || ty >= frame.Y) continue;
                 if (keep is not null && keep[ty * width + x0 + tx] && keepIn.Contains(tx, ty)) continue;
-                into[ty * width + x0 + tx] = colour is Color c ? Tint(g, c) : g;
+                if (colour is Color c) g = Tint(g, c);
+                int at = ty * width + x0 + tx;
+                into[at] = g.A == 255 ? g : Over(g, into[at]);
             }
     }
 
@@ -838,10 +915,11 @@ public static class PeopleArt
     internal static Dropped Shorten(Color[] pixels, int width, Point frame, int f, int count, Rectangle head, int feet)
     {
         int x0 = f * frame.X;
+        // The figure's box, by its solid pixels: a soft edge under half doesn't stretch it.
         int top = frame.Y, bottom = -1, left = frame.X, right = -1;
         for (int y = 0; y < frame.Y; y++)
             for (int x = 0; x < frame.X; x++)
-                if (pixels[y * width + x0 + x].A > 0)
+                if (pixels[y * width + x0 + x].A >= Marked)
                 {
                     top = Math.Min(top, y);
                     bottom = Math.Max(bottom, y);

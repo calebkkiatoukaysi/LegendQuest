@@ -103,8 +103,10 @@ dotnet build
 
 The sprite sources go in `tools/source/pixel/sprites-v2/`. The instructions for ChatGPT are in
 `docs/character-art-v2/` and `docs/characters-for-ChatGPT.md`. The sprites are cut at two texels to
-an art pixel and drawn one texel to a screen pixel, so ChatGPT's painting keeps its detail instead of
-turning into blocks.
+an art pixel and drawn one texel to a screen pixel. The cut only shrinks the painting: it keeps every
+colour and a soft edge, so the faces look the way ChatGPT painted them. A hero or an armour look
+also gets a `-marks` sheet that says which pixels are skin and iris. The game recolours those to the
+player's skin and eye colours and leaves the painted shading alone.
 
 ## Balance
 

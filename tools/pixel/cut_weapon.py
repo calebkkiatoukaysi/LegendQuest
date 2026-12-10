@@ -6,13 +6,15 @@ Each picture is 2 x 2 cells on magenta, in gear_table.WEAPON_PICTURES order. Eac
 flat, pointing right, with a cyan dot where the hand holds it. For each one this:
 
 1. keys out the magenta, finds the cyan dot and paints it out;
-2. scales it to its length in gear_table.WEAPONS (art pixels next to a 98-art-pixel hero) and makes it
-   pixel art with cut_character's palette pass;
-3. turns it 16 times (22.5 degree steps, clockwise on screen) the RotSprite way: blow it up with
-   Scale2x three times, turn it by nearest neighbour, then shrink it back taking each pixel's
-   commonest colour. The grip point is turned with it.
+2. scales it to its length in gear_table.WEAPONS (art pixels next to a 98-art-pixel hero);
+3. turns it 16 times (22.5 degree steps, clockwise on screen). Each turn is read straight from the
+   painting, finer than a texel, and then shrunk, so it keeps every colour and a soft edge. The grip
+   point is turned with it.
 
 A shield is cut once, scaled to its height in gear_table.SHIELDS and centred on its strap (the dot).
+
+The size of a weapon's cells and its grip points come from a hard-edged shrink (a texel counts when
+it's half covered), so they're where they were before the pictures went full colour.
 
 Written by Caleb Kiatoukaysi for Legend Quest.
 """
@@ -28,61 +30,35 @@ from cut_creature import key_out
 
 sk = cc.sk
 
-#: Colours per weapon.
-WEAPON_COLOURS = 16
-#: How far a weapon is blown up before turning it (three Scale2x passes).
-UP = 8
+#: The most samples across a texel a turn reads the painting at.
+FINEST = 6
 
 
-def scale2x(idx):
-    """Scale2x on a picture of palette indexes (-1 is clear): twice the size, diagonals kept smooth."""
-    p = np.pad(idx, 1, constant_values=-1)
-    e = p[1:-1, 1:-1]
-    b, h = p[:-2, 1:-1], p[2:, 1:-1]
-    d, f = p[1:-1, :-2], p[1:-1, 2:]
-    out = np.empty((idx.shape[0] * 2, idx.shape[1] * 2), idx.dtype)
-    out[0::2, 0::2] = np.where((d == b) & (b != f) & (d != h), d, e)
-    out[0::2, 1::2] = np.where((b == f) & (b != d) & (f != h), f, e)
-    out[1::2, 0::2] = np.where((d == h) & (d != b) & (h != f), d, e)
-    out[1::2, 1::2] = np.where((h == f) & (d != h) & (b != f), f, e)
-    return out
+class Cut:
+    """A weapon or shield off its cell: the painting (premultiplied, the backdrop's pink off its rim),
+    its box in it, its size in texels, where the hand holds it, and where its texels are in the painting."""
 
+    def __init__(self, paint, source, small, pad, trim, grip):
+        self.paint, self.source, self.small, self.pad, self.trim, self.grip = paint, source, small, pad, trim, grip
+        self.size = (trim[2] - trim[0], trim[3] - trim[1])
 
-def turn(big, size, pivot, deg):
-    """The blown-up picture turned deg (clockwise on screen) about pivot (a texel corner, so square
-    turns stay exact), with pivot in the middle of a size x size cell, and shrunk back: a texel is
-    painted when most of its block is (a tie paints it), in the block's commonest colour."""
-    h, w = big.shape[0] // UP, big.shape[1] // UP
-    centre = size / 2
-    a = math.radians(deg)
-    v, u = np.mgrid[0:size * UP, 0:size * UP]
-    dx = (u + 0.5) / UP - centre
-    dy = (v + 0.5) / UP - centre
-    # Turn back to find where each pixel came from.
-    qx = dx * math.cos(a) + dy * math.sin(a) + pivot[0]
-    qy = -dx * math.sin(a) + dy * math.cos(a) + pivot[1]
-    ix, iy = np.floor(qx * UP).astype(int), np.floor(qy * UP).astype(int)
-    inside = (ix >= 0) & (iy >= 0) & (ix < w * UP) & (iy < h * UP)
-    turned = np.full(ix.shape, -1, np.int32)
-    turned[inside] = big[iy[inside], ix[inside]]
-    blocks = turned.reshape(size, UP, size, UP).transpose(0, 2, 1, 3).reshape(size, size, UP * UP)
-    colours = int(big.max()) + 1
-    counts = np.stack([(blocks == k).sum(axis=-1) for k in range(colours)], axis=-1)
-    painted = counts.sum(axis=-1) * 2 >= UP * UP
-    return np.where(painted, counts.argmax(axis=-1), -1)
+    def in_painting(self, x, y):
+        """Where a point of the trimmed weapon (texels) is in the painting (pixels)."""
+        x0, y0, x1, y1 = self.source
+        return (x0 + (x + self.trim[0] - self.pad) * (x1 - x0) / self.small[0],
+                y0 + (y + self.trim[1] - self.pad) * (y1 - y0) / self.small[1])
 
-
-def to_indexes(rgba):
-    """A pixel-art picture as palette indexes (-1 clear) and its palette."""
-    solid = rgba[..., 3] > 0
-    pal, inverse = np.unique(rgba[..., :3][solid].reshape(-1, 3), axis=0, return_inverse=True)
-    idx = np.full(solid.shape, -1, np.int32)
-    idx[solid] = inverse.ravel()
-    return idx, pal
+    def shrunk(self):
+        """The whole weapon shrunk on its padded canvas, premultiplied."""
+        x0, y0, x1, y1 = self.source
+        sw, sh = self.small
+        canvas = np.zeros((sh + 2 * self.pad + sh % 2, sw + 2 * self.pad + sw % 2, 4))
+        sk.over(canvas, sk.resize(self.paint[y0:y1, x0:x1], sw, sh), self.pad, self.pad)
+        return canvas
 
 
 def cut_one(name, cell, where):
-    """One weapon or shield from its cell: (pixel art, grip x, y in its texels, continuous)."""
+    """One weapon or shield from its cell, as a Cut."""
     solid = cell[..., 3] > 0
     if name == "bow" and solid.any():
         # ChatGPT paints the bow standing up. Laid down a quarter turn the other way to the clock, it points
@@ -113,26 +89,39 @@ def cut_one(name, cell, where):
     else:
         scale = gt.WEAPONS[name] * cc.WORK * cc.DENSITY / max(x1 - x0, y1 - y0)
     sw, sh = max(2, int(round((x1 - x0) * scale))), max(2, int(round((y1 - y0) * scale)))
+    # Its size and grip are measured on a hard-edged shrink: a texel counts when it's half covered.
     small = sk.resize(sk.premultiply(cell[y0:y1, x0:x1]), sw, sh)
     pad = cc.WORK
     canvas = np.zeros((sh + 2 * pad + sh % 2, sw + 2 * pad + sw % 2, 4))
     sk.over(canvas, small, pad, pad)
-    art = cc.pixelate(sk.unpremultiply(canvas), WEAPON_COLOURS)
+    hard = sk.unpremultiply(canvas)[..., 3] >= cc.SOLID
     grip = ((gx - x0) * scale + pad) / cc.WORK, ((gy - y0) * scale + pad) / cc.WORK
     # Trim to what's painted.
-    if not (art[..., 3] > 0).any():
+    if not hard.any():
         raise cc.Problem("%s: the %s came out empty." % (where, name))
-    ax0, ay0, ax1, ay1 = cc.box(art[..., 3] > 0)
-    return art[ay0:ay1, ax0:ax1], (grip[0] - ax0, grip[1] - ay0)
+    trim = cc.box(hard)
+    return Cut(cc.off_backdrop(cell), (x0, y0, x1, y1), (sw, sh), pad, trim, (grip[0] - trim[0], grip[1] - trim[1]))
 
 
-def rotations(art, grip):
+def turned(cut, size, pivot, deg):
+    """The weapon turned deg (clockwise on screen) about pivot (a texel corner of it), with pivot in the
+    middle of a size x size cell: premultiplied. Each point of the cell is turned back and found in the
+    painting, which is read there a few times finer than a texel and then shrunk."""
+    x0, y0, x1, y1 = cut.source
+    fine = int(min(FINEST, max(2, math.ceil(max((x1 - x0) / cut.small[0], (y1 - y0) / cut.small[1])))))
+    a = math.radians(deg)
+    v, u = np.mgrid[0:size * fine, 0:size * fine]
+    dx = (u + 0.5) / fine - size / 2
+    dy = (v + 0.5) / fine - size / 2
+    px, py = cut.in_painting(dx * math.cos(a) + dy * math.sin(a) + pivot[0], -dx * math.sin(a) + dy * math.cos(a) + pivot[1])
+    read = np.stack([ndi.map_coordinates(cut.paint[..., c], [py - 0.5, px - 0.5], order=1, mode="constant", cval=0.0)
+                     for c in range(4)], axis=-1)
+    return sk.resize(read, size, size)
+
+
+def rotations(cut):
     """The 16 turns in one row of square cells, and the grip point in each."""
-    idx, pal = to_indexes(art)
-    big = idx
-    for _ in range(3):
-        big = scale2x(big)
-    h, w = idx.shape
+    w, h = cut.size
     pivot = (w // 2, h // 2)
     reach = math.hypot(max(pivot[0], w - pivot[0]), max(pivot[1], h - pivot[1]))
     size = 2 * int(math.ceil(reach)) + 2
@@ -140,26 +129,24 @@ def rotations(art, grip):
     grips = []
     for i in range(gt.ANGLES):
         deg = i * 360.0 / gt.ANGLES
-        one = turn(big, size, pivot, deg)
-        cell = strip[:, i * size:(i + 1) * size]
-        cell[one >= 0, :3] = pal[one[one >= 0]]
-        cell[one >= 0, 3] = 255
+        strip[:, i * size:(i + 1) * size] = sk.unpremultiply(turned(cut, size, pivot, deg))
         a = math.radians(deg)
-        dx, dy = grip[0] - pivot[0], grip[1] - pivot[1]
+        dx, dy = cut.grip[0] - pivot[0], cut.grip[1] - pivot[1]
         grips.append([int(math.floor(size / 2 + dx * math.cos(a) - dy * math.sin(a))),
                       int(math.floor(size / 2 + dx * math.sin(a) + dy * math.cos(a)))])
     return strip, {"cell": [size, size], "angles": gt.ANGLES, "grips": grips}
 
 
-def centred(art, grip):
+def centred(cut):
     """A shield on a canvas with its strap point in the middle."""
-    h, w = art.shape[:2]
-    gx, gy = int(math.floor(grip[0])), int(math.floor(grip[1]))
+    w, h = cut.size
+    gx, gy = int(math.floor(cut.grip[0])), int(math.floor(cut.grip[1]))
     half_w = max(gx, w - 1 - gx) + 1
     half_h = max(gy, h - 1 - gy) + 1
-    out = np.zeros((2 * half_h, 2 * half_w, 4), np.uint8)
-    out[half_h - gy:half_h - gy + h, half_w - gx:half_w - gx + w] = art
-    return out, {"cell": [2 * half_w, 2 * half_h], "grip": [half_w, half_h]}
+    out = np.zeros((2 * half_h, 2 * half_w, 4), np.float64)
+    # The whole shrunk shield goes on, so its soft edge stays wherever the canvas has room for it.
+    sk.over(out, cut.shrunk(), half_w - gx - cut.trim[0], half_h - gy - cut.trim[1])
+    return sk.unpremultiply(out), {"cell": [2 * half_w, 2 * half_h], "grip": [half_w, half_h]}
 
 
 def cut_picture(path, number):
@@ -173,14 +160,14 @@ def cut_picture(path, number):
             continue
         x0, y0 = (i % 2) * w // 2, (i // 2) * h // 2
         try:
-            art, grip = cut_one(name, keyed[y0:y0 + h // 2, x0:x0 + w // 2], sk.shown(path))
+            cut = cut_one(name, keyed[y0:y0 + h // 2, x0:x0 + w // 2], sk.shown(path))
         except cc.Problem as e:
             problems.append(str(e))
             continue
         if name.startswith("shield-"):
-            rgba, info = centred(art, grip)
+            rgba, info = centred(cut)
             results.append(("shield", name[len("shield-"):], rgba, info))
         else:
-            rgba, info = rotations(art, grip)
+            rgba, info = rotations(cut)
             results.append(("weapon", name, rgba, info))
     return results, problems

@@ -1,14 +1,17 @@
 """
 Checks cut armour looks before they ship: whether the face takes the player's skin and eye colours, whether
-a hand was left in the painted skin colour, and whether the talk frame's off hand jumps arms. A look that
+a hand was left out of the skin marks, and whether the talk frame's off hand jumps arms. A look that
 fails stays out of the game until ChatGPT paints it again.
 
     python tools/pixel/check_looks.py                       # every look in Content/People/v2/people.json
     python tools/pixel/check_looks.py --folder <cut folder>  # a dry cut (cut_character.py --out <folder>)
     python tools/pixel/check_looks.py leather-male --sheet heads.png   # some looks, and a picture of their heads
 
-Exits 1 when a look fails. The picture shows each look's first walking and first fight frame with the
-fixed skin tones in pink, so leather or fur that took the skin colour stands out.
+Exits 1 when a look fails. The picture shows each look's first walking and first fight frame with what's
+marked as skin in pink, so leather or fur that took the skin colour stands out.
+
+A look is its sheet and its marks picture (look-<name>-marks.png: red is how much of a pixel is skin,
+blue how much is iris). A pixel counts as skin or iris here when it's marked at least half.
 
 Written by Caleb Kiatoukaysi for Legend Quest.
 """
@@ -25,8 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cut_character as cc  # noqa: E402
 
-#: The share of the face in the exact skin tones a look needs, the walking frames that need eyes, and how
-#: many frames may show an unsnapped hand.
+#: The share of the face marked as skin a look needs, the walking frames that need eyes, and how
+#: many frames may show an unmarked hand.
 FACE_EXACT = 0.8
 EYES = 6
 HANDS = 2
@@ -38,10 +41,14 @@ HAND_SKIN = 8 * cc.DENSITY ** 2
 DOWN = tuple(len(cc.MOVES) * s + cc.FIGHT.index("down") for s in (1, 2))
 
 
-def masks(strip):
-    """The fixed skin tones, the iris and the solid pixels of a strip."""
+#: A mark this strong (of 255) counts.
+MARKED = 128
+
+
+def masks(strip, marks):
+    """A strip's colours, its solid pixels, and the ones marked as skin and as iris."""
     r, g, b = (strip[..., i].astype(int) for i in range(3))
-    return r, g, b, strip[..., 3] > 0, cc.in_tones(strip, cc.SKIN), cc.in_tones(strip, [cc.IRIS])
+    return r, g, b, strip[..., 3] >= cc.SOLID, marks[..., 0] >= MARKED, marks[..., 2] >= MARKED
 
 
 def biggest_patch(mask):
@@ -50,10 +57,10 @@ def biggest_patch(mask):
     return int(np.bincount(labels.ravel())[1:].max()) if n else 0
 
 
-def check(strip, info):
+def check(strip, marks, info):
     """What's wrong with one cut look: a list of reasons, empty when it passes, and the numbers."""
     fw = cc.FRAME[0]
-    r, g, b, solid, exact, iris = masks(strip)
+    r, g, b, solid, exact, iris = masks(strip, marks)
     hue = solid & cc.skin_hue(r, g, b) & ~exact
     heads = info["heads"]
     face = skin = 0
@@ -67,7 +74,7 @@ def check(strip, info):
         skin += int(either[sl].sum())
         eyes += bool(iris[:, f * fw:(f + 1) * fw].any())
     share = face / skin if skin else 0.0
-    # A hand at the grip or by the off-hand point painted in skin colour with none of it in the fixed tones
+    # A hand at the grip or by the off-hand point painted in skin colour with none of it marked as skin
     # was missed: one solid patch of skin colour there. Scattered highlights on a gauntlet or fur aren't a hand.
     hands = []
     for f in range(min(len(info["grips"]), strip.shape[1] // fw)):
@@ -87,37 +94,39 @@ def check(strip, info):
     jump = abs(talk[0] - float(np.median(walking))) if talk and walking else 0.0
     reasons = []
     if share < FACE_EXACT:
-        reasons.append("%d%% of the face in the exact skin tones (needs %d%%)" % (100 * share, 100 * FACE_EXACT))
+        reasons.append("%d%% of the face marked as skin (needs %d%%)" % (100 * share, 100 * FACE_EXACT))
     if eyes < EYES:
         reasons.append("eyes on %d of 8 walking frames (needs %d)" % (eyes, EYES))
     if len(hands) > HANDS:
-        reasons.append("a hand left in the painted skin colour on frames %s" % hands)
+        reasons.append("a hand not marked as skin on frames %s" % hands)
     if jump > cc.TALK_JUMP:
         reasons.append("the talk frame's off hand is %d texels from the walking frames'" % jump)
     return reasons, {"face": share, "eyes": eyes, "hands": hands, "jump": jump}
 
 
 def picture(strips, path):
-    """Each look's first walking and first fight frame, as painted and with the skin tones in pink."""
+    """Each look's first walking and first fight frame, as painted and with the marked skin in pink."""
     fw = cc.FRAME[0]
     rows = []
-    for strip in strips:
+    for strip, marks in strips:
         tiles = []
         for f in (0, 8):
             frame = strip[:, f * fw:(f + 1) * fw]
-            _, _, _, solid, exact, _ = masks(frame)
+            _, _, _, solid, exact, _ = masks(frame, marks[:, f * fw:(f + 1) * fw])
             plain = np.zeros(frame.shape, np.uint8)
             plain[...] = (60, 60, 60, 255)
             plain[solid] = frame[solid]
             pink = plain.copy()
             pink[solid] = (plain[solid] * 0.35).astype(np.uint8)
             pink[exact] = (255, 60, 200, 255)
-            tiles += [plain[20:, 30:114], pink[20:, 30:114]]
+            # The figure's part of the frame.
+            part = (slice(20 * cc.DENSITY, None), slice(30 * cc.DENSITY, 114 * cc.DENSITY))
+            tiles += [plain[part], pink[part]]
         rows.append(np.concatenate(tiles, axis=1))
     per_row = 4
     rows += [np.zeros_like(rows[0])] * (-len(rows) % per_row)
     sheet = np.concatenate([np.concatenate(rows[i:i + per_row], axis=1) for i in range(0, len(rows), per_row)], axis=0)
-    cc.sk.write_png(path, np.repeat(np.repeat(sheet, 2, axis=0), 2, axis=1))
+    cc.sk.write_png(path, sheet)
 
 
 def main(argv=None):
@@ -136,8 +145,14 @@ def main(argv=None):
             failed.append(name)
             continue
         strip = cc.sk.read_png(os.path.join(args.folder, "look-%s.png" % name))
-        strips.append(strip)
-        reasons, n = check(strip, looks[name])
+        marked = os.path.join(args.folder, "look-%s%s.png" % (name, cc.MARKS))
+        if not os.path.isfile(marked):
+            print("%-22s has no marks picture; cut it again" % name)
+            failed.append(name)
+            continue
+        marks = cc.sk.read_png(marked)
+        strips.append((strip, marks))
+        reasons, n = check(strip, marks, looks[name])
         print("%-22s %s  (face %d%%, eyes %d/8, hand frames %d)"
               % (name, "FAIL: " + "; ".join(reasons) if reasons else "ok", 100 * n["face"], n["eyes"], len(n["hands"])))
         if reasons:
