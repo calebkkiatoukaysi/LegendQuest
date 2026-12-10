@@ -53,7 +53,8 @@ public class PortraitRail
     /// <summary>Label over the camp cards.</summary>
     private const string CampLine = "AT CAMP";
 
-    private static readonly Color BarFill = new(232, 84, 96);
+    /// <summary>HP bar color: the party's health green, the same as on the HUD.</summary>
+    private static readonly Color BarFill = Palette.Health;
 
     private Texture2D _panel;
     private Texture2D _pixel;

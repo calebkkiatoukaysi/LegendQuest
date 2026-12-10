@@ -51,6 +51,9 @@ public class HintBar
     /// <summary>Color of the hints' words. The soft note color on a panel; a bar drawn straight over a scene sets it brighter.</summary>
     public Color Words { get; set; } = Palette.Note;
 
+    /// <summary>Outline thickness round the hints' words, in screen pixels, for a bar drawn straight over a room with nothing behind it. 0 for the usual shadow on a panel.</summary>
+    public int Outline { get; set; }
+
     /// <summary>Height of the bar on screen: one key cap.</summary>
     public static int Height => (int)KeyCaps.Height;
 
@@ -139,7 +142,9 @@ public class HintBar
         {
             _keys.DrawLetters(spriteBatch, hint.Keys, new Vector2(x, at.Y), alpha);
             float words = hint.Keys.Length == 0 ? x : x + _keys.Measure(hint.Keys) + WordGap;
-            Text.Draw(spriteBatch, _font, hint.Does, words, wordsY, (hint.Keys.Length == 0 ? Palette.Bone : Words) * alpha, Palette.FormShadow * alpha);
+            Color colour = (hint.Keys.Length == 0 ? Palette.Bone : Words) * alpha;
+            if (Outline > 0) Realtime.HudKit.Outlined(spriteBatch, _font, hint.Does, new Vector2(words, wordsY), colour, alpha, reach: Outline);
+            else Text.Draw(spriteBatch, _font, hint.Does, words, wordsY, colour, Palette.FormShadow * alpha);
             x += Width(hint) + HintGap;
         }
     }

@@ -41,7 +41,7 @@ public class CombatResult
     private const float Veil = 0.5f;
 
     /// <summary>The key that closes it, and how faint it is until it can.</summary>
-    private static readonly KeyHint[] ContinueHints = { new("ENTER", "CONTINUE") };
+    private static readonly KeyHint[] ContinueHints = { new("CONTINUE", "ENTER") };
     private const float WaitingDim = 0.45f;
 
     /// <summary>How far above its spot the panel starts (screen pixels), and how long the drop takes.</summary>
@@ -63,12 +63,12 @@ public class CombatResult
     private readonly ItemIcons _icons = new();
     private readonly List<(string Text, Color Colour)> _lines = new();
     private readonly List<(ItemDefinition Item, int Count)> _loot = new();
-    private readonly KeyHints _hints = new();
+    private readonly HintBar _hints = new();
+    private readonly FormPanel _form = new();
 
     private SpriteFont _title;
     private SpriteFont _font;
     private Texture2D _pixel;
-    private Texture2D _panel;
     private string _heading;
     private Color _headingColour;
     private float _clock;
@@ -86,7 +86,7 @@ public class CombatResult
     {
         _title = content.Load<SpriteFont>("spectral-title");
         _font = content.Load<SpriteFont>("spectral-ui");
-        _panel = content.Load<Texture2D>(HudPlate.Asset);
+        _form.LoadContent(content, pixel.GraphicsDevice);
         _icons.LoadContent(content);
         _hints.LoadContent(content);
         _pixel = pixel;
@@ -134,7 +134,7 @@ public class CombatResult
         spriteBatch.Draw(_pixel, new Rectangle(0, 0, LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight), Palette.Veil * (Veil * shown));
         Rectangle panel = Panel();
         DrawRays(spriteBatch, panel, shown);
-        HudPlate.Draw(spriteBatch, _panel, panel, shown, HudPlate.FormScale);
+        _form.Draw(spriteBatch, panel, shown);
         DrawCelebrations(spriteBatch, panel, shown);
         _hints.DrawCaps(spriteBatch, ContinueHints, HintsAt(panel), shown * (Ready ? 1f : WaitingDim));
 
@@ -262,12 +262,12 @@ public class CombatResult
             Text.Draw(spriteBatch, _font, "x" + _loot[i].Count, slot.Right - 4, slot.Bottom - _font.LineSpacing, Palette.Gold * shown, Palette.Shadow * shown, rightAligned: true);
         }
 
-        _hints.DrawWords(spriteBatch, ContinueHints, HintsAt(panel), Ready ? Palette.Torch : Palette.Note, shown * (Ready ? 1f : WaitingDim), outlined: false);
+        _hints.Words = Ready ? Palette.Torch : Palette.Note;
+        _hints.DrawWords(spriteBatch, ContinueHints, HintsAt(panel), shown * (Ready ? 1f : WaitingDim));
     }
 
     /// <summary>Where the ENTER key cap goes: centered along the bottom of the panel.</summary>
-    private Vector2 HintsAt(Rectangle panel) =>
-        new(MathF.Round(panel.Center.X - _hints.Measure(ContinueHints) / 2f), panel.Bottom - Inset - KeyHints.Height + 6f);
+    private static Vector2 HintsAt(Rectangle panel) => new(panel.Center.X, panel.Bottom - Inset - HintBar.Height + 6f);
 
     /// <summary>Overall fade-in, 0 to 1.</summary>
     private float Shown(float alpha) => MathHelper.Clamp(_clock / FadeInSeconds, 0f, 1f) * alpha;
@@ -280,7 +280,7 @@ public class CombatResult
     {
         int heading = (int)(_title.LineSpacing * HeadingScale);
         int loot = LootRows == 0 ? 0 : LootRows * (ItemIcons.Size + LootGap) + PartGap;
-        int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + (int)KeyHints.Height;
+        int height = Inset * 2 + heading + PartGap + _lines.Count * _font.LineSpacing + PartGap + loot + HintBar.Height;
         // Drops in from a bit above and settles.
         float drop = (1f - BackOut(MathHelper.Clamp(_clock / DropSeconds, 0f, 1f))) * DropPixels;
         return new Rectangle((LegendQuestGame.ScreenWidth - Width) / 2, (LegendQuestGame.ScreenHeight - height) / 2 - (int)MathF.Round(drop), Width, height);

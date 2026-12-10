@@ -64,7 +64,7 @@ public class Hotbar
     private const int FeetClear = 8;
 
     /// <summary>Key hints in the bar's wings: their distance from the screen's sides, and from the bar's top.</summary>
-    public const int WingMargin = 24;
+    public const int WingMargin = Ui.Margin;
     private const int HintDrop = 34;
 
     /// <summary>The tray the slots sit in: how far it reaches past them, its edge width, and how deep its shade is.</summary>

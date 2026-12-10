@@ -9,13 +9,13 @@ public enum TipAnchor
     /// <summary>Bottom right, clear of the party cards. Most tips go here.</summary>
     BottomRight,
 
-    /// <summary>Top left, under the current objective, so it points at that line.</summary>
+    /// <summary>Top left, beside the party cards and just under the plate with the current objective, so it points at that line.</summary>
     TopLeft,
 
     /// <summary>Under the key hints at the top right, where M and Esc are shown.</summary>
     TopRight,
 
-    /// <summary>Just above the party cards, bottom left.</summary>
+    /// <summary>Beside the party cards, which go down the left side.</summary>
     AboveStrip,
 
     /// <summary>Right edge, halfway down, clear of a fight's turn order at the top and hotbar at the bottom.</summary>

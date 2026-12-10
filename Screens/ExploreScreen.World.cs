@@ -64,8 +64,6 @@ public partial class ExploreScreen
     /// <summary>How far the name sits into the key cap's row under it, in screen pixels. The font has room above its letters.</summary>
     private const int PromptTuck = 4;
 
-    /// <summary>Outline thickness of the prompt's name, in screen pixels. Thick like the key's label, since it's over the room.</summary>
-    private const int PromptOutline = 2;
 
     /// <summary>The prompt's key and action word as a hint row, by action word, so one isn't made every frame.</summary>
     private readonly Dictionary<string, KeyHint[]> _promptHints = new();
@@ -609,7 +607,7 @@ public partial class ExploreScreen
     /// <summary>The E key and an action word as a row of key hints.</summary>
     private KeyHint[] PromptHints(string use)
     {
-        if (!_promptHints.TryGetValue(use, out KeyHint[] hints)) _promptHints[use] = hints = new[] { new KeyHint(UseKey, use) };
+        if (!_promptHints.TryGetValue(use, out KeyHint[] hints)) _promptHints[use] = hints = new[] { new KeyHint(use, UseKey) };
         return hints;
     }
 
@@ -619,22 +617,21 @@ public partial class ExploreScreen
     {
         if (Prompting() is not { } prompt) return null;
 
-        float width = MathF.Max(_detailFont.MeasureString(prompt.Name).X, _hints.Measure(PromptHints(prompt.Use)));
-        float height = _detailFont.LineSpacing - PromptTuck + KeyHints.Height;
+        float width = MathF.Max(_detailFont.MeasureString(prompt.Name).X, _promptKey.Measure(PromptHints(prompt.Use)));
+        float height = _detailFont.LineSpacing - PromptTuck + HintBar.Height;
         var box = new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)MathF.Ceiling(width), (int)height);
         box.X = Math.Clamp(box.X, (int)Margin, Math.Max((int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width));
         return ClearOfCards(box);
     }
 
-    /// <summary>Where the prompt's key cap row starts: centered along the bottom of its box.</summary>
-    private Vector2 PromptKeyAt(Rectangle box, string use) =>
-        new(MathF.Round(box.Center.X - _hints.Measure(PromptHints(use)) / 2f), box.Bottom - KeyHints.Height);
+    /// <summary>Where the prompt's key and action word go: centered along the bottom of its box.</summary>
+    private static Vector2 PromptKeyAt(Rectangle box) => new(box.Center.X, box.Bottom - HintBar.Height);
 
     /// <summary>Draws the E key cap under the name of whatever you're next to. Goes in a point-sampled batch.</summary>
     private void DrawPromptCap(SpriteBatch spriteBatch, float alpha)
     {
         if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
-        _hints.DrawCaps(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box, prompt.Use), alpha);
+        _promptKey.DrawCaps(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box), alpha);
     }
 
     /// <summary>Draws the name of whatever you're next to above it, and the action word beside the key cap, outlined so they read over any room. Goes in a linear-sampled batch after DrawPromptCap.</summary>
@@ -642,7 +639,7 @@ public partial class ExploreScreen
     {
         if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
 
-        HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f, reach: PromptOutline);
-        _hints.DrawWords(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box, prompt.Use), Palette.Torch, alpha, outlined: true);
+        HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f, reach: HintOutline);
+        _promptKey.DrawWords(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box), alpha);
     }
 }

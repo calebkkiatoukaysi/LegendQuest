@@ -32,12 +32,12 @@ public class TutorialPanel
     private const float TitleGap = Ui.Hair;
     private const float KeysGap = Ui.Small;
 
-    /// <summary>Margin from the screen edges, and the top offset that clears the objective text, in screen pixels.</summary>
+    /// <summary>Margin from the screen edges, and the top offset that clears the place's plate and the key hints, in screen pixels.</summary>
     private const int Margin = Ui.Margin;
-    private const int UnderObjective = 100;
+    private const int UnderObjective = PartyStrip.Top;
 
-    /// <summary>Space the party cards take at the bottom of the screen, from the raised card's top (PartyStrip's margin, card and raise), in screen pixels.</summary>
-    private const int StripRoom = 182;
+    /// <summary>Left edge of a card beside the party cards, which go down the left side under the objective.</summary>
+    private const int BesideCards = PartyStrip.Left + PartyStrip.CardWidth + Ui.Gap;
 
     /// <summary>Fade-in and fade-out times, slide distance, and the pause before the next tip.</summary>
     private const float FadeInSeconds = 0.3f;
@@ -222,16 +222,16 @@ public class TutorialPanel
         int right = LegendQuestGame.ScreenWidth - Margin - _size.X;
         Point at = _tip.Anchor switch
         {
-            TipAnchor.TopLeft => new Point(Margin, UnderObjective),
+            TipAnchor.TopLeft => new Point(BesideCards, UnderObjective),
             TipAnchor.TopRight => new Point(right, UnderObjective),
-            TipAnchor.AboveStrip => new Point(Margin, LegendQuestGame.ScreenHeight - StripRoom - Margin / 2 - _size.Y),
+            TipAnchor.AboveStrip => new Point(BesideCards, UnderObjective),
             TipAnchor.Right => new Point(right, (LegendQuestGame.ScreenHeight - _size.Y) / 2),
             TipAnchor.Centre => new Point((LegendQuestGame.ScreenWidth - _size.X) / 2, (LegendQuestGame.ScreenHeight - _size.Y) / 2),
             _ => new Point(right, LegendQuestGame.ScreenHeight - Margin - _size.Y),
         };
 
         // Slides up into place, or down for cards at the top.
-        bool fromAbove = _tip.Anchor is TipAnchor.TopLeft or TipAnchor.TopRight;
+        bool fromAbove = _tip.Anchor is TipAnchor.TopLeft or TipAnchor.TopRight or TipAnchor.AboveStrip;
         float away = (1f - Eased()) * Travel * (fromAbove ? -1f : 1f);
         return new Rectangle(at.X, at.Y + (int)MathF.Round(away), _size.X, _size.Y);
     }

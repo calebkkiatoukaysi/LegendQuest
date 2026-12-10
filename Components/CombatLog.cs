@@ -43,13 +43,13 @@ public class CombatLog
     private const string Heading = "COMBAT LOG";
 
     /// <summary>The keys in the bottom bar's left wing, hidden and open.</summary>
-    private static readonly KeyHint[] ShowHints = { new("L", "LOG") };
-    private static readonly KeyHint[] HideHints = { new("L", "HIDE LOG"), new(KeyCaps.Wheel, "SCROLL") };
+    private static readonly KeyHint[] ShowHints = { new("LOG", "L") };
+    private static readonly KeyHint[] HideHints = { new("HIDE LOG", "L"), new("SCROLL", KeyCaps.Wheel) };
 
     /// <summary>The rows, oldest first: text, color and age.</summary>
     private readonly List<(string Text, Color Colour, float Age)> _rows = new();
 
-    private readonly KeyHints _hints = new();
+    private readonly HintBar _hints = new();
 
     private SpriteFont _heading;
     private SpriteFont _font;
@@ -76,7 +76,7 @@ public class CombatLog
     {
         get
         {
-            if (!Shown) return new Rectangle(Hotbar.WingMargin, Hotbar.HintTop, (int)MathF.Ceiling(_hints.Measure(ShowHints)), (int)KeyHints.Height);
+            if (!Shown) return new Rectangle(Hotbar.WingMargin, Hotbar.HintTop, (int)MathF.Ceiling(_hints.Measure(ShowHints)), HintBar.Height);
             int height = HeadingDrop + _heading.LineSpacing + HeadingRoom + _font.LineSpacing * ShownRows + Inset;
             return new Rectangle(LegendQuestGame.ScreenWidth - Right - Width, Top, Width, height);
         }
@@ -119,7 +119,7 @@ public class CombatLog
     public void DrawArt(SpriteBatch spriteBatch, float alpha)
     {
         if (Shown) HudPlate.Draw(spriteBatch, _panel, Bounds, alpha);
-        _hints.DrawCaps(spriteBatch, Shown ? HideHints : ShowHints, HintsAt, alpha);
+        _hints.DrawCaps(spriteBatch, Shown ? HideHints : ShowHints, HintsAt, alpha, align: 0f);
     }
 
     /// <summary>Draws the heading and rows if the log is open, and its keys' labels. Use a linear-sampled batch, after DrawArt.</summary>
@@ -127,7 +127,7 @@ public class CombatLog
     /// <param name="alpha">Screen fade.</param>
     public void DrawWords(SpriteBatch spriteBatch, float alpha)
     {
-        _hints.DrawWords(spriteBatch, Shown ? HideHints : ShowHints, HintsAt, Palette.Note, alpha, outlined: false);
+        _hints.DrawWords(spriteBatch, Shown ? HideHints : ShowHints, HintsAt, alpha, align: 0f);
         if (!Shown) return;
 
         Rectangle bounds = Bounds;

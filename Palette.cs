@@ -113,13 +113,7 @@ public static class Palette
     public static readonly Color Health = new(110, 206, 104);
     public static readonly Color FoeHealth = new(226, 72, 58);
 
-    /// <summary>The empty part of a bar: the enamel a step under the panel's fill.</summary>
-    public static readonly Color BarWell = new(66, 60, 140);
-
     /// <summary>Lavender for what would be grey: a downed fighter's bar, a locked cast, a slot you can't use.</summary>
     public static readonly Color Faded = new(150, 140, 204);
     public static readonly Color FadedDeep = new(104, 92, 160);
-
-    /// <summary>The drop shadow under a HUD plate.</summary>
-    public static readonly Color PlateShadow = new Color(30, 14, 50) * 0.35f;
 }

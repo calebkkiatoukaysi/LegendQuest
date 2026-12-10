@@ -80,11 +80,12 @@ public partial class ExploreScreen : GameScreen
     private const float ObjectiveBangScale = 2f;
     private const int ObjectiveBangRoom = 22;
 
-    /// <summary>Top of the key hints in the top right corner, in screen pixels.</summary>
+    /// <summary>Top of the key hints in the top right corner, and the outline round their words, in screen pixels. The outline's thick, since a room can be busy behind them.</summary>
     private const float HintsY = 10f;
+    private const int HintOutline = 2;
 
     /// <summary>The keys in the top right corner. Tab is left out while you're alone, since there's nobody to switch to.</summary>
-    private static readonly KeyHint[] Hints = { new("TAB", "SWITCH"), new("ALT", "SHOW ALL"), new("M", "MAP"), new("ESC", "PAUSE") };
+    private static readonly KeyHint[] Hints = { new("SWITCH", "TAB"), new("SHOW ALL", "ALT"), new("MAP", "M"), new("PAUSE", "ESC") };
     private static readonly KeyHint[] HintsAlone = { Hints[1], Hints[2], Hints[3] };
 
     /// <summary>Separator between the zone name and room name in the heading.</summary>
@@ -142,8 +143,9 @@ public partial class ExploreScreen : GameScreen
     private Texture2D _plate;
     private bool _stepLeft;
 
-    /// <summary>The key caps for the top corner and the prompt over what you're next to.</summary>
-    private readonly KeyHints _hints = new();
+    /// <summary>The key hints in the top corner, and the key and action word over what you're next to. Both sit straight over the room, so their words are outlined.</summary>
+    private readonly HintBar _hints = new() { Words = Palette.Bone, Outline = HintOutline };
+    private readonly HintBar _promptKey = new() { Words = Palette.Torch, Outline = HintOutline };
 
     /// <summary>Whether Alt is held, which shows every badge, name, label and glint at once.</summary>
     private bool _showAll;
@@ -183,6 +185,7 @@ public partial class ExploreScreen : GameScreen
         _markers = _content.Load<Texture2D>("markers");
         _plate = _content.Load<Texture2D>(HudPlate.Asset);
         _hints.LoadContent(_content);
+        _promptKey.LoadContent(_content);
         _toast.LoadContent(_content);
         _tooltip.LoadContent(_content, ScreenManager.BlankTexture);
         _strip.LoadContent(_content, ScreenManager.GraphicsDevice);
@@ -572,8 +575,8 @@ public partial class ExploreScreen : GameScreen
     /// <summary>The keys shown in the top right corner right now.</summary>
     private KeyHint[] RoomHints => _walkers.Count > 1 ? Hints : HintsAlone;
 
-    /// <summary>Where the corner's keys start, so they end at the right margin.</summary>
-    private Vector2 HintsAt => new(MathF.Round(LegendQuestGame.ScreenWidth - Margin - _hints.Measure(RoomHints)), HintsY);
+    /// <summary>Where the corner's keys end: the right margin.</summary>
+    private static Vector2 HintsAt => new(LegendQuestGame.ScreenWidth - Margin, HintsY);
 
     /// <summary>Draws the room HUD's art: the prompt's key cap, the party cards (the one under the mouse lit), the place's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
     /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
@@ -586,7 +589,7 @@ public partial class ExploreScreen : GameScreen
         int? hovered = overheads && IsActive ? _strip.CardAt(_mouse, _walkers.Count) : null;
         _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, hovered, (float)gameTime.TotalGameTime.TotalSeconds, alpha);
         DrawPlacePlate(spriteBatch, alpha);
-        if (overheads) _hints.DrawCaps(spriteBatch, RoomHints, HintsAt, alpha);
+        if (overheads) _hints.DrawCaps(spriteBatch, RoomHints, HintsAt, alpha, align: 1f);
     }
 
     /// <summary>Draws the room HUD's words: the place's name, the corner's keys, the objective, the names and numbers on the party cards, and the prompt. Goes in a linear-sampled batch after DrawHudArt.</summary>
@@ -597,7 +600,7 @@ public partial class ExploreScreen : GameScreen
     {
         if (overheads) DrawPromptWords(spriteBatch, alpha);
         DrawPlaceWords(spriteBatch, alpha);
-        if (overheads) _hints.DrawWords(spriteBatch, RoomHints, HintsAt, Palette.Bone, alpha, outlined: true);
+        if (overheads) _hints.DrawWords(spriteBatch, RoomHints, HintsAt, alpha, align: 1f);
         _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);
     }
 

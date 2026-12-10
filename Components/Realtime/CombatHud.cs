@@ -54,9 +54,9 @@ public class CombatHud
     private const int TargetDrop = 34;
 
     /// <summary>The key hints in the bar's right wing.</summary>
-    private static readonly KeyHint[] Hints = { new("TAB", "TARGET"), new("ESC", "PAUSE") };
+    private static readonly KeyHint[] Hints = { new("TARGET", "TAB"), new("PAUSE", "ESC") };
 
-    private readonly KeyHints _hints = new();
+    private readonly HintBar _hints = new();
 
     /// <summary>Shared art, fonts and clock.</summary>
     public HudKit Kit { get; } = new();
@@ -160,7 +160,7 @@ public class CombatHud
         Target.DrawArt(spriteBatch, Kit, view.Target, frames);
         int hovered = spot.On is Part.Slot or Part.Sigil ? spot.Index : -1;
         Hotbar.DrawArt(spriteBatch, Kit, view.Slots, view.Sigil, view.Player?.Casting, view.Player?.Swing ?? -1f, hovered, alpha);
-        _hints.DrawCaps(spriteBatch, Hints, HintsAt, alpha);
+        _hints.DrawCaps(spriteBatch, Hints, HintsAt, alpha, align: 1f);
     }
 
     /// <summary>Draws the names, numbers, timers and key hints. Use a linear-sampled batch, after DrawArt.</summary>
@@ -176,7 +176,7 @@ public class CombatHud
         Boss.DrawWords(spriteBatch, Kit, view.Boss, frames);
         Target.DrawWords(spriteBatch, Kit, view.Target, frames);
         Hotbar.DrawWords(spriteBatch, Kit, view.Slots, view.Sigil, view.Player?.Casting, alpha);
-        _hints.DrawWords(spriteBatch, Hints, HintsAt, Palette.Note, alpha, outlined: false);
+        _hints.DrawWords(spriteBatch, Hints, HintsAt, alpha, align: 1f);
     }
 
     /// <summary>
@@ -218,8 +218,8 @@ public class CombatHud
     /// <param name="alpha">Opacity.</param>
     public void DrawCardWords(SpriteBatch spriteBatch, float alpha) => Card.DrawWords(spriteBatch, alpha);
 
-    /// <summary>Where the right wing's key hints start.</summary>
-    private Vector2 HintsAt => new(LegendQuestGame.ScreenWidth - Hotbar.WingMargin - _hints.Measure(Hints), Hotbar.HintTop);
+    /// <summary>Where the right wing's key hints end.</summary>
+    private static Vector2 HintsAt => new(LegendQuestGame.ScreenWidth - Hotbar.WingMargin, Hotbar.HintTop);
 
     /// <summary>The part of the bar's top edge over a slot, for a tooltip to sit above.</summary>
     private static Rectangle OverBar(int slot)

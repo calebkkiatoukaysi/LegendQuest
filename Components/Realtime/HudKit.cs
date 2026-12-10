@@ -24,7 +24,7 @@ public class HudKit
     public const string SmallFont = "spectral-small";
 
     /// <summary>Bar background and edge colors: an enamel well with a plum edge.</summary>
-    public static readonly Color BarBack = Palette.BarWell;
+    public static readonly Color BarBack = Palette.Well;
     public static readonly Color BarEdge = Palette.Plum;
 
     /// <summary>Bar fill colors: party health, enemy health, Focus, temp HP, and the damage lag.</summary>
