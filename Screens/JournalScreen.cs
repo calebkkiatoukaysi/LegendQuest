@@ -345,7 +345,7 @@ public class JournalScreen : GameScreen
         Text.Draw(spriteBatch, _detailFont, rest, x, y + UnderLine, colour, shadow, width: width, dots: true, scale: UnderScale);
     }
 
-    /// <summary>Draws the right-hand page: the story chapter and objective, or a side quest's full details. Lines scrolled out of the page aren't drawn.</summary>
+    /// <summary>Draws the right-hand page: the story chapter, what's happened so far and the objective, or a side quest's full details. Lines scrolled out of the page aren't drawn.</summary>
     private void DrawPage(SpriteBatch spriteBatch, Quest quest, float alpha)
     {
         float left = PageLeft;
