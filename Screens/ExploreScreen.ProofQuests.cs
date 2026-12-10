@@ -103,7 +103,8 @@ public partial class ExploreScreen
         ("gate", _) => Seq(
             Shot("quests/gate-start.png"),
             Walk(900),
-            Read((Speakers.Narrator, "quests/gate-scene.png"), (Asked, "quests/gate-choice.png")),
+            Read((Speakers.Narrator, "quests/gate-scene.png"), ("kael", "quests/gate-stakes.png"), ("sera", "quests/gate-crystal.png"), (Asked, "quests/gate-choice.png"),
+                (Speakers.Chapter, "quests/gate-card.png")),
             WaitFor(() => ProofEndOfAct() is not null),
             Wait(60),
             Shot("quests/gate-end.png"),

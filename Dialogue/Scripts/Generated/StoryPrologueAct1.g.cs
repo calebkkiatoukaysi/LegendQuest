@@ -146,7 +146,7 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = Origins.SoulBound, Expression = "smile",
-                Line = "The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Nobody on board has ever met one.",
+                Line = "The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Every crew says it, every crossing.",
             },
             new()
             {
@@ -212,7 +212,7 @@ public static class StoryPrologueAct1
             },
             new()
             {
-                Speaker = Origins.SoulBound, Line = "Nobody's ever met one, I said. Me and my mouth.",
+                Speaker = Origins.SoulBound, Line = "Every crew, every crossing. Me and my mouth.",
                 Effects = new[] { DialogueEffect.Fight("p-05-wraiths") },
             },
         },

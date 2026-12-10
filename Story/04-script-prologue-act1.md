@@ -98,7 +98,7 @@ The deck is walkable first, with the crew's barks as built. The scene starts at 
 ! place soulbound at bow facing right · anim soulbound lean-rail
 SB: Can't sleep either?   [CALLBACK sleep]
 YOU: Too quiet. Something's going to try to eat us.
-SB (smile): The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Nobody on board has ever met one.
+SB (smile): The crew says wraiths. Drowned sailors who climb the rail for a lit lamp. Every crew says it, every crossing.
 SB: Give it till Fable. Captain Odelle says the whole kingdom's crawling with work. Wolves, bandits, rings down wells.
 SB: And the king pays in gold and thanks. Her word. Thanks. When did anyone with a title ever thank us for anything?
 ?
@@ -128,7 +128,7 @@ SB: For luck. Don't lose it. I'm not carving another one on a boat this size.  ~
 ! hold you neck herring-charm
 ! sfx ship-bell
 LOOKOUT: Wraiths! Port side! They're coming up the hull!  ~ set wraiths-sighted
-SB: Nobody's ever met one, I said. Me and my mouth.  ~ fight p-05-wraiths
+SB: Every crew, every crossing. Me and my mouth.  ~ fight p-05-wraiths
 ```
 
 The two herrings are live items (art spec §6). Yours stays on your neck socket for the whole game unless you take it off in the inventory; {sb}'s stays on theirs until A3-C2-04.
