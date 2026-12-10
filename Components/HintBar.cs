@@ -33,7 +33,7 @@ public class HintBar
 {
     /// <summary>Gap between a hint's caps and its words, and between one hint and the next, in screen pixels.</summary>
     private const float WordGap = Ui.Tight;
-    private const float HintGap = Ui.Section + Ui.Hair;
+    private const float HintGap = Ui.Section;
 
     /// <summary>How long a line stays in place of the hints, and how long it takes to fade back.</summary>
     private const float SayingSeconds = 3.5f;
