@@ -145,6 +145,7 @@ public class CombatHud
     {
         Spot spot = mouse is { } m ? At(m, view) : Spot.Nothing;
         Player.Spend = spot.On == Part.Slot ? view.Slots[spot.Index].FocusCost : 0;
+        Party.Hovered = spot.On == Part.PartyRow ? spot.Index : -1;
 
         if (view.Plates is not null)
         {

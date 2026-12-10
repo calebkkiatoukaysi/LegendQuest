@@ -14,8 +14,8 @@ namespace LegendQuest.Components.Realtime;
 /// <remarks>
 /// A row is hud.png's portrait frame with a plate beside it, the same shape as a party card outside
 /// a fight (PartyStrip). Clicking a row targets that ally (for heals), so At returns the row under
-/// the mouse. The targeted ally's row has a gold edge. When downed, the face fades, the health bar
-/// says DOWN, and death saves replace the Focus bar. When out of the fight, the whole row dims. Low
+/// the mouse. The targeted ally's row has a gold edge, and the row under the mouse a torchlight one.
+/// When downed, the face fades, the health bar says DOWN, and death saves replace the Focus bar. When out of the fight, the whole row dims. Low
 /// health pulses. Auras beside a row have no timers to keep rows short; hovering one shows its
 /// tooltip with the time.
 /// </remarks>
@@ -47,9 +47,16 @@ public class PartyFrames
     /// <summary>Opacity of a row for someone out of the fight.</summary>
     private const float OutDim = 0.5f;
 
+    /// <summary>Edge width around the targeted ally's row and the row under the mouse, and the hovered edge's strength. Same as a party card's outside a fight.</summary>
+    private const int EdgeWidth = 2;
+    private const float HoverStrength = 0.75f;
+
     private const string Down = "DOWN";
 
     private readonly HealthLag _lag = new();
+
+    /// <summary>The row under the mouse, or -1. The HUD sets this each frame.</summary>
+    public int Hovered { get; set; } = -1;
 
     /// <summary>Top of the first row, in screen pixels: under the player frame and its auras. The HUD sets this each frame based on the aura count.</summary>
     public int Top { get; set; } = PlayerFrame.Top + FighterFrame.Height + 52;
@@ -110,7 +117,10 @@ public class PartyFrames
             float a = alpha * (member.IsOut ? OutDim : 1f);
             Rectangle frame = FaceFrame(row);
             kit.Plate(spriteBatch, PlateOf(row), a);
-            if (member.IsTarget) kit.Edge(spriteBatch, PlateOf(row), 2, Palette.Gold * a);
+            Rectangle edge = PlateOf(row);
+            edge.Inflate(EdgeWidth, EdgeWidth);
+            if (member.IsTarget) kit.Edge(spriteBatch, edge, EdgeWidth, Palette.Gold * a);
+            else if (i == Hovered) kit.Edge(spriteBatch, edge, EdgeWidth, Palette.Torch * (HoverStrength * a));
 
             kit.Art.Piece(spriteBatch, member.IsTarget ? "portrait-current" : "portrait-party", frame.Location.ToVector2(), FaceScale, Color.White * a);
             HudKit.Face(spriteBatch, member.Portrait, FaceWell(frame), HudKit.FaceTint(member.IsDown, member.IsOut) * a);
