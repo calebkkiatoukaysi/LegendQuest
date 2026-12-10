@@ -165,7 +165,7 @@ public class ButtonSprite
     /// <summary>Whether it stays lit, like the open tab of a strip.</summary>
     public bool Lit;
 
-    /// <summary>Whether the label is drawn in the soft note color until it's lit, like the tabs that aren't open.</summary>
+    /// <summary>Whether the label is drawn softer until it's lit, like the tabs that aren't open.</summary>
     public bool Quiet;
 
     /// <summary>Opacity, 0 to 1. Screens fade it with their transition.</summary>
@@ -327,7 +327,7 @@ public class ButtonSprite
         if (string.IsNullOrEmpty(Label)) return;
 
         // The label shifts toward the accent color on hover.
-        Color cold = Enabled && !Quiet ? Palette.Bone : Palette.Note;
+        Color cold = !Enabled ? Palette.Note : Quiet ? Color.Lerp(Palette.Note, Palette.Bone, 0.45f) : Palette.Bone;
         Color lit = Color.Lerp(cold, Color.Lerp(Accent, Color.White, LabelLitBlend), _kindle);
         float fade = Opacity * (Enabled ? 1f : 0.8f);
         float middle = plate.Center.Y - FaceLift;

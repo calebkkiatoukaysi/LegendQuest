@@ -117,7 +117,7 @@ public class InventoryScreen : GameScreen
     private const string NoKeyItems = "Nothing yet.";
 
     private static readonly KeyHint[] BagHints = { new("USE", "ENTER"), new("CLOSE", "I", "ESC") };
-    private static readonly KeyHint[] SheetHints = { new("SKILLS", KeyCaps.Left, KeyCaps.Right, KeyCaps.Up, KeyCaps.Down), new("CLASSES", "K"), new("CLOSE", "C", "ESC") };
+    private static readonly KeyHint[] SheetHints = { new("SKILLS", "ARROWS"), new("CLASSES", "K"), new("CLOSE", "C", "ESC") };
 
     /// <summary>The keys that change who's shown, drawn either side of their name.</summary>
     private static readonly string[] PreviousKey = { "Q" };
