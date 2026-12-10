@@ -59,9 +59,26 @@ public partial class ExploreScreen : GameScreen
     private const float GlowRadius = 40f;
     private static readonly Color GlowColor = new Color(255, 150, 70) * 0.16f;
 
-    /// <summary>Y position of the heading text.</summary>
-    private const float HeadingY = 14f;
+    /// <summary>Margin from the screen's edges for the HUD's words, in screen pixels.</summary>
     private const float Margin = 24f;
+
+    /// <summary>
+    /// The plate in the top left with the place's name and, under it, the objective: where its bottom
+    /// sits (just over the party cards), its height with the name alone, the text inset, the name's top
+    /// offset, how far under it the objective's row is, how much taller the objective makes the plate,
+    /// and the widest a row goes before it's drawn smaller. Screen pixels.
+    /// </summary>
+    private const int PlaceBottom = 90;
+    private const int PlaceHeight = 48;
+    private const int PlaceInset = 18;
+    private const int PlaceNameDrop = 6;
+    private const int PlaceRowDrop = 32;
+    private const int PlaceObjectiveRoom = 34;
+    private const float PlaceWidth = 660f;
+
+    /// <summary>The objective's gold "!": its draw scale, and how much room it takes before the words.</summary>
+    private const float ObjectiveBangScale = 2f;
+    private const int ObjectiveBangRoom = 22;
 
     /// <summary>Top of the key hints in the top right corner, in screen pixels.</summary>
     private const float HintsY = 10f;
@@ -73,10 +90,10 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Separator between the zone name and room name in the heading.</summary>
     private const string HeadingJoin = "  ·  ";
 
-    /// <summary>How far down the screen the heading, keys and objective reach, in screen pixels. Lines people say keep below it.</summary>
-    private const int TopClear = 100;
+    /// <summary>How far down the screen the place's plate and the keys reach, in screen pixels. Lines people say keep below it.</summary>
+    private const int TopClear = PlaceBottom + 4;
 
-    /// <summary>Top of a toast's text in a room, in screen pixels: below the heading, keys and objective.</summary>
+    /// <summary>Top of a toast's text in a room, in screen pixels: below the place's plate and the keys.</summary>
     private const float ToastTop = 128f;
 
     private readonly InputAction _pause = new(new[] { Buttons.Start, Buttons.Back }, new[] { Keys.Escape }, true);
@@ -388,9 +405,9 @@ public partial class ExploreScreen : GameScreen
         spriteBatch.End();
 
         // 8. The HUD's art, point-sampled: the fight's bar sliding away, the prompt's key cap, the
-        //    party cards, the objective's plate, the corner's key caps, and the sigil beside the
-        //    cards if a scene shows it. Then its words. During the arrival it's the letterbox bars
-        //    and the card instead.
+        //    party cards, the place's plate, the corner's key caps, and the sigil beside the cards
+        //    if a scene shows it. Then its words. During the arrival it's the letterbox bars and
+        //    the card instead.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (_barUp > 0f) Hotbar.DrawDock(spriteBatch, _hud.Kit, alpha);
         if (!playing) DrawHudArt(spriteBatch, gameTime, overheads, alpha);
@@ -406,7 +423,7 @@ public partial class ExploreScreen : GameScreen
         DrawArrival(spriteBatch, alpha);
         spriteBatch.End();
 
-        // 9. The toast below the heading, keys and objective, and the tooltip over everything:
+        // 9. The toast below the place's plate and the keys, and the tooltip over everything:
         //    its plate point-sampled, then the words.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         _tooltip.DrawCard(spriteBatch, alpha);
@@ -558,7 +575,7 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Where the corner's keys start, so they end at the right margin.</summary>
     private Vector2 HintsAt => new(MathF.Round(LegendQuestGame.ScreenWidth - Margin - _hints.Measure(RoomHints)), HintsY);
 
-    /// <summary>Draws the room HUD's art: the prompt's key cap, the party cards (the one under the mouse lit), the objective's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
+    /// <summary>Draws the room HUD's art: the prompt's key cap, the party cards (the one under the mouse lit), the place's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
     /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
     /// <param name="gameTime">Frame time, for the low-health pulse.</param>
     /// <param name="overheads">Whether you're in control: no conversation is up.</param>
@@ -568,7 +585,7 @@ public partial class ExploreScreen : GameScreen
         if (overheads) DrawPromptCap(spriteBatch, alpha);
         int? hovered = overheads && IsActive ? _strip.CardAt(_mouse, _walkers.Count) : null;
         _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, hovered, (float)gameTime.TotalGameTime.TotalSeconds, alpha);
-        DrawObjectivePlate(spriteBatch, alpha);
+        DrawPlacePlate(spriteBatch, alpha);
         if (overheads) _hints.DrawCaps(spriteBatch, RoomHints, HintsAt, alpha);
     }
 
@@ -579,29 +596,75 @@ public partial class ExploreScreen : GameScreen
     private void DrawHudWords(SpriteBatch spriteBatch, bool overheads, float alpha)
     {
         if (overheads) DrawPromptWords(spriteBatch, alpha);
-        DrawHeading(spriteBatch, alpha);
+        DrawPlaceWords(spriteBatch, alpha);
         if (overheads) _hints.DrawWords(spriteBatch, RoomHints, HintsAt, Palette.Bone, alpha, outlined: true);
-        DrawObjective(spriteBatch, alpha);
         _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);
     }
 
+    /// <summary>The zone's name and a separator, to go before the room's name on the place's plate. Empty when the room is named the same as its zone.</summary>
+    private string ZoneHeading => _zone.Name == _room.Name ? string.Empty : _zone.Name.ToUpperInvariant() + HeadingJoin;
+
+    /// <summary>The objective to show under the place's name, or null if there's none.</summary>
+    private string ObjectiveShown => string.IsNullOrEmpty(_game.Objective) ? null : _game.Objective;
+
+    /// <summary>How wide a row of the place's plate is drawn: its own width, up to the most a row gets.</summary>
+    private float PlaceRow(string text) => MathF.Min(PlaceWidth, _detailFont.MeasureString(text).X);
+
     /// <summary>
-    /// Draws the place's name in the top left, outlined so it reads over any room: the zone, then the
-    /// room brighter. Just the room if the two are the same, or won't both fit beside the keys.
+    /// The plate in the top left that the place's name and the objective sit on, sized to the wider of
+    /// the two. Its bottom stays put just over the party cards, so it grows upward when there's an objective.
     /// </summary>
-    /// <param name="spriteBatch">Linear-sampled, deferred batch.</param>
-    /// <param name="alpha">Screen fade.</param>
-    private void DrawHeading(SpriteBatch spriteBatch, float alpha)
+    private Rectangle PlacePlate()
     {
-        string zone = _zone.Name.ToUpperInvariant() + HeadingJoin, room = _room.Name.ToUpperInvariant();
-        float zoneWidth = _detailFont.MeasureString(zone).X;
-        var at = new Vector2(Margin, HeadingY);
-        if (_zone.Name != _room.Name && Margin + zoneWidth + _detailFont.MeasureString(room).X <= HintsAt.X - Margin)
+        float wide = PlaceRow(ZoneHeading + _room.Name.ToUpperInvariant());
+        int height = PlaceHeight;
+        if (ObjectiveShown is string objective)
         {
-            HudKit.Outlined(spriteBatch, _detailFont, zone, at, Palette.Note * alpha, alpha);
-            at.X += zoneWidth;
+            wide = MathF.Max(wide, ObjectiveBangRoom + PlaceRow(objective));
+            height += PlaceObjectiveRoom;
         }
-        HudKit.Outlined(spriteBatch, _detailFont, room, at, Palette.Heading * alpha, alpha);
+        return new Rectangle(PartyStrip.Left, PlaceBottom - height, (int)MathF.Ceiling(wide) + PlaceInset * 2, height);
+    }
+
+    /// <summary>Draws the place's plate and, by the objective, the gold "!" a quest giver has. Goes in a point-sampled batch.</summary>
+    /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
+    /// <param name="alpha">Screen fade.</param>
+    private void DrawPlacePlate(SpriteBatch spriteBatch, float alpha)
+    {
+        Rectangle plate = PlacePlate();
+        HudPlate.Draw(spriteBatch, _plate, plate, alpha);
+        if (ObjectiveShown is null) return;
+
+        // The cell has a little room left of its "!", so it starts that much before the inset.
+        float middle = plate.Y + PlaceNameDrop + PlaceRowDrop + _detailFont.LineSpacing / 2f;
+        var bang = new Vector2(plate.X + PlaceInset - (MarkerCell - BangWidth) / 2f * ObjectiveBangScale, MathF.Round(middle - MarkerCell * ObjectiveBangScale / 2f));
+        spriteBatch.Draw(_markers, bang, Cell(BangColumn, MarkerKind.Quest), Color.White * alpha, 0f, Vector2.Zero, ObjectiveBangScale, SpriteEffects.None, 0f);
+    }
+
+    /// <summary>
+    /// Draws the words on the place's plate: the zone's name, then the room's brighter, and under them
+    /// the objective in gold. Goes in a linear-sampled batch after DrawPlacePlate.
+    /// </summary>
+    /// <param name="spriteBatch">Screen-space, linear-sampled batch.</param>
+    /// <param name="alpha">Screen fade.</param>
+    private void DrawPlaceWords(SpriteBatch spriteBatch, float alpha)
+    {
+        Rectangle plate = PlacePlate();
+        string zone = ZoneHeading, room = _room.Name.ToUpperInvariant();
+        float x = plate.X + PlaceInset, y = plate.Y + PlaceNameDrop;
+        float full = _detailFont.MeasureString(zone + room).X;
+        if (full <= PlaceWidth)
+        {
+            Text.Draw(spriteBatch, _detailFont, zone, x, y, Palette.Note * alpha, Palette.Shadow * alpha);
+            Text.Draw(spriteBatch, _detailFont, room, x + _detailFont.MeasureString(zone).X, y, Palette.Heading * alpha, Palette.Shadow * alpha);
+        }
+        else
+        {
+            Text.Draw(spriteBatch, _detailFont, zone + room, x, y, Palette.Heading * alpha, Palette.Shadow * alpha, width: PlaceWidth);
+        }
+
+        if (ObjectiveShown is string objective)
+            Text.Draw(spriteBatch, _detailFont, objective, x + ObjectiveBangRoom, y + PlaceRowDrop, Palette.Torch * alpha, Palette.Shadow * alpha, width: PlaceWidth);
     }
 
     /// <summary>Sets up a party member's sprite: shadow, sheet baked with their gear, imported sprite if they have one, and footsteps.</summary>

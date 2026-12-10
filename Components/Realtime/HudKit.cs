@@ -46,9 +46,6 @@ public class HudKit
     private const float LowRate = 1.6f;
     private const float LowGlow = 0.45f;
 
-    /// <summary>Outline thickness, in screen pixels.</summary>
-    private const float OutlineReach = 1f;
-
     /// <summary>The older combat sheets (hud.png frames, pips and rings).</summary>
     public CombatArt Art { get; } = new();
 
@@ -201,16 +198,17 @@ public class HudKit
     /// <param name="alpha">Outline opacity.</param>
     /// <param name="align">Horizontal anchor: 0 left, 0.5 center, 1 right. Vertical anchor is the top unless middle is set.</param>
     /// <param name="middle">Whether the anchor is the line's vertical middle instead of its top.</param>
-    public static void Outlined(SpriteBatch spriteBatch, SpriteFont font, string text, Vector2 at, Color colour, float alpha, float align = 0f, bool middle = false)
+    /// <param name="reach">Outline thickness in screen pixels. 2 for words over a busy room with nothing behind them.</param>
+    public static void Outlined(SpriteBatch spriteBatch, SpriteFont font, string text, Vector2 at, Color colour, float alpha, float align = 0f, bool middle = false, int reach = 1)
     {
         if (string.IsNullOrEmpty(text)) return;
         Vector2 size = font.MeasureString(text);
         var position = new Vector2(MathF.Round(at.X - size.X * align), MathF.Round(at.Y - (middle ? font.LineSpacing / 2f : 0f)));
         Color outline = Palette.Outline * alpha;
-        for (int dy = -1; dy <= 1; dy++)
-            for (int dx = -1; dx <= 1; dx++)
+        for (int dy = -reach; dy <= reach; dy++)
+            for (int dx = -reach; dx <= reach; dx++)
                 if (dx != 0 || dy != 0)
-                    spriteBatch.DrawString(font, text, position + new Vector2(dx, dy) * OutlineReach, outline);
+                    spriteBatch.DrawString(font, text, position + new Vector2(dx, dy), outline);
         spriteBatch.DrawString(font, text, position, colour);
     }
 

@@ -33,6 +33,9 @@ public class KeyHints
     /// <summary>How far down a cap its face's middle is, in screen pixels. Labels center on it.</summary>
     private const float FaceMiddle = 16f;
 
+    /// <summary>Outline thickness for labels over the world, in screen pixels. Thick, since a room can be busy behind them.</summary>
+    private const int OutlineReach = 2;
+
     private readonly KeyCaps _caps = new();
     private SpriteFont _font;
 
@@ -84,7 +87,7 @@ public class KeyHints
             _caps.DrawLetters(spriteBatch, hint.Keys, new Vector2(x, at.Y), alpha);
             float label = x + _caps.Measure(hint.Keys) + LabelGap;
             float middle = at.Y + FaceMiddle;
-            if (outlined) HudKit.Outlined(spriteBatch, _font, hint.Label, new Vector2(label, middle), colour * alpha, alpha, middle: true);
+            if (outlined) HudKit.Outlined(spriteBatch, _font, hint.Label, new Vector2(label, middle), colour * alpha, alpha, middle: true, reach: OutlineReach);
             else Text.Draw(spriteBatch, _font, hint.Label, label, middle - _font.LineSpacing / 2f, colour * alpha, Palette.Shadow * alpha);
             x += Width(hint) + HintGap;
         }

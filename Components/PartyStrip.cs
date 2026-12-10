@@ -11,9 +11,9 @@ using LegendQuest.Components.Realtime;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The party cards down the left side under the objective: face, name and HP bar with its number for
-/// each member. The controlled character's card has the gold frame and name, the card under the
-/// mouse lights up, and clicking a card switches control.
+/// The party cards down the left side, under the place's name and the objective: face, name and HP
+/// bar with its number for each member. The controlled character's card has the gold frame and
+/// name, the card under the mouse lights up, and clicking a card switches control.
 /// </summary>
 /// <remarks>
 /// A card is the same shape as an ally's row in a fight (PartyFrames): hud.png's portrait frame with
@@ -24,9 +24,9 @@ namespace LegendQuest.Components;
 /// </remarks>
 public class PartyStrip
 {
-    /// <summary>Left edge and top of the first card, in screen pixels: under the place's name and the objective.</summary>
+    /// <summary>Left edge and top of the first card, in screen pixels: under the plate with the place's name and the objective.</summary>
     public const int Left = 16;
-    public const int Top = 106;
+    public const int Top = 98;
 
     /// <summary>Card size and the gap between cards.</summary>
     public const int CardWidth = 232;

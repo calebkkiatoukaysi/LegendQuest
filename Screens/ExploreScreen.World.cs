@@ -64,6 +64,9 @@ public partial class ExploreScreen
     /// <summary>How far the name sits into the key cap's row under it, in screen pixels. The font has room above its letters.</summary>
     private const int PromptTuck = 4;
 
+    /// <summary>Outline thickness of the prompt's name, in screen pixels. Thick like the key's label, since it's over the room.</summary>
+    private const int PromptOutline = 2;
+
     /// <summary>The prompt's key and action word as a hint row, by action word, so one isn't made every frame.</summary>
     private readonly Dictionary<string, KeyHint[]> _promptHints = new();
 
@@ -639,7 +642,7 @@ public partial class ExploreScreen
     {
         if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
 
-        HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f);
+        HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f, reach: PromptOutline);
         _hints.DrawWords(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box, prompt.Use), Palette.Torch, alpha, outlined: true);
     }
 }
