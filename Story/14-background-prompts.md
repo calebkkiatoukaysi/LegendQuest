@@ -115,7 +115,7 @@ Grouped by zone, in the order the story reaches them. Each room has a heading wi
 
 ### 3.1 `gulls-wager` · The Gull's Wager
 
-The merchant ship that brings you and {sb} to Fable, two days out, at night. Tiles: `ship`.
+The merchant ship that brings you and {sb} to Fable, on her last night out. Tiles: `ship`.
 
 #### `gulls-wager/deck` · The Main Deck · #1 · P0
 
@@ -142,7 +142,7 @@ DOORS. There is no door box in this panel, so nothing here should look like a do
 
 WAYS OUT. The room's left end is closed: end the scene at the left with a building, a wall, rocks or trees, as the scene says.
 
-SCENE, left to right. The Gull's Wager, a trim merchant ship, two days out at sea at night. From the left edge to about 20%: the bow, the forecastle's raised deck behind the floor with a short ladder up to it, its rail sweeping up to the left, and the bowsprit angling up out of the top-left corner with its stays. Along the whole back of the floor runs the ship's far bulwark, about waist-high to a person: dark planks between stanchions under a varnished cap rail trimmed in navy and gold, pin rails hung with neatly coiled ropes, and a small brass lamp on a bracket at about 79%, lit. At about 50% the foremast rises from behind the bulwark out of the top of the picture, its sails furled tight on two yards, its shrouds and ratlines slanting down to the rail either side. Keep the right edge, around 95% to 100%, clear of masts: the game stands its own mainmast there. Over the bulwark: a calm, dark sea with long soft swells to a level horizon, and a full moon high at about 25% across, silver-white, its path of broken light lying on the water under it. Sky: deep navy shading to violet at the horizon, scattered stars, two or three long clouds edged in moonlight. Mood: quiet, lonely, a little uneasy; the sea is very big.
+SCENE, left to right. The Gull's Wager, a trim merchant ship, on her last night at sea. From the left edge to about 20%: the bow, the forecastle's raised deck behind the floor with a short ladder up to it, its rail sweeping up to the left, and the bowsprit angling up out of the top-left corner with its stays. Along the whole back of the floor runs the ship's far bulwark, about waist-high to a person: dark planks between stanchions under a varnished cap rail trimmed in navy and gold, pin rails hung with neatly coiled ropes, and a small brass lamp on a bracket at about 79%, lit. At about 50% the foremast rises from behind the bulwark out of the top of the picture, its sails furled tight on two yards, its shrouds and ratlines slanting down to the rail either side. Keep the right edge, around 95% to 100%, clear of masts: the game stands its own mainmast there. Over the bulwark: a calm, dark sea with long soft swells to a level horizon, and a full moon high at about 25% across, silver-white, its path of broken light lying on the water under it. Sky: deep navy shading to violet at the horizon, scattered stars, two or three long clouds edged in moonlight. Mood: quiet, lonely, a little uneasy; the sea is very big.
 
 LIGHT. The game darkens this room itself and adds its own glow to the lamps, candles, fires and fungus, so paint it at clear, readable mid values: every shape and colour easy to read, no big areas of black, no heavy shadows of your own. Lamps, windows and glowing things may glow softly.
 
