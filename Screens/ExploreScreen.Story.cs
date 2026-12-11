@@ -27,7 +27,7 @@ namespace LegendQuest.Screens;
 public partial class ExploreScreen
 {
     private const string FirstChapter = "Chapter 1  ·  Saltwind Welcome";
-    private const string ControlsLine = "WASD or click to walk  ·  E to talk  ·  ALT to show all  ·  M for the zone map";
+    private const string ControlsLine = "WASD or click to walk  ·  E to talk  ·  ALT shows all  ·  M for the map";
 
     /// <summary>Flag set once Act 1's card is done after landing.</summary>
     public const string Arrived = "arrived";

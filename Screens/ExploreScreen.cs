@@ -703,12 +703,16 @@ public partial class ExploreScreen : GameScreen
     }
 
     /// <summary>A creature's sheet, checked to be big enough for every frame its sprite uses.</summary>
-    /// <remarks>Throws if not, which means tools/generate_creatures.py and Creatures disagree on frame size.</remarks>
+    /// <remarks>
+    /// Throws if not, which means the sheet's cutter and Creatures disagree on frame size. Makes the
+    /// white hit-flash copy now, so the first hit in a fight doesn't stall a frame.
+    /// </remarks>
     private Texture2D CreatureSheet(Creature creature)
     {
         var sheet = _content.Load<Texture2D>(creature.Texture);
         if (!WalkerSprite.Fits(sheet, creature.Shape))
-            throw new InvalidOperationException($"{creature.Texture}.png is {sheet.Width} by {sheet.Height}, which hasn't room for a {creature.Id}'s {creature.Shape.Frame.X} by {creature.Shape.Frame.Y} frames. Run tools/generate_creatures.py.");
+            throw new InvalidOperationException($"{creature.Texture}.png is {sheet.Width} by {sheet.Height}, which hasn't room for a {creature.Id}'s {creature.Shape.Frame.X} by {creature.Shape.Frame.Y} frames. Recut it with tools/pixel/cut_creature.py.");
+        Characters.Motion.Silhouettes.Of(sheet);
         return sheet;
     }
 
