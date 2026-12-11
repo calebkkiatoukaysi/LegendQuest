@@ -18,23 +18,23 @@ public static class Palette
     /// <summary>The plum used instead of black: outlines, shadows, veils.</summary>
     public static readonly Color Plum = new(58, 34, 82);
 
+    /// <summary>Deep plum for drop shadows under panels, figures and dice. Scale it down to soften it.</summary>
+    public static readonly Color Shade = new(30, 14, 50);
+
     /// <summary>The normal text shadow. Deep plum so it's soft instead of harsh.</summary>
-    public static readonly Color Shadow = new Color(30, 14, 50) * 0.6f;
+    public static readonly Color Shadow = Shade * 0.6f;
 
     /// <summary>A bit heavier, for the forms over the title screen.</summary>
-    public static readonly Color FormShadow = new Color(30, 14, 50) * 0.7f;
+    public static readonly Color FormShadow = Shade * 0.7f;
 
     /// <summary>Heavier still, for button labels on lit plates.</summary>
-    public static readonly Color LabelShadow = new Color(30, 14, 50) * 0.75f;
+    public static readonly Color LabelShadow = Shade * 0.75f;
 
     /// <summary>The veil forms put over the screen. Twilight violet so the room dims to dusk instead of going dark.</summary>
     public static readonly Color Veil = new(44, 30, 82);
 
     /// <summary>What the screen fades through between rooms, scenes and the title, instead of black.</summary>
-    public static readonly Color Fade = new(58, 34, 82);
-
-    /// <summary>Deep plum for drop shadows under panels, figures and dice. Scale it down to soften it.</summary>
-    public static readonly Color Shade = new(30, 14, 50);
+    public static readonly Color Fade = Plum;
 
     /// <summary>The fill behind the row the keys are on, and the fainter one under the mouse.</summary>
     public static readonly Color RowPicked = new Color(128, 122, 210) * 0.7f;
@@ -81,31 +81,14 @@ public static class Palette
     /// <summary>Dark text on something pale, like the number on a die.</summary>
     public static readonly Color Ink = new(34, 26, 48);
 
-    /// <summary>Cream marble (MARBLE in tools/ui_theme.py), its shade, and its deepest shade.</summary>
-    public static readonly Color Marble = new(244, 232, 212);
-    public static readonly Color MarbleShade = new(216, 196, 182);
-    public static readonly Color MarbleDeep = new(166, 136, 152);
-
-    /// <summary>The banner blue the buttons are enamelled in, lit and shaded.</summary>
-    public static readonly Color Banner = new(84, 110, 210);
-    public static readonly Color BannerLight = new(138, 170, 244);
-    public static readonly Color BannerDeep = new(56, 74, 160);
-
-    /// <summary>The sky-blue gem: its colour, shadow and glint.</summary>
-    public static readonly Color SkyGem = new(104, 190, 246);
-    public static readonly Color SkyGemDeep = new(44, 104, 186);
-    public static readonly Color SkyGemGlint = new(232, 250, 255);
-
-    /// <summary>Pink blossom: its colour, shadow and glint.</summary>
-    public static readonly Color Blossom = new(244, 126, 168);
+    /// <summary>Deep blossom pink, for finished marks like a boss's spent phase pips.</summary>
     public static readonly Color BlossomDeep = new(176, 58, 108);
-    public static readonly Color BlossomGlint = new(255, 226, 236);
 
     /// <summary>The soft backing behind floating text: tooltips, toasts, banners.</summary>
-    public static readonly Color Backing = new Color(48, 42, 108) * 0.88f;
+    public static readonly Color Backing = EnamelDeep * 0.88f;
 
     /// <summary>The outline round text drawn over the world.</summary>
-    public static readonly Color Outline = new Color(30, 14, 50) * 0.85f;
+    public static readonly Color Outline = Shade * 0.85f;
 
     // HUD
 

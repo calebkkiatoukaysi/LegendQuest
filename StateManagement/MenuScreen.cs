@@ -55,6 +55,9 @@ public abstract class MenuScreen : GameScreen
     /// <summary>The entries, in keyboard order.</summary>
     protected IList<MenuEntry> MenuEntries => _menuEntries;
 
+    /// <summary>The entries' plates in order, for laying them out as a column.</summary>
+    protected List<Components.ButtonSprite> Plates => _menuEntries.ConvertAll(entry => entry.Plate);
+
     /// <summary>The entry the keyboard selection is on.</summary>
     protected int SelectedEntry
     {

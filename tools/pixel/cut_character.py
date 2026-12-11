@@ -374,7 +374,7 @@ def pixelate(rgba, colours, fixed=(), marked=None, wins=(), soft=None):
         m = marked[:h, :w]
         index = np.where(m >= 0, first_fixed + m, index)
     index[~solid] = -1
-    luma = pal @ np.array([0.299, 0.587, 0.114])
+    luma = pal @ LUMA
     weight_of = np.where(luma < DARK_LUMA, DARK_WEIGHT, 1.0)
     cells = [index[dy::block, dx::block] for dy in range(block) for dx in range(block)]
     weights = [np.where(c < 0, 1.0, weight_of[np.maximum(c, 0)]) for c in cells]
@@ -429,7 +429,7 @@ def soften(best, cells, pal, first_fixed, n_fixed, soft):
     mean = rgb.sum(axis=0) / np.maximum(rest, 1)[..., None]
     skin_cells = ((stack >= first_fixed) & (stack < first_fixed + len(SKIN))).sum(axis=0)
     free = pal[:first_fixed]
-    luma = np.array([0.299, 0.587, 0.114])
+    luma = LUMA
     dark = np.flatnonzero(free @ luma < FACE_DARK)
     hued = np.flatnonzero(skin_hue(free[:, 0], free[:, 1], free[:, 2]))
 
@@ -653,7 +653,7 @@ def snap_skin(strip, heads, grips, offhand, learn_from=None):
         groups = min(len(SKIN), len(np.unique(sample, axis=0)))
         centres, _ = kmeans2(sample, groups, iter=20, minit="++", seed=rng)
         centres = np.unique(np.rint(centres), axis=0)
-        centres = centres[np.argsort(-(centres @ np.array([0.299, 0.587, 0.114])))]
+        centres = centres[np.argsort(-(centres @ LUMA))]
         dist = np.stack([((rgb - c) ** 2).sum(axis=-1) for c in centres], axis=-1)
         near = solid & ~iris & (dist.min(axis=-1) < SNAP_NEAR ** 2)
         rank = dist.argmin(axis=-1)
@@ -751,7 +751,7 @@ def small_eyes(strip, heads):
     pupil. The painted eyes are big, so cutting them leaves 2x3 blue blocks. Thins the brow over each eye
     to one row with skin under it. One iris pixel stays so the game can still recolour the eyes."""
     fw = FRAME[0]
-    luma = strip[..., :3].astype(np.float64) @ np.array([0.299, 0.587, 0.114])
+    luma = strip[..., :3].astype(np.float64) @ LUMA
     solid = strip[..., 3] > 0
     skin = in_tones(strip, SKIN)
     for f, (x, y, w, h) in enumerate(heads):

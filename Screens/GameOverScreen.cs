@@ -94,9 +94,7 @@ public class GameOverScreen : MenuScreen
         if (_story is not null) _story.Plate.Enabled = _load.Plate.Enabled;
         if (!_load.Plate.Enabled) SelectedEntry = MenuEntries.Count - 1;
 
-        var plates = new List<ButtonSprite>();
-        foreach (MenuEntry entry in MenuEntries) plates.Add(entry.Plate);
-        _form.FitColumn(Ui.NarrowWidth, plates);
+        _form.FitColumn(Ui.NarrowWidth, Plates);
         if (_fight is null) Audio.Play(Sfx.GameOver);
     }
 

@@ -14,7 +14,7 @@ namespace LegendQuest.Characters;
 /// timing is exactly the same. Only the picture changes. Frames follow the brief: moves (stand,
 /// breathe, walk A to D, run, talk) and fight (ready, wind-up, strike, special, block, hurt, down,
 /// victory), or a townsperson's stand, blink, talk and step. Standing still shows the stand frame only:
-/// the breathe and blink frames are whole repaints, so swapping to them made the figure jump.
+/// the breathe and blink frames are whole repaints, so swapping to them would make the figure jump.
 /// Walking steps through A to D with footfalls on A and C. Jogging and running use the run frame on
 /// each footfall between the walk's passing frames. Gestures use talk. A fighting move shows
 /// wind-up until its hit lands ("hit") and strike after, or for a casting skill ("release", "fx")

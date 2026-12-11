@@ -25,6 +25,17 @@ public static class TipLook
     public static readonly Point FromMouse = new(26, 28);
     public const int Margin = 12;
 
+    /// <summary>Where a tooltip of a size goes by the mouse: below-right of it, or on the other side where that runs off the screen.</summary>
+    /// <param name="mouse">Mouse position, in screen pixels.</param>
+    /// <param name="size">The tooltip's size.</param>
+    public static Point ByMouse(Point mouse, Point size)
+    {
+        int x = mouse.X + FromMouse.X, y = mouse.Y + FromMouse.Y;
+        if (x + size.X > LegendQuestGame.ScreenWidth - Margin) x = mouse.X - FromMouse.X - size.X;
+        if (y + size.Y > LegendQuestGame.ScreenHeight - Margin) y = mouse.Y - FromMouse.Y - size.Y;
+        return new Point(x, y);
+    }
+
     /// <summary>Draws the rule under a tooltip's one-line title. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="pixel">One white pixel.</param>

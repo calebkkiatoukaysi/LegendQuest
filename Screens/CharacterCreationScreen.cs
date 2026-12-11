@@ -625,15 +625,8 @@ public class CharacterCreationScreen : MenuScreen
     private void UpdateRows(float seconds)
     {
         _rowsClock = MathF.Min(RowsInSeconds, _rowsClock + seconds);
-        float rise = (1f - Eased(_rowsClock / RowsInSeconds)) * RowsRise;
+        float rise = (1f - Ui.EaseOut(_rowsClock / RowsInSeconds)) * RowsRise;
         foreach ((MenuEntry row, Vector2 at) in _rowAt) row.Plate.Center = at + new Vector2(0f, rise);
-    }
-
-    /// <summary>A smooth ease-out, 0 to 1.</summary>
-    private static float Eased(float t)
-    {
-        t = MathHelper.Clamp(t, 0f, 1f);
-        return 1f - (1f - t) * (1f - t) * (1f - t);
     }
 
     /// <summary>Whether they're shown as their painted sprite (a painted face that can build one) instead of the paperdoll.</summary>
@@ -696,7 +689,7 @@ public class CharacterCreationScreen : MenuScreen
         // 4. The card with their face and the name box, the panel on the right, and everything pixel art
         //    on them: the tab strip, the rows (a new tab's fade in as they rise into place), the buttons
         //    and the key caps.
-        float rowsIn = Eased(_rowsClock / RowsInSeconds);
+        float rowsIn = Ui.EaseOut(_rowsClock / RowsInSeconds);
         string[] nameKey = _typing ? NameDoneKey : NameKey;
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
         _panel.Draw(spriteBatch, NameCard, alpha);

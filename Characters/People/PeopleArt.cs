@@ -687,9 +687,6 @@ public static class PeopleArt
         return (face, eyes);
     }
 
-    /// <summary>How light a colour is, 0 to 1.</summary>
-    private static float Luma(Vector3 c) => 0.299f * c.X + 0.587f * c.Y + 0.114f * c.Z;
-
     /// <summary>
     /// The hair grey each skin pixel would turn into as bare crown, or 0 where there's no skin. It goes by how
     /// light the painted skin is against the fixed tones: a pixel at a tone gets that tone's grey, one between
@@ -700,13 +697,13 @@ public static class PeopleArt
         var greys = new byte[pixels.Length];
         if (fixedSkin is null || fixedSkin.Length == 0) return greys;
         var light = new float[fixedSkin.Length];
-        for (int i = 0; i < light.Length; i++) light[i] = Luma(fixedSkin[i].ToVector3());
+        for (int i = 0; i < light.Length; i++) light[i] = RigComposer.Luma(fixedSkin[i].ToVector3());
         for (int p = 0; p < pixels.Length; p++)
         {
             Color c = pixels[p];
             if (skinAt[p] == 0 || c.A == 0) continue;
             // Pixels are premultiplied, so a soft one is lightened back by its alpha.
-            float l = Luma(c.ToVector3());
+            float l = RigComposer.Luma(c.ToVector3());
             if (c.A < 255) l *= 255f / c.A;
             float grey = CrownGreys[Math.Min(light.Length, CrownGreys.Length) - 1];
             for (int i = 0; i < light.Length; i++)
@@ -809,7 +806,7 @@ public static class PeopleArt
     {
         if (skin is null && eyes is null) return;
         Vector3 light = Vector3.Max(fixedLight.ToVector3(), new Vector3(1e-3f));
-        float irisLight = MathF.Max(Luma(fixedIris.ToVector3()), 1e-3f);
+        float irisLight = MathF.Max(RigComposer.Luma(fixedIris.ToVector3()), 1e-3f);
         for (int p = 0; p < pixels.Length; p++)
         {
             Color c = pixels[p];
@@ -817,7 +814,7 @@ public static class PeopleArt
             if (skin is Color s && skinAt[p] > 0)
                 c = Mix(c, s.ToVector3() * (c.ToVector3() / light), skinAt[p]);
             if (eyes is Color e && irisAt[p] > 0)
-                c = Mix(c, e.ToVector3() * (Luma(c.ToVector3()) / irisLight), irisAt[p]);
+                c = Mix(c, e.ToVector3() * (RigComposer.Luma(c.ToVector3()) / irisLight), irisAt[p]);
             pixels[p] = c;
         }
     }

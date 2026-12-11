@@ -181,12 +181,15 @@ public class HudKit
     public static Rectangle Inside(Rectangle area) => new(area.X + 1, area.Y + 1, area.Width - 2, area.Height - 2);
 
     /// <summary>Draws a border of the given thickness just inside a box.</summary>
-    public void Edge(SpriteBatch spriteBatch, Rectangle area, int thickness, Color colour)
+    public void Edge(SpriteBatch spriteBatch, Rectangle area, int thickness, Color colour) => Edge(spriteBatch, Pixel, area, thickness, colour);
+
+    /// <summary>Draws a border of the given thickness just inside a box, with any white pixel.</summary>
+    public static void Edge(SpriteBatch spriteBatch, Texture2D pixel, Rectangle area, int thickness, Color colour)
     {
-        spriteBatch.Draw(Pixel, new Rectangle(area.Left, area.Top, area.Width, thickness), colour);
-        spriteBatch.Draw(Pixel, new Rectangle(area.Left, area.Bottom - thickness, area.Width, thickness), colour);
-        spriteBatch.Draw(Pixel, new Rectangle(area.Left, area.Top + thickness, thickness, area.Height - thickness * 2), colour);
-        spriteBatch.Draw(Pixel, new Rectangle(area.Right - thickness, area.Top + thickness, thickness, area.Height - thickness * 2), colour);
+        spriteBatch.Draw(pixel, new Rectangle(area.Left, area.Top, area.Width, thickness), colour);
+        spriteBatch.Draw(pixel, new Rectangle(area.Left, area.Bottom - thickness, area.Width, thickness), colour);
+        spriteBatch.Draw(pixel, new Rectangle(area.Left, area.Top + thickness, thickness, area.Height - thickness * 2), colour);
+        spriteBatch.Draw(pixel, new Rectangle(area.Right - thickness, area.Top + thickness, thickness, area.Height - thickness * 2), colour);
     }
 
     /// <summary>Draws text with a plum outline all around it.</summary>

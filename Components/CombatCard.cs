@@ -107,11 +107,7 @@ public class CombatCard
     /// <param name="mouse">Mouse position, in screen pixels.</param>
     public void PlaceByMouse(Point mouse)
     {
-        Point size = Size();
-        int x = mouse.X + TipLook.FromMouse.X, y = mouse.Y + TipLook.FromMouse.Y;
-        if (x + size.X > LegendQuestGame.ScreenWidth - TipLook.Margin) x = mouse.X - TipLook.FromMouse.X - size.X;
-        if (y + size.Y > LegendQuestGame.ScreenHeight - TipLook.Margin) y = mouse.Y - TipLook.FromMouse.Y - size.Y;
-        Place(new Point(x, y));
+        Place(TipLook.ByMouse(mouse, Size()));
     }
 
     /// <summary>Draws the card's plate and the rule under its title. Use a point-sampled batch, after everything it covers.</summary>

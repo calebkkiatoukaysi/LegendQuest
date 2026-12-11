@@ -35,7 +35,7 @@ namespace LegendQuest.Screens;
 public partial class ExploreScreen : GameScreen
 {
     /// <summary>Walk speed, in art pixels per second.</summary>
-    /// <remarks>2 tiles a second (128 screen pixels), so a screen takes 12.5 s to cross. It's under WalkerSprite's stroll speed so the party plays the walk, not the jog. It used to be 56, which jogged everywhere.</remarks>
+    /// <remarks>2 tiles a second (128 screen pixels), so a screen takes 12.5 s to cross. It's under WalkerSprite's stroll speed so the party plays the walk, not the jog.</remarks>
     private const float WalkSpeed = 32f;
 
     /// <summary>Smallest push (squared) that counts as walking, so stick drift doesn't move anyone.</summary>

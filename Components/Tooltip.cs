@@ -50,11 +50,9 @@ public class Tooltip
         int width = (int)MathF.Ceiling(wide) + TipLook.InsetX * 2;
         int height = _font.LineSpacing * (detail is null ? 1 : 2) + TipLook.InsetY * 2 + (detail is null ? 0 : TipLook.RuleRoom);
 
-        int x = mouse.X + TipLook.FromMouse.X, y = mouse.Y + TipLook.FromMouse.Y;
-        if (x + width > LegendQuestGame.ScreenWidth - TipLook.Margin) x = mouse.X - TipLook.FromMouse.X - width;
-        if (y + height > LegendQuestGame.ScreenHeight - TipLook.Margin) y = mouse.Y - TipLook.FromMouse.Y - height;
-        x = Math.Clamp(x, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenWidth - TipLook.Margin - width));
-        y = Math.Clamp(y, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenHeight - TipLook.Margin - height));
+        Point at = TipLook.ByMouse(mouse, new Point(width, height));
+        int x = Math.Clamp(at.X, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenWidth - TipLook.Margin - width));
+        int y = Math.Clamp(at.Y, TipLook.Margin, Math.Max(TipLook.Margin, LegendQuestGame.ScreenHeight - TipLook.Margin - height));
         var area = new Rectangle(x, y, width, height);
         if (avoid is Rectangle other && other.Intersects(area)) area.Y = other.Bottom + TipLook.Margin;
         Area = area;

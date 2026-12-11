@@ -90,9 +90,7 @@ public class PauseMenuScreen : MenuScreen
         base.Activate();
 
         _form.LoadContent(Content, ScreenManager.GraphicsDevice);
-        var plates = new List<ButtonSprite>();
-        foreach (MenuEntry entry in MenuEntries) plates.Add(entry.Plate);
-        _form.FitColumn(Ui.NarrowWidth, plates);
+        _form.FitColumn(Ui.NarrowWidth, Plates);
         Audio.Play(Sfx.Pause);
     }
 

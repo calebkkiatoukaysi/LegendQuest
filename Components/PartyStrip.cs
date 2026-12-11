@@ -149,9 +149,6 @@ public class PartyStrip
     private void DrawEdge(SpriteBatch spriteBatch, Rectangle plate, Color colour)
     {
         plate.Inflate(Edge, Edge);
-        spriteBatch.Draw(_pixel, new Rectangle(plate.Left, plate.Top, plate.Width, Edge), colour);
-        spriteBatch.Draw(_pixel, new Rectangle(plate.Left, plate.Bottom - Edge, plate.Width, Edge), colour);
-        spriteBatch.Draw(_pixel, new Rectangle(plate.Left, plate.Top + Edge, Edge, plate.Height - Edge * 2), colour);
-        spriteBatch.Draw(_pixel, new Rectangle(plate.Right - Edge, plate.Top + Edge, Edge, plate.Height - Edge * 2), colour);
+        HudKit.Edge(spriteBatch, _pixel, plate, Edge, colour);
     }
 }
