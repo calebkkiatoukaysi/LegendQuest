@@ -132,7 +132,47 @@ public sealed class DialogueScript
         }
 
         CheckCues("the closing", Closing);
+        CheckReachable();
     }
+
+    /// <summary>
+    /// Throws if a line can never be said. A line whose conditions fail goes to its own Next, not the
+    /// line under it, so a line written as the other choice under a line that jumps away is skipped too.
+    /// </summary>
+    private void CheckReachable()
+    {
+        var reached = new bool[Nodes.Count];
+        var waiting = new Stack<int>();
+        waiting.Push(0);
+        while (waiting.Count > 0)
+        {
+            int i = waiting.Pop();
+            if (i < 0 || reached[i]) continue;
+            reached[i] = true;
+
+            DialogueNode node = Nodes[i];
+            // A question goes on from its answers, or to the line under it when its conditions fail.
+            if (node.Options.Count == 0 || node.Conditions.Count > 0) waiting.Push(After(i, node.Next));
+            if (node.Seconds > 0f) waiting.Push(After(i, node.Timeout));
+            foreach (DialogueOption option in node.Options)
+            {
+                if (option.Check is null)
+                {
+                    waiting.Push(After(i, option.Next));
+                    continue;
+                }
+                waiting.Push(After(i, option.OnSuccess));
+                waiting.Push(After(i, option.OnFailure));
+            }
+        }
+
+        for (int i = 0; i < Nodes.Count; i++)
+            if (!reached[i])
+                throw Fail($"{Nodes[i].Id ?? "line " + i} can never be said. A line whose conditions fail goes to its own Next, not the line under it");
+    }
+
+    /// <summary>Where a target leads from a line, the way the runner follows it: null is the next line, End is -1.</summary>
+    private int After(int from, string target) => target is not null ? IndexOf(target) : from + 1 < Nodes.Count ? from + 1 : -1;
 
     /// <summary>Throws if a target points to a line that doesn't exist. Null and End are fine.</summary>
     private void CheckTarget(string where, string what, string target)
