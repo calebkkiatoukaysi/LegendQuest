@@ -121,7 +121,8 @@ public partial class ExploreScreen
             MarkerKind marker = MarkerKind.None;
             foreach ((WalkerSprite walker, _, MarkerKind kind) in _marked)
                 if (walker == npc.Walker) marker = kind;
-            if (npc != prompted) plates.Add((npc.Definition.Name, HeadOf(npc.Walker), marker, npc.Definition.Badge, named, hostile));
+            if (npc == prompted) continue;
+            plates.Add((npc.Definition.Name, HeadOf(npc.Walker), marker, npc.Definition.Badge, named, hostile));
             if (named || _showAll || NpcAt(_mouseWorld) == npc) _plated.Add(npc.Walker);
         }
 

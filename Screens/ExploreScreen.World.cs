@@ -35,8 +35,14 @@ public partial class ExploreScreen
     /// <summary>Talk range in art pixels, feet to feet. Wider NPCs can be talked to from further away (see ReachOf).</summary>
     private const float TalkReach = 28f;
 
-    /// <summary>Height of a person's head above their feet, in art pixels, for text above it. Taller creature frames get more (see HeadOf).</summary>
+    /// <summary>Height of a person's head above their feet, in art pixels, for text above it, when they aren't drawn from a painted sheet. Taller creature frames get more (see HeadOf).</summary>
     private const float HeadHeight = 44f;
+
+    /// <summary>How opaque a texel has to be to count as the top of a painted figure, so its soft edge doesn't.</summary>
+    private const int TopAlpha = 64;
+
+    /// <summary>How tall each painted sheet's standing figure is above its feet, in texels, by sheet. Measured the first time it's asked for.</summary>
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Texture2D, object> PaintedTops = new();
 
     /// <summary>Where a building exit goes when the save doesn't know where you came in.</summary>
     private const string QuesteriaZone = "questeria";
@@ -409,11 +415,34 @@ public partial class ExploreScreen
     private Vector2 TalkSpot(Npc npc) =>
         npc.Definition.Aboard is null ? npc.Walker.Position : new Vector2(npc.Walker.Position.X, _room.BackEdgeAt(npc.Walker.Position.X));
 
-    /// <summary>Top of a sprite's head in world pixels: HeadHeight above a person's feet, plus however much taller a creature's frame is. For an imported sprite, scaled to its own height the same way.</summary>
-    private static Vector2 HeadOf(WalkerSprite walker) =>
-        walker.Position - new Vector2(0f, !walker.DrawsArt
+    /// <summary>
+    /// Top of a sprite's head in world pixels. For someone drawn from a painted sheet it's the real
+    /// top of their standing figure, so a child's prompt and name sit over a child. Otherwise
+    /// HeadHeight above a person's feet, plus however much taller a creature's frame is, or for an
+    /// imported sprite, scaled to its own height the same way.
+    /// </summary>
+    private static Vector2 HeadOf(WalkerSprite walker)
+    {
+        if (walker.People is PeopleSheet sheet) return walker.Position - new Vector2(0f, PaintedHeight(sheet) * PeopleArt.TexelSize);
+        return walker.Position - new Vector2(0f, !walker.DrawsArt
             ? HeadHeight + walker.Shape.Feet.Y - WalkerShape.Person.Feet.Y
             : walker.Size.Y + HeadHeight - WalkerShape.Person.Figure.Y);
+    }
+
+    /// <summary>How tall a painted sheet's standing figure is above its feet, in texels: from its first frame's top row with any paint on it, without a weapon held up past the head.</summary>
+    private static float PaintedHeight(PeopleSheet sheet)
+    {
+        Texture2D body = sheet.Bare ?? sheet.Texture;
+        if (PaintedTops.TryGetValue(body, out object known)) return (float)known;
+
+        var frame = new Rectangle(0, 0, Math.Min(sheet.Frame.X, body.Width), Math.Min(sheet.Frame.Y, body.Height));
+        var pixels = new Color[frame.Width * frame.Height];
+        body.GetData(0, frame, pixels, 0, pixels.Length);
+        int first = Array.FindIndex(pixels, pixel => pixel.A >= TopAlpha);
+        float tall = first < 0 ? sheet.Feet.Y : sheet.Feet.Y - first / frame.Width;
+        PaintedTops.AddOrUpdate(body, tall);
+        return tall;
+    }
 
     /// <summary>Uses an object: turns you to face it, cues the result, and opens the zone map for travel if it was a waypoint.</summary>
     /// <param name="thing">The object.</param>
