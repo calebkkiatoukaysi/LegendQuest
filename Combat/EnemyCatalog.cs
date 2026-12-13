@@ -33,16 +33,16 @@ public static class EnemyCatalog
         // P-05, the tutorial: three slow, weak wraiths to learn on. Each takes two hits (13 HP, more
         // than almost any level-1 hit), so both of you hit the same one and the Soul-Link fills twice
         // before the last. Their grasp only does 1d2, so going down takes a lot of bad luck. In real
-        // time they swing every 3 s at +4 (not 2 s at +10) with 8x their hit dice. At normal numbers
+        // time they swing every 3 s at +4 (not 2 s at +10) with 12x their hit dice. At normal numbers
         // three of them downed a 12 HP Shadowstep or Skald every few seconds, and a Skald and Wildcaller
-        // lost the tutorial 3 times in 4.
+        // lost the tutorial 3 times in 4. At 8x the fight was over in 17 s, before the lessons had room.
         new()
         {
             Id = "sea-wraith", Name = "Sea-wraith", Creature = "sea-wraith", ArmourClass = 10, HitDice = Dice("3d8"), Speed = 7.5f,
             Scores = new AbilityScores { Strength = 10, Dexterity = 10, Constitution = 10, Intelligence = 6, Wisdom = 10, Charisma = 6 },
             Attacks = new[] { new EnemyAttack("Clammy Grasp", 2, Dice("1d2"), DamageType.Cold, Reach.Melee, WeaponProperty.None) },
             LootTable = "sea-wraith", Xp = 25,
-            AttackMs = 3000, Weapon = WeaponKind.Unarmed, Undead = true, HpScale = 8f, HitShift = 4,
+            AttackMs = 3000, Weapon = WeaponKind.Unarmed, Undead = true, HpScale = 12f, HitShift = 4,
         },
 
         // A1-C1-01: the Red Gulls shaking down Tomas, and their bosun. Still a cudgel brawl, but the
