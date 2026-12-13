@@ -141,7 +141,7 @@ public partial class ExploreScreen
         {
             EncounterSupport definition = SupportOf(support.Id);
             bool lit = !support.Off && support.LastMs >= 0 && _battle.NowMs - support.LastMs < SupportLitMs;
-            string line = (lit ? definition?.Ability?.Text ?? support.Name : support.Name).ToUpperInvariant();
+            string line = Components.Realtime.HudKit.Caps(lit ? definition?.Ability?.Text ?? support.Name : support.Name);
             float? progress = null;
             if (support.Progress) progress = (float)_battle.SurviveShare;
             else if (!support.Off && definition?.Ability is not null && support.EveryMs > 0)

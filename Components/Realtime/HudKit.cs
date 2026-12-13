@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -111,6 +112,13 @@ public class HudKit
         if (seconds >= 3f) return ((int)MathF.Ceiling(seconds)).ToString(CultureInfo.InvariantCulture) + (unit ? "s" : string.Empty);
         return MathF.Max(0f, MathF.Ceiling(seconds * 10f) / 10f).ToString("0.0", CultureInfo.InvariantCulture);
     }
+
+    /// <summary>A number of seconds written out in a line ("4 s"), for Caps.</summary>
+    private static readonly Regex SecondsInLine = new(@"(\d) [sS]\b", RegexOptions.CultureInvariant);
+
+    /// <summary>A line in capitals for the HUD, with any time in it written like the timers: "Restrained 4 s" is "RESTRAINED 4s".</summary>
+    /// <param name="line">The line.</param>
+    public static string Caps(string line) => line is null ? null : SecondsInLine.Replace(line.ToUpperInvariant(), "$1s");
 
     /// <summary>Draws the plate a frame, row or bar sits on. Use a point-sampled batch.</summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
