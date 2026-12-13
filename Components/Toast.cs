@@ -75,7 +75,7 @@ public class Toast
         {
             if (_waiting.Count == 0) return;
             _line = _waiting.Dequeue();
-            _rows = Text.Wrap(_line, _font, RowWidth);
+            _rows = Rows(_line, RowWidth, text => _font.MeasureString(text).X, text => Text.Wrap(text, _font, RowWidth));
             _clock = 0f;
         }
 
@@ -115,6 +115,43 @@ public class Toast
         float height = _rows.Count * _font.LineSpacing;
         return new Rectangle((int)(LegendQuestGame.ScreenWidth / 2f - widest / 2f), (int)(top - Spread.Y), (int)widest, (int)(height + Spread.Y * 2f));
     }
+
+    /// <summary>Breaks a message into rows. A list of items with dots between (like the keys) only breaks between items, so no row starts or ends with a dot; anything else wraps by word.</summary>
+    /// <param name="line">The message.</param>
+    /// <param name="width">Widest a row can be.</param>
+    /// <param name="measure">How wide some text is.</param>
+    /// <param name="wrap">Word wrap for the font.</param>
+    internal static List<string> Rows(string line, float width, Func<string, float> measure, Func<string, List<string>> wrap)
+    {
+        if (!line.Contains(Dot)) return wrap(line);
+
+        var rows = new List<string>();
+        string row = null;
+        foreach (string piece in line.Split(Dot))
+        {
+            string item = piece.Trim();
+            if (item.Length == 0) continue;
+
+            string tried = row is null ? item : row + Between + item;
+            if (row is null || measure(tried) <= width)
+            {
+                row = tried;
+                continue;
+            }
+            rows.Add(row);
+            row = item;
+        }
+        if (row is not null) rows.Add(row);
+
+        // An item too wide for a row of its own still wraps by word.
+        var fitted = new List<string>();
+        foreach (string each in rows) fitted.AddRange(measure(each) <= width ? new List<string> { each } : wrap(each));
+        return fitted;
+    }
+
+    /// <summary>The dot between items in a list, and how it's spaced.</summary>
+    private const char Dot = '·';
+    private const string Between = "  ·  ";
 
     /// <summary>Total display time for a message, fades included.</summary>
     private static float Length(string line) => FadeInSeconds + HoldSeconds + line.Length * SecondsPerLetter + FadeOutSeconds;
