@@ -47,14 +47,15 @@ public static class EnemyCatalog
 
         // A1-C1-01: the Red Gulls shaking down Tomas, and their bosun. Still a cudgel brawl, but the
         // Soul-Bound can step back behind you, so thugs take a couple of hits each (2d6+2) and hit a bit
-        // better (+2). Grell's hook and cutlass (+5) are the real danger.
+        // better (+2). Grell's hook and cutlass (+5) are the real danger. Both last about twice as long
+        // as they did and hit for 1-2 instead of always 1, so the duo can lose the docks now and then.
         new()
         {
             Id = "red-gull-thug", Name = "Red Gull Thug", Cast = "red-gull", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
             Scores = new AbilityScores { Strength = 11, Dexterity = 11, Constitution = 11, Intelligence = 9, Wisdom = 9, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 2, Dice("1d4"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 25,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.24f, HitShift = 8, HpScale = 7.5f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.4f, HitShift = 8, HpScale = 12f,
         },
         new()
         {
@@ -67,7 +68,18 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack },
             LootTable = "bosun-grell", Xp = 100,
-            Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
+            Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.45f, HitShift = 8, HpScale = 10f,
+        },
+
+        // SQ-Ledger: the Gull who comes out of the back of the warehouse with a belaying pin. Thugs on
+        // their own never put the duo down (Grell does that at the docks), so the warehouse needs him.
+        new()
+        {
+            Id = "red-gull-bruiser", Name = "Red Gull Bruiser", Cast = "red-gull", ArmourClass = 11, HitDice = Dice("3d8+3"), Speed = 9f,
+            Scores = new AbilityScores { Strength = 14, Dexterity = 10, Constitution = 12, Intelligence = 9, Wisdom = 9, Charisma = 10 },
+            Attacks = new[] { new EnemyAttack("Belaying Pin", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
+            LootTable = "red-gull-thug", Xp = 75,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.75f, HitShift = 8, HpScale = 12f,
         },
 
         // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot

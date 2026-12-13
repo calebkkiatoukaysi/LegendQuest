@@ -195,6 +195,10 @@ public static partial class EncounterCatalog
         {
             Id = SideQuests.GullsFight, Name = "The Warehouse Gulls", Victory = SideQuests.LedgerGullsBeaten, Then = "sq-ledger-gulls-after", Nonlethal = true, ExpectedLevel = 1,
             Foes = new[] { Npc("red-gull-thug", "ledger-gull-1", F(1)), Npc("red-gull-thug", "ledger-gull-2", F(2)) },
+            Waves = new[]
+            {
+                new EncounterWave(2, new[] { Spawn("red-gull-bruiser", F(3)), Spawn("red-gull-thug", F(4)) }, "More Gulls, out from behind the crates!") { AtSeconds = 8 },
+            },
         },
         new()
         {
