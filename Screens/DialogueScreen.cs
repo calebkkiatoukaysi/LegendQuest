@@ -330,9 +330,9 @@ public class DialogueScreen : GameScreen
 
         if (node.Board)
         {
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
-            _board.Draw(spriteBatch, alpha);
-            spriteBatch.End();
+            // The board ends above the name tag, or the panel if there's no tag.
+            Rectangle under = PanelBounds(node), tag = PlateBounds(node, under);
+            _board.Draw(spriteBatch, alpha, tag.IsEmpty ? under.Top : tag.Top);
         }
 
         // The cue fade covers all of that, and fades with the screen as it closes, not before.

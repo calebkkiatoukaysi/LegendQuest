@@ -8,45 +8,52 @@ using LegendQuest.Story;
 namespace LegendQuest.Components;
 
 /// <summary>
-/// The Lantern Market quest board across the top of the screen: a cork board in a wooden frame
-/// with three columns of notes, and the main quest glowing gold.
+/// The Lantern Market quest board across the top of the screen: the forms' panel (cream marble, gold
+/// and periwinkle enamel) with three columns of paper notes pinned to it, and the main quest glowing gold.
 /// </summary>
-/// <remarks>Drawn behind the dialogue like a painting, so Fennick can walk you through it.</remarks>
+/// <remarks>
+/// Drawn behind the dialogue like a painting, so Fennick can walk you through it. It covers the room's
+/// HUD and ends just above the speaker's name tag, so the tag never sits on a note.
+/// </remarks>
 public class QuestBoardSprite
 {
-    /// <summary>Board area, and frame thickness.</summary>
-    private static readonly Rectangle Bounds = new(230, 40, 1140, 540);
-    private const int Frame = 18;
+    /// <summary>Board left edge and top, the same as the party cards' left edge so it covers the HUD whole, and the gap left above the name tag.</summary>
+    private const int Left = PartyStrip.Left;
+    private const int Top = 8;
+    private const int TagGap = Ui.Tight;
+
+    /// <summary>Padding inside the panel's rim, and the gap under the column headers.</summary>
+    private const int Padding = 30;
+    private const int HeaderGap = Ui.Tight;
 
     /// <summary>Column headers, in PostingColumn order.</summary>
     private static readonly string[] Headers = { "MONSTERS", "BANDITS", "LOST AND FOUND" };
 
-    /// <summary>Note width (height fits the text), gap between notes, top offset on the board, and text inset.</summary>
-    private const int NoteWidth = 352;
+    /// <summary>Gap between notes, text inset, room for the pin over the title, and the gaps under the title and the poster's name.</summary>
     private const int NoteGap = 14;
-    private const int NotesTop = 56;
     private const int NoteInset = 12;
+    private const int PinRoom = 6;
+    private const int TitleGap = 2;
+    private const int GiverGap = 4;
 
-    /// <summary>Colors: frame, cork, paper, pin, main quest glow, and a sepia for the poster's name that's lighter than the ink but still readable.</summary>
-    private static readonly Color Wood = new(78, 48, 36);
-    private static readonly Color WoodLight = new(132, 88, 58);
-    private static readonly Color Cork = new(166, 122, 82);
-    private static readonly Color Paper = new(236, 226, 198);
-    private static readonly Color PaperShadow = new Color(40, 24, 20) * 0.45f;
-    private static readonly Color Pin = new(196, 52, 60);
-    private static readonly Color Glow = new(255, 214, 110);
-    private static readonly Color GiverInk = new(138, 88, 64);
+    /// <summary>Colors: paper, its plum shadow, the pin, and the poster's name in a soft plum lighter than the ink.</summary>
+    private static readonly Color Paper = new(240, 230, 206);
+    private static readonly Color PaperShadow = Palette.Shade * 0.45f;
+    private static readonly Color Pin = Palette.Ember;
+    private static readonly Color GiverInk = Palette.FadedDeep;
 
     /// <summary>Main quest glow pulse rate, in pulses per second.</summary>
     private const float PulseRate = 0.8f;
 
+    private readonly FormPanel _panel = new();
     private Texture2D _pixel;
     private SpriteFont _detailFont;
     private float _clock;
 
-    /// <summary>Loads the font and makes the pixel for drawing.</summary>
+    /// <summary>Loads the panel and the font, and makes the pixel for the notes.</summary>
     public void LoadContent(ContentManager content, GraphicsDevice device)
     {
+        _panel.LoadContent(content, device);
         _detailFont = content.Load<SpriteFont>("spectral-detail");
         _pixel = new Texture2D(device, 1, 1);
         _pixel.SetData(new[] { Color.White });
@@ -58,46 +65,52 @@ public class QuestBoardSprite
     /// <summary>Advances the glow pulse.</summary>
     public void Update(GameTime gameTime) => _clock += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-    /// <summary>Draws the frame, cork, headers and every note.</summary>
-    /// <param name="spriteBatch">Linear-sampled batch, for the text.</param>
+    /// <summary>Draws the panel, headers and every note. Begins and ends its own batches, so call it between batches.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
     /// <param name="alpha">Fade-in amount.</param>
-    public void Draw(SpriteBatch spriteBatch, float alpha)
+    /// <param name="bottom">Where the board has to end: the top of the speaker's name tag, in screen pixels.</param>
+    public void Draw(SpriteBatch spriteBatch, float alpha, int bottom)
     {
-        Fill(spriteBatch, Bounds, Wood * alpha);
-        Fill(spriteBatch, new Rectangle(Bounds.X, Bounds.Y, Bounds.Width, 4), WoodLight * alpha);
-        var cork = new Rectangle(Bounds.X + Frame, Bounds.Y + Frame, Bounds.Width - Frame * 2, Bounds.Height - Frame * 2);
-        Fill(spriteBatch, cork, Cork * alpha);
+        var board = new Rectangle(Left, Top, LegendQuestGame.ScreenWidth - Left * 2, Math.Max(0, bottom - TagGap - Top));
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
+        _panel.Draw(spriteBatch, board, alpha);
+        spriteBatch.End();
 
-        int column = cork.Width / Headers.Length;
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        var inside = new Rectangle(board.X + Padding, board.Y + Padding, board.Width - Padding * 2, board.Height - Padding * 2);
+        int column = inside.Width / Headers.Length;
         for (int c = 0; c < Headers.Length; c++)
-            Text.Draw(spriteBatch, _detailFont, Headers[c], cork.X + column * c + column / 2f, cork.Y + 18f, Palette.Ink * alpha, Color.Transparent, centred: true);
+            Text.Draw(spriteBatch, _detailFont, Headers[c], inside.X + column * c + column / 2f, inside.Y, Palette.Heading * alpha, Palette.Shadow * alpha, centred: true);
 
+        int noteWidth = column - NoteGap;
+        int notesTop = inside.Y + _detailFont.LineSpacing + HeaderGap;
         var down = new int[Headers.Length];
         float pulse = 0.5f + 0.5f * MathF.Sin(_clock * PulseRate * MathHelper.TwoPi);
         foreach (Posting posting in Postings.All)
         {
             int c = (int)posting.Column;
-            List<string> rows = Text.Wrap(posting.Text, _detailFont, NoteWidth - NoteInset * 2);
-            int height = NoteInset + 6 + _detailFont.LineSpacing + 2 + _detailFont.LineSpacing + 4 + rows.Count * _detailFont.LineSpacing + NoteInset;
-            var note = new Rectangle(cork.X + column * c + (column - NoteWidth) / 2, cork.Y + NotesTop + down[c], NoteWidth, height);
+            List<string> rows = Text.Wrap(posting.Text, _detailFont, noteWidth - NoteInset * 2);
+            int height = NoteInset + PinRoom + _detailFont.LineSpacing + TitleGap + _detailFont.LineSpacing + GiverGap + rows.Count * _detailFont.LineSpacing + NoteInset;
+            var note = new Rectangle(inside.X + column * c + NoteGap / 2, notesTop + down[c], noteWidth, height);
             down[c] += height + NoteGap;
 
-            if (posting.Main) Fill(spriteBatch, Grow(note, 6), Glow * (alpha * (0.35f + 0.45f * pulse)));
+            if (posting.Main) Fill(spriteBatch, Grow(note, 6), Palette.Gold * (alpha * (0.35f + 0.45f * pulse)));
             Fill(spriteBatch, new Rectangle(note.X + 4, note.Y + 5, note.Width, note.Height), PaperShadow * alpha);
             Fill(spriteBatch, note, Paper * alpha);
             Fill(spriteBatch, new Rectangle(note.Center.X - 4, note.Y + 4, 8, 8), Pin * alpha);
 
-            float y = note.Y + NoteInset + 6f;
+            float y = note.Y + NoteInset + PinRoom;
             Text.Draw(spriteBatch, _detailFont, posting.Title, note.X + NoteInset, y, Palette.Ink * alpha, Color.Transparent);
-            y += _detailFont.LineSpacing + 2f;
+            y += _detailFont.LineSpacing + TitleGap;
             Text.Draw(spriteBatch, _detailFont, posting.Giver, note.X + NoteInset, y, GiverInk * alpha, Color.Transparent);
-            y += _detailFont.LineSpacing + 4f;
+            y += _detailFont.LineSpacing + GiverGap;
             foreach (string row in rows)
             {
                 Text.Draw(spriteBatch, _detailFont, row, note.X + NoteInset, y, Palette.Ink * alpha, Color.Transparent);
                 y += _detailFont.LineSpacing;
             }
         }
+        spriteBatch.End();
     }
 
     /// <summary>Fills a rectangle with a flat color.</summary>
