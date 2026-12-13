@@ -834,7 +834,7 @@ public static class StoryPrologueAct1
         Nodes = new DialogueNode[]
         {
             new() { Speaker = Speakers.Chapter, Line = "Chapter 4  ·  The Sunheart", Conditions = new[] { DialogueCondition.Not("a1-c4-00") } },
-            new() { Speaker = "elara", Line = "Sit. Don't bow, people are watching. You're the two from Thornbridge." },
+            new() { Speaker = "elara", Line = "Sit. Don't bow, people are watching. You're the ones from Thornbridge." },
             new()
             {
                 Speaker = "elara",

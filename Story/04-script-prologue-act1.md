@@ -468,7 +468,7 @@ As built.
 
 ```
 {if !a1-c4-00} CHAPTER: Chapter 4  ·  The Sunheart
-ELARA: Sit. Don't bow, people are watching. You're the two from Thornbridge.
+ELARA: Sit. Don't bow, people are watching. You're the ones from Thornbridge.
 ELARA: Three nights ago someone took the Sunheart out of the Old Crown Vault. Nobody outside this booth knows. Without it the ward-walls are only walls.
 SB: Why us? You've got guards.
 ELARA: I've got guards. I don't know which of them took it.
