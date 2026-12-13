@@ -127,6 +127,9 @@ public partial class ExploreScreen
         return () => new ProofTick(--left <= 0);
     }
 
+    /// <summary>Ends this frame's beats; the next beat runs next frame. Done beats otherwise all run in one frame.</summary>
+    private static ProofBeat NextFrame() => Wait(2);
+
     /// <summary>Waits until a condition is true, or ProofWaitFrames, whichever comes first.</summary>
     private static ProofBeat WaitFor(Func<bool> condition)
     {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using LegendQuest.Characters;
+using LegendQuest.Collisions;
 using LegendQuest.Dialogue;
 using LegendQuest.Dialogue.Scripts;
 using LegendQuest.StateManagement;
@@ -183,15 +184,19 @@ public partial class ExploreScreen
         Wait(210),
         Shot("questeria-plaza-later.png"),
 
-        // West of the fountain with the mouse on the far side: the path goes around. Click and walk it.
+        // West of the fountain with the mouse just in front of it, clear of the wanderers: the path bends round
+        // the fountain's end. The far end is behind a planter in the painting, so the walk's end would be hidden.
+        // Click and walk it to the end.
         Do(() => ProofPlace(Fountain() - new Vector2(FountainRadii().X + ProofRoundTheFountain, 0f), Direction.Right)),
-        Do(() => ProofAimAt(Fountain() + new Vector2(FountainRadii().X + ProofRoundTheFountain, 0f))),
+        Do(() => ProofAimAt(ClearOfPeople(Fountain() + new Vector2(0f, FountainRadii().Y + ProofInFrontOfTheFountain)))),
         Wait(25),
+        WaitFor(() => _preview is not null),
         Shot("questeria-path.png"),
         Do(ProofClick),
         Wait(44),
         Shot("questeria-click-walk.png"),
-        Wait(95),
+        WalkedThere(),
+        Wait(ProofStopFrames),
         Shot("questeria-path-end.png"),
 
         // A few steps from the carter, mouse on them, click: you walk up and they talk.
@@ -201,7 +206,8 @@ public partial class ExploreScreen
         Wait(24),
         Shot("questeria-hover-npc.png"),
         Do(ProofClick),
-        Wait(74),
+        WalkedThere(),
+        Wait(ProofBarkFrames),
         Shot("questeria-talk.png"),
 
         // Mouse up over the painting where there's no door: no path.
@@ -262,11 +268,12 @@ public partial class ExploreScreen
         Read(("fennick", "questeria-board.png")),
         Shot("questeria-task.png"),
 
-        // Walking off alone along the market: the Soul-Bound pathfinds after you.
+        // Walking off alone along the market: the Soul-Bound pathfinds after you, partway, then all the way.
         Do(() => ProofPlaceAlone(Leader.Position + ProofAlone, Direction.Right)),
         Wait(98),
         Shot("questeria-catch-up.png"),
-        Wait(100),
+        WaitFor(() => Followers().TrueForAll(follower => !follower.IsWalking)),
+        Wait(ProofStopFrames),
         Shot("questeria-caught-up.png"),
 
         // The Flagon's tankard badge with the innkeeper's "!"; the zone map, and a jump to the square.
@@ -282,13 +289,59 @@ public partial class ExploreScreen
         // Then back to the market and in through the Gilded Flagon's door.
         Out("flagon"));
 
-    /// <summary>Questeria visit distances in art pixels: max walk into the Soul-Bound's trigger, how far past the fountain's ends the path starts and ends, the market walk's start and length, and the solo walk distance.</summary>
+    /// <summary>Questeria visit distances in art pixels: max walk into the Soul-Bound's trigger, how far past the fountain's west end the path starts and in front of it it ends, the stair offset, the market walk's start and length, and the solo walk distance.</summary>
     private const float ProofIntoTheSoulBound = 80f;
     private const float ProofRoundTheFountain = 16f;
+    private const float ProofInFrontOfTheFountain = 12f;
     private const float ProofOffTheStair = 50f;
     private const float ProofMarketWalk = 150f;
     private static readonly Vector2 ProofMarketFrom = new(300f, 192f);
     private static readonly Vector2 ProofAlone = new(220f, 0f);
+
+    /// <summary>Frames after a walk ends before its screenshot, so the step settles, and after reaching someone before their line is up.</summary>
+    private const int ProofStopFrames = 12;
+    private const int ProofBarkFrames = 20;
+
+    /// <summary>Waits for a click to land (the press reaches the screen two frames after ProofClick), then for the walk it starts, if any, to end.</summary>
+    private IEnumerable<ProofBeat> WalkedThere()
+    {
+        yield return Wait(3);
+        yield return WaitFor(() => _path is null);
+    }
+
+    /// <summary>
+    /// A floor point near a spot for the fake mouse to show a path from: the first of a few tries around
+    /// it that keeps ProofAimRoom away from every townsperson's figure, since wanderers move. If none do,
+    /// the try with the most room.
+    /// </summary>
+    private Vector2 ClearOfPeople(Vector2 spot)
+    {
+        Vector2 best = spot;
+        float most = -1f;
+        foreach (Vector2 offset in ProofAimTries)
+        {
+            Vector2 tried = _walk.NearestOnFloor(spot + offset);
+            if (MemberAt(tried) is not null || ThingAt(tried) is not null) continue;
+            float room = float.MaxValue;
+            foreach (Npc npc in _npcs)
+            {
+                BoundingRectangle figure = npc.Walker.Figure;
+                float dx = MathF.Max(0f, MathF.Max(figure.Left - tried.X, tried.X - figure.Right));
+                float dy = MathF.Max(0f, MathF.Max(figure.Top - tried.Y, tried.Y - figure.Bottom));
+                room = MathF.Min(room, MathF.Sqrt(dx * dx + dy * dy));
+            }
+            if (room >= ProofAimRoom) return tried;
+            if (room > most) (best, most) = (tried, room);
+        }
+        return best;
+    }
+
+    /// <summary>Tries around a spot for ClearOfPeople, nearest first, and the room it wants from anyone, in art pixels. They stay in front of the fountain, between the planters.</summary>
+    private static readonly Vector2[] ProofAimTries =
+    {
+        Vector2.Zero, new(-8f, 0f), new(8f, 0f), new(0f, 6f), new(-8f, 6f), new(8f, 6f), new(-16f, 0f), new(-16f, 6f), new(16f, 6f),
+    };
+    private const float ProofAimRoom = 8f;
 
     /// <summary>Where you stand to point at the elder, the city gate and the Flagon's badge, relative to their feet, in art pixels.</summary>
     private static readonly Vector2 ProofOffTheElder = new(-40f, 6f);
@@ -427,11 +480,13 @@ public partial class ExploreScreen
     /// <summary>Waits until a zone room is loaded and faded in, without requesting it. Used after walking into an exit.</summary>
     private ProofBeat WaitRoom(string room) => WaitFor(() => _room.Id == room && _roomChange is null && _roomFade <= 0f);
 
-    /// <summary>Clicks a party card with the fake mouse: move, press, release.</summary>
+    /// <summary>Clicks a party card with the fake mouse: move, press, release, a frame apart so the screen reads each.</summary>
     private IEnumerable<ProofBeat> ClickCard(int index)
     {
         yield return Do(() => ScreenManager.Input.ProofMouse(ProofCard(index), false));
+        yield return NextFrame();
         yield return Do(() => ScreenManager.Input.ProofMouse(ProofCard(index), true));
+        yield return NextFrame();
         yield return Do(() => ScreenManager.Input.ProofMouse(ProofCard(index), false));
     }
 
