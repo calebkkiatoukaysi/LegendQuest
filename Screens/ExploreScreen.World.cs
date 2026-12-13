@@ -576,7 +576,7 @@ public partial class ExploreScreen
         if (_nearNpc is Npc npc)
         {
             if (npc.Line is not null || SayingBanter(npc.Walker)) return null;
-            return (npc.Definition.Name.ToUpperInvariant(), TalkPrompt, HeadOnScreen(npc.Walker));
+            return (npc.Definition.Name.ToUpperInvariant(), Hostile(npc) ? FightPrompt : TalkPrompt, HeadOnScreen(npc.Walker));
         }
 
         if (_nearDoor is RoomDoor door)
@@ -603,6 +603,9 @@ public partial class ExploreScreen
 
     /// <summary>The action word for talking to someone.</summary>
     private const string TalkPrompt = "TALK";
+
+    /// <summary>The action word next to a field foe. E starts the fight, same as clicking them.</summary>
+    private const string FightPrompt = "FIGHT";
 
     /// <summary>The E key and an action word as a row of key hints.</summary>
     private KeyHint[] PromptHints(string use)
