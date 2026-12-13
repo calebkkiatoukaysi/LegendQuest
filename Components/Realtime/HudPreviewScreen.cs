@@ -433,11 +433,11 @@ public class HudPreviewScreen : GameScreen
     // Fake HUD data
     // ----------------------------------------------------------------------------------------- //
 
-    /// <summary>A character's face: their imported figure, else their creature sheet.</summary>
+    /// <summary>A character's face: as their figure is drawn, else their imported figure.</summary>
     private PortraitView Face(string id)
     {
         foreach ((string who, WalkerSprite walker, _) in _figures)
-            if (who == id) return new PortraitView(walker.Sheet, walker.Shape, walker.Art);
+            if (who == id) return PortraitView.Of(walker);
         ImportedFigure art = ImportedArt.Get(id);
         return art is not null ? new PortraitView(null, WalkerShape.Person, art) : PortraitView.None;
     }

@@ -215,7 +215,11 @@ public class HudKit
         spriteBatch.DrawString(font, text, position, colour);
     }
 
-    /// <summary>Draws a face into a well: the bust from their sheet, or their imported portrait. Tinted lavender if down or out.</summary>
+    /// <summary>
+    /// Draws a face into a well, from what they look like on screen: their dialogue portrait, a hero's
+    /// composed portrait, the head off the character sheet they're drawn with, their imported
+    /// portrait, or the bust from their old sheet. Tinted lavender if down or out.
+    /// </summary>
     /// <param name="spriteBatch">Point-sampled batch.</param>
     /// <param name="portrait">Face source.</param>
     /// <param name="well">The well, in screen pixels.</param>
@@ -224,6 +228,8 @@ public class HudKit
     {
         if (portrait is null) return;
         if (Characters.PlayerPortraits.CastBust(portrait.Id, well.Size) is Texture2D cast) spriteBatch.Draw(cast, well, tint);
+        else if (portrait.Art is not null && Characters.PlayerPortraits.Bust(portrait.Art, well.Size) is Texture2D hero) spriteBatch.Draw(hero, well, tint);
+        else if (SheetFigure.Bust(portrait.People, well.Size) is Texture2D drawn) spriteBatch.Draw(drawn, well, tint);
         else if (portrait.Art is not null) spriteBatch.Draw(portrait.Art.Portrait(well.Size), well, tint);
         else if (portrait.Sheet is not null) spriteBatch.Draw(portrait.Sheet, well, CombatArt.FaceOf(portrait.Shape, portrait.Sheet), tint);
     }

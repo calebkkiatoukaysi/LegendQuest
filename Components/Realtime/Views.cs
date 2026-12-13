@@ -9,15 +9,22 @@ namespace LegendQuest.Components.Realtime;
 // engine state (Combat/Realtime's Battle and Fighters), so the HUD never touches the engine and can
 // be drawn from fake data, like the HUD proof stage does. Times are in seconds, fractions are 0 to 1.
 
-/// <summary>Source of a character's face: the same three things CombatArt.Face reads from a FighterView.</summary>
+/// <summary>Source of a character's face: the same three things CombatArt.Face reads from a FighterView, plus the character sprite sheet they're drawn with.</summary>
 /// <param name="Sheet">The sheet the face is cut from, or null.</param>
 /// <param name="Shape">The sheet's frame shape.</param>
 /// <param name="Art">Imported picture whose portrait is used instead, or null.</param>
 /// <param name="Id">Who it is, so someone with a dialogue portrait shows that instead.</param>
-public sealed record PortraitView(Texture2D Sheet, WalkerShape Shape, ImportedFigure Art, string Id = null)
+/// <param name="People">The character sprite sheet they're drawn with (WalkerSprite.People), whose head is used before Art's, or null.</param>
+public sealed record PortraitView(Texture2D Sheet, WalkerShape Shape, ImportedFigure Art, string Id = null, PeopleSheet People = null)
 {
     /// <summary>No face: an empty well.</summary>
     public static readonly PortraitView None = new(null, WalkerShape.Person, null);
+
+    /// <summary>The face of someone as they're drawn now, or None for nobody.</summary>
+    /// <param name="walker">Their sprite.</param>
+    /// <param name="id">Who it is, for a dialogue portrait.</param>
+    public static PortraitView Of(WalkerSprite walker, string id = null) =>
+        walker is null ? None : new PortraitView(walker.Sheet, walker.Shape, walker.Art, id, walker.People);
 }
 
 /// <summary>One aura on a character: a buff, debuff, condition, or damage/healing over time (11-combat.md §4.4).</summary>

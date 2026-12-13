@@ -84,8 +84,7 @@ public partial class ExploreScreen
     /// <param name="isPlayer">Whether it's your own frame, which shows your swing timer.</param>
     private FighterHudView HudOf(Fighter fighter, bool isPlayer = false)
     {
-        WalkerSprite walker = FighterWalker(fighter.Id);
-        var portrait = walker is null ? PortraitView.None : new PortraitView(walker.Sheet, walker.Shape, walker.Art, fighter.Id);
+        PortraitView portrait = PortraitView.Of(FighterWalker(fighter.Id), fighter.Id);
         bool foe = fighter.Side == Side.Foes;
 
         var auras = new List<AuraView>();
@@ -195,8 +194,7 @@ public partial class ExploreScreen
 
         foreach ((Fighter fighter, WalkerSprite walker) in order)
         {
-            var box = walker.Figure;
-            Vector2 head = _camera.ToScreen(new Vector2(walker.Position.X, box.Top + box.Height * (walker.DrawsArt ? HeadRoom : 0f)));
+            Vector2 head = _camera.ToScreen(HeadOf(walker, fighter.IsDown));
             Vector2 feet = _camera.ToScreen(walker.Position);
             float width = walker.ShadowSize.X * _camera.Zoom;
             TelegraphView warn = null;
@@ -210,6 +208,27 @@ public partial class ExploreScreen
                 fighter == aimed, warn, fighter.IsDown, numbers));
         }
         return Unheaped(plates);
+    }
+
+    /// <summary>The fight stance's frame on a full character sheet (WalkerSprite.People's ready frame).</summary>
+    private const int ReadyFrame = 8;
+
+    /// <summary>
+    /// Top of someone's head in the room. Someone drawn from a character sheet uses that sheet's
+    /// figure: the fight stance, or the frame they're lying on when down. So a name sits on its own
+    /// fighter's head, not at their picture's height. Anyone else uses their figure's box.
+    /// </summary>
+    /// <param name="walker">Their sprite.</param>
+    /// <param name="down">Whether they're down.</param>
+    private static Vector2 HeadOf(WalkerSprite walker, bool down)
+    {
+        if (walker.People is PeopleSheet sheet)
+        {
+            int frame = down ? walker.PeopleFrame(sheet) : sheet.Frames > ReadyFrame ? ReadyFrame : 0;
+            if (SheetFigure.HeadHeight(sheet, frame) is float high) return new Vector2(walker.Position.X, walker.Position.Y - high);
+        }
+        var box = walker.Figure;
+        return new Vector2(walker.Position.X, box.Top + box.Height * (walker.DrawsArt ? HeadRoom : 0f));
     }
 
     /// <summary>Vertical gap kept between nameplates, in screen pixels.</summary>
