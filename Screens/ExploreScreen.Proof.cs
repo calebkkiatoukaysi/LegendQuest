@@ -360,9 +360,9 @@ public partial class ExploreScreen
     private const float ProofNoWayAside = 140f;
     private const float ProofNoWayUp = 60f;
 
-    /// <summary>Center and radii of the festival square's fountain, the room's only ellipse.</summary>
-    private Vector2 Fountain() => _room.Blocks[0].Centre;
-    private Vector2 FountainRadii() => _room.Blocks[0].Radii;
+    /// <summary>Center and radii of where the festival square's fountain used to be, in art pixels: open floor between the two planters now.</summary>
+    private static Vector2 Fountain() => new(400f, 172.5f);
+    private static Vector2 FountainRadii() => new(62.5f, 12.5f);
 
     /// <summary>Inside the Gilded Flagon: the tavern, taking the keeper's job, and back out the door.</summary>
     private IEnumerable<ProofBeat> FlagonBeats() => Seq(

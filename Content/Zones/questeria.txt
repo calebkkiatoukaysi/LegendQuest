@@ -84,7 +84,10 @@ name = The Festival Square
 kind = street
 width = 3200
 floor = 0 600, 3200 600, 3200 860, 0 860
-block = 1600 690 250 50
+; The painting has no fountain, just open floor between two potted topiaries at the front. Only
+; their pots are blocked.
+block = 1447 870 70 70
+block = 1908 870 70 70
 legacy = 28 21 56 58
 tiles = questeria
 tiletop = 576
