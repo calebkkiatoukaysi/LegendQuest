@@ -155,13 +155,24 @@ public partial class ExploreScreen
         Shot("anvil-after.png"),
         Teleport("gilded-flagon", "start"));
 
-    /// <summary>The Flagon with Kael and Brannock at the tables: Kael's two conversations (he joined too late in the chapter for either), Kael swapping in for Sera, a look at the menus, and off to the road.</summary>
+    /// <summary>
+    /// The Flagon with Kael and Brannock at the tables: Kael's two conversations (he joined too late in the
+    /// chapter for either), his first lesson and the trainer screen it opens, then Kael swapping in for Sera,
+    /// a look at the menus, and off to the road.
+    /// </summary>
     private IEnumerable<ProofBeat> FlagonCampBeats() => Seq(
         Shot("flagon-waiting.png"),
         TalkTo("kael"),
         Read(("kael", "flagon-kael.png")),
         TalkTo("kael"),
         Read(),
+        TalkTo("kael"),
+        Read(),
+        WaitFor(() => Top<ClassTrainerScreen>() is not null),
+        Wait(ProofScreenComesIn),
+        Shot("flagon-trainer.png"),
+        Do(() => Top<ClassTrainerScreen>()?.ExitScreen()),
+        WaitFor(() => ScreenManager.GetScreens()[^1] == this),
         TalkTo("kael"),
         Answer(0),
         Read((Asked, "flagon-swap.png")),

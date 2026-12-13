@@ -358,7 +358,7 @@ public partial class ExploreScreen
         return true;
     }
 
-    /// <summary>Talks to an NPC: you face each other, and it's their current conversation if they have one, or their line if not. A camper with no conversation offers to join the party.</summary>
+    /// <summary>Talks to an NPC: you face each other, and it's their current conversation if they have one, or their line if not. A camper with no new conversation offers to join the party.</summary>
     private void Talk(Npc npc)
     {
         if (Hostile(npc))
@@ -369,7 +369,10 @@ public partial class ExploreScreen
         TutorialDone(TutorialCatalog.Talk);
         Leader.Face(npc.Walker.Position);
 
-        DialogueScript script = ScriptFor(npc) ?? (_campers.Contains(npc) ? CampOffer(npc.Definition.Id) : null);
+        DialogueScript script = ScriptFor(npc);
+        // A camper's repeat scene (no marker, like a lesson again) never runs out, so it gives way to the offer to join.
+        if (_campers.Contains(npc) && script is { Marker: MarkerKind.None }) script = null;
+        script ??= _campers.Contains(npc) ? CampOffer(npc.Definition.Id) : null;
         npc.TalkTo(Leader.Position, script is null);
         if (script is not null) Converse(script, null);
     }

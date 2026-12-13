@@ -13,8 +13,8 @@ namespace LegendQuest.Screens;
 /// </summary>
 /// <remarks>
 /// They're normal room NPCs, so they idle, face you and get markers like anyone else. Talking to one
-/// plays their own conversation if one can start; otherwise they offer to swap with a companion or
-/// join if there's room. The player and the Soul-Bound are never offered, since the story is about
+/// plays their own conversation if a marked one can start; otherwise (nothing, or only a repeat scene
+/// like a lesson again) they offer to swap with a companion or join if there's room. The player and the Soul-Bound are never offered, since the story is about
 /// them. The offer is a conversation built on the spot, so the swap goes through DialogueRunner.
 /// </remarks>
 public partial class ExploreScreen
