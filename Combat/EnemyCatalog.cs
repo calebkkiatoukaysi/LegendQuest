@@ -240,6 +240,8 @@ public static class EnemyCatalog
         // and decoys. He gives up when hurt enough (YieldsAt), so his HP only sets how long the duel
         // lasts, and there's no loot. One duelist against four in rows only reaches the front, so he's
         // the best blade in Act 1 (+8, 2d8+3 rapier) and tough (16d8+16) until he gets past your front line.
+        // Alone he never beat four with two healers, however hard he hit: whoever he dropped was helped
+        // up. So his second phase brings three doubles out of the smoke, and the duel can be lost.
         new()
         {
             Id = "kael-duel", Name = "Kael", Cast = "kael", ArmourClass = 15, HitDice = Dice("16d8+16"), Speed = 10.5f,
@@ -252,11 +254,25 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.SneakAttack, AbilityId.SmokeBomb, AbilityId.CunningDisengage },
             Xp = 200,
-            Weapon = WeaponKind.OneHand, Combo = 2, Skills = new[] { "foe-feint", "foe-cunning-disengage" }, HpScale = 9f, HitShift = 8, DamageScale = 0.45f,
+            Weapon = WeaponKind.OneHand, Combo = 2, Skills = new[] { "foe-feint", "foe-cunning-disengage" }, HpScale = 13f, HitShift = 8, DamageScale = 0.42f,
             Phases = new[]
             {
-                new FoePhase(0.6, "Smoke and Mirrors") { Bark = "KAEL: Enough fencing. Let's see how you fight blind.", Adds = new[] { "foe-smoke-bomb" } },
+                new FoePhase(0.6, "Smoke and Mirrors")
+                {
+                    Bark = "KAEL: Enough fencing. Let's see how you fight blind.", Adds = new[] { "foe-smoke-bomb" },
+                    Summons = "kael-decoy", SummonCount = 3,
+                },
             },
+        },
+
+        // Kael's doubles from his second phase: decoys in his coat with a lighter rapier. They go for
+        // whoever's nearest, so the back row has to fight too. No loot.
+        new()
+        {
+            Id = "kael-decoy", Name = "Kael's Double", Cast = "kael", ArmourClass = 13, HitDice = Dice("4d8"), Speed = 10.5f,
+            Scores = new AbilityScores { Strength = 10, Dexterity = 17, Constitution = 10, Intelligence = 13, Wisdom = 12, Charisma = 15 },
+            Attacks = new[] { new EnemyAttack("Rapier", 6, Dice("1d8+3"), DamageType.Piercing, Reach.Melee, WeaponProperty.Finesse) },
+            Weapon = WeaponKind.OneHand, HpScale = 5f, HitShift = 6, DamageScale = 0.8f,
         },
 
         // Not foes: allies summoned by two class skills (11-combat.md §5.4's Summoned). They fight for

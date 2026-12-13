@@ -156,11 +156,12 @@ public static partial class EncounterCatalog
         },
 
         // A1-C4-02: Kael's duel on his shelf. Nobody dies and nobody helps. He calls it off when he's hurt
-        // enough, which brings the sappers up through the floor right after the truce.
+        // enough, which brings the sappers up through the floor right after the truce. His doubles (his
+        // second phase) don't count: the fight ends when Kael himself yields.
         new()
         {
             Id = "a1-c4-02-kael", Name = "Kael", Kind = EncounterKind.MiniBoss, Victory = Act1Chapter4.KaelTruce, Then = "a1-c4-02-kael-after",
-            YieldsAt = KaelYields, Nonlethal = true,
+            YieldsAt = KaelYields, Nonlethal = true, EndsAtFoe = Kael, EndsAtHealthShare = KaelYields,
             Foes = new[] { Npc("kael-duel", "kael", F(1)) },
         },
 
