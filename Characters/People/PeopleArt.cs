@@ -656,10 +656,29 @@ public static class PeopleArt
     private static (Color[] Pixels, int Width)? Pixels(string id)
     {
         if (InMemory.TryGetValue(id, out (Color[] Pixels, int Width) painted)) return painted;
-        if (_content is null || Plain(id) is not PeopleSheet sheet) return null;
+        if (_content is null) return null;
+        if (id.EndsWith(MarksSuffix, StringComparison.Ordinal)) return MarksPixels(id);
+        if (Plain(id) is not PeopleSheet sheet) return null;
         var pixels = new Color[sheet.Texture.Width * sheet.Texture.Height];
         sheet.Texture.GetData(pixels);
         return (pixels, sheet.Texture.Width);
+    }
+
+    /// <summary>A marks sheet's pixels. Marks are only read while a hero is made, never drawn, so the texture is loaded on its own and let go straight after.</summary>
+    private static (Color[] Pixels, int Width)? MarksPixels(string id)
+    {
+        using var reader = new ContentManager(_content.ServiceProvider, _content.RootDirectory);
+        try
+        {
+            var texture = reader.Load<Texture2D>(Folder + "/" + id);
+            var pixels = new Color[texture.Width * texture.Height];
+            texture.GetData(pixels);
+            return (pixels, texture.Width);
+        }
+        catch (ContentLoadException)
+        {
+            return null;
+        }
     }
 
     /// <summary>How far across the head box (from the back) the face starts, and how far down the brow is when a frame shows no eyes.</summary>
