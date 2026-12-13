@@ -35,8 +35,10 @@ EYES = 6
 HANDS = 2
 #: How far round the grip and the off-hand point (texels) a hand is looked for.
 HAND_REACH = 5 * cc.DENSITY
-#: How big a joined patch of painted skin colour there has to be to count as a bare hand.
+#: How big a joined patch of painted skin colour there has to be to count as a bare hand, and what lit skin
+#: is: hue from and to (degrees, red at 0), saturation from and to, and the least value (0 to 255).
 HAND_SKIN = 8 * cc.DENSITY ** 2
+HAND_TONE = (5.0, 25.0, 0.3, 0.65, 170)
 #: The frames lying down, where a hand can be anywhere.
 DOWN = tuple(len(cc.MOVES) * s + cc.FIGHT.index("down") for s in (1, 2))
 
@@ -75,7 +77,11 @@ def check(strip, marks, info):
         eyes += bool(iris[:, f * fw:(f + 1) * fw].any())
     share = face / skin if skin else 0.0
     # A hand at the grip or by the off-hand point painted in skin colour with none of it marked as skin
-    # was missed: one solid patch of skin colour there. Scattered highlights on a gauntlet or fur aren't a hand.
+    # was missed: one solid patch of lit skin colour there. Scattered highlights on a gauntlet or fur aren't
+    # a hand, and a leather bracer, a steel gauntlet or a tan sleeve under the badge isn't lit skin.
+    tone, sat, value = cc.hue_sat_value(np.stack([r, g, b], axis=-1))
+    bare = hue & (tone >= HAND_TONE[0]) & (tone <= HAND_TONE[1]) & (sat >= HAND_TONE[2]) & (sat <= HAND_TONE[3]) \
+        & (value >= HAND_TONE[4])
     hands = []
     for f in range(min(len(info["grips"]), strip.shape[1] // fw)):
         if f in DOWN:
@@ -85,7 +91,7 @@ def check(strip, marks, info):
                 continue
             x, y = f * fw + point[0], point[1]
             sl = (slice(max(0, y - HAND_REACH), y + HAND_REACH + 1), slice(max(f * fw, x - HAND_REACH), min((f + 1) * fw, x + HAND_REACH + 1)))
-            if not exact[sl].any() and biggest_patch(hue[sl]) >= HAND_SKIN:
+            if not exact[sl].any() and biggest_patch(bare[sl]) >= HAND_SKIN:
                 hands.append(f)
                 break
     offs = info["offhand"][:8]
