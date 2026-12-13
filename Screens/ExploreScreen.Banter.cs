@@ -255,8 +255,8 @@ public partial class ExploreScreen
 
     /// <summary>
     /// Lays out everything over the room this frame in one shared space, so nothing overlaps or sits on
-    /// the HUD: the HUD goes in first, then the prompt (which stays put), the room's plaques, chevrons
-    /// and labels, the names over heads, the lines people say, and the markers.
+    /// the HUD: the HUD goes in first, then the prompt (which stays put, or hides under a toast), the
+    /// room's plaques, chevrons and labels, the names over heads, the lines people say, and the markers.
     /// </summary>
     /// <param name="gameTime">Frame time, for the indicators' pulse and bob.</param>
     /// <param name="bubbles">Filled with each line's screen area, rows, color and opacity.</param>
@@ -269,8 +269,9 @@ public partial class ExploreScreen
         _space.Begin(new Rectangle((int)Margin, top, LegendQuestGame.ScreenWidth - (int)Margin * 2, LegendQuestGame.ScreenHeight - top), cards, hud);
 
         IndicatorFrame indicators = Indicators();
+        // The prompt stays put, but not under a toast. E still works while it's hidden.
         _promptBox = PromptBox();
-        if (_promptBox is Rectangle prompt) _space.Take(prompt);
+        if (_promptBox is Rectangle prompt && !_space.Pin(ref prompt)) _promptBox = null;
         _indicators.LayOut(_camera, indicators, gameTime, _space);
         PlaceBubbles(bubbles);
         PlaceMarkers(marks);
