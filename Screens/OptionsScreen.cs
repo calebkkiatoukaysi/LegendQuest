@@ -11,10 +11,10 @@ using LegendQuest.StateManagement;
 namespace LegendQuest.Screens;
 
 /// <summary>
-/// The options form, shown over whatever opened it, in four sections side by side: SOUND (three
-/// volumes), GAME (text speed, difficulty, tutorial tips), FIGHTS (screen shake, hit flashes, damage
-/// numbers) and SCREEN (full screen, art style). Each row has its name on the left and its value on
-/// the right between two arrows. Left and right change a value, and so does clicking it.
+/// The options form, shown over whatever opened it, in four sections side by side: SOUND (master,
+/// music and effects volumes), GAME (text speed, difficulty, tutorial tips), FIGHTS (screen shake,
+/// hit flashes, damage numbers) and SCREEN (full screen, art style). Each row has its name on the left
+/// and its value on the right between two arrows. Left and right change a value, and so does clicking it.
 /// </summary>
 /// <remarks>
 /// Volume changes are heard right away since AudioManager reads the settings every frame. The file is
@@ -29,7 +29,7 @@ public class OptionsScreen : MenuScreen
     private const string Heading = "OPTIONS";
     private const string MasterLabel = "MASTER";
     private const string MusicLabel = "MUSIC";
-    private const string SoundLabel = "SOUND";
+    private const string EffectsLabel = "EFFECTS";
     private const string TextSpeedLabel = "TEXT SPEED";
     private const string DifficultyLabel = "DIFFICULTY";
     private const string LockedNote = "THE DIFFICULTY CAN'T CHANGE MID-FIGHT";
@@ -57,7 +57,7 @@ public class OptionsScreen : MenuScreen
     private readonly FormLayout _form = new();
     private readonly MenuEntry _master;
     private readonly MenuEntry _music;
-    private readonly MenuEntry _sound;
+    private readonly MenuEntry _effects;
     private readonly MenuEntry _textSpeed;
     private readonly MenuEntry _difficulty;
     private readonly MenuEntry _tips;
@@ -91,7 +91,7 @@ public class OptionsScreen : MenuScreen
 
         _master = Row(MasterLabel);
         _music = Row(MusicLabel);
-        _sound = Row(SoundLabel);
+        _effects = Row(EffectsLabel);
         _textSpeed = Row(TextSpeedLabel);
         _difficulty = Row(DifficultyLabel);
         _tips = Row(TipsLabel);
@@ -104,7 +104,7 @@ public class OptionsScreen : MenuScreen
 
         _master.Adjusted += step => ChangeVolume(v => Audio.Settings.MasterVolume = v, Audio.Settings.MasterVolume, step);
         _music.Adjusted += step => ChangeVolume(v => Audio.Settings.MusicVolume = v, Audio.Settings.MusicVolume, step);
-        _sound.Adjusted += step => ChangeVolume(v => Audio.Settings.SfxVolume = v, Audio.Settings.SfxVolume, step);
+        _effects.Adjusted += step => ChangeVolume(v => Audio.Settings.SfxVolume = v, Audio.Settings.SfxVolume, step);
         _textSpeed.Adjusted += ChangeTextSpeed;
         _difficulty.Adjusted += ChangeDifficulty;
         _tips.Adjusted += _ => ToggleTips();
@@ -115,7 +115,7 @@ public class OptionsScreen : MenuScreen
         _look.Adjusted += _ => ToggleLook();
         _back.Selected += Close;
 
-        _sections.Add(("SOUND", new[] { _master, _music, _sound }, 0));
+        _sections.Add(("SOUND", new[] { _master, _music, _effects }, 0));
         _sections.Add(("GAME", new[] { _textSpeed, _difficulty, _tips }, 0));
         _sections.Add(("FIGHTS", new[] { _shake, _flashes, _numbers }, 1));
         _sections.Add(("SCREEN", Mannequins.On ? new[] { _display } : new[] { _display, _look }, 1));
@@ -268,7 +268,7 @@ public class OptionsScreen : MenuScreen
         Settings settings = Audio.Settings;
         _master.Plate.Value = Percent(settings.MasterVolume);
         _music.Plate.Value = Percent(settings.MusicVolume);
-        _sound.Plate.Value = Percent(settings.SfxVolume);
+        _effects.Plate.Value = Percent(settings.SfxVolume);
         _textSpeed.Plate.Value = settings.Typing.ToString().ToUpperInvariant();
         _difficulty.Plate.Value = settings.Mode.ToString().ToUpperInvariant();
         _tips.Plate.Value = settings.TutorialTips ? "ON" : "OFF";
