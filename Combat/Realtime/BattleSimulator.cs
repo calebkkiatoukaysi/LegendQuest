@@ -500,6 +500,7 @@ public static partial class BattleSimulator
         passed &= LegendQuest.Characters.PeopleSelfTests.NpcSheets();
         passed &= LegendQuest.Characters.PeopleSelfTests.HeroGearChecks();
         passed &= LegendQuest.Characters.PeopleSelfTests.PortraitGearChecks();
+        passed &= LegendQuest.Dialogue.DialogueSelfTests.ReachableLines();
         Console.WriteLine(passed ? "SELFTEST PASS" : "SELFTEST FAIL");
         return passed;
     }
