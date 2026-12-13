@@ -718,11 +718,11 @@ public partial class ExploreScreen : GameScreen
 
     /// <summary>
     /// Hides grey placeholder props in painted rooms (the harbour ship, the square's fountain, crates and
-    /// benches). The painting already shows them. Props a flag or cue uses stay. Only while the mannequins
-    /// are on.
+    /// benches). The painting already shows them, even where ChatGPT has a smaller picture of the prop.
+    /// Props a flag or cue uses stay. Only while the mannequins are on.
     /// </summary>
     private static bool Scenery(MapProp placed, PropSprite prop) =>
-        Mannequins.On && placed.Id is null && placed.Presence == MapPresence.Always && prop.IsPlaceholder;
+        Mannequins.On && placed.Id is null && placed.Presence == MapPresence.Always && prop.Unpainted;
 
     /// <summary>
     /// Whether an NPC is an extra with no sprite yet (a grey mannequin): a passer-by with a line or two,

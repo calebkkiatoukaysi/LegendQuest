@@ -14,8 +14,9 @@ namespace LegendQuest.World;
 /// The Black Box's LobbyProp, but reading its setup from a PropDefinition instead of code. Uses the
 /// painted image, Content/Props/Painted/(id).png, if tools/rooms/paint_props.py has made one: same
 /// frames, each PaintedTexels times the old image's size, drawn that many times smaller, so it's one
-/// texel per screen pixel in a room and stands exactly where the old one did. Otherwise it uses the
-/// old image, one texel per world pixel.
+/// texel per screen pixel in a room and stands exactly where the old one did. Otherwise, or if the
+/// painted one is a grey stand-in and the old one is ChatGPT's art, it uses the old image, one texel
+/// per world pixel.
 /// </remarks>
 public class PropSprite
 {
@@ -55,28 +56,31 @@ public class PropSprite
     private static readonly Dictionary<Texture2D, bool> Placeholders = new();
 
     /// <summary>
-    /// Whether the image is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT art)
+    /// Whether its own image is a grey stand-in: the painted one (Props/Painted), or the old one if it
+    /// has no painted one. It may still draw ChatGPT's old picture. A room's painting stands in for most
+    /// of these.
+    /// </summary>
+    public bool Unpainted { get; private set; }
+
+    /// <summary>
+    /// Whether an image is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT art)
     /// instead of real art: most of its painted pixels are the placeholder grey.
     /// </summary>
-    public bool IsPlaceholder
+    private static bool IsPlaceholder(Texture2D texture)
     {
-        get
+        if (Placeholders.TryGetValue(texture, out bool known)) return known;
+        var pixels = new Color[texture.Width * texture.Height];
+        texture.GetData(pixels);
+        int painted = 0, grey = 0;
+        foreach (Color c in pixels)
         {
-            if (_texture is null) return false;
-            if (Placeholders.TryGetValue(_texture, out bool known)) return known;
-            var pixels = new Color[_texture.Width * _texture.Height];
-            _texture.GetData(pixels);
-            int painted = 0, grey = 0;
-            foreach (Color c in pixels)
-            {
-                if (c.A < 128) continue;
-                painted++;
-                if (c.R == PlaceholderFill.R && c.G == PlaceholderFill.G && c.B == PlaceholderFill.B) grey++;
-            }
-            bool placeholder = painted > 0 && grey * 4 >= painted;
-            Placeholders[_texture] = placeholder;
-            return placeholder;
+            if (c.A < 128) continue;
+            painted++;
+            if (c.R == PlaceholderFill.R && c.G == PlaceholderFill.G && c.B == PlaceholderFill.B) grey++;
         }
+        bool placeholder = painted > 0 && grey * 4 >= painted;
+        Placeholders[texture] = placeholder;
+        return placeholder;
     }
 
     /// <summary>Places a prop where the map says.</summary>
@@ -106,7 +110,7 @@ public class PropSprite
         Footprints = footprints;
     }
 
-    /// <summary>Loads the image: the painted one if it exists, otherwise the old one.</summary>
+    /// <summary>Loads the image: the painted one if it exists, otherwise the old one. A grey painted one gives way to an old one that's real art.</summary>
     /// <remarks>Throws if the image doesn't split evenly into its frames, which means the painter and PropCatalog don't match.</remarks>
     /// <param name="content">The content manager to load with.</param>
     public void LoadContent(ContentManager content)
@@ -121,6 +125,18 @@ public class PropSprite
         {
             _texture = content.Load<Texture2D>(Definition.Texture);
             _texels = 1;
+        }
+        Unpainted = IsPlaceholder(_texture);
+
+        // ChatGPT's old picture beats a grey painted stand-in.
+        if (Unpainted && _texels == PaintedTexels)
+        {
+            var old = content.Load<Texture2D>(Definition.Texture);
+            if (!IsPlaceholder(old))
+            {
+                _texture = old;
+                _texels = 1;
+            }
         }
         if (_texture.Width % (Definition.Frames * _texels) != 0 || _texture.Height % _texels != 0)
             throw new InvalidOperationException($"{(_texels == 1 ? Definition.Texture : painted)}.png is {_texture.Width} x {_texture.Height}, which doesn't split into {Definition.Frames} pictures of whole world pixels. Run tools/rooms/paint_props.py.");
