@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using LegendQuest.Story;
 
 namespace LegendQuest.Dialogue;
@@ -151,8 +152,11 @@ public sealed class DialogueScript
             reached[i] = true;
 
             DialogueNode node = Nodes[i];
-            // A question goes on from its answers, or to the line under it when its conditions fail.
-            if (node.Options.Count == 0 || node.Conditions.Count > 0) waiting.Push(After(i, node.Next));
+            // A plain line goes on to its Next (All is true with no options). A question goes on from its
+            // answers, or to the line under it when its conditions fail or none of its options show. An
+            // option only hides if it has conditions and isn't locked.
+            bool allCanHide = node.Options.All(option => option.Conditions.Count > 0 && !option.Locked);
+            if (node.Conditions.Count > 0 || allCanHide) waiting.Push(After(i, node.Next));
             if (node.Seconds > 0f) waiting.Push(After(i, node.Timeout));
             foreach (DialogueOption option in node.Options)
             {
