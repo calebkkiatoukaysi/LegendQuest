@@ -970,7 +970,10 @@ gold "!" until it's played.
 | `kael-talk-2` | kael | `a1-c4-03` | Do knights keep thieves; the fire on the Low Quay | `kael-talk-2-done`, maybe `kael-flirt-2` |
 | `brannock-talk-1` | brannock | `brannock-recruited` | The crown's bar tab, Greywatch, Pim, the forty letters, {sb} | `brannock-talk-1-done`, `brannock-quest-hook` |
 
-### Flags these add
+### Flags
+
+Set by the conversations above, then four choices from the main Act 1 scenes that a talk or a later
+line answers to.
 
 | Flag | Meaning | Read by |
 | --- | --- | --- |
@@ -987,6 +990,10 @@ gold "!" until it's played.
 | `kael-quest-hook` | Kael told you about Gannet and Tallow Lane | A Name on a Door (A1-C7-03) |
 | `kael-flirt-2` | Second flirt with Kael | His romance |
 | `brannock-quest-hook` | Brannock told you about the forty letters and Hester | Forty Letters (A1-C5-01) |
+| `gulls-talked-down` | You talked the Red Gulls down before the fight (A1-C1-01) | `a1-c1-01-gulls-after` (Tomas tells Hale you asked first) |
+| `mc-apologised-court` | You asked the king to forgive {sb} at court (A1-C4-03) | `sb-talk-3`, and King Leon after the audience |
+| `brannock-asked` | You asked Brannock to come to Greywatch (A1-C4-05) | `brannock-talk-1` |
+| `brannock-dared` | You told Brannock to stay and drink (A1-C4-05) | `brannock-talk-1` |
 
 The outcome flags named in the quests above (`sb-heron-petition`, `sera-charter`, `mira-index-shared`,
 `kael-lane-kept`, `brannock-letters-delivered` and their bad twins) are for the chapters that build
