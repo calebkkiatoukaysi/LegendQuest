@@ -19,7 +19,8 @@ namespace LegendQuest.Screens;
 /// behind doors and exits. Party members with something new to say get marked too, but never the one
 /// you control. Markers are drawn after the darkness at the room's zoom and bob a little to catch the
 /// eye. Rooms are screen height, so an off-screen marker is only ever off the left or right side.
-/// Markers, prompts and speech above someone with a nameplate are moved up clear of it.
+/// Markers, prompts and speech above someone with a nameplate start above it, and markers move
+/// out of the way of everything else over the room (OverheadSpace).
 /// </remarks>
 public partial class ExploreScreen
 {
@@ -41,6 +42,9 @@ public partial class ExploreScreen
 
     /// <summary>How far above a trigger's center its "!" floats, in art pixels.</summary>
     private const float MarkerOverArea = 6f;
+
+    /// <summary>How far a marker can move out of the way before it's left out, across plus up, in screen pixels: about two markers' height.</summary>
+    private const int MarkerRise = 128;
 
     /// <summary>Where off-screen arrows go, in screen pixels: inset from the sides, and the top (below the heading and keys) and bottom limits. On the left they also keep this far below the party cards.</summary>
     private const int ArrowInset = 40;
@@ -141,10 +145,9 @@ public partial class ExploreScreen
     private Vector2 MarkedAt(WalkerSprite walker, Vector2 spot) =>
         walker is not null ? HeadOnScreen(walker) : _camera.ToScreen(spot - new Vector2(0f, MarkerOverArea));
 
-    /// <summary>Lays out the markers on screen over heads or triggers, moved up out of the way of prompts and speech.</summary>
-    /// <param name="taken">Screen areas already used above heads. Each marker's area gets added.</param>
+    /// <summary>Lays out the markers on screen over heads or triggers, moved out of the way of everything already over the room, or left out if that's too far.</summary>
     /// <param name="marks">Filled with each marker's screen area (with room for the bob), kind and bob phase.</param>
-    private void PlaceMarkers(List<Rectangle> taken, List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
+    private void PlaceMarkers(List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
     {
         int zoom = _camera.Zoom;
         foreach ((WalkerSprite walker, Vector2 spot, MarkerKind kind) in _marked)
@@ -154,7 +157,7 @@ public partial class ExploreScreen
 
             int height = (int)((MarkerCell + MarkerBob) * zoom);
             var box = new Rectangle((int)(screen.X - BangWidth * zoom / 2f), (int)(screen.Y - MarkerGap * zoom) - height, BangWidth * zoom, height);
-            marks.Add((MakeRoom(box, taken), kind, spot.X * MarkerBobStagger));
+            if (_space.Fit(box, MarkerRise) is Rectangle placed) marks.Add((placed, kind, spot.X * MarkerBobStagger));
         }
     }
 

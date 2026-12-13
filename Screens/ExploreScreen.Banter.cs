@@ -12,15 +12,18 @@ namespace LegendQuest.Screens;
 
 /// <summary>
 /// Overhead talk on the zone screen that isn't a conversation: trigger banter shown one line at a time
-/// while you keep walking, ambient townsfolk chatter, and laying out all overhead lines so they don't overlap.
+/// while you keep walking, ambient townsfolk chatter, and laying out everything over the room so
+/// nothing overlaps.
 /// </summary>
 /// <remarks>
 /// One banter plays at a time. A new one waits for the current one; if one is already waiting, the new
 /// one is dropped (three at once was too much to read). Lines whose speaker isn't present are skipped.
-/// A conversation or menu over the room pauses the current line and restarts it after. If the
-/// conversation changed the flags so the banter no longer applies (e.g. the Red Gulls got beaten
-/// mid-banter), it stops. Party roaming banters need no trigger: after walking a while in silence, the
-/// first one whose flags match and whose speakers are all in the party plays, once per game.
+/// A conversation or menu over the room pauses the current line and restarts it after. A line with no
+/// room to show (a plaque or the prompt is where it would go) waits a moment for room, then shows where
+/// it would be anyway; one under a toast waits for the toast to go. If the conversation changed the
+/// flags so the banter no longer applies (e.g. the Red Gulls got beaten mid-banter), it stops. Party
+/// roaming banters need no trigger: after walking a while in silence, the first one whose flags match
+/// and whose speakers are all in the party plays, once per game.
 /// </remarks>
 public partial class ExploreScreen
 {
@@ -50,14 +53,26 @@ public partial class ExploreScreen
     /// <summary>Max width of an overhead line before it wraps, in screen pixels.</summary>
     private const float BubbleWidth = 380f;
 
-    /// <summary>Gap between overhead items when one moves out of another's way, in screen pixels.</summary>
-    private const int BubbleGap = 2;
+    /// <summary>How far a townsperson's chatter can move out of the way before it's left out, and how far banter or a line you asked for looks for room before it shows where it would be anyway. Across plus up, in screen pixels.</summary>
+    private const int ChatterShift = 120;
+    private const int LineShift = 320;
 
     /// <summary>How far the soft backing behind an overhead line extends past it, horizontally and vertically.</summary>
     private static readonly Vector2 LineSpread = new(14f, 10f);
 
-    /// <summary>Gap kept between an overhead line or prompt and the party cards, in screen pixels.</summary>
-    private const int CardsClear = 10;
+    /// <summary>The shared screen space everything over the room is laid out in this frame.</summary>
+    private readonly OverheadSpace _space = new();
+
+    /// <summary>Where the prompt goes this frame, or null if there's nothing to prompt for.</summary>
+    private Rectangle? _promptBox;
+
+    /// <summary>Longest a banter line waits for room when it isn't under a toast, in seconds.</summary>
+    private const float BanterMostWait = 2.5f;
+
+    /// <summary>Whether the banter line had no room last frame, so it waits; how long it's waited; and whether it's shown yet, after which it stays.</summary>
+    private bool _banterWaiting;
+    private float _banterWaited;
+    private bool _banterShown;
 
     /// <summary>The current banter, its current line, time shown and duration, and its text with tokens filled in.</summary>
     private Banter _banter;
@@ -145,11 +160,16 @@ public partial class ExploreScreen
             return;
         }
 
+        if (_banterWaiting)
+        {
+            HoldBanter();
+            _banterWaited += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        }
         _banterClock += (float)gameTime.ElapsedGameTime.TotalSeconds;
         if (_banterClock >= _banterLength + BanterGapSeconds) NextBanterLine();
     }
 
-    /// <summary>Restarts the current banter line while a conversation or menu covers the room, so it can be read after.</summary>
+    /// <summary>Restarts the current banter line while a conversation or menu covers the room, or it has no room yet, so it can be read after.</summary>
     private void HoldBanter()
     {
         if (_banterClock < _banterLength) _banterClock = 0f;
@@ -168,6 +188,8 @@ public partial class ExploreScreen
                 _banterText = TextTokens.Fill(line.Line, _game);
                 _banterLength = BanterLineSeconds + _banterText.Length * BanterSecondsPerLetter;
                 _banterClock = 0f;
+                _banterWaited = 0f;
+                _banterShown = false;
                 return;
             }
 
@@ -228,83 +250,94 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Lays out everything above heads this frame so nothing overlaps: the prompt stays put, speech goes above it, markers above that.</summary>
+    /// <summary>
+    /// Lays out everything over the room this frame in one shared space, so nothing overlaps or sits on
+    /// the HUD: the HUD goes in first, then the prompt (which stays put), the room's plaques, chevrons
+    /// and labels, the names over heads, the lines people say, and the markers.
+    /// </summary>
+    /// <param name="gameTime">Frame time, for the indicators' pulse and bob.</param>
     /// <param name="bubbles">Filled with each line's screen area, rows, color and opacity.</param>
     /// <param name="marks">Filled with each marker's screen area, kind and bob phase.</param>
-    private void LayOutOverheads(List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles,
+    private void LayOutOverheads(GameTime gameTime, List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles,
         List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
     {
-        var taken = new List<Rectangle>();
-        if (PromptBox() is Rectangle prompt) taken.Add(prompt);
-        PlaceBubbles(taken, bubbles);
-        PlaceMarkers(taken, marks);
+        (Rectangle cards, Rectangle[] hud) = HudAreas();
+        int top = TopClear + HudDrop;
+        _space.Begin(new Rectangle((int)Margin, top, LegendQuestGame.ScreenWidth - (int)Margin * 2, LegendQuestGame.ScreenHeight - top), cards, hud);
+
+        IndicatorFrame indicators = Indicators();
+        _promptBox = PromptBox();
+        if (_promptBox is Rectangle prompt) _space.Take(prompt);
+        _indicators.LayOut(_camera, indicators, gameTime, _space);
+        PlaceBubbles(bubbles);
+        PlaceMarkers(marks);
     }
 
-    /// <summary>Places each overhead line (chatter and banter), lowest on screen first, each moved up out of the way of what's already there.</summary>
-    /// <param name="taken">Screen areas already used above heads. Each line's area gets added.</param>
+    /// <summary>Places each overhead line, the banter first and then the rest lowest on screen first, each moved out of the way of what's already there.</summary>
+    /// <remarks>
+    /// Chatter that would have to move far from its speaker is left out. A line you asked for with no
+    /// room near its speaker shows where it would be anyway, unless a toast is there. A banter line
+    /// with no room waits (see the class remarks).
+    /// </remarks>
     /// <param name="bubbles">Filled with each line's screen area, rows, color and opacity.</param>
-    private void PlaceBubbles(List<Rectangle> taken, List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles)
+    private void PlaceBubbles(List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)> bubbles)
     {
-        var said = new List<(Vector2 Head, string Text, Color Colour, float Shown)>();
+        if (BanterSpeaking() is { } speaking && OnScreen(HeadOnScreen(speaking.Walker)))
+        {
+            (Rectangle box, List<string> rows) = Bubble(HeadOnScreen(speaking.Walker), _banterText);
+            Rectangle? placed = _space.Fit(box, LineShift);
+            Rectangle spot = _space.Sideways(box);
+            if (placed is null && (_banterShown || _banterWaited >= BanterMostWait) && !(_toast.Area(ToastTop) is Rectangle toast && toast.Intersects(spot)))
+            {
+                placed = spot;
+                _space.Take(spot);
+            }
+
+            if (placed is Rectangle shown)
+            {
+                bubbles.Add((shown, rows, speaking.Party ? Palette.Torch : Palette.Bone, BanterAlpha()));
+                _banterShown = true;
+            }
+            else _banterWaiting = true;
+        }
+
+        var said = new List<(Vector2 Head, string Text, float Shown, bool Asked)>();
         foreach (Npc npc in _npcs)
-            if (npc.Line is string line) said.Add((HeadOnScreen(npc.Walker), TextTokens.Fill(line, _game), Palette.Bone, npc.LineAlpha));
-        if (BanterSpeaking() is { } speaking)
-            said.Add((HeadOnScreen(speaking.Walker), _banterText, speaking.Party ? Palette.Torch : Palette.Bone, BanterAlpha()));
+            if (npc.Line is string line)
+                said.Add((HeadOnScreen(npc.Walker), TextTokens.Fill(line, _game), npc.LineAlpha, !npc.Chattering));
 
         // The lowest speaker on screen is in front, so they keep their spot and the others move.
         said.Sort((a, b) => b.Head.Y.CompareTo(a.Head.Y));
 
-        foreach ((Vector2 head, string text, Color colour, float shown) in said)
+        foreach ((Vector2 head, string text, float opacity, bool asked) in said)
         {
             if (!OnScreen(head)) continue;
+            (Rectangle box, List<string> rows) = Bubble(head, text);
+            Rectangle? placed = _space.Fit(box, asked ? LineShift : ChatterShift);
 
-            List<string> rows = Text.Wrap(text, _detailFont, BubbleWidth);
-            float width = 0f;
-            foreach (string row in rows) width = MathF.Max(width, _detailFont.MeasureString(row).X);
-            float height = rows.Count * _detailFont.LineSpacing;
-
-            var box = new Rectangle((int)(head.X - width / 2f - LineSpread.X), (int)(head.Y - PromptGap - height - LineSpread.Y),
-                (int)(width + LineSpread.X * 2f), (int)(height + LineSpread.Y * 2f));
-            // Keep it off the screen edge, same margin as the heading, and off the party cards.
-            box.X = Math.Clamp(box.X, (int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width);
-            box = ClearOfCards(box);
-            // A line pushed up into the heading, keys and objective is dropped, since it would
-            // cover them. Only chatter ever gets pushed that far.
-            Rectangle placed = MakeRoom(box, taken);
-            if (placed.Top < TopClear) continue;
-            bubbles.Add((placed, rows, colour, shown));
+            // A line you asked for shows even with no room, unless a toast is over it.
+            Rectangle spot = _space.Sideways(box);
+            if (placed is null && asked && !(_toast.Area(ToastTop) is Rectangle toast && toast.Intersects(spot)))
+            {
+                placed = spot;
+                _space.Take(spot);
+            }
+            if (placed is Rectangle at) bubbles.Add((at, rows, Palette.Bone, opacity));
         }
     }
 
-    /// <summary>Moves a box sideways off the party cards in the top left, if it's on them.</summary>
-    /// <param name="box">The box, in screen pixels.</param>
-    private Rectangle ClearOfCards(Rectangle box)
+    /// <summary>Where an overhead line would like to go, just over a head, and its wrapped rows.</summary>
+    /// <param name="head">Top of the speaker's head (or their nameplate) on screen.</param>
+    /// <param name="text">The line.</param>
+    private (Rectangle Box, List<string> Rows) Bubble(Vector2 head, string text)
     {
-        Rectangle cards = PartyStrip.Area(_walkers.Count);
-        cards.Inflate(CardsClear, CardsClear);
-        if (cards.Intersects(box)) box.X = cards.Right;
-        return box;
-    }
-
-    /// <summary>Moves a box up past anything it overlaps, then marks its area as taken.</summary>
-    /// <param name="box">Starting position, in screen pixels.</param>
-    /// <param name="taken">Areas already used.</param>
-    /// <returns>The final position.</returns>
-    private static Rectangle MakeRoom(Rectangle box, List<Rectangle> taken)
-    {
-        // Each move puts it above one of the others, so it can't take more moves than there are boxes.
-        for (int moves = 0; moves < taken.Count; moves++)
-        {
-            Rectangle? under = null;
-            foreach (Rectangle other in taken)
-                if (other.Intersects(box)) under = other;
-            if (under is not Rectangle hit) break;
-
-            box.Y = hit.Top - BubbleGap - box.Height;
-        }
-
-        taken.Add(box);
-        return box;
+        List<string> rows = Text.Wrap(text, _detailFont, BubbleWidth);
+        float width = 0f;
+        foreach (string row in rows) width = MathF.Max(width, _detailFont.MeasureString(row).X);
+        float height = rows.Count * _detailFont.LineSpacing;
+        var box = new Rectangle((int)(head.X - width / 2f - LineSpread.X), (int)(head.Y - PromptGap - height - LineSpread.Y),
+            (int)(width + LineSpread.X * 2f), (int)(height + LineSpread.Y * 2f));
+        return (box, rows);
     }
 
     /// <summary>Draws each overhead line on its soft backing, fading in and out. Party lines use the torchlight color, same as speaker names in conversations.</summary>

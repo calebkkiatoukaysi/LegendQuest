@@ -17,16 +17,21 @@ namespace LegendQuest.World;
 /// <remarks>
 /// <para>A badge floats BadgeLift above its doorway: always for a shop, inn, trainer or story place,
 /// and for a plain door only on hover, with Alt, or when someone inside has something for you. A
-/// locked door or exit is washed lavender with a padlock and shows why on hover. A small "!" over a badge or
-/// next to an end's chevrons is the marker of the room beyond. An end's label shows on hover or
-/// within LabelReach, with a compass if it leads elsewhere on the world map; a stair's only on
-/// hover. A townsperson's name only shows on hover.</para>
+/// locked door or exit is washed lavender with a padlock and shows why on hover. A small "!" over a
+/// badge or next to an end's chevrons is the marker of the room beyond. An end's label shows on
+/// hover or within LabelReach, with a compass if it leads elsewhere on the world map; a stair's only
+/// on hover. A townsperson's name only shows on hover, and nobody's shows while their head is off
+/// screen.</para>
+/// <para>Everything is laid out in the frame's OverheadSpace, so it keeps off the HUD and the prompt.
+/// Plaques and labels stay over their door or exit but are kept on screen and off the party cards,
+/// and hidden under a toast. Names move out of the way of what's already there, and are left out
+/// if they'd have to go too far.</para>
 /// <para>Drawn in screen space over the room and its darkness, so it shows in the dark too. The
 /// camera is locked at ZoneCatalog.RoomScale in a room, so a canvas pixel is a screen pixel; sizes
 /// here are both, and DoorAt and ChevronAt divide by RoomScale to test in world pixels. The art is
 /// indicators.png and markers.png, point sampled at 3x like the rest of the UI (2x for an inline
-/// icon). Text is linear sampled over the soft smudge used behind overhead text. So Draw lays
-/// everything out first, then draws smudges, art and text, each in its own batch.</para>
+/// icon). Text is linear sampled over the soft smudge used behind overhead text. So LayOut works out
+/// everything first, then Draw draws smudges, art and text, each in its own batch.</para>
 /// </remarks>
 public sealed class IndicatorLayer
 {
@@ -92,6 +97,9 @@ public sealed class IndicatorLayer
     /// <summary>Space a name plate takes over a head, in screen pixels. Markers and speech lines go this much higher to clear it.</summary>
     public const int PlateRoom = 48;
 
+    /// <summary>How far a name can move out of the way before it's left out: three names' worth, across plus up, in screen pixels.</summary>
+    private const int NameReach = PlateRoom * 3;
+
     /// <summary>Hover area under the top of a head for showing a townsperson's name, in world pixels: half-width and depth.</summary>
     private static readonly Vector2 FigureReach = new(8f, 44f);
 
@@ -105,6 +113,9 @@ public sealed class IndicatorLayer
     private const float BobHeight = 2f;
     private const float BobRate = 2.4f;
     private const float BobStagger = 0.05f;
+
+    /// <summary>How far a badge's "!" reaches above the badge at the top of its bob, in screen pixels.</summary>
+    private const int BangRise = (int)(MarkerCell * InlineScale / 2f + BobHeight * InlineScale);
 
     /// <summary>End labels for opening the world map, going back the way you came, and a locked exit with no label in the zone file.</summary>
     private const string TravelLabel = "Travel";
@@ -121,13 +132,6 @@ public sealed class IndicatorLayer
     /// <summary>Smudge color behind text, and how far it spreads.</summary>
     private static readonly Color Backing = Palette.Shadow;
     private static readonly Vector2 BackingSpread = new(14f, 6f);
-
-    /// <summary>Gap between stacked name plates, and the max number of plates a name moves up past before it stays put.</summary>
-    private const int PlateStack = 2;
-    private const int MostLifts = 4;
-
-    /// <summary>Name plates laid out this frame, smudge included, so the next one can avoid them.</summary>
-    private readonly List<Rectangle> _plates = new();
 
     /// <summary>This frame's layout: smudges, nine-sliced plaques and outlines, other art, and text.</summary>
     private readonly List<Rectangle> _backings = new();
@@ -150,32 +154,36 @@ public sealed class IndicatorLayer
         _font = content.Load<SpriteFont>("spectral-detail");
     }
 
-    /// <summary>Draws everything for a room. Begins and ends its own batches in screen space, so call it between batches.</summary>
-    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
+    /// <summary>Lays out everything for a room this frame in the screen's shared space. Draw draws it.</summary>
     /// <param name="camera">The room camera, for screen positions.</param>
     /// <param name="frame">The room and its contents this frame.</param>
     /// <param name="gameTime">Frame timing, for the pulse, glints and bob.</param>
-    /// <param name="alpha">The screen's fade-in amount.</param>
-    public void Draw(SpriteBatch spriteBatch, Camera2D camera, IndicatorFrame frame, GameTime gameTime, float alpha)
+    /// <param name="space">What's on screen already. Plaques, labels and names are added to it.</param>
+    public void LayOut(Camera2D camera, IndicatorFrame frame, GameTime gameTime, OverheadSpace space)
     {
         _backings.Clear();
         _slices.Clear();
         _sprites.Clear();
         _lines.Clear();
-        _plates.Clear();
         float time = (float)gameTime.TotalGameTime.TotalSeconds;
 
         RoomExit pointedExit = ChevronAt(frame.Room, frame.Flags, frame.Mouse);
         RoomDoor pointedDoor = DoorAt(frame.Room, frame.Flags, frame.Mouse);
         foreach (Vector2 at in frame.Glints) LayOutGlint(camera, at, frame.ShowAll, time);
         foreach (RoomExit exit in frame.Room.Exits)
-            if (exit.Presence.Holds(frame.Flags)) LayOutExit(camera, frame, exit, exit == pointedExit, time);
+            if (exit.Presence.Holds(frame.Flags)) LayOutExit(camera, frame, exit, exit == pointedExit, time, space);
         foreach (RoomDoor door in frame.Room.Doors)
-            if (door.Presence.Holds(frame.Flags)) LayOutDoor(camera, frame, door, door == pointedDoor, time);
-        // Nearest first (lowest on the floor), so the one further back is the one whose name moves up.
+            if (door.Presence.Holds(frame.Flags)) LayOutDoor(camera, frame, door, door == pointedDoor, time, space);
+        // Nearest first (lowest on the floor), so the one further back is the one whose name moves.
         foreach ((string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile) plate in frame.Plates.OrderByDescending(p => p.Head.Y))
-            LayOutPlate(camera, frame, plate);
+            LayOutPlate(camera, frame, plate, space);
+    }
 
+    /// <summary>Draws what LayOut laid out. Begins and ends its own batches in screen space, so call it between batches.</summary>
+    /// <param name="spriteBatch">The SpriteBatch to draw with.</param>
+    /// <param name="alpha">The screen's fade-in amount.</param>
+    public void Draw(SpriteBatch spriteBatch, float alpha)
+    {
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
         foreach (Rectangle area in _backings) Text.DrawBacking(spriteBatch, _glow, area, (int)BackingSpread.X, Backing * alpha);
         spriteBatch.End();
@@ -243,8 +251,8 @@ public sealed class IndicatorLayer
         return null;
     }
 
-    /// <summary>Lays out a door's badge and plaque, plus its outline on hover and its locked reason on hover.</summary>
-    private void LayOutDoor(Camera2D camera, IndicatorFrame frame, RoomDoor door, bool pointed, float time)
+    /// <summary>Lays out a door's badge and plaque, plus its outline on hover and its locked reason on hover. No plaque while the door is off screen or the plaque would be on the HUD.</summary>
+    private void LayOutDoor(Camera2D camera, IndicatorFrame frame, RoomDoor door, bool pointed, float time, OverheadSpace space)
     {
         bool locked = door.LockedWhy is not null;
         MarkerKind behind = Leads(door.ToZone) ? frame.MarkerBehind(door.ToZone, door.ToRoom) : MarkerKind.None;
@@ -260,10 +268,19 @@ public sealed class IndicatorLayer
         if (door.Badge == BadgeKind.Door && !pointed && !frame.ShowAll && behind == MarkerKind.None) return;
 
         Vector2 top = camera.ToScreen(new Vector2(door.Area.X + door.Area.Width / 2f, door.Area.Top));
+        if (!OnScreen(top.X)) return;
         var at = new Point((int)MathF.Round(top.X), (int)MathF.Round(top.Y));
         (Rectangle plaque, Rectangle badge) = BadgeLayout(door);
         plaque.Offset(at);
         badge.Offset(at);
+
+        // The plaque, badge and the "!" bobbing on it move together, sideways onto the screen and off the cards.
+        Rectangle whole = Rectangle.Union(plaque, badge), placed = whole;
+        if (behind != MarkerKind.None) placed = whole = new Rectangle(whole.X, whole.Y - BangRise, whole.Width, whole.Height + BangRise);
+        if (!space.Pin(ref placed)) return;
+        Point shift = placed.Location - whole.Location;
+        plaque.Offset(shift);
+        badge.Offset(shift);
 
         Color look = locked ? Palette.LockedMark : Color.White;
         _slices.Add((plaque, PlaqueColumn, ChevronRow, look));
@@ -277,11 +294,11 @@ public sealed class IndicatorLayer
         _lines.Add((name, new Vector2(MathF.Round(plaque.Center.X - width / 2f), MathF.Round(plaque.Center.Y - _font.LineSpacing / 2f)),
             locked ? Palette.Note : Palette.Bone));
 
-        if (locked && pointed) AddWhy(door.LockedWhy, badge.Center.X, badge.Top - LabelGap);
+        if (locked && pointed) AddWhy(door.LockedWhy, badge.Center.X, badge.Top - LabelGap, space);
     }
 
     /// <summary>Lays out an exit's chevrons (pulsing, or washed lavender and still with a padlock if locked), the "!" for the room beyond, and its label and reason when shown.</summary>
-    private void LayOutExit(Camera2D camera, IndicatorFrame frame, RoomExit exit, bool pointed, float time)
+    private void LayOutExit(Camera2D camera, IndicatorFrame frame, RoomExit exit, bool pointed, float time, OverheadSpace space)
     {
         RoomDefinition room = frame.Room;
         bool stair = exit.Side is ExitSide.Up or ExitSide.Down;
@@ -334,10 +351,15 @@ public sealed class IndicatorLayer
             float aside = half + BangWidth * InlineScale;
             Vector2 beside = stair ? middle + new Vector2(aside, 0f) : inner - way * aside;
             AddBang(behind, beside + new Vector2(0f, MarkerCell * InlineScale / 2f), Bob(time, exit.X));
+            space.Take(CellArea(beside));
         }
+        // Nothing floats over the chevrons, pulse included.
+        space.Take(Rectangle.Union(CellArea(inner), CellArea(outer)));
 
         bool near = !stair && MathF.Abs(frame.Leader.X - exit.X) <= LabelReach;
         if (!pointed && !near && !frame.ShowAll) return;
+        // With Alt held, the far end's label stays off screen with its chevrons instead of sticking to the edge.
+        if (!OnScreen(anchor)) return;
 
         // The label above the chevrons, inset from the room end, with the compass in front for an exit
         // elsewhere on the world map, and a locked reason above that.
@@ -348,10 +370,11 @@ public sealed class IndicatorLayer
         float height = compass ? Cell * InlineScale : _font.LineSpacing;
         float left = stair ? anchor - width / 2f : exit.Side == ExitSide.East ? anchor - width : anchor;
         float top = MathF.Min(inner.Y, outer.Y) - half - LabelGap - height;
-        AddLine(label, left, top, width, height, icon, locked ? Palette.Note : Palette.Bone);
+        if (PinLine(label, left, top, width, height, icon, locked ? Palette.Note : Palette.Bone, space) is not float moved) return;
+        left = moved;
         if (compass) _sprites.Add((_sheet, CellOf(CompassColumn, BadgeRow), new Vector2(MathF.Round(left), MathF.Round(top)), InlineScale, Color.White));
 
-        if (locked && pointed) AddWhy(exit.LockedWhy, left + width / 2f, top - BackingSpread.Y - LabelGap);
+        if (locked && pointed) AddWhy(exit.LockedWhy, left + width / 2f, top - BackingSpread.Y - LabelGap, space);
     }
 
     /// <summary>Lays out one glint: its current twinkle frame, or its brightest frame while Alt is held.</summary>
@@ -369,8 +392,8 @@ public sealed class IndicatorLayer
         _sprites.Add((_sheet, CellOf(GlintColumn + frame, ChevronRow), new Vector2(MathF.Round(screen.X), MathF.Round(screen.Y)), Scale, Color.White));
     }
 
-    /// <summary>Lays out a name over a head, if it shows. In front of it go the "!" if they have a marker and the badge if they're a vendor or trainer, with the name in their color.</summary>
-    private void LayOutPlate(Camera2D camera, IndicatorFrame frame, (string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile) plate)
+    /// <summary>Lays out a name over a head, if it shows and there's room. In front of it go the "!" if they have a marker and the badge if they're a vendor or trainer, with the name in their color.</summary>
+    private void LayOutPlate(Camera2D camera, IndicatorFrame frame, (string Name, Vector2 Head, MarkerKind Marker, BadgeKind? Badge, bool Named, bool Hostile) plate, OverheadSpace space)
     {
         Vector2 mouse = frame.Mouse;
         bool pointed = MathF.Abs(mouse.X - plate.Head.X) <= FigureReach.X && mouse.Y >= plate.Head.Y && mouse.Y <= plate.Head.Y + FigureReach.Y;
@@ -389,18 +412,17 @@ public sealed class IndicatorLayer
         float width = bang + badge + _font.MeasureString(name).X;
         float height = plate.Badge is not null || plate.Marker != MarkerKind.None ? Cell * InlineScale : _font.LineSpacing;
 
+        // Nobody's name shows while their head is off screen, so it never sticks to the edge over someone else.
         Vector2 head = camera.ToScreen(plate.Head);
-        float left = Math.Clamp(head.X - width / 2f, LabelInset, Math.Max(LabelInset, LegendQuestGame.ScreenWidth - LabelInset - width));
+        if (!OnScreen(head.X)) return;
+
+        // A name moves clear of anything in its way, and is left out if that takes it too far from the head.
+        float left = head.X - width / 2f;
         float top = head.Y - PlateGap - BackingSpread.Y - height;
-        // A name that would overlap one already placed moves up over it, a few times at most.
-        for (int lift = 0; lift < MostLifts; lift++)
-        {
-            Rectangle box = PlateBox(left, top, width, height);
-            int hit = _plates.FindIndex(placed => placed.Intersects(box));
-            if (hit < 0) break;
-            top = _plates[hit].Top - PlateStack - BackingSpread.Y - height;
-        }
-        _plates.Add(PlateBox(left, top, width, height));
+        Rectangle box = LineBox(left, top, width, height);
+        if (space.Fit(box, NameReach) is not Rectangle placed) return;
+        left += placed.X - box.X;
+        top += placed.Y - box.Y;
         AddLine(name, left, top, width, height, bang + badge, colour);
         if (plate.Marker != MarkerKind.None)
             AddBang(plate.Marker, new Vector2(MathF.Round(left) + BangWidth * InlineScale / 2f, MathF.Round(top) + height / 2f + MarkerCell * InlineScale / 2f), 0f);
@@ -408,9 +430,20 @@ public sealed class IndicatorLayer
             _sprites.Add((_sheet, CellOf((int)kind, BadgeRow), new Vector2(MathF.Round(left + bang), MathF.Round(top)), InlineScale, Color.White));
     }
 
-    /// <summary>The space a name plate and its smudge take, as AddLine lays it out, plus half the smudge's soft spread on each side so two names never touch.</summary>
-    private static Rectangle PlateBox(float left, float top, float width, float height) =>
+    /// <summary>The space a line and its smudge take, as AddLine lays it out, plus half the smudge's soft spread on each side so two lines never touch.</summary>
+    private static Rectangle LineBox(float left, float top, float width, float height) =>
         new((int)MathF.Round(left - BackingSpread.X / 2f), (int)(MathF.Round(top) - BackingSpread.Y), (int)MathF.Ceiling(width + BackingSpread.X), (int)(height + BackingSpread.Y * 2f));
+
+    /// <summary>Adds a line that stays where it's put, only moved sideways onto the screen and off the cards.</summary>
+    /// <returns>Its left edge after moving, or null if it would be on the HUD and is left out.</returns>
+    private float? PinLine(string text, float left, float top, float width, float height, float icons, Color colour, OverheadSpace space)
+    {
+        Rectangle box = LineBox(left, top, width, height), placed = box;
+        if (!space.Pin(ref placed)) return null;
+        left += placed.X - box.X;
+        AddLine(text, left, top, width, height, icons, colour);
+        return left;
+    }
 
     /// <summary>Adds a line of text on its smudge, after space for any icons in front, vertically centered.</summary>
     private void AddLine(string text, float left, float top, float width, float height, float icons, Color colour)
@@ -422,17 +455,27 @@ public sealed class IndicatorLayer
     }
 
     /// <summary>Adds a locked reason, wrapped and centered over a point with its last row ending there, kept on screen.</summary>
-    private void AddWhy(string why, float centre, float bottom)
+    private void AddWhy(string why, float centre, float bottom, OverheadSpace space)
     {
         List<string> rows = Text.Wrap(why, _font, WhyWidth);
         for (int i = 0; i < rows.Count; i++)
         {
             float width = _font.MeasureString(rows[i]).X;
-            float left = Math.Clamp(centre - width / 2f, LabelInset, LegendQuestGame.ScreenWidth - LabelInset - width);
             float top = bottom - (rows.Count - i) * _font.LineSpacing;
-            AddLine(rows[i], left, top, width, _font.LineSpacing, 0f, Palette.Narration);
+            PinLine(rows[i], centre - width / 2f, top, width, _font.LineSpacing, 0f, Palette.Narration, space);
         }
     }
+
+    /// <summary>The area of one indicators.png cell at 3x centered on a screen point, with room for the pulse's nudge.</summary>
+    private static Rectangle CellArea(Vector2 centre)
+    {
+        var area = new Rectangle((int)MathF.Round(centre.X - Cell * Scale / 2f), (int)MathF.Round(centre.Y - Cell * Scale / 2f), (int)(Cell * Scale), (int)(Cell * Scale));
+        area.Inflate((int)PulseNudge, (int)PulseNudge);
+        return area;
+    }
+
+    /// <summary>Whether an x on screen is inside the screen.</summary>
+    private static bool OnScreen(float x) => x >= 0f && x < LegendQuestGame.ScreenWidth;
 
     /// <summary>Adds one indicators.png cell at 3x, centered on a screen point.</summary>
     private void AddCell(Rectangle source, Vector2 centre, Color tint)

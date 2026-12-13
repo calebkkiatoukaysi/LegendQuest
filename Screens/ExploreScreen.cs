@@ -384,40 +384,54 @@ public partial class ExploreScreen : GameScreen
         spriteBatch.End();
         EndWorld(spriteBatch);
 
-        // 6. Indicators: door badges, exit and stair chevrons, nameplates and glints, hidden during
-        //    the arrival or a conversation.
+        // 6. Everything over the room, laid out in one shared space so nothing sits on the HUD or
+        //    on anything else (OverheadSpace): door badges, exit and stair chevrons, the prompt,
+        //    nameplates, lines people say and markers. Hidden during the arrival or a conversation.
+        //    Then the indicators, over the darkness.
         float alpha = TransitionAlpha;
         bool playing = _arriving != Arriving.None;
         bool overheads = !playing && !_talking;
-        IndicatorFrame indicators = Indicators();
-        if (overheads) _indicators.Draw(spriteBatch, _camera, indicators, gameTime, alpha);
-
-        // 7. Overhead stuff, laid out so nothing overlaps, hidden during conversations. Markers and
-        //    off-screen arrows go first, point-sampled at the room's zoom, over the darkness.
         var bubbles = new List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)>();
         var marks = new List<(Rectangle Box, MarkerKind Kind, float Phase)>();
-        if (overheads) LayOutOverheads(bubbles, marks);
+        _banterWaiting = false;
+        if (overheads)
+        {
+            LayOutOverheads(gameTime, bubbles, marks);
+            _indicators.Draw(spriteBatch, alpha);
+        }
         PlaceTooltip(overheads);
 
+        // 7. Markers and off-screen arrows, point-sampled at the room's zoom, over the darkness.
+        //    Then the prompt over what you're next to.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (overheads)
         {
             DrawMarkers(spriteBatch, marks, gameTime, alpha);
             DrawArrows(spriteBatch, gameTime, alpha);
+            DrawPromptCap(spriteBatch, alpha);
         }
         spriteBatch.End();
 
-        // 8. The HUD's art, point-sampled: the fight's bar sliding away, the prompt's key cap, the
-        //    party cards, the place's plate, the corner's key caps, and the sigil beside the cards
-        //    if a scene shows it. Then its words. During the arrival it's the letterbox bars and
-        //    the card instead.
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        if (overheads) DrawPromptWords(spriteBatch, alpha);
+        spriteBatch.End();
+
+        // 8. The HUD's art, point-sampled: the fight's bar sliding away, the party cards, the
+        //    place's plate, the corner's key caps, and the sigil beside the cards if a scene shows
+        //    it. Then its words. During the arrival it's the letterbox bars and the card instead,
+        //    and while the bars slide away after it the HUD rides down with the top one so it's
+        //    never cut.
+        var hud = Matrix.CreateTranslation(0f, HudDrop, 0f);
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (_barUp > 0f) Hotbar.DrawDock(spriteBatch, _hud.Kit, alpha);
+        spriteBatch.End();
+
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: hud);
         if (!playing) DrawHudArt(spriteBatch, gameTime, overheads, alpha);
         DrawSigil(spriteBatch, alpha);
         spriteBatch.End();
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, transformMatrix: hud);
         if (!playing) DrawHudWords(spriteBatch, overheads, alpha);
         spriteBatch.End();
 
@@ -578,27 +592,45 @@ public partial class ExploreScreen : GameScreen
     /// <summary>Where the corner's keys end: the right margin.</summary>
     private static Vector2 HintsAt => new(LegendQuestGame.ScreenWidth - Margin, HintsY);
 
-    /// <summary>Draws the room HUD's art: the prompt's key cap, the party cards (the one under the mouse lit), the place's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
+    /// <summary>How far down the HUD sits while the letterbox bars slide away after the arrival: the top bar's height, so the bar never cuts it.</summary>
+    private int HudDrop => (int)MathF.Round(BarHeight * _bars);
+
+    /// <summary>
+    /// The HUD on screen this frame, for what's laid out over the room to keep off: the party cards,
+    /// then the place's plate, the corner's keys and a toast. Moved down with the HUD while the bars
+    /// slide away.
+    /// </summary>
+    private (Rectangle Cards, Rectangle[] Others) HudAreas()
+    {
+        int drop = HudDrop;
+        Rectangle cards = PartyStrip.Area(_walkers.Count), plate = PlacePlate();
+        float keys = _hints.Measure(RoomHints);
+        var corner = new Rectangle((int)(HintsAt.X - keys), (int)HintsY, (int)MathF.Ceiling(keys), HintBar.Height);
+        cards.Offset(0, drop);
+        plate.Offset(0, drop);
+        corner.Offset(0, drop);
+        return _toast.Area(ToastTop) is Rectangle toast ? (cards, new[] { plate, corner, toast }) : (cards, new[] { plate, corner });
+    }
+
+    /// <summary>Draws the room HUD's art: the party cards (the one under the mouse lit), the place's plate, and the corner's key caps. Goes in a point-sampled batch.</summary>
     /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
     /// <param name="gameTime">Frame time, for the low-health pulse.</param>
     /// <param name="overheads">Whether you're in control: no conversation is up.</param>
     /// <param name="alpha">Screen fade.</param>
     private void DrawHudArt(SpriteBatch spriteBatch, GameTime gameTime, bool overheads, float alpha)
     {
-        if (overheads) DrawPromptCap(spriteBatch, alpha);
         int? hovered = overheads && IsActive ? _strip.CardAt(_mouse, _walkers.Count) : null;
         _strip.DrawCards(spriteBatch, _game.Party, _walkers, _game.Leader, hovered, (float)gameTime.TotalGameTime.TotalSeconds, alpha);
         DrawPlacePlate(spriteBatch, alpha);
         if (overheads) _hints.DrawCaps(spriteBatch, RoomHints, HintsAt, alpha, align: 1f);
     }
 
-    /// <summary>Draws the room HUD's words: the place's name, the corner's keys, the objective, the names and numbers on the party cards, and the prompt. Goes in a linear-sampled batch after DrawHudArt.</summary>
+    /// <summary>Draws the room HUD's words: the place's name, the corner's keys, the objective, and the names and numbers on the party cards. Goes in a linear-sampled batch after DrawHudArt.</summary>
     /// <param name="spriteBatch">Screen-space, linear-sampled, deferred batch.</param>
     /// <param name="overheads">Whether you're in control: no conversation is up.</param>
     /// <param name="alpha">Screen fade.</param>
     private void DrawHudWords(SpriteBatch spriteBatch, bool overheads, float alpha)
     {
-        if (overheads) DrawPromptWords(spriteBatch, alpha);
         DrawPlaceWords(spriteBatch, alpha);
         if (overheads) _hints.DrawWords(spriteBatch, RoomHints, HintsAt, alpha, align: 1f);
         _strip.DrawNames(spriteBatch, _game.Party, _game.Leader, alpha);

@@ -70,6 +70,9 @@ public partial class ExploreScreen
     /// <summary>How far the name sits into the key cap's row under it, in screen pixels. The font has room above its letters.</summary>
     private const int PromptTuck = 4;
 
+    /// <summary>How much of a figure, from the top of the head down, the prompt keeps off: about the head.</summary>
+    private const float FaceShare = 0.3f;
+
 
     /// <summary>The prompt's key and action word as a hint row, by action word, so one isn't made every frame.</summary>
     private readonly Dictionary<string, KeyHint[]> _promptHints = new();
@@ -646,7 +649,12 @@ public partial class ExploreScreen
         return hints;
     }
 
-    /// <summary>Screen area the prompt takes up, so overhead lines and markers avoid it: the name over the key cap and action word, kept on screen and off the party cards.</summary>
+    /// <summary>
+    /// Screen area the prompt takes up, so everything else over the room avoids it: the name over the
+    /// key cap and action word, just over what you're next to, kept on screen and off the party cards.
+    /// If that would cover the face of someone in the party standing in front of it, it goes just over
+    /// their head instead.
+    /// </summary>
     /// <returns>The area, or null if there's no prompt.</returns>
     private Rectangle? PromptBox()
     {
@@ -654,25 +662,47 @@ public partial class ExploreScreen
 
         float width = MathF.Max(_detailFont.MeasureString(prompt.Name).X, _promptKey.Measure(PromptHints(prompt.Use)));
         float height = _detailFont.LineSpacing - PromptTuck + HintBar.Height;
-        var box = new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)MathF.Ceiling(width), (int)height);
-        box.X = Math.Clamp(box.X, (int)Margin, Math.Max((int)Margin, LegendQuestGame.ScreenWidth - (int)Margin - box.Width));
-        return ClearOfCards(box);
+        var box = _space.Sideways(new Rectangle((int)(prompt.Top.X - width / 2f), (int)(prompt.Top.Y - PromptGap - height), (int)MathF.Ceiling(width), (int)height));
+
+        // Each move puts it over one more face, so it can't take more moves than there are of them.
+        WalkerSprite own = _nearNpc is null && _nearDoor is null && _nearMember is int member ? _walkers[member] : null;
+        for (int moves = 0; moves < _walkers.Count; moves++)
+        {
+            int above = int.MaxValue;
+            foreach (WalkerSprite walker in _walkers)
+            {
+                if (walker == own || _hiddenWalkers.Contains(walker)) continue;
+                Rectangle face = FaceOnScreen(walker);
+                if (face.Intersects(box)) above = Math.Min(above, face.Top);
+            }
+            if (above == int.MaxValue) break;
+            box.Y = above - (int)PromptGap - box.Height;
+        }
+        return box;
+    }
+
+    /// <summary>The top part of a figure on screen, where the face is: FaceShare of its height, as wide as the figure.</summary>
+    private Rectangle FaceOnScreen(WalkerSprite walker)
+    {
+        Vector2 head = _camera.ToScreen(HeadOf(walker)), feet = _camera.ToScreen(walker.Position);
+        float wide = walker.Size.X * _camera.Zoom;
+        return new Rectangle((int)(head.X - wide / 2f), (int)head.Y, (int)wide, (int)((feet.Y - head.Y) * FaceShare));
     }
 
     /// <summary>Where the prompt's key and action word go: centered along the bottom of its box.</summary>
     private static Vector2 PromptKeyAt(Rectangle box) => new(box.Center.X, box.Bottom - HintBar.Height);
 
-    /// <summary>Draws the E key cap under the name of whatever you're next to. Goes in a point-sampled batch.</summary>
+    /// <summary>Draws the E key cap under the name of whatever you're next to, where LayOutOverheads put it. Goes in a point-sampled batch.</summary>
     private void DrawPromptCap(SpriteBatch spriteBatch, float alpha)
     {
-        if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
+        if (Prompting() is not { } prompt || _promptBox is not Rectangle box) return;
         _promptKey.DrawCaps(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box), alpha);
     }
 
     /// <summary>Draws the name of whatever you're next to above it, and the action word beside the key cap, outlined so they read over any room. Goes in a linear-sampled batch after DrawPromptCap.</summary>
     private void DrawPromptWords(SpriteBatch spriteBatch, float alpha)
     {
-        if (Prompting() is not { } prompt || PromptBox() is not Rectangle box) return;
+        if (Prompting() is not { } prompt || _promptBox is not Rectangle box) return;
 
         HudKit.Outlined(spriteBatch, _detailFont, prompt.Name, new Vector2(box.Center.X, box.Y), Palette.Bone * alpha, alpha, align: 0.5f, reach: HintOutline);
         _promptKey.DrawWords(spriteBatch, PromptHints(prompt.Use), PromptKeyAt(box), alpha);
