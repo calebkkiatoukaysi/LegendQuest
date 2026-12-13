@@ -173,14 +173,15 @@ public static class EnemyCatalog
 
         // A1-C3-02: Doomward's dead attacking Thornbridge. Footmen are the bulk of the raid (and the
         // courier's escort in the guard wave): tough (4d8+4) with heavy rusted blades (1d10+1), so the
-        // front row has to hold them. Hexers shoot from the back.
+        // front row has to hold them. Hexers shoot from the back. Both used to miss plate almost every
+        // time (+4 and +1 to hit), so nobody ever went down; now they land about half their swings.
         new()
         {
             Id = "hollowed-footman", Name = "Hollowed Footman", Creature = "hollowed-footman", ArmourClass = 13, HitDice = Dice("4d8+4"), Speed = 9f,
             Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 5, Wisdom = 8, Charisma = 5 },
             Attacks = new[] { new EnemyAttack("Rusted Longsword", 3, Dice("1d10+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "hollowed-footman", Xp = 50,
-            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-overhead-chop" }, HpScale = 7f, DamageScale = 0.36f, HitShift = 1,
+            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-overhead-chop" }, HpScale = 7f, DamageScale = 0.45f, HitShift = 6,
         },
         new()
         {
@@ -193,7 +194,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Hex },
             LootTable = "hollowed-hexer", Xp = 100, Ranged = true,
-            Weapon = WeaponKind.Staff, Undead = true, AutoSkill = "foe-ashen-bolt", Skills = new[] { "foe-hex" }, HpScale = 7f, DamageScale = 0.48f, HitShift = -2,
+            Weapon = WeaponKind.Staff, Undead = true, AutoSkill = "foe-ashen-bolt", Skills = new[] { "foe-hex" }, HpScale = 7f, DamageScale = 0.8f, HitShift = 8,
         },
 
         // A1-C4-02: the Hollowed who tunneled into the vault, and their leader. Sappers are diggers, not
