@@ -114,7 +114,8 @@ public static class EnemyCatalog
         },
 
         // A1-C2: the Mirewood wolves, with black smoke leaking from their eyes. A pack for a level-2
-        // party: a few hits each (3d6+3), a real bite (+4, 1d6), Pack Tactics and Trip.
+        // party: a few hits each (3d6+3), a real bite (+4, 1d6), Pack Tactics and Trip. Four of them
+        // should be able to put the duo down once in a while, so they bite for 1-2 and last longer.
         new()
         {
             Id = "gloomfang", Name = "Gloomfang Wolf", Creature = "gloomfang", ArmourClass = 11, HitDice = Dice("3d6+3"), Speed = 12f,
@@ -122,7 +123,7 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Bite", 4, Dice("1d6"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics, AbilityId.Trip },
             LootTable = "gloomfang", Xp = 25,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, DamageScale = 0.25f, HpScale = 7f,
+            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, DamageScale = 0.35f, HpScale = 9.5f,
         },
 
         // The Thornmother's whelps, called in during her second phase. Half-grown, a nip instead of a
