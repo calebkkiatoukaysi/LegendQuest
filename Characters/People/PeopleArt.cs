@@ -553,30 +553,29 @@ public static partial class PeopleArt
         OffHandPoint?[] offHand = Pick(info.OffHand, from);
 
         // The sheet's marks, for the same frames: how much of each pixel is skin, and how much is iris.
-        var skinAt = new byte[pixels.Length];
-        var irisAt = new byte[pixels.Length];
-        if (Pixels(gear.Sheet + MarksSuffix) is (Color[] marks, int marksWidth) && marksWidth == stripWidth && marks.Length == strip.Length)
+        var marks = new Marks(new byte[pixels.Length], new byte[pixels.Length]);
+        if (Pixels(gear.Sheet + MarksSuffix) is (Color[] marksSheet, int marksWidth) && marksWidth == stripWidth && marksSheet.Length == strip.Length)
             for (int f = 0; f < frames; f++)
                 for (int y = 0; y < h; y++)
                 {
                     int read = y * stripWidth + from[f] * _frame.X, write = y * w + f * _frame.X;
                     for (int x = 0; x < _frame.X; x++)
                     {
-                        skinAt[write + x] = marks[read + x].R;
-                        irisAt[write + x] = marks[read + x].B;
+                        marks.Skin[write + x] = marksSheet[read + x].R;
+                        marks.Iris[write + x] = marksSheet[read + x].B;
                     }
                 }
 
         // The crown's greys are worked out before recolouring, while the skin is still as painted.
-        (bool[] face, bool[] eyes) = FaceOf(skinAt, irisAt);
-        byte[] crown = CrownGreysOf(pixels, skinAt, info.Skin);
+        (bool[] face, bool[] eyes) = FaceOf(marks);
+        byte[] crown = CrownGreysOf(pixels, marks, info.Skin);
         if (info.Skin is { Length: > 0 })
         {
             bool blueEyed = info.Eyes is { Length: > 0 };
-            Recolour(pixels, skinAt, irisAt, info.Skin[0], recipe.Skin, blueEyed ? info.Eyes[0] : default, blueEyed ? recipe.Eyes : null);
+            Recolour(pixels, marks, info.Skin[0], recipe.Skin, blueEyed ? info.Eyes[0] : default, blueEyed ? recipe.Eyes : null);
         }
         if (recipe.HairId is not null && Pixels("hair-" + recipe.HairId) is (Color[] hair, int hairWidth) && hairWidth == w)
-            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes, crown, skinAt);
+            LayHead(pixels, w, frames, heads, hair, Hairs[recipe.HairId], recipe.HairColour, face, eyes, crown, marks);
         if (gear.Helm is not null && Pixels(gear.Helm) is (Color[] helm, int helmWidth) && helmWidth == w)
             LayHead(pixels, w, frames, heads, helm, Helms[gear.Helm["helm-".Length..]], null);
 
@@ -672,7 +671,7 @@ public static partial class PeopleArt
     /// crown's greys, that skin takes the hair colour first, shade for shade, and the hair goes over it.
     /// </summary>
     private static void LayHead(Color[] pixels, int width, int frames, Rectangle[] heads, Color[] layer, SheetInfo layerInfo, Color? tint,
-        bool[] face = null, bool[] eyes = null, byte[] crown = null, byte[] skinAt = null)
+        bool[] face = null, bool[] eyes = null, byte[] crown = null, Marks marks = default)
     {
         for (int f = 0; f < frames && f < layerInfo.Frames; f++)
         {
@@ -688,8 +687,8 @@ public static partial class PeopleArt
                     int brow = Brow(eyes, width, f, to) ?? to.Y + (int)MathF.Ceiling(to.Height * BrowDepth);
                     clear = new Rectangle(left, brow, Math.Max(0, to.Right - left), Math.Max(0, to.Bottom - brow));
                     // A lying head's box is wider than tall and has no top to speak of, so it's left alone.
-                    if (crown is not null && skinAt is not null && tint is Color hair && to.Width * 4 <= to.Height * 5)
-                        Crown(pixels, crown, skinAt, width, f, to, left, brow, hair);
+                    if (crown is not null && marks.Skin is not null && tint is Color hair && to.Width * 4 <= to.Height * 5)
+                        Crown(pixels, crown, marks, width, f, to, left, brow, hair);
                 }
             }
             Lay(pixels, layer, width, _frame, f, by, tint, face, clear);

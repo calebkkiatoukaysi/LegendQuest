@@ -20,6 +20,9 @@ public static partial class PeopleArt
     /// <summary>A mark this strong (of 255) makes a pixel count as face or eye for the hair. A pixel this solid counts as painted.</summary>
     private const byte Marked = 128;
 
+    /// <summary>A hero sheet's marks, one value per pixel from 0 to 255: how much of it is skin, and how much is iris.</summary>
+    internal readonly record struct Marks(byte[] Skin, byte[] Iris);
+
     /// <summary>A marks sheet's pixels. Marks are only read while a hero is made, never drawn, so the texture is loaded on its own and let go straight after.</summary>
     private static (Color[] Pixels, int Width)? MarksPixels(string id)
     {
@@ -38,14 +41,14 @@ public static partial class PeopleArt
     }
 
     /// <summary>Which pixels of a sheet are its face (skin or iris, marked at least half), and which are the eyes.</summary>
-    internal static (bool[] Face, bool[] Eyes) FaceOf(byte[] skinAt, byte[] irisAt)
+    internal static (bool[] Face, bool[] Eyes) FaceOf(Marks marks)
     {
-        var face = new bool[skinAt.Length];
-        var eyes = new bool[skinAt.Length];
-        for (int p = 0; p < skinAt.Length; p++)
+        var face = new bool[marks.Skin.Length];
+        var eyes = new bool[marks.Skin.Length];
+        for (int p = 0; p < marks.Skin.Length; p++)
         {
-            eyes[p] = irisAt[p] >= Marked;
-            face[p] = eyes[p] || skinAt[p] >= Marked;
+            eyes[p] = marks.Iris[p] >= Marked;
+            face[p] = eyes[p] || marks.Skin[p] >= Marked;
         }
         return (face, eyes);
     }
@@ -55,7 +58,7 @@ public static partial class PeopleArt
     /// light the painted skin is against the fixed tones: a pixel at a tone gets that tone's grey, one between
     /// two tones a grey between theirs.
     /// </summary>
-    internal static byte[] CrownGreysOf(Color[] pixels, byte[] skinAt, Color[] fixedSkin)
+    internal static byte[] CrownGreysOf(Color[] pixels, Marks marks, Color[] fixedSkin)
     {
         var greys = new byte[pixels.Length];
         if (fixedSkin is null || fixedSkin.Length == 0) return greys;
@@ -64,7 +67,7 @@ public static partial class PeopleArt
         for (int p = 0; p < pixels.Length; p++)
         {
             Color c = pixels[p];
-            if (skinAt[p] == 0 || c.A == 0) continue;
+            if (marks.Skin[p] == 0 || c.A == 0) continue;
             // Pixels are premultiplied, so a soft one is lightened back by its alpha.
             float l = RigComposer.Luma(c.ToVector3());
             if (c.A < 255) l *= 255f / c.A;
@@ -88,7 +91,7 @@ public static partial class PeopleArt
     /// painted pixel down to the brow at the back of the head, or only to the hairline at the front. A pixel
     /// that's part skin takes that much of it.
     /// </summary>
-    private static void Crown(Color[] pixels, byte[] crown, byte[] skinAt, int width, int f, Rectangle head, int front, int brow, Color hair)
+    private static void Crown(Color[] pixels, byte[] crown, Marks marks, int width, int f, Rectangle head, int front, int brow, Color hair)
     {
         int x0 = f * _frame.X, hairline = (int)MathF.Ceiling(head.Width * CrownFront);
         for (int x = Math.Max(0, head.X); x < Math.Min(_frame.X, head.Right); x++)
@@ -104,7 +107,7 @@ public static partial class PeopleArt
                 if (crown[at] == 0) continue;
                 Color was = pixels[at];
                 Color dyed = Tint(new Color(crown[at], crown[at], crown[at]), hair);
-                pixels[at] = was.A == 255 && skinAt[at] == 255 ? dyed : Mix(was, dyed.ToVector3() * (was.A / 255f), skinAt[at]);
+                pixels[at] = was.A == 255 && marks.Skin[at] == 255 ? dyed : Mix(was, dyed.ToVector3() * (was.A / 255f), marks.Skin[at]);
             }
         }
     }
@@ -117,13 +120,12 @@ public static partial class PeopleArt
     /// by that much. Pixels are premultiplied, and a soft pixel keeps its alpha.
     /// </summary>
     /// <param name="pixels">The sheet.</param>
-    /// <param name="skinAt">How much of each pixel is skin, 0 to 255.</param>
-    /// <param name="irisAt">How much of each pixel is iris, 0 to 255.</param>
+    /// <param name="marks">How much of each pixel is skin and how much is iris.</param>
     /// <param name="fixedLight">The lightest fixed skin tone the sheet is painted in.</param>
     /// <param name="skin">The picked skin, or null to leave it as painted.</param>
     /// <param name="fixedIris">The iris colour the sheet is painted in.</param>
     /// <param name="eyes">The picked eye colour, or null to leave it as painted.</param>
-    internal static void Recolour(Color[] pixels, byte[] skinAt, byte[] irisAt, Color fixedLight, Color? skin, Color fixedIris, Color? eyes)
+    internal static void Recolour(Color[] pixels, Marks marks, Color fixedLight, Color? skin, Color fixedIris, Color? eyes)
     {
         if (skin is null && eyes is null) return;
         Vector3 light = Vector3.Max(fixedLight.ToVector3(), new Vector3(1e-3f));
@@ -132,10 +134,10 @@ public static partial class PeopleArt
         {
             Color c = pixels[p];
             if (c.A == 0) continue;
-            if (skin is Color s && skinAt[p] > 0)
-                c = Mix(c, s.ToVector3() * (c.ToVector3() / light), skinAt[p]);
-            if (eyes is Color e && irisAt[p] > 0)
-                c = Mix(c, e.ToVector3() * (RigComposer.Luma(c.ToVector3()) / irisLight), irisAt[p]);
+            if (skin is Color s && marks.Skin[p] > 0)
+                c = Mix(c, s.ToVector3() * (c.ToVector3() / light), marks.Skin[p]);
+            if (eyes is Color e && marks.Iris[p] > 0)
+                c = Mix(c, e.ToVector3() * (RigComposer.Luma(c.ToVector3()) / irisLight), marks.Iris[p]);
             pixels[p] = c;
         }
     }
