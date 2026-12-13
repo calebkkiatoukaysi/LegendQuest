@@ -291,20 +291,20 @@ public static class EnemyCatalog
 
         // trial-watch (10-classes.md §4.3): one of Hale's sergeants in the yard, fought alone at rank 1
         // with a cudgel. Nonlethal. Built like the Red Gulls but tougher and hitting harder, so Hold the
-        // Line and Arrest matter.
+        // Line and Arrest matter. Two rounds should take about 30 s and be lost now and then.
         new()
         {
             Id = "watch-sergeant", Name = "Watch Sergeant", Cast = "watch", ArmourClass = 13, HitDice = Dice("3d8+3"), Speed = 9f,
             Scores = new AbilityScores { Strength = 14, Dexterity = 11, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
-            Weapon = WeaponKind.OneHand, DamageScale = 0.2f, HitShift = 8, HpScale = 2.2f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.65f, HitShift = 8, HpScale = 4.5f,
         },
         new()
         {
             Id = "sergeant-brisk", Name = "Sergeant Brisk", Cast = "brisk", ArmourClass = 13, HitDice = Dice("3d8+3"), Speed = 9f,
             Scores = new AbilityScores { Strength = 14, Dexterity = 11, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
-            Weapon = WeaponKind.OneHand, DamageScale = 0.2f, HitShift = 8, HpScale = 2.2f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.65f, HitShift = 8, HpScale = 4.5f,
         },
 
         // The Gilded Knight's Call the Order: a Gilded Chapterhouse knight in full plate.
