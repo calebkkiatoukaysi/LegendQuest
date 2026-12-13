@@ -61,7 +61,8 @@ written, so the boxes are where they were before the sheets went full colour. Th
 copy misses: the rest of a face painted off the tones, the neck, and the red lines a face is shaded
 with (with_blush, with_neck, with_lines). A bare hand the copy doesn't find is still not marked.
 
-A hero's head box is its biggest patch of the fixed skin tones; a hair layer's frames are cut with the
+A hero's head box is its biggest patch of the fixed skin tones (or the boxes in HEADS_BY_HAND, where that
+finds the wrong patch); a hair layer's frames are cut with the
 same placement as the hero the template was made from, and the game moves each onto the head of
 whichever class it's drawn on. Hair is written in greys with soft edges, as light as it was painted.
 Deterministic. Needs numpy, scipy and Pillow.
@@ -202,6 +203,16 @@ TALK_JUMP = 12 * DENSITY
 FIST_GAP = (8, 60)
 #: The kinds cut from gear pictures, and their people.json sections.
 GEAR_SECTIONS = ("looks", "weapons", "shields", "helms")
+#: Head boxes (x, y, w, h per frame) set by hand, written to people.json instead of the ones found (the
+#: hair goes by them). The netcaster woman's strike lunges so low that the cutter puts her head on her
+#: thigh (frame 10).
+HEADS_BY_HAND = {
+    "hero-netcaster-female": [
+        [130, 86, 30, 34], [130, 84, 32, 32], [132, 90, 30, 34], [130, 82, 30, 34], [134, 90, 30, 34],
+        [132, 82, 30, 32], [146, 104, 30, 34], [130, 88, 32, 34], [128, 110, 32, 34], [126, 112, 30, 34],
+        [118, 120, 30, 34], [90, 110, 30, 34], [138, 116, 32, 34], [82, 96, 32, 34], [40, 218, 32, 34],
+        [120, 112, 32, 34]],
+}
 
 
 class Problem(Exception):
@@ -1144,11 +1155,17 @@ def cut_figure(ident, paths, kind, table):
     strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),))
     # The heads come from the plain cut, so the softer faces don't move them (the hair sits by them).
     heads = frame_heads(strip, frames)
+    by_hand = HEADS_BY_HAND.get(ident)
+    if by_hand:
+        # The hair goes by the boxes set by hand. The face is measured in the box found, which fits the
+        # painted eyes, unless that box is off the head.
+        heads = [h if abs(h[0] + h[2] / 2 - b[0] - b[2] / 2) <= b[2] / 2 and abs(h[1] + h[3] / 2 - b[1] - b[3] / 2) <= b[3] / 2
+                 else b for h, b in zip(heads, by_hand)]
     strip = pixelate(work, COLOURS, fixed, marked, wins=(len(SKIN),), soft=face_area(strip, heads))
     strip = clean_iris(strip, heads, None)
     if DENSITY == 1:
         strip = small_eyes(strip, heads)
-    info["heads"] = heads
+    info["heads"] = by_hand or heads
     info["skin"] = ["%02x%02x%02x" % s for s in SKIN]
     info["eyes"] = ["%02x%02x%02x" % IRIS]
     skin, iris = soft_marks(sheet, strip, heads, drawn)
