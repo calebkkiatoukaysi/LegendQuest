@@ -127,7 +127,8 @@ public static class EnemyCatalog
         },
 
         // The Thornmother's whelps, called in during her second phase. Half-grown, a nip instead of a
-        // bite, and no loot.
+        // bite, and no loot. They last a few seconds more than they did, so the back row has to deal
+        // with them.
         new()
         {
             Id = "gloomfang-whelp", Name = "Gloomfang Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6"), Speed = 12f,
@@ -135,14 +136,14 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Nip", 3, Dice("1d4"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics },
             Xp = 10,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, HpScale = 3f, Beast = true, DamageScale = 0.18f, HitShift = 0,
+            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, HpScale = 4.5f, Beast = true, DamageScale = 0.3f, HitShift = 0,
         },
 
         // A1-C2-02's boss: the she-bear taken by the crystal, with two attacks a turn and thorns in her
         // hide. She's a boss because she lasts a round or two longer than her attacks alone would need,
         // and her Trip knocks you down so her second attack has advantage and you spend time getting up.
-        // She doesn't hit harder per blow. In rows she hits less reliably than on the grid (+5) but has
-        // a tougher hide.
+        // In rows she hits less reliably than on the grid (+5) but has a tougher hide. In real time she
+        // hits for 2-4 a blow and lasts about 100 s, so the party goes down to her about one time in eight.
         new()
         {
             Id = "thornmother", Name = "The Thornmother", Creature = "thornmother", ArmourClass = 15, HitDice = Dice("12d10+24"), Speed = 9f,
@@ -154,7 +155,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.ThornBurst, AbilityId.Trip },
             LootTable = "thornmother", Xp = 450, Big = true,
-            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 10.5f, DamageScale = 0.24f,
+            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 15f, DamageScale = 0.38f,
             Phases = new[]
             {
                 new FoePhase(0.66, "Thorns")
