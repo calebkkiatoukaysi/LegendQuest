@@ -85,8 +85,8 @@ public static class EnemyCatalog
         // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot
         // in their eyes and a nip worse than a summoned pup's; and Fernhollow's charcoal-burners on the
         // Mirewood road with hatchets and a woodaxe. They're no harder than the Red Gulls since they're
-        // open from Act 1 chapter 1. Each lasts a good 15 s under the duo's fire and bites for 1-3, so a
-        // side quest is a real fight and not over in ten seconds.
+        // open from Act 1 chapter 1. Each takes about 15 s to bring down and bites for 1-3, so a side
+        // quest is a real fight and not over in ten seconds.
         new()
         {
             Id = "black-eyed-whelp", Name = "Black-eyed Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 12f,
