@@ -17,7 +17,8 @@ along the room as tools/rooms/sourcekit.py says. For each room it:
    correlation, checked here: a panel that has moved stops the room);
 2. keys each layer off its magenta, crops the panel's 16:9 band, resizes it to the canvas (1600 x
    900 a screen) and lays the panels along the room, the mid and far layers joined at a
-   minimum-error seam and the sky and foreground cross-faded;
+   minimum-error seam and the sky and foreground cross-faded (a foreground thing the fade would
+   cut that only one of the two panels has comes whole from that panel);
 3. makes each layer pixel art: a palette of its own (LAYERS gives its size; k-means on its opaque
    pixels), every pixel snapped to it, then halved to 450 rows by majority colour per 2 x 2 cell
    (dark colours weighted, so outlines survive; never averaged, so nothing blurs), with hard alpha,
@@ -39,6 +40,7 @@ import os
 import sys
 
 import numpy as np
+from scipy import ndimage
 from scipy.cluster.vq import kmeans2
 from scipy.spatial import cKDTree
 
@@ -175,6 +177,49 @@ def tidy(index, passes=2):
 
 
 # --------------------------------------------------------------------------- #
+# Joining a foreground
+# --------------------------------------------------------------------------- #
+
+def stitch_whole(panels, width):
+    """Like cut_room.stitch without a seam (a cross-fade across the middle of each overlap), for a
+    keyed layer of separate things like a foreground. A thing the fade reaches that only one of the
+    two panels painted comes whole from that panel, instead of fading out halfway and being cut
+    straight down once it's pixel art."""
+    out = np.zeros((CANVAS_H, width, 4))
+    covered = 0
+    for p, left in zip(panels, sk.panel_lefts(width)):
+        part = out[:, left:left + sk.SPAN]
+        weight = np.ones((CANVAS_H, sk.SPAN))
+        window = sk.fade_window(left, covered)
+        if window is not None:
+            start, fade = window
+            weight[:] = sk.smoothstep((np.arange(sk.SPAN) + 0.5 - start) / fade)[None, :]
+            keep_whole(weight, part[..., 3] >= sk.CLEAR_BELOW, p[..., 3] >= sk.CLEAR_BELOW,
+                       int(start), int(np.ceil(start + fade)))
+        part[...] = part * (1.0 - weight[..., None]) + p * weight[..., None]
+        covered = left + sk.SPAN
+    return out
+
+
+def keep_whole(weight, under, over, x0, x1):
+    """Sets the fade's weight to 1 on each thing the new panel has (over) that reaches into the fade
+    (columns x0 to x1) where what's laid down already (under) has nothing, and to 0 on each such thing
+    under has where the new panel has nothing. Only where the fade would lose some of it (its weight
+    past halfway, where hard alpha cuts); things both panels painted keep the cross-fade."""
+    for mask, other, value in ((over, under, 1.0), (under, over, 0.0)):
+        labels, count = ndimage.label(mask)
+        if count == 0:
+            continue
+        for label in np.unique(labels[:, x0:x1]):
+            if label == 0:
+                continue
+            thing = labels == label
+            share = weight[thing] if value == 1.0 else 1.0 - weight[thing]
+            if share.min() < 0.5 and not other[thing].any():
+                weight[thing] = value
+
+
+# --------------------------------------------------------------------------- #
 # A room
 # --------------------------------------------------------------------------- #
 
@@ -217,7 +262,7 @@ def cut(zone, room, folder, fits):
         else:
             grids.append(None)
 
-    def layer(source, opaque, seam):
+    def layer(source, opaque, seam, whole=False):
         pieces = []
         for p, grid in zip(panels, grids):
             picture = p[source]
@@ -229,7 +274,7 @@ def cut(zone, room, folder, fits):
             if grid is not None:
                 pm = warp(pm, *grid)
             pieces.append(canvas_band(pm))
-        return sk.unpremultiply(stitch(pieces, room.width, fitted=seam))
+        return sk.unpremultiply(stitch_whole(pieces, room.width) if whole else stitch(pieces, room.width, fitted=seam))
 
     colours = {s: c for s, _, c in LAYERS}
     if flat:
@@ -238,7 +283,7 @@ def cut(zone, room, folder, fits):
         "sky": pixelate(layer("sky", True, False), colours["sky"]),
         "far": pixelate(layer("far", False, True), colours["far"]),
         "mid": pixelate(layer("mid", False, True), colours["mid"]),
-        "fore": None if "%s/%s" % (zone.id, room.id) in NO_FOREGROUND else pixelate(layer("fg", False, False), colours["fg"]),
+        "fore": None if "%s/%s" % (zone.id, room.id) in NO_FOREGROUND else pixelate(layer("fg", False, False, whole=True), colours["fg"]),
     }
     if out["fore"] is None or not (out["fore"][..., 3] > 0).any() or "%s/%s" % (zone.id, room.id) in NO_FOREGROUND:
         out["fore"] = None
