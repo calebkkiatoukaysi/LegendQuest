@@ -24,11 +24,12 @@ namespace LegendQuest.World;
 /// (layer)-1 and so on, drawn side by side. A layer with parallax p scrolls p times as far as the
 /// room: sky 0.1, far 0.3, mid and tile strip 1, foreground 1.15. A flat room has no sky or far
 /// layer and nothing scrolls: an interior, or a room painted as one image, which
-/// tools/rooms/cut_room.py turns into a mid layer (opaque down to the floor band, where the tile
-/// strip shows through) plus an optional foreground. Mid-layer buildings stand on the floor band's
+/// tools/rooms/cut_room.py turns into a mid layer (opaque down to the floor band, or with its
+/// painted floor) plus an optional foreground. Mid-layer buildings stand on the floor band's
 /// back edge with doorways on their door boxes, and doors.txt next to the layers says where each
 /// doorway is painted (DoorArt). If a non-flat room is missing a painted layer, its scenery lines
-/// are drawn from the prop images instead.
+/// are drawn from the prop images instead. The tile strip's tiles are placeholders, so it's only
+/// drawn in a room without a painted mid layer; every room now paints its own floor.
 /// </para>
 /// <para>
 /// A pixel-art room (tools/rooms/cut_pixel_room.py) is 450 texels tall, two screen pixels per
@@ -154,7 +155,7 @@ public sealed class RoomScene
     /// <summary>Runs the life loops.</summary>
     public void Update(GameTime gameTime) => _life.Update(gameTime);
 
-    /// <summary>Draws everything behind the people, with no shake: sky and far layer (unless flat), tile strip, mid layer, and the life behind everyone.</summary>
+    /// <summary>Draws everything behind the people, with no shake: sky and far layer (unless flat), tile strip (only if the mid layer isn't painted), mid layer, and the life behind everyone.</summary>
     /// <param name="gameTime">The frame's timing, for the water ripples.</param>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
@@ -162,7 +163,7 @@ public sealed class RoomScene
     public void DrawBack(GameTime gameTime, SpriteBatch spriteBatch, Camera2D camera, Color tint) =>
         DrawBack(gameTime, spriteBatch, camera, tint, Matrix.Identity);
 
-    /// <summary>Draws everything behind the people: sky and far layer (unless flat), tile strip, mid layer, and the life behind everyone.</summary>
+    /// <summary>Draws everything behind the people: sky and far layer (unless flat), tile strip (only if the mid layer isn't painted), mid layer, and the life behind everyone.</summary>
     /// <param name="gameTime">The frame's timing, for the water ripples.</param>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
     /// <param name="camera">The camera, locked to the room.</param>
@@ -186,9 +187,14 @@ public sealed class RoomScene
             spriteBatch.End();
         }
 
-        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
-        _strip.Draw(gameTime, spriteBatch, camera.View, tint);
-        spriteBatch.End();
+        // The tile strip's tiles are placeholders. A painted room has its own floor, so the strip would
+        // only show through gaps in the painting.
+        if (_mid is null)
+        {
+            spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
+            _strip.Draw(gameTime, spriteBatch, camera.View, tint);
+            spriteBatch.End();
+        }
 
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
         if (_mid is not null) DrawLayer(spriteBatch, _mid, 0f, tint);
