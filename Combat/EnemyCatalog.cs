@@ -85,7 +85,8 @@ public static class EnemyCatalog
         // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot
         // in their eyes and a nip worse than a summoned pup's; and Fernhollow's charcoal-burners on the
         // Mirewood road with hatchets and a woodaxe. They're no harder than the Red Gulls since they're
-        // open from Act 1 chapter 1.
+        // open from Act 1 chapter 1. Each lasts a good 15 s under the duo's fire and bites for 1-3, so a
+        // side quest is a real fight and not over in ten seconds.
         new()
         {
             Id = "black-eyed-whelp", Name = "Black-eyed Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 12f,
@@ -93,7 +94,7 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Nip", 3, Dice("1d4"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics },
             LootTable = "gloomfang", Xp = 20,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Beast = true, DamageScale = 0.22f, HitShift = 6, HpScale = 6.5f,
+            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Beast = true, DamageScale = 0.65f, HitShift = 5, HpScale = 16f,
         },
         new()
         {
@@ -101,7 +102,7 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 12, Dexterity = 10, Constitution = 11, Intelligence = 9, Wisdom = 10, Charisma = 9 },
             Attacks = new[] { new EnemyAttack("Hatchet", 2, Dice("1d4"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 25,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.24f, HitShift = 8, HpScale = 7.5f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.7f, HitShift = 8, HpScale = 13f,
         },
         new()
         {
@@ -109,7 +110,7 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 11 },
             Attacks = new[] { new EnemyAttack("Woodaxe", 4, Dice("1d6+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 75,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.25f, HitShift = 8, HpScale = 8f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.7f, HitShift = 8, HpScale = 12f,
         },
 
         // A1-C2: the Mirewood wolves, with black smoke leaking from their eyes. A pack for a level-2

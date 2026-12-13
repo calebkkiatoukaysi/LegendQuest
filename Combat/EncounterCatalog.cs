@@ -178,9 +178,10 @@ public static partial class EncounterCatalog
         },
 
         // Side quests (SideQuests), all open from Act 1 chapter 1 and tuned for it. SQ-Cellar: the whelps
-        // in the Flagon's cellar, three, or two if the lamp drove one off down the culvert. SQ-Ledger:
-        // two Red Gulls guarding the warehouse clerk, a brawl like the harbor one. SQ-Tollroad: Hob and
-        // his charcoal-burners at the fork, who yield instead of dying.
+        // in the Flagon's cellar, three, or two if the lamp drove one off down the culvert (it comes back
+        // at 12 s, so the lamp buys a head start). SQ-Ledger: two Red Gulls guarding the warehouse clerk,
+        // a brawl like the harbor one, and a bruiser and another thug out of the back at 8 s.
+        // SQ-Tollroad: Hob and his charcoal-burners at the fork, who yield instead of dying.
         new()
         {
             Id = SideQuests.WhelpsFight, Name = "Black-eyed Whelps", Victory = SideQuests.CellarCleared, Then = "sq-cellar-whelps-after", ExpectedLevel = 1,
@@ -190,6 +191,7 @@ public static partial class EncounterCatalog
         {
             Id = SideQuests.FewWhelpsFight, Name = "Black-eyed Whelps", Victory = SideQuests.CellarCleared, Then = "sq-cellar-whelps-after", ExpectedLevel = 1,
             Foes = new[] { Npc("black-eyed-whelp", "whelp-1", F(1)), Npc("black-eyed-whelp", "whelp-2", F(2)) },
+            Waves = new[] { new EncounterWave(2, new[] { Spawn("black-eyed-whelp", F(3)) }, "The third one's back up the culvert!") { AtSeconds = 12 } },
         },
         new()
         {
