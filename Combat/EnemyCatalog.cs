@@ -200,7 +200,8 @@ public static class EnemyCatalog
         // A1-C4-02: the Hollowed who tunneled into the vault, and their leader. Sappers are diggers, not
         // soldiers (+3 with a pick), so five of them against four isn't a massacre of anyone in leather.
         // They're dangerous because they're tough (4d8+4) and throw blasting powder over the front row
-        // (Blasting Charge).
+        // (Blasting Charge). Two more come up through the floor partway in (the encounter's wave), which
+        // is what lets them overrun a party with two healers now and then.
         new()
         {
             Id = "hollowed-sapper", Name = "Hollowed Sapper", Creature = "hollowed-sapper", ArmourClass = 12, HitDice = Dice("4d8+4"), Speed = 9f,
@@ -208,7 +209,7 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Pick", 3, Dice("1d8+2"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.BlastingCharge },
             LootTable = "hollowed-sapper", Xp = 50,
-            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 3,
+            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 5,
         },
         new()
         {
@@ -221,7 +222,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.BlastingCharge },
             LootTable = "sapper-chief", Xp = 200,
-            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 2,
+            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 6,
         },
 
         // The vault guardians: stone and gold, slow, and very tough.

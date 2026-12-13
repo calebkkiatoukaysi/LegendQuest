@@ -165,7 +165,7 @@ public static partial class EncounterCatalog
         },
 
         // A1-C4-02, after the truce: the sappers come up through the floor with their chief behind them,
-        // and Kael fights with you.
+        // two more follow at 16 s, and Kael fights with you.
         new()
         {
             Id = "a1-c4-02-sappers", Name = "The Sappers", LootTable = "old-crown-vault", Victory = Act1Chapter4.SappersBeaten, Then = "a1-c4-02-sappers-after",
@@ -173,6 +173,10 @@ public static partial class EncounterCatalog
             {
                 Npc("hollowed-sapper", "sapper-1", F(1)), Npc("hollowed-sapper", "sapper-2", F(2)), Npc("hollowed-sapper", "sapper-3", F(3)),
                 Spawn("sapper-chief", B(5)),
+            },
+            Waves = new[]
+            {
+                new EncounterWave(2, new[] { Spawn("hollowed-sapper", F(1)), Spawn("hollowed-sapper", F(2)) }, "More of them, up through the floor!") { AtSeconds = 16 },
             },
             Guests = new[] { new EncounterGuest(Kael) },
         },
