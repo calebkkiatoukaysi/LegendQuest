@@ -48,8 +48,8 @@ public class TitleScreen : MenuScreen
     private SpriteFont _titleFont;
     private Texture2D _glow;
 
-    /// <summary>How much of the hint bar shows, 0 to 1. It fades out while a form is open over the title, since the keys are the form's then.</summary>
-    private float _hintsShown = 1f;
+    /// <summary>How much of the title, buttons and hint bar shows, 0 to 1. They fade out while a form is open over the title, so nothing peeks out round its edges.</summary>
+    private float _shown = 1f;
 
     /// <summary>Builds the five entries.</summary>
     public TitleScreen()
@@ -96,19 +96,20 @@ public class TitleScreen : MenuScreen
     /// <summary>Escape on the title closes the game.</summary>
     protected override void OnCancel() => ScreenManager.Game.Exit();
 
-    /// <summary>Runs the transition, and fades the hint bar out while something else has the keys.</summary>
+    /// <summary>Runs the transition, and fades the title, buttons and hint bar out while something else has the keys.</summary>
     public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
     {
         base.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
         float step = (float)(gameTime.ElapsedGameTime.TotalSeconds / Ui.Quick.TotalSeconds);
-        _hintsShown = MathHelper.Clamp(_hintsShown + (IsActive ? step : -step), 0f, 1f);
+        _shown = MathHelper.Clamp(_shown + (IsActive ? step : -step), 0f, 1f);
+        EntryFade = _shown;
     }
 
     /// <summary>Draws the title over the sky, the hint bar along the bottom of the terrace, then the button row.</summary>
     public override void Draw(GameTime gameTime)
     {
         SpriteBatch spriteBatch = ScreenManager.SpriteBatch;
-        float alpha = TransitionAlpha, hintAlpha = alpha * _hintsShown;
+        float alpha = TransitionAlpha * _shown;
         var hintsAt = new Vector2(LegendQuestGame.ScreenWidth / 2f, LegendQuestGame.ScreenHeight - Ui.Margin - HintBar.Height);
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
@@ -119,15 +120,15 @@ public class TitleScreen : MenuScreen
         Text.DrawCentered(spriteBatch, _titleFont, Title, TitleY, TitleColor * alpha, Palette.Plum * alpha);
         float hints = _hintBar.Measure(Hints);
         var backing = new Rectangle((int)(hintsAt.X - hints / 2f), (int)(hintsAt.Y - HintSpread.Y), (int)hints, (int)(HintBar.Height + HintSpread.Y * 2f));
-        Text.DrawBacking(spriteBatch, _glow, backing, (int)HintSpread.X, HintBacking * hintAlpha);
+        Text.DrawBacking(spriteBatch, _glow, backing, (int)HintSpread.X, HintBacking * alpha);
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp);
-        _hintBar.DrawCaps(spriteBatch, Hints, hintsAt, hintAlpha);
+        _hintBar.DrawCaps(spriteBatch, Hints, hintsAt, alpha);
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.LinearClamp);
-        _hintBar.DrawWords(spriteBatch, Hints, hintsAt, hintAlpha);
+        _hintBar.DrawWords(spriteBatch, Hints, hintsAt, alpha);
         spriteBatch.End();
 
         base.Draw(gameTime);

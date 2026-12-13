@@ -58,6 +58,9 @@ public abstract class MenuScreen : GameScreen
     /// <summary>The entries' plates in order, for laying them out as a column.</summary>
     protected List<Components.ButtonSprite> Plates => _menuEntries.ConvertAll(entry => entry.Plate);
 
+    /// <summary>A fade on the entries, 0 to 1, on top of the transition. The title fades its buttons out while a form is open over it.</summary>
+    protected internal float EntryFade { get; protected set; } = 1f;
+
     /// <summary>The entry the keyboard selection is on.</summary>
     protected int SelectedEntry
     {

@@ -68,13 +68,13 @@ public class MenuEntry
         Plate.Update(gameTime, input);
     }
 
-    /// <summary>Draws the plate, faded with the menu's transition. Before DrawLabel.</summary>
+    /// <summary>Draws the plate, faded with the menu's transition and its entry fade. Before DrawLabel.</summary>
     /// <param name="screen">The menu it's on.</param>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="spriteBatch">The SpriteBatch to draw with. Point-sampled.</param>
     public void DrawPlate(MenuScreen screen, GameTime gameTime, SpriteBatch spriteBatch)
     {
-        Plate.Opacity = screen.TransitionAlpha;
+        Plate.Opacity = screen.TransitionAlpha * screen.EntryFade;
         Plate.DrawPlate(gameTime, spriteBatch);
     }
 
