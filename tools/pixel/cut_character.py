@@ -215,6 +215,10 @@ HAND_DIM = 20
 HAND_HUE = (-3.5, 2.5)
 HAND_SAT = 0.06
 HAND_LIT = 40
+#: How far yellower than the face the patch under the badge (within this many pixels) can be, if the
+#: measured copy marked it.
+HAND_BADGE_HUE = 6.5
+HAND_BADGE_ON = 6
 #: Patches smaller than this (picture pixels) are specks. Away from the rod's grip a patch needs this
 #: thickness (pixels from its middle to its edge, a finger's gaps closed) and this share of a head box.
 #: An arm or hand is also this thick and fills this much of its outline (a lace, a placket or a fur roll
@@ -1074,8 +1078,9 @@ def with_hands(painted, rgb, alpha, masks, placements, heads, grips, offs, keep,
 
     The face says what this sheet's skin looks like: its hue and saturation at each lightness. A patch of
     pixels near those (between the outlines) is skin when, all told, it sits on the face's colours, has a
-    lit part, and is a hand or arm: the patch round the rod's grip, or a thick or air-edged patch near the
-    badge or above the hips (the bow's drawing hand, an upper arm). Tan cloth and fur can be painted in the
+    lit part, and is a hand or arm: the patch round the rod's grip, a patch at the badge the measured copy
+    had marked, or a thick or air-edged patch near the badge or above the hips (the bow's drawing hand, an
+    upper arm, an open hand). Tan cloth and fur can be painted in the
     skin's own colours, so below the hips only the hands by the rod and badge count, and a patch joined
     to the head keeps only what was marked from the face (the neck and chest, not a fur collar).
 
@@ -1138,9 +1143,14 @@ def with_hands(painted, rgb, alpha, masks, placements, heads, grips, offs, keep,
             def reach(points):
                 return min([np.hypot(px - p[0], py - p[1]).min() for p in points] or [np.inf])
 
-            on_face = (HAND_HUE[0] <= np.median(off_hue[at][one]) <= HAND_HUE[1]
-                       and abs(np.median(off_sat[at][one])) <= HAND_SAT
+            hue_off = np.median(off_hue[at][one])
+            on_face = (HAND_HUE[0] <= hue_off <= HAND_HUE[1] and abs(np.median(off_sat[at][one])) <= HAND_SAT
                        and np.percentile(value[at][one], 90) >= lit - HAND_LIT)
+            # The forearm under the badge can be painted yellower than the face (a lit far arm); it was
+            # marked from the badge already, so it stays when its hue is only a little off.
+            if not on_face and hue_off <= HAND_BADGE_HUE and abs(np.median(off_sat[at][one])) <= HAND_SAT \
+                    and reach(badges[:1]) <= HAND_BADGE_ON and painted[at][one].mean() >= 0.5:
+                on_face = True
             if not on_face:
                 rejected[at] |= one
                 continue
@@ -1167,7 +1177,8 @@ def with_hands(painted, rgb, alpha, masks, placements, heads, grips, offs, keep,
             if by_head and not (arm and air >= HAND_AIR[0]):
                 # The neck and chest keep what was found from the face; a fur collar round them isn't added.
                 out[at] |= one & painted[at]
-            elif reach(held) <= GRIP_REACH or (big and arm and (up or reach(badges) <= BADGE_REACH)):
+            elif reach(held) <= GRIP_REACH or (reach(badges) <= GRIP_REACH and painted[at][one].mean() >= 0.5) \
+                    or (big and arm and (up or reach(badges) <= BADGE_REACH)):
                 out[at] |= one
             else:
                 rejected[at] |= one
