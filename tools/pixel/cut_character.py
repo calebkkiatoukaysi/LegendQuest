@@ -59,7 +59,9 @@ The head boxes, and which pixels are skin and iris, are still found on a hard-ed
 colours with the skin in the four exact tones (pixelate, snap_skin). That copy is only measured, never
 written, so the boxes are where they were before the sheets went full colour. The marks add what the
 copy misses: the rest of a face painted off the tones, the neck, and the red lines a face is shaded
-with (with_blush, with_neck, with_lines). A bare hand the copy doesn't find is still not marked.
+with (with_blush, with_neck, with_lines). On a look, the hands and arms are found again on the painting
+from the face's own colours, the rod and the badge (with_hands), so a cuff or bracelet isn't marked and
+an empty or drawing hand is.
 
 A hero's head box is its biggest patch of the fixed skin tones (or the boxes in HEADS_BY_HAND, where that
 finds the wrong patch); a hair layer's frames are cut with the
@@ -80,7 +82,7 @@ import sys
 import numpy as np
 from scipy import ndimage as ndi
 from scipy.cluster.vq import kmeans2
-from scipy.spatial import cKDTree
+from scipy.spatial import ConvexHull, cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -203,6 +205,32 @@ TALK_JUMP = 12 * DENSITY
 FIST_GAP = (8, 60)
 #: The kinds cut from gear pictures, and their people.json sections.
 GEAR_SECTIONS = ("looks", "weapons", "shields", "helms")
+#: A look's bare hands and arms (with_hands). A pixel is skin-coloured within this hue (degrees) and
+#: saturation of the face's at its lightness (in bands this wide), down to this much darker than the
+#: face's darkest. A patch of them is skin when its middle hue is in this range of the face's and its
+#: saturation this close, and its lit part is at most this much dimmer than the face.
+HAND_BAND = 12
+HAND_PIXEL = (6.0, 0.10)
+HAND_DIM = 20
+HAND_HUE = (-3.5, 2.5)
+HAND_SAT = 0.06
+HAND_LIT = 40
+#: Patches smaller than this (picture pixels) are specks. Away from the rod's grip a patch needs this
+#: thickness (pixels from its middle to its edge, a finger's gaps closed) and this share of a head box.
+#: An arm or hand is also this thick and fills this much of its outline (a lace, a placket or a fur roll
+#: is thinner), or, thinner, has air in a ring this wide round it (fur and laces sit inside the figure, a
+#: hand sticks out): an open hand fills less and has more air, a fist fills more and has less.
+HAND_SPECK = 30
+HAND_THICK = (3.0, 7.5)
+HAND_PATCH = 0.01
+HAND_SOLID = (0.45, 0.6, 0.75)
+HAND_AIR = (0.25, 0.1)
+HAND_RING = 6
+#: How near (picture pixels) the rod's grip and the badge a hand's patch reaches, and where the hips are:
+#: the share of a standing figure from the top, or of a lying one from the head.
+GRIP_REACH = 20
+BADGE_REACH = 50
+HIPS = (0.5, 0.6)
 #: Head boxes (x, y, w, h per frame) set by hand, written to people.json instead of the ones found (the
 #: hair goes by them). The netcaster woman's strike lunges so low that the cutter puts her head on her
 #: thigh (frame 10).
@@ -1030,6 +1058,123 @@ def with_lines(painted, rgb, solid):
     return painted | (ndi.binary_closing(painted, iterations=SKIN_LINE) & solid & red_shade(rgb))
 
 
+def hue_sat_value(rgb):
+    """Each pixel's hue (degrees, -180 to 180, red at 0), saturation (0 to 1) and value (0 to 255)."""
+    c = rgb.astype(np.float64)
+    high, low = c.max(axis=-1), c.min(axis=-1)
+    hue = np.degrees(np.arctan2(np.sqrt(3) * (c[..., 1] - c[..., 2]), 2 * c[..., 0] - c[..., 1] - c[..., 2]))
+    return hue, (high - low) / np.maximum(high, 1), high
+
+
+def with_hands(painted, rgb, alpha, masks, placements, heads, grips, offs, keep, talk=None):
+    """The picture's skin outside the heads, found again: the bare hands and arms, and no gear. The measured
+    copy only found a hand by the rod, the badge or the exact tones, so empty hands, the bow's drawing hand
+    and bare upper arms stayed light on a dark hero, while a cuff, bracelet or tan robe joined to a marked
+    hand took the skin colour.
+
+    The face says what this sheet's skin looks like: its hue and saturation at each lightness. A patch of
+    pixels near those (between the outlines) is skin when, all told, it sits on the face's colours, has a
+    lit part, and is a hand or arm: the patch round the rod's grip, or a thick or air-edged patch near the
+    badge or above the hips (the bow's drawing hand, an upper arm). Tan cloth and fur can be painted in the
+    skin's own colours, so below the hips only the hands by the rod and badge count, and a patch joined
+    to the head keeps only what was marked from the face (the neck and chest, not a fur collar).
+
+    keep: pixels that stay skin whatever (the neck). talk: the talk frame's number on the walking sheet,
+    which also looks where the standing frame's hands were. grips, offs: each figure's rod grip and badge
+    in the picture, or None."""
+    hue, sat, value = hue_sat_value(rgb)
+    solid = alpha > 0
+    box, face = np.zeros(solid.shape, bool), np.zeros(solid.shape, bool)
+    for m, (_, _, per, left, top), (x, y, w, h) in zip(masks, placements, heads):
+        bx0, by0, bx1, by1, sw, sh = shrunk(m, per)
+        kx, ky = (bx1 - bx0) / sw, (by1 - by0) / sh
+        hx0, hy0 = bx0 + (x - left) * kx, by0 + (y - top) * ky
+        box[max(0, int(hy0)):int(math.ceil(hy0 + h * ky)), max(0, int(hx0)):int(math.ceil(hx0 + w * kx))] = True
+        mx = w * kx * (1 - LEARN_WIDTH) / 2
+        face[max(0, int(hy0)):int(hy0 + h * ky * LEARN_DEPTH), max(0, int(hx0 + mx)):int(hx0 + w * kx - mx)] = True
+    taught = painted & face & (alpha >= 0.98)
+    if taught.sum() < TONE_TEXELS:
+        return painted
+    # The face's hue and saturation at each lightness, in bands; a band the face doesn't use takes the nearest.
+    bands = np.clip(value.astype(int) // HAND_BAND, 0, 255 // HAND_BAND)
+    count = np.bincount(bands[taught], minlength=256 // HAND_BAND + 1)
+    used = np.flatnonzero(count >= 30)
+    if not len(used):
+        return painted
+    at = np.arange(len(count))
+    face_hue = np.interp(at, used, [np.median(hue[taught & (bands == b)]) for b in used])
+    face_sat = np.interp(at, used, [np.median(sat[taught & (bands == b)]) for b in used])
+    off_hue, off_sat = hue - face_hue[bands], sat - face_sat[bands]
+    like = (alpha >= 0.5) & (np.abs(off_hue) <= HAND_PIXEL[0]) & (np.abs(off_sat) <= HAND_PIXEL[1]) \
+        & (value >= np.percentile(value[taught], 2) - HAND_DIM)
+    lit = np.median(value[taught])
+    head_area = box.sum() / max(1, len(masks))
+    out = (painted & box) | keep
+    rejected = np.zeros(solid.shape, bool)
+    for f, m in enumerate(masks):
+        ys, xs = np.nonzero(m)
+        y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+        lying = x1 - x0 > y1 - y0
+        held = [grips[f]] if grips[f] is not None else []
+        badges = [offs[f]] if offs[f] is not None else []
+        if f == talk:
+            # The talk frame stands like the first: its empty hand hangs where the first frame's hands are.
+            for p in [grips[0], offs[0]]:
+                if p is not None:
+                    _, _, per0, left0, top0 = placements[0]
+                    bx, by, per, left, top = placements[f]
+                    fx, fy = left0 + (p[0] - placements[0][0]) / per0, top0 + (p[1] - placements[0][1]) / per0
+                    badges.append((bx + (fx - left) * per, by + (fy - top) * per))
+        head_x = np.nonzero((box & m).any(axis=0))[0].mean() if (box & m).any() else x0
+        labels, n = ndi.label((like & m & ~box)[y0:y1 + 1, x0:x1 + 1])
+        for k, sl in enumerate(ndi.find_objects(labels), start=1):
+            one = labels[sl] == k
+            if one.sum() < HAND_SPECK:
+                continue
+            at = (slice(y0 + sl[0].start, y0 + sl[0].stop), slice(x0 + sl[1].start, x0 + sl[1].stop))
+            py, px = np.nonzero(one)
+            py, px = py + at[0].start, px + at[1].start
+
+            def reach(points):
+                return min([np.hypot(px - p[0], py - p[1]).min() for p in points] or [np.inf])
+
+            on_face = (HAND_HUE[0] <= np.median(off_hue[at][one]) <= HAND_HUE[1]
+                       and abs(np.median(off_sat[at][one])) <= HAND_SAT
+                       and np.percentile(value[at][one], 90) >= lit - HAND_LIT)
+            if not on_face:
+                rejected[at] |= one
+                continue
+            # Fingers split by their lines still make a hand: the shape's thickness with small gaps closed.
+            closed = ndi.binary_closing(np.pad(one, 3), iterations=2)
+            thick = ndi.distance_transform_edt(closed).max()
+            big = one.sum() >= HAND_PATCH * head_area and thick >= HAND_THICK[0]
+            try:
+                filled = one.sum() / max(1.0, ConvexHull(np.argwhere(np.pad(one, 1))).volume)
+            except Exception:
+                filled = 1.0
+            # A hand or arm is at the edge of the figure, with air round part of it; laces, fur and tunic
+            # flaps in the skin's colours sit inside it. The neck and chest join the head.
+            r = HAND_RING
+            around = (slice(max(0, at[0].start - r), at[0].stop + r), slice(max(0, at[1].start - r), at[1].stop + r))
+            grown = np.zeros(solid[around].shape, bool)
+            grown[py - around[0].start, px - around[1].start] = True
+            ring = ndi.binary_dilation(grown, iterations=r) & ~ndi.binary_dilation(grown, iterations=2)
+            air = (~solid[around])[ring].mean() if ring.any() else 0.0
+            by_head = (ndi.binary_dilation(grown, iterations=2) & box[around]).any()
+            up = abs(px.mean() - head_x) <= HIPS[1] * (x1 - x0) if lying else py.mean() <= y0 + HIPS[0] * (y1 - y0)
+            arm = (thick >= HAND_THICK[1] and filled >= HAND_SOLID[0]) or (filled >= HAND_SOLID[1] and air >= HAND_AIR[0]) \
+                or (filled >= HAND_SOLID[2] and air >= HAND_AIR[1])
+            if by_head and not (arm and air >= HAND_AIR[0]):
+                # The neck and chest keep what was found from the face; a fur collar round them isn't added.
+                out[at] |= one & painted[at]
+            elif reach(held) <= GRIP_REACH or (big and arm and (up or reach(badges) <= BADGE_REACH)):
+                out[at] |= one
+            else:
+                rejected[at] |= one
+    # The lines and shading inside a hand go with it; its edge goes by how much light it has (soft_marks).
+    return out | (ndi.binary_fill_holes(out & ~box) & solid & ~rejected & ~box)
+
+
 def soft_marks(work, measured, heads, sheets):
     """How much of each texel is skin, and how much is iris, 0 to 1. The skin is what the measured copy
     has in the fixed tones, and the blush. In the picture that's the warm pixels of those texels, and
@@ -1038,7 +1183,9 @@ def soft_marks(work, measured, heads, sheets):
     half skin and half dark outline gets nearly all its light from the skin, so nearly all of it changes
     with the skin. The iris is the picture's eye pixels, only where eyes can be, weighed by area or by
     light, whichever is more, so no blue is left in a texel that's part eye white or part lash.
-    sheets: (first frame, the picture off its backdrop, its marks, figure masks, placements) for each picture."""
+    sheets: (first frame, the picture off its backdrop, its marks, figure masks, placements) for each picture;
+    a look's also carry each figure's rod grip and badge in the picture, and its hands are found again
+    (with_hands)."""
     fw = FRAME[0]
     core = with_blush(in_tones(measured, SKIN), work, heads)
     near = ndi.binary_dilation(core, structure=np.ones((3, 3), bool))
@@ -1049,14 +1196,19 @@ def soft_marks(work, measured, heads, sheets):
         if band.sum() >= TONE_TEXELS:
             lights.append(work[..., :3][band].astype(np.float64).mean(axis=0))
     skin, iris = np.zeros(core.shape), np.zeros(core.shape)
-    for first, clean, marks, masks, placements in sheets:
+    for first, clean, marks, masks, placements, *held in sheets:
         part = slice(first * fw, (first + len(masks)) * fw)
         alpha = clean[..., 3] / 255.0
         rgb = (clean[..., :3] / np.maximum(alpha, 1e-6)[..., None]).astype(int)
         warm = (alpha > 0) & (((marks >= 0) & (marks < len(SKIN))) | skin_hue(rgb[..., 0], rgb[..., 1], rgb[..., 2]))
         painted = ndi.binary_propagation(to_picture(core[:, part], masks, placements) & warm,
                                          mask=to_picture(near[:, part], masks, placements) & warm)
-        painted = with_neck(painted, rgb, alpha > 0, lights, masks, placements, heads[first:first + len(masks)])
+        necked = with_neck(painted, rgb, alpha > 0, lights, masks, placements, heads[first:first + len(masks)])
+        if held:
+            painted = with_hands(necked, np.clip(rgb, 0, 255), alpha, masks, placements, heads[first:first + len(masks)],
+                                 *held, keep=necked & ~painted, talk=MOVES.index("talk") if first == 0 else None)
+        else:
+            painted = necked
         painted = with_lines(painted, rgb, alpha > 0)
         # The iris as painted runs from navy to cyan, with a cyan glint under the lash. The eye marking
         # only takes the blue, so the cool pixels close by are taken in too, or they stay cyan in a brown eye.
@@ -1284,10 +1436,13 @@ def to_frame(point, placement):
             int(math.floor((top + (point[1] - by0) / per) / WORK)))
 
 
-def cut_look(ident, paths):
-    """An armour look's 24-frame strip (walking, then the fight and bow fight sets; a set
-    that isn't painted is left empty), its marks picture, and its people.json entry: the hero's heads,
-    skin and eyes, and each frame's grip and off-hand point."""
+def paint_look(paths):
+    """An armour look's pictures off their backdrop, the rod and badge found and painted out, placed on its
+    24-frame strip (walking, then the fight and bow fight sets; a set that isn't painted is left empty).
+    Returns the sets painted, the working strip and its fixed colours' marks, the painting as it's written
+    (before the skin is evened), each picture's (first frame, picture off its backdrop, marks, figure masks,
+    placements, rod grips, badges) with the grips and badges in the picture, and each frame's grip and
+    off-hand point."""
     read = {}
     for sheet in gt.LOOK_SHEETS:
         if sheet not in paths:
@@ -1323,7 +1478,7 @@ def cut_look(ident, paths):
             sheet_per = per * fight_scale(read["moves"][1], masks)
         work, marked, placements = place(keyed, masks, sheet_per, 4, 2, marks)
         clean = off_backdrop(keyed)
-        drawn.append((8 * len(strips), clean, marks, masks, placements))
+        drawn.append((8 * len(strips), clean, marks, masks, placements, [g and g[0] for g in grips], offs))
         painted.append(carry(clean, masks, placements))
         strips.append(work)
         marks_all.append(marked)
@@ -1344,9 +1499,15 @@ def cut_look(ident, paths):
             walking = [o[0] for o in offhand[-8:-2] if o is not None]
             if talk is not None and walking and abs(talk[0] - float(np.median(walking))) > TALK_JUMP:
                 offhand[-8 + MOVES.index("talk")] = list(offhand[-8]) if offhand[-8] is not None else None
+    return (list(read), np.concatenate(strips, axis=1), np.concatenate(marks_all, axis=1),
+            sk.unpremultiply(np.concatenate(painted, axis=1)), drawn, grips_out, offhand)
+
+
+def cut_look(ident, paths):
+    """An armour look's 24-frame strip (paint_look), its marks picture, and its people.json entry: the
+    hero's heads, skin and eyes, and each frame's grip and off-hand point."""
+    sets, work, marked, sheet, drawn, grips_out, offhand = paint_look(paths)
     # The hard-edged copy the heads, skin and eyes are measured on.
-    work = np.concatenate(strips, axis=1)
-    marked = np.concatenate(marks_all, axis=1)
     strip = pixelate(work, COLOURS, SKIN + [IRIS], marked, wins=(len(SKIN),))
     frames = strip.shape[1] // FRAME[0]
     first = frame_heads(strip, frames)
@@ -1362,10 +1523,9 @@ def cut_look(ident, paths):
     if DENSITY == 1:
         strip = small_eyes(strip, heads)
     strip = face_tones(strip, heads)
-    info = {"frames": frames, "sheets": list(read), "height": STANDARD, "heads": heads,
+    info = {"frames": frames, "sheets": sets, "height": STANDARD, "heads": heads,
             "skin": ["%02x%02x%02x" % s for s in SKIN], "eyes": ["%02x%02x%02x" % IRIS],
             "grips": grips_out, "offhand": offhand}
-    sheet = sk.unpremultiply(np.concatenate(painted, axis=1))
     skin, iris = soft_marks(sheet, strip, heads, drawn)
     return even_skin(sheet, strip, skin), marks_picture(skin, iris), info
 
