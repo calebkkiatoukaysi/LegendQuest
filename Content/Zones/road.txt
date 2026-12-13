@@ -200,19 +200,21 @@ prop fern = 2183 811
 prop mushrooms-pale = 2671 809
 prop grass-tall = 2041 758
 prop fern = 3049 755
-prop fallen-tree = 2700 760 · unless a1-c1-02
+; The fallen tree and its sawn logs are grey stand-ins, left out till ChatGPT paints them. The
+; locked way east still says there's no way through.
+; prop fallen-tree = 2700 760 · unless a1-c1-02
 prop dead-tree = 2742 678
 prop bush-deep = 2813 755
-prop log = 2560 640 · when a1-c1-02
-prop log = 2820 830 · when a1-c1-02
+; prop log = 2560 640 · when a1-c1-02
+; prop log = 2820 830 · when a1-c1-02
 prop stump = 2440 820 · when a1-c1-02
 npc hob = 980 735 · cast bandit · name "Hob of Fernhollow" · facing left · when sq-tollroad-heard · unless sq-tollroad-settled
 npc toll-1 = 870 690 · cast bandit · facing left · when sq-tollroad-heard · unless sq-tollroad-settled
 npc toll-2 = 1090 805 · cast bandit · facing left · when sq-tollroad-heard · unless sq-tollroad-settled
 trigger sq-tollroad-camp = 600 600 860 860 · talk sq-tollroad-camp · mark · when sq-tollroad-heard · unless sq-tollroad-settled
 chest camp = 1960 800 · gold 14 · items healing-potion
-sign fork = 1120 680 · text "West, Questeria. North, the barrow. East, the Mirewood."
-waypoint stone = 1620 690
+sign fork = 1120 680 · look signpost-arrows · text "West, Questeria. North, the barrow. East, the Mirewood."
+waypoint stone = 1620 690 · look crystal-stone
 trigger bark-road-camp = 222 600 1009 860 · bark road-camp
 trigger bark-road-camp-bandits = 222 600 1009 860 · bark road-camp-bandits
 trigger bark-road-fork = 1009 600 1403 860 · bark road-fork

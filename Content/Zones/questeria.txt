@@ -207,8 +207,9 @@ prop banner-blue = 1065 730
 prop cypress = 467 696
 prop cypress = 1157 696
 prop topiary = 122 730
-prop vault-stair-shut = 1160 600 · unless a1-c4-01
-prop vault-stair = 1160 600 · when a1-c4-01
+; The vault stair's grey stand-ins are left out till ChatGPT paints them. The painting has its arch.
+; prop vault-stair-shut = 1160 600 · unless a1-c4-01
+; prop vault-stair = 1160 600 · when a1-c4-01
 prop lamp = 513 799
 prop lamp = 1111 799
 trigger bark-city-terrace = 478 600 570 860 · bark city-terrace

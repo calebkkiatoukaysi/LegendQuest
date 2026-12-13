@@ -156,9 +156,11 @@ npc thornmother = 2294 781 · creature thornmother · facing left · unless thor
 prop bones = 946 663
 prop courier-body = 1303 715
 prop satchel = 1362 742
-prop black-crystal = 2393 697 · unless crystal-dealt-with
-prop black-crystal-shattered = 2393 697 · when crystal-shattered
-prop black-crystal-purified = 2393 697 · when crystal-purified
+; The black crystal's grey stand-ins are left out till ChatGPT paints them. The painting has
+; crystals there already.
+; prop black-crystal = 2393 697 · unless crystal-dealt-with
+; prop black-crystal-shattered = 2393 697 · when crystal-shattered
+; prop black-crystal-purified = 2393 697 · when crystal-purified
 prop bones = 1897 800
 prop bones = 2829 752
 prop bones = 2650 817

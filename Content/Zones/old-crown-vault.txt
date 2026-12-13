@@ -56,7 +56,7 @@ prop vault-sconce = 413 568
 prop rubble-heap = 483 682
 prop sapper-hole = 692 790
 lever crown-lever = 780 622 · look vault-lever · name "A Gilded Lever" · flag crown-door
-chest warden-chest = 1040 720 · look vault-chest · name "A Royal Strongbox" · gold 60 · items steel-shield
+chest warden-chest = 1040 720 · look chest · name "A Royal Strongbox" · gold 60 · items steel-shield
 trigger bark-vault-down = 1300 600 1700 860 · bark vault-down
 trigger bark-vault-constructs = 1760 600 2560 860 · bark vault-constructs
 light daylight = 1500 640 192 0.5
@@ -178,7 +178,8 @@ prop sun-mosaic = 1600 775
 prop sunheart-pedestal = 1600 730
 prop vault-brazier = 1312 745
 prop vault-brazier = 1888 745
-prop sapper-hole = 2944 805 · when kael-truce
+; The sappers' hole is a grey stand-in, left out till ChatGPT paints it.
+; prop sapper-hole = 2944 805 · when kael-truce
 trigger pedestal = 1408 600 1792 860 · say "The pedestal's gold cradle is empty, its prongs closed round nothing. This is where the Sunheart sat."
 trigger kael-shelf = 2368 600 3136 860 · talk a1-c4-02 · mark · unless a1-c4-02
 
@@ -223,6 +224,6 @@ prop gold-pile-small = 800 677
 prop gold-pile-small = 1268 837
 prop urn = 198 837
 prop urn-blue = 1402 703
-chest treasury-chest-1 = 198 690 · look vault-chest · name "A Royal Strongbox" · gold 80 · items greater-healing-potion,elixir-of-focus
-chest treasury-chest-2 = 1335 663 · look vault-chest · name "A Royal Strongbox" · gold 120 · items ring-of-protection
+chest treasury-chest-1 = 198 690 · look chest · name "A Royal Strongbox" · gold 80 · items greater-healing-potion,elixir-of-focus
+chest treasury-chest-2 = 1335 663 · look chest · name "A Royal Strongbox" · gold 120 · items ring-of-protection
 trigger bark-vault-gold = 733 600 1268 860 · bark vault-gold
