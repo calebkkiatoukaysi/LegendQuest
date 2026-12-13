@@ -20,7 +20,8 @@ namespace LegendQuest.Components;
 /// into place (or dropping, at the top of the screen). It doesn't pause anything; the player can
 /// keep walking, and it closes by itself after enough time to read it twice, unless the tip blocks
 /// until read. Enter, X on a gamepad, or clicking it closes it. While something covers the screen
-/// (a conversation, the pause menu) it fades out and its timer stops, then it comes back.
+/// (a conversation, the pause menu) or a fight's banner is across the middle (Wait), it fades out and
+/// its timer stops, then it comes back.
 /// </remarks>
 public class TutorialPanel
 {
@@ -96,6 +97,13 @@ public class TutorialPanel
         _pixel = pixel;
     }
 
+    /// <summary>
+    /// Whether the card should keep out of the way right now, or null for never. While it says so a new
+    /// tip waits, and one that's up fades out with its timer stopped, then comes back. A fight uses it
+    /// so a tip never covers the fight's banner across the middle.
+    /// </summary>
+    public Func<bool> Wait { get; set; }
+
     /// <summary>Whether a card is fully up, so it can be closed.</summary>
     public bool Showing => _tip is not null && !_leaving && _shown > 0f;
 
@@ -123,12 +131,13 @@ public class TutorialPanel
     /// <summary>Brings in the next tip when there's room, animates the card, and closes it when its time is up.</summary>
     /// <param name="gameTime">The frame's timing.</param>
     /// <param name="tutorials">The tutorial tips.</param>
-    /// <param name="visible">Whether its screen is active (not under a conversation or menu, and not in a cutscene). If not, the card fades out and waits.</param>
+    /// <param name="visible">Whether its screen is active (not under a conversation or menu, and not in a cutscene). If not, the card fades out and waits, as it does while Wait says so.</param>
     public void Update(GameTime gameTime, Tutorials tutorials, bool visible)
     {
         float seconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
         if (!tutorials.On) tutorials.Clear();
         if (_tip is not null && tutorials.Current != _tip) _leaving = true;
+        visible &= Wait?.Invoke() != true;
 
         if (_leaving || !visible)
         {

@@ -650,5 +650,8 @@ public partial class ExploreScreen
         _supportBanner.LoadContent(_content, _combatArt);
         _sigil.LoadContent(_content, _combatArt);
         _result.LoadContent(_content, pixel);
+
+        // A tip waits for the fight's banner to go, so the card never covers it.
+        _tutorialPanel.Wait = () => InCombat && _banner.Left > 0f;
     }
 }
