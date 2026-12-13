@@ -63,8 +63,8 @@ public static partial class EncounterCatalog
             Foes = new[] { Npc("gloomfang", "field-wolf-1", F(1)), Npc("gloomfang", "field-wolf-2", F(2)), Npc("gloomfang", "field-wolf-3", F(3)) },
         },
 
-        // Thornbridge's river, after the chapter (A1-C3), not right after the raid: two Hollowed who
-        // missed the raid. They attack anyone on the bank.
+        // Thornbridge's river, once Chapter 4 starts (Elara's summons, A1-C4-01), not right after the
+        // raid: two Hollowed who missed the raid. They attack anyone on the bank.
         new()
         {
             Id = "rnd-thornbridge-hollowed", Name = "Stragglers of the Raid", Kind = EncounterKind.Random, ExpectedLevel = 2,
@@ -81,7 +81,7 @@ public static partial class EncounterCatalog
     {
         new("rnd-mirewood-gloomfangs", "mirewood", "deep", true, new MapPresence(Act1Chapter2.EdgeDone, null),
             new[] { new FieldFoe("field-wolf-1", new Vector2(1160, 726)), new FieldFoe("field-wolf-2", new Vector2(1340, 806)), new FieldFoe("field-wolf-3", new Vector2(1540, 742)) }),
-        new("rnd-thornbridge-hollowed", "thornbridge", "river-edge", true, new MapPresence(Act1Chapter3.ChapterDone, null),
+        new("rnd-thornbridge-hollowed", "thornbridge", "river-edge", true, new MapPresence(Act1Chapter4.SummonsDone, null),
             new[] { new FieldFoe("field-hollowed-1", new Vector2(1120, 712)), new FieldFoe("field-hollowed-2", new Vector2(1260, 790)) }),
         new("rnd-vault-construct-1", "old-crown-vault", "entrance", false, MapPresence.Always, new[] { new FieldFoe("construct-1") }),
         new("rnd-vault-construct-2", "old-crown-vault", "entrance", false, MapPresence.Always, new[] { new FieldFoe("construct-2") }),
