@@ -17,7 +17,7 @@ namespace LegendQuest.World;
 /// <remarks>
 /// <para>A badge floats BadgeLift above its doorway: always for a shop, inn, trainer or story place,
 /// and for a plain door only on hover, with Alt, or when someone inside has something for you. A
-/// locked door or exit is greyed with a padlock and shows why on hover. A small "!" over a badge or
+/// locked door or exit is washed lavender with a padlock and shows why on hover. A small "!" over a badge or
 /// next to an end's chevrons is the marker of the room beyond. An end's label shows on hover or
 /// within LabelReach, with a compass if it leads elsewhere on the world map; a stair's only on
 /// hover. A townsperson's name only shows on hover.</para>
@@ -33,9 +33,7 @@ public sealed class IndicatorLayer
     /// <summary>Cell size in indicators.png and the positions in it. Must match INDICATOR and the columns in tools/generate_ui.py.</summary>
     private const int Cell = 18;
     private const int BadgeRow = 0;
-    private const int LockedBadgeRow = 1;
     private const int ChevronRow = 2;
-    private const int LockedChevronRow = 3;
     private const int PadlockColumn = 13;
     private const int CompassColumn = 14;
     private const int GlintColumn = 4;
@@ -267,9 +265,10 @@ public sealed class IndicatorLayer
         plaque.Offset(at);
         badge.Offset(at);
 
-        _slices.Add((plaque, PlaqueColumn, locked ? LockedChevronRow : ChevronRow, Color.White));
-        _sprites.Add((_sheet, CellOf((int)door.Badge, locked ? LockedBadgeRow : BadgeRow), badge.Location.ToVector2(), Scale, Color.White));
-        if (locked) _sprites.Add((_sheet, CellOf(PadlockColumn, BadgeRow), badge.Location.ToVector2(), Scale, Color.White));
+        Color look = locked ? Palette.LockedMark : Color.White;
+        _slices.Add((plaque, PlaqueColumn, ChevronRow, look));
+        _sprites.Add((_sheet, CellOf((int)door.Badge, BadgeRow), badge.Location.ToVector2(), Scale, look));
+        if (locked) _sprites.Add((_sheet, CellOf(PadlockColumn, BadgeRow), badge.Location.ToVector2(), Scale, Palette.Note));
         if (behind != MarkerKind.None)
             AddBang(behind, new Vector2(badge.Right - BadgeSize / 4f, badge.Top + MarkerCell * InlineScale / 2f), Bob(time, door.Area.X));
 
@@ -281,7 +280,7 @@ public sealed class IndicatorLayer
         if (locked && pointed) AddWhy(door.LockedWhy, badge.Center.X, badge.Top - LabelGap);
     }
 
-    /// <summary>Lays out an exit's chevrons (pulsing, or greyed and still with a padlock if locked), the "!" for the room beyond, and its label and reason when shown.</summary>
+    /// <summary>Lays out an exit's chevrons (pulsing, or washed lavender and still with a padlock if locked), the "!" for the room beyond, and its label and reason when shown.</summary>
     private void LayOutExit(Camera2D camera, IndicatorFrame frame, RoomExit exit, bool pointed, float time)
     {
         RoomDefinition room = frame.Room;
@@ -313,12 +312,12 @@ public sealed class IndicatorLayer
             anchor = edge.X + inward * LabelInset;
         }
 
-        Rectangle source = CellOf(ChevronColumn(exit.Side), locked ? LockedChevronRow : ChevronRow);
+        Rectangle source = CellOf(ChevronColumn(exit.Side), ChevronRow);
         if (locked)
         {
-            AddCell(source, inner, Color.White);
-            AddCell(source, outer, Color.White);
-            AddCell(CellOf(PadlockColumn, BadgeRow), inner, Color.White);
+            AddCell(source, inner, Palette.LockedMark);
+            AddCell(source, outer, Palette.LockedMark);
+            AddCell(CellOf(PadlockColumn, BadgeRow), inner, Palette.Note);
         }
         else
         {

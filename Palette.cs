@@ -99,4 +99,7 @@ public static class Palette
     /// <summary>Lavender for what would be grey: a downed fighter's bar, a locked cast, a slot you can't use.</summary>
     public static readonly Color Faded = new(150, 140, 204);
     public static readonly Color FadedDeep = new(104, 92, 160);
+
+    /// <summary>The tint for a locked door's plaque and badge and a locked exit's chevrons: the normal art washed lavender and a little faded, like a locked skill.</summary>
+    public static readonly Color LockedMark = Note * 0.75f;
 }
