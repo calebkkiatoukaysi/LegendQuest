@@ -26,10 +26,12 @@ namespace LegendQuest.Screens;
 /// background, their name starts empty and must be typed, and they have a pronouns row. After that
 /// the narrator remembers them, the game is saved to its slot, and the ship sets sail. Rows are split
 /// across tabs: WHO (name, race, class), LOOK (painted face, skin, hair, eyes, height and build),
-/// EXTRAS, and ARMOR (Base and Trim dye for their gear, and whether the helm and cape show). Left and
-/// right change a row (or a click on its arrows), Q and E change the tab (or the keys can walk onto
-/// the tab strip). The selected row shows all its options below the rows (face thumbnails, swatches
-/// or a slider) to click on. The keys are on the hint bar in the panel's footer.
+/// EXTRAS, and ARMOR (Base and Trim dye for their gear, and whether the helm and cape show). A row
+/// only shows when it changes what's drawn, and a tab with no rows is left off the strip: the hero
+/// drawn from a painted look sheet has no dye or cape, and no helm until they wear one, so ARMOR
+/// goes. Left and right change a row (or a click on its arrows), Q and E change the tab (or the keys
+/// can walk onto the tab strip). The selected row shows all its options below the rows (face
+/// thumbnails, swatches or a slider) to click on. The keys are on the hint bar in the panel's footer.
 /// <para>
 /// They stand on the ship's main deck (the Prologue's room, with its sky, sea and lanterns moving)
 /// drawn the way rooms draw them, in their class's starting gear. The sprite is built large off the
@@ -68,7 +70,7 @@ public class CharacterCreationScreen : MenuScreen
     private static readonly string[] NameKey = { "TAB" };
     private static readonly string[] NameDoneKey = { "ENTER" };
 
-    /// <summary>The tabs, in order.</summary>
+    /// <summary>The tabs, in order. Each is a page of rows.</summary>
     private static readonly string[] Tabs = { "WHO", "LOOK", "EXTRAS", "ARMOR" };
 
     /// <summary>Max name length. Long enough for most names, short enough to fit on a party card.</summary>
@@ -95,7 +97,6 @@ public class CharacterCreationScreen : MenuScreen
     /// buttons above the hint bar. Rows are as wide as the panel inside its padding.
     /// </summary>
     private const int Inner = PanelWidth - Ui.Padding * 2;
-    private const int TabWidth = (Inner - Ui.Tight * 3) / 4;
     private static readonly Point RowSize = new(Inner, Ui.RowHeight);
     private const float RowGap = Ui.Tight;
     private static readonly Point ButtonSize = new((Inner - Ui.Small * 2) / 3, Ui.RowHeight);
@@ -195,7 +196,10 @@ public class CharacterCreationScreen : MenuScreen
     private readonly HintBar _hintBar = new();
     private readonly HintBar _previewBar = new() { Words = Palette.Bone };
     private readonly KeyCaps _keys = new();
-    private readonly TabStrip _tabStrip = new(Tabs, tabWidth: TabWidth);
+    private readonly TabStrip _tabStrip;
+
+    /// <summary>The pages that have a tab on the strip, in order: those with rows to show.</summary>
+    private readonly List<int> _tabPages = new();
     private readonly Camera2D _camera = new(new Point(LegendQuestGame.ScreenWidth, LegendQuestGame.ScreenHeight));
     private RoomScene _deck;
     private Color _deckTint = Color.White;
@@ -361,10 +365,15 @@ public class CharacterCreationScreen : MenuScreen
         foreach ((string kind, string label, _, _, _, bool manOnly) in PartCatalog.ExtraKinds)
             ExtraRow(kind, label, manOnly, painted);
 
-        Swatch(3, "BASE", () => _member.Look.BaseTint, v => _member.Look.BaseTint = v, Swatches.Cloth, painted);
-        Swatch(3, "TRIM", () => _member.Look.TrimTint, v => _member.Look.TrimTint = v, Swatches.Cloth, painted);
-        Adjustable(3, "HELM", () => _member.Look.HideHelm ? 1 : 0, v => _member.Look.HideHelm = v == 1, new[] { "SHOWN", "HIDDEN" }, painted);
-        Adjustable(3, "CAPE", () => _member.Look.HideCape ? 1 : 0, v => _member.Look.HideCape = v == 1, new[] { "SHOWN", "HIDDEN" }, painted);
+        // A hero with a painted look sheet (PeopleArt) is drawn from it, not from their parts. The sheets have
+        // no dye marks and no cape, so BASE, TRIM and CAPE only show for the parts figure. HELM shows once
+        // they wear something on their head; no starting kit has a helmet.
+        Func<bool> parts = () => painted() && HeroGear.For(_member) is null;
+        Func<bool> helmed = () => painted() && _member.WornIn(EquipmentSlot.Head) is not null;
+        Swatch(3, "BASE", () => _member.Look.BaseTint, v => _member.Look.BaseTint = v, Swatches.Cloth, parts);
+        Swatch(3, "TRIM", () => _member.Look.TrimTint, v => _member.Look.TrimTint = v, Swatches.Cloth, parts);
+        Adjustable(3, "HELM", () => _member.Look.HideHelm ? 1 : 0, v => _member.Look.HideHelm = v == 1, new[] { "SHOWN", "HIDDEN" }, helmed);
+        Adjustable(3, "CAPE", () => _member.Look.HideCape ? 1 : 0, v => _member.Look.HideCape = v == 1, new[] { "SHOWN", "HIDDEN" }, parts);
         Adjustable(3, "HAT", () => _member.Look.Hat, v => _member.Look.Hat = v, Names(LookOptions.Hats), drawn);
         Adjustable(3, "SHIRT", () => _member.Look.Shirt, v => _member.Look.Shirt = v, LookOptions.Shirts, drawn);
         Adjustable(3, "VEST", () => _member.Look.Vest, v => _member.Look.Vest = v, LookOptions.Vests, drawn);
@@ -372,10 +381,18 @@ public class CharacterCreationScreen : MenuScreen
         Adjustable(3, "LEGS COLOUR", () => _member.Look.LegsColour, v => _member.Look.LegsColour = v, LookOptions.LegsColours, drawn);
         Adjustable(3, "CLOAK", () => _member.Look.Cloak, v => _member.Look.Cloak = v, LookOptions.Cloaks, drawn);
 
-        // Each tab is an entry round one of the strip's plates, so the keys can walk onto it; the strip draws it.
-        for (int i = 0; i < Tabs.Length; i++)
+        // Their class's kit goes on first, since whether a row shows can depend on what they wear.
+        SetClass(_member.Class);
+
+        // A tab for each page with rows to show, as wide as fits. Each tab is an entry round one of the
+        // strip's plates, so the keys can walk onto it; the strip draws it.
+        for (int page = 0; page < Tabs.Length; page++)
+            if (_pages[page].Exists(Shown)) _tabPages.Add(page);
+        List<string> names = _tabPages.ConvertAll(page => Tabs[page]);
+        _tabStrip = new TabStrip(names, tabWidth: (Inner - Ui.Tight * (names.Count - 1)) / names.Count);
+        for (int i = 0; i < _tabPages.Count; i++)
         {
-            int page = i;
+            int page = _tabPages[i];
             var tab = new MenuEntry(_tabStrip.Plates[i]);
             tab.Selected += () => ShowPage(page);
             _tabs.Add(tab);
@@ -389,9 +406,13 @@ public class CharacterCreationScreen : MenuScreen
         foreach (List<MenuEntry> page in _pages)
             foreach (MenuEntry row in page) MenuEntries.Add(row);
         foreach (MenuEntry button in _buttons) MenuEntries.Add(button);
-
-        SetClass(_member.Class);
     }
+
+    /// <summary>Whether a row is showing now: it's always shown, or its condition says so.</summary>
+    private bool Shown(MenuEntry row) => !_shownWhen.TryGetValue(row, out Func<bool> shown) || shown();
+
+    /// <summary>Opens the tab a step away from the open one, wrapping around.</summary>
+    private void StepTab(int step) => ShowPage(_tabPages[LookOptions.Wrap(_tabPages.IndexOf(_page) + step, _tabPages.Count)]);
 
     /// <summary>Loads the paperdoll, bakes the sprite, lays out the rows, and starts listening for typing.</summary>
     public override void Activate()
@@ -458,8 +479,8 @@ public class CharacterCreationScreen : MenuScreen
             return;
         }
 
-        if (_previousTab.Occurred(input)) ShowPage(LookOptions.Wrap(_page - 1, Tabs.Length));
-        else if (_nextTab.Occurred(input)) ShowPage(LookOptions.Wrap(_page + 1, Tabs.Length));
+        if (_previousTab.Occurred(input)) StepTab(-1);
+        else if (_nextTab.Occurred(input)) StepTab(1);
         if (_nextAction.Occurred(input) || input.IsNewLeftClick && FigureBox().Contains(input.MousePosition)) NextAction();
         if (_turnRound.Occurred(input)) _preview.Facing = _preview.Facing == Direction.Right ? Direction.Left : Direction.Right;
         _comparing = input.IsKeyPressed(Keys.V);
@@ -1058,8 +1079,14 @@ public class CharacterCreationScreen : MenuScreen
         Refresh();
     }
 
-    /// <summary>For the proof run: switches to a tab.</summary>
-    internal void ProofPage(int page) => ShowPage(page);
+    /// <summary>For the proof run: switches to a page's tab. Does nothing if the page has no tab.</summary>
+    internal void ProofPage(int page)
+    {
+        if (ProofHasPage(page)) ShowPage(page);
+    }
+
+    /// <summary>For the proof run: whether a page has a tab on the strip.</summary>
+    internal bool ProofHasPage(int page) => _tabPages.Contains(page);
 
     /// <summary>For the proof run: sets height and build as if stepped to on their rows, and selects the tab row whose grid shows.</summary>
     /// <param name="height">Height step.</param>
@@ -1253,7 +1280,7 @@ public class CharacterCreationScreen : MenuScreen
         float y = _rowsTop;
         foreach (MenuEntry row in _pages[page])
         {
-            if (_shownWhen.TryGetValue(row, out Func<bool> shown) && !shown()) continue;
+            if (!Shown(row)) continue;
             MenuEntries.Add(row);
             _rowAt[row] = new Vector2(OptionsPanel.Center.X, y + RowSize.Y / 2f);
             y += RowSize.Y + RowGap;
@@ -1262,7 +1289,7 @@ public class CharacterCreationScreen : MenuScreen
         _rowsBottom = y - RowGap;
         foreach (MenuEntry button in _buttons) MenuEntries.Add(button);
 
-        _tabStrip.Open = page;
+        _tabStrip.Open = _tabPages.IndexOf(page);
         int kept = keep is null ? -1 : MenuEntries.IndexOf(keep);
         SelectedEntry = kept >= 0 ? kept : _tabs.Count;
 

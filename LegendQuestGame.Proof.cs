@@ -420,6 +420,7 @@ public partial class LegendQuestGame
         c.ProofType("Caleb");
         for (int page = 0; page < 4; page++)
         {
+            if (!c.ProofHasPage(page)) continue;
             c.ProofPage(page);
             yield return $"tab-{page}.png";
         }
@@ -513,16 +514,20 @@ public partial class LegendQuestGame
             yield return $"class-{cls:00}.png";
         }
 
-        // Armor dyes, and the helmet and cape hidden.
+        // Armor dyes, and the helmet and cape hidden, if the ARMOR tab has those rows.
         c.ProofPage(3);
         foreach ((string label, int option) in new[] { ("BASE", 3), ("TRIM", 9), ("BASE", 12), ("TRIM", 2) })
         {
+            if (c.ProofFindRow(label) < 0) continue;
             c.ProofPick(c.ProofFindRow(label), option);
             yield return $"armor-{Slug(label)}-{option:00}.png";
         }
-        c.ProofAdjust(c.ProofFindRow("HELM"), 1);
-        c.ProofAdjust(c.ProofFindRow("CAPE"), 1);
-        yield return "armor-hidden.png";
+        if (c.ProofHasPage(3))
+        {
+            c.ProofAdjust(c.ProofFindRow("HELM"), 1);
+            c.ProofAdjust(c.ProofFindRow("CAPE"), 1);
+            yield return "armor-hidden.png";
+        }
 
         for (int roll = 0; roll < 10; roll++)
         {
@@ -620,13 +625,15 @@ public partial class LegendQuestGame
             case 145:
                 return "create-features.png";
 
+            // Casting, on the ARMOR tab if it has rows. A hero drawn from a painted look sheet has none,
+            // so the tab isn't there and this stays on EXTRAS.
             case 146:
                 creation?.ProofPage(3);
                 creation?.ProofPreview(3);
                 return null;
 
             case 150:
-                return "create-dress.png";
+                return creation?.ProofHasPage(3) == true ? "create-dress.png" : "create-cast.png";
 
             case 151:
                 creation?.ProofBegin();
