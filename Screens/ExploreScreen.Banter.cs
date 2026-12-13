@@ -46,9 +46,9 @@ public partial class ExploreScreen
     /// <summary>Seconds walked in silence.</summary>
     private float _roamQuiet;
 
-    /// <summary>Range for ambient chatter, in art pixels (five old tiles), and how many can chatter at once.</summary>
+    /// <summary>Range for ambient chatter, in art pixels (five old tiles), and how many lines can be over heads before nobody else starts chattering.</summary>
     private const float ChatterReach = 80f;
-    private const int MostChattering = 2;
+    private const int MostLines = 2;
 
     /// <summary>Max width of an overhead line before it wraps, in screen pixels.</summary>
     private const float BubbleWidth = 380f;
@@ -226,20 +226,23 @@ public partial class ExploreScreen
     private float BanterAlpha() =>
         MathHelper.Clamp(MathF.Min(_banterClock / BanterFadeInSeconds, (_banterLength - _banterClock) / BanterFadeOutSeconds), 0f, 1f);
 
-    /// <summary>Lets nearby NPCs who've been quiet long enough say an ambient line, as long as fewer than two are already talking and no conversation is open.</summary>
-    /// <remarks>Skips the NPC you're next to (their name and talk key are over their head) and anyone in a banter.</remarks>
+    /// <summary>Lets nearby NPCs who've been quiet long enough say an ambient line, as long as fewer than two lines are already over heads and no conversation is open.</summary>
+    /// <remarks>
+    /// Every line counts, fading or not: chatter, a line you asked for, and the banter. Skips the NPC
+    /// you're next to (their name and talk key are over their head) and anyone in a banter.
+    /// </remarks>
     private void Chatter()
     {
-        int chattering = 0;
+        int chattering = BanterSpeaking() is null ? 0 : 1;
         foreach (Npc npc in _npcs)
-            if (npc.Chattering) chattering++;
+            if (npc.Line is not null) chattering++;
 
         foreach (Npc npc in _npcs)
         {
             if (!npc.ReadyToChatter) continue;
 
             bool near = Vector2.Distance(Leader.Position, npc.Walker.Position) <= ChatterReach;
-            if (!near || _talking || chattering >= MostChattering || npc == _nearNpc || SayingBanter(npc.Walker))
+            if (!near || _talking || chattering >= MostLines || npc == _nearNpc || SayingBanter(npc.Walker))
             {
                 npc.WaitToChatter();
                 continue;
