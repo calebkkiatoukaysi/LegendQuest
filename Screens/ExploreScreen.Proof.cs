@@ -162,7 +162,7 @@ public partial class ExploreScreen
 
     /// <summary>
     /// Questeria, room by room. The gate plaza: the Soul-Bound in the street and the label at the east end.
-    /// The festival square: townsfolk a few seconds apart, the path around the fountain and clicking to walk
+    /// The festival square: townsfolk a few seconds apart, the path between the planters and clicking to walk
     /// it, the elder, an unreachable point above the floor, Tab and a card, the mouse on the city gate, Alt
     /// held, the stairs up to the Sunspire Steps and back, and the waypoint crystal. The Lantern Market: the
     /// camera following, Fennick and the quest board, walking alone, the Flagon's badge with its "!", the
@@ -184,9 +184,8 @@ public partial class ExploreScreen
         Wait(210),
         Shot("questeria-plaza-later.png"),
 
-        // West of the fountain with the mouse just in front of it, clear of the wanderers: the path bends round
-        // the fountain's end. The far end is behind a planter in the painting, so the walk's end would be hidden.
-        // Click and walk it to the end.
+        // West of where the fountain used to be, with the mouse on the open floor between the planters, clear of
+        // the wanderers: the path runs straight across. Click and walk it to the end.
         Do(() => ProofPlace(Fountain() - new Vector2(FountainRadii().X + ProofRoundTheFountain, 0f), Direction.Right)),
         Do(() => ProofAimAt(ClearOfPeople(Fountain() + new Vector2(0f, FountainRadii().Y + ProofInFrontOfTheFountain)))),
         Wait(25),

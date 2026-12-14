@@ -18,7 +18,7 @@ public enum ProofStage
     /// <summary>The harbor: the ship docking, walking off, the Act 1 card, the Red Gulls and Captain Hale, then through the fish market up to the city.</summary>
     Docks,
 
-    /// <summary>Questeria room by room: the gate plaza, the festival square (fountain, elder, city gate, Alt, stair, waypoint), the Lantern Market (Fennick's board, badges, zone map), then into the Gilded Flagon.</summary>
+    /// <summary>Questeria room by room: the gate plaza, the festival square (path, elder, city gate, Alt, stair, waypoint), the Lantern Market (Fennick's board, badges, zone map), then into the Gilded Flagon.</summary>
     Questeria,
 
     /// <summary>Inside the Gilded Flagon: the innkeeper's errand, then out the door.</summary>
