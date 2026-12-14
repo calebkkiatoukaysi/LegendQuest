@@ -486,7 +486,7 @@ public static partial class BattleSimulator
 
     // Self-test.
 
-    /// <summary>`--simulate selftest`: determinism, every skill and foe move firing, and no fight stalling.</summary>
+    /// <summary>`--simulate selftest`: determinism, every skill and foe move firing, no fight stalling, and the fight's layout checks.</summary>
     private static bool RunSelfTest()
     {
         Console.WriteLine($"Self-test of the real-time engine. Clips from {MotionTimings.LoadedFrom ?? "(none: fallback timings)"}.");
@@ -497,6 +497,7 @@ public static partial class BattleSimulator
         passed &= SelfTests.EveryFoeMove();
         passed &= SelfTests.NoStalls();
         passed &= ClassSelfTests.Switching();
+        passed &= SelfTests.Layout();
         passed &= LegendQuest.Characters.PeopleSelfTests.NpcSheets();
         passed &= LegendQuest.Characters.PeopleSelfTests.HeroGearChecks();
         passed &= LegendQuest.Characters.PeopleSelfTests.PortraitGearChecks();
