@@ -389,8 +389,9 @@ internal static partial class SelfTests
             foreach (BattleEvent e in battle.Step())
                 if (e.Kind == BattleEventKind.Damaged && e.TargetId == me.Id && !kept)
                 {
-                    if (me.IsDown) return "went down on the first blow";
-                    if (me.Hp != 1) return $"on {me.Hp} hit points after the blow, not 1";
+                    // Judged by the blow's own event, since a second blow in the same step can down them after it.
+                    if (e.Flags.HasFlag(HitFlags.Kill)) return "went down on the first blow";
+                    if (e.Amount != 0) return $"the first blow took {e.Amount} hit points, not 0 of the last 1";
                     kept = true;
                 }
         if (!kept) return "never hit";

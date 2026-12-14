@@ -89,6 +89,18 @@ public sealed partial class Battle
     /// <summary>How close to a goal counts as arrived.</summary>
     private const float Arrived = 1.5f;
 
+    /// <summary>
+    /// Two figures stand in a column when they're this close across and this close in depth. On a
+    /// side-on floor a figure is taller than the floor is deep, so the one in front hides the one behind.
+    /// </summary>
+    internal const float ColumnAcross = 14f, ColumnDepth = 40f;
+
+    /// <summary>How much standing in a column with someone counts (Crowding's score) when right in line with them. Less the further apart across.</summary>
+    private const float Stacked = 30f;
+
+    /// <summary>Whether two people's feet stand in a column (ColumnAcross, ColumnDepth), so one is drawn over the other.</summary>
+    internal static bool InColumn(Vector2 a, Vector2 b) => MathF.Abs(a.X - b.X) < ColumnAcross && MathF.Abs(a.Y - b.Y) < ColumnDepth;
+
     /// <summary>A skill's reach for someone: the weapon's for a weapon skill, otherwise the skill's own.</summary>
     internal float RangeOf(Fighter f, SkillDefinition skill)
     {
@@ -120,14 +132,16 @@ public sealed partial class Battle
     /// <summary>
     /// Where someone should stand to reach a target in a side-on fight. In melee, on either side of the
     /// target in staggered depth lanes (level with it, then a lane in front and behind, a bit closer
-    /// since depth counts half: Reaching). At range, back on their own side at about 4/5 of their reach,
-    /// in lanes at three distances. Each spot is scored by walk distance, a small cost for the far side,
-    /// crowding (Crowding), and a big cost for being in a foe's marker. The cheapest wins. The spot
-    /// they're already heading to gets a small discount so they don't flip between two, and with
-    /// <paramref name="here"/> their current position is a free option too. The result: the first
-    /// attacker stands level with the target, the second on the far side, the rest in the lanes.
-    /// It's all math on positions, so it replays from the seed. Big targets have spots further out and
-    /// lanes further apart.
+    /// since depth counts half: Reaching). Round a big target each also has a step in, far enough
+    /// across to be out of a column with someone at the first. At range, back on their own side at
+    /// about 4/5 of their reach, in lanes at three distances. Each spot is scored by walk distance, a
+    /// small cost for the far side, crowding (Crowding, which counts standing in a column), and a big
+    /// cost for being in a foe's marker. The cheapest wins. The spot they're already heading to gets a
+    /// small discount so they don't flip between two, and with <paramref name="here"/> their current
+    /// position is a free option too. The result: the first attacker stands level with the target,
+    /// the second on the far side (or a step in, round a big one), the rest in the lanes. It's all
+    /// math on positions, so it replays from the seed. Big targets have spots further out and lanes
+    /// further apart.
     /// </summary>
     private Vector2 SpotBy(Fighter f, Fighter target, float reach, bool here = false)
     {
@@ -168,6 +182,8 @@ public sealed partial class Battle
                     float along = MathF.Sqrt(MathF.Max(0f, stand * stand - reached * reached));
                     if (along < beside) continue;
                     Consider(from + new Vector2(side * along, down), side != ownSide);
+                    // Round a big target there's room for a step in, out of the column of anyone already standing there.
+                    if (along - ColumnAcross >= beside) Consider(from + new Vector2(side * (along - ColumnAcross), down), side != ownSide);
                 }
         }
         else
@@ -194,9 +210,10 @@ public sealed partial class Battle
     /// <summary>
     /// How crowded a spot is. Measures overlap with the space (SpotAcross by SpotDown, wider for big
     /// creatures) of everyone standing except the chooser and their target, using where they're
-    /// walking to or else where they are. 0 when clear, up to 60 per fighter right on it. In melee,
-    /// up to 40 more for being closer than <paramref name="beside"/> across from the target, where
-    /// the two would be drawn on top of each other.
+    /// walking to or else where they are. 0 when clear, up to 60 per fighter right on it, and up to
+    /// Stacked more for standing in a column with them (InColumn), where one hides the other. In
+    /// melee, up to 40 more for being closer than <paramref name="beside"/> across from the target,
+    /// where the two would be drawn on top of each other.
     /// </summary>
     private float Crowding(Fighter f, Fighter target, Vector2 spot, float beside)
     {
@@ -211,6 +228,8 @@ public sealed partial class Battle
             float x = (spot.X - at.X) / (SpotAcross + sizes), y = (spot.Y - at.Y) / (SpotDown + sizes * 0.5f);
             float inside = x * x + y * y;
             if (inside < 1f) cost += 60f * (1f - inside);
+            float apart = MathF.Abs(spot.X - at.X), column = ColumnAcross + sizes;
+            if (apart < column && MathF.Abs(spot.Y - at.Y) < ColumnDepth + sizes * 0.5f) cost += Stacked * (1f - apart * apart / (column * column));
         }
         return cost;
     }
