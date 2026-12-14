@@ -44,7 +44,9 @@ public static class ImportedArt
     private static readonly Dictionary<string, string> SharedPictures = new()
     {
         ["red-gull-thug"] = "red-gull",
+        ["red-gull-bruiser"] = "red-gull",
         ["bosun-grell"] = "grell",
+        ["kael-decoy"] = "kael",
     };
 
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
