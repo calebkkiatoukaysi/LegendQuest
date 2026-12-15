@@ -16,7 +16,7 @@ namespace LegendQuest;
 
 /// <summary>
 /// Fight stages of the proof run, each run alone when asked for by name: Arena (story fights from
-/// the gulls to the sappers, plus field fights), Boss (the Thornmother's three phases) and Classes
+/// the gulls to the sappers, plus field fights and two indoors), Boss (the Thornmother's three phases) and Classes
 /// (seven classes as you in the Thornbridge raid, each using its skills).
 /// </summary>
 /// <remarks>
@@ -31,7 +31,7 @@ namespace LegendQuest;
 /// lists what each bout captures).
 /// </para>
 /// <para>
-/// Pictures go in arena/, boss/, classes/ and field/, frame sequences in seq/. A lost bout is
+/// Pictures go in arena/, boss/, classes/, field/ and indoors/, frame sequences in seq/. A lost bout is
 /// refought on the next seed, up to ArenaTries times, with a line on stderr each time. One that
 /// runs past ArenaLongest frames is skipped with a line, so the run never hangs.
 /// </para>
@@ -147,7 +147,7 @@ public partial class LegendQuestGame
             ZoneId = bout.Zone, RoomId = bout.Room, Party = party,
             Fight = bout.Plan.Start == ArenaStart.Saved ? bout.Fight : null,
         };
-        game.LeaderMember.Feet = bout.Feet / ZoneCatalog.RoomScale;
+        game.LeaderMember.Feet = ZoneCatalog.Get(bout.Zone).Room(bout.Room).Place(bout.Feet);
         game.LeaderMember.Facing = Direction.Right;
         game.Visited.Add(bout.Zone + "/" + bout.Room);
         game.Flags.UnionWith(new[] { Prologue.Done, ExploreScreen.Arrived });
@@ -184,6 +184,13 @@ public partial class LegendQuestGame
             new("rnd-vault-construct-1", "old-crown-vault", "entrance", new Vector2(1500, 730), "a1-c4-02-sappers",
                 new ArenaPlan { Prefix = "field/construct", Start = ArenaStart.Click, ClickAt = "construct-1", SheetShot = true },
                 new[] { Act1Chapter1.GullsBeaten, Act1Chapter2.GloomfangsBeaten, Act1Chapter3.RaidBeaten }),
+
+            // Indoor fights, where people are drawn 1.5 times bigger (people = 1.5) on a smaller floor:
+            // the whelps in the Flagon's cellar, and the warehouse Gulls with their second wave.
+            new(SideQuests.WhelpsFight, "gilded-flagon", "cellar", new Vector2(300, 740), null, new ArenaPlan { Prefix = "indoors/cellar" },
+                new[] { Townspeople.CellarHeard }),
+            new(SideQuests.GullsFight, "warehouse", "inside", new Vector2(300, 770), null, new ArenaPlan { Prefix = "indoors/warehouse" },
+                new[] { SideQuests.LedgerLead }),
         },
 
         // The Thornmother in her den with the Lodge's wardens on the edge (Tamsin was told), through all

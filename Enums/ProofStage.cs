@@ -102,7 +102,7 @@ public enum ProofStage
     /// <summary>Not part of the run: the real-time HUD drawn from fake views over a room, in each state, plus its icons. Asked for on its own (--proof &lt;dir&gt; Hud).</summary>
     Hud,
 
-    /// <summary>Not part of the run: story fights from the Red Gulls to the sappers and the fields, each a fresh game in its own room, fought by the party AI (LegendQuestGame.ProofArena). Asked for on its own (--proof &lt;dir&gt; Arena).</summary>
+    /// <summary>Not part of the run: story fights from the Red Gulls to the sappers, the fields and two indoor fights, each a fresh game in its own room, fought by the party AI (LegendQuestGame.ProofArena). Asked for on its own (--proof &lt;dir&gt; Arena).</summary>
     Arena,
 
     /// <summary>Not part of the run: the Thornmother through her three phases, with Thorn Burst filmed. Asked for on its own (--proof &lt;dir&gt; Boss).</summary>
