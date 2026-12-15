@@ -413,6 +413,7 @@ public partial class ExploreScreen : GameScreen
         var marks = new List<(Rectangle Box, MarkerKind Kind, float Phase)>();
         _banterWaiting = false;
         if (overheads)
+        foreach (Npc npc in _npcs) npc.LineWaiting = false;
         {
             LayOutOverheads(gameTime, bubbles, marks);
             _indicators.Draw(spriteBatch, alpha);

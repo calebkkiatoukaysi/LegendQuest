@@ -270,8 +270,8 @@ public partial class ExploreScreen
 
         IndicatorFrame indicators = Indicators();
         // The prompt stays put, but not under a toast. E still works while it's hidden.
-        _promptBox = PromptBox();
-        if (_promptBox is Rectangle prompt && !_space.Pin(ref prompt)) _promptBox = null;
+        // Drawn where Pin put it, since lifting it over a face can land it back on the cards.
+        _promptBox = PromptBox() is Rectangle prompt && _space.Pin(ref prompt) ? prompt : null;
         _indicators.LayOut(_camera, indicators, gameTime, _space);
         PlaceBubbles(bubbles);
         PlaceMarkers(marks);
@@ -305,15 +305,15 @@ public partial class ExploreScreen
             else _banterWaiting = true;
         }
 
-        var said = new List<(Vector2 Head, string Text, float Shown, bool Asked)>();
+        var said = new List<(Npc Speaker, Vector2 Head, string Text, float Shown, bool Asked)>();
         foreach (Npc npc in _npcs)
             if (npc.Line is string line)
-                said.Add((HeadOnScreen(npc.Walker), TextTokens.Fill(line, _game), npc.LineAlpha, !npc.Chattering));
+                said.Add((npc, HeadOnScreen(npc.Walker), TextTokens.Fill(line, _game), npc.LineAlpha, !npc.Chattering));
 
         // The lowest speaker on screen is in front, so they keep their spot and the others move.
         said.Sort((a, b) => b.Head.Y.CompareTo(a.Head.Y));
 
-        foreach ((Vector2 head, string text, float opacity, bool asked) in said)
+        foreach ((Npc speaker, Vector2 head, string text, float opacity, bool asked) in said)
         {
             if (!OnScreen(head)) continue;
             (Rectangle box, List<string> rows) = Bubble(head, text);
@@ -327,6 +327,8 @@ public partial class ExploreScreen
                 _space.Take(spot);
             }
             if (placed is Rectangle at) bubbles.Add((at, rows, Palette.Bone, opacity));
+            // A line you asked for that a toast is covering waits for it to go.
+            else if (asked) speaker.LineWaiting = true;
         }
     }
 

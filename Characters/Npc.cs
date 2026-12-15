@@ -87,6 +87,9 @@ public class Npc
     /// <summary>Whether the current line is unprompted.</summary>
     public bool Chattering => Line is not null && _unprompted;
 
+    /// <summary>Set by the room's layout while a line you asked for has nowhere to show (a toast is over it), so it waits instead of running out.</summary>
+    public bool LineWaiting { get; set; }
+
     /// <summary>Whether they've been quiet long enough to say something unprompted, have lines, and aren't already talking.</summary>
     public bool ReadyToChatter => _quietClock <= 0f && Definition.Say.Count > 0 && Line is null;
 
@@ -122,7 +125,7 @@ public class Npc
     public void Update(GameTime gameTime)
     {
         float seconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        _lineClock = MathF.Max(0f, _lineClock - seconds);
+        if (!LineWaiting) _lineClock = MathF.Max(0f, _lineClock - seconds);
         _quietClock = MathF.Max(0f, _quietClock - seconds);
 
         if (_heading is not null)
