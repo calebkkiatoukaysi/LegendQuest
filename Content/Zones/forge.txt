@@ -10,6 +10,7 @@ danger = 0
 name = The Smithy
 kind = interior
 width = 1600
+people = 1.5
 dark = yes
 ambient = 0.55
 floor = 0 600, 1600 600, 1600 860, 0 860

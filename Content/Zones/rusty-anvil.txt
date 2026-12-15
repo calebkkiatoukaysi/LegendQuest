@@ -10,6 +10,7 @@ danger = 0
 name = The Bar
 kind = interior
 width = 1600
+people = 1.5
 dark = yes
 ambient = 0.45
 tint = 214 186 164

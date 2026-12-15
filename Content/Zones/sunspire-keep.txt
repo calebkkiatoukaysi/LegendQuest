@@ -11,6 +11,7 @@ danger = 0
 name = The Great Hall
 kind = interior
 width = 3200
+people = 1.5
 floor = 0 600, 3200 600, 3200 860, 0 860
 legacy = 0 0 44 34
 tiles = keep
