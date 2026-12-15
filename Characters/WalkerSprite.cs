@@ -231,7 +231,8 @@ public partial class WalkerSprite
     public bool DrawsArt => Body is not null;
 
     /// <summary>The picture they're drawn as, or null if drawn from the sheet.</summary>
-    private ImportedFigure Body => Art is { HasBody: true } ? Art : null;
+    // The vault guardian has a complete creature sheet alongside its legacy humanoid rig.
+    private ImportedFigure Body => Sheet?.Name == "Creatures/vault-construct" ? null : Art is { HasBody: true } ? Art : null;
 
     /// <summary>Sheet frame shape: size, feet, figure, shadow and footprint. A person's unless set.</summary>
     public WalkerShape Shape { get; init; } = WalkerShape.Person;
