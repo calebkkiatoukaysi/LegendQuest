@@ -67,11 +67,11 @@ Content/Paintings/questeria-dawn-clouds.png,painting,chatgpt,tools/generate_pain
 Content/Paintings/questeria-dawn-gulls.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
 Content/Paintings/questeria-dawn-rail.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/questeria-dawn-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
-Content/Paintings/red-moon-headland.png,painting,code,tools/generate_paintings.py,yes,drawn procedurally; Story/15 §9: listed,yes
+Content/Paintings/red-moon-headland.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/red-moon-headland.png,no
 Content/Paintings/red-moon-moon.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/red-moon-shore.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/red-moon-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
-Content/Paintings/sigil.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
+Content/Paintings/sigil.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/sigil.png,no
 Content/Paintings/weather.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
 Content/Paperdoll/Small/armour-chain-shirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
 Content/Paperdoll/Small/armour-chain.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
@@ -966,3 +966,5 @@ Content/mote.png,fx,code,tools/generate_world.py,no,drawn by code; no brief asks
 Content/panel.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/panel.png,no
 Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; no brief asks for it,no
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
+tools/source/pixel/paintings/red-moon-headland.png,painting,chatgpt,chatgpt,yes,Red moon memory painting,no
+tools/source/pixel/paintings/sigil.png,painting,chatgpt,chatgpt,yes,Red moon memory painting,no

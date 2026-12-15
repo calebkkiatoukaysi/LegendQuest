@@ -4110,13 +4110,13 @@ Content/Paintings/questeria-dawn-gulls.png - a placeholder: a flat grey stand-in
 
 Content/Paintings/red-moon-shore.png - built by tools/generate_paintings.py from tools/source/title-far.png: the mountains and the lake at night under the red moon, with its reflection and mist; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Paintings/red-moon-headland.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §9 asks for it among the story paintings). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the headland the two of them stand on, rocks and pines as silhouettes against the moon, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/red-moon-headland.png - painted foreground or effect cut from tools/source/pixel/paintings/red-moon-headland.png for the animated red moon memory.
 
 Content/Paintings/weather.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a white flash and the near and far raindrops for the storm, drawn procedurally by tools/generate_paintings.py, released under public domain
 
 Content/Paintings/bolts.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, two lightning bolts, drawn procedurally by tools/generate_paintings.py, released under public domain
 
-Content/Paintings/sigil.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the Soul-Bond's glow and its mark, between the two of them under the red moon, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/sigil.png - painted foreground or effect cut from tools/source/pixel/paintings/sigil.png for the animated red moon memory.
 
 Content/Paintings/glint.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, three frames of a glint on the water, drawn procedurally by tools/generate_paintings.py, released under public domain
 
@@ -9585,3 +9585,7 @@ tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png - supplied by Ca
 tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 
 # END CHARACTER ART V2 SOURCES
+
+tools/source/pixel/paintings/red-moon-headland.png - original painting for the red moon memory.
+
+tools/source/pixel/paintings/sigil.png - original painting for the red moon memory.
