@@ -137,8 +137,8 @@ public partial class LegendQuestGame
                     who.Equip("longbow", EquipmentSlot.MainHand);
                     foreach (var shot in new[] { (0.1f, "draw"), (0.3f, "full draw"), (0.4f, "loose") })
                     {
-                        int slot = archers.Count;
-                        Vector2 feet = new((slot % 6 + 0.5f) * ScreenWidth / (6f * Zoom), (slot / 6 + 1) * row - 12f);
+                        int archerIndex = archers.Count;
+                        Vector2 feet = new((archerIndex % 6 + 0.5f) * ScreenWidth / (6f * Zoom), (archerIndex / 6 + 1) * row - 12f);
                         archers.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who), WeaponKind = "bow" },
                             "auto-bow-1", shot.Item1, false, shot.Item2, feet));
                     }
