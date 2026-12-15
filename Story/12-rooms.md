@@ -136,7 +136,7 @@ The same way as the characters (`03-art-overhaul.md` §12):
 
 Rooms replace the tile maps with `Content/Zones/<zone>.txt`, read by `ZoneCatalog` at start-up, failing on the first bad line with the file and the line, as the maps' loader did. `tools/rooms/convert_maps.py` writes them from the old maps and `tools/rooms/plan.py`; nobody edits one by hand. The old `.map` files now live in `tools/rooms/legacy/`, as the converter's input; the game doesn't read them. `tools/rooms/zonefile.py` is the parser every tool shares, and its docstring is the full reference.
 
-Everything is in canvas pixels (a room is 1600 to 4800 wide, a multiple of 64, and 900 tall), and the game divides by `ZoneCatalog.RoomScale` (4) once, on loading. A line is `head = body · field · field`, split at each middle dot; a field is a word (`mark`) or a key and a value (`gold 15`), and a value in double quotes has them taken off. `;` outside quotes starts a comment.
+Everything is in canvas pixels (a room is 1600 to 4800 wide, a multiple of 64, and 900 tall), and the game divides by `ZoneCatalog.RoomScale` (4) times the room's `people` (1 unless it says) once, on loading. A line is `head = body · field · field`, split at each middle dot; a field is a word (`mark`) or a key and a value (`gold 15`), and a value in double quotes has them taken off. `;` outside quotes starts a comment.
 
 ```text
 [zone]
@@ -151,6 +151,7 @@ danger = 0                           ; towns and insides are 0
 name = The Harbourside
 kind = street                        ; or interior: no sky, far layer or parallax
 width = 3200
+people = 1.5                         ; optional, default 1: people drawn this much bigger (the interiors); before the floor
 dark = yes                           ; optional; a dark room has ambient = 0..1
 tint = 214 186 164                   ; optional
 floor = 0 600, 3200 600, 3200 860, 0 860   ; a simple polygon, closed implicitly
@@ -183,6 +184,7 @@ light corner-candle = 1378 700 160 0.8   ; x y reach [strength]; the id is optio
 ```
 
 - **Ways out.** An exit or a door goes to `<room> <spawn>` in the zone, `<zone> <spawn>` for another (a room's looked for first), `back`, or `locked` with a `why`. Locked twins replace the old `*-shut` triggers: the same exit or door twice, one `when` a flag and the other `unless` it. West and east exits go off in the 48 px at that end; up and down stand at an x; `label` changes what an exit's label says and `travel` makes it open the world map.
+- **Bigger people indoors.** `people = 1.5` makes the people in a room that many times bigger next to its painting, for the interiors, whose desks, counters and shelves were painted about 1.5 times too big for the street-sized people. The file stays in the painting's canvas pixels and the painting looks the same: the room is shown zoomed in that much more (6 screen pixels per world pixel instead of 4) with its painting, props, lights and life drawn that much smaller in the world. Everything that's in world pixels, the people and creatures, their footprints, reaches, spacing, walking speed and fight effects, comes out bigger, and the fight band is that much smaller in world pixels. It goes before the floor, blocks and fight, and 4 times it has to be whole (1, 1.25, 1.5, 1.75 or 2) so the painting's pixels stay crisp. Streets, the vault and the barrow are at 1.
 - **Doors** stand on the floor's back edge at x. The badge is one of shop, anvil, bottle, inn, trainer, scroll, shield, sun, crown, door, gate, stair-up and stair-down, and sizes the box (120×200; gate and crown 300×300; stairs 160×120) unless `size w h` says.
 - **Ids.** Spawn names are unique in a zone, and so are the ids of everything else, which keep the old maps' ids, so saves' zone/id keys still mean what they did. Every room has a spawn and every zone has `start`. An exit's id defaults to `<room>-<side>` and a door's to where it goes, but the converter always writes them.
 - **People** are one of `cast`, `sheet` (with `name`), `look` (a seed, with `name`) or `creature`, facing left or right (toward the room's middle if it isn't set). Every `place x at <spawn>` in the scripts names a spawn; `tools/check_spawns.py` (build plan §8) checks it against the room the script plays in.

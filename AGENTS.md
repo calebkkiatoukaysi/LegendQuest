@@ -59,6 +59,8 @@ Don't reuse a merged branch for a new job.
 | Game code (`*.cs` outside the cutscene files above) | Claude | If art needs a code change, keep it small and list it in the pull request. |
 | Story, combat, UI, balance | Claude | |
 
+Interiors have `people = 1.5` in their zone files: the paintings stay as painted and the game draws people 1.5 times bigger. Don't change it, or resize an interior painting to make up for it, without asking me.
+
 ### Shared files
 
 These change on both sides. Never merge them by hand. After a rebase, run the tool that writes them,
