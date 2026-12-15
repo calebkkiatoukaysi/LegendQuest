@@ -57,14 +57,14 @@ Content/Creatures/vault-construct.png,creature,chatgpt,tools/pixel/cut_creature.
 Content/Items/icons.png,item-icon,code,tools/generate_items.py,yes,drawn procedurally; Story/15 §4 item icons: listed,yes
 Content/Items/slots.png,ui,code,tools/generate_items.py,no,drawn procedurally; Story/15 §4 item icons: not listed,no
 Content/Paintings/bolts.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
-Content/Paintings/glint.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
+Content/Paintings/glint.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/dawn-seabirds-and-glints.png,no
 Content/Paintings/lantern.png,painting,chatgpt,tools/generate_paintings.py,no,sampled and recoloured from the title pictures in tools/source; Story/15 §9: not listed,no
 Content/Paintings/pier-memory-pier.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/pier-memory-sea.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/pier-memory-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/questeria-dawn-city.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/questeria-dawn-clouds.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
-Content/Paintings/questeria-dawn-gulls.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
+Content/Paintings/questeria-dawn-gulls.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/dawn-seabirds-and-glints.png,no
 Content/Paintings/questeria-dawn-rail.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/questeria-dawn-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/red-moon-headland.png,painting,code,tools/generate_paintings.py,yes,drawn procedurally; Story/15 §9: listed,yes
@@ -966,3 +966,4 @@ Content/mote.png,fx,code,tools/generate_world.py,no,drawn by code; no brief asks
 Content/panel.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/panel.png,no
 Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; no brief asks for it,no
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
+tools/source/pixel/paintings/dawn-seabirds-and-glints.png,painting,chatgpt,chatgpt,yes,Dawn coastal effects painting,no
