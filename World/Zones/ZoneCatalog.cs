@@ -28,10 +28,10 @@ public static class ZoneCatalog
     /// <summary>The camp zone: anyone recruited with a full party waits at the camp seats in the Gilded Flagon taproom.</summary>
     public const string Camp = "gilded-flagon";
 
-    /// <summary>Canvas pixels per world pixel in zone files. ZoneLoader divides by it once, so walkers, props and reaches keep the numbers they had on the maps.</summary>
+    /// <summary>Canvas pixels per world pixel in zone files at the street scale. ZoneLoader divides by it (times the room's people) once, so walkers, props and reaches keep the numbers they had on the maps.</summary>
     public const float RoomScale = 4f;
 
-    /// <summary>Room height in world pixels: 900 canvas pixels.</summary>
+    /// <summary>Room height in world pixels at the street scale: 900 canvas pixels. A room with people bigger is RoomDefinition.Height.</summary>
     public const float RoomHeight = 225f;
 
     /// <summary>World map width in map screen pixels. A zone's world = x y must be inside it.</summary>
@@ -48,11 +48,11 @@ public static class ZoneCatalog
         "sunspire-keep", "old-crown-vault", "rusty-anvil",
     };
 
-    /// <summary>Extra gap needed between two doors' centers beyond their half-widths, so badges don't overlap: 40 canvas pixels.</summary>
-    private const float BadgeGap = 10f;
+    /// <summary>Extra gap needed between two doors' centers beyond their half-widths, so badges don't overlap, in canvas (screen) pixels.</summary>
+    private const float BadgeGap = 40f;
 
-    /// <summary>Minimum badge width in world pixels. Narrower doors still get a badge this wide.</summary>
-    private const float BadgeWidth = 40f;
+    /// <summary>Minimum badge width in canvas (screen) pixels. Narrower doors still get a badge this wide.</summary>
+    private const float BadgeWidth = 160f;
 
     private static readonly Dictionary<string, ZoneDefinition> Loaded = new();
     private static readonly Dictionary<string, List<string>> Linked = new();
@@ -215,13 +215,15 @@ public static class ZoneCatalog
         }
         var doors = new List<RoomDoor>(room.Doors);
         doors.Sort((a, b) => a.Foot.X.CompareTo(b.Foot.X));
+        // Badges are drawn in screen pixels, so in world pixels they're smaller in a room that's zoomed in more.
+        float badge = BadgeWidth / room.Zoom, gap = BadgeGap / room.Zoom;
         for (int i = 1; i < doors.Count; i++)
         {
             RoomDoor a = doors[i - 1], b = doors[i];
 
             // A locked twin stands where its door does, and only one of the pair is ever there.
             if (a.Foot.X == b.Foot.X) continue;
-            float need = (MathF.Max(a.Area.Width, BadgeWidth) + MathF.Max(b.Area.Width, BadgeWidth)) / 2f + BadgeGap;
+            float need = (MathF.Max(a.Area.Width, badge) + MathF.Max(b.Area.Width, badge)) / 2f + gap;
             if (b.Foot.X - a.Foot.X < need) throw ZoneLoader.Fail(where, $"doors {a.Id} and {b.Id} are so close their badges overlap");
         }
 

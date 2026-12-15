@@ -56,7 +56,7 @@ public partial class ExploreScreen : GameScreen
     private const float StepPitch = 0.1f;
     private const float StepPan = 0.12f;
 
-    /// <summary>Flickering torch light in dark rooms: radius (art pixels) and color at full strength.</summary>
+    /// <summary>Flickering torch light in dark rooms: radius (painting units, so smaller in world pixels in a room with people bigger) and color at full strength.</summary>
     private const float GlowRadius = 40f;
     private static readonly Color GlowColor = new Color(255, 150, 70) * 0.16f;
 
@@ -377,7 +377,7 @@ public partial class ExploreScreen : GameScreen
         // 2. Everything on the floor sorted by depth, in the room tint. Not the flames, since
         //    they're the light source.
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
-        foreach (PropSprite prop in AllProps()) prop.Draw(spriteBatch, prop.Layer(ZoneCatalog.RoomHeight), tint);
+        foreach (PropSprite prop in AllProps()) prop.Draw(spriteBatch, prop.Layer(_room.Height), tint);
         foreach (TorchSprite torch in _torches) torch.Draw(spriteBatch, Layers.WallFlame);
         foreach (Npc npc in _npcs) npc.Walker.Draw(spriteBatch, OnFloor(npc.Walker.Position), pixel, tint);
         foreach (WalkerSprite walker in _walkers)
@@ -392,7 +392,7 @@ public partial class ExploreScreen : GameScreen
         //    highlight under the mouse, which shows even in the dark.
         spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp, transformMatrix: world);
         if (_room.Dark)
-            foreach (TorchSprite torch in _torches) torch.DrawGlow(spriteBatch, GlowRadius, GlowColor);
+            foreach (TorchSprite torch in _torches) torch.DrawGlow(spriteBatch, GlowRadius / _room.People, GlowColor);
         DrawGlows(spriteBatch);
         DrawHighlight(spriteBatch);
         spriteBatch.End();
@@ -508,7 +508,7 @@ public partial class ExploreScreen : GameScreen
         _scene.LoadContent(ScreenManager.Game.Services, ScreenManager.GraphicsDevice);
         LegendQuestGame.Note("room pictures (" + _room.Id + ")", clock.Elapsed.TotalMilliseconds);
         _walk = new RoomWalker(_room);
-        _camera.LockTo(_scene.Bounds, (int)ZoneCatalog.RoomScale);
+        _camera.LockTo(_scene.Bounds, _room.Zoom);
 
         _game.RoomId = _room.Id;
         _game.Visited.Add(_zone.Id + "/" + _room.Id);
@@ -523,14 +523,15 @@ public partial class ExploreScreen : GameScreen
         _torches.Clear();
         foreach (MapProp placed in _room.Props)
         {
-            var prop = new PropSprite(placed);
+            var prop = new PropSprite(placed, _room.People);
             prop.LoadContent(_content);
             if (Scenery(placed, prop)) continue;
             _everyProp.Add(prop);
             if (placed.Id is not null) _propIds[prop] = placed.Id;
             if (placed.Prop.Light is not { } light) continue;
 
-            var torch = new TorchSprite(placed.Foot + light.Flame, 1f);
+            // A torch is part of the painting, so it shrinks with it in a room with people bigger.
+            var torch = new TorchSprite(placed.Foot + light.Flame / _room.People, 1f / _room.People);
             torch.LoadContent(_content);
             _torches.Add(torch);
         }
@@ -538,7 +539,7 @@ public partial class ExploreScreen : GameScreen
         _everyThing.Clear();
         foreach (MapInteractable thing in _room.Things)
         {
-            var sprite = new PropSprite(new MapProp(thing.Look, thing.Foot, thing.Presence));
+            var sprite = new PropSprite(new MapProp(thing.Look, thing.Foot, thing.Presence), _room.People);
             sprite.LoadContent(_content);
             _everyThing.Add((thing, sprite));
         }

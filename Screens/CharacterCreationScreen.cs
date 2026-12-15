@@ -454,7 +454,7 @@ public class CharacterCreationScreen : MenuScreen
         _deck.LoadContent(ScreenManager.Game.Services, ScreenManager.GraphicsDevice);
         _deckTint = room.Tint;
         _camera.LockTo(_deck.Bounds, (int)ZoneCatalog.RoomScale);
-        Vector2 spot = room.Spawns.TryGetValue(DeckSpot, out MapSpawn spawn) ? spawn.Feet : new Vector2(_deck.Bounds.Center.X, ZoneCatalog.RoomHeight * 0.8f);
+        Vector2 spot = room.Spawns.TryGetValue(DeckSpot, out MapSpawn spawn) ? spawn.Feet : new Vector2(_deck.Bounds.Width / 2f, ZoneCatalog.RoomHeight * 0.8f);
         float half = LegendQuestGame.ScreenWidth / 2f;
         _camera.SnapTo(new Vector2(spot.X + (half - FigureFeet.X) / ZoneCatalog.RoomScale, ZoneCatalog.RoomHeight / 2f));
     }

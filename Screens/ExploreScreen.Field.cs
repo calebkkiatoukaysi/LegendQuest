@@ -54,7 +54,7 @@ public partial class ExploreScreen
             {
                 if (foe.At is not Vector2 at) continue;
                 EnemyDefinition enemy = EnemyCatalog.Get(fight.Foes.First(line => line.Npc == foe.Npc).Enemy);
-                var placed = new MapNpc(foe.Npc, enemy.Name, at / ZoneCatalog.RoomScale, Direction.Left, null, enemy.Creature is null ? enemy.Cast : null, null,
+                var placed = new MapNpc(foe.Npc, enemy.Name, _room.Place(at), Direction.Left, null, enemy.Creature is null ? enemy.Cast : null, null,
                     enemy.Creature, System.Array.Empty<string>(), null, 0f, ground.Presence);
                 _everyNpc.Add(Dressed(new Npc(placed, _walk)));
             }

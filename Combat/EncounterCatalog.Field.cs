@@ -138,7 +138,7 @@ public static partial class EncounterCatalog
                 if (foe.At is Vector2 at)
                 {
                     if (there) throw new InvalidOperationException($"{name}: {foe.Npc} is in the zone file already, and the field puts them down again.");
-                    if (!room.OnFloor(at / ZoneCatalog.RoomScale)) throw new InvalidOperationException($"{name}: {foe.Npc} stands off the room's floor at {at}.");
+                    if (!room.OnFloor(room.Place(at))) throw new InvalidOperationException($"{name}: {foe.Npc} stands off the room's floor at {at}.");
                 }
             }
         }

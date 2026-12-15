@@ -535,18 +535,26 @@ public static class SaveSystem
         MendRooms(data);
     }
 
-    /// <summary>Fixes the room fields: a valid room, the party on its floor, a way back that leads somewhere, and the room in Visited.</summary>
+    /// <summary>Fixes the room fields: a valid room, the party on its floor, a way back that leads somewhere and stands on a floor, and the room in Visited.</summary>
+    /// <remarks>
+    /// A save made inside before the interiors got people = 1.5 has the party's feet where they were
+    /// at the old size, so they're off the smaller floor now. Feet off the floor go to the room's
+    /// spawn nearest where they were (the old spot shrunk by the room's people), and so does a way
+    /// back that's off its floor.
+    /// </remarks>
     /// <param name="data">The save, with its party already fixed.</param>
-    private static void MendRooms(SaveData data)
+    internal static void MendRooms(SaveData data)
     {
         data.Visited ??= new();
         if (!ZoneCatalog.Contains(data.ZoneId)) return;
 
         ZoneDefinition zone = ZoneCatalog.Get(data.ZoneId);
         RoomDefinition room = zone.Room(data.RoomId ?? string.Empty);
-        if (room is null || !room.OnFloor(data.LeaderMember.Feet))
+        MapSpawn start = null;
+        if (room is null) ZoneCatalog.TryResolve(zone.Id, ZoneLoader.StartSpawn, out room, out start);
+        else if (!room.OnFloor(data.LeaderMember.Feet)) start = NearestSpawn(room, data.LeaderMember.Feet);
+        if (start is not null)
         {
-            ZoneCatalog.TryResolve(zone.Id, ZoneLoader.StartSpawn, out room, out MapSpawn start);
             data.RoomId = room.Id;
             foreach (PartyMember member in data.Party)
             {
@@ -555,9 +563,24 @@ public static class SaveSystem
             }
         }
 
-        if (data.BackZone is not null && (!ZoneCatalog.Contains(data.BackZone) || ZoneCatalog.Get(data.BackZone).Room(data.BackRoom ?? string.Empty) is null))
-            data.BackZone = data.BackRoom = null;
+        RoomDefinition back = data.BackZone is not null && ZoneCatalog.Contains(data.BackZone) ? ZoneCatalog.Get(data.BackZone).Room(data.BackRoom ?? string.Empty) : null;
+        if (back is null) data.BackZone = data.BackRoom = null;
+        else if (!back.OnFloor(new Vector2(data.BackX, data.BackY)))
+        {
+            Vector2 spot = NearestSpawn(back, new Vector2(data.BackX, data.BackY)).Feet;
+            (data.BackX, data.BackY) = (spot.X, spot.Y);
+        }
         data.Visited.Add(zone.Id + "/" + data.RoomId);
+    }
+
+    /// <summary>The room's spawn nearest to saved feet that are off its floor, taking them as an old save's at the street size (shrunk by the room's people).</summary>
+    private static MapSpawn NearestSpawn(RoomDefinition room, Vector2 feet)
+    {
+        Vector2 was = feet / room.People;
+        MapSpawn nearest = null;
+        foreach (MapSpawn spawn in room.Spawns.Values)
+            if (nearest is null || Vector2.DistanceSquared(spawn.Feet, was) < Vector2.DistanceSquared(nearest.Feet, was)) nearest = spawn;
+        return nearest;
     }
 
     /// <summary>Drops anything in the bag that isn't a known item, and re-stacks the rest the way Inventory keeps them.</summary>

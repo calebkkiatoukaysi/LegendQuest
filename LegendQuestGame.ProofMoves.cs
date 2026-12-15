@@ -121,11 +121,11 @@ public partial class LegendQuestGame
             _scene = new RoomScene(room);
             _scene.LoadContent(ScreenManager.Game.Services, ScreenManager.GraphicsDevice);
             _tint = room.Tint;
-            _camera.LockTo(_scene.Bounds, (int)ZoneCatalog.RoomScale);
-            float floor = room.Spawns.Count > 0 ? room.Spawns.Values.First().Feet.Y : ZoneCatalog.RoomHeight * 0.8f;
+            _camera.LockTo(_scene.Bounds, room.Zoom);
+            float floor = room.Spawns.Count > 0 ? room.Spawns.Values.First().Feet.Y : room.Height * 0.8f;
             float x = MathHelper.Clamp(room.Width / 2f, 220f, room.Width - 220f);
             _middle = new Vector2(x, floor);
-            _camera.SnapTo(new Vector2(x, ZoneCatalog.RoomHeight / 2f));
+            _camera.SnapTo(new Vector2(x, room.Height / 2f));
 
             Directory.CreateDirectory(_folder);
             WriteSamples();

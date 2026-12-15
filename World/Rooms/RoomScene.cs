@@ -38,12 +38,19 @@ namespace LegendQuest.World;
 /// every layer sits where it was painted and slow layers never run out at either end.
 /// </para>
 /// <para>
+/// Everything here is drawn in painting units, the canvas pixels over RoomScale, with a scale for
+/// the room's people in front of the camera's matrix. In a street that's world pixels. In a room with people bigger
+/// (RoomDefinition.People, 1.5 indoors) the matrix shrinks it that much into the smaller world and the
+/// camera zooms in that much more, so the painting, its lights and life look just as they would at
+/// the street scale while everyone standing in the room comes out bigger.
+/// </para>
+/// <para>
 /// To use it in ExploreScreen:
 /// </para>
 /// <list type="number">
 /// <item>On entering a room, <c>new RoomScene(room)</c> and <c>LoadContent(Game.Services, GraphicsDevice)</c>;
 /// on leaving, <c>Unload()</c>. It has its own content manager, so a room's images are freed with it.</item>
-/// <item>Lock the camera to it: <c>camera.LockTo(scene.Bounds, (int)ZoneCatalog.RoomScale)</c>.</item>
+/// <item>Lock the camera to it: <c>camera.LockTo(scene.Bounds, room.Zoom)</c>.</item>
 /// <item>Each frame, <c>Update(gameTime)</c>.</item>
 /// <item>To draw, outside any batch: <c>DrawBack</c>, then the world batch (back to front, each prop and
 /// walker at <c>Depth(feet)</c>), then <c>DrawFront</c>, then <c>DrawDark</c>, then glows, indicators and
@@ -56,16 +63,16 @@ namespace LegendQuest.World;
 /// </remarks>
 public sealed class RoomScene
 {
-    /// <summary>Screen pixels per art pixel for each layer drawn from prop images when it isn't painted. The world is RoomScale screen pixels per world pixel.</summary>
+    /// <summary>Screen pixels per art pixel for each layer drawn from prop images when it isn't painted. A painting unit is RoomScale screen pixels.</summary>
     private const float FarScale = 2f, MidScale = 3f, ForeScale = 4f;
 
     /// <summary>How far each layer scrolls per world pixel of camera movement, unless the room is flat.</summary>
     private const float SkyParallax = 0.1f, FarParallax = 0.3f, ForeParallax = 1.15f;
 
-    /// <summary>Half the screen width in world pixels. Things in scrolling layers are placed relative to this so they line up when the camera is centered on them.</summary>
+    /// <summary>Half the screen width in painting units. Things in scrolling layers are placed relative to this so they line up when the camera is centered on them.</summary>
     private const float HalfView = LegendQuestGame.ScreenWidth / 2f / ZoneCatalog.RoomScale;
 
-    /// <summary>How far above the floor's back edge far-layer props stand, in world pixels, when drawn from props.</summary>
+    /// <summary>How far above the floor's back edge far-layer props stand, in painting units, when drawn from props.</summary>
     private const float FarGround = 10f;
 
     /// <summary>How much of a foreground prop sinks below the bottom of the screen, when drawn from props.</summary>
@@ -78,11 +85,15 @@ public sealed class RoomScene
     };
 
     private readonly RoomDefinition _room;
+
+    /// <summary>Painting units to world pixels: shrinks by the room's people. The identity in a street.</summary>
+    private readonly Matrix _painting;
+
     private readonly Tilemap _strip;
     private readonly LifeLoops _life;
     private readonly Dictionary<string, BoundingRectangle> _doorArt = new();
 
-    /// <summary>What each unpainted layer is drawn from: a prop image, its first frame, and its foot position in the layer in world pixels.</summary>
+    /// <summary>What each unpainted layer is drawn from: a prop image, its first frame, and its foot position in the layer in painting units.</summary>
     private readonly Dictionary<string, List<(Texture2D Texture, Rectangle Source, Vector2 Foot)>> _pieces = new();
 
     private ContentManager _content;
@@ -105,12 +116,16 @@ public sealed class RoomScene
     public RoomScene(RoomDefinition room)
     {
         _room = room;
-        _strip = new Tilemap(room.Tiles, new Point(0, (int)room.TilesTop));
+        _painting = Matrix.CreateScale(1f / room.People, 1f / room.People, 1f);
+        _strip = new Tilemap(room.Tiles, new Point(0, (int)MathF.Round(room.TilesTop * room.People)));
         _life = new LifeLoops(room);
     }
 
     /// <summary>The room in world pixels. The camera locks to this.</summary>
-    public Rectangle Bounds => new(0, 0, (int)_room.Width, (int)ZoneCatalog.RoomHeight);
+    public BoundingRectangle Bounds => new(0f, 0f, _room.Width, _room.Height);
+
+    /// <summary>The room's width in painting units.</summary>
+    private float PaintedWidth => _room.Width * _room.People;
 
     /// <summary>Loads the room's layers, tiles, doorways and life loop images, and builds its darkness.</summary>
     /// <param name="services">The game's services, for the room's own content manager.</param>
@@ -140,7 +155,8 @@ public sealed class RoomScene
         _life.LoadContent(_content);
 
         if (!_room.Dark) return;
-        _lightMap = new LightMap(Bounds, _room.Ambient, Lights());
+        var painted = new Rectangle(0, 0, (int)MathF.Round(PaintedWidth), (int)ZoneCatalog.RoomHeight);
+        _lightMap = new LightMap(painted, _room.Ambient, Lights());
         _lightMap.LoadContent(device);
     }
 
@@ -171,7 +187,7 @@ public sealed class RoomScene
     /// <param name="shake">The screen shake after the camera: ScreenShake.Transform.</param>
     public void DrawBack(GameTime gameTime, SpriteBatch spriteBatch, Camera2D camera, Color tint, Matrix shake)
     {
-        Matrix world = camera.Transform * shake;
+        Matrix world = _painting * camera.Transform * shake;
         if (!_flat)
         {
             // Excluded from the dark: a painted night sky already has its own lighting.
@@ -192,7 +208,7 @@ public sealed class RoomScene
         if (_mid is null)
         {
             spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
-            _strip.Draw(gameTime, spriteBatch, camera.View, tint);
+            _strip.Draw(gameTime, spriteBatch, Painted(camera.View), tint);
             spriteBatch.End();
         }
 
@@ -218,7 +234,7 @@ public sealed class RoomScene
     /// <param name="shake">The screen shake after the camera: ScreenShake.Transform.</param>
     public void DrawFront(SpriteBatch spriteBatch, Camera2D camera, Color tint, Matrix shake)
     {
-        Matrix world = camera.Transform * shake;
+        Matrix world = _painting * camera.Transform * shake;
         float left = LayerLeft(camera, Parallax(_foreParallax));
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
         if (_fore is not null) DrawLayer(spriteBatch, _fore, left, tint);
@@ -241,7 +257,7 @@ public sealed class RoomScene
     {
         if (_lightMap is null) return;
 
-        Matrix world = camera.Transform * shake;
+        Matrix world = _painting * camera.Transform * shake;
         _lightMap.DrawMasked(spriteBatch, world);
         spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp, transformMatrix: world);
         _life.DrawLight(spriteBatch);
@@ -250,11 +266,11 @@ public sealed class RoomScene
 
     /// <summary>The ground surface at a point, for footsteps: the tile strip's tile there.</summary>
     /// <param name="feet">The point in world pixels.</param>
-    public Surface SurfaceAt(Vector2 feet) => _strip.SurfaceAt(feet);
+    public Surface SurfaceAt(Vector2 feet) => _strip.SurfaceAt(feet * _room.People);
 
     /// <summary>Layer depth for something with its feet here. Lower on the floor is further in front.</summary>
     /// <param name="feet">Foot position in world pixels.</param>
-    public float Depth(Vector2 feet) => Layers.OnFloor(feet.Y, ZoneCatalog.RoomHeight);
+    public float Depth(Vector2 feet) => Layers.OnFloor(feet.Y, _room.Height);
 
     /// <summary>Where a door's doorway is painted, in world pixels, for its hover outline and badge. Falls back to its own box if not painted.</summary>
     /// <param name="door">One of the room's doors.</param>
@@ -263,14 +279,24 @@ public sealed class RoomScene
     /// <summary>A layer's parallax in this room. None in a flat room.</summary>
     private float Parallax(float outdoors) => _flat ? 1f : outdoors;
 
-    /// <summary>Where a layer's left edge goes in the world for the camera position, snapped to a whole drawn pixel so it doesn't shimmer. Relative to the room's middle in a layered room.</summary>
+    /// <summary>Where a layer's left edge goes in painting units for the camera position, snapped to a whole drawn pixel so it doesn't shimmer. Relative to the room's middle in a layered room.</summary>
     private float LayerLeft(Camera2D camera, float parallax)
     {
-        float from = _centred ? _room.Width / 2f - HalfView : 0f;
-        return MathF.Round((1f - parallax) * (camera.Left - from) / camera.Pixel) * camera.Pixel;
+        float left = camera.Left * _room.People, pixel = camera.Pixel * _room.People;
+        float from = _centred ? PaintedWidth / 2f - HalfView : 0f;
+        return MathF.Round((1f - parallax) * (left - from) / pixel) * pixel;
     }
 
-    /// <summary>Draws a painted layer with its left edge at a world x: each piece at the scale its height gives (the layer is room height), each starting where the last ended.</summary>
+    /// <summary>A view of the world in painting units, rounded out to whole units, for the tile strip.</summary>
+    private Rectangle Painted(Rectangle view)
+    {
+        float people = _room.People;
+        if (people == 1f) return view;
+        int left = (int)MathF.Floor(view.Left * people), top = (int)MathF.Floor(view.Top * people);
+        return new Rectangle(left, top, (int)MathF.Ceiling(view.Right * people) - left, (int)MathF.Ceiling(view.Bottom * people) - top);
+    }
+
+    /// <summary>Draws a painted layer with its left edge at an x in painting units: each piece at the scale its height gives (the layer is room height), each starting where the last ended.</summary>
     private static void DrawLayer(SpriteBatch spriteBatch, List<Texture2D> pieces, float left, Color tint)
     {
         float x = left;
@@ -310,8 +336,8 @@ public sealed class RoomScene
     private void ComposePieces(string layer, float parallax, float scale)
     {
         var pieces = new List<(Texture2D, Rectangle, Vector2)>();
-        float back = float.MaxValue;
-        foreach (Vector2 point in _room.Floor) back = MathF.Min(back, point.Y);
+        float back = float.MaxValue, people = _room.People;
+        foreach (Vector2 point in _room.Floor) back = MathF.Min(back, point.Y * people);
 
         foreach (RoomScenery line in _room.Scenery)
         {
@@ -319,11 +345,11 @@ public sealed class RoomScene
 
             Texture2D texture = _content.Load<Texture2D>(prop.Texture);
             var source = new Rectangle(0, 0, texture.Width / prop.Frames, texture.Height);
-            float x = HalfView + parallax * (line.X - HalfView);
+            float x = HalfView + parallax * (line.X * people - HalfView);
             float y = layer switch
             {
                 "far" => back - FarGround,
-                "mid" => _room.BackEdgeAt(line.X),
+                "mid" => _room.BackEdgeAt(line.X) * people,
                 _ => ZoneCatalog.RoomHeight + source.Height * scale / ZoneCatalog.RoomScale * ForeSink,
             };
             pieces.Add((texture, source, new Vector2(x, y)));
@@ -350,12 +376,12 @@ public sealed class RoomScene
         float band = ZoneCatalog.RoomHeight / SkyBands.Length;
         for (int i = 0; i < SkyBands.Length; i++)
         {
-            var area = new Rectangle((int)left, (int)(i * band), (int)_room.Width, (int)MathF.Ceiling(band));
+            var area = new Rectangle((int)left, (int)(i * band), (int)MathF.Ceiling(PaintedWidth), (int)MathF.Ceiling(band));
             spriteBatch.Draw(_pixel, area, new Color(SkyBands[i].ToVector4() * tint.ToVector4()));
         }
     }
 
-    /// <summary>Reads doors.txt, where the painter lists each doorway: id x y width height, in canvas pixels.</summary>
+    /// <summary>Reads doors.txt, where the painter lists each doorway: id x y width height, in canvas pixels. Kept in world pixels for the indicators.</summary>
     /// <exception cref="InvalidOperationException">If a line is malformed. A room without doors.txt just has no painted doorways.</exception>
     private void ReadDoorArt()
     {
@@ -382,7 +408,7 @@ public sealed class RoomScene
             if (parts.Length != 5 || !TryNumbers(parts, numbers))
                 throw new InvalidOperationException($"{path} line {i + 1}: a doorway is id x y width height, not \"{line}\".");
 
-            float scale = ZoneCatalog.RoomScale;
+            float scale = _room.Zoom;
             _doorArt[parts[0]] = new BoundingRectangle(numbers[0] / scale, numbers[1] / scale, numbers[2] / scale, numbers[3] / scale);
         }
     }
@@ -452,13 +478,14 @@ public sealed class RoomScene
         return true;
     }
 
-    /// <summary>Every light pool in the room: lit props plus the room's own lights.</summary>
+    /// <summary>Every light pool in the room in painting units, like the darkness they're cut from: lit props plus the room's own lights.</summary>
     private List<(Vector2 Pool, float Reach, float Strength)> Lights()
     {
+        float people = _room.People;
         var lights = new List<(Vector2 Pool, float Reach, float Strength)>();
         foreach (MapProp placed in _room.Props)
-            if (placed.Prop.Light is { } light) lights.Add((placed.Foot + light.Pool, light.Reach, light.Strength));
-        foreach (MapLight light in _room.Lights) lights.Add((light.Pool, light.Reach, light.Strength));
+            if (placed.Prop.Light is { } light) lights.Add((placed.Foot * people + light.Pool, light.Reach, light.Strength));
+        foreach (MapLight light in _room.Lights) lights.Add((light.Pool * people, light.Reach * people, light.Strength));
         return lights;
     }
 }

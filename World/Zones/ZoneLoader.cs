@@ -19,9 +19,13 @@ namespace LegendQuest.World;
 /// converter's input). The format is in tools/rooms/zonefile.py, which the room tools read and the
 /// converter writes, and in 12-rooms §4: a [zone] header, then a [room id] section per room, each
 /// with its settings then its objects. The file is in canvas pixels, and everything is divided by
-/// ZoneCatalog.RoomScale once, here, so rooms come out in world pixels. Every line is trimmed, and
-/// anything wrong throws with the file and line like the old map loader did. ZoneCatalog reads
-/// every zone at startup, so mistakes show up right away.
+/// the room's zoom (ZoneCatalog.RoomScale times its people setting) once, here, so rooms come out in
+/// world pixels. people = 1.5 (the interiors) makes people 1.5 times bigger next to the painting:
+/// the room is 1.5 times smaller in world pixels and shown at zoom 6 instead of 4, so the painting
+/// looks the same and everyone in it is bigger. It has to come before the floor, blocks and fight,
+/// and RoomScale times it has to be whole, so the painting's pixels stay crisp. Every line is
+/// trimmed, and anything wrong throws with the file and line like the old map loader did.
+/// ZoneCatalog reads every zone at startup, so mistakes show up right away.
 /// </remarks>
 public static class ZoneLoader
 {
@@ -43,6 +47,9 @@ public static class ZoneLoader
     /// <summary>Default fight area width in canvas pixels when the room doesn't say: the middle screen.</summary>
     private const float DefaultFight = 1600f;
 
+    /// <summary>The most a room's people setting can be. 2 already makes a 900 tall room 112 world pixels high.</summary>
+    private const float MostPeople = 2f;
+
     /// <summary>An empty tile strip cell. Only detail rows can have it.</summary>
     private const char Empty = '.';
 
@@ -52,7 +59,7 @@ public static class ZoneLoader
     private static readonly string[] ZoneSettings = { "id", "name", "world", "music", "region", "danger" };
     private static readonly string[] RequiredZoneSettings = { "id", "name", "music" };
     private static readonly string[] RoomSettings =
-        { "name", "kind", "width", "paint", "dark", "ambient", "tint", "floor", "block", "fight", "tiles", "tiletop", "legend", "row", "detail", "legacy" };
+        { "name", "kind", "width", "people", "paint", "dark", "ambient", "tint", "floor", "block", "fight", "tiles", "tiletop", "legend", "row", "detail", "legacy" };
     private static readonly string[] RepeatedSettings = { "block", "legend", "row", "detail", "legacy" };
     private static readonly string[] Kinds =
         { "scenery", "life", "exit", "door", "spawn", "npc", "prop", "chest", "sign", "lever", "waypoint", "trigger", "scene", "camp", "light", "when" };
@@ -70,8 +77,14 @@ public static class ZoneLoader
         using (var reader = new StreamReader(stream))
             text = reader.ReadToEnd();
 
-        return new ZoneReader(id).Read(text);
+        return Parse(id, text);
     }
+
+    /// <summary>Reads and checks one zone from its text. Load uses it, and the self-tests give it zones of their own.</summary>
+    /// <param name="id">The zone id the text has to say it is.</param>
+    /// <param name="text">The whole zone file.</param>
+    /// <exception cref="InvalidOperationException">If anything in it is wrong.</exception>
+    internal static ZoneDefinition Parse(string id, string text) => new ZoneReader(id).Read(text);
 
     /// <summary>A badge's zone file name: lower case with hyphens between words (StairUp is stair-up).</summary>
     private static string BadgeName(BadgeKind badge)
@@ -319,6 +332,9 @@ public static class ZoneLoader
         private string _name;
         private RoomKind _kind = RoomKind.Street;
         private int _width;
+
+        /// <summary>How many times bigger than the painting's scale people are: 1 unless the file says.</summary>
+        private float _people = 1f;
         private string _paint;
         private bool _dark;
         private float? _ambient;
@@ -385,10 +401,13 @@ public static class ZoneLoader
             if (y < 0 || y > CanvasHeight) throw line.Fail($"y {y.ToString(CultureInfo.InvariantCulture)} is outside the room, which is {CanvasHeight} tall");
         }
 
-        /// <summary>Canvas pixels to world pixels.</summary>
-        private static float W(float canvas) => canvas / ZoneCatalog.RoomScale;
+        /// <summary>Canvas pixels per world pixel in this room: RoomScale times its people.</summary>
+        private float Zoom => ZoneCatalog.RoomScale * _people;
 
-        private static Vector2 W(float x, float y) => new(x / ZoneCatalog.RoomScale, y / ZoneCatalog.RoomScale);
+        /// <summary>Canvas pixels to world pixels.</summary>
+        private float W(float canvas) => canvas / Zoom;
+
+        private Vector2 W(float x, float y) => new(x / Zoom, y / Zoom);
 
         private Direction Facing(ZoneLine line, float x)
         {
@@ -429,6 +448,16 @@ public static class ZoneLoader
                     if (width % CanvasTile != 0 || width < NarrowestRoom || width > WidestRoom)
                         throw line.Fail($"width has to be a multiple of {CanvasTile} from {NarrowestRoom} to {WidestRoom}, not {value}");
                     _width = width;
+                    break;
+                case "people":
+                    // Everything with a position is turned into world pixels as it's read, at this zoom.
+                    if (_floor is not null || _blocks.Count > 0 || _fight is not null)
+                        throw line.Fail("people has to come before the floor, blocks and fight");
+                    float people = line.ReadNumber(value, "people");
+                    float zoom = ZoneCatalog.RoomScale * people;
+                    if (people < 1f || people > MostPeople || zoom != MathF.Floor(zoom))
+                        throw line.Fail($"people has to be from 1 to {MostPeople.ToString(CultureInfo.InvariantCulture)} with {ZoneCatalog.RoomScale.ToString(CultureInfo.InvariantCulture)} times it a whole number (1, 1.25, 1.5, 1.75 or 2), not {value}");
+                    _people = people;
                     break;
                 case "paint":
                     _paint = line.ReadWord(value, "paint");
@@ -727,7 +756,7 @@ public static class ZoneLoader
         }
 
         /// <summary>Default door box size by badge when its line doesn't say, in world pixels: a gate or the palace door is 300 canvas pixels square, a stair 160 by 120, anything else 120 by 200.</summary>
-        private static Vector2 DefaultSize(BadgeKind badge) => badge switch
+        private Vector2 DefaultSize(BadgeKind badge) => badge switch
         {
             BadgeKind.Gate or BadgeKind.Crown => W(300f, 300f),
             BadgeKind.StairUp or BadgeKind.StairDown => W(160f, 120f),
@@ -964,6 +993,7 @@ public static class ZoneLoader
                 Paint = _paint ?? $"{_zone.Id}/{Id}",
                 Kind = _kind,
                 Width = W(_width),
+                People = _people,
                 Floor = _floor,
                 Blocks = _blocks,
                 FightLeft = W(left),

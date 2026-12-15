@@ -9,10 +9,10 @@ namespace LegendQuest.World;
 /// floor band, tile strip, exits, and everything placed in it.
 /// </summary>
 /// <remarks>
-/// Data only, in world pixels. The file is in canvas pixels and ZoneLoader divides by
-/// ZoneCatalog.RoomScale once, so walkers, props and reaches keep the numbers they had on the maps.
-/// A room is RoomHeight tall and Width wide and doesn't change after loading, except that
-/// ZoneCatalog fills in the arrival room for exits into other zones once every zone is read.
+/// Data only, in world pixels. The file is in canvas pixels and ZoneLoader divides by Zoom
+/// (ZoneCatalog.RoomScale times People) once, so walkers, props and reaches keep the numbers they
+/// had on the maps. A room is Height tall and Width wide and doesn't change after loading, except
+/// that ZoneCatalog fills in the arrival room for exits into other zones once every zone is read.
 /// </remarks>
 public sealed class RoomDefinition
 {
@@ -33,6 +33,20 @@ public sealed class RoomDefinition
 
     /// <summary>Width in world pixels.</summary>
     public required float Width { get; init; }
+
+    /// <summary>
+    /// How many times bigger than the painting's scale people are drawn: 1, or what the zone file
+    /// says (people = 1.5 indoors). The room is shown that much more zoomed in and its painting
+    /// drawn that much smaller in the world, so the painting looks the same and everyone in it
+    /// comes out bigger.
+    /// </summary>
+    public required float People { get; init; }
+
+    /// <summary>Screen pixels per world pixel, which is also canvas pixels per world pixel: RoomScale times People. Always whole. The camera locks to it.</summary>
+    public int Zoom => (int)MathF.Round(ZoneCatalog.RoomScale * People);
+
+    /// <summary>Height in world pixels: the 900 canvas pixels of the painting.</summary>
+    public float Height => ZoneCatalog.RoomHeight / People;
 
     /// <summary>The floor band where feet can stand: a simple polygon, last point joined to the first.</summary>
     public required IReadOnlyList<Vector2> Floor { get; init; }
@@ -101,6 +115,10 @@ public sealed class RoomDefinition
 
     /// <summary>Conversations that play by themselves while you're here, once their flags allow.</summary>
     public required IReadOnlyList<MapScene> Scenes { get; init; }
+
+    /// <summary>Where a point in the zone file's canvas pixels is in this room, in world pixels. For feet placed in code, like field foes.</summary>
+    /// <param name="canvas">The point in canvas pixels, as a zone file would write it.</param>
+    public Vector2 Place(Vector2 canvas) => canvas / Zoom;
 
     /// <summary>The back of the floor band at x: the smallest y on its edge there. Doors stand on it.</summary>
     /// <param name="x">Position along the room in world pixels. Past either end, uses that end.</param>

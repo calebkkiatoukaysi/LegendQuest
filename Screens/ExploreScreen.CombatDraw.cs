@@ -56,7 +56,7 @@ public partial class ExploreScreen
     /// <summary>Whether a prop covers a fighter, so it gets drawn faded like the foreground.</summary>
     private bool HidesAFighter(PropSprite prop)
     {
-        Point size = prop.Size;
+        Vector2 size = prop.Size;
         Vector2 at = prop.Foot + prop.Offset;
         var area = new BoundingRectangle(at.X - size.X / 2f, at.Y - size.Y, size.X, size.Y);
         foreach (WalkerSprite walker in _fighters.Values)
@@ -86,12 +86,12 @@ public partial class ExploreScreen
         _hud.FramesShown = eased;
 
         // Whole world pixels, and never more than the bar covers.
-        Rectangle room = _scene.Bounds;
+        BoundingRectangle room = _scene.Bounds;
         int zoom = _camera.Zoom;
         float floorToBottom = (room.Bottom - FloorFront()) * zoom;
         int most = (int)MathF.Ceiling(Hotbar.FightLift(floorToBottom) / (float)zoom);
         int lift = Math.Clamp((int)(most * eased), 0, Math.Max(0, (Hotbar.DockHeight - Hotbar.Drop) / zoom));
-        _camera.Bounds = new Rectangle(room.X, room.Y, room.Width, room.Height + lift);
+        _camera.Bounds = new BoundingRectangle(room.X, room.Y, room.Width, room.Height + lift);
         _camera.SnapTo(new Vector2(_camera.Centre.X, lift > 0 ? float.MaxValue : _camera.Centre.Y));
     }
 
@@ -129,7 +129,7 @@ public partial class ExploreScreen
         spriteBatch.End();
 
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.PointClamp, transformMatrix: world);
-        foreach (PropSprite prop in AllProps()) prop.Draw(spriteBatch, prop.Layer(ZoneCatalog.RoomHeight), HidesAFighter(prop) ? tint * ForegroundInFight : tint);
+        foreach (PropSprite prop in AllProps()) prop.Draw(spriteBatch, prop.Layer(_room.Height), HidesAFighter(prop) ? tint * ForegroundInFight : tint);
         foreach (TorchSprite torch in _torches) torch.Draw(spriteBatch, Layers.WallFlame);
         foreach (Npc npc in _npcs) npc.Walker.Draw(spriteBatch, OnFloor(npc.Walker.Position), pixel, tint);
         foreach (WalkerSprite walker in _walkers) walker.Draw(spriteBatch, OnFloor(walker.Position), pixel, tint);
@@ -142,7 +142,7 @@ public partial class ExploreScreen
         if (_room.Dark)
         {
             spriteBatch.Begin(SpriteSortMode.Deferred, Blends.PremultipliedAdditive, SamplerState.LinearClamp, transformMatrix: world);
-            foreach (TorchSprite torch in _torches) torch.DrawGlow(spriteBatch, GlowRadius, GlowColor);
+            foreach (TorchSprite torch in _torches) torch.DrawGlow(spriteBatch, GlowRadius / _room.People, GlowColor);
             spriteBatch.End();
         }
 

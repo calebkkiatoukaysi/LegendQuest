@@ -74,7 +74,7 @@ public sealed class RoomWalker
     {
         _room = room;
 
-        int width = (int)MathF.Ceiling(room.Width / Cell), height = (int)MathF.Ceiling(ZoneCatalog.RoomHeight / Cell);
+        int width = (int)MathF.Ceiling(room.Width / Cell), height = (int)MathF.Ceiling(room.Height / Cell);
         _floor = new bool[width, height];
         var grid = new NavGrid(width, height, Cell, Vector2.Zero, 0f, cell => !_floor[cell.X, cell.Y]);
         for (int y = 0; y < height; y++)

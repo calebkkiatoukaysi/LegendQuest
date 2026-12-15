@@ -21,7 +21,9 @@ namespace LegendQuest.World;
 /// they run in screen pixels here too: boxes are scaled up by RoomScale for them and their batch is
 /// scaled back down. A room swaps in its own images (ParticleSystem.Repaint), painted
 /// PaintedParticles times the title's size. Every painted image here is drawn at its sheet's size,
-/// one texel per screen pixel.
+/// one texel per screen pixel. Like the painting, it all works in painting units (RoomScene), so a
+/// room with people bigger keeps its life the size it was painted; the sizes and speeds here are in
+/// those units.
 /// </remarks>
 internal sealed class LifeLoops
 {
@@ -96,13 +98,15 @@ internal sealed class LifeLoops
     /// <param name="room">The room.</param>
     public LifeLoops(RoomDefinition room)
     {
-        float scale = ZoneCatalog.RoomScale, screen = LegendQuestGame.ScreenWidth;
-        _skyWidth = room.Kind == RoomKind.Street ? (screen + 0.1f * (room.Width * scale - screen)) / scale : room.Width;
+        float scale = ZoneCatalog.RoomScale, screen = LegendQuestGame.ScreenWidth, people = room.People;
+        float width = room.Width * people;
+        _skyWidth = room.Kind == RoomKind.Street ? (screen + 0.1f * (width * scale - screen)) / scale : width;
 
         var counts = new Dictionary<string, int>();
         foreach (RoomLife life in room.Life)
         {
-            BoundingRectangle box = life.Area;
+            BoundingRectangle placed = life.Area;
+            var box = new BoundingRectangle(placed.X * people, placed.Y * people, placed.Width * people, placed.Height * people);
             var random = new Random((int)(box.X * 31f + box.Y * 17f + box.Width));
             switch (life.Kind)
             {
@@ -259,7 +263,7 @@ internal sealed class LifeLoops
 
     /// <summary>Draws the particles behind people: smoke and water glints.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
-    /// <param name="world">The camera's world-to-screen matrix.</param>
+    /// <param name="world">The painting-units-to-screen matrix.</param>
     public void DrawBehind(SpriteBatch spriteBatch, Matrix world)
     {
         Matrix screen = ScreenSpace(world);
@@ -269,7 +273,7 @@ internal sealed class LifeLoops
 
     /// <summary>Draws the particles in front of everyone: motes, leaves and ash.</summary>
     /// <param name="spriteBatch">The SpriteBatch, not begun.</param>
-    /// <param name="world">The camera's world-to-screen matrix.</param>
+    /// <param name="world">The painting-units-to-screen matrix.</param>
     public void DrawFront(SpriteBatch spriteBatch, Matrix world)
     {
         Matrix screen = ScreenSpace(world);
@@ -300,7 +304,7 @@ internal sealed class LifeLoops
         }
     }
 
-    /// <summary>The particle batch matrix: screen pixels scaled down to world, then the camera.</summary>
+    /// <summary>The particle batch matrix: screen pixels scaled down to painting units, then the painting's matrix.</summary>
     private static Matrix ScreenSpace(Matrix world) => Matrix.CreateScale(1f / ZoneCatalog.RoomScale) * world;
 
     private static float Next(Random random, float min, float max) => min + (float)random.NextDouble() * (max - min);

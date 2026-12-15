@@ -133,9 +133,9 @@ public partial class ExploreScreen
         switch (exit.Side)
         {
             case ExitSide.West:
-                return new BoundingRectangle(0f, 0f, edge, ZoneCatalog.RoomHeight);
+                return new BoundingRectangle(0f, 0f, edge, _room.Height);
             case ExitSide.East:
-                return new BoundingRectangle(_room.Width - edge, 0f, edge, ZoneCatalog.RoomHeight);
+                return new BoundingRectangle(_room.Width - edge, 0f, edge, _room.Height);
             case ExitSide.Up:
                 return new BoundingRectangle(exit.X - StairHalfWidth, _room.BackEdgeAt(exit.X) - StairDepth, StairHalfWidth * 2f, StairDepth * 2f);
             default:

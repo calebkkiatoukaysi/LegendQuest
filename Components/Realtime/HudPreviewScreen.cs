@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using LegendQuest.Characters;
+using LegendQuest.Collisions;
 using LegendQuest.StateManagement;
 using LegendQuest.World;
 
@@ -90,7 +91,7 @@ public class HudPreviewScreen : GameScreen
         _tint = room.Tint;
         // Raised like a fight: the camera's bounds go below the room by the lift, and it sits at the bottom of them.
         Hotbar.Drop = 0;
-        Rectangle bounds = _scene.Bounds;
+        BoundingRectangle bounds = _scene.Bounds;
         int zoom = (int)ZoneCatalog.RoomScale;
         bounds.Height += (int)MathF.Ceiling(Hotbar.FightLift(FloorToBottom(room)) / (float)zoom);
         _camera.LockTo(bounds, zoom);
@@ -103,7 +104,7 @@ public class HudPreviewScreen : GameScreen
     {
         float front = float.MinValue;
         foreach (Vector2 point in room.Floor) front = MathF.Max(front, point.Y);
-        return (ZoneCatalog.RoomHeight - front) * ZoneCatalog.RoomScale;
+        return (room.Height - front) * room.Zoom;
     }
 
     /// <summary>
@@ -220,7 +221,7 @@ public class HudPreviewScreen : GameScreen
 
                 float back = float.MaxValue;
                 foreach (Vector2 point in room.Floor) back = MathF.Min(back, point.Y);
-                back *= ZoneCatalog.RoomScale;
+                back *= room.Zoom;
                 if (cards.Bottom > back) problems.Add($"{zone.Id}/{room.Id}: the party cards reach {cards.Bottom}, onto the floor that starts at {back:0}");
             }
     }

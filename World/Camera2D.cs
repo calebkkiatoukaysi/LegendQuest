@@ -1,5 +1,6 @@
 using System;
 using Microsoft.Xna.Framework;
+using LegendQuest.Collisions;
 
 namespace LegendQuest.World;
 
@@ -26,8 +27,8 @@ public class Camera2D
     /// <summary>View size in screen pixels.</summary>
     public Point ViewSize { get; }
 
-    /// <summary>The map in world pixels (art pixels). The view never goes outside it.</summary>
-    public Rectangle Bounds { get; set; }
+    /// <summary>The room in world pixels (art pixels). The view never goes outside it. Not always whole pixels: a room with people bigger is its canvas pixels over a bigger zoom.</summary>
+    public BoundingRectangle Bounds { get; set; }
 
     /// <summary>World point at the center of the view.</summary>
     public Vector2 Centre { get; private set; }
@@ -86,8 +87,8 @@ public class Camera2D
 
     /// <summary>Locks the camera to a room: its bounds and its fixed zoom.</summary>
     /// <param name="bounds">The room in world pixels.</param>
-    /// <param name="zoom">Screen pixels per world pixel: ZoneCatalog.RoomScale.</param>
-    public void LockTo(Rectangle bounds, int zoom)
+    /// <param name="zoom">Screen pixels per world pixel: the room's RoomDefinition.Zoom.</param>
+    public void LockTo(BoundingRectangle bounds, int zoom)
     {
         Bounds = bounds;
         Zoom = zoom;
@@ -119,8 +120,8 @@ public class Camera2D
         float halfW = ViewSize.X / 2f / Zoom, halfH = ViewSize.Y / 2f / Zoom;
 
         // If the map is smaller than the view on an axis, just center it.
-        float x = Bounds.Width <= halfW * 2f ? Bounds.Center.X : Math.Clamp(centre.X, Bounds.Left + halfW, Bounds.Right - halfW);
-        float y = Bounds.Height <= halfH * 2f ? Bounds.Center.Y : Math.Clamp(centre.Y, Bounds.Top + halfH, Bounds.Bottom - halfH);
+        float x = Bounds.Width <= halfW * 2f ? Bounds.X + Bounds.Width / 2f : Math.Clamp(centre.X, Bounds.Left + halfW, Bounds.Right - halfW);
+        float y = Bounds.Height <= halfH * 2f ? Bounds.Y + Bounds.Height / 2f : Math.Clamp(centre.Y, Bounds.Top + halfH, Bounds.Bottom - halfH);
         return new Vector2(x, y);
     }
 }

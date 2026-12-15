@@ -50,7 +50,8 @@ public partial class LegendQuestGame
             _figure.LoadContent(_content);
             foreach (ZoneDefinition zone in ZoneCatalog.All)
                 foreach (RoomDefinition room in zone.Rooms)
-                    foreach (float centre in new[] { 200f, room.Width / 2f, room.Width - 200f }.Distinct())
+                    // Its ends and middle, a screen's half width (800 canvas pixels) in from each end.
+                    foreach (float centre in new[] { 800f / room.Zoom, room.Width / 2f, room.Width - 800f / room.Zoom }.Distinct())
                         _views.Add((zone.Id, room, centre));
         }
 
@@ -66,9 +67,9 @@ public partial class LegendQuestGame
                     _room = room;
                     _scene = new RoomScene(room);
                     _scene.LoadContent(ScreenManager.Game.Services, ScreenManager.GraphicsDevice);
-                    _camera.LockTo(_scene.Bounds, (int)ZoneCatalog.RoomScale);
+                    _camera.LockTo(_scene.Bounds, room.Zoom);
                 }
-                _camera.SnapTo(new Vector2(centre, ZoneCatalog.RoomHeight / 2f));
+                _camera.SnapTo(new Vector2(centre, room.Height / 2f));
                 _figure.Position = new Vector2(centre, (room.BackEdgeAt(centre) + room.FrontEdgeAt(centre)) / 2f);
                 _figure.Facing = Direction.Right;
                 _caption = $"{zone}/{room.Id}    view {_index + 1}/{_views.Count}";

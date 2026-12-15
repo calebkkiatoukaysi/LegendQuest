@@ -297,7 +297,7 @@ public partial class ExploreScreen
         MapInteractable found = null;
         foreach ((MapInteractable thing, PropSprite sprite) in _things)
         {
-            Point size = sprite.Size;
+            Vector2 size = sprite.Size;
             var picture = new BoundingRectangle(sprite.Foot.X - size.X / 2f, sprite.Foot.Y - size.Y, size.X, size.Y);
             if (Contains(picture, world) && (found is null || thing.Foot.Y > found.Foot.Y)) found = thing;
         }

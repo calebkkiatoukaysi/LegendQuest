@@ -27,8 +27,8 @@ namespace LegendQuest.World;
 /// and hidden under a toast. Names move out of the way of what's already there, and are left out
 /// if they'd have to go too far.</para>
 /// <para>Drawn in screen space over the room and its darkness, so it shows in the dark too. The
-/// camera is locked at ZoneCatalog.RoomScale in a room, so a canvas pixel is a screen pixel; sizes
-/// here are both, and DoorAt and ChevronAt divide by RoomScale to test in world pixels. The art is
+/// camera is locked at the room's zoom (RoomDefinition.Zoom), so a canvas pixel is a screen pixel;
+/// sizes here are both, and DoorAt and ChevronAt divide by the zoom to test in world pixels. The art is
 /// indicators.png and markers.png, point sampled at 3x like the rest of the UI (2x for an inline
 /// icon). Text is linear sampled over the soft smudge used behind overhead text. So LayOut works out
 /// everything first, then Draw draws smudges, art and text, each in its own batch.</para>
@@ -77,8 +77,8 @@ public sealed class IndicatorLayer
     private const float PulseFloor = 0.45f;
     private const float PulseNudge = 4f;
 
-    /// <summary>How close you must be to an end for its label to show without hover: 300 canvas pixels, in world pixels.</summary>
-    private const float LabelReach = 300f / ZoneCatalog.RoomScale;
+    /// <summary>How close you must be to an end for its label to show without hover, in canvas pixels.</summary>
+    private const float LabelReach = 300f;
 
     /// <summary>Exit hover area: for an end, how far in and how high above the floor's back edge (covering the label); for a stair, how far either side of its foot and how far above and below the floor's back edge.</summary>
     private const float EdgeHitWidth = 160f;
@@ -208,7 +208,7 @@ public sealed class IndicatorLayer
     /// <returns>The door, or null.</returns>
     public RoomDoor DoorAt(RoomDefinition room, ISet<string> flags, Vector2 world)
     {
-        const float toWorld = 1f / ZoneCatalog.RoomScale;
+        float toWorld = 1f / room.Zoom;
         foreach (RoomDoor door in room.Doors)
         {
             if (!door.Presence.Holds(flags)) continue;
@@ -230,7 +230,7 @@ public sealed class IndicatorLayer
     /// <returns>The exit, or null.</returns>
     public RoomExit ChevronAt(RoomDefinition room, ISet<string> flags, Vector2 world)
     {
-        const float toWorld = 1f / ZoneCatalog.RoomScale;
+        float toWorld = 1f / room.Zoom;
         foreach (RoomExit exit in room.Exits)
         {
             if (!exit.Presence.Holds(flags)) continue;
@@ -321,7 +321,7 @@ public sealed class IndicatorLayer
         else
         {
             float inward = exit.Side == ExitSide.East ? -1f : 1f;
-            float sample = exit.X + inward * (EdgeInset + EdgeSpacing / 2f) / ZoneCatalog.RoomScale;
+            float sample = exit.X + inward * (EdgeInset + EdgeSpacing / 2f) / room.Zoom;
             Vector2 edge = camera.ToScreen(new Vector2(exit.X, (room.BackEdgeAt(sample) + room.FrontEdgeAt(sample)) / 2f));
             outer = edge + new Vector2(inward * EdgeInset, 0f);
             inner = outer + new Vector2(inward * EdgeSpacing, 0f);
@@ -356,7 +356,7 @@ public sealed class IndicatorLayer
         // Nothing floats over the chevrons, pulse included.
         space.Take(Rectangle.Union(CellArea(inner), CellArea(outer)));
 
-        bool near = !stair && MathF.Abs(frame.Leader.X - exit.X) <= LabelReach;
+        bool near = !stair && MathF.Abs(frame.Leader.X - exit.X) <= LabelReach / room.Zoom;
         if (!pointed && !near && !frame.ShowAll) return;
         // With Alt held, the far end's label stays off screen with its chevrons instead of sticking to the edge.
         if (!OnScreen(anchor)) return;

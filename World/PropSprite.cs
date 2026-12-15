@@ -16,17 +16,22 @@ namespace LegendQuest.World;
 /// frames, each PaintedTexels times the old image's size, drawn that many times smaller, so it's one
 /// texel per screen pixel in a room and stands exactly where the old one did. Otherwise, or if the
 /// painted one is a grey stand-in and the old one is ChatGPT's art, it uses the old image, one texel
-/// per world pixel.
+/// per world pixel. A prop is part of the room's painting, so in a room with people bigger
+/// (RoomDefinition.People) its picture, footprint and light are that much smaller in world pixels,
+/// and it looks just as big next to the painting as in a street.
 /// </remarks>
 public class PropSprite
 {
-    /// <summary>Texels per world pixel in a painted prop image: a room's 4 screen pixels per world pixel.</summary>
+    /// <summary>Texels per painting unit in a painted prop image: a street's 4 screen pixels per world pixel.</summary>
     public const int PaintedTexels = 4;
 
     private Texture2D _texture;
 
-    /// <summary>Texels per world pixel in the loaded image: PaintedTexels, or 1 for an old one.</summary>
+    /// <summary>Texels per painting unit in the loaded image: PaintedTexels, or 1 for an old one.</summary>
     private int _texels = 1;
+
+    /// <summary>The room's people: painting units per world pixel.</summary>
+    private readonly float _people;
 
     /// <summary>The prop's definition.</summary>
     public PropDefinition Definition { get; }
@@ -47,7 +52,7 @@ public class PropSprite
     public int Frame { get; set; }
 
     /// <summary>Size of one frame in world (art) pixels. Only known after loading.</summary>
-    public Point Size => new(_texture.Width / Definition.Frames / _texels, _texture.Height / _texels);
+    public Vector2 Size => new Vector2(_texture.Width / Definition.Frames / _texels, _texture.Height / _texels) / _people;
 
     /// <summary>The fill grey tools/placeholders.py uses for its stand-ins.</summary>
     private static readonly Color PlaceholderFill = new(200, 196, 190);
@@ -87,26 +92,29 @@ public class PropSprite
 
     /// <summary>Places a prop where the map says.</summary>
     /// <param name="placed">The prop and its foot, from the map.</param>
-    public PropSprite(MapProp placed)
+    /// <param name="people">The room's RoomDefinition.People. The prop is drawn and stands this many times smaller in world pixels.</param>
+    public PropSprite(MapProp placed, float people)
     {
         Definition = placed.Prop;
         Foot = placed.Foot;
         Presence = placed.Presence;
+        _people = people;
 
-        Point size = Definition.Footprint;
+        Vector2 size = Definition.Footprint.ToVector2() / people;
+        float gap = Definition.Gap / people;
         float left = Foot.X - size.X / 2f, top = Foot.Y - size.Y;
         var footprints = new List<BoundingRectangle>();
 
-        if (size != Point.Zero && Definition.Gap == 0)
+        if (size != Vector2.Zero && Definition.Gap == 0)
         {
             footprints.Add(new BoundingRectangle(left, top, size.X, size.Y));
         }
-        else if (size != Point.Zero)
+        else if (size != Vector2.Zero)
         {
             // An arch: one box each side of the gap.
-            float side = (size.X - Definition.Gap) / 2f;
+            float side = (size.X - gap) / 2f;
             footprints.Add(new BoundingRectangle(left, top, side, size.Y));
-            footprints.Add(new BoundingRectangle(Foot.X + Definition.Gap / 2f, top, side, size.Y));
+            footprints.Add(new BoundingRectangle(Foot.X + gap / 2f, top, side, size.Y));
         }
 
         Footprints = footprints;
@@ -155,10 +163,10 @@ public class PropSprite
     {
         PropPlacement.Wall => Layers.WorldWall,
         PropPlacement.Ground => Layers.GroundProp,
-        _ => Layers.OnFloor(Foot.Y + Offset.Y - Definition.SortRise, mapHeight),
+        _ => Layers.OnFloor(Foot.Y + Offset.Y - Definition.SortRise / _people, mapHeight),
     };
 
-    /// <summary>Draws the prop standing on its foot.</summary>
+    /// <summary>Draws the prop standing on its foot, snapped to a whole painting unit so it sits on the painting's grid.</summary>
     /// <param name="spriteBatch">The SpriteBatch, in world space. Point-sampled.</param>
     /// <param name="layerDepth">Sort depth.</param>
     /// <param name="tint">Color multiplier: white on the map, the paper color on the map screen.</param>
@@ -167,8 +175,8 @@ public class PropSprite
         int width = _texture.Width / Definition.Frames, height = _texture.Height;
         var source = new Rectangle(Frame * width, 0, width, height);
         var origin = new Vector2(width / _texels / 2 * _texels, height);
-        Vector2 at = Foot + Offset;
-        spriteBatch.Draw(_texture, new Vector2(MathF.Round(at.X), MathF.Round(at.Y)), source, tint,
-            0f, origin, 1f / _texels, SpriteEffects.None, layerDepth);
+        Vector2 at = (Foot + Offset) * _people;
+        spriteBatch.Draw(_texture, new Vector2(MathF.Round(at.X), MathF.Round(at.Y)) / _people, source, tint,
+            0f, origin, 1f / (_texels * _people), SpriteEffects.None, layerDepth);
     }
 }
