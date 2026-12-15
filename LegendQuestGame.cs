@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -158,6 +159,7 @@ public partial class LegendQuestGame : Game
     protected override void Update(GameTime gameTime)
     {
         StartFrameTime();
+        gameTime = ProofClock(gameTime);
         UpdateProof();
         PartCatalog.Update();
         base.Update(gameTime);
@@ -179,11 +181,29 @@ public partial class LegendQuestGame : Game
         // Hero sheets replaced last frame are safe to free now.
         PeopleArt.NextFrame();
 
+        gameTime = _proofTime ?? gameTime;
         base.Draw(gameTime);
         _cursor.Draw(gameTime, _screenManager.SpriteBatch, _screenManager.Input.MousePosition);
 
         EndFrameTime();
         EndProofCapture();
         _canvas.Present(GraphicsDevice);
+    }
+
+    /// <summary>The proof run's clock, or null outside it.</summary>
+    private GameTime _proofTime;
+
+    /// <summary>
+    /// In the proof run, exactly one update per drawn frame, each one fixed step long. Otherwise a slow
+    /// frame (writing a screenshot, building a room) makes MonoGame run catch-up updates while the run's
+    /// script waits for the next frame, so the party walks a little further or stands somewhere else
+    /// depending on how long the disk took, and a seeded fight plays out differently from run to run.
+    /// </summary>
+    private GameTime ProofClock(GameTime gameTime)
+    {
+        if (ProofDirectory is null) return gameTime;
+        IsFixedTimeStep = false;
+        _proofTime = new GameTime((_proofTime?.TotalGameTime ?? TimeSpan.Zero) + TargetElapsedTime, TargetElapsedTime);
+        return _proofTime;
     }
 }
