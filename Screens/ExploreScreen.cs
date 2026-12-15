@@ -136,6 +136,9 @@ public partial class ExploreScreen : GameScreen
     private float _roomFade;
     private bool _roomFadingIn;
 
+    /// <summary>The next room being built under the full fade, one part a frame, or null.</summary>
+    private System.Collections.IEnumerator _building;
+
     private ContentManager _content;
     private AudioManager _audio;
     private SpriteFont _detailFont;
@@ -336,9 +339,16 @@ public partial class ExploreScreen : GameScreen
     private readonly PixelWorld _pixelWorld = new();
     private bool _inPixelWorld;
 
-    /// <summary>Draws the room background, everyone on the floor sorted by depth in the room's (or a scene's) tint, the foreground, darkness, light, then overhead text and the screen layer.</summary>
+    /// <summary>Draws the room background, everyone on the floor sorted by depth in the room's (or a scene's) tint, the foreground, darkness, light, then overhead text and the screen layer. Just plum while the next room is being built.</summary>
     public override void Draw(GameTime gameTime)
     {
+        // Half built under the full fade, so there's nothing to see yet.
+        if (_building is not null)
+        {
+            ScreenManager.FadeBackBufferToPlum(1f);
+            return;
+        }
+
         if (InCombat)
         {
             DrawCombat(gameTime);
@@ -457,9 +467,24 @@ public partial class ExploreScreen : GameScreen
         ScreenManager.FadeBackBufferToPlum(MathF.Max(TransitionPosition, _roomFade));
     }
 
-    /// <summary>Builds the current room: painting, walking, props, objects, NPCs, campers, what's open, and the camera.</summary>
-    /// <remarks>Runs on activate and on every room change, after releasing the old room. Party sprites carry over; Arrive or ChangeRoom places them.</remarks>
+    /// <summary>Builds the current room all at once: painting, walking, props, objects, NPCs, campers, what's open, and the camera.</summary>
+    /// <remarks>On activate, behind the loading screen. A room change builds it a part a frame instead (SwapRoom).</remarks>
     private void EnterRoom()
+    {
+        System.Collections.IEnumerator parts = BuildRoom();
+        while (parts.MoveNext()) { }
+    }
+
+    /// <summary>NPCs dressed per frame while a room is built under the fade.</summary>
+    private const int DressedPerFrame = 4;
+
+    /// <summary>
+    /// Builds the current room in parts, stopping after each so a room change can spread them over
+    /// frames: the old room released and the painting loaded; props and objects; NPCs a few at a time;
+    /// then campers, what's open, the paths and the camera.
+    /// </summary>
+    /// <remarks>Runs after releasing the old room. Party sprites carry over; Arrive or SwapRoom places them.</remarks>
+    private System.Collections.IEnumerator BuildRoom()
     {
         // Whatever was near you was in the old room; the next update finds what's near here.
         _near = null;
@@ -480,7 +505,9 @@ public partial class ExploreScreen : GameScreen
         _tintFrom = _room.Tint;
         _tintTo = _room.Tint;
         _tintLength = 0f;
+        yield return null;
 
+        clock.Restart();
         _everyProp.Clear();
         _propIds.Clear();
         _torches.Clear();
@@ -505,6 +532,8 @@ public partial class ExploreScreen : GameScreen
             sprite.LoadContent(_content);
             _everyThing.Add((thing, sprite));
         }
+        LegendQuestGame.Note("props and objects", clock.Elapsed.TotalMilliseconds);
+        yield return null;
 
         // Townsfolk and creatures come pre-dressed; story cast are baked from the paperdoll with
         // their look, unless they use a townsfolk sheet.
@@ -513,9 +542,20 @@ public partial class ExploreScreen : GameScreen
         _remembered.Clear();
         _campers.Clear();
         clock.Restart();
-        foreach (MapNpc placed in _room.Npcs) _everyNpc.Add(Dressed(new Npc(placed, _walk)));
+        for (int i = 0; i < _room.Npcs.Count; i++)
+        {
+            if (i > 0 && i % DressedPerFrame == 0)
+            {
+                LegendQuestGame.Note("people dressed", clock.Elapsed.TotalMilliseconds);
+                yield return null;
+                clock.Restart();
+            }
+            _everyNpc.Add(Dressed(new Npc(_room.Npcs[i], _walk)));
+        }
         PlaceField();
-        LegendQuestGame.Note("people dressed (" + _room.Npcs.Count + ")", clock.Elapsed.TotalMilliseconds);
+        LegendQuestGame.Note("people dressed", clock.Elapsed.TotalMilliseconds);
+        yield return null;
+
         clock.Restart();
         SeatCampers();
 
@@ -542,10 +582,22 @@ public partial class ExploreScreen : GameScreen
         _roomFadingIn = false;
     }
 
-    /// <summary>Runs the room change fade: out, swap, then in.</summary>
-    /// <returns>True while fading, so nothing else moves.</returns>
+    /// <summary>Runs the room change: fade out, build the next room a part a frame under the full fade, then fade in.</summary>
+    /// <returns>True while changing, so nothing else moves.</returns>
     private bool UpdateRoomChange(GameTime gameTime)
     {
+        if (_building is not null)
+        {
+            if (!_building.MoveNext())
+            {
+                _building = null;
+                _roomFadingIn = true;
+            }
+            // A part can take longer than a frame. Without this the game would run catch-up updates
+            // and build the rest in the same frame, and the fade in would jump ahead.
+            ScreenManager.Game.ResetElapsedTime();
+            return true;
+        }
         if (_roomChange is null && _roomFade <= 0f) return false;
 
         float step = (float)gameTime.ElapsedGameTime.TotalSeconds / RoomFadeSeconds;
@@ -560,19 +612,22 @@ public partial class ExploreScreen : GameScreen
         if (_roomFade < 1f || _roomChange is not (string room, string spawn)) return true;
 
         _roomChange = null;
-        _roomFadingIn = true;
-        SwapRoom(room, spawn);
+        _building = SwapRoom(room, spawn);
         return true;
     }
 
-    /// <summary>Swaps to another room in the zone immediately, under the fade: you on a spawn, the party behind you, and an autosave.</summary>
+    /// <summary>
+    /// Swaps to another room in the zone under the full fade, a part a frame so the frames keep
+    /// coming: the room (BuildRoom), then you on a spawn with the party behind you, then the autosave.
+    /// </summary>
     /// <param name="room">The room id in the zone.</param>
     /// <param name="spawn">The spawn to arrive on.</param>
-    private void SwapRoom(string room, string spawn)
+    private System.Collections.IEnumerator SwapRoom(string room, string spawn)
     {
         _room = _zone.Room(room);
         MapSpawn at = _room.Spawns[spawn];
-        EnterRoom();
+        System.Collections.IEnumerator parts = BuildRoom();
+        while (parts.MoveNext()) yield return null;
         _toast.Clear(); // a line about the old room (like the vault's plates) shouldn't carry over
 
         Leader.Position = at.Feet;
@@ -582,8 +637,11 @@ public partial class ExploreScreen : GameScreen
         SeedTrail();
         NoteWhereYouStand();
         _camera.SnapTo(Leader.Position);
+        yield return null;
 
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         if (!Autosave()) _toast.Show(AutosaveFailedLine);
+        LegendQuestGame.Note("autosave", clock.Elapsed.TotalMilliseconds);
     }
 
     /// <summary>The keys shown in the top right corner right now.</summary>
@@ -711,12 +769,14 @@ public partial class ExploreScreen : GameScreen
         walker.Stepped += () => Footstep(walker);
     }
 
-    /// <summary>Sets up a room NPC (shadow, sheet, and imported sprite if they have one) and returns it.</summary>
+    /// <summary>Sets up a room NPC (shadow, sheet, and imported sprite and its sheet if they have one) and returns it.</summary>
     private Npc Dressed(Npc npc)
     {
         npc.Walker.LoadContent(_content);
         npc.Walker.Sheet = NpcSheet(npc.Definition);
         npc.Walker.Art = ArtFor(npc.Definition);
+        // Their picture's sheet loads now, while the room is built, not on the first frame they're drawn.
+        PeopleArt.SheetFor(npc.Walker.Art);
         return npc;
     }
 
