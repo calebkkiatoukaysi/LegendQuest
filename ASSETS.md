@@ -4112,9 +4112,9 @@ Content/Paintings/red-moon-shore.png - built by tools/generate_paintings.py from
 
 Content/Paintings/red-moon-headland.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §9 asks for it among the story paintings). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the headland the two of them stand on, rocks and pines as silhouettes against the moon, drawn procedurally by tools/generate_paintings.py, released under public domain
 
-Content/Paintings/weather.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a white flash and the near and far raindrops for the storm, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/weather.png - painted storm effects cut from tools/source/pixel/paintings/pier-storm-effects.png for the pier memory.
 
-Content/Paintings/bolts.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, two lightning bolts, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/bolts.png - painted storm effects cut from tools/source/pixel/paintings/pier-storm-effects.png for the pier memory.
 
 Content/Paintings/sigil.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the Soul-Bond's glow and its mark, between the two of them under the red moon, drawn procedurally by tools/generate_paintings.py, released under public domain
 
@@ -9585,3 +9585,5 @@ tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png - supplied by Ca
 tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 
 # END CHARACTER ART V2 SOURCES
+
+tools/source/pixel/paintings/pier-storm-effects.png - painted lightning forks and near and far raindrops.
