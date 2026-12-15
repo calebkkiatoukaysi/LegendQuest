@@ -488,8 +488,8 @@ public partial class ExploreScreen : GameScreen
 
     /// <summary>
     /// Builds the current room in parts, stopping after each so a room change can spread them over
-    /// frames: the old room released and the painting loaded; props and objects; NPCs a few at a time;
-    /// then campers, what's open, the paths and the camera.
+    /// frames: the old room released and the painting loaded; props and objects; NPCs and campers a few
+    /// at a time; the sheets of whoever is here a few at a time; then what's open, the paths and the camera.
     /// </summary>
     /// <remarks>Runs after releasing the old room. Party sprites carry over; Arrive or SwapRoom places them.</remarks>
     private System.Collections.IEnumerator BuildRoom()
@@ -561,12 +561,26 @@ public partial class ExploreScreen : GameScreen
             _everyNpc.Add(Dressed(new Npc(_room.Npcs[i], _walk)));
         }
         PlaceField();
+        SeatCampers();
         LegendQuestGame.Note("people dressed", clock.Elapsed.TotalMilliseconds);
         yield return null;
 
+        // The sheets of whoever is here load now, a few a frame, instead of all on the first frame drawn.
         clock.Restart();
-        SeatCampers();
+        for (int i = 0, loaded = 0; i < _everyNpc.Count; i++)
+        {
+            Npc npc = _everyNpc[i];
+            if (!Present(npc.Definition.Id, npc.Definition.Presence) || Fallen(npc) || Resting(npc)) continue;
+            PeopleArt.SheetFor(npc.Walker.Art);
+            if (++loaded % DressedPerFrame != 0) continue;
+            LegendQuestGame.Note("people's sheets", clock.Elapsed.TotalMilliseconds);
+            yield return null;
+            clock.Restart();
+        }
+        LegendQuestGame.Note("people's sheets", clock.Elapsed.TotalMilliseconds);
+        yield return null;
 
+        clock.Restart();
         _props.Clear();
         _npcs.Clear();
         _things.Clear();
@@ -777,14 +791,12 @@ public partial class ExploreScreen : GameScreen
         walker.Stepped += () => Footstep(walker);
     }
 
-    /// <summary>Sets up a room NPC (shadow, sheet, and imported sprite and its sheet if they have one) and returns it.</summary>
+    /// <summary>Sets up a room NPC (shadow, sheet, and imported sprite if they have one) and returns it.</summary>
     private Npc Dressed(Npc npc)
     {
         npc.Walker.LoadContent(_content);
         npc.Walker.Sheet = NpcSheet(npc.Definition);
         npc.Walker.Art = ArtFor(npc.Definition);
-        // Their picture's sheet loads now, while the room is built, not on the first frame they're drawn.
-        PeopleArt.SheetFor(npc.Walker.Art);
         return npc;
     }
 
