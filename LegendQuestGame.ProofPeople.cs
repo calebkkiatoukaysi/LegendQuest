@@ -132,6 +132,12 @@ public partial class LegendQuestGame
             var looks = new List<string>(PeopleArt.Looks.Keys);
             looks.Sort(StringComparer.Ordinal);
             if (looks.Count == 0) looks.Add("leather-male");
+            if (Environment.GetEnvironmentVariable("LQ_GEAR_LOOK") is string requestedLook)
+            {
+                if (!looks.Contains(requestedLook))
+                    throw new ArgumentException($"Unknown proof gear look '{requestedLook}'.");
+                looks = new List<string> { requestedLook };
+            }
             (string Main, string Off, string Head, Ancestry Ancestry, string Kind, string Label)[] kits =
             {
                 ("longsword", "wooden-shield", null, Ancestry.Human, "one-hand", "sword+shield"),
