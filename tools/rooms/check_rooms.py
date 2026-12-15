@@ -20,13 +20,23 @@ What it checks (m3-plan §3, the ZoneCatalog validation, plus what a side-view r
   spawn, round the blocks and the props that are always there.
 Warnings (printed, not failing): npcs closer than 80 px along x, and rooms with fewer than three
 life lines.
+
+Distances that belong to the people (feet, reaches, the edge exits, spacing) are at the street scale
+below, and a room with ``people`` checks them that many times bigger in canvas pixels, since the game
+draws its people that much bigger next to the painting. Props belong to the painting and don't change.
+
+A prop the game leaves out of the room doesn't block anything here either: one with no id that's always
+there and whose picture is a grey stand-in, since the room's painting already shows it
+(Screens/ExploreScreen.cs, Scenery).
 """
 
 from __future__ import annotations
 
 import os
+import re
 import sys
 from collections import deque
+from functools import lru_cache
 from typing import Dict, List, Optional, Set, Tuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +48,7 @@ import zonefile as zf  # noqa: E402
 ROOT = catalogs.ROOT
 ZONES = os.path.join(ROOT, "Content", "Zones")
 
+# In canvas pixels at people = 1; a room checks them times its people.
 FEET_HALF_W, FEET_D = 20, 16
 NPC_FOOT = (40, 16)
 TALK_REACH = 112
@@ -46,6 +57,8 @@ SIGN_REACH = 150
 DOOR_REACH = 80
 CELL = 8
 CAMP_ZONE, OPENING_ZONE = "gilded-flagon", "gulls-wager"
+PLACEHOLDER_FILL = (200, 196, 190)
+"""The fill grey of tools/placeholders.py's stand-ins (World/PropSprite.cs, PlaceholderFill)."""
 
 
 class Problems:
@@ -76,14 +89,48 @@ def unconditional(p: zf.Presence) -> bool:
     return not p.when and not p.unless
 
 
+@lru_cache(maxsize=None)
+def _textures() -> Dict[str, str]:
+    """Each prop's picture by id, as World/PropCatalog.cs names it (Props/barrel)."""
+    with open(os.path.join(ROOT, "World", "PropCatalog.cs"), encoding="utf-8") as f:
+        return dict(re.findall(r'Id = "([a-z0-9-]+)", Texture = "([^"]+)"', f.read()))
+
+
+@lru_cache(maxsize=None)
+def _grey(path: str) -> Optional[bool]:
+    """Whether a picture is a grey stand-in (a quarter or more of its painted pixels the fill grey), or None if there's no such file."""
+    if not os.path.exists(path):
+        return None
+    import numpy as np
+    from PIL import Image
+    pixels = np.asarray(Image.open(path).convert("RGBA"))
+    painted = pixels[..., 3] >= 128
+    grey = painted & np.all(pixels[..., :3] == PLACEHOLDER_FILL, axis=-1)
+    return bool(painted.any()) and int(grey.sum()) * 4 >= int(painted.sum())
+
+
+def left_out(p: zf.Prop) -> bool:
+    """Whether the game leaves a prop out of the room: no id, always there, and its own picture a grey
+    stand-in, the painted one (Content/Props/Painted) or the old one if it has none, as PropSprite.Unpainted."""
+    texture = _textures().get(p.prop)
+    if p.id or not unconditional(p.presence) or texture is None:
+        return False
+    old = os.path.join(ROOT, "Content", *texture.split("/")) + ".png"
+    painted = os.path.join(ROOT, "Content", "Props", "Painted", texture.split("/", 1)[1] + ".png")
+    grey = _grey(painted) if texture.startswith("Props/") and os.path.exists(painted) else _grey(old)
+    return bool(grey)
+
+
 class Walk:
     """The room's floor on a grid of CELL px: where feet fit, and what's reachable from the first spawn."""
 
     def __init__(self, room: zf.Room):
         self.room = room
+        people = room.people
+        self.half_w, self.depth = FEET_HALF_W * people, FEET_D * people
         self.boxes = []
         for p in room.props:
-            if unconditional(p.presence):
+            if unconditional(p.presence) and not left_out(p):
                 self.boxes.extend(footprint_boxes(p.prop, p.x, p.y))
         for t in room.things:
             if unconditional(t.presence):
@@ -91,7 +138,7 @@ class Walk:
         self.npc_boxes = []
         for n in room.npcs:
             if unconditional(n.presence) and not n.aboard and not n.wander and not n.patrol:
-                w, h = NPC_FOOT
+                w, h = NPC_FOOT[0] * people, NPC_FOOT[1] * people
                 self.npc_boxes.append((n.x - w / 2, n.y - h, n.x + w / 2, n.y))
         ys = [p[1] for p in room.floor]
         self.y0, self.y1 = int(min(ys)), int(max(ys))
@@ -103,14 +150,15 @@ class Walk:
 
     def fits(self, x: float, y: float, boxes) -> bool:
         room = self.room
-        for px in (x - FEET_HALF_W, x + FEET_HALF_W):
-            if not zf.point_in_polygon(room.floor, px, y) or not zf.point_in_polygon(room.floor, px, y - FEET_D):
+        half_w, depth = self.half_w, self.depth
+        for px in (x - half_w, x + half_w):
+            if not zf.point_in_polygon(room.floor, px, y) or not zf.point_in_polygon(room.floor, px, y - depth):
                 return False
         for b in room.blocks:
-            if ((x - b.cx) / (b.rx + FEET_HALF_W)) ** 2 + ((y - b.cy) / (b.ry + FEET_D / 2)) ** 2 < 1:
+            if ((x - b.cx) / (b.rx + half_w)) ** 2 + ((y - b.cy) / (b.ry + depth / 2)) ** 2 < 1:
                 return False
         for (l, t, r, bb) in boxes:
-            if x + FEET_HALF_W > l and x - FEET_HALF_W < r and y > t and y - FEET_D < bb:
+            if x + half_w > l and x - half_w < r and y > t and y - depth < bb:
                 return False
         return True
 
@@ -118,7 +166,7 @@ class Walk:
         return (int(round((y - self.y0) / CELL)), int(round(x / CELL)))
 
     def flood(self, x: float, y: float) -> bool:
-        start = self.nearest_ok(x, y, 24)
+        start = self.nearest_ok(x, y, 24 * self.room.people)
         if start is None:
             return False
         q = deque([start])
@@ -185,6 +233,9 @@ def check_zone(z: zf.Zone, zones: Dict[str, zf.Zone], P: Problems) -> None:
 
     for r in z.rooms:
         where = f"{where_z} [room {r.id}]"
+        # People-sized distances grow with the room's people.
+        size = r.people
+        edge_exit = zf.EDGE_EXIT * size
         problem = zf.polygon_problem(r.floor)
         if problem:
             P.error(where, problem)
@@ -294,16 +345,13 @@ def check_zone(z: zf.Zone, zones: Dict[str, zf.Zone], P: Problems) -> None:
         # Nothing in an edge exit.
         sides = {e.side for e in r.exits}
         for o in list(r.spawns) + [n for n in r.npcs if not n.aboard] + list(r.things) + list(r.camp):
-            if ("west" in sides and o.x < zf.EDGE_EXIT) or ("east" in sides and o.x > r.width - zf.EDGE_EXIT):
+            if ("west" in sides and o.x < edge_exit) or ("east" in sides and o.x > r.width - edge_exit):
                 P.error(f"{where} line {o.line}", f"{getattr(o, 'id', None) or o.name} stands in an edge exit")
 
         # Standing somewhere they could.
         walk = Walk(r)
         everything = walk.boxes
         for o in list(r.spawns) + [n for n in r.npcs if not n.aboard] + list(r.camp):
-            own = []
-            if isinstance(o, zf.Npc):
-                own = [(o.x - NPC_FOOT[0] / 2, o.y - NPC_FOOT[1], o.x + NPC_FOOT[0] / 2, o.y)]
             if not walk.fits(o.x, o.y, everything):
                 name = getattr(o, "id", None) or o.name
                 P.error(f"{where} line {o.line}", f"{name} at {o.x:g} {o.y:g} isn't standing on clear floor")
@@ -319,7 +367,7 @@ def check_zone(z: zf.Zone, zones: Dict[str, zf.Zone], P: Problems) -> None:
             # One of the cast in two places at two points in the story (Crane at court, then in the hall)
             # is one person, so never beside themselves.
             same_person = a.cast and a.cast == b.cast and not unconditional(a.presence) and not unconditional(b.presence)
-            if b.x - a.x < 80 and not same_person and not (a.presence.when and a.presence.when == b.presence.unless) \
+            if b.x - a.x < 80 * size and not same_person and not (a.presence.when and a.presence.when == b.presence.unless) \
                     and not (a.presence.unless and a.presence.unless == b.presence.when):
                 P.warn(where, f"{a.id} and {b.id} are only {b.x - a.x:g} px apart")
         if len(r.life) < 3:
@@ -335,31 +383,31 @@ def check_zone(z: zf.Zone, zones: Dict[str, zf.Zone], P: Problems) -> None:
             P.error(f"{where} line {line}", f"{what} can't be walked to from spawn {first.name}")
 
         for s in r.spawns:
-            if not walk.reach(s.x, s.y, 24):
+            if not walk.reach(s.x, s.y, 24 * size):
                 unreachable(f"spawn {s.name}", s.line)
         for t in r.triggers:
             if not walk.reach_box(t.x0, t.x1, t.y0, t.y1):
                 unreachable(f"trigger {t.id}", t.line)
         for d in r.doors:
-            foot = r.back_edge_at(d.x) + FEET_D + 4
-            if not walk.reach(d.x, foot, DOOR_REACH):
+            foot = r.back_edge_at(d.x) + (FEET_D + 4) * size
+            if not walk.reach(d.x, foot, DOOR_REACH * size):
                 unreachable(f"door {d.id}'s foot", d.line)
         for e in r.exits:
             if e.side == "west":
-                ok = walk.reach_box(0, zf.EDGE_EXIT)
+                ok = walk.reach_box(0, edge_exit)
             elif e.side == "east":
-                ok = walk.reach_box(r.width - zf.EDGE_EXIT, r.width)
+                ok = walk.reach_box(r.width - edge_exit, r.width)
             else:
-                ok = walk.reach_box(e.x - 60, e.x + 60)
+                ok = walk.reach_box(e.x - 60 * size, e.x + 60 * size)
             if not ok:
                 unreachable(f"exit {e.id}", e.line)
         for n in r.npcs:
             if n.aboard:
                 continue
-            if not walk.reach(n.x, n.y, TALK_REACH):
+            if not walk.reach(n.x, n.y, TALK_REACH * size):
                 unreachable(f"npc {n.id}", n.line)
         for t in r.things:
-            if not walk.reach(t.x, t.y, SIGN_REACH if t.kind == "sign" else USE_REACH):
+            if not walk.reach(t.x, t.y, (SIGN_REACH if t.kind == "sign" else USE_REACH) * size):
                 unreachable(f"{t.kind} {t.id}", t.line)
 
 

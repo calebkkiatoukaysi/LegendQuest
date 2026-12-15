@@ -12,7 +12,8 @@ The format
 ==========
 
 Every coordinate is in canvas pixels: a room is ``width`` across (a multiple of 64, from 1600 to
-4800) and 900 tall, and the game divides everything by ``RoomScale`` (4) once, on loading. A ``;``
+4800) and 900 tall, and the game divides everything by ``RoomScale`` (4) times the room's ``people``
+(1 unless it says) once, on loading. A ``;``
 outside double quotes starts a comment. Blank lines are ignored, and every line is trimmed (so a
 Windows line ending is fine). The files are UTF-8 and the tools write them with CRLF endings.
 
@@ -38,6 +39,8 @@ objects (``width`` has to come before anything with a position)::
     name = The Harbourside
     kind = street                 ; street (default) or interior: no sky, far layer or parallax
     width = 3200                  ; a multiple of 64, 1600 to 4800
+    people = 1.5                  ; optional, default 1: people drawn this many times bigger than the
+                                  ;   painting's scale. Before the floor, blocks and fight. See below
     paint = docks/harbourside     ; optional, default <zone>/<room>: Content/Rooms/<paint>/
     dark = yes                    ; optional, default no
     ambient = 0.35                ; a dark room's light level, 0 to 1 (only, and always, when dark)
@@ -55,6 +58,13 @@ objects (``width`` has to come before anything with a position)::
 
 ``row`` and ``detail`` characters can be anything but a space, ``;``, ``·`` and ``"``; ``.`` is an
 empty cell, which only ``detail`` may have. Every room needs a floor and a tile strip.
+
+``people`` keeps the file as it is: every position stays in the painting's canvas pixels, and the
+painting looks the same. The game shows the room zoomed in that much more (4 times ``people`` screen
+pixels per world pixel, which has to be whole: 1, 1.25, 1.5, 1.75 or 2) with its painting drawn that
+much smaller in the world, so the people, their reach, spacing and speed come out bigger next to it.
+The interiors use 1.5. These tools check people-sized distances (feet, reaches, the edge exits) that
+many times bigger in canvas pixels.
 
 Its objects, in any order (the writer groups them by kind, keeping the order within a kind)::
 
@@ -84,7 +94,7 @@ needs ``why``). Fields by kind:
 
 - exit: ``id`` (default ``<room>-<side>``), ``label`` (default the target's name), ``why``,
   ``travel`` (a flag: opens the world map), ``when``, ``unless``. West and east exits trigger in the
-  48 px nearest that end of the room.
+  48 px nearest that end of the room (times the room's ``people``).
 - door: then the badge and the quoted name, in that order; then ``id`` (default the target room or
   zone, and required for back and locked), ``why``, ``size w h``, ``when``, ``unless``. The box
   stands on the floor's back edge at x; its size defaults by badge (``DOOR_SIZES``).
@@ -122,7 +132,11 @@ TILE = 64
 """A tile in the strip, in canvas px: 16 art px at 4x."""
 MIN_WIDTH, MAX_WIDTH = 1600, 4800
 EDGE_EXIT = 48
-"""How near each end of the room an edge exit triggers."""
+"""How near each end of the room an edge exit triggers, at people = 1 (times people otherwise)."""
+ROOM_SCALE = 4
+"""Canvas pixels per world pixel at people = 1 (World/Zones/ZoneCatalog.cs, RoomScale)."""
+MAX_PEOPLE = 2
+"""The most a room's people setting can be."""
 
 KINDS = ("street", "interior")
 SIDES = ("west", "east", "up", "down")
@@ -143,8 +157,8 @@ DEFAULT_DOOR_SIZE = (120, 200)
 
 ZONE_SETTINGS = ("id", "name", "world", "music", "region", "danger")
 ZONE_REQUIRED = ("id", "name", "music")
-ROOM_SETTINGS = ("name", "kind", "width", "paint", "dark", "ambient", "tint", "floor", "block", "fight",
-                 "tiles", "tiletop", "legend", "row", "detail", "legacy")
+ROOM_SETTINGS = ("name", "kind", "width", "people", "paint", "dark", "ambient", "tint", "floor", "block",
+                 "fight", "tiles", "tiletop", "legend", "row", "detail", "legacy")
 ROOM_MULTI = ("block", "legend", "row", "detail", "legacy")
 OBJECT_KINDS = ("scenery", "life", "exit", "door", "spawn", "npc", "prop", "chest", "sign", "lever",
                 "waypoint", "trigger", "scene", "camp", "light", "when")
@@ -359,6 +373,7 @@ class Room:
     name: str = ""
     kind: str = "street"
     width: int = 0
+    people: float = 1
     paint: Optional[str] = None
     dark: bool = False
     ambient: Optional[float] = None
@@ -838,6 +853,14 @@ class _RoomReader:
             if w % TILE or w < MIN_WIDTH or w > MAX_WIDTH:
                 raise line.fail(f"width has to be a multiple of {TILE} from {MIN_WIDTH} to {MAX_WIDTH}, not {value}")
             r.width = w
+        elif key == "people":
+            if r.floor or r.blocks or r.fight:
+                raise line.fail("people has to come before the floor, blocks and fight")
+            n = _number(line, value, "people")
+            if n < 1 or n > MAX_PEOPLE or (n * ROOM_SCALE) != math.floor(n * ROOM_SCALE):
+                raise line.fail(f"people has to be from 1 to {MAX_PEOPLE} with {ROOM_SCALE} times it a whole number "
+                                f"(1, 1.25, 1.5, 1.75 or 2), not {value}")
+            r.people = n
         elif key == "paint":
             r.paint = _word(line, value, "paint")
         elif key == "dark":
@@ -1433,6 +1456,8 @@ def write_room(zone: Zone, r: Room) -> List[str]:
     out.append(f"name = {r.name}")
     out.append(f"kind = {r.kind}")
     out.append(f"width = {r.width}")
+    if r.people != 1:
+        out.append(f"people = {_fmt(r.people)}")
     if r.paint and r.paint != f"{zone.id}/{r.id}":
         out.append(f"paint = {r.paint}")
     if r.dark:
