@@ -700,6 +700,11 @@ public partial class LegendQuestGame
                 talk?.ProofAdvance();
                 return null;
 
+            // Corra's first line fades to the pier fire. Skip the fade like Escape so the steps below stay on time.
+            case 364:
+                talk?.ProofSkip();
+                return null;
+
             case 398:
                 talk?.ProofFinishLine();
                 return null;
