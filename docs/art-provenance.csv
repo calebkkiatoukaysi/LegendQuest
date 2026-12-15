@@ -56,7 +56,7 @@ Content/Creatures/thornmother.png,creature,chatgpt,tools/pixel/cut_creature.py,y
 Content/Creatures/vault-construct.png,creature,chatgpt,tools/pixel/cut_creature.py,yes,"plan: docs/sprites-for-ChatGPT.md §11, Story/13 §7 recipe",no
 Content/Items/icons.png,item,chatgpt,chatgpt,yes,Cut from tools/source/workshop-item-icons.png,no
 Content/Items/slots.png,ui,code,tools/generate_items.py,no,drawn procedurally; Story/15 §4 item icons: not listed,no
-Content/Paintings/bolts.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
+Content/Paintings/bolts.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/pier-storm-effects.png,no
 Content/Paintings/glint.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
 Content/Paintings/lantern.png,painting,chatgpt,tools/generate_paintings.py,no,sampled and recoloured from the title pictures in tools/source; Story/15 §9: not listed,no
 Content/Paintings/pier-memory-pier.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
@@ -72,7 +72,7 @@ Content/Paintings/red-moon-moon.png,painting,chatgpt,tools/generate_paintings.py
 Content/Paintings/red-moon-shore.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/red-moon-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/sigil.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/sigil.png,no
-Content/Paintings/weather.png,painting,code,tools/generate_paintings.py,no,drawn procedurally; Story/15 §9: not listed,yes
+Content/Paintings/weather.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/pier-storm-effects.png,no
 Content/Paperdoll/Small/armour-chain-shirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
 Content/Paperdoll/Small/armour-chain.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
 Content/Paperdoll/Small/armour-hide.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
@@ -971,3 +971,4 @@ tools/source/barrow-vault-quarry-props.png,prop,chatgpt,chatgpt,yes,Original six
 tools/source/workshop-story-props.png,prop,chatgpt,chatgpt,yes,Story prop painting,no
 tools/source/pixel/paintings/red-moon-headland.png,painting,chatgpt,chatgpt,yes,Red moon memory painting,no
 tools/source/pixel/paintings/sigil.png,painting,chatgpt,chatgpt,yes,Red moon memory painting,no
+tools/source/pixel/paintings/pier-storm-effects.png,painting,chatgpt,chatgpt,yes,Pier memory weather painting,no

@@ -4112,9 +4112,9 @@ Content/Paintings/red-moon-shore.png - built by tools/generate_paintings.py from
 
 Content/Paintings/red-moon-headland.png - painted foreground or effect cut from tools/source/pixel/paintings/red-moon-headland.png for the animated red moon memory.
 
-Content/Paintings/weather.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a white flash and the near and far raindrops for the storm, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/weather.png - painted storm effects cut from tools/source/pixel/paintings/pier-storm-effects.png for the pier memory.
 
-Content/Paintings/bolts.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, two lightning bolts, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/bolts.png - painted storm effects cut from tools/source/pixel/paintings/pier-storm-effects.png for the pier memory.
 
 Content/Paintings/sigil.png - painted foreground or effect cut from tools/source/pixel/paintings/sigil.png for the animated red moon memory.
 
@@ -9592,3 +9592,4 @@ tools/source/workshop-story-props.png - original vault stair, road obstacle, qua
 tools/source/pixel/paintings/red-moon-headland.png - original painting for the red moon memory.
 
 tools/source/pixel/paintings/sigil.png - original painting for the red moon memory.
+tools/source/pixel/paintings/pier-storm-effects.png - painted lightning forks and near and far raindrops.
