@@ -124,8 +124,8 @@ public partial class LegendQuestGame : Game
         PeopleArt.LoadContent(Services, GraphicsDevice);
         PartCatalog.LoadContent(Services, GraphicsDevice);
         RegisterCrowds();
-        // The Sprites part only needs the figures on its sheets, built on demand.
-        if (ProofDirectory is null || ProofLast != ProofStage.Sprites) PartCatalog.Prewarm();
+        // These proof galleries load only the art they render.
+        if (ProofDirectory is null || ProofLast is not (ProofStage.Sprites or ProofStage.Paintings)) PartCatalog.Prewarm();
         _audio.LoadContent(Content);
         _cursor.LoadContent(Content);
         _canvas.LoadContent(GraphicsDevice);

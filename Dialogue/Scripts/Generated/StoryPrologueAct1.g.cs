@@ -84,11 +84,13 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "corra", Line = "My only child jumps off a pier for you, and I've one dry blanket. You'll share it.",
-                Cues = new[] { StageCue.Backdrop("pier-fire") },
+                Cues = new[] { StageCue.Fade("out", "0.45"), StageCue.Backdrop("pier-fire"), StageCue.Fade("in", "0.65") },
+                Painting = "pier-fire",
             },
             new()
             {
                 Speaker = "corra", Line = "Well. Now you've got each other.",
+                Painting = "pier-fire",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "{sb} never once let me quit.", Effects = new[] { DialogueEffect.Add("bond", 5) }, Next = "quit" },
@@ -101,18 +103,21 @@ public static class StoryPrologueAct1
                 Id = "quit", Speaker = Speakers.Narrator,
                 Line = "Eight years of it. Out at the lines before light in every weather, with {sb} two steps ahead and shouting.",
                 Next = "moon",
+                Painting = "pier-fire",
             },
             new()
             {
                 Id = "more", Speaker = Speakers.Narrator,
                 Line = "Eight years of it. {sb} on the pier at dusk, counting the lord's ships going out with the cove's herring.",
                 Next = "moon",
+                Painting = "pier-fire",
             },
             new()
             {
                 Id = "laugh", Speaker = Speakers.Narrator,
                 Line = "Eight years of it. Hungry winters, and {sb} doing the reeve's walk down the landing until your ribs hurt.",
                 Next = "moon",
+                Painting = "pier-fire",
             },
             new()
             {
@@ -344,8 +349,14 @@ public static class StoryPrologueAct1
             {
                 Id = "hale", Speaker = Speakers.Narrator, Line = "Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.",
                 Effects = new[] { DialogueEffect.Set("grell-gone") },
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("docks-watch"), StageCue.Fade("in", "0.55") },
+                Painting = "docks-watch",
             },
-            new() { Speaker = "hale", Line = "Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?" },
+            new()
+            {
+                Speaker = "hale", Line = "Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45"), StageCue.Anim("hale", "talk-open") },
+            },
             new() { Speaker = Origins.You, Line = "{name}. And {sb}. We came in on the Gull's Wager." },
             new()
             {
@@ -544,12 +555,20 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "sera", Line = "If we break it, the rot goes into the stream all at once. Everything downstream drinks it.",
-                Cues = new[] { StageCue.Anim("sera", "kneel") },
+                Cues = new[]
+                {
+                    StageCue.Anim("sera", "kneel"),
+                    StageCue.Fade("out", "0.35"),
+                    StageCue.Backdrop("heart-of-thorns"),
+                    StageCue.Fade("in", "0.55"),
+                },
+                Painting = "heart-of-thorns",
             },
-            new() { Speaker = "sera", Line = "If I draw it out slowly, it takes two days. Maybe three." },
+            new() { Speaker = "sera", Line = "If I draw it out slowly, it takes two days. Maybe three.", Painting = "heart-of-thorns" },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "Two days of wolves eating woodcutters. Break it now and clean the stream after.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
                 Options = new DialogueOption[]
                 {
                     new()
@@ -778,8 +797,17 @@ public static class StoryPrologueAct1
         Id = "a1-c3-02-raid-after", Map = "thornbridge",
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = Speakers.Narrator, Line = "The Watch comes out of the gate as the last of the Hollowed falls." },
-            new() { Speaker = Origins.SoulBound, Expression = "angry", Line = "You stood on your wall and watched." },
+            new()
+            {
+                Speaker = Speakers.Narrator, Line = "The Watch comes out of the gate as the last of the Hollowed falls.",
+                Cues = new[] { StageCue.Fade("out", "0.4"), StageCue.Backdrop("thornbridge-after"), StageCue.Fade("in", "0.65") },
+                Painting = "thornbridge-after",
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Expression = "angry", Line = "You stood on your wall and watched.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
+            },
             new() { Speaker = "brisk", Line = "We had orders—" },
             new()
             {
@@ -839,9 +867,15 @@ public static class StoryPrologueAct1
             {
                 Speaker = "elara",
                 Line = "Three nights ago someone took the Sunheart out of the Old Crown Vault. Nobody outside this booth knows. Without it the ward-walls are only walls.",
+                Cues = new[] { StageCue.Fade("out", "0.4"), StageCue.Backdrop("sunheart-theft"), StageCue.Fade("in", "0.65") },
+                Painting = "sunheart-theft",
             },
-            new() { Speaker = Origins.SoulBound, Line = "Why us? You've got guards." },
-            new() { Speaker = "elara", Line = "I've got guards. I don't know which of them took it." },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "Why us? You've got guards.",
+                Cues = new[] { StageCue.Fade("out", "0.3"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.45") },
+            },
+            new() { Speaker = "elara", Line = "I've got guards. I don't know which of them took it.", Cues = new[] { StageCue.Anim("elara", "talk-open") } },
             new()
             {
                 Speaker = Origins.SoulBound,
@@ -1093,10 +1127,13 @@ public static class StoryPrologueAct1
             new()
             {
                 Speaker = "brannock", Line = "I held the inner gate there in the last war. Six days, forty men, waiting on a relief everyone swore was coming.",
+                Cues = new[] { StageCue.Fade("out", "0.45"), StageCue.Backdrop("greywatch-vigil"), StageCue.Fade("in", "0.7") },
+                Painting = "greywatch-vigil",
             },
             new()
             {
                 Speaker = "brannock", Line = "The gate held. The men didn't.",
+                Painting = "greywatch-vigil",
                 Options = new DialogueOption[]
                 {
                     new()
@@ -1108,16 +1145,23 @@ public static class StoryPrologueAct1
                     new() { Text = "(Let {sb} answer.)", Next = "sb" },
                 },
             },
-            new() { Id = "again", Speaker = "brannock", Line = "Again. You say it like there's a way to make sure.", Next = "join" },
+            new()
+            {
+                Id = "again", Speaker = "brannock", Line = "Again. You say it like there's a way to make sure.",
+                Next = "join",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.55"), StageCue.Anim("brannock", "sigh") },
+            },
             new()
             {
                 Id = "manage", Speaker = "brannock", Expression = "angry", Line = "Like hell you will.",
                 Effects = new[] { DialogueEffect.Add("affinity-brannock", 2) }, Next = "join",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.55") },
             },
             new()
             {
                 Id = "sb", Speaker = Origins.SoulBound,
                 Line = "You lost them because someone above you wouldn't send enough. Come with us. We'll bring enough.",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("off"), StageCue.Fade("in", "0.55") },
             },
             new()
             {
@@ -1145,55 +1189,73 @@ public static class StoryPrologueAct1
         Id = "a1-c4-gate", Map = "questeria", Needs = new[] { "a1-c4" }, Unless = new[] { "a1-c4-gate" },
         Nodes = new DialogueNode[]
         {
-            new() { Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford." },
-            new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little." },
+            new()
+            {
+                Speaker = Speakers.Narrator, Line = "Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.",
+                Cues = new[] { StageCue.Fade("out", "0.5"), StageCue.Backdrop("east-gate-dawn"), StageCue.Fade("in", "0.8") },
+                Painting = "east-gate-dawn",
+            },
+            new() { Speaker = "brannock", Line = "Told you. Not sober. Not even a little.", Painting = "east-gate-dawn" },
             new()
             {
                 Speaker = "brannock", Direction = "to you",
                 Line = "Your friend's been up since before the drivers. Counting those wagons like they're {sb_their} own.",
                 Conditions = new[] { DialogueCondition.Is("brannock-wary-sb") },
+                Painting = "east-gate-dawn",
             },
-            new() { Speaker = "kael", Line = "Arrows, boots and salt pork. Half the Watch went up this road a month ago, and nobody's said what for." },
+            new()
+            {
+                Speaker = "kael", Line = "Arrows, boots and salt pork. Half the Watch went up this road a month ago, and nobody's said what for.",
+                Painting = "east-gate-dawn",
+            },
             new()
             {
                 Speaker = "mira",
                 Line = "For my teacher's army. It comes through Greywatch Pass, and one commander's report decides whether the king believes it.",
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = "sera", Line = "The stream under the quarry still runs black. I'm coming back for it.",
                 Conditions = new[] { DialogueCondition.Is("crystal-shattered") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = "sera", Line = "The quarry's quiet. The reach can spare me for one road.",
                 Conditions = new[] { DialogueCondition.Is("crystal-purified") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Speakers.Narrator,
                 Line = "A knot of refugees has come round from the Thornbridge camp to see the wagons loaded. They're saying {sb}'s name.",
                 Conditions = new[] { DialogueCondition.Is("sb-crowd-loved") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Speakers.Narrator,
                 Line = "Hedda has brought Lise round from the Thornbridge camp to see the wagons loaded. Lise waves with both arms.",
                 Conditions = new[] { DialogueCondition.Not("sb-crowd-loved") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "\"Then show me,\" the king said. All right. We'll show him.",
                 Conditions = new[] { DialogueCondition.Is("mc-backed-sb-court") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Origins.SoulBound, Line = "One report in Aldric's own hand, and the king calls his banners. He said it in front of everyone.",
                 Conditions = new[] { DialogueCondition.Not("mc-backed-sb-court") },
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Origins.SoulBound, Expression = "smile", Line = "Somebody up at that pass is still waiting on a relief. This time it's coming.",
+                Painting = "east-gate-dawn",
                 Options = new DialogueOption[]
                 {
                     new() { Text = "Then let's not be late.", Effects = new[] { DialogueEffect.Add("bond", 3) }, Next = "late" },
@@ -1210,28 +1272,44 @@ public static class StoryPrologueAct1
             {
                 Id = "late", Speaker = Origins.SoulBound, Expression = "grin", Line = "Late's for relief columns. Race you to the lead wagon.",
                 Next = "wall",
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Id = "start", Speaker = Origins.SoulBound, Line = "Then we bring back the report and make him send the rest. Fine. A start.",
                 Next = "wall",
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Id = "tighter", Speaker = Origins.SoulBound, Expression = "smile", Line = "You remembered. Both hands. Count my fingers if you like.",
                 Next = "wall",
+                Painting = "east-gate-dawn",
             },
-            new() { Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light." },
-            new() { Speaker = Origins.SoulBound, Line = "It'll still be there. Come on.", Next = "wall" },
+            new()
+            {
+                Id = "look", Speaker = Speakers.Narrator, Line = "Questeria shines behind you, white stone and gold in the early light.",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("east-gate-city"), StageCue.Fade("in", "0.55") },
+                Painting = "east-gate-city",
+            },
+            new()
+            {
+                Speaker = Origins.SoulBound, Line = "It'll still be there. Come on.",
+                Next = "wall",
+                Cues = new[] { StageCue.Fade("out", "0.35"), StageCue.Backdrop("east-gate-dawn"), StageCue.Fade("in", "0.55") },
+                Painting = "east-gate-dawn",
+            },
             new()
             {
                 Id = "wall", Speaker = Speakers.Narrator,
                 Line = "The drivers go on loading. On the wall above the gate, the Lord Chancellor is counting the wagons.",
+                Painting = "east-gate-dawn",
             },
             new()
             {
                 Speaker = Speakers.Chapter, Line = "End of Chapter 4  ·  The Sunheart",
                 Effects = new[] { DialogueEffect.Set("a1-c4-gate"), DialogueEffect.Objective("Finish your business in Questeria while the caravan loads") },
+                Painting = "east-gate-dawn",
             },
         },
     };

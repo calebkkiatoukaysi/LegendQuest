@@ -260,6 +260,14 @@
    "height": 196,
    "kind": "npc"
   },
+  "east-watch": {
+   "frames": 8,
+   "sheets": [
+    "moves"
+   ],
+   "height": 196,
+   "kind": "npc"
+  },
   "elara": {
    "frames": 4,
    "sheets": [

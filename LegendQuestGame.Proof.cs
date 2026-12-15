@@ -143,6 +143,7 @@ public partial class LegendQuestGame
         if (ProofLast == ProofStage.People) _proofStage = ProofStage.People;
         if (ProofLast == ProofStage.Cast) _proofStage = ProofStage.Cast;
         if (ProofLast == ProofStage.Quests) _proofStage = ProofStage.Quests;
+        if (ProofLast == ProofStage.Paintings) _proofStage = ProofStage.Paintings;
     }
 
     /// <summary>Runs the proof schedule, one drawn frame at a time.</summary>
@@ -292,6 +293,10 @@ public partial class LegendQuestGame
 
             case ProofStage.Sprites:
                 _proofPending = ProofSprites();
+                break;
+
+            case ProofStage.Paintings:
+                _proofPending = ProofPaintings();
                 break;
 
             case ProofStage.People:
@@ -696,6 +701,11 @@ public partial class LegendQuestGame
             case 362:
             case 363:
                 talk?.ProofAdvance();
+                return null;
+
+            // Corra's first line fades to the pier fire. Skip the fade like Escape so the steps below stay on time.
+            case 364:
+                talk?.ProofSkip();
                 return null;
 
             case 398:

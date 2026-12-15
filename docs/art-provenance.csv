@@ -58,7 +58,13 @@ Content/Items/icons.png,item,chatgpt,chatgpt,yes,Cut from tools/source/workshop-
 Content/Items/slots.png,ui,code,tools/generate_items.py,no,drawn procedurally; Story/15 §4 item icons: not listed,no
 Content/Paintings/bolts.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/pier-storm-effects.png,no
 Content/Paintings/glint.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/dawn-seabirds-and-glints.png,no
+Content/Paintings/docks-watch-boardwalk.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/docks-watch.png; prompt in ASSETS.md,no
+Content/Paintings/east-gate-city-view.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/east-gate-city.png; prompt in ASSETS.md,no
+Content/Paintings/east-gate-dawn-road.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/east-gate-dawn.png; prompt in ASSETS.md,no
+Content/Paintings/greywatch-vigil-gate.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/greywatch-vigil.png; prompt in ASSETS.md,no
+Content/Paintings/heart-of-thorns-crystal.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/heart-of-thorns.png; prompt in ASSETS.md,no
 Content/Paintings/lantern.png,painting,chatgpt,tools/generate_paintings.py,no,sampled and recoloured from the title pictures in tools/source; Story/15 §9: not listed,no
+Content/Paintings/pier-fire-boards.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/pier-fire.png; prompt in ASSETS.md,no
 Content/Paintings/pier-memory-pier.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/pier-memory-sea.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/pier-memory-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
@@ -73,6 +79,8 @@ Content/Paintings/red-moon-shore.png,painting,chatgpt,tools/generate_paintings.p
 Content/Paintings/red-moon-sky.png,painting,chatgpt,tools/generate_paintings.py,yes,sampled and recoloured from the title pictures in tools/source; Story/15 §9: listed,no
 Content/Paintings/sigil.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/sigil.png,no
 Content/Paintings/weather.png,painting,chatgpt,chatgpt,yes,Cut from tools/source/pixel/paintings/pier-storm-effects.png,no
+Content/Paintings/sunheart-theft-vault.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/sunheart-theft.png; prompt in ASSETS.md,no
+Content/Paintings/thornbridge-after-camp.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,no,cut from tools/source/pixel/paintings/thornbridge-after.png; prompt in ASSETS.md,no
 Content/Paperdoll/Small/armour-chain-shirt.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
 Content/Paperdoll/Small/armour-chain.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
 Content/Paperdoll/Small/armour-hide.png,character,chatgpt,tools/generate_paperdoll.py,yes,cut from the youth in tools/source/npc-townsperson.png (a ChatGPT picture); the looks it composes are asked for as parts in Story/13 and as heroes in docs/characters-for-ChatGPT.md §6,no
@@ -286,6 +294,7 @@ Content/People/seamstress.png,character,chatgpt,tools/cut_supplied.py,yes,townsf
 Content/People/smith.png,character,chatgpt,tools/cut_supplied.py,yes,"townsfolk sheet cut from tools/source/npc-*.png; plan: docs/characters-for-ChatGPT.md (npcs), Story/13 §7 recipe",no
 Content/People/trader.png,character,chatgpt,tools/cut_supplied.py,yes,"townsfolk sheet cut from tools/source/npc-*.png; plan: docs/characters-for-ChatGPT.md (npcs), Story/13 §7 recipe",no
 Content/People/traveller.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe,no
+Content/People/v2/east-watch.png,character,chatgpt,tools/pixel/cut_character.py,no,cut from tools/source/pixel/sprites-v2/npcs/east-watch.moves.png; prompt in ASSETS.md,no
 Content/People/weaver.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe,no
 Content/People/youth.png,character,chatgpt,tools/cut_supplied.py,yes,townsfolk sheet cut from tools/source/npc-*.png; plan: Story/13 §7 recipe,no
 Content/Portraits/aldric.png,portrait,chatgpt,tools/pixel/portrait_kit.py,yes,converted from tools/source/pixel/portraits/aldric; docs/pixel-art-portraits/ALL-PORTRAITS-for-ChatGPT.md: listed,no
