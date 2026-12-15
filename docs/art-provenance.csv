@@ -460,7 +460,7 @@ Content/Props/Painted/lamp.png,prop,code,tools/rooms/paint_props.py,yes,painted 
 Content/Props/Painted/lantern-hanging.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/lantern-post.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/lantern-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/lever.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/Painted/log.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/mast.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/mushrooms-pale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -482,7 +482,7 @@ Content/Props/Painted/relic-case.png,prop,code,tools/rooms/paint_props.py,yes,pa
 Content/Props/Painted/relic-shelf.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/rocks-mossy.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/rocks.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/root-wall.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/root-wall.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/Painted/rope-coil.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/rope-posts.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/round-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -524,7 +524,7 @@ Content/Props/Painted/urn.png,prop,code,tools/rooms/paint_props.py,yes,painted p
 Content/Props/Painted/utensil-rack.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/vault-brazier.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/vault-chest.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/vault-lever.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/vault-lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/Painted/vault-sconce.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/vault-stair-shut.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/vault-stair.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -680,7 +680,7 @@ Content/Props/lamp.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/sou
 Content/Props/lantern-hanging.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/lantern-post.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/lantern-small.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed,no
-Content/Props/lever.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/light-shaft.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/log.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/mast.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -711,7 +711,7 @@ Content/Props/relic-case.png,prop,code,tools/generate_vault.py,yes,drawn procedu
 Content/Props/relic-shelf.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/rocks-mossy.png,prop,chatgpt,tools/generate_world.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed,no
 Content/Props/rocks.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed,no
-Content/Props/root-wall.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/root-wall.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/rope-coil.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/rope-posts.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/round-table.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
@@ -778,7 +778,7 @@ Content/Props/utensil-rack.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from t
 Content/Props/vault-brazier.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/vault-chest.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/vault-door.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/vault-lever.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/vault-lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/vault-sconce.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/vault-stair-shut.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/vault-stair.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -967,3 +967,4 @@ Content/panel.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 
 Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; no brief asks for it,no
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
 tools/source/workshop-item-icons.png,item,chatgpt,chatgpt,yes,Shop and bag item painting,no
+tools/source/barrow-vault-quarry-props.png,prop,chatgpt,chatgpt,yes,Original six-frame workshop prop painting,no
