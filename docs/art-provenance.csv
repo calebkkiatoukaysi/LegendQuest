@@ -968,4 +968,4 @@ Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; 
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
 tools/source/pixel/sprites-v2/looks/look-chain-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised bare hand pose for skin customization,no
 tools/source/pixel/sprites-v2/looks/look-robe-male.moves.png,character,chatgpt,chatgpt,yes,Revised bare hand pose for skin customization,no
-tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised bare hand pose for skin customization,no
+tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised victory and release hands for skin customization,no

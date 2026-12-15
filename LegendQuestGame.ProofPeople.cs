@@ -180,14 +180,14 @@ public partial class LegendQuestGame
             var hands = new List<Cell>();
             foreach (int tint in new[] { 0, 8 })
             {
-                foreach (var pose in new[] { ("chain-mail", "cheer"), ("mage-robes", "walk"), ("mage-robes", "cheer") })
+                foreach (var pose in new[] { ("chain-mail", "cheer"), ("mage-robes", "walk"), ("mage-robes", "cheer"), ("mage-robes", "loose-bow") })
                 {
                     bool walking = pose.Item2 == "walk";
                     PartyMember who = Hero(Origins.You, ClassId.Fighter, Ancestry.Human, "face-m03", "hair-03", tint, 2, 3);
                     who.Equip(pose.Item1, EquipmentSlot.Body);
                     who.Equip(walking ? "quarterstaff" : "longbow", EquipmentSlot.MainHand);
-                    float x = (hands.Count % 3 + 0.5f) * ScreenWidth / (3f * Zoom);
-                    float y = (hands.Count / 3 + 1) * row - 12f;
+                    float x = (hands.Count % 4 + 0.5f) * ScreenWidth / (4f * Zoom);
+                    float y = (hands.Count / 4 + 1) * row - 12f;
                     hands.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who), WeaponKind = walking ? "staff" : "bow" },
                         pose.Item2, walking ? 0.62f : 0.3f, false, $"{pose.Item1} {pose.Item2}", new Vector2(x, y)));
                 }
