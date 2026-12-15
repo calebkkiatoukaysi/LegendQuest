@@ -8,6 +8,7 @@ using Microsoft.Xna.Framework.Input;
 using LegendQuest.Audio;
 using LegendQuest.Characters;
 using LegendQuest.Collisions;
+using LegendQuest.Combat;
 using LegendQuest.Components;
 using LegendQuest.Components.Realtime;
 using LegendQuest.Save;
@@ -175,7 +176,7 @@ public partial class ExploreScreen : GameScreen
     /// <summary>This zone's id, so the proof run and the zone map can tell zone screens apart.</summary>
     internal string ZoneId => _zone.Id;
 
-    /// <summary>Loads the room and its NPCs, places the party from the save, and starts the zone music.</summary>
+    /// <summary>Loads the room and its NPCs (and the fight art if a fight can start here), places the party from the save, and starts the zone music.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -195,6 +196,9 @@ public partial class ExploreScreen : GameScreen
         _indicators.LoadContent(_content);
         LoadTutorial();
 
+        // A zone with fights loads their art now, behind the loading screen, not as the first fight starts.
+        if (HasFights()) LoadCombat();
+
         // Party sprites are baked from the paperdoll, each with their look and gear.
         _paperdoll.LoadContent(_content);
         for (int i = 0; i < _walkers.Count; i++) DressWalker(_walkers[i], _game.Party[i]);
@@ -207,6 +211,10 @@ public partial class ExploreScreen : GameScreen
 
         _audio.PlaySong(_zone.Music);
     }
+
+    /// <summary>Whether a fight can start in this zone: one of its rooms holds a story fight's foes or a field.</summary>
+    private bool HasFights() =>
+        EncounterCatalog.FightRooms().Concat(EncounterCatalog.FieldRooms()).Any(room => _zone.Rooms.Contains(room));
 
     /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the baked sheets and the strip's pixel.</summary>
     public override void Unload()
