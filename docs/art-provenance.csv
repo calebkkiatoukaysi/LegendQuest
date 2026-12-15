@@ -391,9 +391,9 @@ Content/Props/Painted/barrel.png,prop,code,tools/rooms/paint_props.py,yes,painte
 Content/Props/Painted/bed.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/bedroll.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/bench.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/black-crystal-purified.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/black-crystal-shattered.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/black-crystal.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/black-crystal-purified.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/Painted/black-crystal-shattered.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/Painted/black-crystal.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/Painted/blossom-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/bollard.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/bones.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -429,7 +429,7 @@ Content/Props/Painted/cypress.png,prop,code,tools/rooms/paint_props.py,yes,paint
 Content/Props/Painted/dart-trap.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/dead-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/desk.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/fallen-tree.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/fallen-tree.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/Painted/fence-wood-post.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/fence-wood.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/fern.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -461,7 +461,7 @@ Content/Props/Painted/lantern-hanging.png,prop,code,tools/rooms/paint_props.py,y
 Content/Props/Painted/lantern-post.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/lantern-small.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
-Content/Props/Painted/log.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/log.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/Painted/mast.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/mushrooms-pale.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/mushrooms.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -490,7 +490,7 @@ Content/Props/Painted/royal-desk.png,prop,code,tools/rooms/paint_props.py,yes,pa
 Content/Props/Painted/rubble-heap.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/sack-pile.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/sacks.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/sapper-hole.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/sapper-hole.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/Painted/satchel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/sconce.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/ship-wheel.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -526,8 +526,8 @@ Content/Props/Painted/vault-brazier.png,prop,code,tools/rooms/paint_props.py,yes
 Content/Props/Painted/vault-chest.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/vault-lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/Painted/vault-sconce.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/vault-stair-shut.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
-Content/Props/Painted/vault-stair.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
+Content/Props/Painted/vault-stair-shut.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/Painted/vault-stair.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/Painted/war-table.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/wardrobe.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
 Content/Props/Painted/washing-line.png,prop,code,tools/rooms/paint_props.py,yes,painted procedurally; Story/15 props: listed,yes
@@ -555,9 +555,9 @@ Content/Props/bedroll.png,prop,code,tools/generate_world.py,yes,drawn procedural
 Content/Props/bench-iron.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed,no
 Content/Props/bench-plain.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed,no
 Content/Props/bench.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
-Content/Props/black-crystal-purified.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/black-crystal-shattered.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/black-crystal.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/black-crystal-purified.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/black-crystal-shattered.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/black-crystal.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/blossom-tree.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-trees.png; Story/15 props: listed,no
 Content/Props/bollard.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/bones.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -607,7 +607,7 @@ Content/Props/dead-tree.png,prop,chatgpt,tools/generate_world.py,yes,cut from to
 Content/Props/desk.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/door.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/east-gate.png,prop,chatgpt,tools/generate_meadow.py,yes,cut from tools/source/questeria-grand.png; Story/15 props: listed,no
-Content/Props/fallen-tree.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/fallen-tree.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/farmhouse.png,prop,chatgpt,tools/generate_meadow.py,yes,"cut from tools/source/questeria-grand.png, tools/source/questeria-houses.png; Story/15 props: listed",no
 Content/Props/fence-iron.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed,no
 Content/Props/fence-wood-post.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -682,7 +682,7 @@ Content/Props/lantern-post.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from t
 Content/Props/lantern-small.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-1.png; Story/15 props: listed,no
 Content/Props/lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/light-shaft.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/log.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/log.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/mast.png,prop,code,tools/generate_harbour.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/mushrooms-pale.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/mushrooms.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -724,7 +724,7 @@ Content/Props/rusty-anvil-teal.png,prop,chatgpt,tools/cut_supplied.py,yes,cut fr
 Content/Props/rusty-anvil.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed,no
 Content/Props/sack-pile.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/sacks.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
-Content/Props/sapper-hole.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/sapper-hole.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/sarcophagus.png,prop,code,tools/generate_world.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/satchel.png,prop,code,tools/generate_mirewood.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/scarecrow.png,prop,code,tools/generate_meadow.py,yes,drawn procedurally; Story/15 props: listed,yes
@@ -780,8 +780,8 @@ Content/Props/vault-chest.png,prop,code,tools/generate_vault.py,yes,drawn proced
 Content/Props/vault-door.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/vault-lever.png,prop,chatgpt,chatgpt,yes,Two states cut from tools/source/barrow-vault-quarry-props.png,no
 Content/Props/vault-sconce.png,prop,code,tools/generate_vault.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/vault-stair-shut.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
-Content/Props/vault-stair.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
+Content/Props/vault-stair-shut.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
+Content/Props/vault-stair.png,prop,chatgpt,chatgpt,yes,Cut from tools/source/workshop-story-props.png,no
 Content/Props/war-table.png,prop,code,tools/generate_keep.py,yes,drawn procedurally; Story/15 props: listed,yes
 Content/Props/wardrobe.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-props-2.png; Story/15 props: listed,no
 Content/Props/warehouse-pink.png,prop,chatgpt,tools/cut_supplied.py,yes,cut from tools/source/questeria-houses.png; Story/15 props: listed,no
@@ -968,3 +968,4 @@ Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; 
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
 tools/source/workshop-item-icons.png,item,chatgpt,chatgpt,yes,Shop and bag item painting,no
 tools/source/barrow-vault-quarry-props.png,prop,chatgpt,chatgpt,yes,Original six-frame workshop prop painting,no
+tools/source/workshop-story-props.png,prop,chatgpt,chatgpt,yes,Story prop painting,no

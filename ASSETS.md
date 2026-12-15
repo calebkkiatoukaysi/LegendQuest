@@ -4146,9 +4146,9 @@ Content/Props/royal-desk.png - a placeholder: a flat grey stand-in written by to
 
 Content/Props/wine-table.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a little marble table with a decanter of wine and two goblets, a prop, drawn procedurally by tools/generate_keep.py, released under public domain
 
-Content/Props/vault-stair-shut.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the stair down to the Old Crown Vault in Questeria's terrace with its iron gate locked, a prop, drawn procedurally by tools/generate_keep.py, released under public domain
+Content/Props/vault-stair-shut.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
-Content/Props/vault-stair.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the stair down to the Old Crown Vault with its gate standing open, a prop, drawn procedurally by tools/generate_keep.py, released under public domain
+Content/Props/vault-stair.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
 Content/Props/tankard-table.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, an oak tavern table with tankards on it, one knocked over, and a candle, a prop, drawn procedurally by tools/generate_interiors.py, released under public domain
 
@@ -4184,7 +4184,7 @@ Content/Props/sun-mosaic.png - a placeholder: a flat grey stand-in written by to
 
 Content/Props/rubble-heap.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a heap of broken stone and earth where a roof came down, a prop, drawn procedurally by tools/generate_vault.py, released under public domain
 
-Content/Props/sapper-hole.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the hole the Hollowed sappers broke up through a floor, a prop, drawn procedurally by tools/generate_vault.py, released under public domain
+Content/Props/sapper-hole.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
 Content/Tiles/mirewood.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/14-background-prompts.md §5.6 asks for this tileset). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the Mirewood's floor tiles (grass, grass wilt, grass rot, leaves, leaves blackvein, gloom moss, trail, tar stream, undergrowth, undergrowth rot, cliff top, cliff face, cliff base, tuft, flowers, fern, pebbles, roots, litter, veins, tuft dead, toadstools, tar spatter, brambles, tar slick) for the room's tile strip, 64 texels a tile in the illustrated style, lit from the top left, painted procedurally by tools/rooms/paint_tiles.py with tools/rooms/paint.py, released under public domain
 
@@ -4208,11 +4208,11 @@ Content/Props/bones.png - a placeholder: a flat grey stand-in written by tools/p
 
 Content/Props/root-wall.png - two frames cut from tools/source/barrow-vault-quarry-props.png with tools/cut_supplied.py, at 1 texels per art pixel.
 
-Content/Props/black-crystal.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the black crystal spike, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
+Content/Props/black-crystal.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
-Content/Props/black-crystal-shattered.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the black crystal smashed, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
+Content/Props/black-crystal-shattered.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
-Content/Props/black-crystal-purified.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the black crystal made clean, white and gold, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
+Content/Props/black-crystal-purified.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
 Content/Props/courier-body.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the dead Doomward courier, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
 
@@ -5197,9 +5197,9 @@ Content/Props/rocks-mossy.png - built by tools/generate_world.py from tools/sour
 
 Content/Props/urn-blue.png - built by tools/generate_world.py from tools/source/questeria-props-2.png: a blue funerary urn in the barrow, a prop, keyed off its backdrop and sampled down; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Props/log.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a fallen log by the road, drawn procedurally by tools/generate_world.py, released under public domain
+Content/Props/log.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
-Content/Props/fallen-tree.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a tree down across the road, drawn procedurally by tools/generate_world.py, released under public domain
+Content/Props/fallen-tree.png - cut from tools/source/workshop-story-props.png with tools/cut_supplied.py.
 
 Content/Props/mushrooms.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, red toadstools, drawn procedurally by tools/generate_world.py, released under public domain
 
@@ -9588,3 +9588,4 @@ tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png - supplied b
 
 tools/source/workshop-item-icons.png - original shop and inventory painting, seven rows of seven items.
 tools/source/barrow-vault-quarry-props.png - original painted barrow and Crown lever states and tangled and parted quarry roots.
+tools/source/workshop-story-props.png - original vault stair, road obstacle, quarry crystal and sapper tunnel painting.
