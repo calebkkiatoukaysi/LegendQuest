@@ -991,3 +991,5 @@ tools/source/pixel/sprites-v2/looks/look-robe-male.moves.png,character,chatgpt,c
 tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised victory and release hands for skin customization,no
 tools/source/pixel/sprites-v2/looks/look-padded-female.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with a clear drawing hand for the padded armour bow animation,no
 tools/source/pixel/sprites-v2/looks/look-padded-male.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with a clear drawing hand for the padded armour bow animation,no
+tools/source/pixel/sprites-v2/looks/look-chain-shirt-female.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with the drawing hand clear of the chin,no
+tools/source/pixel/sprites-v2/looks/look-robe-female.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with the drawing hand clear of the chin,no
