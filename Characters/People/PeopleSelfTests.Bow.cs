@@ -34,6 +34,42 @@ public static partial class PeopleSelfTests
         return before == 9 && after == 10 ? null : $"a crossbow should wind up until it lets go, then strike, got {before} and {after}";
     }
 
+    private static string SkillActionFrames()
+    {
+        if (ClipLibrary.Get("skill-fighter-cleave") is null) PartCatalog.LoadAll();
+
+        var checks = new (string Skill, string Set, string Weapon, float Time, int Frame)[]
+        {
+            ("fighter-cleave", "fight", "one-hand", 0.27f, 9),
+            ("fighter-cleave", "fight", "one-hand", 0.29f, 10),
+            ("fighter-cleave", "fight", "one-hand", 0.69f, 8),
+            ("wizard-fireball", "fight", "staff", 0.72f, 9),
+            ("wizard-fireball", "fight", "staff", 0.76f, 11),
+            ("hemomancer-crimson-tide", "fight", "staff", 0.69f, 11),
+            ("rogue-shadow-dance", "fight", "dagger", 0.26f, 10),
+            ("rogue-shadow-dance", "fight", "dagger", 0.45f, 9),
+            ("rogue-shadow-dance", "fight", "dagger", 0.52f, 10),
+            ("paladin-raise-shield", "fight", "one-hand", 0.21f, 12),
+            ("lodge-ranger-rain-of-arrows", "fight-bow", "bow", 0.71f, 11),
+            ("lodge-ranger-rain-of-arrows", "fight-bow", "bow", 1.24f, 8),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.31f, 10),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.37f, 9),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.44f, 12),
+            ("lodge-ranger-volley", "fight-bow", "bow", 0.47f, 10),
+            ("lodge-ranger-hunters-mark", "fight-bow", "bow", 0.21f, 7),
+            ("wizard-fireball", "fight", "crossbow", 0.76f, 11),
+            ("paladin-raise-shield", "fight-bow", "bow", 0.21f, 8),
+        };
+        foreach (var (skill, set, weapon, time, expected) in checks)
+        {
+            Clip clip = ClipLibrary.Get("skill-" + skill);
+            if (clip is null) return $"missing clip for {skill}";
+            int? frame = WalkerSprite.ClipFrame(clip, time, set, weapon);
+            if (frame != expected) return $"{skill} at {time}s should use frame {expected}, got {frame}";
+        }
+        return null;
+    }
+
     private static string GripInWorld()
     {
         var sheet = new PeopleSheet(null, 16, new Point(32, 32), new Vector2(16, 30)) { Grips = new GripPoint?[] { new(new Point(20, 16), 0f), null } };

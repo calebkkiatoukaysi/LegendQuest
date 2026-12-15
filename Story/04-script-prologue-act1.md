@@ -69,7 +69,7 @@ The second pass of the creation screen starts with the name field empty, and won
 ! backdrop pier-memory
 NARRATOR: You were eight when a squall off the Kettle Cove reef turned your boat over.
 NARRATOR: The grown-ups on the pier were still arguing about rope when {sb} jumped in.
-! backdrop pier-fire
+! fade out 0.45 · backdrop pier-fire · fade in 0.65
 CORRA: My only child jumps off a pier for you, and I've one dry blanket. You'll share it.
 CORRA: Well. Now you've got each other.
 ?
@@ -207,7 +207,9 @@ SB (cold): That's what they always say. Only coin. Only the nets. Only a tax.
 SB (smile) [breathing out]: Right. Sorry. Old ghosts.  → hale
 #kicked NARRATOR: {sb} puts a boot on Grell's chest and shoves him off the pier. He comes up spitting.  ~ set grell-gone  → hale
 #watch SB: The Watch. Fine. Let's see what the Watch is worth here.  → hale
-#hale NARRATOR: Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.  ~ set grell-gone
+#hale ! fade out 0.3 · backdrop docks-watch · fade in 0.55
+NARRATOR: Whistles. The City Watch comes down the boardwalk at a run, Captain Hale at the front.  ~ set grell-gone
+! fade out 0.3 · backdrop off · fade in 0.45 · anim hale talk-open
 HALE: Red Gulls, the lot of them, and my lads never got their boots wet. Who are you?
 YOU: {name}. And {sb}. We came in on the Gull's Wager.
 {if gulls-talked-down} TOMAS: They asked first, Captain. Nicely. I've not heard that on this pier in years.  ~ fame +1
@@ -317,9 +319,10 @@ SB [low]: An army. Coming here. And the palace is planning a festival.  ~ object
 The game calls this `a1-c2-02-thornmother-after`, the scene the Thornmother's fight plays when it's won, and ids don't change.
 
 ```
-! anim sera kneel
+! anim sera kneel · fade out 0.35 · backdrop heart-of-thorns · fade in 0.55
 SERA: If we break it, the rot goes into the stream all at once. Everything downstream drinks it.
 SERA: If I draw it out slowly, it takes two days. Maybe three.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB: Two days of wolves eating woodcutters. Break it now and clean the stream after.
 ?
   1. Sera's way. We purify it.  ~ affinity-sera +5 · set crystal-purified  → purify
@@ -429,7 +432,9 @@ Barks in the raid:
 #### script a1-c3-02-raid-after
 
 ```
+! fade out 0.4 · backdrop thornbridge-after · fade in 0.65
 NARRATOR: The Watch comes out of the gate as the last of the Hollowed falls.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB (angry): You stood on your wall and watched.
 BRISK: We had orders—
 SB: Say "orders" one more time.
@@ -469,8 +474,11 @@ As built.
 ```
 {if !a1-c4-00} CHAPTER: Chapter 4  ·  The Sunheart
 ELARA: Sit. Don't bow, people are watching. You're the ones from Thornbridge.
+! fade out 0.4 · backdrop sunheart-theft · fade in 0.65
 ELARA: Three nights ago someone took the Sunheart out of the Old Crown Vault. Nobody outside this booth knows. Without it the ward-walls are only walls.
+! fade out 0.3 · backdrop off · fade in 0.45
 SB: Why us? You've got guards.
+! anim elara talk-open
 ELARA: I've got guards. I don't know which of them took it.
 SB: Then trade. This came off a dead Doomward courier in the Mirewood. There's an army coming, and your palace won't see us.
 ELARA [reading]: Hells. I'm keeping this. Bring the Sunheart back and I'll put you and it in front of my father myself.  ~ take courier-letter · set a1-c4-01 · objective "Find the Sunheart in the Old Crown Vault, below the Sunspire"
@@ -592,14 +600,18 @@ CRANE: Not yet.  ~ ambition +5 · set crane-contact · set a1-c4-04
 BRANNOCK: If the king sent you, tell him I'm busy. If you're buying, sit down.
 SB: Greywatch Pass. Dawn. The king says you know it.
 BRANNOCK: Greywatch.
+! fade out 0.45 · backdrop greywatch-vigil · fade in 0.7
 BRANNOCK: I held the inner gate there in the last war. Six days, forty men, waiting on a relief everyone swore was coming.
 BRANNOCK: The gate held. The men didn't.
 ?
   1. Then come and make sure it doesn't happen again.  ~ affinity-brannock +3 · set brannock-asked  → again
   2. Stay and drink, then. We'll manage.  ~ set brannock-dared  → manage
   3. (Let {sb} answer.)  → sb
+! fade out 0.35 · backdrop off · fade in 0.55 · anim brannock sigh
 #again BRANNOCK: Again. You say it like there's a way to make sure.  → join
+! fade out 0.35 · backdrop off · fade in 0.55
 #manage BRANNOCK (angry): Like hell you will.  ~ affinity-brannock +2  → join
+! fade out 0.35 · backdrop off · fade in 0.55
 #sb SB: You lost them because someone above you wouldn't send enough. Come with us. We'll bring enough.
 BRANNOCK [studying {sb}]: Careful, youngling. Every warlord I ever fought started out talking like that.  ~ set brannock-wary-sb  → join
 #join ! anim brannock stand · hold brannock arm_back brannock-shield
@@ -617,6 +629,7 @@ The end of what's built. Chapter 5's caravan isn't in the game yet, so the game 
 #### script a1-c4-gate · map `questeria` · trigger at the east gate · needs `a1-c4` · unless `a1-c4-gate`
 
 ```
+! fade out 0.5 · backdrop east-gate-dawn · fade in 0.8
 NARRATOR: Dawn. Six wagons wait outside the east gate, and the drivers are already arguing about the ford.
 BRANNOCK: Told you. Not sober. Not even a little.
 {if brannock-wary-sb} BRANNOCK [to you]: Your friend's been up since before the drivers. Counting those wagons like they're {sb_their} own.
@@ -637,7 +650,9 @@ SB (smile): Somebody up at that pass is still waiting on a relief. This time it'
 #late SB (grin): Late's for relief columns. Race you to the lead wagon.  → wall
 #start SB: Then we bring back the report and make him send the rest. Fine. A start.  → wall
 #tighter SB (smile): You remembered. Both hands. Count my fingers if you like.  → wall
+! fade out 0.35 · backdrop east-gate-city · fade in 0.55
 #look NARRATOR: Questeria shines behind you, white stone and gold in the early light.
+! fade out 0.35 · backdrop east-gate-dawn · fade in 0.55
 SB: It'll still be there. Come on.  → wall
 #wall NARRATOR: The drivers go on loading. On the wall above the gate, the Lord Chancellor is counting the wagons.
 CHAPTER: End of Chapter 4  ·  The Sunheart  ~ set a1-c4-gate · objective "Finish your business in Questeria while the caravan loads"

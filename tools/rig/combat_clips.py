@@ -585,6 +585,15 @@ def breathing():
         "cleric": (-3, -1, 7, 2.2), "wizard": (-5, -2, 13, 2.4),
         "paladin": (0, -2, -5, 2.0), "druid": (4, 1, 8, 2.3),
         "warlock": (-2, 2, 15, 2.1), "bard": (-4, -1, 10, 1.9),
+        "watchblade": (1, -3, -7, 2.0), "netcaster": (2, 6, 10, 2.4),
+        "deckhand": (7, 4, 5, 1.55), "lodgeranger": (6, 2, 5, 1.75),
+        "battlemage": (-2, 3, 11, 2.15), "ashwalker": (10, 5, -3, 1.7),
+        "bulwark": (-1, -5, -8, 2.5), "embermender": (-2, 4, 6, 2.25),
+        "lanerunner": (11, 7, 3, 1.3), "wayfarer": (3, 5, 7, 2.05),
+        "gildedknight": (-4, -4, -5, 2.35), "hemomancer": (4, 4, 12, 1.85),
+        "hivekeeper": (-1, 2, 10, 2.35), "glasswright": (-6, 0, 9, 2.45),
+        "lamplighter": (-3, 3, 8, 2.55), "crownsworn": (-2, 5, -1, 1.95),
+        "hourwarden": (-6, 2, 13, 2.8),
     }
     for job, (lean, near, far, period) in profiles.items():
         for kind in WEAPON_KINDS:

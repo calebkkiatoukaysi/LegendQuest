@@ -128,4 +128,7 @@ public enum ProofStage
 
     /// <summary>Not part of the run: the characters' own sprites (PeopleArt) as the game picks frames, the heroes recolored with their hair and heights, a standing townsperson, and the player's composed portraits (LegendQuestGame.ProofPeople). Asked for on its own (--proof &lt;dir&gt; People).</summary>
     People,
+
+    /// <summary>Renders every registered story painting twice through its animated renderer.</summary>
+    Paintings,
 }
