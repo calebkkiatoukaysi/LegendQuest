@@ -135,7 +135,7 @@ public class Paperdoll
         }
     }
 
-    /// <summary>Loads the palettes, gear tints and the lean body (which sets the layer size), and checks every layer exists for every body.</summary>
+    /// <summary>Loads the palettes, gear tints and the lean body (which sets the layer size), and the first time, checks every layer exists for every body.</summary>
     /// <remarks>Throws if a layer is missing, which means tools/generate_paperdoll.py hasn't been run since it was added.</remarks>
     /// <param name="content">Content manager. Layers are loaded through it later when needed.</param>
     public void LoadContent(ContentManager content)
@@ -148,6 +148,7 @@ public class Paperdoll
         _width = body.Width;
         _height = body.Height;
 
+        if (_layersChecked) return;
         foreach (string folder in Folders.Values)
         {
             foreach (string name in Always) Check(folder + name);
@@ -157,7 +158,11 @@ public class Paperdoll
             foreach (string name in GearSlots.Keys)
                 if (name != Cloak) Check(folder + name);
         }
+        _layersChecked = true;
     }
+
+    /// <summary>Whether every layer has been checked this run. The files don't change while the game runs, and opening them all again slowed every screen that loads a paperdoll.</summary>
+    private static bool _layersChecked;
 
     /// <summary>Bakes a look and its gear into a new sheet.</summary>
     /// <param name="device">Graphics device for the texture.</param>
