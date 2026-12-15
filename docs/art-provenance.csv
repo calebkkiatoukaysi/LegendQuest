@@ -980,3 +980,5 @@ tools/source/pixel/sprites-v2/weapons/weapons-4.png,gear,chatgpt,chatgpt,yes,Ori
 tools/source/pixel/sprites-v2/looks/look-chain-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised bare hand pose for skin customization,no
 tools/source/pixel/sprites-v2/looks/look-robe-male.moves.png,character,chatgpt,chatgpt,yes,Revised bare hand pose for skin customization,no
 tools/source/pixel/sprites-v2/looks/look-robe-male.fight-bow.png,character,chatgpt,chatgpt,yes,Revised victory and release hands for skin customization,no
+tools/source/pixel/sprites-v2/looks/look-padded-female.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with a clear drawing hand for the padded armour bow animation,no
+tools/source/pixel/sprites-v2/looks/look-padded-male.fight-bow.png,character,chatgpt,chatgpt,yes,Full draw with a clear drawing hand for the padded armour bow animation,no

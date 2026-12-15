@@ -126,6 +126,26 @@ public partial class LegendQuestGame
             }
             _sheets.Add(("heroes", line, new List<PartyMember>(heroes)));
 
+            var archers = new List<Cell>();
+            foreach (bool female in new[] { true, false })
+            {
+                foreach (int skin in new[] { 0, 11 })
+                {
+                    PartyMember who = Hero(female ? Origins.SoulBound : Origins.You, ClassId.LodgeRanger, Ancestry.Human,
+                        female ? "face-f03" : "face-m03", "hair-03", skin, 2, 3);
+                    who.Equip("padded-armour", EquipmentSlot.Body);
+                    who.Equip("longbow", EquipmentSlot.MainHand);
+                    foreach (var shot in new[] { (0.1f, "draw"), (0.3f, "full draw"), (0.4f, "loose") })
+                    {
+                        int archerIndex = archers.Count;
+                        Vector2 feet = new((archerIndex % 6 + 0.5f) * ScreenWidth / (6f * Zoom), (archerIndex / 6 + 1) * row - 12f);
+                        archers.Add(new Cell(() => new WalkerSprite { Art = ImportedArt.For(who), WeaponKind = "bow" },
+                            "auto-bow-1", shot.Item1, false, shot.Item2, feet));
+                    }
+                }
+            }
+            _sheets.Add(("padded-archers", archers, null));
+
             // Gear: each painted look (or leather when none is) with a sword and shield, a greatsword
             // and a bow, then a helmet, a Stoneborn and a Hearthling, through the fight frames.
             var gear = new List<Cell>();
