@@ -44,9 +44,8 @@ For every job:
 5. Open a pull request into `feature/workshop`. Say what changed, which checks you ran, and where the
    screenshots are. Claude reviews it, runs the checks again and merges it. Don't merge it yourself.
 
-`codex/game-art-integration-dec09` (the Dec 9 cutscenes, paintings and class animations) touches
-code that has changed a lot since then. Don't rebase it: push it as it is and open a pull request.
-Claude will merge it. Start new jobs from `origin/feature/workshop` after that.
+`codex/game-art-integration-dec09` is merged (PR #1). Start every new job from `origin/feature/workshop`.
+Don't reuse a merged branch for a new job.
 
 ## Who owns what
 
@@ -84,7 +83,7 @@ Paint on a flat key colour, save under `tools/source/`, run the cutter, look at 
 | Dialogue portraits | `tools/source/pixel/portraits/<character>/front-facing/` | `python tools/pixel/portrait_kit.py build [ids]` | `docs/pixel-art-brief.md` §4 |
 | Rooms (sky, far, mid, fore) | `tools/source/pixel/rooms/<zone>/<room>/bg-<i>.png` + `.sky/.far/.mid/.fg.png` | `python tools/rooms/cut_pixel_room.py <zone>/<room>` | `docs/pixel-art-brief.md` §7, `Story/14-background-prompts.md` |
 | Props, title, Questeria buildings | `tools/source/questeria-props-*.png` and friends | `python tools/cut_supplied.py <name>` | `Story/15-asset-prompts.md` §3 |
-| Paintings (cutscene pictures) | `tools/source/pixel/paintings/` | `python tools/pixel/cut_story_paintings.py` (on the Dec 9 branch until it's merged) | `Story/13-art-prompts.md`, `Story/Paintings.cs` |
+| Paintings (cutscene pictures) | `tools/source/pixel/paintings/` | `python tools/pixel/cut_story_paintings.py` | `Story/13-art-prompts.md`, `Story/Paintings.cs` |
 
 Notes:
 
@@ -117,20 +116,18 @@ Notes:
   `wait` and more. `Screens/CutsceneDirector.cs` plays them.
 - `--validate` checks cue verbs, actors, spawns and props, but not `backdrop` ids or `anim` clip
   names. Check those by eye in a proof run.
-- Known gaps, as of 2026-12-10. Your Dec 9 branch may already fix some of them:
+- Known gaps, as of 2026-12-15 (after the Dec 9 cutscenes and the workshop art were merged):
   - These clips have no frame and fall back to standing: `kneel`, `sit`, `lean-rail`, `hold-out`,
-    `blade-at-throat`, `bow-lowered`, `flip-coin`, `hand-on-shoulder`.
+    `blade-at-throat`, `bow-lowered`, `flip-coin`, `hand-on-shoulder`. `sigh` and `talk-open` show
+    the talk frame.
   - `slump` shows the lying-down frame. `victory` isn't a clip.
   - On 4-frame sheets, poses do nothing.
-  - Paintings and backdrops:
-    - `backdrop pier-fire` doesn't exist.
-    - `red-moon` has a grey headland and a grey sigil.
-    - `pier-memory`'s rain and lightning are grey.
-    - `questeria-dawn`'s gulls are grey.
+  - The per-class `ready-<class>-<weapon>` clips are in, but on painted sheets they look the same as
+    the plain ready pose. The Dec 9 branch made them breathe; that stretch was left out because I
+    asked for no sprite breathing.
   - Scenes still missing:
     - an opening after character creation,
     - the landing in Questeria,
-    - a picture for the east gate's "one last look",
     - a real End of Act screen.
 
 ## Checks before every push
@@ -158,12 +155,10 @@ after an art change, say so.
 Lines in the zone files that wait for art are commented out with a note. Put them back when the
 picture is cut.
 
-- **Props:**
-  - still grey: the barrow's side lever, the vault's Crown lever, the quarry's root walls (two);
-  - left out until painted: the vault stair (shut and open), the fork's fallen tree and logs, the
-    black crystal (whole, shattered, purified), the sappers' hole.
-- **Creatures:** the four vault constructs (grey).
-- **Items:** every shop and bag icon (`Content/Items/icons.png` is grey).
+Done on 2026-12-15 (PRs #1-#12): the grey props and the story props, the vault constructs, the item
+icons, the red moon, the pier storm, the dawn gulls, the shields, the hide trim, the chain, robe and
+padded hands, and the Dec 9 paintings and class animations.
+
 - **Rooms:**
   - scale the backgrounds to the people. Outdoor painted doors are about 142-176 px tall against
     196 px people; interiors are about right. Claude has a parked start on per-room scale code on its
@@ -171,9 +166,8 @@ picture is cut.
   - `sunspire-keep/great-hall/mid.png` has a 4 px see-through seam at x 1600, rows 623-872.
   - The festival square has no fountain, but the story mentions one. Ask me before you add one.
 - **People:**
-  - `look-hide-female` paints its fur rolls, laces and skirt fringe in skin tones, so they take the
-    player's skin colour. Repaint those in their own colours.
-  - A few hands still stay painted: chain-male frame 23, robe-male frames 4 and 23 (hand below the
-    hips with the badge on the other arm), and a bow hand against the cheek on some looks.
-  - The 37 held hairstyle repaints and the hero face layer are waiting on me.
+  - The 37 hero hairstyle portraits (`hero-<sex>-<tone>-<hair>`) came in with the Dec 9 branch but
+    are held back again: grey strands at the temples, skin patches where the old hair was, blotchy
+    clothes, and the old braid showing on some. Their sources stay in `tools/source/`. They and the
+    hero face layer are waiting on me.
 - **Cutscenes:** see the known gaps above.
