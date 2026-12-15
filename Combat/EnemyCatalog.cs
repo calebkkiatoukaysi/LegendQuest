@@ -48,14 +48,15 @@ public static class EnemyCatalog
         // A1-C1-01: the Red Gulls shaking down Tomas, and their bosun. Still a cudgel brawl, but the
         // Soul-Bound can step back behind you, so thugs take a couple of hits each (2d6+2) and hit a bit
         // better (+2). Grell's hook and cutlass (+5) are the real danger. Both last about twice as long
-        // as they did and hit for 1-2 instead of always 1, so the duo can lose the docks now and then.
+        // as they did, so the duo can lose the docks now and then. They hit nearly every swing and the
+        // thugs swing every 3.5 s, so a leader in leather isn't hit much more often than one in plate.
         new()
         {
             Id = "red-gull-thug", Name = "Red Gull Thug", Cast = "red-gull", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 9f,
             Scores = new AbilityScores { Strength = 11, Dexterity = 11, Constitution = 11, Intelligence = 9, Wisdom = 9, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 2, Dice("1d4"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 25,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.4f, HitShift = 8, HpScale = 12f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.4f, HitShift = 13, HpScale = 12.5f, AttackMs = 3500,
         },
         new()
         {
@@ -68,7 +69,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack },
             LootTable = "bosun-grell", Xp = 100,
-            Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.45f, HitShift = 8, HpScale = 10f,
+            Weapon = WeaponKind.Hook, Skills = new[] { "foe-hook-pull" }, DamageScale = 0.36f, HitShift = 10, HpScale = 10f,
         },
 
         // SQ-Ledger: the Gull who comes out of the back of the warehouse with a belaying pin. Thugs on
@@ -79,14 +80,15 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 14, Dexterity = 10, Constitution = 12, Intelligence = 9, Wisdom = 9, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Belaying Pin", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 75,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.75f, HitShift = 8, HpScale = 12f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.74f, HitShift = 9, HpScale = 12f,
         },
 
         // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot
         // in their eyes and a nip worse than a summoned pup's; and Fernhollow's charcoal-burners on the
         // Mirewood road with hatchets and a woodaxe. They're no harder than the Red Gulls since they're
         // open from Act 1 chapter 1. Each takes about 15 s to bring down and bites for 1-3, so a side
-        // quest is a real fight and not over in ten seconds.
+        // quest is a real fight and not over in ten seconds. Like the Red Gulls they hit nearly every
+        // swing but swing slower, so armour decides less.
         new()
         {
             Id = "black-eyed-whelp", Name = "Black-eyed Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6+2"), Speed = 12f,
@@ -94,7 +96,7 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Nip", 3, Dice("1d4"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics },
             LootTable = "gloomfang", Xp = 20,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Beast = true, DamageScale = 0.65f, HitShift = 5, HpScale = 16f,
+            AttackMs = 2650, Weapon = WeaponKind.Unarmed, Beast = true, DamageScale = 0.65f, HitShift = 12, HpScale = 16f,
         },
         new()
         {
@@ -102,7 +104,7 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 12, Dexterity = 10, Constitution = 11, Intelligence = 9, Wisdom = 10, Charisma = 9 },
             Attacks = new[] { new EnemyAttack("Hatchet", 2, Dice("1d4"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 25,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.7f, HitShift = 8, HpScale = 13f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.7f, HitShift = 13, HpScale = 13f, AttackMs = 3100,
         },
         new()
         {
@@ -110,12 +112,13 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 11 },
             Attacks = new[] { new EnemyAttack("Woodaxe", 4, Dice("1d6+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 75,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.7f, HitShift = 8, HpScale = 12f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.66f, HitShift = 9, HpScale = 12f,
         },
 
         // A1-C2: the Mirewood wolves, with black smoke leaking from their eyes. A pack for a level-2
         // party: a few hits each (3d6+3), a real bite (+4, 1d6), Pack Tactics and Trip. Four of them
         // should be able to put the duo down once in a while, so they bite for 1-2 and last longer.
+        // They hit nearly every bite, so armour decides less.
         new()
         {
             Id = "gloomfang", Name = "Gloomfang Wolf", Creature = "gloomfang", ArmourClass = 11, HitDice = Dice("3d6+3"), Speed = 12f,
@@ -123,12 +126,13 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Bite", 4, Dice("1d6"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics, AbilityId.Trip },
             LootTable = "gloomfang", Xp = 25,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, DamageScale = 0.35f, HpScale = 9.5f,
+            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, DamageScale = 0.35f, HpScale = 9.5f, HitShift = 11,
         },
 
         // The Thornmother's whelps, called in during her second phase. Half-grown, a nip instead of a
         // bite, and no loot. They last a few seconds more than they did, so the back row has to deal
-        // with them.
+        // with them. They nip every 5 s but nearly always hit: at 2 s and +3 they only ever hurt the
+        // lightly armoured, and a party with nobody in plate lost to them.
         new()
         {
             Id = "gloomfang-whelp", Name = "Gloomfang Whelp", Creature = "gloomfang", ArmourClass = 10, HitDice = Dice("2d6"), Speed = 12f,
@@ -136,7 +140,7 @@ public static class EnemyCatalog
             Attacks = new[] { new EnemyAttack("Nip", 3, Dice("1d4"), DamageType.Piercing, Reach.Melee, WeaponProperty.None) },
             Abilities = new[] { AbilityId.PackTactics },
             Xp = 10,
-            AttackMs = EnemyDefinition.QuickSwingMs, Weapon = WeaponKind.Unarmed, HpScale = 4.5f, Beast = true, DamageScale = 0.3f, HitShift = 0,
+            AttackMs = 5000, Weapon = WeaponKind.Unarmed, HpScale = 4.5f, Beast = true, DamageScale = 0.3f, HitShift = 12,
         },
 
         // A1-C2-02's boss: the she-bear taken by the crystal, with two attacks a turn and thorns in her
@@ -176,14 +180,14 @@ public static class EnemyCatalog
         // A1-C3-02: Doomward's dead attacking Thornbridge. Footmen are the bulk of the raid (and the
         // courier's escort in the guard wave): tough (4d8+4) with heavy rusted blades (1d10+1), so the
         // front row has to hold them. Hexers shoot from the back. Both used to miss plate almost every
-        // time (+4 and +1 to hit), so nobody ever went down; now they land about half their swings.
+        // time (+4 and +1 to hit), so nobody ever went down; now they hit nearly every swing for less.
         new()
         {
             Id = "hollowed-footman", Name = "Hollowed Footman", Creature = "hollowed-footman", ArmourClass = 13, HitDice = Dice("4d8+4"), Speed = 9f,
             Scores = new AbilityScores { Strength = 13, Dexterity = 10, Constitution = 12, Intelligence = 5, Wisdom = 8, Charisma = 5 },
             Attacks = new[] { new EnemyAttack("Rusted Longsword", 3, Dice("1d10+1"), DamageType.Slashing, Reach.Melee, WeaponProperty.None) },
             LootTable = "hollowed-footman", Xp = 50,
-            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-overhead-chop" }, HpScale = 7f, DamageScale = 0.45f, HitShift = 6,
+            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-overhead-chop" }, HpScale = 7f, DamageScale = 0.34f, HitShift = 12,
         },
         new()
         {
@@ -196,7 +200,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Hex },
             LootTable = "hollowed-hexer", Xp = 100, Ranged = true,
-            Weapon = WeaponKind.Staff, Undead = true, AutoSkill = "foe-ashen-bolt", Skills = new[] { "foe-hex" }, HpScale = 7f, DamageScale = 0.8f, HitShift = 8,
+            Weapon = WeaponKind.Staff, Undead = true, AutoSkill = "foe-ashen-bolt", Skills = new[] { "foe-hex" }, HpScale = 7f, DamageScale = 0.75f, HitShift = 12,
         },
 
         // A1-C4-02: the Hollowed who tunneled into the vault, and their leader. Sappers are diggers, not
@@ -224,7 +228,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.BlastingCharge },
             LootTable = "sapper-chief", Xp = 200,
-            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.8f, HitShift = 6,
+            Weapon = WeaponKind.OneHand, Undead = true, Skills = new[] { "foe-blasting-charge" }, HpScale = 9f, DamageScale = 0.85f, HitShift = 6,
         },
 
         // The vault guardians: stone and gold, slow, and very tough.
@@ -274,7 +278,7 @@ public static class EnemyCatalog
             Id = "kael-decoy", Name = "Kael's Double", Cast = "kael", ArmourClass = 13, HitDice = Dice("4d8"), Speed = 10.5f,
             Scores = new AbilityScores { Strength = 10, Dexterity = 17, Constitution = 10, Intelligence = 13, Wisdom = 12, Charisma = 15 },
             Attacks = new[] { new EnemyAttack("Rapier", 6, Dice("1d8+3"), DamageType.Piercing, Reach.Melee, WeaponProperty.Finesse) },
-            Weapon = WeaponKind.OneHand, HpScale = 5f, HitShift = 6, DamageScale = 0.8f,
+            Weapon = WeaponKind.OneHand, HpScale = 5f, HitShift = 9, DamageScale = 0.88f,
         },
 
         // Not foes: allies summoned by two class skills (11-combat.md §5.4's Summoned). They fight for
@@ -299,14 +303,14 @@ public static class EnemyCatalog
             Id = "watch-sergeant", Name = "Watch Sergeant", Cast = "watch", ArmourClass = 13, HitDice = Dice("3d8+3"), Speed = 9f,
             Scores = new AbilityScores { Strength = 14, Dexterity = 11, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
-            Weapon = WeaponKind.OneHand, DamageScale = 0.65f, HitShift = 8, HpScale = 4.5f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.62f, HitShift = 8, HpScale = 4.5f,
         },
         new()
         {
             Id = "sergeant-brisk", Name = "Sergeant Brisk", Cast = "brisk", ArmourClass = 13, HitDice = Dice("3d8+3"), Speed = 9f,
             Scores = new AbilityScores { Strength = 14, Dexterity = 11, Constitution = 12, Intelligence = 10, Wisdom = 11, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Cudgel", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
-            Weapon = WeaponKind.OneHand, DamageScale = 0.65f, HitShift = 8, HpScale = 4.5f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.62f, HitShift = 8, HpScale = 4.5f,
         },
 
         // The Gilded Knight's Call the Order: a Gilded Chapterhouse knight in full plate.
