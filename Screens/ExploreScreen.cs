@@ -421,7 +421,7 @@ public partial class ExploreScreen : GameScreen
         }
         PlaceTooltip(overheads);
 
-        // 7. Markers and off-screen arrows, point-sampled at the room's zoom, over the darkness.
+        // 7. Markers and off-screen arrows, point-sampled at a fixed scale, over the darkness.
         //    Then the prompt over what you're next to.
         spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
         if (overheads)

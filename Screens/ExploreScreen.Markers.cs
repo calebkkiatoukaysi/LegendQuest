@@ -17,8 +17,8 @@ namespace LegendQuest.Screens;
 /// Markers only change when flags or the party change, so they're recalculated then (after a
 /// conversation, trigger, use, or switching characters), not every frame. Same for the "!" on rooms
 /// behind doors and exits. Party members with something new to say get marked too, but never the one
-/// you control. Markers are drawn after the darkness at the room's zoom and bob a little to catch the
-/// eye. Rooms are screen height, so an off-screen marker is only ever off the left or right side.
+/// you control. Markers are drawn after the darkness at the streets' zoom (MarkerScale), the same
+/// size in every room, and bob a little to catch the eye. Rooms are screen height, so an off-screen marker is only ever off the left or right side.
 /// Markers, prompts and speech above someone with a nameplate start above it, and markers move
 /// out of the way of everything else over the room (OverheadSpace).
 /// </remarks>
@@ -31,6 +31,9 @@ public partial class ExploreScreen
     /// <summary>Columns in markers.png: the "!" and the right-pointing off-screen arrow. Each marker kind has its own row.</summary>
     private const int BangColumn = 0;
     private const int ArrowColumn = 1;
+
+    /// <summary>Screen pixels per art pixel of a "!": the streets' zoom. Fixed, so a "!" stays this size indoors, where the camera zooms in more for the bigger people.</summary>
+    private const int MarkerScale = (int)ZoneCatalog.RoomScale;
 
     /// <summary>How far above a head a "!" floats, and how high it bobs, in art pixels.</summary>
     private const float MarkerGap = 2f;
@@ -149,7 +152,7 @@ public partial class ExploreScreen
     /// <param name="marks">Filled with each marker's screen area (with room for the bob), kind and bob phase.</param>
     private void PlaceMarkers(List<(Rectangle Box, MarkerKind Kind, float Phase)> marks)
     {
-        int zoom = _camera.Zoom;
+        const int zoom = MarkerScale;
         foreach ((WalkerSprite walker, Vector2 spot, MarkerKind kind) in _marked)
         {
             Vector2 screen = MarkedAt(walker, spot);
@@ -161,7 +164,7 @@ public partial class ExploreScreen
         }
     }
 
-    /// <summary>Draws the markers at the room's zoom, bobbing up from the bottom of their area.</summary>
+    /// <summary>Draws the markers at MarkerScale, bobbing up from the bottom of their area.</summary>
     /// <param name="spriteBatch">Screen-space, point-sampled batch.</param>
     /// <param name="marks">Marker layout from PlaceMarkers.</param>
     /// <param name="gameTime">Frame time, for the bob.</param>
@@ -169,7 +172,7 @@ public partial class ExploreScreen
     private void DrawMarkers(SpriteBatch spriteBatch, List<(Rectangle Box, MarkerKind Kind, float Phase)> marks, GameTime gameTime, float alpha)
     {
         float time = (float)gameTime.TotalGameTime.TotalSeconds;
-        int zoom = _camera.Zoom;
+        const int zoom = MarkerScale;
         foreach ((Rectangle box, MarkerKind kind, float phase) in marks)
         {
             float bob = MathF.Round((0.5f - 0.5f * MathF.Cos(time * MarkerBobRate + phase)) * MarkerBob * zoom);
