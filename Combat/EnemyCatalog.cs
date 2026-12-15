@@ -80,7 +80,7 @@ public static class EnemyCatalog
             Scores = new AbilityScores { Strength = 14, Dexterity = 10, Constitution = 12, Intelligence = 9, Wisdom = 9, Charisma = 10 },
             Attacks = new[] { new EnemyAttack("Belaying Pin", 4, Dice("1d6+2"), DamageType.Bludgeoning, Reach.Melee, WeaponProperty.None) },
             LootTable = "red-gull-thug", Xp = 75,
-            Weapon = WeaponKind.OneHand, DamageScale = 0.74f, HitShift = 9, HpScale = 12f,
+            Weapon = WeaponKind.OneHand, DamageScale = 0.8f, HitShift = 9, HpScale = 12f,
         },
 
         // Side quest foes (SideQuests): the whelps from the culvert into the Flagon's cellar, with rot
@@ -161,7 +161,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.ThornBurst, AbilityId.Trip },
             LootTable = "thornmother", Xp = 450, Big = true,
-            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 12f, DamageScale = 0.44f, SpreadsCombo = true,
+            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 12.4f, DamageScale = 0.44f, SpreadsCombo = true,
             Phases = new[]
             {
                 new FoePhase(0.66, "Thorns")
