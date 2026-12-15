@@ -973,3 +973,6 @@ tools/source/pixel/paintings/red-moon-headland.png,painting,chatgpt,chatgpt,yes,
 tools/source/pixel/paintings/sigil.png,painting,chatgpt,chatgpt,yes,Red moon memory painting,no
 tools/source/pixel/paintings/pier-storm-effects.png,painting,chatgpt,chatgpt,yes,Pier memory weather painting,no
 tools/source/pixel/paintings/dawn-seabirds-and-glints.png,painting,chatgpt,chatgpt,yes,Dawn coastal effects painting,no
+tools/source/pixel/sprites-v2/looks/look-hide-female.moves.png,character,chatgpt,chatgpt,yes,Hide armour trim separated from the skin palette,no
+tools/source/pixel/sprites-v2/looks/look-hide-female.fight.png,character,chatgpt,chatgpt,yes,Hide armour trim separated from the skin palette,no
+tools/source/pixel/sprites-v2/looks/look-hide-female.fight-bow.png,character,chatgpt,chatgpt,yes,Hide armour trim separated from the skin palette,no
