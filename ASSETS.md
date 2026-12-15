@@ -4269,7 +4269,7 @@ Content/cursors.png - created by Caleb Kiatoukaysi for Legend Quest, the mouse c
 
 Content/indicators.png - created by Caleb Kiatoukaysi for Legend Quest, what marks a room's ways out and the things in it: the badges over its doors (a coin purse, an anvil, a bottle, a tankard, crossed swords, a scroll, a shield, a sun, a crown, a door, a gate, and stairs up and down), each in colour and greyed for a locked one, the padlock and the compass, the chevrons at the ends of a room and on its stairs, a glint's four frames, the plaque a badge's name sits on, and the outline round a doorway under the mouse, drawn procedurally by tools/generate_ui.py, released under public domain
 
-Content/Items/icons.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §4 asks for the item icons). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, an icon for every item, 24x24, in ItemCatalog's order (the weapons, the armour by what it's made of, the shields, helms, gloves, boots and cloaks, the amulet and the ring, the potions and the rest), with a glint on the magic ones, drawn procedurally by tools/generate_items.py, released under public domain
+Content/Items/icons.png - 49 hand-painted equipment, consumable and material icons cut from tools/source/workshop-item-icons.png in ItemCatalog order.
 
 Content/Items/slots.png - created by Caleb Kiatoukaysi for Legend Quest, the inventory's slots (empty, under the mouse and picked), the faint outline of what goes in each equipment slot, and the rims of an uncommon and a rare thing's slot, drawn procedurally by tools/generate_items.py, released under public domain
 
@@ -9585,3 +9585,5 @@ tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png - supplied by Ca
 tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 
 # END CHARACTER ART V2 SOURCES
+
+tools/source/workshop-item-icons.png - original shop and inventory painting, seven rows of seven items.
