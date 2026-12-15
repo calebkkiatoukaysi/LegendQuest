@@ -104,7 +104,7 @@ Single-target damage, reaches the back row. Light armour; finesse and light weap
 | 3 | Poisoned Edge | B | 20 | 3 | self | Your next hit Poisons (1d4 a turn for 3 turns; disadvantage on attacks) |
 | 4 | Cunning | P | | | | +3 initiative; Shift is a bonus action instead of using your one free Shift |
 | 5 | Shadow Dance | A | 60 | 1/fight | 3 random foes | A Backstab on each, each with Sneak Attack |
-| 10 | Evasion | P | | | | Area skills do half to you, none on a passed save |
+| 10 | Evasion | P | | | | Area skills do half to you, none on a passed save; a fifth less from everything |
 
 ### 2.3 Lightbearer (`cleric`)
 
@@ -336,7 +336,7 @@ Jack of all trades. Light armour, any simple weapon.
 | 3 | Rummage | B | 20 | 3 | self | Draw a random potion |
 | 4 | Haggle | P | | | | Shops are a fifth cheaper |
 | 5 | Lucky Stone | A | 60 | 1/fight | all allies | Each ally's next roll is a natural 20 |
-| 10 | Seen It All | P | | | | +2 to every save |
+| 10 | Seen It All | P | | | | +2 to every save; a quarter less damage from everything |
 
 ### 3.2 Act 2
 
@@ -869,7 +869,7 @@ Opportunist: +8 a hit, +16 a crit, +12 a dodge. The auto swings every 1.8 s with
 | Poisoned Edge | B | 3 | 20 | 9 s |  | 0.25 s | self |  | rider on you |
 | Shadow Dance | A, ultimate | 5 | 60 | 45 s |  | 0.25, 0.52, 0.82 s (3 blows) | room | RandomFoes ×3 | teleport; weapon |
 | Cunning | passive | 4 | | | | | | | Move a quarter faster, and 5% haste. |
-| Evasion | passive | 10 | | | | | | | Area skills do half to you, and none on a made save. |
+| Evasion | passive | 10 | | | | | | | Area skills do half to you, and none on a made save. You take a fifth less from everything. |
 
 #### Lightbearer (`cleric`)
 
@@ -1093,7 +1093,7 @@ Tempo: +6 a hit, and starts every fight on 80. The auto swings every 2 s with a 
 | Rummage | B | 3 | 20 | 9 s |  | 0.52 s | self |  | oneof on you |
 | Lucky Stone | A, ultimate | 5 | 60 | 45 s |  | 0.38 s | room | AllAllies | Lucky Stone 30 s |
 | Haggle | passive | 4 | | | | | | | Shops are a fifth cheaper. |
-| Seen It All | passive | 10 | | | | | | | +2 to every save. |
+| Seen It All | passive | 10 | | | | | | | +2 to every save, and a quarter less damage from everything. |
 
 #### Gilded Knight (`gilded-knight`)
 

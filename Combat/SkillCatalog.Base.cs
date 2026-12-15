@@ -115,7 +115,8 @@ public static partial class SkillCatalog
         yield return new()
         {
             Id = "rogue-evasion", Name = "Evasion", Class = ClassId.Rogue, Rank = 10, Kind = SkillKind.Passive,
-            Mods = new[] { new StatMod(Stat.Evasion) }, Description = "Area skills do half to you, and none on a made save.",
+            Mods = new[] { new StatMod(Stat.Evasion), new StatMod(Stat.DamageTakenPct, -20) },
+            Description = "Area skills do half to you, and none on a made save. You take a fifth less from everything.",
         };
 
         // Lightbearer (cleric): healer, Devotion.

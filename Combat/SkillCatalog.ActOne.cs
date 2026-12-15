@@ -569,7 +569,7 @@ public static partial class SkillCatalog
         yield return new()
         {
             Id = "wayfarer-seen-it-all", Name = "Seen It All", Class = ClassId.Wayfarer, Rank = 10, Kind = SkillKind.Passive,
-            Mods = new[] { new StatMod(Stat.Save, 2) }, Description = "+2 to every save.",
+            Mods = new[] { new StatMod(Stat.Save, 2), new StatMod(Stat.DamageTakenPct, -25) }, Description = "+2 to every save, and a quarter less damage from everything.",
         };
     }
 }
