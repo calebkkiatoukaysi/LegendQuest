@@ -688,6 +688,9 @@ public partial class LegendQuestGame
 
             // The pier's two lines, Corra's two (the second asks what you remember: that she always wanted
             // more), the narrator's answer, the red moon, the oath, and the mark.
+            case 356:
+                return "prologue-pier-storm.png";
+
             case 360:
             case 361:
             case 362:
