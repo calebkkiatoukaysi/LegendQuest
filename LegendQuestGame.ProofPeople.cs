@@ -143,7 +143,7 @@ public partial class LegendQuestGame
                 ("longsword", "wooden-shield", null, Ancestry.Human, "one-hand", "sword+shield"),
                 ("greatsword", null, null, Ancestry.Human, "two-hand", "greatsword"),
                 ("longbow", null, null, Ancestry.Human, "bow", "bow"),
-                ("longsword", "wooden-shield", "iron-helm", Ancestry.Human, "one-hand", "iron helm"),
+                ("longsword", "steel-shield", "iron-helm", Ancestry.Human, "one-hand", "iron helm and steel shield"),
                 ("greatsword", null, null, Ancestry.Stoneborn, "two-hand", "stoneborn"),
                 ("spear", null, "leather-cap", Ancestry.Hearthling, "polearm", "hearthling"),
             };
