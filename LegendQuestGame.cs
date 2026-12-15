@@ -160,7 +160,9 @@ public partial class LegendQuestGame : Game
     {
         StartFrameTime();
         gameTime = ProofClock(gameTime);
+        long proof = System.Diagnostics.Stopwatch.GetTimestamp();
         UpdateProof();
+        NoteSince("proof script", proof);
         PartCatalog.Update();
         base.Update(gameTime);
 
@@ -175,6 +177,7 @@ public partial class LegendQuestGame : Game
     /// <summary>Clears the canvas, draws the screens and then the cursor, saves a picture if one is due, and presents it to the window.</summary>
     protected override void Draw(GameTime gameTime)
     {
+        MarkFrameDraw();
         _canvas.Begin(GraphicsDevice);
         GraphicsDevice.Clear(VoidColor);
         PixelFrames.Tick();

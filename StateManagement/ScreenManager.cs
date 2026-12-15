@@ -79,14 +79,18 @@ public class ScreenManager : DrawableGameComponent
             GameScreen screen = _tmpScreensList[^1];
             _tmpScreensList.RemoveAt(_tmpScreensList.Count - 1);
 
+            long started = System.Diagnostics.Stopwatch.GetTimestamp();
             screen.Update(gameTime, otherScreenHasFocus, coveredByOtherScreen);
+            LegendQuestGame.NoteSince(screen.GetType().Name + " update", started);
 
             if (screen.ScreenState == ScreenState.TransitionOn || screen.ScreenState == ScreenState.Active)
             {
                 // The first active screen gets the input.
                 if (!otherScreenHasFocus)
                 {
+                    long handling = System.Diagnostics.Stopwatch.GetTimestamp();
                     screen.HandleInput(gameTime, Input);
+                    LegendQuestGame.NoteSince(screen.GetType().Name + " input", handling);
                     otherScreenHasFocus = true;
                 }
 
@@ -104,7 +108,9 @@ public class ScreenManager : DrawableGameComponent
         {
             if (screen.ScreenState == ScreenState.Hidden) continue;
 
+            long started = System.Diagnostics.Stopwatch.GetTimestamp();
             screen.Draw(gameTime);
+            LegendQuestGame.NoteSince(screen.GetType().Name + " draw", started);
         }
     }
 
@@ -116,7 +122,9 @@ public class ScreenManager : DrawableGameComponent
         screen.IsExiting = false;
 
         // If the graphics device is ready, the screen can load right away.
+        long started = System.Diagnostics.Stopwatch.GetTimestamp();
         if (_isInitialized) screen.Activate();
+        LegendQuestGame.NoteSince(screen.GetType().Name + " opened", started);
 
         _screens.Add(screen);
     }
@@ -125,11 +133,13 @@ public class ScreenManager : DrawableGameComponent
     /// <param name="screen">The screen to remove.</param>
     public void RemoveScreen(GameScreen screen)
     {
+        long started = System.Diagnostics.Stopwatch.GetTimestamp();
         if (_isInitialized)
         {
             screen.Deactivate();
             screen.Unload();
         }
+        LegendQuestGame.NoteSince(screen.GetType().Name + " closed", started);
 
         _screens.Remove(screen);
         _tmpScreensList.Remove(screen);

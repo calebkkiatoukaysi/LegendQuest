@@ -39,24 +39,54 @@ public partial class LegendQuestGame
     {
         if (_noting) Notes.Add((_notingFrame, what, ms));
     }
+
+    /// <summary>In a proof run, records how long since a Stopwatch timestamp, if it was a millisecond or more.</summary>
+    /// <param name="what">What it was.</param>
+    /// <param name="since">Stopwatch.GetTimestamp() from when it started.</param>
+    public static void NoteSince(string what, long since)
+    {
+        if (!_noting) return;
+        double ms = Stopwatch.GetElapsedTime(since).TotalMilliseconds;
+        if (ms >= 1.0) Notes.Add((_notingFrame, what, ms));
+    }
+
     private readonly List<(int Frame, string Stage, string Screen, double Ms)> _frameTimes = new();
+
+    /// <summary>The garbage collector's total pause time and full collections when the frame started, and how long its update took.</summary>
+    private System.TimeSpan _pausedAtStart;
+    private int _fullAtStart;
+    private double _updateMs;
 
     /// <summary>Starts timing a frame in a proof run.</summary>
     private void StartFrameTime()
     {
         if (ProofDirectory is null) return;
         _noting = true;
+        _pausedAtStart = System.GC.GetTotalPauseDuration();
+        _fullAtStart = System.GC.CollectionCount(2);
         _frameWatch.Restart();
     }
 
-    /// <summary>Stops timing a frame once it's drawn and records it.</summary>
+    /// <summary>Marks where the frame's update ends and its draw starts.</summary>
+    private void MarkFrameDraw() => _updateMs = _frameWatch.Elapsed.TotalMilliseconds;
+
+    /// <summary>Stops timing a frame once it's drawn and records it, with its update, draw and garbage collection times if it was slow.</summary>
     private void EndFrameTime()
     {
         if (ProofDirectory is null || !_frameWatch.IsRunning) return;
         _frameWatch.Stop();
         StateManagement.GameScreen[] screens = _screenManager.GetScreens();
         string top = screens.Length > 0 ? screens[^1].GetType().Name : "none";
-        _frameTimes.Add((_proofFrame, _proofStage.ToString(), top, _frameWatch.Elapsed.TotalMilliseconds));
+        double ms = _frameWatch.Elapsed.TotalMilliseconds;
+        _frameTimes.Add((_proofFrame, _proofStage.ToString(), top, ms));
+        if (ms > FrameBudgetMs)
+        {
+            Notes.Add((_proofFrame, "= update", _updateMs));
+            Notes.Add((_proofFrame, "= draw", ms - _updateMs));
+            double paused = (System.GC.GetTotalPauseDuration() - _pausedAtStart).TotalMilliseconds;
+            int full = System.GC.CollectionCount(2) - _fullAtStart;
+            if (paused >= 1.0) Notes.Add((_proofFrame, $"= garbage collection ({full} full)", paused));
+        }
         _notingFrame = _proofFrame + 1;
     }
 
