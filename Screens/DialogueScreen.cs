@@ -196,7 +196,7 @@ public class DialogueScreen : GameScreen
         TransitionOffTime = Ui.Quick;
     }
 
-    /// <summary>Loads the panel, fonts, icons, chapter card and paintings (with you two baked in if needed), and starts the first line's cues.</summary>
+    /// <summary>Loads the panel, fonts, icons, chapter card and the paintings its lines show (with you two baked in if needed), and starts the first line's cues.</summary>
     public override void Activate()
     {
         _content ??= new ContentManager(ScreenManager.Game.Services, "Content");
@@ -207,7 +207,7 @@ public class DialogueScreen : GameScreen
         _hintBar.LoadContent(_content);
         _chip.LoadContent(_content, ScreenManager.BlankTexture);
         _portraits = new PortraitKit(_content);
-        _paintings.LoadContent(_content);
+        _paintings.LoadContent(_content, PaintingsShown());
         if (ShowsFigures()) BakeFigures();
         _board.LoadContent(_content, ScreenManager.GraphicsDevice);
         _chapterCard.LoadContent(_content);
@@ -606,6 +606,13 @@ public class DialogueScreen : GameScreen
         _director.End();
         ExitScreen();
         Finished?.Invoke(_travel);
+    }
+
+    /// <summary>The paintings this conversation's lines show.</summary>
+    private IEnumerable<string> PaintingsShown()
+    {
+        foreach (DialogueNode node in _runner.Script.Nodes)
+            if (node.Painting is not null) yield return node.Painting;
     }
 
     /// <summary>Whether any line in this conversation shows a painting with you two in it.</summary>

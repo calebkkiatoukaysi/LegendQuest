@@ -116,16 +116,21 @@ public class PaintingSprite
     private float _nextStrike = FirstStrike;
     private int _strikes;
 
-    /// <summary>Loads every painting's layers and the effect sprites.</summary>
-    public void LoadContent(ContentManager content)
+    /// <summary>Loads the layers of the paintings asked for, and the effect sprites if there are any.</summary>
+    /// <remarks>Only the ones a conversation shows, since loading all of them for every conversation stalled its opening.</remarks>
+    /// <param name="content">Content manager. The layers unload with it.</param>
+    /// <param name="ids">The painting ids to load.</param>
+    public void LoadContent(ContentManager content, IEnumerable<string> ids)
     {
-        foreach (string id in Paintings.All)
+        foreach (string id in ids)
         {
+            if (_loaded.ContainsKey(id)) continue;
             var layers = new List<(string, Texture2D, float)>();
             foreach ((string layer, float depth) in Paintings.Get(id).Layers)
                 layers.Add((layer, content.Load<Texture2D>("Paintings/" + id + "-" + layer), depth));
             _loaded[id] = layers;
         }
+        if (_loaded.Count == 0) return;
         _weather = content.Load<Texture2D>("Paintings/weather");
         _bolts = content.Load<Texture2D>("Paintings/bolts");
         _glint = content.Load<Texture2D>("Paintings/glint");
