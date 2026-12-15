@@ -4050,7 +4050,7 @@ Content/Props/door.png - a placeholder: a flat grey stand-in written by tools/pl
 
 Content/Props/gate.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a stone door in its frame, shut and sunk into the floor, drawn procedurally by tools/generate_world.py, released under public domain
 
-Content/Props/lever.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a lever on a wall plate, up and down, drawn procedurally by tools/generate_world.py, released under public domain
+Content/Props/lever.png - two frames cut from tools/source/barrow-vault-quarry-props.png with tools/cut_supplied.py, at 1 texels per art pixel.
 
 Content/Props/sign.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a fingerpost, drawn procedurally by tools/generate_world.py, released under public domain
 
@@ -4162,7 +4162,7 @@ Content/Props/vault-brazier.png - a placeholder: a flat grey stand-in written by
 
 Content/Props/vault-door.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the vault's great doors of blued steel and gold in their gilded portal, shut and open, drawn procedurally by tools/generate_vault.py, released under public domain
 
-Content/Props/vault-lever.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a gilded lever on a stone wall plate, up and down, drawn procedurally by tools/generate_vault.py, released under public domain
+Content/Props/vault-lever.png - two frames cut from tools/source/barrow-vault-quarry-props.png with tools/cut_supplied.py, at 1 texels per art pixel.
 
 Content/Props/vault-chest.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, a royal strongbox bound in gold, shut, and open with its gold showing, drawn procedurally by tools/generate_vault.py, released under public domain
 
@@ -4206,7 +4206,7 @@ Content/Props/quarry-mouth.png - a placeholder: a flat grey stand-in written by 
 
 Content/Props/bones.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, an animal's skull and bones, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
 
-Content/Props/root-wall.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, roots grown across a way through, tangled and then parted, what the quarry's root walls look like, drawn procedurally by tools/generate_mirewood.py, released under public domain
+Content/Props/root-wall.png - two frames cut from tools/source/barrow-vault-quarry-props.png with tools/cut_supplied.py, at 1 texels per art pixel.
 
 Content/Props/black-crystal.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (Story/15-asset-prompts.md §3 asks for it among the props). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, the black crystal spike, a prop, drawn procedurally by tools/generate_mirewood.py, released under public domain
 
@@ -9585,3 +9585,5 @@ tools/source/pixel/sprites-v2/looks/look-plate-female.fight.png - supplied by Ca
 tools/source/pixel/sprites-v2/looks/look-plate-female.fight-bow.png - supplied by Caleb Kiatoukaysi, made in ChatGPT with built-in image generation; untouched source export; needs-review.
 
 # END CHARACTER ART V2 SOURCES
+
+tools/source/barrow-vault-quarry-props.png - original painted barrow and Crown lever states and tangled and parted quarry roots.
