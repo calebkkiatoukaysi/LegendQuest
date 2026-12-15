@@ -4106,7 +4106,7 @@ Content/Paintings/pier-memory-pier.png - built by tools/generate_paintings.py fr
 
 Content/Paintings/questeria-dawn-clouds.png - built by tools/generate_paintings.py from tools/source/title-clouds.png: two of its clouds, lit gold by the dawn; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
-Content/Paintings/questeria-dawn-gulls.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, three gulls over the sea at dawn, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/questeria-dawn-gulls.png - painted seaside sprites cut from tools/source/pixel/paintings/dawn-seabirds-and-glints.png.
 
 Content/Paintings/red-moon-shore.png - built by tools/generate_paintings.py from tools/source/title-far.png: the mountains and the lake at night under the red moon, with its reflection and mist; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
@@ -4118,7 +4118,7 @@ Content/Paintings/bolts.png - painted storm effects cut from tools/source/pixel/
 
 Content/Paintings/sigil.png - painted foreground or effect cut from tools/source/pixel/paintings/sigil.png for the animated red moon memory.
 
-Content/Paintings/glint.png - a placeholder: a flat grey stand-in written by tools/placeholders.py until ChatGPT paints it (no brief asks for it yet: Story/15-asset-prompts.md §9 doesn't list it). It stands in for: created by Caleb Kiatoukaysi for Legend Quest, three frames of a glint on the water, drawn procedurally by tools/generate_paintings.py, released under public domain
+Content/Paintings/glint.png - painted seaside sprites cut from tools/source/pixel/paintings/dawn-seabirds-and-glints.png.
 
 Content/Paintings/lantern.png - built by tools/generate_paintings.py from tools/source/questeria-props-2.png: the pier's lantern, five frames of it swinging; the picture was supplied by Caleb Kiatoukaysi for Legend Quest
 
@@ -9593,3 +9593,4 @@ tools/source/pixel/paintings/red-moon-headland.png - original painting for the r
 
 tools/source/pixel/paintings/sigil.png - original painting for the red moon memory.
 tools/source/pixel/paintings/pier-storm-effects.png - painted lightning forks and near and far raindrops.
+tools/source/pixel/paintings/dawn-seabirds-and-glints.png - three coastal gulls and three frames of glinting water.
