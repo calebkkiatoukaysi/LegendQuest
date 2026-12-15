@@ -241,15 +241,20 @@ public sealed class DieModel : IDisposable
         int width = Cell * Columns, height = Cell * Rows;
         (Vector2 top, Vector2 left, Vector2 right) = CellTriangle();
 
-        var plain = new Color[width * height];
-        for (int y = 0; y < height; y++)
-            for (int x = 0; x < width; x++)
+        // Every cell's blank face is the same, so one is painted and copied to the rest.
+        var cell = new Color[Cell * Cell];
+        for (int y = 0; y < Cell; y++)
+            for (int x = 0; x < Cell; x++)
             {
-                var at = new Vector2(x % Cell + 0.5f, y % Cell + 0.5f);
+                var at = new Vector2(x + 0.5f, y + 0.5f);
                 float inside = MathF.Min(InFrom(at, top, left, right), MathF.Min(InFrom(at, left, right, top), InFrom(at, right, top, left)));
                 Color face = Color.Lerp(Rim, Ivory, MathHelper.Clamp((inside - EdgeWidth) / RimWidth, 0f, 1f));
-                plain[y * width + x] = Color.Lerp(Palette.Ink, face, MathHelper.Clamp(inside - EdgeWidth + 0.5f, 0f, 1f));
+                cell[y * Cell + x] = Color.Lerp(Palette.Ink, face, MathHelper.Clamp(inside - EdgeWidth + 0.5f, 0f, 1f));
             }
+        var plain = new Color[width * height];
+        for (int y = 0; y < height; y++)
+            for (int column = 0; column < Columns; column++)
+                Array.Copy(cell, y % Cell * Cell, plain, y * width + column * Cell, Cell);
 
         RenderTargetBinding[] was = device.GetRenderTargets();
         using var ground = new Texture2D(device, width, height);
