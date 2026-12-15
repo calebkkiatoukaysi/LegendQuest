@@ -143,7 +143,9 @@ public static class EnemyCatalog
         // hide. She's a boss because she lasts a round or two longer than her attacks alone would need,
         // and her Trip knocks you down so her second attack has advantage and you spend time getting up.
         // In rows she hits less reliably than on the grid (+5) but has a tougher hide. In real time she
-        // hits for 2-4 a blow and lasts about 100 s, so the party goes down to her about one time in eight.
+        // hits for 2-4 a blow and lasts about 80 s, so the party goes down to her about one time in eight.
+        // Her claws go to whoever is beside her (SpreadsCombo), so one fighter doesn't take every blow:
+        // with nobody in plate in front, she used to wear the leader down again and again.
         new()
         {
             Id = "thornmother", Name = "The Thornmother", Creature = "thornmother", ArmourClass = 15, HitDice = Dice("12d10+24"), Speed = 9f,
@@ -155,7 +157,7 @@ public static class EnemyCatalog
             },
             Abilities = new[] { AbilityId.Multiattack, AbilityId.ThornBurst, AbilityId.Trip },
             LootTable = "thornmother", Xp = 450, Big = true,
-            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 15f, DamageScale = 0.38f,
+            Weapon = WeaponKind.Unarmed, Skills = new[] { "foe-trip" }, Beast = true, HpScale = 12f, DamageScale = 0.44f, SpreadsCombo = true,
             Phases = new[]
             {
                 new FoePhase(0.66, "Thorns")

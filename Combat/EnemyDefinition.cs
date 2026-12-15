@@ -65,6 +65,9 @@ public sealed class EnemyDefinition
     /// <summary>How many attacks a Multiattack swing chains as a combo, in order. 0 for all.</summary>
     public int Combo { get; init; }
 
+    /// <summary>True if a Multiattack swing's later attacks go to someone else in reach when there is someone (the Thornmother's claws swipe whoever's beside her), so one fighter doesn't take the whole combo.</summary>
+    public bool SpreadsCombo { get; init; }
+
     /// <summary>Telegraphed moves it starts with, by SkillCatalog id (foe-trip, foe-blasting-charge).</summary>
     public IReadOnlyList<string> Skills { get; init; } = Array.Empty<string>();
 

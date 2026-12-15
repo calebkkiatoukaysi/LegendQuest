@@ -114,6 +114,26 @@ public sealed partial class Battle
     /// <summary>True if someone can be hit by an area on a side: on that side, standing and not vanished.</summary>
     private static bool Catchable(Fighter who, Side side) => who.Side == side && who.IsStanding && !who.Vanished;
 
+    /// <summary>
+    /// Who a later attack of a spreading Multiattack swing hits (EnemyDefinition.SpreadsCombo): the
+    /// nearest other standing foe of the attacker within the attack's reach, or the target if there's nobody.
+    /// </summary>
+    private Fighter SwipeTarget(Fighter f, ActionState action, int index, Fighter target)
+    {
+        if (index == 0 || !action.Auto || f.Enemy is not { SpreadsCombo: true }) return target;
+        Fighter best = target;
+        float nearest = float.MaxValue;
+        foreach (Fighter other in _fighters)
+        {
+            if (other == target || !Hostile(f, other) || !other.IsStanding || other.Vanished || !Targetable(other, action.Skill)) continue;
+            float distance = Vector2.Distance(f.Position, other.Position);
+            if (distance > RangeOf(f, action.Skill) + f.Size + other.Size + Slack || distance >= nearest) continue;
+            nearest = distance;
+            best = other;
+        }
+        return best;
+    }
+
     /// <summary>Who one hit of a move lands on, worked out as it lands: the target, the next dart, a random foe, or everyone in the area (fixed if a telegraph fixed it).</summary>
     internal List<Fighter> TargetsFor(Fighter f, ActionState action, int index)
     {
@@ -135,7 +155,7 @@ public sealed partial class Battle
                         Emit(new BattleEvent { Kind = BattleEventKind.Missed, ActorId = f.Id, TargetId = target.Id, SkillId = skill.Id, Flags = HitFlags.Miss, Position = target.Position, Text = $"{target.Name} is out of reach." });
                         break;
                     }
-                    list.Add(target);
+                    list.Add(SwipeTarget(f, action, index, target));
                 }
                 else if (skill.Target == SkillTarget.Ally && target is not null && !target.IsDead && !target.HasLeft && target.Present
                          && (target.IsStanding || Revives(skill))) list.Add(target);
