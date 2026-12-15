@@ -109,6 +109,13 @@ public class HudIcons
         Glint = MakeGlint(device);
     }
 
+    /// <summary>Frees the sweep and glint. They're made here, so the content manager doesn't free them.</summary>
+    public void Unload()
+    {
+        Sweep?.Dispose();
+        Glint?.Dispose();
+    }
+
     /// <summary>Whether there's an icon with this id.</summary>
     public bool Has(string id) => id is not null && _icons.ContainsKey(id);
 

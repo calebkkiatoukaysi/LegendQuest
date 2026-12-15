@@ -86,6 +86,9 @@ public class CombatHud
         _hints.LoadContent(content);
     }
 
+    /// <summary>Frees the textures the HUD made itself rather than loaded.</summary>
+    public void Unload() => Kit.Unload();
+
     /// <summary>Clears the health lags and hotbar flashes, for a new fight.</summary>
     public void Reset()
     {

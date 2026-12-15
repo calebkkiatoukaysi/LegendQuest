@@ -216,13 +216,14 @@ public partial class ExploreScreen : GameScreen
     private bool HasFights() =>
         EncounterCatalog.FightRooms().Concat(EncounterCatalog.FieldRooms()).Any(room => _zone.Rooms.Contains(room));
 
-    /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the baked sheets and the strip's pixel.</summary>
+    /// <summary>Unloads the room and zone, and disposes what the content manager didn't create: the baked sheets, the strip's pixel and the fight HUD's sweep and glint.</summary>
     public override void Unload()
     {
         _scene?.Unload();
         _pixelWorld.Dispose();
         foreach (Texture2D sheet in _sheets.Values) sheet.Dispose();
         _strip.Unload();
+        _hud.Unload();
         _content?.Unload();
     }
 
@@ -412,8 +413,8 @@ public partial class ExploreScreen : GameScreen
         var bubbles = new List<(Rectangle Box, List<string> Rows, Color Colour, float Shown)>();
         var marks = new List<(Rectangle Box, MarkerKind Kind, float Phase)>();
         _banterWaiting = false;
-        if (overheads)
         foreach (Npc npc in _npcs) npc.LineWaiting = false;
+        if (overheads)
         {
             LayOutOverheads(gameTime, bubbles, marks);
             _indicators.Draw(spriteBatch, alpha);

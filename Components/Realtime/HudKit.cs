@@ -91,6 +91,9 @@ public class HudKit
         Small = content.Load<SpriteFont>(SmallFont);
     }
 
+    /// <summary>Frees the textures the kit made itself rather than loaded.</summary>
+    public void Unload() => Icons.Unload();
+
     /// <summary>Advances the clock. Call once per frame, before drawing.</summary>
     public void Update(GameTime gameTime)
     {
