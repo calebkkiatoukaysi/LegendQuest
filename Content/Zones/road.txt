@@ -200,13 +200,11 @@ prop fern = 2183 811
 prop mushrooms-pale = 2671 809
 prop grass-tall = 2041 758
 prop fern = 3049 755
-; The fallen tree and its sawn logs are grey stand-ins, left out till ChatGPT paints them. The
-; locked way east still says there's no way through.
-; prop fallen-tree = 2700 760 · unless a1-c1-02
+prop fallen-tree = 2700 760 · unless a1-c1-02
 prop dead-tree = 2742 678
 prop bush-deep = 2813 755
-; prop log = 2560 640 · when a1-c1-02
-; prop log = 2820 830 · when a1-c1-02
+prop log = 2560 640 · when a1-c1-02
+prop log = 2820 830 · when a1-c1-02
 prop stump = 2440 820 · when a1-c1-02
 npc hob = 980 735 · cast bandit · name "Hob of Fernhollow" · facing left · when sq-tollroad-heard · unless sq-tollroad-settled
 npc toll-1 = 870 690 · cast bandit · facing left · when sq-tollroad-heard · unless sq-tollroad-settled
