@@ -52,8 +52,8 @@ public class PropSprite
     /// <summary>The fill grey tools/placeholders.py uses for its stand-ins.</summary>
     private static readonly Color PlaceholderFill = new(200, 196, 190);
 
-    /// <summary>Cache of which loaded images are placeholders.</summary>
-    private static readonly Dictionary<Texture2D, bool> Placeholders = new();
+    /// <summary>Which images are placeholders, by content name. By name, not texture, since each zone loads its own copy and reading one back off the graphics card stalled every zone's first room.</summary>
+    private static readonly Dictionary<string, bool> Placeholders = new(StringComparer.Ordinal);
 
     /// <summary>
     /// Whether its own image is a grey stand-in: the painted one (Props/Painted), or the old one if it
@@ -66,9 +66,11 @@ public class PropSprite
     /// Whether an image is one of tools/placeholders.py's grey stand-ins (waiting for ChatGPT art)
     /// instead of real art: most of its painted pixels are the placeholder grey.
     /// </summary>
-    private static bool IsPlaceholder(Texture2D texture)
+    /// <param name="name">The image's content name.</param>
+    /// <param name="texture">The image, loaded.</param>
+    private static bool IsPlaceholder(string name, Texture2D texture)
     {
-        if (Placeholders.TryGetValue(texture, out bool known)) return known;
+        if (Placeholders.TryGetValue(name, out bool known)) return known;
         var pixels = new Color[texture.Width * texture.Height];
         texture.GetData(pixels);
         int painted = 0, grey = 0;
@@ -79,7 +81,7 @@ public class PropSprite
             if (c.R == PlaceholderFill.R && c.G == PlaceholderFill.G && c.B == PlaceholderFill.B) grey++;
         }
         bool placeholder = painted > 0 && grey * 4 >= painted;
-        Placeholders[texture] = placeholder;
+        Placeholders[name] = placeholder;
         return placeholder;
     }
 
@@ -126,13 +128,13 @@ public class PropSprite
             _texture = content.Load<Texture2D>(Definition.Texture);
             _texels = 1;
         }
-        Unpainted = IsPlaceholder(_texture);
+        Unpainted = IsPlaceholder(_texels == PaintedTexels ? painted : Definition.Texture, _texture);
 
         // ChatGPT's old picture beats a grey painted stand-in.
         if (Unpainted && _texels == PaintedTexels)
         {
             var old = content.Load<Texture2D>(Definition.Texture);
-            if (!IsPlaceholder(old))
+            if (!IsPlaceholder(Definition.Texture, old))
             {
                 _texture = old;
                 _texels = 1;
