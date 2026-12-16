@@ -153,7 +153,7 @@ public partial class WalkerSprite
 
         foreach (var cue in clip.Events)
         {
-            if (cue.Time >= time && cue.Name is global::LegendQuest.Characters.ClipEvent.Hit
+            if (time - cue.Time < 1f / 15f && cue.Name is global::LegendQuest.Characters.ClipEvent.Hit
                 or global::LegendQuest.Characters.ClipEvent.Release or global::LegendQuest.Characters.ClipEvent.Fx)
                 return false;
         }

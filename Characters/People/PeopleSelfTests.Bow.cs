@@ -47,7 +47,7 @@ public static partial class PeopleSelfTests
             },
         };
         int? Frame(float t) => WalkerSprite.ClipFrame(clip, t, "fight", "one-hand");
-        return Frame(0.10f) == 9 && Frame(0.20f) == 10 && Frame(0.45f) == 10 && Frame(0.46f) == 8
+        return Frame(0.10f) == 9 && Frame(0.20f) == 10 && Frame(0.48f) == 10 && Frame(0.52f) == 8
             ? null : "a painted attack should wind up, hold through its last hit and return to guard";
     }
 
