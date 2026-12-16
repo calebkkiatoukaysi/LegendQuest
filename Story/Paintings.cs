@@ -62,6 +62,16 @@ public static class Paintings
             Layers = new[] { ("vault", 0.2f) },
         },
 
+        ["conservatory-terrace"] = new()
+        {
+            Layers = new[] { ("view", 0.22f) },
+        },
+
+        ["sunspire-orchard"] = new()
+        {
+            Layers = new[] { ("view", 0.22f) },
+        },
+
         ["east-gate-dawn"] = new()
         {
             Layers = new[] { ("road", 0.3f) },
