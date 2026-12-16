@@ -95,6 +95,7 @@ public static partial class PeopleSelfTests
         Check("off-hand-behind-body", OffHandBehind);
         Check("cache-follows-gear", CacheFollowsGear);
         Check("bow-frames", BowFrames);
+        Check("painted-combat-recovery", PaintedCombatRecovery);
         Check("crossbow-frames", CrossbowFrames);
         Check("grip-in-world", GripInWorld);
         Check("swing-turns", SwingTurns);

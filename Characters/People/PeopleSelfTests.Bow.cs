@@ -34,6 +34,23 @@ public static partial class PeopleSelfTests
         return before == 9 && after == 10 ? null : $"a crossbow should wind up until it lets go, then strike, got {before} and {after}";
     }
 
+    private static string PaintedCombatRecovery()
+    {
+        if (ClipLibrary.Get("auto-one-hand-1") is null) PartCatalog.LoadAll();
+        Clip clip = ClipLibrary.Get("auto-one-hand-1") with
+        {
+            Events = new[]
+            {
+                new ClipEvent(0.20f, ClipEvent.Hit, null),
+                new ClipEvent(0.40f, ClipEvent.Recover, null),
+                new ClipEvent(0.45f, ClipEvent.Hit, null),
+            },
+        };
+        int? Frame(float t) => WalkerSprite.ClipFrame(clip, t, "fight", "one-hand");
+        return Frame(0.10f) == 9 && Frame(0.20f) == 10 && Frame(0.45f) == 10 && Frame(0.46f) == 8
+            ? null : "a painted attack should wind up, hold through its last hit and return to guard";
+    }
+
     private static string GripInWorld()
     {
         var sheet = new PeopleSheet(null, 16, new Point(32, 32), new Vector2(16, 30)) { Grips = new GripPoint?[] { new(new Point(20, 16), 0f), null } };

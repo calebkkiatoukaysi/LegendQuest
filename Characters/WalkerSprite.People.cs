@@ -128,6 +128,7 @@ public partial class WalkerSprite
         if (name is "getup" or "revive" or "stand" or "sit-up" or "wake-gasp") return t < length * 0.5f ? PDown : PStand;
         if (name.StartsWith("victory", StringComparison.Ordinal) || name is "cheer" or "clap" or "dance" or "crown-self") return PVictory;
         if (IsTalk(name)) return PTalk;
+        if (clip.IsAction && !clip.Loop && HasRecovered(clip, t)) return PReady;
         if (set == "fight-bow" && weapon == "bow" && BowFrame(clip, name, t, length) is int bow) return bow;
         if (weapon == "crossbow" && clip.IsAction && clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Release) is float shot)
             return t < shot ? PWindUp : PStrike;
@@ -142,6 +143,21 @@ public partial class WalkerSprite
             return t < (hit ?? length * 0.4f) ? PWindUp : PStrike;
         }
         return null;
+    }
+
+    /// <summary>Return to guard after the authored recovery cue, once every impact and effect has played.</summary>
+    private static bool HasRecovered(Clip clip, float time)
+    {
+        float? recover = clip.FirstEvent(global::LegendQuest.Characters.ClipEvent.Recover);
+        if (recover is not float ready || time < ready) return false;
+
+        foreach (var cue in clip.Events)
+        {
+            if (cue.Time >= time && cue.Name is global::LegendQuest.Characters.ClipEvent.Hit
+                or global::LegendQuest.Characters.ClipEvent.Release or global::LegendQuest.Characters.ClipEvent.Fx)
+                return false;
+        }
+        return true;
     }
 
     /// <summary>
