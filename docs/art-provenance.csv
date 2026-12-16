@@ -968,3 +968,7 @@ Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; 
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
 tools/source/pixel/sprites-v2/heroes/hero-fighter-female.fight.png,character,chatgpt,chatgpt,yes,Repainted the sword strike while preserving the character and armour,no
 tools/source/pixel/sprites-v2/heroes/hero-fighter-male.fight.png,character,chatgpt,chatgpt,yes,Repainted the sword strike while preserving the character and armour,no
+tools/source/pixel/sprites-v2/heroes/hero-ashwalker-female.moves.png,character,chatgpt,chatgpt,yes,Ashwalker axe and plum quilted armour hero animation,no
+tools/source/pixel/sprites-v2/heroes/hero-ashwalker-female.fight.png,character,chatgpt,chatgpt,yes,Ashwalker axe and plum quilted armour hero animation,no
+tools/source/pixel/sprites-v2/heroes/hero-ashwalker-male.moves.png,character,chatgpt,chatgpt,yes,Ashwalker axe and plum quilted armour hero animation,no
+tools/source/pixel/sprites-v2/heroes/hero-ashwalker-male.fight.png,character,chatgpt,chatgpt,yes,Ashwalker axe and plum quilted armour hero animation,no

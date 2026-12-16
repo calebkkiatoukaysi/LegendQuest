@@ -104,6 +104,17 @@ public partial class LegendQuestGame
                 return cells;
             }
 
+            foreach (string sheet in new[] { "hero-fighter-female", "hero-fighter-male", "hero-ashwalker-female", "hero-ashwalker-male" })
+            {
+                if (PeopleArt.Resolve(sheet) is null) continue;
+                string weapon = sheet.StartsWith("hero-ashwalker", StringComparison.Ordinal) ? "two-hand" : "one-hand";
+                _sheets.Add((sheet + "-painted", Grid(() => new WalkerSprite
+                {
+                    Art = PeopleArt.Tagged(ImportedArt.Get(Origins.You), sheet),
+                    WeaponKind = weapon,
+                }), null));
+            }
+
             _sheets.Add(("sera", Grid(() => new WalkerSprite { Art = ImportedArt.Get("sera"), WeaponKind = "bow" }), null));
 
             PartyMember man = Hero(Origins.You, ClassId.Fighter, Ancestry.Human, "face-m03", "hair-03", 3, 2, 3, "beard-08");
