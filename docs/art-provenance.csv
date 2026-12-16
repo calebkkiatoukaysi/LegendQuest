@@ -1033,3 +1033,5 @@ tools/source/pixel/sprites-v2/heroes/hero-hourwarden-female.moves.png,character,
 tools/source/pixel/sprites-v2/heroes/hero-hourwarden-female.fight.png,character,chatgpt,chatgpt,yes,Indigo Hourwarden robes and hourglass staff movement and combat,no
 tools/source/pixel/sprites-v2/heroes/hero-hourwarden-male.moves.png,character,chatgpt,chatgpt,yes,Indigo Hourwarden robes and hourglass staff movement and combat,no
 tools/source/pixel/sprites-v2/heroes/hero-hourwarden-male.fight.png,character,chatgpt,chatgpt,yes,Indigo Hourwarden robes and hourglass staff movement and combat,no
+Content/Paintings/conservatory-terrace-view.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,yes,cut from tools/source/pixel/paintings/conservatory-terrace.png,no
+Content/Paintings/sunspire-orchard-view.png,painting,chatgpt,tools/pixel/cut_story_paintings.py,yes,cut from tools/source/pixel/paintings/sunspire-orchard.png,no

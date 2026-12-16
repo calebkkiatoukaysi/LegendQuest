@@ -6,6 +6,8 @@ sources = root / "tools/source/pixel/paintings"
 paintings = root / "Content/Paintings"
 
 for source, target in {
+    "conservatory-terrace": "conservatory-terrace-view",
+    "sunspire-orchard": "sunspire-orchard-view",
     "east-gate-dawn": "east-gate-dawn-road",
     "east-gate-city": "east-gate-city-view",
     "greywatch-vigil": "greywatch-vigil-gate",

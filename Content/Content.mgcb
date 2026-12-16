@@ -2095,6 +2095,32 @@
 /processorParam:Version=3.8.5.1
 /build:Paintings/lantern.png
 
+#begin Paintings/conservatory-terrace-view.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Paintings/conservatory-terrace-view.png
+
+#begin Paintings/sunspire-orchard-view.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Paintings/sunspire-orchard-view.png
+
 #begin Paperdoll/ears-bear.png
 /importer:TextureImporter
 /processor:TextureProcessor
