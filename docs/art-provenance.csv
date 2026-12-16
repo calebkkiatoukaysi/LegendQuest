@@ -966,3 +966,5 @@ Content/mote.png,fx,code,tools/generate_world.py,no,drawn by code; no brief asks
 Content/panel.png,ui,code,tools/generate_ui.py,yes,drawn procedurally; Story/15 §7: Replaces Content/panel.png,no
 Content/target-ring.png,fx,code,tools/generate_target_ring.py,no,drawn by code; no brief asks for it,no
 Content/torch-flame.png,fx,code,tools/generate_world.py,yes,"drawn by code; Story/15 §10 room-life-1 row 4, a torch flame",no
+tools/source/pixel/sprites-v2/heroes/hero-fighter-female.fight.png,character,chatgpt,chatgpt,yes,Repainted the sword strike while preserving the character and armour,no
+tools/source/pixel/sprites-v2/heroes/hero-fighter-male.fight.png,character,chatgpt,chatgpt,yes,Repainted the sword strike while preserving the character and armour,no
