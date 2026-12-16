@@ -16161,6 +16161,32 @@
 /processorParam:Version=3.8.5.1
 /build:People/v2/hero-watchblade-male.png
 
+#begin People/v2/hero-wayfarer-female.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-wayfarer-female.png
+
+#begin People/v2/hero-wayfarer-male.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:People/v2/hero-wayfarer-male.png
+
 #begin People/v2/hero-wizard-female.png
 /importer:TextureImporter
 /processor:TextureProcessor

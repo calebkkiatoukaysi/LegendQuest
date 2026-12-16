@@ -104,13 +104,13 @@ public partial class LegendQuestGame
                 return cells;
             }
 
-            foreach (string sheet in new[] { "hero-fighter-female", "hero-fighter-male", "hero-ashwalker-female", "hero-ashwalker-male" })
+            foreach (string sheet in new[] { "hero-fighter-female", "hero-fighter-male", "hero-ashwalker-female", "hero-ashwalker-male", "hero-wayfarer-female", "hero-wayfarer-male" })
             {
                 if (PeopleArt.Resolve(sheet) is null) continue;
                 string weapon = sheet.StartsWith("hero-ashwalker", StringComparison.Ordinal) ? "two-hand" : "one-hand";
                 _sheets.Add((sheet + "-painted", Grid(() => new WalkerSprite
                 {
-                    Art = PeopleArt.Tagged(ImportedArt.Get(Origins.You), sheet),
+                    Art = PeopleArt.Tagged(ImportedArt.Get("sera"), sheet),
                     WeaponKind = weapon,
                 }), null));
             }
