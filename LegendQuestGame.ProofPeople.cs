@@ -104,6 +104,31 @@ public partial class LegendQuestGame
                 return cells;
             }
 
+            string[] paintedClasses =
+            {
+                "fighter", "ashwalker", "wayfarer", "gilded-knight", "hemomancer",
+                "hivekeeper", "glasswright", "lamplighter", "crownsworn", "hourwarden",
+            };
+            foreach (string classId in paintedClasses)
+            foreach (string body in new[] { "female", "male" })
+            {
+                string sheet = $"hero-{classId}-{body}";
+                if (PeopleArt.Resolve(sheet) is null) continue;
+
+                string weapon = classId switch
+                {
+                    "ashwalker" => "two-hand",
+                    "wayfarer" or "hourwarden" => "staff",
+                    "hemomancer" => "unarmed",
+                    _ => "one-hand",
+                };
+                _sheets.Add((sheet + "-painted", Grid(() => new WalkerSprite
+                {
+                    Art = PeopleArt.Tagged(ImportedArt.Get("sera"), sheet),
+                    WeaponKind = weapon,
+                }), null));
+            }
+
             _sheets.Add(("sera", Grid(() => new WalkerSprite { Art = ImportedArt.Get("sera"), WeaponKind = "bow" }), null));
 
             PartyMember man = Hero(Origins.You, ClassId.Fighter, Ancestry.Human, "face-m03", "hair-03", 3, 2, 3, "beard-08");
